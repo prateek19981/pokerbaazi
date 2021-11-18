@@ -20,7 +20,11 @@ export class Reminder {
     let eventId, result
     if (eventStreamId?.length > 0) {
       const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId)
-      eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+      try {
+        eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+      } catch (e) {
+        return DIALOG_STATE.FAILURE
+      }
     }
     const calendars = await RNCalendarEvents.findCalendars()
     const calendar = calendars.find(cal => (cal.allowsModifications && cal.isPrimary))

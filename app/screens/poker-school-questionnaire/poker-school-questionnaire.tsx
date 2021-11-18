@@ -54,6 +54,10 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         await fetchData()
       })()
     }
+
+    return () => {
+      setCurrentQuestionIndex(0)
+    }
   }, [isFocused])
 
   useEffect(() => {
@@ -94,7 +98,6 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         await store.PokerSchoolStore.fetchUserProgress(screenId)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }
-      setCurrentQuestionIndex(0)
     } else {
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
