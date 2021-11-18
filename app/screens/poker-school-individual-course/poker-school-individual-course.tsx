@@ -44,6 +44,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
   const [refreshing, setRefreshing] = useState(false)
+  const [totalNumLines, setTotalNumLines] = useState(undefined)
   const { individualCourseDetail } = store.PokerSchoolStore.Courses
 
   const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
@@ -60,16 +61,22 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
     setNumLines(textShown ? undefined : 3)
   }, [textShown])
 
-  const onTextLayout = useCallback(
-    (e) => {
-      if (e.nativeEvent.lines.length > 3 && !textShown) {
-        setShowMoreButton(true)
-        setNumLines(3)
-      }
-    }, [textShown])
+  const onTextLayout = (e) => {
+    if (!totalNumLines) {
+      setTotalNumLines(e.nativeEvent.lines.length)
+      setNumLines(2)
+    }
+    if (e.nativeEvent.lines.length > 2) {
+      setShowMoreButton(true)
+    }
+  }
 
   const toggleTextShown = () => {
-    setTextShown(!textShown)
+    if (numLines < totalNumLines) {
+      setNumLines(totalNumLines)
+    } else {
+      setNumLines(2)
+    }
   }
 
   const onPress = (chapter) => {
@@ -133,7 +140,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               </Text>
               {showMoreButton ? (
                 <Text onPress={toggleTextShown} style={styles.ToggleText}>
-                  {textShown ? 'Read Less' : 'Read More'}
+                  {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
                 </Text>
               ) : null}
             </View>
