@@ -22,7 +22,7 @@ function getWinnerInfo(this:RoomHandler, response:any) {
       seatId,
       balance,
       userCards,
-      winnerProfit: winner.actualWinAmount,
+      winnerProfit: Math.abs(this.parseFloat(winner.actualWinAmount)),
       isWinTheButton: false
     })
   })

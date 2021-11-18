@@ -181,8 +181,7 @@ const ACTION_TO_PERFORM = {
 
 async function processSeatAction(this: RoomHandler, params: any) {
   try {
-    console.log('processSeatAction', params)
-    ACTION_TO_PERFORM[params.caption](this, params)
+    ACTION_TO_PERFORM[params.caption] && ACTION_TO_PERFORM[params.caption].call(this, params)
   } catch (err) {
     console.error('Seat action error', err)
   }
@@ -190,7 +189,7 @@ async function processSeatAction(this: RoomHandler, params: any) {
 
 export default {
   requestMethod: callUserAction,
-  responseHandler: [
+  responseHandlers: [
     {
       triggerAction: SEAT_REQUEST,
       processMethod: processSeatAction,
