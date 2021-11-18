@@ -234,10 +234,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    this.room?.getUserList().forEach(user => {
-      console.log(JSON.parse(user.getVariable('sfsUserSpecificData')._value))
-    })
-    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse', this.room?.getUserList())
+    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
     this.setGameHandId(evtParams)
 
     try {
