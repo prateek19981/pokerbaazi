@@ -324,8 +324,8 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
@@ -336,8 +336,8 @@ android {
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"184157950400377"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "facebook_app_id", '"578496056538134"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
     }
@@ -348,8 +348,8 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
@@ -360,8 +360,8 @@ android {
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"184157950400377"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "facebook_app_id", '"578496056538134"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
     }
@@ -376,8 +376,9 @@ android {
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
       resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
