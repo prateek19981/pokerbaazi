@@ -12,7 +12,7 @@ export const SDK_API_VERSION_NOT_SUPPORTED = 1001
 // when no error code is received from the server
 export const SDK_API_UNKOWN_SERVER_ERROR = 1002
 
-export const USER_NOT_FOUND: Errs = Object.defineProperties({}, {
+export const USER_NOT_FOUND = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 120
@@ -23,7 +23,7 @@ export const USER_NOT_FOUND: Errs = Object.defineProperties({}, {
   }
 })
 
-export const MULTIPLE_USER_FOUND: Errs = Object.defineProperties({}, {
+export const MULTIPLE_USER_FOUND = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 121
@@ -34,7 +34,7 @@ export const MULTIPLE_USER_FOUND: Errs = Object.defineProperties({}, {
   }
 })
 
-export const USER_ALREADY_EXIST: Errs = Object.defineProperties({}, {
+export const USER_ALREADY_EXIST = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 122
@@ -45,7 +45,7 @@ export const USER_ALREADY_EXIST: Errs = Object.defineProperties({}, {
   }
 })
 
-export const USER_FLOW_VALIDATION_FAILED: Errs = Object.defineProperties({}, {
+export const USER_FLOW_VALIDATION_FAILED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 123
@@ -66,7 +66,7 @@ export const EMAIL_NOT_VERIFIED: Readonly<Errs> = {
   errCode: 125
 }
 
-export const MFA_REQUIRED: Errs = Object.defineProperties({}, {
+export const MFA_REQUIRED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 100
@@ -77,7 +77,7 @@ export const MFA_REQUIRED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const MFA_FAILED: Errs = Object.defineProperties({}, {
+export const MFA_FAILED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 101
@@ -88,7 +88,7 @@ export const MFA_FAILED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const CUSTOM_OTP_ERROR: Errs = Object.defineProperties({}, {
+export const CUSTOM_OTP_ERROR = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 102
@@ -99,7 +99,7 @@ export const CUSTOM_OTP_ERROR: Errs = Object.defineProperties({}, {
   }
 })
 
-export const FIREBASE_TOKEN_EXPIRED: Errs = Object.defineProperties({}, {
+export const FIREBASE_TOKEN_EXPIRED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 103
@@ -110,7 +110,7 @@ export const FIREBASE_TOKEN_EXPIRED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const API_NOT_IMPLEMENTED: Errs = Object.defineProperties({}, {
+export const API_NOT_IMPLEMENTED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 50
@@ -138,7 +138,7 @@ export const genContextParamValidationError: (validationMessage: string) => Errs
   })
 }
 
-export const MFA_REQURED: Errs = Object.defineProperties({}, {
+export const MFA_REQURED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 100
@@ -149,7 +149,7 @@ export const MFA_REQURED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const INVALID_TYPE: Errs = Object.defineProperties({}, {
+export const INVALID_TYPE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422017
@@ -160,7 +160,7 @@ export const INVALID_TYPE: Errs = Object.defineProperties({}, {
   }
 })
 
-export const INVALID_PARAMETER: Errs = Object.defineProperties({}, {
+export const INVALID_PARAMETER = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422000
@@ -171,7 +171,7 @@ export const INVALID_PARAMETER: Errs = Object.defineProperties({}, {
   }
 })
 
-export const MOBILE_VALIDATION: Errs = Object.defineProperties({}, {
+export const MOBILE_VALIDATION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422001
@@ -182,7 +182,7 @@ export const MOBILE_VALIDATION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const EMAIL_VALIDATION: Errs = Object.defineProperties({}, {
+export const EMAIL_VALIDATION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422002
@@ -193,7 +193,7 @@ export const EMAIL_VALIDATION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const USERNAME_VALIDATION: Errs = Object.defineProperties({}, {
+export const USERNAME_VALIDATION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422003
@@ -204,7 +204,7 @@ export const USERNAME_VALIDATION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const PASSWORD_VALIDATION: Errs = Object.defineProperties({}, {
+export const PASSWORD_VALIDATION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422004
@@ -215,7 +215,7 @@ export const PASSWORD_VALIDATION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const OTP_VALIDATION: Errs = Object.defineProperties({}, {
+export const OTP_VALIDATION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422006
@@ -226,7 +226,7 @@ export const OTP_VALIDATION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const IP_BLOCKED: Errs = Object.defineProperties({}, {
+export const IP_BLOCKED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 450000
@@ -237,7 +237,7 @@ export const IP_BLOCKED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const IP_BLOCKED_MULTIPLE_ATTEMPTS: Errs = Object.defineProperties({}, {
+export const IP_BLOCKED_MULTIPLE_ATTEMPTS = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 450001
@@ -248,7 +248,7 @@ export const IP_BLOCKED_MULTIPLE_ATTEMPTS: Errs = Object.defineProperties({}, {
   }
 })
 
-export const IP_BLOCKED_PERMANENTLY: Errs = Object.defineProperties({}, {
+export const IP_BLOCKED_PERMANENTLY = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 450002
@@ -259,7 +259,7 @@ export const IP_BLOCKED_PERMANENTLY: Errs = Object.defineProperties({}, {
   }
 })
 
-export const ACCOUNT_BLOCKED: Errs = Object.defineProperties({}, {
+export const ACCOUNT_BLOCKED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 423001
@@ -270,7 +270,7 @@ export const ACCOUNT_BLOCKED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const DATA_BASE_CONNECTION: Errs = Object.defineProperties({}, {
+export const DATA_BASE_CONNECTION = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 500001
@@ -281,7 +281,7 @@ export const DATA_BASE_CONNECTION: Errs = Object.defineProperties({}, {
   }
 })
 
-export const SERVER_ERROR: Errs = Object.defineProperties({}, {
+export const SERVER_ERROR = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 500000
@@ -292,7 +292,7 @@ export const SERVER_ERROR: Errs = Object.defineProperties({}, {
   }
 })
 
-export const UNAUTHORIZED_ACCESS: Errs = Object.defineProperties({}, {
+export const UNAUTHORIZED_ACCESS = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401000
@@ -303,7 +303,7 @@ export const UNAUTHORIZED_ACCESS: Errs = Object.defineProperties({}, {
   }
 })
 
-export const INVALID_CREDENTIALS: Errs = Object.defineProperties({}, {
+export const INVALID_CREDENTIALS = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401001
@@ -314,7 +314,7 @@ export const INVALID_CREDENTIALS: Errs = Object.defineProperties({}, {
   }
 })
 
-export const INVALID_TOKEN: Errs = Object.defineProperties({}, {
+export const INVALID_TOKEN = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401002
@@ -325,7 +325,7 @@ export const INVALID_TOKEN: Errs = Object.defineProperties({}, {
   }
 })
 
-export const TOKEN_EXPIRED: Errs = Object.defineProperties({}, {
+export const TOKEN_EXPIRED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401003
@@ -336,7 +336,7 @@ export const TOKEN_EXPIRED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const POKER_BREAK: Errs = Object.defineProperties({}, {
+export const POKER_BREAK = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401004
@@ -347,7 +347,7 @@ export const POKER_BREAK: Errs = Object.defineProperties({}, {
   }
 })
 
-export const TOKEN_NOT_ORIVIDED: Errs = Object.defineProperties({}, {
+export const TOKEN_NOT_ORIVIDED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401005
@@ -358,7 +358,7 @@ export const TOKEN_NOT_ORIVIDED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const LOGIN_OTHER_DEVICE: Errs = Object.defineProperties({}, {
+export const LOGIN_OTHER_DEVICE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401007
@@ -370,7 +370,7 @@ export const LOGIN_OTHER_DEVICE: Errs = Object.defineProperties({}, {
 })
 
 // Need confirm code
-export const PASSWORD_EXPIRED: Errs = Object.defineProperties({}, {
+export const PASSWORD_EXPIRED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422089
@@ -381,7 +381,7 @@ export const PASSWORD_EXPIRED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const INVALID_SIGNUP_CODE: Errs = Object.defineProperties({}, {
+export const INVALID_SIGNUP_CODE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422005
@@ -393,7 +393,7 @@ export const INVALID_SIGNUP_CODE: Errs = Object.defineProperties({}, {
 })
 
 // The maximum campaign usage is met already.
-export const PROMO_CODE_MAX_USE: Errs = Object.defineProperties({}, {
+export const PROMO_CODE_MAX_USE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422006
@@ -404,7 +404,7 @@ export const PROMO_CODE_MAX_USE: Errs = Object.defineProperties({}, {
   }
 })
 
-export const ACCOUNT_INACTIVE: Errs = Object.defineProperties({}, {
+export const ACCOUNT_INACTIVE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 423002
@@ -417,7 +417,7 @@ export const ACCOUNT_INACTIVE: Errs = Object.defineProperties({}, {
 
 // The code is not valid for you.
 
-export const USER_SPECIFIC_CODE: Errs = Object.defineProperties({}, {
+export const USER_SPECIFIC_CODE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422007
@@ -428,7 +428,7 @@ export const USER_SPECIFIC_CODE: Errs = Object.defineProperties({}, {
   }
 })
 
-export const MOBILE_ALREADY_VERIFIED: Errs = Object.defineProperties({}, {
+export const MOBILE_ALREADY_VERIFIED = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 600001
@@ -439,7 +439,7 @@ export const MOBILE_ALREADY_VERIFIED: Errs = Object.defineProperties({}, {
   }
 })
 
-export const REFER_FROM_SAME_DEVICE: Errs = Object.defineProperties({}, {
+export const REFER_FROM_SAME_DEVICE = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422125,
@@ -450,7 +450,7 @@ export const REFER_FROM_SAME_DEVICE: Errs = Object.defineProperties({}, {
   },
 })
 
-export const DEVICE_ALREADY_GOT_REFER_BENEFITS: Errs = Object.defineProperties({}, {
+export const DEVICE_ALREADY_GOT_REFER_BENEFITS = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 422126,
@@ -461,7 +461,7 @@ export const DEVICE_ALREADY_GOT_REFER_BENEFITS: Errs = Object.defineProperties({
   },
 })
 
-export const DEVICE_FINGER_PRINT_BLOCK: Errs = Object.defineProperties({}, {
+export const DEVICE_FINGER_PRINT_BLOCK = Object.defineProperties({}, {
   errCode: {
     writable: false,
     value: 401009,

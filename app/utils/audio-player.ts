@@ -86,11 +86,11 @@ class Sound {
   }
 
   async pause() {
-    return new Promise(resolve => this.adapters[0].pause(resolve))
+    return new Promise((resolve: FunctionType) => this.adapters[0].pause(resolve))
   }
 
   async getProgress() {
-    return new Promise(resolve => this.adapters[0].getCurrentTime(resolve))
+    return new Promise((resolve: FunctionType) => this.adapters[0].getCurrentTime(resolve))
   }
 
   getTotalDuration() {
@@ -112,9 +112,9 @@ class Sound {
   async stop(adapter? : RNSound) {
     try {
       if (adapter) {
-        return new Promise(resolve => adapter.stop(resolve))
+        return new Promise((resolve: FunctionType) => adapter.stop(resolve))
       } else {
-        return new Promise((resolve) => {
+        return new Promise((resolve: FunctionType) => {
           let stoppedCount = 0
           this.adapters.forEach((adapter, index) => adapter.stop(() => {
             this.playing[index] = false
