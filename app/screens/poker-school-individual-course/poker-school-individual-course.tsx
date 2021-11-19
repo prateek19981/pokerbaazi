@@ -36,16 +36,14 @@ const screenId = 'PokerSchoolIndividualCourse'
 export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCourseProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const courseId = route.params?.courseId
+  const { individualCourseDetail } = store.PokerSchoolStore.Courses
 
   const [isLoading, setIsLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
-  const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
-  const [refreshing, setRefreshing] = useState(false)
   const [totalNumLines, setTotalNumLines] = useState(undefined)
-  const { individualCourseDetail } = store.PokerSchoolStore.Courses
+  const [refreshing, setRefreshing] = useState(false)
 
   const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
 
@@ -56,10 +54,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       setIsLoading(false)
     })()
   }, [])
-
-  useEffect(() => {
-    setNumLines(textShown ? undefined : 3)
-  }, [textShown])
 
   const onTextLayout = (e) => {
     if (!totalNumLines) {
