@@ -5,7 +5,6 @@ import { useNavigation } from '@react-navigation/native'
 import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { Sentry } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
 
@@ -280,17 +279,11 @@ export const PlayerInfo = memo(
     }).current
 
     const show = useRef(() => {
-      if (!playerInfoModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-info, method: show, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
-      }
-      playerInfoModalRef.current && playerInfoModalRef.current.show()
+      playerInfoModalRef?.current && playerInfoModalRef.current.show()
     }).current
 
     const hide = useRef(() => {
-      if (!playerInfoModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-info, method: hide, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
-      }
-      playerInfoModalRef.current && playerInfoModalRef.current.hide()
+      playerInfoModalRef?.current && playerInfoModalRef.current.hide()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStatisticsData }))

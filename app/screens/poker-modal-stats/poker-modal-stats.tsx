@@ -6,7 +6,6 @@ import { convertNumberToCommasKLC, FlatList, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-stats.styles'
@@ -160,26 +159,15 @@ const PokerModalStatsComponent = memo(
       },
     ]
     const show = () => {
-      if (!gameStatsModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-stats, method: show, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
-      }
-      gameStatsModalRef.current && gameStatsModalRef.current.show()
+      gameStatsModalRef?.current && gameStatsModalRef.current.show()
     }
 
     const hide = () => {
-      if (!gameStatsModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-stats, method: hide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`)
-      }
-      gameStatsModalRef.current && gameStatsModalRef.current.hide()
+      gameStatsModalRef?.current && gameStatsModalRef.current.hide()
     }
 
     const onModalHide = useRef(() => {
-      if (!gameStatsModalRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-stats, method: onModalHide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`,
-        )
-      }
-      gameStatsModalRef.current && gameStatsModalRef.current.hide()
+      gameStatsModalRef?.current && gameStatsModalRef.current.hide()
       onHide()
     }).current
 
@@ -408,23 +396,13 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
-      if (!gameStatsModalRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-stats, method: parent show, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`,
-        )
-      }
-      gameStatsModalRef.current && gameStatsModalRef.current.show()
+      gameStatsModalRef?.current && gameStatsModalRef.current.show()
       await getData(gameState)
     }
   }
 
   const hide = () => {
-    if (!gameStatsModalRef?.current) {
-      Sentry.log(
-        `Screen: poker-modal-stats, method: parent hide, ref: gameStatsModalRef, refValue: ${gameStatsModalRef}`,
-      )
-    }
-    gameStatsModalRef.current && gameStatsModalRef.current.hide()
+    gameStatsModalRef?.current && gameStatsModalRef.current.hide()
     loaderHide()
   }
 

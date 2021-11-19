@@ -7,7 +7,6 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './table-top-up.styles'
 import { useGameState } from '../../../poker-table-main/poker-table-main-state'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Sentry } from '@services'
 
 interface TableTopUpProps {
   topUpRef: MutableRefObject<{ show: (arg) => void }>
@@ -24,10 +23,7 @@ export const TableTopUp: React.FunctionComponent<TableTopUpProps> = observer((pr
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     const gameState = useGameState(table?.roomId)
-    if (!topUpRef?.current) {
-      Sentry.log(`Screen: table-top-up, method: handleOpenTopUp, ref: topUpRef, refValue: ${topUpRef}`)
-    }
-    topUpRef.current && topUpRef.current.show(gameState)
+    topUpRef?.current && topUpRef.current.show(gameState)
   }, [])
 
   const showTopUpButton = !gameState.state?.isTourney && table?.userSeated

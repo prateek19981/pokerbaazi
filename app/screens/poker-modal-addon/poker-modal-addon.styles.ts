@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 100,
   } as ViewStyle,
 
-  Nodge: {
+  Bar: {
     alignSelf: 'center',
     backgroundColor: colors.palette.white,
     borderRadius: 5,

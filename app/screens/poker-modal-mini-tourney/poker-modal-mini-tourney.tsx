@@ -1,21 +1,23 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
 import { Alert, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
 import { GenericErrorLottie, SwipeModal } from '@components'
-import { styles } from './poker-modal-mini-tourney.styles'
+import { useStores } from '@models'
+import { translate } from '@translate'
+import { AppHaptics, images } from '@utils'
+
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { CustomisedTabBar } from './components/tab/tab'
 import { RankingList } from './components/ranking-list/ranking-list'
 import { PrizeList } from './components/prize-list/prize-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
-import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
 import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../poker-table-main/poker-table-main-state.props'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { translate } from '@translate'
-import { AppHaptics, images } from '@utils'
-import { Sentry } from '@services'
+
+import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
+import { styles } from './poker-modal-mini-tourney.styles'
 
 const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
   const { data, stakeDetails, onTablePress, onHide, renderContent, loaderContainerRef, loaderRef, setModalOpen, error } = props
@@ -40,17 +42,11 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   }
 
   const show = () => {
-    if (!pokerMiniTourneyModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-mini-tourney, method: show, ref: pokerMiniTourneyModalRef, refValue: ${pokerMiniTourneyModalRef}`)
-    }
-    pokerMiniTourneyModalRef.current && pokerMiniTourneyModalRef.current.show()
+    pokerMiniTourneyModalRef?.current && pokerMiniTourneyModalRef.current.show()
   }
 
   const hide = () => {
-    if (!pokerMiniTourneyModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-mini-tourney, method: hide, ref: pokerMiniTourneyModalRef, refValue: ${pokerMiniTourneyModalRef}`)
-    }
-    pokerMiniTourneyModalRef.current && pokerMiniTourneyModalRef.current.hide()
+    pokerMiniTourneyModalRef?.current && pokerMiniTourneyModalRef.current.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -171,19 +167,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const onTablePress = useCallback(async item => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     if (isOpenTable) {
-      if (!miniTourneyRef?.current) {
-        Sentry.log(`Screen: poker-modal-mini-tourney, method: onTablePress-1, ref: miniTourneyRef, refValue: ${miniTourneyRef}`)
-      }
-      miniTourneyRef.current && miniTourneyRef.current.hide()
+      miniTourneyRef?.current && miniTourneyRef.current.hide()
     } else {
       const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthStore.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
-            if (!miniTourneyRef?.current) {
-              Sentry.log(`Screen: poker-modal-mini-tourney, method: onTablePress-2, ref: miniTourneyRef, refValue: ${miniTourneyRef}`)
-            }
-            miniTourneyRef.current && miniTourneyRef.current.hide()
+            miniTourneyRef?.current && miniTourneyRef.current.hide()
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
           } else {
             Alert.alert(
@@ -228,19 +218,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
-      if (!miniTourneyRef?.current) {
-        Sentry.log(`Screen: poker-modal-mini-tourney, method: parent show, ref: miniTourneyRef, refValue: ${miniTourneyRef}`)
-      }
-      miniTourneyRef.current && miniTourneyRef.current.show()
+      miniTourneyRef?.current && miniTourneyRef.current.show()
       await getData(gameState)
     }
   }
 
   const hide = () => {
-    if (!miniTourneyRef?.current) {
-      Sentry.log(`Screen: poker-modal-mini-tourney, method: parent hide, ref: miniTourneyRef, refValue: ${miniTourneyRef}`)
-    }
-    miniTourneyRef.current && miniTourneyRef.current.hide()
+    miniTourneyRef?.current && miniTourneyRef.current.hide()
     loaderHide()
   }
 

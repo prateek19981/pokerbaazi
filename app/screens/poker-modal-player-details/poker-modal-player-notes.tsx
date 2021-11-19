@@ -3,7 +3,6 @@ import { KeyboardAvoidingView, StatusBar, Text, TextInput, TouchableOpacity, Vie
 
 import { CardView, SwipeModal } from '@components'
 import { colors } from '@theme'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { styles } from './poker-modal-player-details.styles'
@@ -31,18 +30,12 @@ export const NotesInput = memo(
 
     const show = useRef(() => {
       StatusBar.setHidden(false)
-      if (!notesInputModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-notes, method: show, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
-      }
-      notesInputModalRef.current && notesInputModalRef.current.show()
+      notesInputModalRef?.current && notesInputModalRef.current.show()
     }).current
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      if (!notesInputModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-notes, method: hide, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
-      }
-      notesInputModalRef.current && notesInputModalRef.current.hide()
+      notesInputModalRef?.current && notesInputModalRef.current.hide()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setUserName }))

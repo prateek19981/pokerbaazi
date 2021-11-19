@@ -1,11 +1,11 @@
-import React, { FunctionComponent, useRef } from 'react'
+import React, { ForwardedRef, forwardRef, useRef } from 'react'
 import { GestureResponderEvent, TouchableOpacity } from 'react-native'
 
 import { config } from '@config'
 
 import { CustomTouchableOpacityProps } from './custom-touchable-opacity.props'
 
-export const CustomTouchableOpacity: FunctionComponent<CustomTouchableOpacityProps> = (props) => {
+export const CustomTouchableOpacity = forwardRef((props:CustomTouchableOpacityProps, ref:ForwardedRef<TouchableOpacity>) => {
 
   const {
     onPress,
@@ -24,5 +24,5 @@ export const CustomTouchableOpacity: FunctionComponent<CustomTouchableOpacityPro
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
-  return (<TouchableOpacity activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} {...rest}/>)
-}
+  return (<TouchableOpacity ref={ref} activeOpacity={activeOpacity} onPress={onPress && onPressDebounce} {...rest}/>)
+})

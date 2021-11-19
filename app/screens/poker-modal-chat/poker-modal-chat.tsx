@@ -10,7 +10,6 @@ import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, trackCusto
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
 
@@ -381,34 +380,19 @@ const PokerModalChatComponent = memo(
 
     const closeActionSheet = () => {
       actionModalRef.current = false
-      if (!actionSheetRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-chat, method: closeActionSheet, ref: actionSheetRef, refValue: ${actionSheetRef}`,
-        )
-      }
-      actionSheetRef.current && actionSheetRef.current.hide()
+      actionSheetRef?.current && actionSheetRef.current.hide()
     }
 
     const openedActionSheet = async () => {
       actionModalRef.current = true
-      if (!actionSheetRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-chat, method: openedActionSheet, ref: actionSheetRef, refValue: ${actionSheetRef}`,
-        )
-      }
-      actionSheetRef.current && actionSheetRef.current.show()
+      actionSheetRef?.current && actionSheetRef.current.show()
       Keyboard.dismiss()
       trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`)
     }
 
     const closeOptionSheet = () => {
       optionModalRef.current = false
-      if (!optionSheetRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-chat, method: closeOptionSheet, ref: optionSheetRef, refValue: ${optionSheetRef}`,
-        )
-      }
-      optionSheetRef.current && optionSheetRef.current.hide()
+      optionSheetRef?.current && optionSheetRef.current.hide()
     }
 
     const onPressChatOption = (key, index) => {
@@ -419,30 +403,19 @@ const PokerModalChatComponent = memo(
 
     const openOptionSheet = () => {
       optionModalRef.current = true
-      if (!optionSheetRef?.current) {
-        Sentry.log(
-          `Screen: poker-modal-chat, method: openOptionSheet, ref: optionSheetRef, refValue: ${optionSheetRef}`,
-        )
-      }
-      optionSheetRef.current && optionSheetRef.current.show()
+      optionSheetRef?.current && optionSheetRef.current.show()
       Keyboard.dismiss()
     }
 
     const openUserSheet = () => {
       usersModalRef.current = true
-      if (!userSheetRef?.current) {
-        Sentry.log(`Screen: poker-modal-chat, method: openUserSheet, ref: userSheetRef, refValue: ${userSheetRef}`)
-      }
-      userSheetRef.current && userSheetRef.current.show()
+      userSheetRef?.current && userSheetRef.current.show()
       Keyboard.dismiss()
     }
 
     const closeUserSheet = () => {
       usersModalRef.current = false
-      if (!userSheetRef?.current) {
-        Sentry.log(`Screen: poker-modal-chat, method: closeUserSheet, ref: userSheetRef, refValue: ${userSheetRef}`)
-      }
-      userSheetRef.current && userSheetRef.current.hide()
+      userSheetRef?.current && userSheetRef.current.hide()
     }
 
     // TODO : Refactor function related to action, options and users list
@@ -520,10 +493,7 @@ const PokerModalChatComponent = memo(
     }
 
     const hide = useRef(() => {
-      if (!gameModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-chat, method: hide, ref: gameModalRef, refValue: ${gameModalRef}`)
-      }
-      gameModalRef.current && gameModalRef.current.hide()
+      gameModalRef?.current && gameModalRef.current.hide()
       StatusBar.setHidden(true)
     }).current
 
@@ -542,10 +512,7 @@ const PokerModalChatComponent = memo(
     const show = useRef((gameState) => {
       const { isChatBlocked } = gameState?.state || {}
       StatusBar.setHidden(false)
-      if (!gameModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-chat, method: show, ref: gameModalRef, refValue: ${gameModalRef}`)
-      }
-      gameModalRef.current && gameModalRef.current.show()
+      gameModalRef?.current && gameModalRef.current.show()
       showChatBlock(isChatBlocked)
     }).current
 
@@ -1193,18 +1160,12 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }).current
 
   const show = gameState => {
-    if (!chatModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-chat, method: parent show, ref: chatModalRef, refValue: ${chatModalRef}`)
-    }
-    chatModalRef.current && chatModalRef.current.show(gameState)
+    chatModalRef?.current && chatModalRef.current.show(gameState)
     addMessage(gameState)
   }
 
   const hide = () => {
-    if (!chatModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-chat, method: parent hide, ref: chatModalRef, refValue: ${chatModalRef}`)
-    }
-    chatModalRef.current && chatModalRef.current.hide()
+    chatModalRef?.current && chatModalRef.current.hide()
   }
 
   const onSendPress = useRef(async msg => {

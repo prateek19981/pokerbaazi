@@ -2,6 +2,8 @@ package com.baazigames.newpoker.utils;
 
 import android.content.Context;
 
+import androidx.annotation.NonNull;
+
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.Promise;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -14,7 +16,7 @@ import java.util.Date;
 
 public class UtilsModule extends ReactContextBaseJavaModule {
 
-  private Context appContext;
+  private final Context appContext;
   UtilsModule(ReactApplicationContext context) {
     super(context);
     appContext = context;
@@ -81,6 +83,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     }
   }
 
+  @NonNull
   @Override
   public String getName() {
     return "AndroidUtils";

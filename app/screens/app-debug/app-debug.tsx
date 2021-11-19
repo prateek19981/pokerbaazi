@@ -7,7 +7,6 @@ import { CardView, StatusBar, CustomImage } from '@components'
 import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
-import { Sentry } from '@services'
 
 import { AppDebugProps } from './app-debug.props'
 import { styles } from './app-debug.styles'
@@ -55,7 +54,6 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
       const keys = await Storage.getAllKeys()
       await Storage.multiRemove(keys)
     } catch (err) {
-      Sentry.log(`Error while clearing async-storage: ${err}`)
       console.error('Error while clearing async-storage: ', err)
     }
   }, [])

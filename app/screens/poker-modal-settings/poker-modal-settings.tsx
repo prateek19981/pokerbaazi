@@ -4,7 +4,6 @@ import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { RangeSlider, SwipeModal, Switch } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Sentry } from '@services'
 import { GameVariants, SnackbarStatus } from '@constants'
 import { config } from '@config'
 
@@ -217,24 +216,15 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const onModalHide = useRef(async () => {
     await saveModalSettings()
-    if (!settingsRef?.current) {
-      Sentry.log(`Screen: poker-modal-settings, method: onModalHide, ref: settingsRef, refValue: ${settingsRef}`)
-    }
-    settingsRef.current && settingsRef.current.hide()
+    settingsRef?.current && settingsRef.current.hide()
   }).current
 
   const show = () => {
-    if (!settingsRef?.current) {
-      Sentry.log(`Screen: poker-modal-settings, method: show, ref: settingsRef, refValue: ${settingsRef}`)
-    }
-    settingsRef.current && settingsRef.current.show()
+    settingsRef?.current && settingsRef.current.show()
   }
 
   const hide = () => {
-    if (!settingsRef?.current) {
-      Sentry.log(`Screen: poker-modal-settings, method: hide, ref: settingsRef, refValue: ${settingsRef}`)
-    }
-    settingsRef.current && settingsRef.current.hide()
+    settingsRef?.current && settingsRef.current.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -256,7 +246,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
-          <View style={styles.Nodge} />
+          <View style={styles.Bar} />
           <Text style={styles.HeaderText}>Table Settings</Text>
         </View>
         <View style={styles.ContentContainer}>

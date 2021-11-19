@@ -5,7 +5,6 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Sentry } from '@services'
 import { CustomImage, CustomImageBackground } from '@components'
 import { Device, trackCustomEventFB } from '@utils'
 import { translate } from '@translate'
@@ -49,9 +48,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   useFocusEffect(useCallback(() => {
-    if (!table) {
-      Sentry.log(`Screen: poker-table-view, method: useFocusEffect, table value: ${table}`)
-    }
     store.PokerTables.setActiveTable(table)
   }, []))
 
@@ -299,9 +295,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
     } else {
       if (gameState.state?.userSeated) {
-        if (!blocks?.handStrengthMeter?.current) {
-          Sentry.log(`Screen: poker-table-view, method: useEffect, ref: blocks.handStrengthMeter.current, refValue: ${blocks}`)
-        }
         blocks?.handStrengthMeter?.current && blocks.handStrengthMeter.current.show()
       }
     }
@@ -313,8 +306,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       source={tableBackgrounds['classic']}
       style={styles.Container}
     >
-      {!gameState.state?.isTourney ?
-        <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
+      {!gameState.state?.isTourney
+        ? <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
       <View style={styles.TableContainer}>
         <CustomImage
           ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}

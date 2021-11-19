@@ -1,5 +1,7 @@
 package com.baazigames.newpoker.config;
 
+import androidx.annotation.NonNull;
+
 import com.baazigames.newpoker.BuildConfig;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -8,13 +10,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class BuildConfigModule extends ReactContextBaseJavaModule {
-  private static ReactApplicationContext reactContext;
 
   BuildConfigModule(ReactApplicationContext context) {
     super(context);
-    reactContext = context;
   }
 
+  @NonNull
   @Override
   public String getName() {
     return "BuildConfig";

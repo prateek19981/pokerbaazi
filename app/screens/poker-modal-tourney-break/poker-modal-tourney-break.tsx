@@ -3,7 +3,6 @@ import { TextInput, View } from 'react-native'
 
 import { SwipeModal, Timer } from '@components'
 import { colors, Icon } from '@theme'
-import { Sentry } from '@services'
 
 import { styles } from './poker-modal-tourney-break.styles'
 
@@ -20,10 +19,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   const hide = () => {
     modalContainerRef.current.setNativeProps({ display: 'none' })
 
-    if (!breakModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-tourney-break, method: hide, ref: breakModalRef, refValue: ${breakModalRef}`)
-    }
-    breakModalRef.current && breakModalRef.current.hide()
+    breakModalRef?.current && breakModalRef.current.hide()
   }
 
   const setTimer = useRef((time) => {
@@ -42,10 +38,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
     modalContainerRef.current.setNativeProps({ display: 'flex' })
     setData(data)
 
-    if (!breakModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-tourney-break, method: show, ref: breakModalRef, refValue: ${breakModalRef}`)
-    }
-    breakModalRef.current && breakModalRef.current.show()
+    breakModalRef?.current && breakModalRef.current.show()
   }
 
   useImperativeHandle(ref, () => ({ show, hide, setTimer }))

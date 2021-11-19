@@ -7,7 +7,6 @@ import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
@@ -59,10 +58,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   const hide = () => {
     resetTimer()
-    if (!reBuyRef?.current) {
-      Sentry.log(`Screen: poker-modal-rebuy, method: hide, ref: reBuyRef, refValue: ${reBuyRef}`)
-    }
-    reBuyRef.current && reBuyRef.current.hide()
+    reBuyRef?.current && reBuyRef.current.hide()
   }
 
   const cancelRebuy = async () => {
@@ -107,10 +103,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
   const show = (data) => {
     if (data.isReBuyAllowed) {
       setData(data)
-      if (!reBuyRef?.current) {
-        Sentry.log(`Screen: poker-modal-rebuy, method: parent show, ref: reBuyRef, refValue: ${reBuyRef}`)
-      }
-      reBuyRef.current && reBuyRef.current.show()
+      reBuyRef?.current && reBuyRef.current.show()
     } else {
       hide()
       store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.REQUESTED, error: `${data.message}` }, { translate: false })
@@ -155,7 +148,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
       <View ref={mainContentRef} style={styles.Container}>
 
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Bar} />
           <Text style={styles.Title}>Re-buy</Text>
         </View>
 

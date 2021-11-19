@@ -8,7 +8,6 @@ import { AppHaptics, AppKeepAwake } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 import { GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
@@ -45,24 +44,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (gameState.state?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
-
-    if (!sharedComponents?.componentsRef?.menu?.current) {
-      Sentry.log(`Screen: poker-table-main, method: handleOpenMenu, ref: sharedComponents, refValue: ${sharedComponents}`)
-    }
     sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
   }, [])
 
   const handleOpenStat = useCallback(() => {
     const gameState = useGameState(store.PokerTables.activeTable?.roomId)
     if (gameState.state?.isTourney) {
-      if (!sharedComponents?.componentsRef?.miniTourney?.current) {
-        Sentry.log(`Screen: poker-table-main, method: if handleOpenStat, ref: sharedComponents, refValue: ${sharedComponents}`)
-      }
       sharedComponents?.componentsRef?.miniTourney?.current && sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
-      if (!sharedComponents?.componentsRef?.stats?.current) {
-        Sentry.log(`Screen: poker-table-main, method: else handleOpenStat, ref: sharedComponents, refValue: ${sharedComponents}`)
-      }
       sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }
   }, [store.PokerTables.activeTable])
@@ -107,13 +96,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else {
           if (blockerRef?.current) {
             await blockerRef.current.show(200, 'Joining a table...', 'cash')
-          } else {
-            Sentry.log(`Screen: poker-modal-menu, method: handleJoinTable, ref: blockerRef, refValue: ${blockerRef}`)
           }
           store.PokerTables.setJoinSimilarInProgress(false)
-          if (!table) {
-            Sentry.log(`Screen: poker-table-main, method: handleJoinTable, table value: ${table}`)
-          }
           store.PokerTables.setActiveTable(table)
           navigation.navigate(table.id, { disableAnimation: true })
         }
@@ -141,9 +125,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
-          if (!tables[tables.length - 1]) {
-            Sentry.log(`Screen: poker-table-view, method: useFocusEffect, table value: ${tables[tables.length - 1]} |||| ${tables}`)
-          }
           store.PokerTables.setActiveTable(tables[tables.length - 1])
           const activeTable = store.PokerTables.activeTable
           if (activeTable) requestAnimationFrame(() => { navigation.navigate(activeTable.id, { disableAnimation: true }) })
@@ -250,10 +231,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
-        if (!blockerRef?.current) {
-          Sentry.log(`Screen: poker-table-main, method: blocksReady useFocusEffect, ref: blockerRef, refValue: ${blockerRef}`)
-        }
-        blockerRef.current && blockerRef.current.hide(200)
+        blockerRef?.current && blockerRef.current.hide(200)
       }
     }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
   )

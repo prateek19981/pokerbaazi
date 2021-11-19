@@ -4,7 +4,6 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
-import { Sentry } from '@services'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
@@ -93,10 +92,10 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const selectedCardIndex = useRef(-1)
   const selectedCardBackIndex = useRef(-1)
 
-  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef>, themelist, themeIndex: number) => {
+  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef>, themeList, themeIndex: number) => {
     if (!ref.current) return
 
-    ref.current.setNativeProps({ source: tabPreviews[themelist[themeIndex].key] })
+    ref.current.setNativeProps({ source: tabPreviews[themeList[themeIndex].key] })
 
   }).current
 
@@ -173,10 +172,8 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       cardsItemsList[selectedCardIndex.current].key,
       cardBackItemsList[selectedCardBackIndex.current].key
     )
-    if (!themeModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-theme, method: applyTheme, ref: themeModalRef, refValue: ${themeModalRef}`)
-    }
-    themeModalRef.current && themeModalRef.current.hide()
+
+    themeModalRef?.current && themeModalRef.current.hide()
   }
 
   const resetThemes = () => {
@@ -356,17 +353,11 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const show = (configData) => {
     themeConfig.current = { ...themeConfig.current, ...configData }
     updateConfig()
-    if (!themeModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-theme, method: show, ref: themeModalRef, refValue: ${themeModalRef}`)
-    }
-    themeModalRef.current && themeModalRef.current.show()
+    themeModalRef?.current && themeModalRef.current.show()
   }
 
   const hide = () => {
-    if (!themeModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-theme, method: hide, ref: themeModalRef, refValue: ${themeModalRef}`)
-    }
-    themeModalRef.current && themeModalRef.current.hide()
+    themeModalRef?.current && themeModalRef.current.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
