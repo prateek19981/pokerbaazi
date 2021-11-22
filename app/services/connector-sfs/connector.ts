@@ -133,6 +133,11 @@ export class RoomHandler extends SfSBaseConnector {
   protected roomProperties: any
   protected gameHandId: number
 
+  constructor() {
+    super()
+    this.userList = []
+  }
+
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
@@ -198,7 +203,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
       [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
       [CONSTANTS.TABLE_RESET]: resetTableData,
-      [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit
+      [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
     }
   }
 
@@ -224,13 +229,12 @@ export class RoomHandler extends SfSBaseConnector {
     this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
-  setGameHandId(evtParams:any) {
+  setGameHandId(evtParams: any) {
     const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')._value)
     const gameHandId = activeGameInfo.gameId
     if (gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
       this.gameHandId = gameHandId
     }
-
   }
 
   handleExtensionResponse(evtParams: any) {
@@ -266,12 +270,10 @@ export class RoomHandler extends SfSBaseConnector {
 
   gameCheckAction() {
     this.gamePlayerAction(3, 0)
-
   }
 
   gameFoldAction() {
     this.gamePlayerAction(7, 0)
-
   }
 
   gameRaiseAction(raiseAmount) {

@@ -13,8 +13,10 @@ async function processResetData(this:RoomHandler, params) {
 
   // Data event
   this.fireDataEvent('table-reset', result)
+  // Resetting user list
+  this.setUserList([])
 
-  // Aniamtion events
+  // Animation events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
