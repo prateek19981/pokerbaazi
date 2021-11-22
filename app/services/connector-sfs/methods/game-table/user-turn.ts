@@ -1,9 +1,8 @@
 import { RoomHandler } from '../../connector'
 import { ACTION_ID } from '../../constants'
-import { USER_TURN_REQUEST } from "../sfs-connector-methods"
+import { USER_TURN_REQUEST } from '../sfs-connector-methods'
 
 function getTimerName(this: RoomHandler, response: any) {
-
   if (response.timerName === 'extraTimer') {
     return 'extraTime'
   } else if (response.timerName === 'disconnectionTimer') {
@@ -23,13 +22,12 @@ function getStatusName(this: RoomHandler, response: any) {
   }
 }
 
-function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.username === response.whoseTurn)
+function getCurrentUserSeatId(this: RoomHandler, response: any) {
+  const user = this.userList.find((_user) => _user.username === response.whoseTurn)
   return user.seatId
 }
 
 function getTurnInfo(this: RoomHandler, response: any) {
-
   if (response.userTurnOptions) {
     const result = {
       callAmount: null,
@@ -41,10 +39,10 @@ function getTurnInfo(this: RoomHandler, response: any) {
 
     const actionList = response.userTurnOptions
     result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
-    result.fold = actionList[ACTION_ID["Fold"]] === null
-    result.check = actionList[ACTION_ID["Check"]] === null
+    result.fold = actionList[ACTION_ID['Fold']] === null
+    result.check = actionList[ACTION_ID['Check']] === null
 
-    if (actionList[ACTION_ID["Raise"]]) {
+    if (actionList[ACTION_ID['Raise']]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
       let min, max
       if (raiseAmount.length === 1) {
@@ -85,7 +83,7 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
 
   result.gameHandId = this.parseInt(response.handId)
   result.timestamp = response.timestamp
-  console.log(result, 'spinnerinfo')
+
   return result
 }
 
@@ -100,7 +98,7 @@ function getUserStatusInfo(this: RoomHandler, response: any) {
   result.seatId = this.parseInt(seatId) // to be changed
   result.status = getStatusName.call(this, response)
   result.timestamp = response.timestamp
-  console.log(result, 'statusInfo')
+
   return result
 }
 
@@ -117,23 +115,21 @@ async function processUserTurn(this: RoomHandler, response: any) {
 
     gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTimer'
 
-    if (this.parseBool(response.userTurnOptions)) {
-      gameState.turnSeatId = this.parseInt(seatId)
-      gameState.timestamp = null
-      // Data event
-      this.fireDataEvent('table-user-turn-remaining-time', gameState)
+    gameState.turnSeatId = this.parseInt(seatId)
+    gameState.timestamp = null
+    // Data event
+    this.fireDataEvent('table-user-turn-remaining-time', gameState)
 
-      // Show/Hide user actions
-      if (userTurnOptions) {
-        userTurnOptions.userStatus = userStatus.status
-        this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-        this.fireAnimationEvent('table-player-action-show', userTurnOptions)
-        this.fireAnimationEvent('table-player-tab-timer-show', hideState)
-      } else {
-        this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-        this.fireAnimationEvent('table-player-action-hide', hideState)
-        this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
-      }
+    // Show/Hide user actions
+    if (userTurnOptions) {
+      userTurnOptions.userStatus = userStatus.status
+      this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+      this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+      this.fireAnimationEvent('table-player-tab-timer-show', hideState)
+    } else {
+      this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+      this.fireAnimationEvent('table-player-action-hide', hideState)
+      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
     }
     // Animation events
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
@@ -147,8 +143,10 @@ async function processUserTurn(this: RoomHandler, response: any) {
 }
 
 export default {
-  responseHandlers: [{
-    triggerAction: USER_TURN_REQUEST,
-    processMethod: processUserTurn
-  }]
+  responseHandlers: [
+    {
+      triggerAction: USER_TURN_REQUEST,
+      processMethod: processUserTurn,
+    },
+  ],
 }
