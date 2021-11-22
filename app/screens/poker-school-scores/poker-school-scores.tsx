@@ -9,7 +9,6 @@ import {
   ScreenHeader,
   PokerSchoolBottomListModal,
   PokerSchoolBottomTile,
-  PokerSchoolPromotionalCard,
   CustomSafeAreaView,
 } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
@@ -194,6 +193,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler} /> : null} */}
     </ScrollView>
     <PokerSchoolBottomListModal
+      style={styles.modalHeight}
       list={activeList}
       visible={isVisible}
       onHideModal={onHideModalHandler}

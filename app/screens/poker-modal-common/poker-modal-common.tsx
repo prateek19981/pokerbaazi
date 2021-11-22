@@ -3,8 +3,6 @@ import { Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { SwipeModal } from '@components'
-import { useStores } from '@models'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
@@ -26,21 +24,16 @@ enum MESSAGE_ID {
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
 
-  const store = useStores()
   const navigation = useNavigation()
   const [buttons, setButtons] = useState([])
 
-  const commmonModalRef = useRef(null)
+  const commonModalRef = useRef(null)
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
-  const { personalInformation } = store.UserStore
 
   const hide = useRef(() => {
-    if (!commmonModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-common, method: hide, ref: commmonModalRef, refValue: ${commmonModalRef}`)
-    }
-    commmonModalRef.current && commmonModalRef.current.hide()
+    commonModalRef?.current && commonModalRef.current.hide()
     messageId.current = null
   }).current
 
@@ -76,10 +69,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const show = useRef((data) => {
-    if (!commmonModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-common, method: show, ref: commmonModalRef, refValue: ${commmonModalRef}`)
-    }
-    commmonModalRef.current && commmonModalRef.current.show()
+    commonModalRef?.current && commonModalRef.current.show()
     setData(data)
   }).current
 
@@ -87,7 +77,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   return (
     <SwipeModal
-      ref={commmonModalRef}
+      ref={commonModalRef}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
       onModalHide={hide}

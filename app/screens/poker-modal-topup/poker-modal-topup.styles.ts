@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   },
-  Nodge: {
+  Bar: {
     alignSelf: 'center',
     backgroundColor: colors.palette.white,
     borderRadius: 5,

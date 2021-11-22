@@ -5,7 +5,6 @@ import { CustomImageBackground, SwipeModal } from '@components'
 import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Sentry } from '@services'
 import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
@@ -88,21 +87,15 @@ export const PokerModalWinner = memo(
     }
 
     const show = useRef(data => {
-      if (!bountyModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-bounty, method: show, ref: bountyModalRef, refValue: ${bountyModalRef}`)
-      }
-      bountyModalRef.current && bountyModalRef.current.show()
+      bountyModalRef?.current && bountyModalRef.current.show()
       setData(data)
     }).current
 
     const hide = useRef(() => {
-      if (!bountyModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-bounty, method: hide, ref: bountyModalRef, refValue: ${bountyModalRef}`)
-      }
-      bountyModalRef.current && bountyModalRef.current.hide()
-      winnerContainerRef.current.setNativeProps({ display: 'none' })
-      bountyContainerRef.current.setNativeProps({ display: 'none' })
-      ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
+      bountyModalRef?.current && bountyModalRef.current.hide()
+      winnerContainerRef?.current.setNativeProps({ display: 'none' })
+      bountyContainerRef?.current.setNativeProps({ display: 'none' })
+      ticketDetailsContainerRef?.current.setNativeProps({ display: 'none' })
     }).current
 
     const setTournamentName = useRef(name => {

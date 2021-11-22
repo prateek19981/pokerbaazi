@@ -1,5 +1,19 @@
 [
   {
+    "time": "2021-11-22T07:28:45.288Z",
+    "version": "2.1.18+release.soft.force",
+    "changes": [
+      "General bug fixes and performance improvements"
+    ]
+  },
+  {
+    "time": "2021-11-22T02:39:02.521Z",
+    "version": "2.1.17+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-11-16T11:07:35.921Z",
     "version": "2.1.16+release.soft.force",
     "changes": [

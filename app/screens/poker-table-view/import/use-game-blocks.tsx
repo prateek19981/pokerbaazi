@@ -2,7 +2,6 @@ import React, { useCallback, useRef, useMemo, useEffect } from 'react'
 import { Animated, StyleSheet, ViewStyle } from 'react-native'
 
 import { config } from '@config'
-import { Sentry } from '@services'
 
 import {
   BlockChatBubble,
@@ -135,15 +134,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
     const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.state.isTourney) {
-        if (!modals?.buyIn?.current) {
-          Sentry.log(`Screen: poker-table-main, method: onPlayerImagePress, ref: modals.buyIn.current, refValue: ${modals}`)
-        }
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
       }
     } else {
-      if (!sharedComponents?.playerDetails?.current) {
-        Sentry.log(`Screen: poker-table-main, method: onPlayerImagePress, ref: sharedComponents.playerDetails.current, refValue: ${sharedComponents}`)
-      }
       sharedComponents?.playerDetails?.current && sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)
     }
   }, [table])

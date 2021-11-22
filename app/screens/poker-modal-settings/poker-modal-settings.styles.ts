@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.SETTING
   },
 
-  Nodge: {
+  Bar: {
     alignSelf: 'center',
     backgroundColor: colors.palette.white,
     borderRadius: 5,

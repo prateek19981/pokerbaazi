@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -192,4 +193,8 @@ export const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 29
   } as ViewStyle,
+
+  modalHeight: {
+    height: Device.screenHeight * 0.1
+  }
 })

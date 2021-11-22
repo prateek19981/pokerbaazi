@@ -27,7 +27,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     } catch (err) {
       Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
-      console.error('Cannot play sound: ', sound, err)
     }
   }, [table])
 
@@ -38,7 +37,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     } catch (err) {
       Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
-      console.error('Cannot vibrate: ', err)
     }
   }, [table])
 

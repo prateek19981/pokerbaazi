@@ -103,6 +103,7 @@ export const styles = StyleSheet.create({
     marginLeft: 22,
     marginTop: 16,
     marginBottom: 16,
+    display: 'flex',
   } as ViewStyle,
 
   RightRowContainer: {

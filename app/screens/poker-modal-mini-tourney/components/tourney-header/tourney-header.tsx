@@ -31,7 +31,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     paidPlayers = '-',
     playersEliminated,
     bountyCollected,
-    isTournyOnBreak,
+    isTourneyOnBreak,
   } = props.tourneyDetails || { }
 
   const store = useStores()
@@ -124,7 +124,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
                       {lateRegValue}
                     </Text>
                   ) : null }
-                  {isTournyOnBreak ? (
+                  {isTourneyOnBreak ? (
                     <Text style={[styles.Contents, styles.touneyBreakText, styles.FS11]}>
                       Tournament is on break
                     </Text>)

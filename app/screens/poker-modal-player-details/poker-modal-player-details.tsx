@@ -5,7 +5,6 @@ import { convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 import { config } from '@config'
 
@@ -124,14 +123,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const editPlayerNotes = useRef(() => {
     if (!editNotesEnabled.current) {
-      if (!notesInputModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-details, method: editPlayerNotes, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
-      }
-      if (!playerInfoModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-details, method: editPlayerNotes, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
-      }
-      notesInputModalRef.current && notesInputModalRef.current.show()
-      playerInfoModalRef.current && playerInfoModalRef.current.hide()
+      notesInputModalRef?.current && notesInputModalRef.current.show()
+      playerInfoModalRef?.current && playerInfoModalRef.current.hide()
       editNotesEnabled.current = true
     }
   }).current
@@ -139,28 +132,16 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const showPlayerInfo = useRef(() => {
     setPlayerNote(initialPlayerNote.current)
     if (editNotesEnabled.current) {
-      if (!notesInputModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-details, method: showPlayerInfo, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
-      }
-      if (!playerInfoModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-player-details, method: showPlayerInfo, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
-      }
-      playerInfoModalRef.current && playerInfoModalRef.current.show()
-      notesInputModalRef.current && notesInputModalRef.current.hide()
+      playerInfoModalRef?.current && playerInfoModalRef.current.show()
+      notesInputModalRef?.current && notesInputModalRef.current.hide()
       editNotesEnabled.current = false
     }
   }).current
 
   const hide = useRef(() => {
     editNotesEnabled.current = true
-    if (!notesInputModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-player-details, method: hide, ref: notesInputModalRef, refValue: ${notesInputModalRef}`)
-    }
-    if (!playerInfoModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-player-details, method: hide, ref: playerInfoModalRef, refValue: ${playerInfoModalRef}`)
-    }
-    playerInfoModalRef.current && playerInfoModalRef.current.hide()
-    notesInputModalRef.current && notesInputModalRef.current.hide()
+    playerInfoModalRef?.current && playerInfoModalRef.current.hide()
+    notesInputModalRef?.current && notesInputModalRef.current.hide()
   }).current
 
   const updatePlayerNotes = useCallback(async (playerNote: string, color: string) => {
@@ -290,10 +271,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     field = field.toUpperCase()
     const { header = '', description = '' } = modalContentKeys[field] || {}
     if (header && description) {
-      if (!commonModal?.current) {
-        Sentry.log(`Screen: poker-modal-player-details, method: onInfoIconPress, ref: commonModal, refValue: ${commonModal}`)
-      }
-      commonModal.current && commonModal.current.show({
+      commonModal?.current && commonModal.current.show({
         message: translate(description).replaceAll('**', ''),
         header: translate(header)
       })

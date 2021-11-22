@@ -18,7 +18,6 @@ import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { config } from '@config'
 import { Keyboard } from 'react-native'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { Sentry } from '@services'
 import { PokerModalDealAction } from '../../poker-modal-deal-action/poker-modal-deal-action'
 import { PokerModalDeal } from '../../poker-modal-deal/poker-modal-deal'
 import { PokerModalDealMessage } from '../../poker-modal-deal-message/poker-modal-deal-message'
@@ -67,9 +66,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   }).current
 
   const hideAdvanceActions = useRef(() => {
-    if (!modals?.advanceAction?.current) {
-      Sentry.log(`Screen: use-game-modals, method: hideAdvanceActions, ref: modals.advanceAction.current, refValue: ${modals}`)
-    }
     modals?.advanceAction?.current && modals.advanceAction.current.hide()
   }).current
 

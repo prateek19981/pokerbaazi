@@ -34,19 +34,19 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   const [isLoadingProfileDetails, setIsLoadingProfileDetails] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
 
-  const rootStore = useStores()
+  const store = useStores()
 
-  const { postDocDetails, getKycRemainingSteps, kycRemainingSteps, getProfileDetails, panCard } = rootStore.UserStore
+  const { kycRemainingSteps, panCard } = store.UserStore
 
   const getDetails = async () => {
-    await getProfileDetails(screenId, ['pan_detail'])
+    await store.UserStore.getProfileDetails(screenId, ['pan_detail'])
   }
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await getKycRemainingSteps(screenId)
+        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps()
         if (kycRemainingStep === 1) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -72,8 +72,8 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
     }
 
     setIsLoading(true)
-    await postDocDetails(screenId, payload)
-    await getKycRemainingSteps(screenId)
+    await store.UserStore.postDocDetails(screenId, payload)
+    await store.UserStore.getKycRemainingSteps()
     setIsLoading(false)
 
   }
@@ -162,7 +162,7 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   }
 
   return (
-    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
+    <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>

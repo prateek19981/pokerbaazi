@@ -9,7 +9,6 @@ import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus } from '@constants'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { PokerModalTopupProps } from './poker-modal-topup.props'
@@ -34,7 +33,7 @@ enum ERROR_CODE {
   NOT_AVAILABLE = 105
 }
 
-interface ToupDataRef {
+interface TopupDataRef {
   minBuyIn: number,
   maxBuyIn: number,
   isTopUpAllowed: boolean,
@@ -67,9 +66,8 @@ const PokerModalTopupComponent = memo(
     const promoBalanceText = useRef<TextInput>(null)
     const promoBalanceTextErrorCase = useRef<TextInput>(null)
     const balanceTextRef = useRef<TextInput>(null)
-    const { personalInformation } = store.UserStore
 
-    const topUpData = useRef<ToupDataRef>({
+    const topUpData = useRef<TopupDataRef>({
       minBuyIn: 0,
       maxBuyIn: 0,
       isTopUpAllowed: false,
@@ -97,10 +95,7 @@ const PokerModalTopupComponent = memo(
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      if (!topUpRef?.current) {
-        Sentry.log(`Screen: poker-modal-topup, method: hide, ref: topUpRef, refValue: ${topUpRef}`)
-      }
-      topUpRef.current && topUpRef.current.hide()
+      topUpRef?.current && topUpRef.current.hide()
       loaderRef.current.setNativeProps({ animating: false })
       Keyboard.dismiss()
     }).current
@@ -183,10 +178,7 @@ const PokerModalTopupComponent = memo(
     }).current
 
     const show = () => {
-      if (!topUpRef?.current) {
-        Sentry.log(`Screen: poker-modal-topup, method: show, ref: topUpRef, refValue: ${topUpRef}`)
-      }
-      topUpRef.current && topUpRef.current.show()
+      topUpRef?.current && topUpRef.current.show()
     }
 
     useImperativeHandle(ref, () => ({
@@ -262,7 +254,7 @@ const PokerModalTopupComponent = memo(
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={() => { Keyboard.dismiss() }}>
           <View style={styles.Header}>
-            <View style={styles.Nodge} />
+            <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
@@ -455,10 +447,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       const table = store.PokerTables.activeTable
       currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
       await table.c.topUpUserChips(topUpAmount)
-      if (!topUpModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-topup, method: onTopUpPress, ref: topUpModalRef, refValue: ${topUpModalRef}`)
-      }
-      topUpModalRef.current && topUpModalRef.current.hide()
+      topUpModalRef?.current && topUpModalRef.current.hide()
     }, 500),
   ).current
 
@@ -466,11 +455,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     StatusBar.setHidden(false)
     topUpModalRef.current.setIsLoading(true)
 
-    if (!topUpModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-topup, method: parent show, ref: topUpModalRef, refValue: ${topUpModalRef}`)
-    }
-
-    topUpModalRef.current && topUpModalRef.current.show()
+    topUpModalRef?.current && topUpModalRef.current.show()
 
     currGameState.current = gameState
     const { gameBigBlind, gameSmallBlind, gameId, userSeatId, isPrivateTable } = gameState.state || { }
@@ -495,10 +480,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }
 
   const hide = () => {
-    if (!topUpModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-topup, method: parent hide, ref: topUpModalRef, refValue: ${topUpModalRef}`)
-    }
-    topUpModalRef.current && topUpModalRef.current.hide()
+    topUpModalRef?.current && topUpModalRef.current.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

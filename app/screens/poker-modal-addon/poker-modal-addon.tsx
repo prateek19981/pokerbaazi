@@ -6,7 +6,6 @@ import { SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
@@ -32,10 +31,7 @@ export const PokerModalAddon = memo(
     }).current
 
     const hide = () => {
-      if (!addOnModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-addon, method: hide, ref: addOnModalRef, refValue: ${addOnModalRef}`)
-      }
-      addOnModalRef.current && addOnModalRef.current.hide()
+      addOnModalRef?.current && addOnModalRef.current.hide()
     }
 
     const addOn = debounce(async () => {
@@ -45,10 +41,7 @@ export const PokerModalAddon = memo(
 
     const show = (data) => {
       if (data.isAddOnAllowed) {
-        if (!addOnModalRef?.current) {
-          Sentry.log(`Screen: poker-modal-addon, method: show, ref: addOnModalRef, refValue: ${addOnModalRef}`)
-        }
-        addOnModalRef.current && addOnModalRef.current.show()
+        addOnModalRef?.current && addOnModalRef.current.show()
         setAddOnData(data)
       } else {
         hide()
@@ -71,7 +64,7 @@ export const PokerModalAddon = memo(
       >
 
         <View style={styles.Header}>
-          <View style={styles.Nodge} />
+          <View style={styles.Bar} />
           <Text style={styles.Title}>Add-on</Text>
         </View>
 

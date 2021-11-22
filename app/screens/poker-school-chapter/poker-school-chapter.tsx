@@ -2,14 +2,14 @@ import React, { FunctionComponent, useCallback, useEffect, useRef, useState } fr
 import { View, Text, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapter-navigator'
 
 import { styles } from './poker-school-chapter.style'
-import { isEmpty } from '@utils'
+import { images, isEmpty } from '@utils'
 import { translate } from '@translate'
 
 export interface SchoolChapterProps {
@@ -40,6 +40,9 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
       await fetchChapterDetails(screenId, chapterIdRef.chapterId)
       setIsLoading(false)
     })()
+    return () => {
+      store.PokerSchoolStore.Courses.resetChapterDetails()
+    }
   }, [])
 
   const onTextLayout = (e) => {
@@ -66,38 +69,57 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
     }
   }, [chapterDetails])
 
+  const fetchData = async () => {
+    setIsLoading(true)
+    await fetchChapterDetails(screenId, chapterIdRef.chapterId)
+    setIsLoading(false)
+  }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+      actionText={translate(`pokerSchoolStatic.tryAgain`)}
+      onPress={fetchData}
+    />
+  )
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={chapterDetails.name}
+        title={chapterDetails?.chapterId?.length > 0 && chapterDetails.name}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white}
       />
       {
         isLoading
           ? <LoadProgress />
-          : <ScrollView style={styles.Container}>
+          : chapterDetails?.chapterId?.length > 0 ? <ScrollView style={styles.Container}>
             <View style={styles.TagView}>
               <Text style={styles.Tag}>{chapterDetails.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : chapterDetails.gameType}</Text>
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
             </View>
             <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
-              <Text
-                onTextLayout={onTextLayout}
-                numberOfLines={numLines}
-                style={styles.DescriptionText}
-              >
-                {chapterDetails?.description}
-              </Text>
-              {showMoreButton ? <Text onPress={toggleTextShown} style={styles.ToggleText}>
-                {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
-              </Text> : null}
-             <View style={styles.TabNavigator}>
+            <Text
+              onTextLayout={onTextLayout}
+              numberOfLines={numLines}
+              style={styles.DescriptionText}
+            >
+              {chapterDetails?.description}
+            </Text>
+            {showMoreButton ? <Text onPress={toggleTextShown} style={styles.ToggleText}>
+              {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
+            </Text> : null}
+            <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator />
-             </View>
-          </ScrollView>
+            </View>
+          </ScrollView> : <View style={styles.EmptyStateMessage}>
+            {listEmptyComponent()}
+          </View>
       }
     </View>
   )

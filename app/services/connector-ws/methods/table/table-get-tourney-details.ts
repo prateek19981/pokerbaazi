@@ -32,7 +32,6 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     }))
   }
 
-  const rank = source.tournamentPlayerList ? (source.tournamentPlayerList.find(user => this.parseString(user.userName) === this.parseString(source.userName))?.rank || 0) : 0
   const rankRatio = source.playerRank ? (this.parseString(source.playerRank || '-') + '/' + this.parseString(source?.details?.activeTournamentPlayersCount || '-')) : '-'
 
   const userInfo = source.tournamentPlayerList ? source.tournamentPlayerList.filter((user) => this.parseString(user.userName) === this.parseString(source.userName)) : []
@@ -62,7 +61,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       isBounty: this.parseInt(mainTourneyDetails.bountyTournament) > 0,
       lateRegAvailable: this.parseBool(source.lateRegAvailable),
       addOnCount: this.parseInt(mainTourneyDetails.tournmentAddOnCount),
-      isTournyOnBreak: this.parseInt(mainTourneyDetails.isBreak) > 0,
+      isTourneyOnBreak: this.parseInt(mainTourneyDetails.isBreak) > 0,
       paidPlayers: this.parseInt(source.tournamentPriceList?.length || 0),
       rank: rankRatio,
       playersEliminated,

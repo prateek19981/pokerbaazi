@@ -196,6 +196,11 @@ export const trackEventCleverTap = async(eventName, userName, userId) => {
   CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams })
 }
 
+export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
+  const deviceParams = await getCommonParams()
+  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
+}
+
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
@@ -383,9 +388,4 @@ export const trackCustomEvent = (authDetails: any, eventName: string, eventData:
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
-}
-
-export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
-  const deviceParams = await getCommonParams()
-  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
 }

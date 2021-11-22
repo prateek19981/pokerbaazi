@@ -1,7 +1,6 @@
 package com.baazigames.newpoker;
 
 import androidx.multidex.MultiDexApplication;
-import android.app.Application;
 import android.content.Context;
 
 import android.util.Log;
@@ -16,7 +15,6 @@ import com.baazigames.newpoker.ctnotification.CTSaveNotification;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
 import com.facebook.react.ReactInstanceManager;
 import com.facebook.react.bridge.Arguments;
-import com.facebook.react.bridge.ReactContext;
 import com.facebook.react.bridge.WritableMap;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.react.CleverTapPackage;
@@ -68,7 +66,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       packages.add(new CTNotificationPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
-      List<ReactPackage> unimodules = Arrays.<ReactPackage>asList(
+      List<ReactPackage> unimodules = Arrays.asList(
         new ModuleRegistryAdapter(mModuleRegistryProvider)
       );
       packages.addAll(unimodules);
@@ -90,23 +88,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     protected @Nullable String getBundleAssetName() {
         return super.getBundleAssetName();
     }
-    // @Override
-    // protected @Nullable String getJSBundleFile() {
-    //   if (BuildConfig.DEBUG) {
-    //     return super.getJSBundleFile();
-    //   } else {
-    //     return UpdatesController.getInstance().getLaunchAssetFile();
-    //   }
-    // }
-
-    // @Override
-    // protected @Nullable String getBundleAssetName() {
-    //   if (BuildConfig.DEBUG) {
-    //     return super.getBundleAssetName();
-    //   } else {
-    //     return UpdatesController.getInstance().getBundleAssetName();
-    //   }
-    // }
   };
 
   @Override
@@ -126,9 +107,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);
 
-    // if (!BuildConfig.DEBUG) {
-    //   UpdatesController.initialize(this);
-    // }
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
   }
 

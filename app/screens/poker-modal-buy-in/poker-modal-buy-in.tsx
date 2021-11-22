@@ -8,7 +8,6 @@ import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventF
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 import { GameVariants } from '@constants'
 import { config } from '@config'
 
@@ -196,17 +195,11 @@ const PokerModalBuyInComponent = memo(
     }
 
     const show = () => {
-      if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
-      }
-      buyInRef.current && buyInRef.current.show()
+      buyInRef?.current && buyInRef.current.show()
     }
 
     const hide = () => {
-      if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
-      }
-      buyInRef.current && buyInRef.current.hide()
+      buyInRef?.current && buyInRef.current.hide()
     }
 
     const buyChips = () => {
@@ -275,7 +268,7 @@ const PokerModalBuyInComponent = memo(
             size={'large'}
             animating={false} />
           <View style={styles.Header}>
-            <View style={styles.Nodge} />
+            <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <Text style={styles.Title}>
@@ -432,10 +425,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     buyInModalRef.current && buyInModalRef.current.setCountDown(0)
     timer.current && clearInterval(timer.current)
 
-    if (!buyInModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-buy-in, method: resetTimer, ref: buyInModalRef, refValue: ${buyInModalRef}`)
-    }
-    buyInModalRef.current && buyInModalRef.current.hide()
+    buyInModalRef?.current && buyInModalRef.current.hide()
   }).current
 
   const [data, setData] = useState({
@@ -525,10 +515,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       updateModalUI(data)
     } else {
       resetTimer()
-      if (!buyInModalRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: setBuyInData, ref: buyInModalRef, refValue: ${buyInModalRef}`)
-      }
-      buyInModalRef.current && buyInModalRef.current.hide()
+      buyInModalRef?.current && buyInModalRef.current.hide()
     }
   }
 
@@ -542,10 +529,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     currGameState.current = gameState
     buyInModalRef.current && buyInModalRef.current.setIsLoading(true)
 
-    if (!buyInModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-buy-in, method: parent show, ref: buyInModalRef, refValue: ${buyInModalRef}`)
-    }
-    buyInModalRef.current && buyInModalRef.current.show()
+    buyInModalRef?.current && buyInModalRef.current.show()
 
     joinGameInPressed.current = false
     buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage('')
@@ -591,10 +575,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()
-    if (!buyInModalRef?.current) {
-      Sentry.log(`Screen: poker-modal-buy-in, method: parent hide, ref: buyInModalRef, refValue: ${buyInModalRef}`)
-    }
-    buyInModalRef.current && buyInModalRef.current.hide()
+    buyInModalRef?.current && buyInModalRef.current.hide()
   }
 
   useEffect(() => {
