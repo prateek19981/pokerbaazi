@@ -229,6 +229,7 @@ function getTurnInfo(this: RoomHandler, params: any) {
       result.raise = null
     }
     result.timestamp = params.timestamp
+    return result
   }
 
   return null
