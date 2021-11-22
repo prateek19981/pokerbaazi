@@ -8,8 +8,9 @@ function callUserAction(this: RoomHandler, id, potValue?) {
   const data = new SFS2X.SFSObject()
   const params = JSON.stringify({
     userAction: id,
-    betAmout: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
+    betAmount: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
   })
+
   data.putUtfString('data', params)
   this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.USER_ACTION_REQUEST, data, this.room))
 }
