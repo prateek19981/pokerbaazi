@@ -2,21 +2,44 @@ import * as SFS2X from 'sfs2x-api'
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function topUpLoadRequest(this:RoomHandler, isOverride, room) {
+function getCurrentUser(this: RoomHandler, response: any) {
+  return this.userList.find((_user) => _user.username === this.sfs.mySelf._name)
+}
+async function processTopUpLoad(this:RoomHandler, response) {
+  const result: any = { }
+  const currentUser = getCurrentUser.call(this)
+
+  result.userStake = this.parseFloat(currentUser.stake)
+  result.isTopUpAllowed = this.parseBool(response.topupLoad)
+  result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(response.message)
+  result.gameMinBuyIn = this.parseFloat(this.roomProperties.minBuyIn)
+  result.gameMaxBuyIn = this.parseFloat(this.roomProperties.maxBuyIn)
+  result.override = this.parseBool(response.override)
+  result.errorCode = this.parseInt(response.header)
+  result.timestamp = null
+  result.success = true
+
+  return result
+}
+
+async function topUpLoadRequest(this:RoomHandler, isOverride) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      isOverride: isOverride,
+      isOverride: this.parseBool(isOverride),
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(TOPUP_LOAD_REQUEST, data, room))
+    const response: any = await this.emitAsync(
+      TOPUP_LOAD_REQUEST, params, [{
+        triggerAction: TOPUP_LOAD_REQUEST,
+        processMethod: processTopUpLoad,
+      }],
+      10000,
+    )
+    return response[TOPUP_LOAD_REQUEST]
   } catch (err) {
     console.error(err)
   }
-}
-
-async function processTopUpLoad(this:RoomHandler, params) {
-
 }
 
 export default {
