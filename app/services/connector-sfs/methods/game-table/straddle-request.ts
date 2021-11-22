@@ -1,5 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
-import { STRADDE_REQUEST } from '../sfs-connector-methods'
+import { STRADDLE_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function straddleRequest(this:RoomHandler, isStraddle, room) {
@@ -9,7 +9,7 @@ async function straddleRequest(this:RoomHandler, isStraddle, room) {
       isStraddle: isStraddle,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(STRADDE_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(STRADDLE_REQUEST, data, room))
   } catch (err) {
     console.error(err)
   }

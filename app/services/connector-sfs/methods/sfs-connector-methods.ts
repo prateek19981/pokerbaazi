@@ -27,6 +27,7 @@ export const LOBBY_ROOM_DETAILS = 'lobby.roomDetails'
 export const GAME_HAND_HISTORY = 'game.hand_history'
 export const ZOOM_GAME_PLAYER_ACTION = 'zoomgame.player_action'
 export const ZOOM_GAME_ADVANCE_PLAYER_ACTION = 'zoomgame.player_advance_action'
+export const THROW_OBJECT = 'game.throw_object'
 
 /** Auto responses from server **/
 

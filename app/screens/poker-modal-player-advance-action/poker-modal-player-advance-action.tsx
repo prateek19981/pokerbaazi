@@ -18,8 +18,17 @@ const ADVANCE_OPTIONS = {
   CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
 }
 
+const ZOOM_GAME_OPTIONS = {
+    FOLD: { key: 7, title: 'Fold', amount: 0, isSelected: false },
+    FOLD_ANY: { key: 10, title: 'F/C', amount: 0, isSelected: false },
+    CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
+    CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
+    CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
+    CALL_ANY: { key: 9, title: 'Call Any', amount: 0, isSelected: false },
+}
+
 const ZOOM_GAME_ADVANCE_OPTION = {
-  2: { key: 2, title: "FAST_FOLD_TO_ANY_BET", amount: 0, isSelected: false }
+  2: { key: 2, title: "Fast Fold", amount: 0, isSelected: false }
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
@@ -29,7 +38,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const opacity = useRef(new Animated.Value(0)).current
   const advanceButtonOpacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
-  const advanceOptions = useRef(ADVANCE_OPTIONS).current
+  const advanceOptions = useRef(table.newGameEngine? ZOOM_GAME_OPTIONS :ADVANCE_OPTIONS).current
   const isVisible = useRef(false)
   const [buttonsData, setButtonsData] = useState([])
   const [advanceButtons, setAdvanceButtons] = useState([])
@@ -92,7 +101,10 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const setData = useRef(actionData => {
     const { advanceBet } = actionData
-    const buttons = [advanceOptions.FOLD_ANY]
+    const buttons = []
+    if(table.c.roomProperties.gameType !== 'Zoom'){
+      buttons.push(advanceOptions.FOLD_ANY)
+    }
     if (advanceBet) {
       advanceOptions.CALL.amount = advanceBet
       buttons.push(advanceOptions.CALL)
@@ -108,9 +120,15 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     start(true)
   }).current
 
-  const setAdvancePlayerAction = useRef(actionData => {
+  const setAdvancePlayerAction = useRef((actionData) => {
     const { actionIdList } = actionData
-    setAdvanceButtons(actionIdList)
+    if (actionIdList) {
+      const buttons = []
+      actionIdList.forEach((id) => {
+        buttons.push(ZOOM_GAME_ADVANCE_OPTION[id])
+      })
+      setAdvanceButtons(buttons)
+    }
   }).current
 
   const showZoomGameAdvanceActions = useRef((data) => {
@@ -122,7 +140,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const hideAdvanceActions = useRef(() => { hideAdvanceButtons(false) }).current
 
   const reset = useCallback(() => {
-    if (!([-1, 2].includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
+    let actionIds = table.newGameEngine? [-1, 10]: [-1, 2]
+    if (!(actionIds.includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }
   }, [selectedKey])
@@ -134,7 +153,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   return (
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        {buttonsData.map((button) => (
+        {[...advanceButtons, ...buttonsData].map((button) => (
           <CheckboxButtonGlow
             key={button.key}
             isChecked={button.key === selectedKey}
@@ -151,18 +170,6 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
                   : ''
               }`
             }
-            onPress={() => {
-              advanceActionRequest(button)
-            }}
-          />
-        ))}
-      </Animated.View>
-      <Animated.View style={[styles.ButtonContainer, { opacity }]}>
-        {advanceButtons.map((button) => (
-          <CheckboxButtonGlow
-            key={ZOOM_GAME_ADVANCE_OPTION[button].key}
-            isChecked={ZOOM_GAME_ADVANCE_OPTION[button].key === selectedKey}
-            title={ZOOM_GAME_ADVANCE_OPTION[button].title}
             onPress={() => {
               advanceActionRequest(button)
             }}

@@ -555,6 +555,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-player-advance-action-hide') {
       modals.advanceAction.current && modals.advanceAction.current.hide()
+      modals.raiseAction.current && modals.raiseAction.current.hide()
     }
 
     else if (event === 'table-zoom-game-advance-action-hide') {

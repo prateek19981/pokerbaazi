@@ -3,10 +3,10 @@ import { ZOOM_GAME_PLAYER_ACTION } from '../sfs-connector-methods'
 import * as SFS2X from 'sfs2x-api'
 import * as CONSTANTS from '../sfs-connector-methods'
 
-async function zoomUserAction(this:RoomHandler) {
+async function zoomUserAction(this:RoomHandler, actionId: number) {
   const data = new SFS2X.SFSObject()
   const params = JSON.stringify({
-    actionId: 1,
+    actionId,
   })
   data.putUtfString('data', params)
   this.sfs.send(new SFS2X.ExtensionRequest(CONSTANTS.ZOOM_GAME_PLAYER_ACTION, data, this.room))

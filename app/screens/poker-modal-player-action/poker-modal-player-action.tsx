@@ -9,7 +9,8 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { translate } from '@translate'
 
 const ACTION_ID = {
-  "FAST_FOLD": 1
+  "FAST_FOLD": 1,
+  "FOLD_AND_WATCH": 3
 }
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
@@ -50,11 +51,12 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }).current
 
     const showZoomGameActions = useRef((data) => {
+      const { actionIdList } = data
       if (!commonModalRef?.current) {
         Sentry.log(`Screen: poker-modal-player-action, method: show, ref: commonModalRef, refValue: ${commonModalRef}`)
       }
       commonModalRef.current && commonModalRef.current.hide()
-      data && zoomGamePlayerActions(data)
+      data && zoomGamePlayerActions(actionIdList)
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
       Animated.timing(opacity, {
@@ -70,7 +72,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const fold = async () => {
       commonModalRef?.current && commonModalRef.current.hide()
       hide()
-      await table.c.gameFoldAction()
+      await table.c.gameFoldAction(7)
     }
 
     const hideCommonModal = () => {
@@ -89,7 +91,13 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }
 
     const onFastFoldPress = () => {
-      table.c.gameFastFoldAction()
+      hide()
+      table.c.gameFoldAction(1)
+    }
+
+    const onFastFoldAndWatchPress = () => {
+      hide()
+      table.c.gameFoldAction(3)
     }
 
     const onCallPress = async () => {
@@ -106,7 +114,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       <>
         <PokerModalCommon ref={commonModalRef} />
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {actionData?.fold && !zoomGameActions?.length ? (
+          {actionData?.fold ? (
             <Button
               title={'Fold'}
               containerStyle={styles.ButtonCommon}
@@ -122,6 +130,15 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
               buttonStyle={styles.ButtonFold}
               titleStyle={styles.TableButtonTitle}
               onPress={onFastFoldPress}
+            />
+          ) : null}
+          {zoomGameActions?.length && zoomGameActions.includes(ACTION_ID['FOLD_AND_WATCH']) ? (
+            <Button
+              title={'Fold And Watch'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonFold}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onFastFoldAndWatchPress}
             />
           ) : null}
           {actionData?.callAmount ? (

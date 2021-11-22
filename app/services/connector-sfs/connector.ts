@@ -9,7 +9,7 @@ import leaveSeat from './methods/game-table/leave-seat-request'
 import topUpLoad from './methods/game-table/topUp-load-request'
 import topUp from './methods/game-table/topUp-request'
 import chat from './methods/game-table/chat-request'
-import smiley from './methods/game-table/smiley-request'
+import sendEmoji from './methods/game-table/send-emoji'
 import userProfitLoss from './methods/game-table/user-profit-loss-request'
 import userStatistics from './methods/game-table/user-statistics-request'
 import sitOut from './methods/game-table/sitout-request'
@@ -40,10 +40,11 @@ import dealerCards from './methods/game-table/dealer-cards-details'
 import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import tableInit from './methods/game-table/table-init'
-import zoomPlayerAction from './methods/game-table/zoom-game-user-action'
+import zoomUserAction from './methods/game-table/zoom-game-user-action'
 import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advance-action'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import tableQuit from './methods/game-table/table-quit'
+import throwObject from './methods/game-table/throw-object'
 import handStrength from './methods/game-table/table-hand-strength'
 import resetTableData from './methods/game-table/table-reset'
 import { Buffer } from 'buffer'
@@ -145,7 +146,7 @@ export class RoomHandler extends SfSBaseConnector {
   topUpLoadRequest = topUpLoad.requestMethod
   topUpRequest = topUp.requestMethod
   chatRequest = chat.requestMethod
-  smileyRequest = smiley.requestMethod
+  sendEmoji = sendEmoji.requestMethod
   userProfitLossRequest = userProfitLoss.requestMethod
   userStatisticsRequest = userStatistics.requestMethod
   sitOutRequest = sitOut.requestMethod
@@ -162,10 +163,11 @@ export class RoomHandler extends SfSBaseConnector {
   getLobbyDetails = lobbyDetails.requestMethod
   leaveZoomGameRequest = leaveZoomGame.requestMethod
   getRoomDetails = roomDetails.requestMethod
-  gameFastFoldAction = zoomPlayerAction.requestMethod
+  gameFastFoldAction = zoomUserAction.requestMethod
   gamePlayerAction = seatAction.requestMethod
   gameFastFoldAdvanceAction = zoomAdvancePlayerAction.requestMethod
   quit = tableQuit.requestMethod
+  throwObject = throwObject.requestMethod
 
   processExtensionResponse() {
     return {
@@ -179,7 +181,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
       [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,
-      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomPlayerAction,
+      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomUserAction,
       [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
       [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
       [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
@@ -192,7 +194,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
       [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
       [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
-      [CONSTANTS.SMILY_REQUEST]: smiley,
+      [CONSTANTS.SMILY_REQUEST]: sendEmoji,
       [CONSTANTS.CHATING_REQUEST]: chat,
       [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
@@ -229,9 +231,9 @@ export class RoomHandler extends SfSBaseConnector {
     this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
-  setGameHandId(evtParams: any) {
-    const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')._value)
-    const gameHandId = activeGameInfo.gameId
+  setGameHandId(evtParams:any) {
+    const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
+    const gameHandId = activeGameInfo?.gameId || -1
     if (gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
       this.gameHandId = gameHandId
     }
@@ -272,8 +274,15 @@ export class RoomHandler extends SfSBaseConnector {
     this.gamePlayerAction(3, 0)
   }
 
-  gameFoldAction() {
-    this.gamePlayerAction(7, 0)
+  gameFoldAction(actionId) {
+    if(actionId === 7){
+      this.gamePlayerAction(7, 0) 
+
+    }
+    else {
+      // For zoom game
+      this.gameFastFoldAction(actionId)
+    }
   }
 
   gameRaiseAction(raiseAmount) {
