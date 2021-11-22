@@ -19,12 +19,12 @@ const ADVANCE_OPTIONS = {
 }
 
 const ZOOM_GAME_OPTIONS = {
-    FOLD: { key: 7, title: 'Fold', amount: 0, isSelected: false },
-    FOLD_ANY: { key: 10, title: 'F/C', amount: 0, isSelected: false },
-    CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
-    CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
-    CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
-    CALL_ANY: { key: 9, title: 'Call Any', amount: 0, isSelected: false },
+  FOLD: { key: 7, title: 'Fold', amount: 0, isSelected: false },
+  FOLD_ANY: { key: 10, title: 'F/C', amount: 0, isSelected: false },
+  CHECK: { key: 3, title: 'Check', amount: 0, isSelected: false },
+  CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
+  CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
+  CALL_ANY: { key: 9, title: 'Call Any', amount: 0, isSelected: false },
 }
 
 const ZOOM_GAME_ADVANCE_OPTION = {
@@ -38,7 +38,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const opacity = useRef(new Animated.Value(0)).current
   const advanceButtonOpacity = useRef(new Animated.Value(0)).current
   const containerRef = useRef(null)
-  const advanceOptions = useRef(table.newGameEngine? ZOOM_GAME_OPTIONS :ADVANCE_OPTIONS).current
+  const advanceOptions = useRef(table.newGameEngine ? ZOOM_GAME_OPTIONS : ADVANCE_OPTIONS).current
   const isVisible = useRef(false)
   const [buttonsData, setButtonsData] = useState([])
   const [advanceButtons, setAdvanceButtons] = useState([])
@@ -102,7 +102,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const setData = useRef(actionData => {
     const { advanceBet } = actionData
     const buttons = []
-    if(table.c.roomProperties.gameType !== 'Zoom'){
+    if (table.c.roomProperties?.gameType !== 'Zoom') {
       buttons.push(advanceOptions.FOLD_ANY)
     }
     if (advanceBet) {
@@ -140,7 +140,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const hideAdvanceActions = useRef(() => { hideAdvanceButtons(false) }).current
 
   const reset = useCallback(() => {
-    let actionIds = table.newGameEngine? [-1, 10]: [-1, 2]
+    const actionIds = table.newGameEngine ? [-1, 10] : [-1, 2]
     if (!(actionIds.includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }

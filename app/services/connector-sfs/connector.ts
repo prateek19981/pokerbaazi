@@ -41,6 +41,7 @@ import holeCards from './methods/game-table/user-hole-cards-details'
 import winnerInfo from './methods/game-table/game-winner-info'
 import tableInit from './methods/game-table/table-init'
 import zoomUserAction from './methods/game-table/zoom-game-user-action'
+import playerInfo from './methods/game-table/table-player-info'
 import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advance-action'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import tableQuit from './methods/game-table/table-quit'
@@ -121,10 +122,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 interface UserList {
   cards: any
   betAmout: null | number
-  caption:string
-  seatId:number
-  stake:number
-  username:string
+  caption: string
+  seatId: number
+  stake: number
+  username: string
 }
 
 export class RoomHandler extends SfSBaseConnector {
@@ -143,13 +144,13 @@ export class RoomHandler extends SfSBaseConnector {
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
-  topUpLoadRequest = topUpLoad.requestMethod
-  topUpRequest = topUp.requestMethod
+  getUserTopUpAvailability = topUpLoad.requestMethod
+  topUpUserChips = topUp.requestMethod
   chatRequest = chat.requestMethod
   sendEmoji = sendEmoji.requestMethod
   userProfitLossRequest = userProfitLoss.requestMethod
   userStatisticsRequest = userStatistics.requestMethod
-  sitOutRequest = sitOut.requestMethod
+  userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
   showCardsRequest = showCards.requestMethod
   autoPostBBRStateRequest = autoPostBB.requestMethod
@@ -200,6 +201,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
       [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
+      [CONSTANTS.PLAYER_INFO_REQUEST]: playerInfo,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
       [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
@@ -231,10 +233,10 @@ export class RoomHandler extends SfSBaseConnector {
     this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
-  setGameHandId(evtParams:any) {
+  setGameHandId(evtParams: any) {
     const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
-    const gameHandId = activeGameInfo?.gameId || -1
-    if (gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+    const gameHandId = activeGameInfo?.gameId
+    if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
       this.gameHandId = gameHandId
     }
   }
@@ -275,11 +277,9 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   gameFoldAction(actionId) {
-    if(actionId === 7){
-      this.gamePlayerAction(7, 0) 
-
-    }
-    else {
+    if (actionId === 7) {
+      this.gamePlayerAction(7, 0)
+    } else {
       // For zoom game
       this.gameFastFoldAction(actionId)
     }
@@ -444,7 +444,12 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.success) {
       this.emit('connected', evtParams)
       if (SfsConnector.sessionId) {
-        this.loginRequest(SfsConnector.username, SfsConnector.password, SfsConnector.sessionId, SfsConnector.firebaseToken)
+        this.loginRequest(
+          SfsConnector.username,
+          SfsConnector.password,
+          SfsConnector.sessionId,
+          SfsConnector.firebaseToken,
+        )
       } else {
         this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
       }

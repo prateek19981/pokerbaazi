@@ -124,12 +124,12 @@ async function processUserTurn(this: RoomHandler, response: any) {
     if (userTurnOptions) {
       userTurnOptions.userStatus = userStatus.status
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
       this.fireAnimationEvent('table-player-tab-timer-show', hideState)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)
-      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
     }
     // Animation events
     this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)

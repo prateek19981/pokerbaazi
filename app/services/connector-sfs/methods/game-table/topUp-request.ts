@@ -15,30 +15,27 @@ async function topUpRequest(this: RoomHandler, topupAmount, room) {
   }
 }
 
-async function processTopUp(this: RoomHandler, params) {
-  const source = params.classObj
+async function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
-  // const lobbyConnector = this.getLobbyConnector()
-  // const session = lobbyConnector.getSession()
-  // if (this.parseInt(source.userId) === session.USER_ID) {
+
   const gameState: any = {}
-  gameState.topUpMessage = this.parseString(source.message)
-  gameState.isTopUpSuccess = this.parseBool(source.topupLoad)
-  gameState.balance = this.parseFloat(source.currentTableAmount)
+  gameState.topUpMessage = this.parseString(response.message)
+  gameState.isTopUpSuccess = this.parseBool(response.addedChip)
+  gameState.balance = this.parseFloat(response.currentTableAmount)
   gameState.isTopUpPending = false
   gameState.gameHandId = this.parseInt(this.gameHandId)
   gameState.timestamp = null
   // Animation Events
-  if (this.parseBool(source.topupLoad) && this.parseInt(source.tableIndex) >= 0) {
+  if (this.parseBool(response.addedChip)) {
     userBalanceDetails.betChipsInfo = [{
-      balance: this.parseFloat(source.currentTableAmount),
-      seatId: this.parseInt(source.tableIndex),
+      balance: this.parseFloat(response.currentTableAmount),
+      seatId: this.parseInt(response.tableIndex),
     }]
-    userBalanceDetails.timestamp = source.timestamp
+    userBalanceDetails.timestamp = response.timestamp
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
   }
   this.fireAnimationEvent('table-top-up-show-status', gameState)
-  // }
+
 }
 
 export default {
