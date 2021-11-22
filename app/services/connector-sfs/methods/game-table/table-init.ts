@@ -649,7 +649,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Show spinner
     if (gameSpinner.spinnerInfo) {
       console.log('spinner table-init')
-      // this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
+      this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
     }
 
     // Show extra timer icon
