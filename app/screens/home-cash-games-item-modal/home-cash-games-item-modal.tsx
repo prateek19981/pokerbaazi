@@ -310,11 +310,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
-        containerStyle={{
-          backgroundColor: colors.palette.blue04,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <View style={styles.ContentContainer}>
         <View style={styles.ModalWrapper}>
@@ -323,7 +319,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['blinds-icon']} height={18} width={18}/>
                 <Text style={styles.ContentValue}>
-                  {item && convertNumberToCommasKLC(item.smallBlind, true, false, true)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, true)}
+                  {item && convertNumberToCommasKLC(item.smallBlind, true, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false)}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Blinds</Text>
