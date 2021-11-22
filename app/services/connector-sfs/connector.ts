@@ -238,7 +238,7 @@ export class RoomHandler extends SfSBaseConnector {
     this.setGameHandId(evtParams)
 
     try {
-      const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
+      const parsedResult = JSON.parse(evtParams.params.getUtfString('data')) || {}
       const eventName = evtParams.cmd
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
