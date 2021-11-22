@@ -2,24 +2,30 @@ import * as SFS2X from 'sfs2x-api'
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function userProfitLossRequest(this: RoomHandler, room) {
-  try {
-    this.sfs.send(new SFS2X.ExtensionRequest(USERS_PROFIT_LOSS_REQUEST, null, room))
-  } catch (err) {
-    console.error(err)
-  }
-}
-
-async function processUserProfitLoss(this: RoomHandler, response) {
-  if (response.usersProfitLossList) {
-    return response.usersProfitLossList.map(item => ({
+function processUserProfitLoss(this: RoomHandler, response) {
+  if (response.userProfitList) {
+    return response.userProfitList.map(item => ({
       username: this.parseString(item.userName),
-      userId: this.parseInt(item.userId),
       profit: this.parseFloat(item.profit),
       buyIn: this.parseFloat(item.buyIn),
     }))
   }
   return []
+}
+
+async function userProfitLossRequest(this: RoomHandler) {
+  try {
+    const response: any = await this.emitAsync(
+      USERS_PROFIT_LOSS_REQUEST, null, [{
+        triggerAction: USERS_PROFIT_LOSS_REQUEST,
+        processMethod: processUserProfitLoss,
+      }],
+      10000,
+    )
+    return response[USERS_PROFIT_LOSS_REQUEST]
+  } catch (err) {
+    console.error(err)
+  }
 }
 
 export default {
