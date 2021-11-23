@@ -403,6 +403,17 @@ export class RoomHandler extends SfSBaseConnector {
       this.leaveSeatRequest()
     }
   }
+
+  setShowCards(showCardDetail) {
+    const showCardData = []
+    Object.keys(showCardDetail).forEach((card:string) => {
+      const cardId = this.parseInt(card.slice(-1)) - 1
+      if (showCardDetail[card] === 1) {
+        showCardData.push(cardId)
+      }
+    })
+    this.showCardsRequest(showCardData)
+  }
 }
 
 export class SfsConnector extends SfSBaseConnector {
@@ -566,6 +577,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.emit('login_success', evtParams)
     if (!SfsConnector.sessionId) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+      console.log(JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap, 'roommap')
       SfsConnector.setSessionId(sessionId)
     }
   }
