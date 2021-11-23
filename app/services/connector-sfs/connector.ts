@@ -246,7 +246,8 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
+    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
+    // console.log(this.room.getUserList())
     this.setGameHandId(evtParams)
 
     try {
@@ -530,7 +531,7 @@ export class SfsConnector extends SfSBaseConnector {
       } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
         console.error('You have been banned by the moderator')
       } else {
-        console.error('A disconnection occurred due to unknown reason; please check the server log')
+        console.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
       }
     } else {
     }
@@ -549,9 +550,9 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
       }
-      console.info('Connected to SmartFoxServer 2X!')
+      console.info(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
-      console.info('Connection failed. Is the server running at all?')
+      console.info(`Connection failed. Is the server running at all? - ${this.address}`)
       this.emit('connection_failed')
     }
   }

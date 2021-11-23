@@ -126,7 +126,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
     }
 
-    console.log(`Event-${event}`, params)
+    // console.log(`Event-${event}`, params)
 
     if (event === 'table-init') {
 
