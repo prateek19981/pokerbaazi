@@ -2,20 +2,7 @@ import * as SFS2X from 'sfs2x-api'
 import { TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function topUpRequest(this: RoomHandler, topupAmount, room) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      topupAmount: topupAmount,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(TOPUP_REQUEST, data, room))
-  } catch (err) {
-    console.error(err)
-  }
-}
-
-async function processTopUp(this: RoomHandler, response) {
+function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
 
   const gameState: any = {}
@@ -36,6 +23,25 @@ async function processTopUp(this: RoomHandler, response) {
   }
   this.fireAnimationEvent('table-top-up-show-status', gameState)
 
+}
+async function topUpRequest(this: RoomHandler, topupAmount) {
+  try {
+    const data = new SFS2X.SFSObject()
+    const params = JSON.stringify({
+      topupAmount: topupAmount,
+    })
+    data.putUtfString('data', params)
+    const response: any = await this.emitAsync(
+      TOPUP_REQUEST, data, [{
+        triggerAction: TOPUP_REQUEST,
+        processMethod: processTopUp,
+      }],
+      10000,
+    )
+    return response[TOPUP_REQUEST]
+  } catch (err) {
+    console.error(err)
+  }
 }
 
 export default {
