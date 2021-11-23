@@ -390,7 +390,6 @@ export class RoomHandler extends SfSBaseConnector {
   setUserAdvanceAction(actionId) {
     // For zoom fast fold
     if (actionId === 2) {
-      console.log("FAST FOLD2", actionId, typeof actionId )
       this.gameFastFoldAdvanceAction()
     } else {
       this.advancePlayerActionRequest(actionId)
