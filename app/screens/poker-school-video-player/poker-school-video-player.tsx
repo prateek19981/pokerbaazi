@@ -195,12 +195,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
               numberOfLines={numLines}
               style={styles.Description}
             >
-              {currentItem.description}
+              {currentItem.description.trim()}
             </Text>
             {showMoreButton
               ? (
                 <Text onPress={toggleTextShown} style={styles.ReadMore}>
-                  {textShown ? 'Read Less' : 'Read More'}
+                  {textShown ? translate('pokerSchoolStatic.readLess') : translate('pokerSchoolStatic.readMore')}
                 </Text>
                 )
               : null}

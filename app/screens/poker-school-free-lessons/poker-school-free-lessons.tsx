@@ -86,7 +86,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           barStyle={'dark-content'}
         />
         {freeLessonsFilters &&
-        <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+        <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing}/>}
         {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
           : <FlatList
             keyExtractor={(item, index) => String(index)}

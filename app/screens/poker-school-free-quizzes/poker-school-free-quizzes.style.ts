@@ -3,7 +3,7 @@ import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
@@ -14,8 +14,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContentContainer: {
-    flexGrow: 1,
-    paddingTop: 12,
+    flex: 1,
+    paddingBottom: 12,
     paddingHorizontal: 18,
   } as ViewStyle,
 
