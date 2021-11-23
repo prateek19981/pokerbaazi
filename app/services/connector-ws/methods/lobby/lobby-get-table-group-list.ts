@@ -18,8 +18,8 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             id,
             gameId: this.parseInt(gameId),
             coinType: this.parseInt(coinType),
-            bigBlind: this.parseInt(bigBlind),
-            smallBlind: this.parseInt(tableInfo.smallBlind),
+            bigBlind: this.parseFloat(bigBlind),
+            smallBlind: this.parseFloat(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
             minBuyIn: this.parseInt(tableInfo.minBuyIn),
             listType: gameVariant
