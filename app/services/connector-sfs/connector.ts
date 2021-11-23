@@ -8,7 +8,7 @@ import takeSeat from './methods/game-table/take-seat-request'
 import leaveSeat from './methods/game-table/leave-seat-request'
 import topUpLoad from './methods/game-table/topUp-load-request'
 import topUp from './methods/game-table/topUp-request'
-import chat from './methods/game-table/chat-request'
+import sendChatMessage from './methods/game-table/chat-request'
 import sendEmoji from './methods/game-table/send-emoji'
 import userProfitLoss from './methods/game-table/user-profit-loss-request'
 import userStatistics from './methods/game-table/user-statistics-request'
@@ -150,7 +150,7 @@ export class RoomHandler extends SfSBaseConnector {
   leaveSeatRequest = leaveSeat.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
-  chatRequest = chat.requestMethod
+  sendChatMessage = sendChatMessage.requestMethod
   sendEmoji = sendEmoji.requestMethod
   getProfitLossDetails = userProfitLoss.requestMethod
   getUserStatistics = userStatistics.requestMethod
@@ -200,7 +200,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
       [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
       [CONSTANTS.SMILY_REQUEST]: sendEmoji,
-      [CONSTANTS.CHATING_REQUEST]: chat,
+      [CONSTANTS.CHATING_REQUEST]: sendChatMessage,
       [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
@@ -212,6 +212,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
+      [CONSTANTS.THROW_OBJECT]: throwObject,
     }
   }
 
@@ -389,6 +390,7 @@ export class RoomHandler extends SfSBaseConnector {
   setUserAdvanceAction(actionId) {
     // For zoom fast fold
     if (actionId === 2) {
+      console.log("FAST FOLD2", actionId, typeof actionId )
       this.gameFastFoldAdvanceAction()
     } else {
       this.advancePlayerActionRequest(actionId)

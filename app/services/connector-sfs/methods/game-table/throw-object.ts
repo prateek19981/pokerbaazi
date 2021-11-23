@@ -22,9 +22,6 @@ async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: numb
     const roomObject = this.sfs.getRoomByName(this.room._name)
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      roomId: this.room.id,
-      gameType: this.roomProperties.gameType,
-      sessionId: this.sfs.sessionId,
       fromSeatIndex: fromSeatId,
       toSeatIndex: toSeatId,
       objectId: objectId,
