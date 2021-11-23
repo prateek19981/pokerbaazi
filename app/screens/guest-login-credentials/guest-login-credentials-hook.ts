@@ -1,13 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, FlowType, getMessage, getSignInParams, isEmail, MfaType } from '@utils'
+import { addLoginEvent, FlowType, getSignInParams, isEmail, MfaType } from '@utils'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const store = useStores()
-  const { signInCreds } = store.AuthStore
   const navigation = useNavigation()
 
   const submitDetails = async (emailUsername: string, password: string) => {
@@ -27,7 +26,7 @@ export const useLoginCredentials = () => {
       extras: { ...signInParams },
     }
     try {
-      const apiStatus = await signInCreds(creds)
+      const apiStatus = await store.AuthStore.signInCreds(creds)
       if (typeof apiStatus === 'boolean' && apiStatus) {
         // Sign in success. MFA not required. Redirecting user to dashboard
         const isLoginSuccess = await store.AuthStore.login()

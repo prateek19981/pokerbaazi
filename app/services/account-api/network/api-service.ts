@@ -38,8 +38,8 @@ const MAX_RETRY = 2
 const REFRESH_TOKEN_TIME = 59 * 1000
 
 interface Options {
-  transformRequest?: Function,
-  transformResponse?: Function,
+  transformRequest?: FunctionTypeObject,
+  transformResponse?: FunctionTypeObject,
   baseURL?: string,
   extras?: any,
 }
@@ -70,7 +70,7 @@ class ApiService {
    */
   static rootStore
 
-  private readonly unAuthApiCount: {}
+  private readonly unAuthApiCount: ObjectTypeNumber
   private tokenExpirationTime: number
 
   /**
@@ -163,8 +163,7 @@ class ApiService {
     if (statusText === 'OK') {
       response.kind = ApiConstants.API_OK
       return { ...response, data }
-    }
-    if (data && data.status === 'success') {
+    } else if (data && data.status === 'success') {
       delete data.status
       response.kind = ApiConstants.API_OK
       return { ...response, data }

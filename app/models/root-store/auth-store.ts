@@ -519,7 +519,7 @@ const authUtil = (self) => ({
     return !!session?.user
   }),
 
-  validateResponse: function validateResponse(resp) {
+  validateResponse: (resp) => {
     // check for the api version
     if (!(resp.api_code <= SUPPORTED_API_CODE_MAX && resp.api_code >= SUPPORTED_API_CODE_MIN)) {
       self.rootStore.ToasterStore.showSnackbar({
@@ -532,7 +532,7 @@ const authUtil = (self) => ({
     return resp?.status === API_OK ? resp : { error: resp }
   },
 
-  handleError: function(apiError, defaultError, sentryLogText = '') {
+  handleError: (apiError, defaultError, sentryLogText = '') => {
     const code = 'code' in apiError ? apiError?.code : apiError?.errCode
     self.rootStore.showApiError({
       error: {
