@@ -130,7 +130,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 numberOfLines={numLines}
                 style={styles.DescriptionText}
                 ellipsizeMode='tail'>
-                {individualCourseDetail?.description}
+                {individualCourseDetail?.description?.trim()}
               </Text>
               {showMoreButton ? (
                 <Text onPress={toggleTextShown} style={styles.ToggleText}>
