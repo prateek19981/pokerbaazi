@@ -5,7 +5,7 @@ import { RoomHandler } from '../../connector'
 function getCurrentUser(this: RoomHandler, response: any) {
   return this.userList.find((_user) => _user.username === this.sfs.mySelf._name)
 }
-async function processTopUpLoad(this:RoomHandler, response) {
+function processTopUpLoad(this:RoomHandler, response) {
   const result: any = { }
   const currentUser = getCurrentUser.call(this)
 
@@ -30,7 +30,7 @@ async function topUpLoadRequest(this:RoomHandler, isOverride) {
     })
     data.putUtfString('data', params)
     const response: any = await this.emitAsync(
-      TOPUP_LOAD_REQUEST, params, [{
+      TOPUP_LOAD_REQUEST, data, [{
         triggerAction: TOPUP_LOAD_REQUEST,
         processMethod: processTopUpLoad,
       }],
