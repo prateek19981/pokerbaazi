@@ -1,10 +1,12 @@
 [
   {
-    "time": "2021-11-22T07:28:45.288Z",
-    "version": "2.1.18+release.soft.force",
+    "time": "2021-11-24T14:39:11.468Z",
+    "version": "2.1.18+release.hard.force",
     "changes": [
       "General bug fixes and performance improvements"
-    ]
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.18.apk"
   },
   {
     "time": "2021-11-22T02:39:02.521Z",
