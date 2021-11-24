@@ -40,9 +40,15 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         timerTournament
       } = details.current
 
+      const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
+      const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
+
       if (isTourney) {
         gameNameRef.current.setNativeProps({ text: `${gameName}` })
-        gameInfoRef.current.setNativeProps({ dislay: 'flex', text: `Blinds: ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
+        gameInfoRef.current.setNativeProps({
+          display: 'flex',
+          text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}`
+        })
         if (timerTournament) {
           timerInfo.current.setNativeProps({
             display: 'flex',
@@ -52,7 +58,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       } else {
         timerInfo.current.setNativeProps({ display: 'none' })
         gameInfoRef.current.setNativeProps({ display: 'none' })
-        gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${convertNumberToCommasKLC(gameSmallBlind)}/${convertNumberToCommasKLC(gameBigBlind)}${gameRitAllowed ? ' (RIT)' : ''}` })
+        gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}` })
       }
     }).current
 

@@ -7,7 +7,7 @@ function processUserStatisticsData(this: TableConnector, response: any) {
   result.gameStats = {
     numberOfPlayedHands: this.parseInt(source.playedHands),
     wonHands: this.parseInt(source.wonHands),
-    profit: this.parseInt(source.profit),
+    profit: this.parseFloat(source.profit),
     showDown: this.parseInt(source.showDown),
     noShowDown: this.parseInt(source.noShowDown),
     flopSeen: this.parseInt(source.flopSeen),

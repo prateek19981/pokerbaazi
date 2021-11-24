@@ -8,6 +8,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
   } as ViewStyle,
 
+  ScrollViewContentContainer: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
   Center: {
     height: Device.windowHeight / 2 + 80,
     justifyContent: 'center',
@@ -30,6 +34,16 @@ export const styles = StyleSheet.create({
     paddingLeft: 8,
     alignItems: 'center',
     flexDirection: 'row'
+  } as ViewStyle,
+
+  SummaryItemHeader: {
+    backgroundColor: colors.palette.black46,
+    height: 40,
+    width: '100%',
+    paddingLeft: 8,
+    alignItems: 'center',
+    flexDirection: 'row',
+    display: 'none'
   } as ViewStyle,
 
   cardIcon: {

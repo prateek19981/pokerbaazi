@@ -57,7 +57,7 @@ function getPlayerDetails(this: TableConnector, playerDetails: any) {
     playerDetails.forEach(player => {
       result.push({
         username: this.parseString(player.username),
-        winningAmount: this.parseInt(player.winnings),
+        winningAmount: this.parseFloat(player.winnings),
         winType: this.parseString(player.winType),
         cardFlip: this.parseBool(player.cardFlip),
         userPosition: this.parseString(player.playerPosition),
@@ -108,19 +108,19 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
   const result: any = { success: true, handHistory: [] }
 
   if (source.data && source.data.hands) {
-    const hands: any = Object.entries(source.data.hands)
+    const hands: any = Object.values(source.data.hands)
 
-    for (const [key, value] of hands) {
+    for (const hand of hands) {
       result.handHistory.push({
-        handId: this.parseInt(value.handId),
-        numberOfPlayers: this.parseInt(value.playerCount),
-        hasRit: this.parseBool(value.runItTwice),
-        numberOfHoleCards: this.parseInt(value.noOfHoleCards),
-        communityCards: getFormattedCards.call(this, this.parseString(value.communityCards?.join() || '')),
-        communityCardsRIT: getFormattedCards.call(this, this.parseString(value.communityCardsRIT?.join() || '')),
-        playerDetails: getPlayerDetails.call(this, value.playerDetails),
-        roundDetails: getRoundDetails.call(this, value.roundDetails),
-        totalPot: this.parseFloat(value.totalPot)
+        handId: this.parseInt(hand.handId),
+        numberOfPlayers: this.parseInt(hand.playerCount),
+        hasRit: this.parseBool(hand.runItTwice),
+        numberOfHoleCards: this.parseInt(hand.noOfHoleCards),
+        communityCards: getFormattedCards.call(this, this.parseString(hand.communityCards?.join() || '')),
+        communityCardsRIT: getFormattedCards.call(this, this.parseString(hand.communityCardsRIT?.join() || '')),
+        playerDetails: getPlayerDetails.call(this, hand.playerDetails),
+        roundDetails: getRoundDetails.call(this, hand.roundDetails),
+        totalPot: this.parseFloat(hand.totalPot)
       })
     }
   }

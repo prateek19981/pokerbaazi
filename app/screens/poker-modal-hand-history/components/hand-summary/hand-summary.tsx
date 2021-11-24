@@ -13,6 +13,19 @@ export interface HandSummaryProps {
   handHistoryRef?: any
 }
 
+const HoleCards = (props) => {
+  const { holeCards } = props
+  const cards = []
+  for (let i = 0; i < holeCards.length; i++) {
+    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
+  }
+  return (
+    <View style={styles.HoleCardsContainer}>
+      {cards}
+    </View>
+  )
+}
+
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
@@ -72,7 +85,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
           </View>
           <View style={styles.RightHeaderBox}>
-            <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, true)}</Text>
+            <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)}</Text>
             <Text style={styles.TotalPotText}>Total Pot</Text>
           </View>
         </View>
@@ -92,7 +105,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
             <View style={styles.ItemRightBox}>
               <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
+                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)}
               </Text>
               {renderHandText(item)}
             </View>
@@ -102,16 +115,3 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
     </ScrollView>
   )
 }))
-
-const HoleCards = (props) => {
-  const { holeCards } = props
-  const cards = []
-  for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
-  }
-  return (
-    <View style={styles.HoleCardsContainer}>
-      {cards}
-    </View>
-  )
-}

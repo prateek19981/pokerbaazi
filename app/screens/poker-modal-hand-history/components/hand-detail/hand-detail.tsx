@@ -55,6 +55,19 @@ export interface HandDetailProps {
   handHistoryRef?: any
 }
 
+const HoleCards = (props) => {
+  const { holeCards } = props
+  const cards = []
+  for (let i = 0; i < holeCards.length; i++) {
+    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
+  }
+  return (
+    <View style={styles.HoleCardsContainer} >
+      {cards}
+    </View>
+  )
+}
+
 export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
@@ -94,7 +107,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
-    <ScrollView style={styles.ScrollView} contentContainerStyle={{ justifyContent: 'center' }} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollViewContentContainer} showsVerticalScrollIndicator={false}>
       <View ref={noRecordAvailable} style={styles.Center}>
         <GenericErrorLottie
           detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
@@ -143,7 +156,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
         )
       })}
       <View style={styles.ItemShowdownHeader}>
-        <View ref={summaryRef} style={[styles.ItemHeader, { display: 'none' }]}>
+        <View ref={summaryRef} style={styles.SummaryItemHeader}>
           <Text style={styles.ItemHeaderText}>Summary</Text>
         </View>
         {playerDetails.length > 0 && (
@@ -165,7 +178,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, true)}</Text>
+              <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)}</Text>
               <Text style={styles.TotalPotText}>Total Pot</Text>
             </View>
           </View>
@@ -183,7 +196,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
               <View style={styles.ItemRightBox}>
                 <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, true)}
+                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)}
                 </Text>
                 {renderHandText(item)}
               </View>
@@ -194,16 +207,3 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
     </ScrollView>
   )
 }))
-
-const HoleCards = (props) => {
-  const { holeCards } = props
-  const cards = []
-  for (let i = 0; i < holeCards.length; i++) {
-    cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
-  }
-  return (
-    <View style={styles.HoleCardsContainer} >
-      {cards}
-    </View>
-  )
-}
