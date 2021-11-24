@@ -1,6 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { zoomContainerMixin } from 'victory-native'
 
 export const HomeZoomGamesListModel = types
   .model('HomeZoomGamesListModel')

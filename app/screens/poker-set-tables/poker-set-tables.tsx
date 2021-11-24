@@ -11,6 +11,8 @@ import { MAX_OPEN_TABLES } from '@constants'
 export const PokerSetTables = observer(() => {
   const store = useStores()
   const tourneyTables = useRef(null)
+  const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
+  const openTableList = useRef([])
 
   const showTourneyStartAlert = useCallback(
     table => {
@@ -40,9 +42,23 @@ export const PokerSetTables = observer(() => {
       showTourneyStartAlert(data.userTourneyTable)
       tourneyTables.current = null
     } else if (event === 'current-playing-table') {
-      RootNavigation.navigate('PokerTableMain', { openTableIds: data })
+      receivedOpenTable.current[data.engineType] = true
+      openTableList.current.push(...data.openTableList)
+      if (receivedOpenTable.current.newGameEngine && receivedOpenTable.current.currentGameEngine && openTableList.current.length > 0)
+        RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })
     }
   }).current
+
+  useEffect(() => {
+    (async () => {
+      if (store.isSfsLobbyConnected && store.AuthStore.isLoggedIn) {
+        store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
+        store.sfsLobbyConnector.autoOpenTables()
+      } else {
+        store.sfsLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
+      }
+    })()
+  }, [store.isSfsLobbyConnected])
 
   useEffect(() => {
     (async() => {

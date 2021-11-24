@@ -116,6 +116,8 @@ const rootStoreVolatileProps = () => ({
   isAppMinimized: false,
   lobbyConnector: null,
   isLobbyConnected: false,
+  sfsLobbyConnector: null,
+  isSfsLobbyConnected: false
 })
 
 const rootStoreViews = (self) => ({
@@ -138,6 +140,16 @@ const rootAppStateActions = (self) => {
     },
     setLobbyConnected: (value) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
+    },
+    setSfsLobbyConnector: (value) => {
+      if (self.sfsLobbyConnector !== value) {
+        self.sfsLobbyConnector = value
+        self.sfsLobbyConnector.on('login_success', () => self.setSfsLobbyConnected(true))
+        self.sfsLobbyConnector.on('disconnected', () => self.setSfsLobbyConnected(false))
+      }
+    },
+    setSfsLobbyConnected: (value) => {
+      if (self.isSfsLobbyConnected !== value) self.isSfsLobbyConnected = value
     }
   }
 }

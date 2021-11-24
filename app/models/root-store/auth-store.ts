@@ -209,6 +209,8 @@ const authSessionActions = (self) => ({
               })
 
               const sfsConnector = self.env.getSfsConnector(8080)
+              self.rootStore.setSfsLobbyConnector(sfsConnector)
+
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')
@@ -264,9 +266,7 @@ const authSessionActions = (self) => ({
 
               try {
                 sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-                // sfsConnector.initSFS('user789', 'test123')
               } catch (e) {
-                console.log('sfsConnectorerr')
                 sfsConnector.removeAllListeners()
               }
 

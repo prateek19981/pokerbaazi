@@ -53,6 +53,7 @@ import { hash } from '@utils'
 import EventEmitter from 'events'
 
 export const RESPONSE_TIMEOUT = 5000
+const SERVER_ADDRESS_MAP = "3.7.76.141:8081;3.7.76.141:9934"
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -432,6 +433,7 @@ export class SfsConnector extends SfSBaseConnector {
   joinZoomGameRequest = joinZoomGame.requestMethod
 
   joinedRoom = {}
+  autoOpenTableData = {}
 
   static sessionId = null
   static username = null
@@ -577,8 +579,27 @@ export class SfsConnector extends SfSBaseConnector {
     this.emit('login_success', evtParams)
     if (!SfsConnector.sessionId) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
-      console.log(JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap, 'roommap')
+      this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
+    }
+  }
+
+  autoOpenTables() {
+    const openTableList = []
+    if (this.autoOpenTableData[SERVER_ADDRESS_MAP].length > 0) {
+      const address = SERVER_ADDRESS_MAP.split(';')[0]
+      this.autoOpenTableData[SERVER_ADDRESS_MAP].forEach(tableName => {
+        openTableList.push({
+          roomId: tableName,
+          serverAddress: address,
+          newGameEngine: true,
+          gameId: 1,
+          id: tableName.replaceAll(' ', '-')
+        })
+      })
+    }
+    if (openTableList.length > 0) {
+      this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
     }
   }
 
