@@ -276,7 +276,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      {/*<LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />*/}
+      {/* <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} /> */}
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -326,6 +326,21 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
+  useEffect(() => {
+    if (store.sfsLobbyConnector) {
+      store.sfsLobbyConnector.on('login_success', hide)
+      store.sfsLobbyConnector.on('disconnected', show)
+      store.sfsLobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (store.sfsLobbyConnector) {
+        store.sfsLobbyConnector.off('login_success', show)
+        store.sfsLobbyConnector.off('disconnected', show)
+      }
+    }
+
+  }, [store.sfsLobbyConnector])
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
@@ -433,8 +448,8 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
-        {/*<LobbySchoolStack.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={styles.mainScreenConfig}/>*/}
-        {/*<LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>*/}
+        {/* <LobbySchoolStack.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={styles.mainScreenConfig}/> */}
+        {/* <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/> */}
       </LobbySchoolStack.Navigator>
     </>
   )

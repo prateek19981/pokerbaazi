@@ -425,7 +425,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   sfs = null
-  initialised = false
+  connected = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
@@ -451,6 +451,10 @@ export class SfsConnector extends SfSBaseConnector {
 
   static setFirebaseToken(firebaseToken) {
     this.firebaseToken = firebaseToken
+  }
+
+  get isConnected () {
+    return this.connected
   }
 
   initSFS(username?, password?, firebaseToken?) {
@@ -536,8 +540,8 @@ export class SfsConnector extends SfSBaseConnector {
 
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
-    this.emit('disconnected')
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
+      this.emit('disconnected')
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
@@ -574,7 +578,7 @@ export class SfsConnector extends SfSBaseConnector {
   onLogin(evtParams: any) {
     console.info('Login successful!')
     console.log(this.sfs.getJoinedRooms(), 'sfs')
-    this.initialised = true
+    this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     this.emit('login_success', evtParams)
     if (!SfsConnector.sessionId) {
@@ -638,6 +642,15 @@ export class SfsConnector extends SfSBaseConnector {
   onUserExitRoom(evtParams: any) {
     console.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
     this.removeEventListeners(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
+  }
+
+  onReconnect() {
+    console.log('Reconnecting')
+    this._removeAllListeners()
+    SfsConnector.setSessionId(null)
+    this.connected = false
+    this.initSFS()
+    this.emit('reconnected')
   }
 }
 

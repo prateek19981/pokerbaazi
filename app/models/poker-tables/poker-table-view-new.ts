@@ -71,7 +71,18 @@ const pokerTableModelHooks = (self) => ({
     self.initializeConnector()
   }),
 
-  beforeDetach: flow(function* () {}),
+  beforeDetach: flow(function* () {
+    console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
+    self.connector.removeListener('connected', self.connectedListener)
+    self.connector.removeListener('disconnected', self.disconnectedListener)
+    self.connector.removeListener('connection_failed', self.connectionFailedListener)
+    self.connector.removeListener('login_success', self.loginSuccessListener)
+    self.connector.removeListener('login_failure', self.loginFailureListener)
+    self.connector.removeListener('room_joined', self.roomJoinListener)
+    self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
+    self.connector.removeListener('reconnected', self.reconnectedListener)
+    self.room.removeListener('auto_quit_table', self.quitTableListener)
+  }),
 
   initializeConnector: flow(function* () {
     const address = self.serverAddress.split(';')
@@ -87,6 +98,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('login_failure', self.loginFailureListener)
     self.connector.on('room_joined', self.roomJoinListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
+    self.connector.on('reconnected', self.reconnectedListener)
     self.room.on('auto_quit_table', self.quitTableListener)
   }),
 
@@ -102,9 +114,19 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       self.setInitialized(false)
-      // self.connector.initialised = false
+      self.connector._removeAllListeners()
+      self.connector.connected = false
+      if (self.rootStore.sfsLobbyConnector.isConnected) {
+        self.connect()
+      }
       // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+      // }
+    }
+  },
+  reconnectedListener: () => {
+    if (isAlive(self)) {
       self.connect()
+      // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
       // }
     }
   },
@@ -145,7 +167,7 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
-      if (!self.connector.initialised) {
+      if (!self.connector.connected) {
         self.connector.initSFS()
       } else {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
@@ -196,7 +218,6 @@ const pokerTableModelHooks = (self) => ({
     if (exitTableIndex >= 0) {
       const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
       yield self.rootStore.PokerTables.exitTable(exitTable, false)
-      self.destroyConnector()
     }
   }),
 
@@ -236,8 +257,8 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('login_failure', self.loginFailureListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
+    self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-
     self.c.destroy()
   }),
 })
