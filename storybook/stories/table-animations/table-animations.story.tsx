@@ -16,12 +16,12 @@ import {
   BlockHandStrengthMeter,
   handStrengthDetails,
   BlockThrowObjects,
-} from '../../../app/screens/poker-table-view/blocks'
-import { useGamePoints } from '../../../app/screens/poker-table-view/import/use-game-points'
+  BlockPlayer
+} from '../../../app/screens/poker-tables/poker-table-view/blocks'
+import { useGamePoints } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-points'
 import { UseCase } from '../../views'
-import { assets } from '../../../app/screens/poker-table-view/poker-table-view.assets'
-import { DURATION_BLOCKS } from '../../../app/screens/poker-table-view/poker-table-view.config'
-import { BlockPlayer } from '../../../app/screens/poker-table-view/blocks/block-player/block-player'
+import { assets } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.assets'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view/poker-table-view.config'
 
 import { styles } from './table-animations.styles'
 

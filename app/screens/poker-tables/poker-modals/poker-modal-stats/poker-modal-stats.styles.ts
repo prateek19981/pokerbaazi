@@ -1,0 +1,241 @@
+import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    width: Device.screenWidth * 0.8,
+    paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) / 2,
+    paddingBottom: Device.insetBottom / 3,
+    alignSelf: 'flex-end',
+    borderColor: colors.palette.black13,
+    backgroundColor: colors.palette.blue112,
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  EmptyStatsContainer: {
+    height: 250
+  } as ViewStyle,
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.STATS
+  } as ViewStyle,
+
+  StatsContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  GameResultContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    flexDirection: 'row',
+    marginBottom: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  StatsIcon: {
+    height: 40,
+    width: 40,
+    marginRight: 5,
+  } as ViewStyle,
+
+  HeaderText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    textAlign: 'center',
+    marginLeft: 6,
+  } as TextStyle,
+
+  AntiBankingTimeText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 12,
+    marginBottom: 6,
+    marginLeft: 10,
+  } as TextStyle,
+
+  ListHeaderContainer: {
+    backgroundColor: colors.palette.black46,
+    flexDirection: 'row',
+    paddingHorizontal: 10,
+    justifyContent: 'space-around',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ListHeaderTextLeft: {
+    width: '40%',
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    textAlign: 'left',
+    marginLeft: 0,
+  } as TextStyle,
+
+  ListHeaderTextRight: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    textAlign: 'right',
+    width: '30%',
+  } as TextStyle,
+
+  ListHeaderTextCenter: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    textAlign: 'center',
+    marginLeft: 0,
+    marginVertical: 8
+  } as TextStyle,
+
+  HelperText: {
+    color: colors.palette.grey97,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 8,
+  } as TextStyle,
+
+  ContentListItem: {
+    flexDirection: 'row',
+    marginHorizontal: 10,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ContentListItemText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'left',
+    marginVertical: 10,
+    width: '40%'
+  } as TextStyle,
+
+  ContentTextForMe: {
+    color: colors.palette.yellow85,
+  } as ViewStyle,
+
+  ContentListCenterItemText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'right',
+    width: '30%'
+  } as TextStyle,
+
+  ContentListRightItemText: {
+    color: colors.palette.green11B,
+    fontFamily: fonts.regular,
+    fontSize: 13,
+    lineHeight: 20,
+    textAlign: 'right',
+    marginRight: 10,
+    width: '30%',
+  } as TextStyle,
+
+  ContentListRightItemTextRed: {
+    color: colors.palette.redE85,
+  } as ViewStyle,
+
+  PieChartDescriptionText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 11,
+  } as TextStyle,
+
+  HandsPlayedText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    marginTop: 4,
+  } as TextStyle,
+
+  GaugeText: {
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 19,
+  } as TextStyle,
+
+  FlatList: {
+    marginVertical: 0,
+    flex: 1,
+  } as ViewStyle,
+
+  FlatListSeparator: {
+    width: '100%',
+    height: 0.5,
+    backgroundColor: colors.palette.black45,
+  } as ViewStyle,
+
+  Session: {
+    flexDirection: 'row',
+    marginLeft: 16,
+    marginVertical: 5,
+  } as ViewStyle,
+
+  CheckBox: {
+    marginLeft: 10,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  SB: {
+    flexDirection: 'row',
+    marginVertical: 5,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ContentSB: {
+    width: 11,
+    height: 11,
+    marginRight: 5,
+  } as ViewStyle,
+
+  ContentBB: {
+    width: 11,
+    height: 11,
+    backgroundColor: colors.palette.orange43,
+    marginRight: 5,
+  } as ViewStyle,
+
+  ContentOthers: {
+    width: 11,
+    height: 11,
+    backgroundColor: colors.palette.red4E,
+    marginRight: 5,
+  } as ViewStyle,
+
+  PV8: {
+    paddingVertical: 8
+  } as ViewStyle,
+
+  MV10: {
+    marginVertical: 10,
+  } as ViewStyle,
+
+  SessionStatsContainer: {},
+
+  PieChartContainer: {
+    width: 150,
+    height: 150,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  OuterRingImage: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute'
+  }
+})

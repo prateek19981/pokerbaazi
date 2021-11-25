@@ -1,5 +1,5 @@
 import EventEmitter from 'events'
-import { getEventExpiry } from '../../screens/poker-table-view/poker-table-view.config'
+import { getEventExpiry } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 interface EventQueue {
   type: string
