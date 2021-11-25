@@ -26,7 +26,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   }, [])
 
   useEffect(() => {
-    if (Object.keys(zoomTableData).length > 0) {
+    if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',

@@ -125,7 +125,7 @@ const pokerTableModelHooks = (self) => ({
   },
   reconnectedListener: () => {
     if (isAlive(self)) {
-      self.connect()
+      !self.connector.isConnected && self.connect()
       // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
       // }
     }
@@ -153,8 +153,12 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  roomJoinFailureListener: () => {
+  roomJoinFailureListener: (data) => {
     if (isAlive(self)) {
+      if (data.errorMessage === 'Requested Room does not exist') {
+        // If room doesn't exist remove the table
+        self.autoExitTable()
+      }
     }
   },
 
