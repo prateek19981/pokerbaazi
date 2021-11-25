@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue67
   } as TextStyle,
 
-  SdkInitateFailedContainer: {
+  SdkInitiateFailedContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center'

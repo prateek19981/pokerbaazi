@@ -86,7 +86,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }, [couponApplied])
 
-  const navigateTo =(screenName)=>{
+  const navigateTo = (screenName) => {
     navigation.navigate(screenName)
   }
 
@@ -222,7 +222,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const offersAndPromotionsCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={()=> navigateTo('CashierOffers')}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('CashierOffers')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
             <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
@@ -241,7 +241,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const responsibleGamingCard = () => {
     return (
-      <CardView isTouchable={true} style={styles.SmallCardView} onPress={()=> navigateTo('ResponsibleGaming')}>
+      <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('ResponsibleGaming')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
             <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
@@ -377,7 +377,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 />
               </>
             ) : null}
-            <CardView style={[styles.MainCardView, { marginBottom: 16, marginTop: featuredPromoCards?.length ? 0 : 16 }]}>
+            <CardView style={[styles.LimitsCardView, { marginTop: featuredPromoCards?.length ? 0 : 16 }]}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
                 <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
