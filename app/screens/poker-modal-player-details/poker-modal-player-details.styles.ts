@@ -353,8 +353,9 @@ export const styles = StyleSheet.create({
     marginBottom: Device.horizontalScale(5),
   } as TextStyle,
 
-  PLayerStatsContainer: {
-    backgroundColor: colors.palette.black1C,
+  PlayerStatsContainer: {
+    color: colors.palette.grey9A,
+    display: 'none'
   } as ViewStyle,
 
   LottieContainer: {
@@ -391,13 +392,6 @@ export const styles = StyleSheet.create({
     bottom: 0,
     right: 0,
   } as ViewStyle,
-
-  FreeTrialText: {
-    fontFamily: fonts.medium,
-    color: colors.palette.grey9A,
-    paddingHorizontal: Device.horizontalScale(10),
-    marginBottom: Device.verticalScale(5)
-  } as TextStyle,
 
   ThrowObjectIcon: {
     height: Device.horizontalScale(72),

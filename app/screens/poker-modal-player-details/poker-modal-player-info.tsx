@@ -409,7 +409,6 @@ export const PlayerInfo = memo(
             keyExtractor={item => `${item.id}`}
             showsHorizontalScrollIndicator={false}
           />
-          <Text style={styles.FreeTrialText}>{translate('pokerTable.freeTrial')}</Text>
         </>
       )
     }).current
@@ -502,7 +501,7 @@ export const PlayerInfo = memo(
             </View>
           </View>
 
-          <View ref={playerStatsViewRef} style={styles.PLayerStatsContainer}>
+          <View ref={playerStatsViewRef} style={styles.PlayerStatsContainer}>
             <PlayerStats/>
           </View>
 

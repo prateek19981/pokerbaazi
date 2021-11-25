@@ -223,8 +223,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       stakeInBB,
       stakeInKLC,
       isOpponent,
-      device: gameAnonymous ? '' : device,
-      location: gameAnonymous ? '' : location,
+      device: (gameAnonymous && isOpponent) ? '' : device,
+      location: (gameAnonymous && isOpponent) ? '' : location,
       isAnonymous: gameAnonymous,
       throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
     })
