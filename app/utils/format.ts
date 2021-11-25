@@ -51,10 +51,12 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
   return isToDecimal ? (Math.floor(number) === number ? number.toFixed(0) : number.toFixed(decimalPlaces)) : number.toFixed(decimalPlaces)
 }
 
-export const convertNumberToCommasKLC = (value: number, forceKLC = false, forceComma = false, forceRound = false, allowTrailingZeros = true) => {
+export const convertNumberToCommasKLC = (value: number|string, forceKLC = false, forceComma = false, forceRound = false, allowTrailingZeros = true) => {
   try {
     if (!isNumber(value)) {
       return value
+    } else {
+      value = +value
     }
 
     const isNegative = value < 0

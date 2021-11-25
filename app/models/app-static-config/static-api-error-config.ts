@@ -236,7 +236,7 @@ export const apiErrorMessages = {
   '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
   '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
   '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
-  '1002': { 'fallbackMessage': 'Expected User info from server' },
+  '1002': { 'fallbackMessage': 'Expected user info from server' },
   '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
   '401000': { 'fallbackMessage': 'Unauthorized to access' },
   '401001': { 'fallbackMessage': 'Invalid Credentials' },

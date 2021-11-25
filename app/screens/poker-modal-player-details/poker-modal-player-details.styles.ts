@@ -119,13 +119,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotesContainer: {
-    height: Device.verticalScale(220),
+    height: Device.verticalScale(165),
   } as ViewStyle,
 
   SubUserDetailContainer: {
     marginLeft: 28,
     marginRight: 12,
-    marginTop: 12,
+    marginVertical: 12,
     flexDirection: 'row',
   } as ViewStyle,
 
@@ -309,7 +309,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     marginHorizontal: Device.horizontalScale(10),
     marginVertical: Device.verticalScale(5),
-    minHeight: Device.verticalScale(50)
+    minHeight: Device.verticalScale(100)
   } as TextStyle,
 
   ColorContainer: {
@@ -352,6 +352,10 @@ export const styles = StyleSheet.create({
     marginLeft: 16,
     marginBottom: Device.horizontalScale(5),
   } as TextStyle,
+
+  PLayerStatsContainer: {
+    backgroundColor: colors.palette.black1C,
+  } as ViewStyle,
 
   LottieContainer: {
     backgroundColor: colors.palette.black1C,

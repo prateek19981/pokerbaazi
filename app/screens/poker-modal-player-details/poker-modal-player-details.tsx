@@ -179,19 +179,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }).current
 
   const getPlayerNote = useCallback(() => {
-    // const { userSeats, userNotes } = currGameState.current.state || { userSeatId: -1, userSeats: [], userNotes: [] }
-    // const userInfo = userSeats.find(user => user.seatId === currentUserSeatId.current)
-    // const { userId } = userInfo
-    //
-    // if (userNotes && userNotes.length && userId) {
-    //   const playerNote = userNotes.find(playerNote => playerNote.userId === userId)
-    //   const { message = '', color = colorLiterals[0] } = playerNote || { }
-    //   initialPlayerNote.current = message || ''
-    //   setPlayerNote(message)
-    //   setColorActive(color ? colorLiterals.findIndex(cl => color === cl) : 0)
-    // } else {
-    //   setPlayerNote('')
-    // }
     const note = playerUserNotes[currentUserId.current]
     const { message = '', color = colorLiterals[0] } = note || {}
     initialPlayerNote.current = message || ''
@@ -212,59 +199,69 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)
   }, [store.PokerTables.activeTable])
 
-  const setData = (userInfo, isOpponent, isAnonymous = false) => {
+  const setData = async (seatId) => {
+    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = currGameState.current.state
+    const userInfo = userSeats.find(user => user.seatId === seatId)
+
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
-    const { isTourney, gameBigBlind, userSeated } = currGameState.current.state
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
-
-    playerInfoModalRef.current.setPlayerInfoData({
-      userId,
-      username,
-      level,
-      location,
-      device,
-      avatarId,
-      isOpponent,
-      isAnonymous,
-      stake,
-      stakeInBB,
-      stakeInKLC,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
-    })
-    currentUserId.current = userId
-    notesInputModalRef.current.setUserName(username)
-  }
-
-  const show = async (seatId: number, gameState) => {
-    currentUserSeatId.current = seatId
-    currGameState.current = gameState
-    const { userSeatId, userSeats, isTourney, gameId, gameAnonymous } = currGameState.current.state || { userSeatId: -1, userSeats: [] }
-    const statsData = {
-      careerStats: {},
-      tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
-    }
-    playerInfoModalRef.current.setStatisticsData(statsData)
-    const userInfo = userSeats.find(user => user.seatId === seatId)
-    const { userId } = userInfo
 
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
       setEmojiData([...Preset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
     }
 
-    setData(userInfo, seatId !== userSeatId, gameAnonymous)
-    const gameType = isTourney ? 'tournament' : 'cash'
-    colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
+    const isOpponent = userSeatId !== seatId
+
+    playerInfoModalRef.current.setPlayerInfoData({
+      userId,
+      username,
+      level,
+      avatarId,
+      stake,
+      stakeInBB,
+      stakeInKLC,
+      isOpponent,
+      device: gameAnonymous ? '' : device,
+      location: gameAnonymous ? '' : location,
+      isAnonymous: gameAnonymous,
+      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
+    })
+    currentUserId.current = userId
+    notesInputModalRef.current.setUserName(username)
     showPlayerInfo()
-    getPlayerNote()
-    const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
-    statsData['careerStats'] = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
-    playerInfoModalRef.current.setStatisticsData(statsData)
-    if (isTourney) {
-      statsData['tourneyStats'] = await store.WinnersStore.fetchUserDetails(screenId, userId, true)
+
+    // Set player stats
+    if (!isOpponent || !gameAnonymous) {
+
+      const statsData = {
+        careerStats: {},
+        tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
+      }
+
+      const gameType = isTourney ? 'tournament' : 'cash'
+      colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
+      getPlayerNote()
+      const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
+      statsData['careerStats'] = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
+
+      // Setting Career stats before fetching the tourney stats
       playerInfoModalRef.current.setStatisticsData(statsData)
+
+      if (isTourney) {
+        statsData['tourneyStats'] = await store.WinnersStore.fetchUserDetails(screenId, userId, true)
+        // Updating tourney stats
+        playerInfoModalRef.current.setStatisticsData(statsData)
+      }
     }
+  }
+
+  const show = async (seatId: number, gameState) => {
+    currentUserSeatId.current = seatId
+    currGameState.current = gameState
+
+    setData(seatId)
   }
 
   const onInfoIconPress = useRef(field => {
