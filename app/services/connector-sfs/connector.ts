@@ -277,6 +277,10 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
+  protected setRoomProperties(key, value) {
+    this.roomProperties[key] = value
+  }
+
   protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses

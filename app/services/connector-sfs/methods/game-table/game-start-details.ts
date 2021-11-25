@@ -41,6 +41,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     anteAmount: this.parseInt(this.roomProperties.ante),
     // gameName: this.parseString(source.tournamentName),
     gameHandId: this.parseInt(this.gameHandId),
+    isExtraTimeEnabled: this.parseBool(this.roomProperties.isExtraTimeEnabled),
     // isProgressiveBounty,
     gameId,
   }
@@ -70,6 +71,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
       gameSmallBlind,
       gameBigBlind,
       anteAmount,
+      isExtraTimeEnabled
     } = getGameStateInfo.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
 
@@ -99,7 +101,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     this.fireDataEvent('table-start-game', gameState)
     this.fireAnimationEvent('table-dealer-show', dealerState)
-    if (userInGame) {
+    if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     }
   } catch (err) {

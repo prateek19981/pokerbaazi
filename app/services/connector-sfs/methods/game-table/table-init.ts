@@ -478,6 +478,15 @@ function getExtraTimer(this: RoomHandler, params: any) {
 
 }
 
+function getExtraTimeAvailability(this: RoomHandler, params) {
+  let isExtraTimeEnabled = false
+  if (params.extraTurnTimeResponseData) {
+    isExtraTimeEnabled = params.extraTurnTimeResponseData.isExtraTimeEnabled
+  }
+  this.setRoomProperties('isExtraTimeEnabled', isExtraTimeEnabled)
+  return isExtraTimeEnabled
+}
+
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   try {
     // console.log(JSON.stringify({ ...params, ...this.roomProperties }, null, 2))
@@ -511,6 +520,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const showCards = getShowCardsInfo.call(this, params)
     const extraTimeSeat = getExtraTimer.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
+    const showExtraTimer = getExtraTimeAvailability.call(this, params)
 
     const {
       availableExtraTime,
@@ -634,7 +644,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     userSeatedState.userSeated = userSeated
     userSeatedState.timestamp = params.timestamp
-    console.log('table-init', this.roomProperties)
+    console.log('table-init', params)
     this.fireDataEvent('table-init', gameState)
     // this.fireDataEvent('table-update-user-notes', allUserNotes)
 
@@ -648,12 +658,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     // Show spinner
     if (gameSpinner.spinnerInfo) {
-      console.log('spinner table-init')
       this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
     }
 
     // Show extra timer icon
-    if (userInGame) {
+    if (userInGame && showExtraTimer) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     } else {
       this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)
