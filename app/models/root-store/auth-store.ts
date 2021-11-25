@@ -613,7 +613,7 @@ const authSignupInCreds = (self) => ({
                   }
                 })
               }
-              const mfaChannels: MfaChannels = { phno: data.phno }
+              const mfaChannels: MfaChannels = { phno: data.phno, for_app: Device.appGroupType }
               // send new observable back to the front en
               yield self.sendOTP({ 'mfa_channels': mfaChannels })
               return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data })
@@ -692,7 +692,7 @@ const authSignUpInOTP = (self) => ({
       // check server support for Custom MFA
       // check the default set
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
-        const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode } }
+        const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode }, for_app: Device.appGroupType }
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
         if (!apiStatus?.error) {
           return ({
@@ -752,6 +752,7 @@ const authSignUpInOTP = (self) => ({
             if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
               const mfaChannels: MfaChannels = {
                 phno: signUpOtp.phno,
+                for_app: Device.appGroupType
               }
               // send new observable back to the front en
               yield self.sendOTP({ 'mfa_channels': mfaChannels }, false)
