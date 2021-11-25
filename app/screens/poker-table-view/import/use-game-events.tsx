@@ -277,6 +277,17 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes)
     }
 
+    else if (event === 'table-player-init-clear') {
+      const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
+      points.shiftSeats(shiftSeatId, 0, true, true)
+      const seats = params.seats.map(user => {
+        const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+        return { ...user, stake }
+      })
+
+      blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+    }
+
     else if (event === 'table-player-balance') {
 
       const userChips = params.betChipsInfo.map(user => {

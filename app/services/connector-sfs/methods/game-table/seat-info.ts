@@ -19,7 +19,8 @@ function getUserCards(this:RoomHandler, username) {
 }
 
 async function processSeatInfo(this:RoomHandler, params) {
-  const result = { seats: [], timestamp: 0 }
+  const result = { seats: [], timestamp: 0, userSeatId: null }
+  let areSeatChanged = false
 
   // TODO - Confirm leave seat use case
 
@@ -84,6 +85,18 @@ async function processSeatInfo(this:RoomHandler, params) {
     })
   }
 
+  // TODO - confirm with backend if a param can be send to check if user seats are changed
+  // When seats are changed after game.all_data event
+  if (this.userList.length === params.seatResponseDataList) {
+    for (let i = 0; i < this.userList.length; i++) {
+      const user = params.seatResponseDataList.find(user => user.userName === this.userList[i].username)
+      if (user && ((user.seatId - 1) === this.userList[i].seatId)) {
+        areSeatChanged = true
+        break
+      }
+    }
+  }
+
   params.seatResponseDataList.forEach(user => {
     const state = getUserCaption.call(this, user)
     result.seats.push({
@@ -100,8 +113,18 @@ async function processSeatInfo(this:RoomHandler, params) {
       cards: getUserCards.call(this, user.userName)
     })
   })
+
+  result.timestamp = params.timestamp
+
   this.setUserList(result.seats)
-  this.fireAnimationEvent('table-player-init', result)
+
+  if (areSeatChanged) {
+    const currentUser = this.userList.find(user => user.username === this.sfs.mySelf._name)
+    result.userSeatId = currentUser?.seatId || -1
+    this.fireAnimationEvent('table-player-init-clear', result)
+  } else {
+    this.fireAnimationEvent('table-player-init', result)
+  }
 }
 
 export default {
