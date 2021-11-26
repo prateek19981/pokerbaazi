@@ -22,8 +22,10 @@ function getStatusName(this: RoomHandler, response: any) {
   }
 }
 
-function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.username === response.whoseTurn)
+function getCurrentUserSeatId(this: RoomHandler, response: any) {
+  let list = this.userList || []
+  const user = list.find((_user) => _user.username === response.whoseTurn)
+
   return user?.seatId
 }
 
@@ -124,7 +126,6 @@ async function processUserTurn(this: RoomHandler, response: any) {
     if (userTurnOptions) {
       userTurnOptions.userStatus = userStatus.status
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
       this.fireAnimationEvent('table-player-tab-timer-show', hideState)
     } else {

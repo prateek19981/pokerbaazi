@@ -49,7 +49,7 @@ function getFormattedCards(this: RoomHandler, cards: any) {
 }
 
 function getShowUserCards(this:RoomHandler, response:any) {
-  const result = { userCards: [], timestamp: 0 }
+  const result = { gameHandId: 0, userCards: [], timestamp: 0 }
 
   if (response.userCardListMap) {
     const userCardsInfo = response.userCardListMap
@@ -60,7 +60,7 @@ function getShowUserCards(this:RoomHandler, response:any) {
       result.userCards.push({ cards, seatId })
     })
   }
-
+  result.gameHandId = this.parseInt(this.gameHandId)
   result.timestamp = response.timestamp
 
   return result
@@ -68,7 +68,7 @@ function getShowUserCards(this:RoomHandler, response:any) {
 }
 async function processShowHoleCards(this:RoomHandler, response: any) {
   const showCards = getShowUserCards.call(this, response)
-
+  
   if (showCards.userCards?.length) {
     this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
   }

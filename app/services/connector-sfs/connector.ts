@@ -14,7 +14,7 @@ import userProfitLoss from './methods/game-table/user-profit-loss-request'
 import userStatistics from './methods/game-table/user-statistics-request'
 import sitOut from './methods/game-table/sitout-request'
 import waitingList from './methods/game-table/waiting-list-request'
-import showCards from './methods/game-table/show-cards-request'
+import showCardsRequest from './methods/game-table/show-cards-request'
 import autoPostBB from './methods/game-table/auto-post-bbr-state-request'
 import userAction from './methods/game-table/user-action-request'
 import runItTwice from './methods/game-table/run-it-twice-request'
@@ -42,7 +42,6 @@ import winnerInfo from './methods/game-table/game-winner-info'
 import tableInit from './methods/game-table/table-init'
 import zoomUserAction from './methods/game-table/zoom-game-user-action'
 import playerInfo from './methods/game-table/table-player-info'
-import zoomAdvancePlayerAction from './methods/game-table/zoom-game-player-advance-action'
 import leaveRoomRequest from './methods/game-table/leave-room-request'
 import tableQuit from './methods/game-table/table-quit'
 import throwObject from './methods/game-table/throw-object'
@@ -157,7 +156,7 @@ export class RoomHandler extends SfSBaseConnector {
   getUserStatistics = userStatistics.requestMethod
   userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
-  showCardsRequest = showCards.requestMethod
+  showCardsRequest = showCardsRequest.requestMethod
   autoPostBBRStateRequest = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   runItTwiceRequest = runItTwice.requestMethod
@@ -171,7 +170,6 @@ export class RoomHandler extends SfSBaseConnector {
   getRoomDetails = roomDetails.requestMethod
   gameFastFoldAction = zoomUserAction.requestMethod
   gamePlayerAction = seatAction.requestMethod
-  gameFastFoldAdvanceAction = zoomAdvancePlayerAction.requestMethod
   quit = tableQuit.requestMethod
   throwObject = throwObject.requestMethod
 
@@ -209,7 +207,6 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.PLAYER_INFO_REQUEST]: playerInfo,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
-      [CONSTANTS.ZOOM_GAME_ADVANCE_PLAYER_ACTION]: zoomAdvancePlayerAction,
       [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
@@ -393,12 +390,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   setUserAdvanceAction(actionId) {
-    // For zoom fast fold
-    if (actionId === 2) {
-      this.gameFastFoldAdvanceAction()
-    } else {
-      this.advancePlayerActionRequest(actionId)
-    }
+    this.advancePlayerActionRequest(actionId)
   }
 
   leaveSeat() {
@@ -417,7 +409,7 @@ export class RoomHandler extends SfSBaseConnector {
         showCardData.push(cardId)
       }
     })
-    this.showCardsRequest(showCardData)
+    return this.showCardsRequest(showCardData)
   }
 }
 

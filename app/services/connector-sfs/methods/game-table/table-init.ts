@@ -708,7 +708,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
     } else {
       this.fireAnimationEvent('table-player-action-hide', hideActions)
-      this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideActions)
     }
 
     // Show/Hide advance action

@@ -540,9 +540,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-zoom-game-user-action') {
       if (!params.actionIdList) {
-        modals.raiseAction.current && modals.raiseAction.current.hide()
+        modals.advanceAction.current && modals.advanceAction.current.hideAdvanceButton()
       }
-      modals.playerAction.current && modals.playerAction.current.showZoomGameActions(params)
+      const stake = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)?.stake || 0
+      if (!gameState.state.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
+        modals.advanceAction.current && modals.advanceAction.current.showZoomGameActions(params)
+      }
     }
 
     else if (event === 'table-player-action-hide') {
@@ -554,13 +557,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const stake = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)?.stake || 0
       if (!gameState.state.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
         modals.advanceAction.current && modals.advanceAction.current.show(params)
-      }
-    }
-
-    else if (event === 'table-zoom-game-player-advance-action') {
-      const stake = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)?.stake || 0
-      if (!gameState.state.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
-        modals.advanceAction.current && modals.advanceAction.current.showZoomGameAdvanceActions(params)
       }
     }
 

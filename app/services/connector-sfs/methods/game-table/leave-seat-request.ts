@@ -62,7 +62,6 @@ async function processLeaveSeat(this:RoomHandler, response) {
     this.fireAnimationEvent('table-post-blinds-hide', hideState)
     this.fireAnimationEvent('table-player-advance-action-hide', hideState)
     this.fireAnimationEvent('table-player-action-hide', hideState)
-    this.fireAnimationEvent('table-zoom-game-advance-action-hide', hideState)
     this.fireAnimationEvent('table-rejoin-hide', hideState)
     this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
