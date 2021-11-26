@@ -23,10 +23,8 @@ function getStatusName(this: RoomHandler, response: any) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  let list = this.userList || []
-  const user = list.find(_user => _user.username === response.whoseTurn)
-  
-  return user.seatId
+  const user = this.userList.find(_user => _user.username === response.whoseTurn)
+  return user?.seatId
 }
 
 function getTurnInfo(this: RoomHandler, response: any) {
