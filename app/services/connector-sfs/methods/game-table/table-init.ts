@@ -101,16 +101,37 @@ function getFlopStateInfo(this: RoomHandler, params: any) {
   return openCards.length > 0 ? 'postFlop' : 'preFlop'
 }
 
-function getUserSeatInfo(this: RoomHandler, params: any) {
+function getGameNumberOfCards(this:RoomHandler) {
+  const gameId = this.parseInt(this.roomProperties.gameId)
 
+  let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
+  if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
+  if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
+  if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+
+  return gameNumberOfCards
+
+}
+
+function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
   const flopState = getFlopStateInfo.call(this, params)
+  const currentUserCards = params.playerInfoResponseData?.playerCards || []
+  const gameNumberOfCards = getGameNumberOfCards.call(this)
 
   if (params.seatInfoRsponseData) {
-    params.seatInfoRsponseData.seatResponseDataList.forEach(user => {
-      const state = flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase()) ? 'none' : user.caption.toLowerCase()
-
+    params.seatInfoRsponseData.seatResponseDataList.forEach((user) => {
+      const state =
+        flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
+          ? 'none'
+          : user.caption.toLowerCase()
+      let cards = []
+      if (user.userName === this.sfs.mySelf?._name) {
+        cards = getFormattedCards.call(this, currentUserCards)
+      } else {
+        cards = new Array(gameNumberOfCards).fill('CB')
+      }
       result.seats.push({
         seatId: user.seatId - 1,
         userId: this.parseInt(user.userId),
@@ -122,7 +143,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         // isOnFire: this.parseBool(user.isOnFire),
         location: this.parseString(user.location),
         state,
-        cards: []
+        cards: cards,
       })
     })
   }
@@ -334,18 +355,6 @@ function getGameChipsInfo(this: RoomHandler, params: any) {
   }
 
   return result
-}
-
-function getGameNumberOfCards(this:RoomHandler) {
-  const gameId = this.parseInt(this.roomProperties.gameId)
-
-  let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
-  if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
-  if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
-  if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
-
-  return gameNumberOfCards
-
 }
 
 function getGameStateInfo(this: RoomHandler, params: any) {
