@@ -102,7 +102,7 @@ function getFlopStateInfo(this: RoomHandler, params: any) {
 }
 
 function getGameNumberOfCards(this:RoomHandler) {
-  const gameId = this.parseInt(this.roomProperties.gameId)
+  const gameId = this.parseInt(this.roomProperties.miniGameTypeId)
 
   let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
   if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
@@ -359,7 +359,7 @@ function getGameChipsInfo(this: RoomHandler, params: any) {
 
 function getGameStateInfo(this: RoomHandler, params: any) {
 
-  const gameId = this.parseInt(this.roomProperties.gameId)
+  const gameId = this.parseInt(this.roomProperties.miniGameTypeId)
 
   const gameNumberOfCards = getGameNumberOfCards.call(this)
 

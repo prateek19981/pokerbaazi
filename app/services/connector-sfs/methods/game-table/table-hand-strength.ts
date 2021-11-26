@@ -1,9 +1,24 @@
 import { HAND_STRENGTH_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function processHandStrengthInfo(this:RoomHandler, response) {
+function getHandStrengthInfo(this:RoomHandler, response) {
+  const result = { handStrength: null, timestamp: null }
 
+  if (response.handRank) {
+    result.handStrength = response.handRank
+    result.timestamp = response.timestamp
+  }
+  return result
 }
+
+async function processHandStrengthInfo(this:RoomHandler, response) {
+  const handStrengthInfo = getHandStrengthInfo.call(this, response)
+  if (handStrengthInfo.handStrength) {
+    this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
+    this.fireAnimationEvent('table-player-hand-strength-meter-update', handStrengthInfo)
+  }
+}
+
 export default {
   responseHandlers: [{
     triggerAction: HAND_STRENGTH_REQUEST,

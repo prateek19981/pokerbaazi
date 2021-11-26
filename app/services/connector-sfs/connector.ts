@@ -238,10 +238,12 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   setGameHandId(evtParams: any) {
-    const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
-    const gameHandId = activeGameInfo?.gameId
-    if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
-      this.gameHandId = gameHandId
+    if (evtParams.room.getVariable('activeGameInfo')) {
+      const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
+      const gameHandId = activeGameInfo?.gameId
+      if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+        this.gameHandId = gameHandId
+      }
     }
   }
 
@@ -253,6 +255,9 @@ export class RoomHandler extends SfSBaseConnector {
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data')) || {}
       const eventName = evtParams.cmd
+      if (eventName === CONSTANTS.HAND_STRENGTH_REQUEST) {
+        console.log(eventName, parsedResult)
+      }
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
       if (parsedResult) {
