@@ -19,7 +19,6 @@ import autoPostBB from './methods/game-table/auto-post-bbr-state-request'
 import userAction from './methods/game-table/user-action-request'
 import runItTwice from './methods/game-table/run-it-twice-request'
 import playerNotes from './methods/game-table/player-notes-request'
-import straddle from './methods/game-table/straddle-request'
 import advancePlayerAction from './methods/game-table/advance-player-action-request'
 import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
@@ -47,6 +46,7 @@ import tableQuit from './methods/game-table/table-quit'
 import throwObject from './methods/game-table/throw-object'
 import handStrength from './methods/game-table/table-hand-strength'
 import resetTableData from './methods/game-table/table-reset'
+import straddle from './methods/game-table/table-set-straddle'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -161,7 +161,6 @@ export class RoomHandler extends SfSBaseConnector {
   userActionRequest = userAction.requestMethod
   runItTwiceRequest = runItTwice.requestMethod
   playerNotesRequest = playerNotes.requestMethod
-  straddleRequest = straddle.requestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
@@ -172,6 +171,7 @@ export class RoomHandler extends SfSBaseConnector {
   gamePlayerAction = seatAction.requestMethod
   quit = tableQuit.requestMethod
   throwObject = throwObject.requestMethod
+  setStraddle = straddle.requestMethod
 
   processExtensionResponse() {
     return {
@@ -211,6 +211,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
+      [CONSTANTS.STRADDLE_REQUEST]: straddle
     }
   }
 
