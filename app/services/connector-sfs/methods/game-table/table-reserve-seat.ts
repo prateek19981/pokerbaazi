@@ -32,7 +32,7 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   result.gameHandId = this.parseInt(source.handId)
   result.timestamp = source.timestamp
 
-  if (this.parseInt(source.userId) === this.sfs.username) {   // userId not coming
+  if (this.parseInt(source.userId) === this.sfs.username) { // userId not coming
     gameState.reserveSeatMessage = this.parseString(source.message)
     gameState.userStake = this.parseFloat(source.balance)
     gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn)
