@@ -258,10 +258,11 @@ function getAdvanceTurnInfo(this: RoomHandler, params: any) {
 function getSpinnerInfo(this: RoomHandler, params: any) {
   const result: any = { timestamp: 0 }
 
-  if (params.userTurnResponseData) {
+  if (params.userTurnResponseData || params.userTurnResponseDataToOthers) {
+    const turnData = params.userTurnResponseData || params.userTurnResponseDataToOthers
     result.spinnerInfo = {
-      timerName: getTimerName.call(this, params),
-      timerTime: this.parseInt(params.userTurnResponseData.turnTime),
+      timerName: getTimerName.call(this, turnData),
+      timerTime: this.parseInt(turnData.turnTime),
       turnSeatId: this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1,
     }
   }
