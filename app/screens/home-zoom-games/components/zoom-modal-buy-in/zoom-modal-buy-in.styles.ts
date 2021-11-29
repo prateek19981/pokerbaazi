@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Z_INDEX_MODALS } from '../../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
+import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   AddCashProgressContainer: {
@@ -40,8 +40,6 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     includeFontPadding: false,
   } as TextStyle,
-
- 
 
   BuyInLabelContainer: {
     flexDirection: 'row',
@@ -85,7 +83,6 @@ export const styles = StyleSheet.create({
     width: 24,
   } as ViewStyle,
 
- 
   SliderContainer: {
     width: '100%',
     justifyContent: 'center',
@@ -133,7 +130,6 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 15,
   } as ViewStyle,
-
 
   BuyInButtonText: {
     color: colors.palette.white,
