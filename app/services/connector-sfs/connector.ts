@@ -47,6 +47,7 @@ import throwObject from './methods/game-table/table-throw-object'
 import handStrength from './methods/game-table/table-hand-strength'
 import resetTableData from './methods/game-table/table-reset'
 import straddle from './methods/game-table/table-set-straddle'
+import joinSimilar from './methods/game-table/lobby-join-similar-table'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -172,6 +173,7 @@ export class RoomHandler extends SfSBaseConnector {
   quit = tableQuit.requestMethod
   throwObject = throwObject.requestMethod
   setStraddle = straddle.requestMethod
+  joinSimilar = joinSimilar.requestMethod
 
   processExtensionResponse() {
     return {
@@ -211,7 +213,6 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
-      [CONSTANTS.STRADDLE_REQUEST]: straddle
     }
   }
 
