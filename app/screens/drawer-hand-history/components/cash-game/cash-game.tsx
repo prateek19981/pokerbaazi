@@ -22,7 +22,62 @@ const ITEM_HEIGHT = 113
 
 const screenId = 'HandHistory.CashGame'
 
-const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
+const CashGameItem = (props) => {
+  const navigation = useNavigation()
+  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
+  const SVG = +winLoss > 0 ? UpArrow : DownArrow
+  let stakes = 'NA'
+  if (blinds) {
+    const [smallBlind, bigBlind] = (blinds || '').toString().split("/")
+    stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
+      "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
+  }
+
+  const onItemPress = () => {
+    setSelectedInternalRef(internalRef)
+    navigation.navigate('DrawerHandHistorySession')
+  }
+
+  const formatDate = (date) => {
+    return moment(date).format("DD MMMM YYYY, h:mm A")
+  }
+
+  return (
+    <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
+      <View style={styles.ItemHeader}>
+        <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
+        <View style={styles.TimeContainer}>
+          <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
+          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
+        </View>
+      </View>
+      <View style={styles.ItemBody}>
+        <View style={styles.TextInfoWrapper}>
+          <View style={styles.RowCenter}>
+            <CustomImage style={styles.CoinImage} source={images['image_coin']}/>
+            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</Text>
+          </View>
+          <Text style={styles.CardInfoDescText}>Blinds</Text>
+        </View>
+        <View style={styles.TextInfoWrapper}>
+          <View style={styles.RowCenter}>
+            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
+            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+          </View>
+          <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
+        </View>
+        <View style={styles.TextInfoWrapper}>
+          <View style={styles.RowCenter}>
+            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <SVG/>
+          </View>
+          <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
+        </View>
+        <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
+      </View>
+    </CardView>
+  )
+}
 
 export const CashGameHandHistory = observer(() => {
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
@@ -135,58 +190,3 @@ export const CashGameHandHistory = observer(() => {
     </View>
   )
 })
-
-const CashGameItem = (props) => {
-  const navigation = useNavigation()
-  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
-  const SVG = +winLoss > 0 ? UpArrow : DownArrow
-  let stakes = 'NA'
-  if (blinds) {
-    stakes = convertNumberToCommasKLC((blinds || '').toString().split("/")[0], true) + "/" + convertNumberToCommasKLC((blinds || '').toString().split("/")[1], true)
-  }
-
-  const onItemPress = () => {
-    setSelectedInternalRef(internalRef)
-    navigation.navigate('DrawerHandHistorySession')
-  }
-
-  const formatDate = (date) => {
-    return moment(date).format("DD MMMM YYYY, h:mm A")
-  }
-
-  return (
-    <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
-      <View style={styles.ItemHeader}>
-        <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
-        <View style={styles.TimeContainer}>
-          <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
-        </View>
-      </View>
-      <View style={styles.ItemBody}>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomImage style={styles.CoinImage} source={images['image_coin']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{stakes || 'NA'}</Text>
-          </View>
-          <Text style={styles.CardInfoDescText}>Blinds</Text>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
-          </View>
-          <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={styles.RowCenter}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-            <SVG/>
-          </View>
-          <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
-        </View>
-        {arrow}
-      </View>
-    </CardView>
-  )
-}

@@ -89,4 +89,7 @@ export interface TourneyType {
   firstRankPrize: number
   tournamentMinPlayers?: number
   timerTournamentEndLevel?: number
+  gameType?: string
+  serverId?: number
+  serverUrl?: string
 }

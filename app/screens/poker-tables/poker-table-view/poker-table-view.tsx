@@ -1,0 +1,330 @@
+import React, { useEffect, useCallback, useRef } from 'react'
+import { View } from 'react-native'
+import { useFocusEffect } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { useStores } from '@models'
+import { CustomImage, CustomImageBackground } from '@components'
+import { Device, trackCustomEventFB } from '@utils'
+import { translate } from '@translate'
+
+import { useGamePoints } from './import/use-game-points'
+import { useGameModals } from './import/use-game-modals'
+import { useGameBlocks } from './import/use-game-blocks'
+import { useGameEvents } from './import/use-game-events'
+import { useGameTests } from './import/use-game-tests'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
+import { tableBackgrounds, tableDesks } from './assets'
+
+import { PokerTableViewProps } from './poker-table-view.props'
+import { styles } from './poker-table-view.styles'
+import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
+import { TableChatButton } from './components/table-chat-button/table-chat-button'
+// import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
+
+const PERIMETER_POINTS_COUNT = 500
+
+export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
+
+  const { tableIndex, sharedComponents } = props
+
+  const store = useStores()
+  const table = store.PokerTables.openTables[tableIndex]
+  const gameState = useGameState(table.roomId)
+  const prevRoomId = useRef<number>(null)
+
+  const points = useGamePoints()
+  const modals = useGameModals(table, sharedComponents)
+  const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
+  const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
+  const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+
+  useFocusEffect(useCallback(() => {
+    store.PokerTables.setActiveTable(table)
+  }, []))
+
+  useEffect(() => {
+    prevRoomId.current = table?.roomId
+    console.log(Date.now(), 'PokerTableView - MOUNT')
+
+    return () => {
+
+      console.log(Date.now(), 'PokerTableView - UNMOUNT')
+
+      // Hide animation blocks (user feedback first of all).
+      blocks.hideBlocks()
+
+      // When our game table screen unmounts, we should stop event handling ASAP,
+      // before DOM stops being unavailable and this results in an exception.
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
+
+      // Resetting state from custom state management
+      gameState.resetGameState(table.roomId)
+      // Setting pointsReady to false on unmounting
+      // to prevent crash in this case - if user is paying on table and exits app using android back button (all screens are unmounted)
+      // initialized is set to false for the above case
+      table.setPointsReady(false)
+      table.setInitialized(false)
+
+      // Destroy if player left this table
+      if (table.willDestroy)
+        table.destroy()
+
+      // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
+      // live reloads. Therefore, invalidating socket connection.
+      // table.c.disconnect()
+
+    }
+
+  }, [])
+
+  const handleEvent = (type: string, event: string, params: any) => {
+
+    // Update table model immediately, queue is for animations only.
+    if (type === 'data') {
+
+      // table.updateModel(event, params)
+      gameState.updateGameState(table.roomId, event, params)
+
+      // After handling tale-init, we're initialized.
+      // Note that table-init is still in the queue
+      // and will only execute in the end of table
+      // initialization.
+      if (event === 'table-init' && !table.initialized)
+        table.setInitialized(true)
+
+    } else if (type === 'animation') {
+
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event queue multiple times
+      }
+
+      // Ignore any events before table-init is received.
+      if (event !== 'table-init' && !table.initialized)
+        return
+
+      // Reset event queue upon receiving table-reset
+      if (event === 'table-reset') {
+        table.eventQueueManager.clearEventQueue(false)
+        table.eventQueueManager.emit('model', event, params)
+        return
+
+      } else if (event === 'table-shift-players') {
+        table.eventQueueManager.clearEventQueue()
+        table.replaceTable(params.roomId)
+        return
+      }
+
+      if (
+        table.isEventQueueEnabled &&
+        table.isReady &&
+        !table.isActive &&
+        !store.PokerTables.isTableExitInProgress &&
+        !store.PokerTables.isJoinSimilarInProgress
+      ) {
+        table.eventQueueManager.executeEventQueue(true)
+      }
+
+      if (
+        (!table.isReady ||
+          (table.isEventQueueEnabled &&
+            (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
+            params.timestamp))
+      ) {
+        table.eventQueueManager.addEventToQueue(event, params)
+      } else {
+        table.eventQueueManager.emit('model', event, params)
+      }
+    }
+  }
+
+  useEffect(() => {
+    (async () => {
+      if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
+        // Updating handler when the room id changes due to exiting or replacing a table
+
+        // Hide animation blocks (user feedback first of all).
+        blocks.hideBlocks()
+
+        // When our game table screen unmounts, we should stop event handling ASAP,
+        // before DOM stops being unavailable and this results in an exception.
+        table.eventQueueManager.detachQueueHandler()
+        table.c.detachEventHandler()
+        prevRoomId.current = table?.roomId
+
+        // Pass events from connector to event queue
+        table.c.attachEventHandler(handleEvent)
+
+        // Update game table and start animation
+        table.eventQueueManager.attachQueueHandler(events.handleMain)
+      }
+    })()
+  }, [table?.roomId])
+
+  useEffect(() => {
+    if (table.c) {
+      // This is to make sure we have updated handleMain registered by attachQueueHandler
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
+
+      // Pass events from connector to event queue
+      table.c.attachEventHandler(handleEvent)
+
+      // Update game table and start animation
+      table.eventQueueManager.attachQueueHandler(events.handleMain)
+    }
+
+  }, [table.c, gameState])
+
+  useEffect(() => {
+
+    // Do nothing if minimized
+    if (store.isAppMinimized)
+      return
+
+    (async () => {
+
+      // 00 - If isReconnecting is false, do nothing
+      if (table.isReconnecting) {
+
+        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting - do nothing, roomId: ', table.roomId)
+
+      }
+
+      // 01 - Connecting game table socket
+      else if (!table.connected && !table.initialized) {
+
+        console.log(Date.now(), 'PokerTableView - 01 - Connecting game table socket, roomId: ', table.roomId)
+
+        await table.connect()
+
+      }
+
+      // 02 - Initializing game table
+      else if (table.connected && !table.initialized) {
+
+        console.log(Date.now(), 'PokerTableView - 02 - Initializing game table, roomId: ', table.roomId)
+
+        await table.initialize()
+
+      }
+
+      // 03 - Initializing game points
+      else if (table.connected && table.initialized && !table.pointsReady) {
+
+        console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
+
+        // Initialize points and blocks.
+        points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
+
+        // Set player seat rotation.
+        // const shiftSeatId = ((table.userSeatId || table.userSeatId === 0) && table.userSeatId > -1) ? table.userSeatId : 0
+        // points.shiftSeats(shiftSeatId, 0, 0)
+        points.shiftSeats(0, 0)
+
+        // Pre-animate every variable with zero duration.
+        // This helps to avoid delay before first animation.
+        points.shiftPoint(0, points.timing[0])
+        points.shiftPoint(0, points.winner[0])
+        points.shiftPoint(0, points.winner[1])
+        points.shiftPoint(0, points.winner[2])
+        points.shiftPoint(0, points.dealer[0])
+        points.shiftPoint(0, points.dealer[1])
+
+        // Points are ready
+        // Triggers a re-render during which animation blocks
+        // will be rendered and mounted into the DOM.
+        table.setPointsReady(true)
+
+      }
+
+      // 04 - Everything's ready...
+      else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
+
+        console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
+
+        table.setHideBlocker(true)
+        let eventName
+        if (Device.isFree) {
+          eventName = gameState.state.isTourney ? translate('trackingEventNames.freeTournamentJoined') : translate('trackingEventNames.freeCashGameJoined')
+        } else {
+          eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+        }
+        trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, { roomId: table.roomId })
+
+      } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
+
+        if (store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) {
+
+          await blocks.hideBlocks()
+
+        } else {
+
+          await blocks.showBlocks()
+          table.setBlocksVisible(true)
+          table.eventQueueManager.executeEventQueue(false)
+
+        }
+
+      }
+    })()
+
+  }, [store.isAppMinimized, table.connected, table.initialized, table.pointsReady, table.blocksReady, store.PokerTables.isTableExitInProgress, store.PokerTables.isJoinSimilarInProgress])
+
+  useEffect(() => {
+    if (table.isReady && table.isActive) {
+      table.eventQueueManager.executeEventQueue(false)
+    }
+  }, [table.isReady, table.isActive])
+
+  useEffect(() => {
+    if (table.isReady) table.eventQueueManager.executeInitEvent()
+  }, [table.isReady])
+
+  useEffect(() => {
+    if (!store.PokerTables.isShowHandStrengthSelected) {
+      blocks.handStrength.current && blocks.handStrength.current.hide()
+      blocks.handStrengthMeter.current && blocks.handStrengthMeter.current.hide()
+    } else {
+      if (gameState.state?.userSeated) {
+        blocks?.handStrengthMeter?.current && blocks.handStrengthMeter.current.show()
+      }
+    }
+  }, [store.PokerTables.isShowHandStrengthSelected])
+
+  return (
+    <CustomImageBackground
+      imageRef={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
+      source={tableBackgrounds['classic']}
+      style={styles.Container}
+    >
+
+      <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      {/* <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} /> */}
+
+      <View style={styles.TableContainer}>
+        <CustomImage
+          ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
+          source={tableDesks['classic']}
+          style={styles.TableBackground}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
+
+        {blocks.renderBlocks()}
+
+        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState}/>
+        <TableChatButton sharedComponents={sharedComponents} gameState={gameState}/>
+
+        {tests.renderButtons()}
+
+      </View>
+
+      {modals.renderModals()}
+
+    </CustomImageBackground>
+  )
+
+})

@@ -29,7 +29,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const juspay = Juspay.getInstance()
 
   const [isLoading, setLoader] = useState(false)
-  const [isJupayIntiateFailed, setJupayIntiateFailedStatus] = useState(false)
+  const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
   const {
@@ -55,19 +55,19 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const { cardStore, netBankingStore, walletStore } = paymentMethods
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
-  const isJsupayMode = selectedPaymentMode === PaymentModes.JUSPAY
+  const isJuspayMode = selectedPaymentMode === PaymentModes.JUSPAY
   const paytmWallet = ((walletStore.walletsList || []).filter(({ name }) => (name || '').toLowerCase().includes('paytm')) || [])[0]
   const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
   const initiateHyperSdk = async (withLoader = false) => {
     if (withLoader) setLoader(true)
     const { status = '' } = await juspay.initiateHyperSdk(juspayCustomerId)
-    setJupayIntiateFailedStatus(status !== 'success')
+    setJuspayInitiateFailedStatus(status !== 'success')
     if (withLoader) setLoader(false)
     return true
   }
 
-  const juspayErrorListner = useCallback(({ juspayError, isAborted }) => {
+  const juspayErrorListener = useCallback(({ juspayError, isAborted }) => {
     clearPaymentState(false, isAborted)
     showSnackbar({
       id: ScreenId,
@@ -77,7 +77,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [])
 
-  const juspaySuccessListner = useCallback((payload) => {
+  const juspaySuccessListener = useCallback((payload) => {
     clearPaymentState(true)
     updateTransactionId(payload.orderId)
     navigation.navigate('CashierPaymentStatus')
@@ -86,7 +86,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   useEffect(() => {
     (async () => {
       setLoader(true)
-      juspay.init(juspayErrorListner, juspaySuccessListner)
+      juspay.init(juspayErrorListener, juspaySuccessListener)
       const paymentMode = await getPaymentStoreData(ScreenId)
       if (PaymentModes.JUSPAY === paymentMode) {
         await initiateHyperSdk()
@@ -101,9 +101,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   useEffect(() => {
     netBankingStore.bankList.map((bank) => {
       const { label, value, transactionSuccessRate } = bank
-      InternetBanking.map((quicKBank, index) => {
-        const isAlternametName = quicKBank.alternateName && ((label || '').toUpperCase()).includes(quicKBank.alternateName.toUpperCase())
-        if (((label || '').toUpperCase()).includes(quicKBank.name.toUpperCase()) || isAlternametName) {
+      InternetBanking.map((quickBank, index) => {
+        const isAlternateName = quickBank.alternateName && ((label || '').toUpperCase()).includes(quickBank.alternateName.toUpperCase())
+        if (((label || '').toUpperCase()).includes(quickBank.name.toUpperCase()) || isAlternateName) {
           InternetBanking[index].code = value
           InternetBanking[index].transactionSuccessRate = transactionSuccessRate
         }
@@ -117,7 +117,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && isJsupayMode) {
+    if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
       cb && await cb(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
@@ -251,11 +251,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
   }, [paymentUrl])
 
-  if (isJupayIntiateFailed) {
+  if (isJuspayInitiateFailed) {
     return (
       <View style={styles.Container}>
         <ScreenHeader title={'Add Cash'} />
-        <View style={styles.SdkInitateFailedContainer}>
+        <View style={styles.SdkInitiateFailedContainer}>
           <Text>Failed to initiate payment. Please retry</Text>
           <TouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
             <Text style={styles.ButtonText}>RETRY</Text>

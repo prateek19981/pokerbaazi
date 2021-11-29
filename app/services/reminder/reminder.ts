@@ -19,7 +19,7 @@ export class Reminder {
     const eventStreamId = await Storage.loadString('eventStreamId', false)
     let eventId, result
     if (eventStreamId?.length > 0) {
-      const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId)
+      const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId) || {}
       try {
         eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
       } catch (e) {

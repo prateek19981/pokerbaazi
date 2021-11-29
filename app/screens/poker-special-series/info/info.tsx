@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { converToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
+import { convertToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -57,7 +57,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
             <View style={styles.CountDownContainer}>
               <Text style={styles.CountDownHeader}>{info.countdownSection.countdownTitle}</Text>
               <CountDown
-                timeLeft={(converToLocalTimestamp(info.countdownSection.countdownEndTime).getTime() - Date.now()) / 1000}
+                timeLeft={(convertToLocalTimestamp(info.countdownSection.countdownEndTime).getTime() - Date.now()) / 1000}
                 onFinish={() => {}}
               />
             </View>

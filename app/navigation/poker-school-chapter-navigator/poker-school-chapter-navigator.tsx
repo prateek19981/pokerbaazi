@@ -1,21 +1,22 @@
 import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { observer } from 'mobx-react-lite'
 
 import { colors } from '@theme'
 import { styles } from './poker-school-chapter-navigator.styles'
+import { Device } from '@utils'
+
+import { ChapterDetailsTabs } from '@constants'
 import { PokerSchoolTabQuizList, PokerSchoolTabVideoList } from '../../screens/poker-school-chapter/components'
 
 const Tab = createMaterialTopTabNavigator()
 
-export interface SchoolChapterNavigatorProps {}
+export interface SchoolChapterNavigatorProps {
+  tabs: any
+}
 
-const tabs: any[] = [
-  { name: 'VIDEOS', component: PokerSchoolTabVideoList, },
-  { name: 'QUIZ', component: PokerSchoolTabQuizList, },
-]
+export const PokerSchoolChapterNavigator: React.FunctionComponent<SchoolChapterNavigatorProps> = (props) => {
 
-export const PokerSchoolChapterNavigator: React.FunctionComponent<SchoolChapterNavigatorProps> = observer(() => {
+  const { tabs } = props
 
   return (
     <Tab.Navigator
@@ -28,13 +29,14 @@ export const PokerSchoolChapterNavigator: React.FunctionComponent<SchoolChapterN
         tabBarPressColor: colors.palette.transparent,
         tabBarBounces: true,
         tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle
+        tabBarItemStyle: { ...styles.TabBarContentContainerStyle, width: tabs.length > 1 ? (((Device.screenWidth) / 2) - 17.5) : ((Device.screenWidth) - 35) }
       }}
     >
-
-      {tabs.map((tab) => (
-        <Tab.Screen key={tab.name} {...tab} />
-      ))}
+      {tabs.map(tab => {
+        if (tab.name === ChapterDetailsTabs.VIDEOS) tab = { ...tab, component: PokerSchoolTabVideoList }
+        if (tab.name === ChapterDetailsTabs.QUIZ) tab = { ...tab, component: PokerSchoolTabQuizList }
+        return <Tab.Screen key={tab.name} {...tab} />
+      })}
     </Tab.Navigator>
   )
-})
+}

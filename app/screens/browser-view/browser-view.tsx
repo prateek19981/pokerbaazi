@@ -98,7 +98,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         }}
         // For media autoplay
         mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-        userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
+        // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
       />
     </ContainerView>
   ) : null

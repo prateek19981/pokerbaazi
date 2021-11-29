@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.1.20+staging-test.soft",
+  "version": "2.1.23+staging-prod.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.0.43",
   "scripts": {
@@ -25,7 +25,7 @@
     "pods": "cd ios && pod repo update && pod install && cd ..",
     "solidarity": "solidarity",
     "storybook": "start-storybook -p 9001 -c ./storybook",
-    "test": "jest --config=./jest.config.js",
+    "test": "jest",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "reset": "./bin/reset.sh",
     "deploy": "node ./bin/deploy.js",
@@ -120,7 +120,7 @@
     "react-native-youtube-iframe": "^2.1.2",
     "react-native-zip-archive": "^6.0.3",
     "recyclerlistview": "^3.0.5",
-    "rn-update-apk": "^5.0.0",
+    "rn-update-apk": "^4.5.1",
     "rxjs": "^6.6.3",
     "semver": "^7.3.5",
     "sfs2x-api": "^1.7.17-a",
@@ -132,6 +132,9 @@
     "validate.js": "0.13.1",
     "victory-native": "^35.5.5",
     "zxcvbn": "^4.4.2"
+  },
+  "jest": {
+    "preset": "jest-react-native"
   },
   "devDependencies": {
     "@babel/core": "7.15.5",
@@ -146,9 +149,11 @@
     "@types/react-test-renderer": "17.0.1",
     "@typescript-eslint/eslint-plugin": "4.31.0",
     "@typescript-eslint/parser": "4.31.0",
+    "babel-jest": "^27.3.1",
     "babel-plugin-module-resolver": "4.1.0",
     "babel-plugin-transform-remove-console": "6.9.4",
     "babel-preset-expo": "8.4.1",
+    "babel-preset-react-native": "^4.0.1",
     "eslint": "7.32.0",
     "eslint-config-prettier": "8.3.0",
     "eslint-config-standard": "16.0.3",
@@ -161,7 +166,8 @@
     "eslint-plugin-standard": "4.0.0",
     "husky": "7.0.2",
     "inquirer": "8.1.2",
-    "jest": "27.1.1",
+    "jest": "^27.1.1",
+    "jest-react-native": "^18.0.0",
     "jetifier": "2.0.0",
     "metro-config": "0.66.2",
     "npm-run-all": "4.1.5",
@@ -172,6 +178,7 @@
     "react-native-builder-bob": "0.18.1",
     "react-native-svg-transformer": "0.14.3",
     "react-powerplug": "1.0.0",
+    "react-test-renderer": "^17.0.2",
     "reactotron-mst": "^3.1.3",
     "reactotron-react-native": "^5.0.0",
     "rimraf": "3.0.2",

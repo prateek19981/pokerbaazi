@@ -21,7 +21,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const getContentValue = (item) => {
     if (item) {
-      return (`${convertNumberToCommasKLC(smallBlind, true, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false)}`)
+      return (`${convertNumberToCommasKLC(smallBlind, true, false, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false, false)}`)
     } else {
       return 0
     }

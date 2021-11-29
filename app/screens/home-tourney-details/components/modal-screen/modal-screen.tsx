@@ -9,15 +9,10 @@ import { Icon } from '@theme'
 import { styles } from './modal-screen.styles'
 import { translate } from '@translate'
 import { CustomTouchableOpacity } from '../../../../components/custom-touchable-opacity'
+import { TourneyType } from '@constants'
 
 export interface ModalScreenProps {
-  tourney: {
-    status: number
-    tourneyId: number
-    serverId: string
-    gameType: number
-    serverUrl: string
-  }
+  tourney: TourneyType
   buyIn: number
   isUserRegistered: boolean
   setTourneyRegistration: (action, tourneyId, serverId, gameType, serverUrl, userName) => Promise<void>
@@ -130,7 +125,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                       <Text style={styles.AmountText}>Ticket</Text>
                     </View>
                     )}
-                <Text style={[styles.StaticText, { marginLeft: 11 }]}>Buy-in</Text>
+                <Text style={styles.StaticTextLeft}>Buy-in</Text>
               </View>
 
               <View style={styles.BalanceContainer}>
@@ -140,7 +135,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                     {convertNumberToCommasKLC(Number(myBalance), true, false, true)}
                   </Text>
                 </View>
-                <Text style={[styles.StaticText, { marginRight: 11 }]}>My Balance</Text>
+                <Text style={styles.StaticTextRight}>My Balance</Text>
               </View>
             </View>
             {showPromoBalanceText && (

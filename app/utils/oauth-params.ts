@@ -66,16 +66,17 @@ const getDeviceModel = (): string => {
 
 const getCommonParams = async () => {
   return {
-    "device_fingerprint": getDeviceFingerprintId(),
-    "app_type": Device.appType,
-    "screen_size": getScreenSize(),
-    "operating_system": getOS(),
-    "device_type": "2", // Default for mobile,
-    "device_model": getDeviceModel(),
-    "device_unique_id": getDeviceId(),
-    "device_ad_identifier": await getDeviceAdId(),
-    "pack_version": getPackVersion(),
-    "build_version": getBuildVersion(),
+    'device_fingerprint': getDeviceFingerprintId(),
+    'app_type': Device.appType,
+    'for_app': Device.appGroupType,
+    'screen_size': getScreenSize(),
+    'operating_system': getOS(),
+    'device_type': '2', // Default for mobile,
+    'device_model': getDeviceModel(),
+    'device_unique_id': getDeviceId(),
+    'device_ad_identifier': await getDeviceAdId(),
+    'pack_version': getPackVersion(),
+    'build_version': getBuildVersion(),
   }
 }
 
@@ -95,15 +96,15 @@ const getSignInParams = async () => {
     Sentry.log(`Error while preparing sign in params: ${error}`)
     // Return required fields with default values
     return {
-      "app_type": 0,
-      "device_type": "2",
-      "device_fingerprint": "NOT_FOUND",
-      "screen_size": "NOT_FOUND",
-      "operating_system": "NOT_FOUND",
-      "device_model": "",
-      "device_unique_id": "",
-      "pack_version": "",
-      "build_version": "",
+      'app_type': 0,
+      'device_type': '2',
+      'device_fingerprint': 'NOT_FOUND',
+      'screen_size': 'NOT_FOUND',
+      'operating_system': 'NOT_FOUND',
+      'device_model': '',
+      'device_unique_id': '',
+      'pack_version': '',
+      'build_version': '',
     }
   }
 }

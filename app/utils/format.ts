@@ -43,26 +43,6 @@ export const addKLCToNumber = (value) => {
   return res
 }
 
-// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
-// export const addKLCToNumber = (value, afterDot = 0) => {
-//
-//   let res = value
-//   const len = value.toString().length
-//   if ([4, 5, 6].includes(len)) {
-//     res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
-//     res = (Math.round(res * 100) / 100) + "K"
-//   } else {
-//     res = (Math.abs(Number(value)) / 1.0e6).toFixed(2)
-//     res = (Math.round(res * 100) / 100) + "M"
-//   }
-//   if (res === "100.00K") {
-//     res = "100K"
-//   } else if (res === "1000K" || res === "1000.00K" || res === "1.00M") {
-//     res = "1M"
-//   }
-//   return res
-// }
-
 /**
  * isToDecimal should be true if wants decimal only if necessary
  * */
@@ -71,68 +51,58 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
   return isToDecimal ? (Math.floor(number) === number ? number.toFixed(0) : number.toFixed(decimalPlaces)) : number.toFixed(decimalPlaces)
 }
 
-// NOTE: [AVNEET] -> Temporarily wrote new logic for converting numbers, if verified, remove below
-
-// export const convertNumberToCommasKLC = (value, forceKLC = false, forceComma = false, forceRound = false) => {
-//   try {
-//     let negativeFlag = false
-//     if (value < 0) {
-//       negativeFlag = true
-//       value = value * -1
-//     }
-//     if (forceRound) value = Math.floor(value)
-//     let finalValue = value
-//     if (isNumber(value)) {
-//       if (value % 1 === 0) value = Math.round(value)
-//       const roundedValue = Math.floor(value)
-//       const digitCount = roundedValue.toString().length
-//       if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
-//       else if (digitCount === 3) finalValue = roundedValue
-//       // else if (digitCount === 4) finalValue = forceKLC ? addKLCToNumber(roundedValue) : addCommasToNumber(roundedValue)
-//       else finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
-//     }
-//     if (negativeFlag) return "-" + finalValue
-//     return finalValue
-//   } catch (e) {
-//     console.error('Exception in converting number to a readable format.', e)
-//     console.error('Tried Number: ', value)
-//     return value
-//   }
-// }
-
-export const convertNumberToCommasKLC = (value: number|string, forceKLC = false, forceComma = false, forceRound = false) => {
+export const convertNumberToCommasKLC = (value: number|string, forceKLC = false, forceComma = false, forceRound = false, allowTrailingZeros = true) => {
   try {
     if (!isNumber(value)) {
-      // value !== null && console.error('Not a number. Tried value: ', value)
       return value
+    } else {
+      value = +value
     }
 
-    let negativeFlag = false
-    if (value < 0) {
-      negativeFlag = true
+    const isNegative = value < 0
+
+    if (isNegative) {
       value = value * -1
     }
+
     if (forceRound) value = Math.floor(value)
-    let finalValue = value
-    if (isNumber(value)) {
-      if (value % 1 === 0) value = Math.round(value)
-      const roundedValue = Math.floor(value)
-      const digitCount = roundedValue.toString().length
-      if (digitCount <= 2) finalValue = (value % 1 === 0) ? value : Number(value).toFixed(2)
-      else if (digitCount === 3) finalValue = roundedValue
-      else if ([4, 5].includes(digitCount)) finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
-      else finalValue = addKLCToNumber(roundedValue)
+
+    let finalValue: number|string
+
+    if (value % 1 === 0) {
+      value = Math.round(value)
     }
-    if (negativeFlag) return "-" + finalValue
-    return finalValue
+
+    const roundedValue = Math.floor(value)
+    const digitCount = roundedValue.toString().length
+
+    if (digitCount <= 2) {
+
+      finalValue = (value % 1 === 0) ? value : allowTrailingZeros ? value.toFixed(2) : parseFloat(value.toFixed(2))
+
+    } else if (digitCount === 3) {
+
+      finalValue = roundedValue
+
+    } else if ([4, 5].includes(digitCount)) {
+
+      finalValue = forceComma ? addCommasToNumber(roundedValue) : addKLCToNumber(roundedValue)
+
+    } else {
+
+      finalValue = addKLCToNumber(roundedValue)
+
+    }
+
+    return (isNegative ? "-" : "") + finalValue
+
   } catch (e) {
-    console.error('Exception in converting number to a readable format.', e)
-    console.error('Tried Number: ', value)
     return value
   }
 }
 
-const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+const monthNames = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
   "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 ]
 
@@ -153,21 +123,21 @@ export const getLastFourSession = () => {
   return sessions
 }
 
-export const yearlyQuaters = [
+export const yearlyQuarters = [
   { from: 'April', to: 'June' },
   { from: 'July', to: 'Sep' },
   { from: 'Oct', to: 'Dec' },
   { from: 'Jan', to: 'Mar' },
 ]
 
-export const converToLocalTimestamp = (timestamp) => {
+export const convertToLocalTimestamp = (timestamp) => {
   const _timestamp = new Date(timestamp)
   return new Date(_timestamp.getTime() + _timestamp.getTimezoneOffset() * 60000) }
 
 export const getDate = (timestamp, convertToLocal = false) => {
   let _timestamp = new Date(timestamp)
   if (convertToLocal) {
-    _timestamp = converToLocalTimestamp(timestamp)
+    _timestamp = convertToLocalTimestamp(timestamp)
 
   }
   return `${new Date(_timestamp).getDate()} ${monthNames[new Date(_timestamp).getMonth()]}`
@@ -176,7 +146,7 @@ export const getDate = (timestamp, convertToLocal = false) => {
 export const getTime = (timestamp, convertToLocal = false) => {
   let _timestamp = new Date(timestamp)
   if (convertToLocal) {
-    _timestamp = converToLocalTimestamp(timestamp)
+    _timestamp = convertToLocalTimestamp(timestamp)
   }
   const hours = new Date(_timestamp).getHours()
   let minutes = String(new Date(_timestamp).getMinutes())

@@ -6,7 +6,7 @@ import * as RNFileSystem from 'react-native-fs'
 import { useNavigation } from '@react-navigation/core'
 
 import { Button, CardView, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
-import { images, getLastFourSession, yearlyQuaters, RNShare, Device } from '@utils'
+import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
@@ -158,7 +158,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   const keyExtractor = (item: any, index: number) => String(index)
 
   const showPreview = (quarter: string, docLink: string) => {
-    navigation.navigate({ name: 'CashierTdsCertificatePreviewModal', params: { financialYear, quarter, docLink } })
+    navigation.navigate('CashierTdsCertificatePreviewModal', { financialYear, quarter, docLink })
   }
 
   const onPdfLoad = (index) => {
@@ -196,9 +196,9 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
             </View>
             <View style={styles.CertificateInfo}>
               <Text style={styles.CertificateNoText} >{`Q${item.quarter}`}</Text>
-              <Text style={styles.CertificateDate} >{yearlyQuaters[item.quarter - 1].from}</Text>
+              <Text style={styles.CertificateDate} >{yearlyQuarters[item.quarter - 1].from}</Text>
               <Text style={styles.CertificateDate} >-</Text>
-              <Text style={styles.CertificateDate}>{yearlyQuaters[item.quarter - 1].to}</Text>
+              <Text style={styles.CertificateDate}>{yearlyQuarters[item.quarter - 1].to}</Text>
             </View>
           </View>
         </TouchableOpacity>

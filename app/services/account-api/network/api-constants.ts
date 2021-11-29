@@ -64,6 +64,7 @@ export const API_PATH = {
   RETRIEVE_LEADERBOARD_HISTORY_V2: 'v2/leaderboard/history',
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
+  RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALCODE_V2: '/v2/user/referral/refer',
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',

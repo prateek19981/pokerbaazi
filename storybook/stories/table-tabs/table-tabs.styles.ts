@@ -1,15 +1,18 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    paddingBottom: 50
+  } as ViewStyle,
 
   TabsContainer: {
     height: 120,
     backgroundColor: colors.palette.black1A,
   } as ViewStyle,
 
-  Container: {
+  UseContainer: {
     paddingVertical: 5,
     flexDirection: 'row',
     justifyContent: 'center'

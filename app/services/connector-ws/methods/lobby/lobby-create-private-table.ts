@@ -9,7 +9,7 @@ function processPrivateTable(this: LobbyConnector, response: any) {
   const allTables = source.privateTableDetails
   if (allTables?.length > 0 && isSuccess) {
 
-    allTables.map(table => {
+    allTables.forEach(table => {
       result.tables = {
         id: this.parseInt(table.id),
         tableName: this.parseString(table.tableName),
@@ -17,8 +17,8 @@ function processPrivateTable(this: LobbyConnector, response: any) {
         tourneyId: this.parseInt(table.tournamentId),
         gameId: this.parseInt(table.gameId),
         inviteCode: this.parseInt(table.inviteCode),
-        smallBlind: this.parseInt(table.smallBlind),
-        bigBlind: this.parseInt(table.bigBlind),
+        smallBlind: this.parseFloat(table.smallBlind),
+        bigBlind: this.parseFloat(table.bigBlind),
         minBuyIn: this.parseInt(table.minBuyIn),
         maxBuyIn: this.parseInt(table.maxBuyIn)
       }
@@ -33,7 +33,7 @@ function processPrivateTable(this: LobbyConnector, response: any) {
   return result
 }
 
-async function createPrivateTable(this: LobbyConnector, gameType: number, bigBlind: number, gameId: number, maxBuyIn: number, minBuyIn: number, players: number, smallBlind: number) {
+async function createPrivateTable(this: LobbyConnector, gameType: number, smallBlind: number, bigBlind: number, minBuyIn: number, maxBuyIn: number, players: number) {
   const session = this.getSession()
   try {
     const response: any = await this.emitAsync(
@@ -42,7 +42,7 @@ async function createPrivateTable(this: LobbyConnector, gameType: number, bigBli
         userId: session.USER_ID,
         gameType: gameType,
         bigBlind: bigBlind,
-        gameId: gameId,
+        gameId: gameType,
         maxBuyIn: maxBuyIn,
         minBuyIn: minBuyIn,
         players: players,

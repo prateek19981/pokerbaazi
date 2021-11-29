@@ -1,31 +1,35 @@
 [
   {
-    "time": "2021-11-23T04:46:44.389Z",
-    "version": "2.1.20+staging-test.soft",
+    "time": "2021-11-26T02:57:10.182Z",
+    "version": "2.1.23+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.23.apk"
+  },
+  {
+    "time": "2021-11-25T06:57:55.255Z",
+    "version": "2.1.22+staging-test.soft",
     "changes": [
       "Bug fixes & improvements"
     ]
   },
   {
-    "time": "2021-11-22T08:35:07.724Z",
-    "version": "2.1.19+staging-test.soft",
+    "time": "2021-11-23T13:31:26.388Z",
+    "version": "2.1.21+staging-test.soft",
     "changes": [
       "Bug fixes & improvements"
     ]
   },
   {
-    "time": "2021-11-22T07:28:45.288Z",
+    "time": "2021-11-24T14:39:11.468Z",
     "version": "2.1.18+release.soft.force",
     "changes": [
       "General bug fixes and performance improvements"
-    ]
-  },
-  {
-    "time": "2021-11-22T02:39:02.521Z",
-    "version": "2.1.17+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.18.apk"
   },
   {
     "time": "2021-11-16T11:07:35.921Z",
@@ -43,25 +47,10 @@
     ]
   },
   {
-    "time": "2021-11-15T04:23:17.876Z",
-    "version": "2.1.14+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
     "time": "2021-11-12T11:33:13.559Z",
     "version": "2.1.12+release.soft",
     "changes": [
       "Rs.10 Mein 10 Lakhpati is here! Take your chance to win 1 LAC with a buy-in of just Rs. 10. We're giving you 18 chances to qualify every week!"
-    ]
-  },
-  {
-    "time": "2021-11-12T07:43:19.467Z",
-    "version": "2.1.10+staging-prod.soft",
-    "changes": [
-      "Splash screen updated",
-      "Table theme updated"
     ]
   },
   {
@@ -75,14 +64,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.7.apk"
-  },
-  {
-    "time": "2021-11-02T12:32:57.418Z",
-    "version": "2.1.6+staging-prod.soft.force",
-    "changes": [
-      "App splash updated",
-      "Table theme updated"
-    ]
   },
   {
     "time": "2021-11-02T09:28:44.908Z",

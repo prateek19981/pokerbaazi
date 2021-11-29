@@ -5,4 +5,5 @@ export interface FilterButtonsMultipleProps {
   setDataFilter?: (arg) => void
   style?: StyleProp<ViewStyle>
   reloading?: boolean
+  focused?: boolean
 }

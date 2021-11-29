@@ -8,6 +8,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  HeaderContainer: {
+    backgroundColor: colors.palette.blue04,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+  } as ViewStyle,
+
   ItemLeftHeaderContainer: {
     height: 55,
   } as ViewStyle,

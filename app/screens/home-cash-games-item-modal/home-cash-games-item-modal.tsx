@@ -319,7 +319,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               <View style={styles.ModalHeaderContentValues}>
                 <CustomImage source={images['blinds-icon']} height={18} width={18}/>
                 <Text style={styles.ContentValue}>
-                  {item && convertNumberToCommasKLC(item.smallBlind, true, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false)}
+                  {item && convertNumberToCommasKLC(item.smallBlind, true, false, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false, false)}
                 </Text>
               </View>
               <Text style={styles.ContentText}>Blinds</Text>

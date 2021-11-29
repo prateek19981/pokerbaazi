@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, RangeSlider, Header } from '@components'
-import { Device, images, ScrollView, TextInput } from '@utils'
+import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -46,11 +46,12 @@ const sections: any = [
   },
   {
     title: translate(`privateTable.stakes`) + ':',
-    minValue: '1/2',
+    minValue: '0.5/1',
     maxValue: '500/1K',
     slider: true,
     key: { slider: 'slider', picker: 'picker' },
     options: [
+      { label: '0.5/1', value: '0.5/1' },
       { label: '1/2', value: '1/2' },
       { label: '2/5', value: '2/5' },
       { label: '3/6', value: '3/6' },
@@ -100,10 +101,10 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
   const imagesRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
   const btnTextRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
 
-  const { createPrivateTable, isCreateTableLoading } = store.HomePrivateGamesStore
-  const self = useRef({
-    bigBlind: 2,
-    smallBlind: 1,
+  const { isCreateTableLoading } = store.HomePrivateGamesStore
+  const tableConfig = useRef({
+    bigBlind: 1,
+    smallBlind: 0.5,
     gameId: 1,
     maxBuyIn: 100,
     minBuyIn: 20,
@@ -124,9 +125,9 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
   )
 
   const handleCreatePrivateTable = async () => {
-    self.maxBuyIn = self.maxBuyIn * self.bigBlind
-    self.minBuyIn = self.minBuyIn * self.bigBlind
-    const res = await createPrivateTable(self)
+    tableConfig.maxBuyIn = tableConfig.maxBuyIn * tableConfig.bigBlind
+    tableConfig.minBuyIn = tableConfig.minBuyIn * tableConfig.bigBlind
+    const res = await store.HomePrivateGamesStore.createPrivateTable(tableConfig)
     if (res) {
       navigation.goBack()
       const item = res.tables
@@ -143,8 +144,8 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
         value = value.split('/')
         const smallBlind = Number(value[0])
         const bigBlind = Number(value[1])
-        self.smallBlind = smallBlind
-        self.bigBlind = bigBlind
+        tableConfig.smallBlind = smallBlind
+        tableConfig.bigBlind = bigBlind
       }
     } else {
 
@@ -162,7 +163,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
 
       preIndexes[key] = index
     }
-    self[key] = value
+    tableConfig[key] = value
   }
 
   return (
@@ -170,11 +171,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
       <Header
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
-        containerStyle={{
-          backgroundColor: colors.palette.blue04,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <ScrollView>
         <CardView style={styles.CardView} >

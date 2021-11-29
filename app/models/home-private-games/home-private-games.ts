@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
+import { SnackbarStatus } from '@constants'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const HomePrivateGamesModel = types
@@ -53,9 +53,9 @@ export const HomePrivateGamesModel = types
 
     createPrivateTable: flow(function*(tableDetails) {
       if (self.list.length < self.maxTableCount) {
-        const { gameType, bigBlind, maxBuyIn, minBuyIn, players, smallBlind } = tableDetails
+        const { gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players } = tableDetails
         self.isCreateTableLoading = true
-        const response = yield self.env.lobbyConnector.createPrivateTable(gameType, bigBlind, gameType, maxBuyIn, minBuyIn, players, smallBlind)
+        const response = yield self.env.lobbyConnector.createPrivateTable(gameType, smallBlind, bigBlind, minBuyIn, maxBuyIn, players)
         self.isCreateTableLoading = false
         if (response.success) {
           if (response.tables) {

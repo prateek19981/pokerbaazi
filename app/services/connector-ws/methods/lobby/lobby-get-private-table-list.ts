@@ -9,15 +9,15 @@ function processPrivateTableList(this: LobbyConnector, response: any) {
   const allTables = source.privateTableDetails
   if (allTables && isSuccess) {
 
-    allTables.map((table) => {
+    allTables.forEach((table) => {
       result.list.push({
         id: this.parseInt(table.id),
         roomId: this.parseInt(table.tableId),
         tourneyId: this.parseInt(table.tournamentId),
         gameId: this.parseInt(table.gameId),
         inviteCode: this.parseInt(table.inviteCode),
-        smallBlind: this.parseInt(table.smallBlind),
-        bigBlind: this.parseInt(table.bigBlind),
+        smallBlind: this.parseFloat(table.smallBlind),
+        bigBlind: this.parseFloat(table.bigBlind),
         minBuyIn: this.parseInt(table.minBuyIn),
         maxBuyIn: this.parseInt(table.maxBuyIn)
       })

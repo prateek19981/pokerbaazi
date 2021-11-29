@@ -272,6 +272,15 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
   } as ViewStyle,
 
+  LimitsCardView: {
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+    marginBottom: 16,
+  } as ViewStyle,
+
   InternalCardView: {
     marginTop: 16,
     paddingVertical: 14,
@@ -328,7 +337,6 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 12,
   } as TextStyle,
-
 
   completeKYCButton: {
     height: 21,

@@ -254,7 +254,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16
   } as ViewStyle,
 
-  ModalInfoInnerConatiner: {
+  ModalInfoInnerContainer: {
     marginTop: 50,
     marginBottom: 30,
     marginHorizontal: 24,

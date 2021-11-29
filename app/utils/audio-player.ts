@@ -3,21 +3,20 @@ import { config } from '@config'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../services/sentry'
-
 export const sounds = {
-  check: { file: require('../screens/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
-  fold: { file: require('../screens/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
-  betChips: { file: require('../screens/poker-table-view/assets/sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
-  chipCollection: { file: require('../screens/poker-table-view/assets/sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
-  chipDistribution: { file: require('../screens/poker-table-view/assets/sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
-  playerTurn: { file: require('../screens/poker-table-view/assets/sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
-  timeEnding: { file: require('../screens/poker-table-view/assets/sounds/player-turn-extra-time.mp3'), title: 'Time Ending', icon: '', count: 1 },
-  cardsDeal: { file: require('../screens/poker-table-view/assets/sounds/card-deal.mp3'), title: 'Deal Cards', icon: '', count: 1 },
-  flipCard: { file: require('../screens/poker-table-view/assets/sounds/card-deal-flip-card.mp3'), title: 'Flip Card', icon: '', count: 1 },
-  flop: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Flop', icon: '', count: 1 },
-  turn: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
-  river: { file: require('../screens/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
-  raiseBar: { file: require('../screens/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
+  check: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
+  fold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
+  betChips: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
+  chipCollection: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
+  chipDistribution: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
+  playerTurn: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
+  timeEnding: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-turn-extra-time.mp3'), title: 'Time Ending', icon: '', count: 1 },
+  cardsDeal: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal.mp3'), title: 'Deal Cards', icon: '', count: 1 },
+  flipCard: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-flip-card.mp3'), title: 'Flip Card', icon: '', count: 1 },
+  flop: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Flop', icon: '', count: 1 },
+  turn: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
+  river: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
+  raiseBar: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
   endBossAnthem: { file: require('../screens/lobby-home/sounds/endboss-theme.mp3'), title: 'End Boss', icon: '', count: 1 },
 }
 
