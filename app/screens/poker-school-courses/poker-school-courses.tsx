@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  FilterButtons,
+  PokerSchoolFilterButtons,
   GenericErrorLottie,
   LoadProgress,
   PokerSchoolCourseCard,
@@ -20,8 +20,6 @@ import { images } from '@utils'
 
 export interface SchoolCoursesProps {}
 
-const screenId = 'PokerSchoolCourses'
-
 export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
@@ -29,13 +27,13 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
-  const { coursesFilters, filteredCourses } = store.PokerSchoolStore.Courses
+  const { coursesFilters, filteredCourses, resetFilters } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     if (isFocused && filteredCourses.length === 0) {
       (async () => {
         setIsLoading(true)
-        await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)
+        await store.PokerSchoolStore.Courses.fetchCoursesList()
         setIsLoading(false)
       })()
     }
@@ -58,7 +56,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.Courses.fetchCoursesList(screenId)
+    await store.PokerSchoolStore.Courses.fetchCoursesList()
     setRefreshing(false)
   }
 
@@ -80,8 +78,8 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {filteredCourses &&
-      <FilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+      {filteredCourses.length > 0 &&
+      <PokerSchoolFilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={resetFilters}/>}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
         : <FlatList
           keyExtractor={(item, index) => String(index)}

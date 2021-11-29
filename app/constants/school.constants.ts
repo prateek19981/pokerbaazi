@@ -12,6 +12,11 @@ export enum AnswerType {
   CORRECT = 'CORRECT'
 }
 
+export enum ChapterDetailsTabs {
+  VIDEOS = 'VIDEOS',
+  QUIZ = 'QUIZ'
+}
+
 export const promotionalData = [
   {
     id: 1,
