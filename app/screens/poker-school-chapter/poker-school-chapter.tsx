@@ -32,7 +32,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const [totalNumLines, setTotalNumLines] = useState(undefined)
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
 
-  const { fetchChapterDetails, chapterDetails } = store.PokerSchoolStore.Courses
+  const { fetchChapterDetails, chapterDetails, chapterTabs } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -115,7 +115,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
               {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
             </Text> : null}
             <View style={styles.TabNavigator}>
-              <PokerSchoolChapterNavigator />
+              <PokerSchoolChapterNavigator tabs = {chapterTabs}/>
             </View>
           </ScrollView> : <View style={styles.EmptyStateMessage}>
             {listEmptyComponent()}

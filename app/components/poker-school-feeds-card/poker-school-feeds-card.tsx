@@ -105,11 +105,6 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
       videoId={videoURL}
       onChangeStateCustom={onStateChange}
     />
-    <TouchableOpacity
-      // TouchableOpacity to "steal" taps
-      // just cover the top 3 dots
-      style={styles.CoverDot}
-    />
   </View>)
 
   return (

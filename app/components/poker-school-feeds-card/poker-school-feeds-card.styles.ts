@@ -91,11 +91,4 @@ export const styles = StyleSheet.create({
   YouTubeContainer: {
     backgroundColor: colors.palette.black,
   } as ViewStyle,
-
-  CoverDot: {
-    top: 0,
-    height: 50,
-    width: '100%',
-    position: 'absolute',
-  } as ViewStyle,
 })

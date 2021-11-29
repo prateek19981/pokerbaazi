@@ -101,7 +101,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   )
 
   const watchNowHandler = async () => {
-    const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
+    const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos()
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
 
@@ -116,7 +116,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       {
         isLoading
           ? <LoadProgress />
-          : individualCourseDetail.courseId.length > 0 ? <View style={styles.IndividualContainer}>
+          : individualCourseDetail.courseId?.length > 0 ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
