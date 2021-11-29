@@ -20,7 +20,6 @@ import { withRootStore } from '../extensions/with-root-store'
 import ApiService from '../../services/account-api/network/api-service'
 import {
   getFirebaseUser,
-  deleteSecondaryFirebase,
   getFirebaseCustomClaimsUserId,
   getFirebaseInstance,
   initFirebase,
@@ -379,7 +378,6 @@ const authSessionActions = (self) => ({
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
-    yield deleteSecondaryFirebase()
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
@@ -433,6 +431,13 @@ const authSessionActions = (self) => ({
       }
     }
   }),
+
+  updateFirebaseDeviceToken: flow(function* (data) {
+    Api.updateFirebaseDeviceToken({
+      'device_token': data.deviceToken,
+      'firebase_token': data.firebaseToken
+    })
+  })
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'

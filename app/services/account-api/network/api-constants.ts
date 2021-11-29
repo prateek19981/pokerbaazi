@@ -106,6 +106,7 @@ export const API_PATH = {
   FORGET_PASSWORD: '/oauth/activate/forget-password',
   USER_SIGNIN_OTP: '/oauth/user/signin/otp',
   USER_SIGNUP_OTP: '/oauth/user/signup/otp',
+  UPDATE_FIREBASE_DEVICE_TOKEN: '/oauth/activate/update-device-token',
   RETRIEVE_STATES_LIST: '/state',
   DELETE_DEBIT_CARD: '/user/payment/credential',
 

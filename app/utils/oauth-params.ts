@@ -1,9 +1,10 @@
 import { PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
-import { Sentry } from '../services/sentry'
 import { Device } from './device'
 import RNAdvertisingId from 'react-native-advertising-id'
 import { AppGeoLocation } from './app-geo-location'
+import { Sentry } from '../services/sentry'
+import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 
 const getScreenSize = (): string => {
   try {
@@ -77,6 +78,7 @@ const getCommonParams = async () => {
     'device_ad_identifier': await getDeviceAdId(),
     'pack_version': getPackVersion(),
     'build_version': getBuildVersion(),
+    'device_token': await getFirebaseNotificationToken(),
   }
 }
 
