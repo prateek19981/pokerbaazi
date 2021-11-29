@@ -43,36 +43,6 @@ export const styles = StyleSheet.create({
     top: 8 * Device.tableScale,
   } as ImageStyle,
 
-  ButtonHand: {
-    position: 'absolute',
-    bottom: Device.tableScale,
-    left: 20 * Device.tableScale,
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
-    borderRadius: 40 * Device.tableScale,
-    borderWidth: 2 * Device.tableScale,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 11,
-  } as ViewStyle,
-
-  ButtonChat: {
-    position: 'absolute',
-    bottom: Device.tableScale,
-    right: 20 * Device.tableScale,
-    height: 40 * Device.tableScale,
-    width: 40 * Device.tableScale,
-    borderRadius: 40 * Device.tableScale,
-    borderWidth: 2 * Device.tableScale,
-    borderColor: colors.palette.blue48,
-    backgroundColor: colors.palette.black0E,
-    justifyContent: 'center',
-    alignItems: 'center',
-    zIndex: 11,
-  } as ViewStyle,
-
   TableContainer: {
     width: Device.tableWidth,
     height: Device.tableHeight,

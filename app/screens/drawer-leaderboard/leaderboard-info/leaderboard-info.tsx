@@ -18,6 +18,21 @@ import { styles } from './leaderboard-info.styles'
 
 const MAX_SCROLL_ITEMS = 20
 
+interface FieldProps {
+  label: string
+  value: string
+}
+
+const Field = memo((props: FieldProps) => {
+  const { label = '', value = '' } = props
+  return (
+    <View style={styles.infoTextView}>
+      <Text style={styles.ModalLabel}>{label}</Text>
+      <Text style={styles.ModalValue}>{value}</Text>
+    </View>
+  )
+})
+
 export interface LeaderboardInfoProps {
   route?: {
     params?: {
@@ -29,6 +44,7 @@ export interface LeaderboardInfoProps {
       overrideParams?: any
       title?: string
       desc?: string
+      leaderboardId?: string
     }
   }
 }
@@ -131,7 +147,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        const filter = initialFilter()
+        const filter: any = initialFilter()
         await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
         setIsLoading(false)
       })()
@@ -343,7 +359,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               )}
             </View>
           )}
-          <View style={styles.ListHeaderConatiner}>
+          <View style={styles.ListHeaderContainer}>
             <UserList
               floatView={floatView}
               setFloatView={setFloatView}
@@ -450,7 +466,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <BlueInfoIcon height={76} width={76} />
               </View>
               <View style={styles.ModalInfoContainer}>
-                <View style={styles.ModalInfoInnerConatiner}>
+                <View style={styles.ModalInfoInnerContainer}>
                   <Text style={styles.ModalHeading}>{leaderboardTypeDetails?.name}</Text>
 
                   {!!info && <Field label={'Note'} value={info} />}
@@ -472,18 +488,3 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     </View>
   )
 },)
-
-interface FieldProps {
-  label: string
-  value: string
-}
-
-const Field = memo((props: FieldProps) => {
-  const { label = '', value = '' } = props
-  return (
-    <View style={styles.infoTextView}>
-      <Text style={styles.ModalLabel}>{label}</Text>
-      <Text style={styles.ModalValue}>{value}</Text>
-    </View>
-  )
-})

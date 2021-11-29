@@ -1,31 +1,34 @@
 import React, { useEffect, useState } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { styles } from './cash-leaderboard-listing.styles'
+
 import { CustomImage, ScreenHeader, TinyCarousel } from '@components'
 import { useStores } from '@models'
-import { FilterButtons } from '../components/filter-buttons/filter-buttons'
-import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 import { images } from '@utils'
 import { config } from '@config'
 
+import { FilterButtons } from '../components/filter-buttons/filter-buttons'
+import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
+
+import { styles } from './cash-leaderboard-listing.styles'
+
 export const CashLeaderboardListing = props => {
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
 
   const [filter, setFilter] = useState('all')
-  const { cashListData, updateCashListData, updateCashPromotion, selectedCashPromotion } = rootStore.LeaderboardStore
+  const { cashListData, selectedCashPromotion } = store.LeaderboardStore
   const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
   const { title } = props.route.params
   const banners =
     selectedCashPromotion?.promotionType === 'lic'
-      ? rootStore?.AppConfigStore?.licBanners
-      : rootStore?.AppConfigStore?.cashSmashBanners
+      ? store?.AppConfigStore?.licBanners
+      : store?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
     return () => {
-      updateCashListData([])
-      updateCashPromotion(null)
+      store.LeaderboardStore.updateCashListData([])
+      store.LeaderboardStore.updateCashPromotion(null)
     }
   }, [])
 

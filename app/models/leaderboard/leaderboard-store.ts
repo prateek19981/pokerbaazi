@@ -130,7 +130,7 @@ export const LeaderboardModel = types
 
     const updateLeaderboardTypeDetails = (gameType) => {
       if (gameType === 'cash') {
-        const cashGame = self.cashListData.filter(game => game.id === self.selectedIndex)
+        const cashGame = self.cashListData.find(game => game.id === self.selectedIndex)
         const {
           name,
           startDate,
@@ -142,7 +142,7 @@ export const LeaderboardModel = types
           isActive,
           isPodium,
           promotionLink
-        } = cashGame[0]
+        } = cashGame
         self.leaderboardTypeDetails = {
           name,
           startDate,
@@ -197,7 +197,7 @@ export const LeaderboardModel = types
       self.isDummyList = false
     }
 
-    const fetchHeader = flow(function* (screenId: string, gameType: LeaderboardGameType) {
+    const fetchLeaderboardData = flow(function* (screenId: string, gameType: LeaderboardGameType) {
       const params = [
         { key: 'leaderboard_type', value: gameType },
       ]
@@ -246,7 +246,7 @@ export const LeaderboardModel = types
       return []
     }
 
-    const fetchLeaderboardUserLists = flow(function* (screenId: string, gameType: string, filter?: {}, overrideParams?: any) {
+    const fetchLeaderboardUserLists = flow(function* (screenId: string, gameType: string, filter?:ObjectType, overrideParams?: any) {
       try {
         let params: any[]
 
@@ -288,17 +288,29 @@ export const LeaderboardModel = types
       }
     })
 
-    const fetchFinishedLeaderboard = flow(function* (screenId: string) {
+    const fetchFinishedLeaderboard = flow(function* () {
       try {
         const { msg } = yield Api.getFinishedLeaderBoard()
         self.finishedLeaderboard = msg?.lbList || []
         return self.finishedLeaderboard
       } catch (e) {
+        return null
+      }
+    })
+
+    const fetchLeaderboardForTable = flow(function* (gameType:number, bigBlind:number) {
+      try {
+        const { msg } = yield Api.getLeaderboardForTable([
+          { key: 'mini_game_type', value: gameType },
+          { key: 'big_blind', value: bigBlind },
+        ])
+        return msg?.leaderboardId
+      } catch (e) {
       }
     })
 
     return {
-      fetchHeader,
+      fetchLeaderboardData,
       fetchLeaderboardUserLists,
       updateHeaderOnClick,
       setSelectedLeaderboardListIndex,
@@ -308,7 +320,8 @@ export const LeaderboardModel = types
       updateLeaderboardTypeDetails,
       updateCashListData,
       updateCashPromotion,
-      fetchFinishedLeaderboard
+      fetchFinishedLeaderboard,
+      fetchLeaderboardForTable
     }
 
   })

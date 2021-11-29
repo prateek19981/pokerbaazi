@@ -1,10 +1,10 @@
-import { BaseApiHandler, APIResult } from '../network/api-types'
+import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
 export class GetFinishedLeaderboard implements BaseApiHandler {
-  async invoke(params: []): Promise<APIResult> {
+  async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_LEADERBOARD_HISTORY_V2, {
       transformResponse: this.transformResponse
     })

@@ -20,10 +20,10 @@ import {
 } from '../blocks'
 
 import { DURATION_BLOCKS } from '../poker-table-view.config'
-import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{

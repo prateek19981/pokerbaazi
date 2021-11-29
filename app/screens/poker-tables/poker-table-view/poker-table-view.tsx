@@ -1,10 +1,9 @@
 import React, { useEffect, useCallback, useRef } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
 import { CustomImage, CustomImageBackground } from '@components'
 import { Device, trackCustomEventFB } from '@utils'
 import { translate } from '@translate'
@@ -15,18 +14,20 @@ import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
 import { useGameTests } from './import/use-game-tests'
 import { useGameState } from '../poker-table-main/poker-table-main-state'
-import { TableTopUp } from './components/table-top-up/table-top-up'
+import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
+import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
+import { TableChatButton } from './components/table-chat-button/table-chat-button'
+// import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 
 const PERIMETER_POINTS_COUNT = 500
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { tableIndex, sharedComponents } = props
-  const { handHistory, chat } = sharedComponents
 
   const store = useStores()
   const table = store.PokerTables.openTables[tableIndex]
@@ -38,14 +39,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
-
-  const handleHandHistory = useCallback(() => {
-    handHistory.current && handHistory.current.show(gameState)
-  }, [])
-
-  const handleChatSidebar = useCallback(() => {
-    chat.current && chat.current.show(gameState)
-  }, [])
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
@@ -306,8 +299,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       source={tableBackgrounds['classic']}
       style={styles.Container}
     >
-      {!gameState.state?.isTourney
-        ? <TableTopUp topUpRef={sharedComponents.topUp} table={table} gameState={gameState} /> : null}
+
+      <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      {/* <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} /> */}
+
       <View style={styles.TableContainer}>
         <CustomImage
           ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
@@ -316,16 +311,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           fadeDuration={0}
           resizeMode={'contain'}
         />
+
         {blocks.renderBlocks()}
-        <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
-          <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-        </TouchableOpacity>
-        <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
-          <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
-        </TouchableOpacity>
+
+        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState}/>
+        <TableChatButton sharedComponents={sharedComponents} gameState={gameState}/>
+
         {tests.renderButtons()}
+
       </View>
+
       {modals.renderModals()}
+
     </CustomImageBackground>
   )
 

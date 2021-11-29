@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
     marginTop: 13
   } as TextStyle,
 
-  ListHeaderConatiner: {
+  ListHeaderContainer: {
     flex: 1,
     marginBottom: 15
   } as ViewStyle,
@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
     borderRadius: 16
   } as ViewStyle,
 
-  ModalInfoInnerConatiner: {
+  ModalInfoInnerContainer: {
     marginTop: 50,
     marginBottom: 30,
     marginHorizontal: 24,

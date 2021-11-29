@@ -1,9 +1,12 @@
 import * as React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { styles } from './drawer-leaderboard-navigator.styles'
+
 import { colors } from '@theme'
+
 import { CashLeaderboardTab } from '../../screens/drawer-leaderboard/cash-leaderboard-tab/cash-leaderboard-tab'
 import { TournamentLeaderboardTab } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab/tournament-leaderboard-tab'
+
+import { styles } from './drawer-leaderboard-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 

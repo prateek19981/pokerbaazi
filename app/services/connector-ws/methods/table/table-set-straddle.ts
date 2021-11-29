@@ -5,7 +5,7 @@ async function setStraddle(this: TableConnector, straddle) {
   const session = lobbyConnector.getSession()
 
   try {
-    const response: any = await this.emitAsync(
+    await this.emitAsync(
       'StraddleRequest', {
         roomId: this.roomId,
         gameType: this.gameType,

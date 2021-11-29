@@ -1,12 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
 import { InteractionManager, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
 import { LoadProgress } from '@components'
-import { styles } from './tournament-leaderboard-tab.styles'
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { useStores } from '@models'
+
+import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
+
+import { styles } from './tournament-leaderboard-tab.styles'
 
 enum screenId {
   Cash = 'cashLeaderboard',
@@ -21,23 +24,20 @@ export interface TournamentLeaderboardProps {
 }
 
 export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderboardProps> = observer(props => {
-  const rootStore = useStores()
-  const [isLoading, setIsLoading] = useState(true)
-  const leaderboardTournamentListBanners = rootStore?.AppConfigStore?.leaderboardTournamentList
-  const { fetchHeader, tournamentData } = rootStore.LeaderboardStore
-  const screenName = props.route.name
-  const banners = leaderboardTournamentListBanners
-  const listData = tournamentData
+  const store = useStores()
 
-  const fetch = async () => {
-    await fetchHeader(screenId[screenName], LeaderboardGameType[screenName])
-  }
+  const screenName = props.route.name
+
+  const [isLoading, setIsLoading] = useState(true)
+  const leaderboardTournamentListBanners = store?.AppConfigStore?.leaderboardTournamentList
+  const { tournamentData } = store.LeaderboardStore
+  const banners = leaderboardTournamentListBanners
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await fetch()
+        await store.LeaderboardStore.fetchLeaderboardData(screenId[screenName], LeaderboardGameType[screenName])
         setIsLoading(false)
       })()
     })
@@ -53,7 +53,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <LeaderboardList listData={listData} listType={LeaderboardGameType[screenName]} />
+          <LeaderboardList listData={tournamentData} listType={LeaderboardGameType[screenName]} />
         )}
       </View>
     </View>
