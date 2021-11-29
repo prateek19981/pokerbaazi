@@ -21,7 +21,7 @@ import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
-// import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
+import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -301,7 +301,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      {/* <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} /> */}
+      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
 
       <View style={styles.TableContainer}>
         <CustomImage

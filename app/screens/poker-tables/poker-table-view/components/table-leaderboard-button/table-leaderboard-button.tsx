@@ -26,23 +26,28 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const handleOpenLeaderboard = useCallback(async() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    const leaderboardId = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
-    await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
 
-    store.LeaderboardStore.updateHeaderOnClick(leaderboardId)
-    store.LeaderboardStore.updateCashListData(store.LeaderboardStore.cashData[0]?.leaderboardGroup)
+    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
 
-    store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
+    if (data.leaderboardId) {
+      const { leaderboardId, groupId } = data
+      await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
 
-    if (leaderboardId) {
+      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+      store.LeaderboardStore.updateCashPromotion(cashPromotion)
+      store.LeaderboardStore.updateHeaderOnClick(groupId)
+      store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
+
+      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
+
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState.state?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',
         isIntervalActive: true,
         isAfterStartTime: true,
         leaderBoardFinished: false,
-        // overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
-        title: 'Leaderboard',
+        overrideParams: [{ key: 'leaderboard_id', value: leaderboardId }],
+        goBackRoute: 'PokerTableMain'
       })
 
     } else {
