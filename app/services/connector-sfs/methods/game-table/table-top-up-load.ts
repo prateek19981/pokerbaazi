@@ -5,8 +5,8 @@ import { RoomHandler } from '../../connector'
 function getCurrentUser(this: RoomHandler, response: any) {
   return this.userList.find((_user) => _user.username === this.sfs.mySelf._name)
 }
-function processTopUpLoad(this:RoomHandler, response) {
-  const result: any = { }
+function processTopUpLoad(this: RoomHandler, response) {
+  const result: any = {}
   const currentUser = getCurrentUser.call(this)
 
   result.userStake = this.parseFloat(currentUser.stake)
@@ -14,7 +14,7 @@ function processTopUpLoad(this:RoomHandler, response) {
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(response.message)
   result.gameMinBuyIn = this.parseFloat(this.roomProperties.minBuyIn)
   result.gameMaxBuyIn = this.parseFloat(this.roomProperties.maxBuyIn)
-  result.override = this.parseBool(response.override)
+  result.override = this.parseBool(response.message === 'Your previous request will be cancelled. Do you want to continue?')
   result.errorCode = this.parseInt(response.header)
   result.timestamp = null
   result.success = true
@@ -22,7 +22,7 @@ function processTopUpLoad(this:RoomHandler, response) {
   return result
 }
 
-async function topUpLoadRequest(this:RoomHandler, isOverride) {
+async function topUpLoadRequest(this: RoomHandler, seatId, isOverride) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -46,6 +46,6 @@ export default {
   requestMethod: topUpLoadRequest,
   responseHandlers: [{
     triggerAction: TOPUP_LOAD_REQUEST,
-    processMethod: processTopUpLoad
-  }]
+    processMethod: processTopUpLoad,
+  }],
 }
