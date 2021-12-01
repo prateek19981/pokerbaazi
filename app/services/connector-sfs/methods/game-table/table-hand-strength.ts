@@ -1,11 +1,14 @@
 import { HAND_STRENGTH_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
+function getHandRank(this:RoomHandler, handInfo) {
+  return handInfo.split(':')[0]
+}
+
 function getHandStrengthInfo(this:RoomHandler, response) {
   const result = { handStrength: null, timestamp: null }
-
-  if (response.handRank) {
-    result.handStrength = response.handRank
+  if (response.userBestHand?.handInfo) {
+    result.handStrength = getHandRank.call(this, response.userBestHand.handInfo)
     result.timestamp = response.timestamp
   }
   return result

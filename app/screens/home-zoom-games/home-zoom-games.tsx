@@ -47,8 +47,6 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   useEffect(() => {
     if (openBuyInModal) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
-    } else {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
     }
   }, [openBuyInModal])
 

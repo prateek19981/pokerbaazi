@@ -426,12 +426,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else play('flop').then(() => {})
 
       const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
-        if (params.handStrength) {
-          blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
-          modals.handStrengthMeter.current && modals.handStrengthMeter.current.update(params.handStrength)
-        } else {
-          blocks.handStrength.current && blocks.handStrength.current.hide()
-          modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
+        if (!table.newGameEngine) {
+          if (params.handStrength) {
+            blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
+            modals.handStrengthMeter.current && modals.handStrengthMeter.current.update(params.handStrength)
+          } else {
+            blocks.handStrength.current && blocks.handStrength.current.hide()
+            modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
+          }
         }
       }
 

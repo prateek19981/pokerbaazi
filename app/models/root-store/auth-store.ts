@@ -393,13 +393,16 @@ const authSessionActions = (self) => ({
     Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
       connector.logout()
     })
+
+    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
       connector.disconnect()
     })
-    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
-    delete self.env.lobbyConnector
-    delete self.env.sfsConnector
 
+    delete self.env.lobbyConnector
+    Object.keys(self.env.sfsConnector).forEach((port) => {
+      delete self.env.sfsConnector[port]
+    })
     return true
 
   }),
