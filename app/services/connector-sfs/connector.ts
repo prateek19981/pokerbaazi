@@ -577,7 +577,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful!')
-    console.log(this.sfs.getJoinedRooms(), 'sfs')
     this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     this.emit('login_success', evtParams)
@@ -613,6 +612,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLoginError(evtParams: any) {
+    this.connected = false
     this.emit('login_failure', evtParams)
     console.info('Login failure: ' + evtParams.errorMessage)
   }
