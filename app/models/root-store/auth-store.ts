@@ -13,7 +13,7 @@ import {
   AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, SfsConnector } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -390,8 +390,15 @@ const authSessionActions = (self) => ({
     yield signOutFirebase()
     yield deleteSecondaryFirebase()
     yield self.env.lobbyConnector.logout()
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.logout()
+    })
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.disconnect()
+    })
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
+    delete self.env.sfsConnector
 
     return true
 

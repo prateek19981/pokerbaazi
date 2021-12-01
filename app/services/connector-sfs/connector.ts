@@ -486,6 +486,15 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.connect()
   }
 
+  disconnect() {
+    this.sfs.disconnect()
+  }
+
+  logout() {
+    this.sfs.addEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
+    this.sfs.send(new SFS2X.LogoutRequest())
+  }
+
   processExtensionResponse() {
     return {
       [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
@@ -513,17 +522,6 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  // getInstance(address) {
-  //   if (!this.sfs) {
-  //     this.initSFS(address)
-  //   }
-  //   return this.sfs
-  // }
-
-  getSfs() {
-    return this.sfs[this.sfs['currentServerAddress']]
-  }
-
   _removeAllListeners() {
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
@@ -531,6 +529,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
     this.sfs.enableLagMonitor(false)
   }
 
@@ -552,6 +551,9 @@ export class SfsConnector extends SfSBaseConnector {
         console.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
       }
     } else {
+      console.log(`Disconnected from ${this.address}`)
+      this.removeAllListeners()
+      this._removeAllListeners()
     }
   }
 
@@ -587,6 +589,11 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
+  onLogout() {
+    console.log(`Logout from ${this.address}`)
+    this.connected = false
+  }
+
   autoOpenTables() {
     const openTableList = []
     if (this.autoOpenTableData[SERVER_ADDRESS_MAP].length > 0) {
@@ -608,7 +615,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   onPingPong() {
     this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
-    // console.log('PING PONG')
   }
 
   onLoginError(evtParams: any) {
