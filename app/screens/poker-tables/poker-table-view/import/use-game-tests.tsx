@@ -86,13 +86,18 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-throw-objects-show', params)
   }
 
+  const joinSimilar = () => {
+    table.c.joinSimilar(50)
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
     // testTourneyWinner('normal')
     // testTableThemes()
     // testTabCards()
-    throwObjects()
+    // throwObjects()
+    // joinSimilar()
   }, [])
 
   const renderButtons = useCallback(() => {

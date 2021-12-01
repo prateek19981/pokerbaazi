@@ -6,11 +6,11 @@ function processJoinSimilarTable(this: RoomHandler, response) {
   console.log(response)
 }
 
-async function joinSimilarTable(this: RoomHandler) {
+async function joinSimilarTable(this: RoomHandler, buyInAmount) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      buyInAmount: 50
+      buyInAmount
     })
     data.putUtfString('data', params)
     const response: any = await this.emitAsync(
