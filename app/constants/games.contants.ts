@@ -13,6 +13,10 @@ export enum GAME_LIST_TYPE {
   PRACTICE_GAME = 'practiceGame',
 }
 
+export enum GAME_TYPE {
+  ZOOM_GAME = 'Zoom'
+}
+
 export enum LOBBY_TYPE {
   CASH_GAME = 1,
   TOURNEY = 2,

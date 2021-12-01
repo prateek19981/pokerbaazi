@@ -13,7 +13,7 @@ enum GameId {
 }
 
 interface HomeZoomProps {}
-export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) => {
+export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   const store = useStores()
   const zoomGameBuyIn = useRef(null)
   const navigation = useNavigation()
@@ -47,6 +47,8 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer((props) 
   useEffect(() => {
     if (openBuyInModal) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
+    } else {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
     }
   }, [openBuyInModal])
 

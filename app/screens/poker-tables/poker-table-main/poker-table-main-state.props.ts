@@ -366,5 +366,7 @@ export interface PokerTableState {
 
   isFreeRollTourney: boolean
 
-  isChatBlocked: boolean
+  isChatBlocked: boolean,
+
+  isZoomGame: boolean
 }

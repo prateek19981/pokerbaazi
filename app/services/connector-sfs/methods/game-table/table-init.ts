@@ -1,6 +1,6 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, Sentry } from '@services'
-import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 
 function getCardRank(rank: string) {
@@ -366,6 +366,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   // const isPrivateTable = this.parseBool(source.privateTable)
   const isPracticeGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.PRACTICE
   const isCashGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.CASH
+  const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === this.sfs.mySelf._name)
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
@@ -408,7 +409,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameId,
     // isPrivateTable,
     isPracticeGame,
-    isCashGame
+    isCashGame,
+    isZoomGame
   }
 }
 
@@ -567,6 +569,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       isPrivateTable,
       isPracticeGame,
       isCashGame,
+      isZoomGame,
       gameName,
       anteAmount,
       gameHandId
@@ -616,6 +619,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isPrivateTable = isPrivateTable
     gameState.isPracticeGame = isPracticeGame
     gameState.isCashGame = isCashGame
+    gameState.isZoomGame = isZoomGame
     gameState.gameName = gameName
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty

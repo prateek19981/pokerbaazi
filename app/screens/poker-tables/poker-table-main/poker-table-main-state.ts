@@ -125,7 +125,9 @@ const state: PokerTableState = {
 
   isFreeRollTourney: false,
 
-  isChatBlocked: false
+  isChatBlocked: false,
+
+  isZoomGame: false
 }
 
 const gameState: PokerTableState | ObjectType = { }
