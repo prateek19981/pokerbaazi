@@ -16,8 +16,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeaderboardIcon: {
-    height: 30,
-    width: 30
+    height: 56,
+    width: 56
   } as ImageStyle,
 
 })
