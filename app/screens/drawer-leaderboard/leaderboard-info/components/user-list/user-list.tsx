@@ -508,6 +508,7 @@ const UserListComponent = forwardRef(
           navigation.navigate('BrowserView', {
             uri: selectedCashPromotion?.promotionUrls,
             title: selectedCashPromotion?.promotionName,
+            showHeader: false
           })
         }}
       >
