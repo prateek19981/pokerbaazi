@@ -1,5 +1,5 @@
 import React, { useCallback } from 'react'
-import { Alert, TouchableOpacity } from 'react-native'
+import { TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -51,10 +51,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       })
 
     } else {
-      Alert.alert(
-        'No leaderboard found',
-        'There is no leaderboard running for this table'
-      )
+      navigation.navigate('Leaderboards', {
+        screen: 'Cash',
+        goBackRouteParams: { openTableIds: null },
+        goBackRoute: 'PokerTableMain',
+      })
     }
   }, [table])
 
