@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-02T13:53:11.770Z",
+    "version": "2.1.30+staging-prod.soft",
+    "changes": [
+      "Classic tourney theme updated"
+    ]
+  },
+  {
     "time": "2021-12-02T13:29:17.864Z",
     "version": "2.1.29+staging-test.soft",
     "changes": [
