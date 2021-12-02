@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-12-02T07:01:37.743Z",
+    "version": "2.1.28+release.soft.force",
+    "changes": [
+      "Your game just got a whole lot more interactive! Express yourself at the tables with the brand new Throwables feature!",
+      "All player information including stats, device and location info on anonymous tables is now invisible",
+      "Kickstart the new year with a bang by playing in the PB Classics this January"
+    ]
+  },
+  {
     "time": "2021-12-02T03:39:46.655Z",
     "version": "2.1.27+staging-prod.soft",
     "changes": [
