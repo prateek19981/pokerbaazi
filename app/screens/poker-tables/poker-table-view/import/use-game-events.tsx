@@ -7,7 +7,7 @@ import { config } from '@config'
 import { Sentry } from '@services'
 import { translate } from '@translate'
 
-import { PokerTableView } from '../../../models/poker-tables/poker-table-view'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
