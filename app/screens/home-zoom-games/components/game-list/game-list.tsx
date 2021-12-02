@@ -54,7 +54,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       ) : (
         <AnimatedList
           isEmptyList={!list.length}
-          shouldAnimate={!isLoading && !isRefreshing}
+          shouldAnimate={false}
           itemHeight={ITEM_HEIGHT}
           layoutMargin={12}
           contentContainerStyle={[styles.FlatList, flatListStyle]}
