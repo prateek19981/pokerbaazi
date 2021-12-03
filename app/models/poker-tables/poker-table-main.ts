@@ -132,6 +132,25 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
+  joinZoomTable: flow(function*(buyInAmount) {
+    console.log(buyInAmount, '-=====')
+    if (!self.canJoinTables) return null
+    if (!self.activeTable) return null
+    const data = yield self.activeTable.c.joinSimilar(buyInAmount)
+    const tableInfo = {
+      roomId: data.tableName,
+      serverAddress: data.serverAddress,
+      newGameEngine: true,
+      gameId: self.activeTable.c.roomProperties.miniGamesTypeId,
+      id: data.tableName.replaceAll(' ', '-'),
+      isJoinSimilarTableAllowed: self.activeTable.isJoinSimilarTableAllowed,
+      maxTablesPerUser: self.activeTable.maxTablesPerUser
+    }
+    const table = PokerTableViewNewModel.create(tableInfo)
+    self.openTables.push(table)
+    return table
+  }),
+
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null

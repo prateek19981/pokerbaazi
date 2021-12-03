@@ -134,16 +134,11 @@ interface UserList {
 export class RoomHandler extends SfSBaseConnector {
   protected sfs: any
   protected room: any
-  protected userList: Array<UserList>
+  protected userList: Array<UserList> = []
   protected roomProperties: any
   protected gameHandId: number
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
-
-  constructor() {
-    super()
-    this.userList = []
-  }
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -407,7 +402,7 @@ export class RoomHandler extends SfSBaseConnector {
 
   setShowCards(showCardDetail) {
     const showCardData = []
-    Object.keys(showCardDetail).forEach((card:string) => {
+    Object.keys(showCardDetail).forEach((card: string) => {
       const cardId = this.parseInt(card.slice(-1)) - 1
       if (showCardDetail[card] === 1) {
         showCardData.push(cardId)
@@ -453,7 +448,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.firebaseToken = firebaseToken
   }
 
-  get isConnected () {
+  get isConnected() {
     return this.connected
   }
 
@@ -504,6 +499,10 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    if (evtParams.cmd === 'zoomlobby.join_similar_table' || evtParams.cmd === 'zoomlobby.join_table') {
+      console.log(evtParams.cmd, 'evtparams', JSON.parse(evtParams.params.getUtfString('data')))
+    }
+
     if (this.joinedRoom[evtParams?.room?._name]) {
       this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
     } else {
@@ -598,13 +597,16 @@ export class SfsConnector extends SfSBaseConnector {
     const openTableList = []
     if (this.autoOpenTableData[SERVER_ADDRESS_MAP].length > 0) {
       const address = SERVER_ADDRESS_MAP.split(';')[0]
-      this.autoOpenTableData[SERVER_ADDRESS_MAP].forEach(tableName => {
+      this.autoOpenTableData[SERVER_ADDRESS_MAP].forEach((tableName) => {
         openTableList.push({
           roomId: tableName,
           serverAddress: address,
           newGameEngine: true,
           gameId: 1,
-          id: tableName.replaceAll(' ', '-')
+          id: tableName.replaceAll(' ', '-'),
+          // TODO - get this from room properties
+          isJoinSimilarTableAllowed: true,
+          maxTablesPerUser: 1,
         })
       })
     }
@@ -627,7 +629,10 @@ export class SfsConnector extends SfSBaseConnector {
     try {
       console.info('onRoomJoined called ', evtParams.room._name)
       if (evtParams.room._name.includes('Lobby_ZOOM_')) {
-        this.fireDataEvent('open-zoom-buy-in', {})
+        const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser } = JSON.parse(
+          evtParams.room.getVariable('ZoomLobbyRoomProperties')._value,
+        )
+        this.fireDataEvent('open-zoom-buy-in', { isJoinSimilarTableAllowed, maxTablesPerUser })
       } else {
         this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
         this.emit('room_joined', this.joinedRoom[evtParams.room._name])

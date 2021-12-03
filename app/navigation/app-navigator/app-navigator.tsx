@@ -126,6 +126,7 @@ import {
   PokerSchoolPracticeGames,
 } from '@screens'
 import * as styles from './app-navigator.styles'
+import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -418,6 +419,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCard' component={CashierGiftCard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name={'ZoomTableStub'} component={ZoomTableStub} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
@@ -10,16 +10,43 @@ import { config } from '@config'
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 
 import { styles } from '../../poker-table-main.styles'
-
-export const ZoomTableStub: React.FunctionComponent = () => {
+import { ZoomModalBuyIn } from '../../../../home-zoom-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { StackActions, useFocusEffect } from '@react-navigation/native'
+export interface ZoomTableStubProps {
+  route: any,
+}
+export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ route }) => {
   const store = useStores()
   const navigation = useNavigation()
+  const zoomGameBuyIn = useRef(null)
+  const navigateToTable = route?.params?.navigateToTable
 
+  const onPressBuyIn = useRef(async (buyInAmount) => {
+    const table = await store.PokerTables.joinZoomTable(buyInAmount)
+    console.log(table)
+    const popAction = StackActions.pop(1)
+    navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
+    navigateToTable(table)
+    setTimeout(() => navigation.dispatch(popAction), 100)
+    // joinZoomGameRequest(buyInAmount)
+  }).current
+  const onHideBuyInModal = () => {
+    const popAction = StackActions.pop(1)
+    navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
+    setTimeout(() => navigation.dispatch(popAction), 100)
+
+    // leaveZoomLobby(zoomLobbyName)
+  }
+
+  useFocusEffect(useCallback(() => {
+    zoomGameBuyIn.current && zoomGameBuyIn.current.show({ smallBlind: 1, bigBlind: 2, tableId: 'est', minBuyIn: 20, maxBuyIn: 100 })
+  }, []))
   // const onButtonPress = useRef(() => {
   //   navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   // }).current
 
   return (
+    <>
     <CustomImageBackground
       source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
       style={styles.Container}
@@ -37,5 +64,7 @@ export const ZoomTableStub: React.FunctionComponent = () => {
       {/*  </TouchableOpacity> */}
       {/* </View> */}
     </CustomImageBackground>
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} />
+    </>
   )
 }
