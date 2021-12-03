@@ -9,8 +9,10 @@ import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, Transactio
 import { useStores } from '@models'
 import { config } from '@config'
 import { Juspay } from '@services'
-import { styles } from './cashier-add-cash-method.styles'
+
 import { AddedCardList, AddNewButton, PayOption } from './compoennts'
+
+import { styles } from './cashier-add-cash-method.styles'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
@@ -22,6 +24,10 @@ const InternetBanking = [
 const ScreenId = 'Cashier.AddCashMethod'
 
 export interface CashierAddCashMethodProps {}
+
+const getBlockedOptions = (list) => {
+  return ((list || []).filter(option => ([TransactionSuccessRate.DOWN].includes(option.transactionSuccessRate))) || []).map(option => (option.name))
+}
 
 export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(() => {
   const navigation = useNavigation()
@@ -308,10 +314,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     )
   }
 
-  const getBlockedOptions = (list) => {
-    return ((list || []).filter(option => ([TransactionSuccessRate.DOWN].includes(option.transactionSuccessRate))) || []).map(option => (option.name))
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
@@ -339,7 +341,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 onMorePress={() => { navigation.navigate('CashierAddUpi') }}
                 optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
                 onOptionPress={onAvailableAppUpiPress}
-                blockedOption={['X', 'Y', 'Z']}
+                blockedOption={getBlockedOptions(availableApps)}
               />
             ) : (
               <AddNewButton

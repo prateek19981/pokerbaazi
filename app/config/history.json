@@ -1,5 +1,56 @@
 [
   {
+    "time": "2021-12-02T13:53:11.770Z",
+    "version": "2.1.30+staging-prod.soft",
+    "changes": [
+      "Classic tourney theme updated"
+    ]
+  },
+  {
+    "time": "2021-12-02T13:29:17.864Z",
+    "version": "2.1.29+staging-test.soft",
+    "changes": [
+      "Classic tourney theme updated"
+    ]
+  },
+  {
+    "time": "2021-12-02T07:01:37.743Z",
+    "version": "2.1.28+release.soft.force",
+    "changes": [
+      "Your game just got a whole lot more interactive! Express yourself at the tables with the brand new Throwables feature!",
+      "All player information including stats, device and location info on anonymous tables is now invisible",
+      "Kickstart the new year with a bang by playing in the PB Classics this January"
+    ]
+  },
+  {
+    "time": "2021-12-02T03:39:46.655Z",
+    "version": "2.1.27+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-12-01T14:32:47.662Z",
+    "version": "2.1.26+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-12-01T12:18:37.624Z",
+    "version": "2.1.25+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2021-11-29T09:42:03.553Z",
+    "version": "2.1.24+staging-test.soft",
+    "changes": [
+      "Big fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-11-26T02:57:10.182Z",
     "version": "2.1.23+staging-prod.hard",
     "changes": [

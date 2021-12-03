@@ -505,12 +505,12 @@ export const PlayerInfo = memo(
             <PlayerStats/>
           </View>
 
-          <View ref={throwingObjectsRef}>
-            <ThrowingObjects/>
-          </View>
-
           <View ref={opponentViewRef}>
             <OpponentDetails/>
+          </View>
+
+          <View ref={throwingObjectsRef} style={styles.ThrowableContainer}>
+            <ThrowingObjects/>
           </View>
 
           <View ref={lottiesViewRef} style={styles.LottieContainer}>

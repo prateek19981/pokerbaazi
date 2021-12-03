@@ -3,19 +3,7 @@ import firebaseAuth from '@react-native-firebase/auth'
 
 const CHECK_FIREBASE_USER_TIMEOUT = 10000
 
-const SECONDARY_NAME = "SECONDARY_APP"
-export const isSecondaryFirebase = () => firebaseApp.apps.length > 1
-
-export function initializeSecondaryFirebase(credentials) {
-  return !isSecondaryFirebase() && firebaseApp.initializeApp(credentials, { name: SECONDARY_NAME })
-}
-export async function deleteSecondaryFirebase() {
-  return isSecondaryFirebase() && firebaseApp.app(SECONDARY_NAME).delete()
-}
-
-export function getFirebaseInstance() {
-  return isSecondaryFirebase() ? firebaseApp.app(SECONDARY_NAME) : firebaseApp
-}
+export const getFirebaseInstance = () => firebaseApp
 
 export const getFirebaseCustomClaimsUserId = async (user) => {
   if (!user) return null

@@ -6,6 +6,7 @@ import { Device, images, isNumber } from '@utils'
 
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
+import { colors } from '@theme'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
 
@@ -516,9 +517,27 @@ export const BlockDealCards: FunctionComponent<DealCardsProps> = memo(
     }
 
     const showPercentage = useRef((winPercentage: string[], time: number | null) => {
+      let largest = 0
+      let maxWinPercentSeatId = ''
+      const counts = {}
+      Object.keys(winPercentage).forEach((seatID) => {
+        if (largest < Number(winPercentage[seatID])) {
+          largest = Number(winPercentage[seatID])
+          maxWinPercentSeatId = seatID
+        }
+        counts[winPercentage[seatID]] = (counts[winPercentage[seatID]] || 0) + 1
+      })
+      if (maxWinPercentSeatId && counts[winPercentage[maxWinPercentSeatId]] > 1) {
+        maxWinPercentSeatId = ''
+      }
       metadata.forEach(meta => {
         if (meta.showPercentage && winPercentage[meta.seatID] && meta.percentageRef.current) {
           meta.percentageRef.current.setNativeProps({ text: `${winPercentage[meta.seatID]}%` })
+          if (Number(maxWinPercentSeatId) === meta.seatID) {
+            meta.percentageRef.current.setNativeProps({ backgroundColor: colors.palette.green09 })
+          } else {
+            meta.percentageRef.current.setNativeProps({ backgroundColor: colors.palette.red121 })
+          }
           meta.seat.percentVisible.setValue(1)
         }
       })
