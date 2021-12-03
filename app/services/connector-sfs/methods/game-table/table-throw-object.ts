@@ -8,8 +8,8 @@ function processThrowObject(this: RoomHandler, response: any) {
   } else {
     const result = {
       objectId: this.parseInt(response.objectId),
-      toSeatId: this.parseInt(response.toSeatIndex),
-      fromSeatId: this.parseInt(response.fromSeatIndex),
+      toSeatId: this.parseInt(response.toSeatId),
+      fromSeatId: this.parseInt(response.fromSeatId),
       timestamp: response.timestamp,
     }
 
@@ -19,15 +19,14 @@ function processThrowObject(this: RoomHandler, response: any) {
 
 async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: number, objectId: number) {
   try {
-    const roomObject = this.sfs.getRoomByName(this.room._name)
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      fromSeatIndex: fromSeatId,
-      toSeatIndex: toSeatId,
+      fromSeatId: fromSeatId,
+      toSeatId: toSeatId,
       objectId: objectId,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(THROW_OBJECT, data, roomObject))
+    this.sfs.send(new SFS2X.ExtensionRequest(THROW_OBJECT, data, this.room))
   } catch (err) {
     console.error(err)
   }
