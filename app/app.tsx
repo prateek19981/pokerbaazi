@@ -28,7 +28,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, initFirebaseMessaging, Sentry } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
@@ -212,6 +212,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             starterRef.current.disconnect()
           } else {
             // Initial checks complete
+            Shield.initShield()
             await startApp()
           }
         }
