@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useStores } from '@models'
 import { getSignInParams } from '@utils'
-import { translate } from '@translate'
 
-import { INVALID_TOKEN, OTP_VALIDATION, PASSWORD_VALIDATION } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { INVALID_TOKEN } from '../../services/firebase-oauth/oauth-errors/err-codes'
 
 const screenId = 'ChangePassword'
 export function useIsMounted() {
@@ -24,7 +23,7 @@ export const useUpdatePassword = () => {
   const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
   const { changePassword } = rootStore.AuthStore
 
-  const submitDetails = async (uuid, currentPassword, newPassword, otp) =>{
+  const submitDetails = async (uuid, currentPassword, newPassword, otp) => {
     // const isMounted = useIsMounted()
     setLoading(true)
     const signInParams = await getSignInParams()
@@ -46,7 +45,7 @@ export const useUpdatePassword = () => {
       const handledErrors = [422006 /* forgotPasswordWrongOtp */, 422123 /* otpVerificationExceeded */, 422124/* Otp otpExpired */, 401002/* Invalid Token */]
       if (apiStatus && !handledErrors.includes(apiStatus)) {
         // Show error message and redirect back user to parent screen
-        if (apiStatus && apiStatus === INVALID_TOKEN.errCode) {
+        if (apiStatus && apiStatus === INVALID_TOKEN) {
           toggleOTPDialog(screenId, false)
           rootStore.AuthStore.logout()
           return

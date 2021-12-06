@@ -1,10 +1,13 @@
 import * as React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { observer } from 'mobx-react-lite'
+
 import { colors } from '@theme'
+
 import { CashGameHandHistory } from '../../screens/drawer-hand-history/components/cash-game/cash-game'
 import { TournamentHandHistory } from '../../screens/drawer-hand-history/components/tournaments/tournaments'
+
 import { styles } from './drawer-hand-history-navigator.syles'
-import { observer } from 'mobx-react-lite'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -15,7 +18,7 @@ const tabs: any[] = [
 
 export interface DrawerHandHistoryTopNavigatorProps {}
 
-export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHistoryTopNavigatorProps> = observer((props) => {
+export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHistoryTopNavigatorProps> = observer(() => {
 
   return (
     <Tab.Navigator

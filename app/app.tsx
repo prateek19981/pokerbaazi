@@ -4,8 +4,8 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
-import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, ThemeProvider, Toaster } from '@components'
-import { initFonts, initIcons, initTheme, CustomThemeProvider } from '@theme'
+import { AudioPlayerComponent, CustomSafeAreaAssets, ScreenshotShareModal, Toaster } from '@components'
+import { CustomThemeProvider, initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -15,7 +15,6 @@ import {
   deeplinkNavigate,
   Device,
   getPackVersion,
-  initFirebaseMessaging,
   initImages,
   initSounds,
   ScreenshotDetector,
@@ -23,17 +22,18 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, Sentry } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
+import { LoginErrorModal } from './components/error-login'
 
 ReactScreens.enableScreens()
 
 const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {
-  UIApplicationLaunchOptionsRemoteNotificationKey?:any
+  UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
@@ -51,11 +51,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const screenshotShareModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
+  const loginErrorModalRef = useRef(null)
 
   let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
   let isLoggedIn = !!store?.AuthStore?.isLoggedIn
+  let isLoginError = !!store?.AuthStore?.isLoginError
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -84,9 +86,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       // await rootStore.AuthStore.check()
 
       attachScreenshotListener()
-    }
-
-    else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+    } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
       // await rootStore.AuthStore.reset()
       await store.setAppMinimized(true)
@@ -125,7 +125,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // As requested by Avneet, we should not wait for the following calls execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
-    initFirebaseMessaging()
+    initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
     appTrackingTransparency()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -171,7 +171,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (isLoggedIn && !Device.isDebug) {
       Sentry.setUser({
         id: store?.AuthStore.userId,
-        username: store?.AuthStore?.userNickname
+        username: store?.AuthStore?.userNickname,
       })
     }
   }, [])
@@ -206,6 +206,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             starterRef.current.disconnect()
           } else {
             // Initial checks complete
+            Shield.initShield()
             await startApp()
           }
         }
@@ -249,13 +250,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await starterRef.current.hide()
       }
 
+      if (isLoginError) {
+        await loginErrorModalRef.current.show()
+      } else {
+        await loginErrorModalRef.current.hide()
+      }
+
     })()
 
     return () => {
       CleverTap.removeListener(CleverTap.CleverTapPushNotificationClicked)
     }
 
-  }, [starterReady, canRenderApp, canRenderNav])
+  }, [starterReady, canRenderApp, canRenderNav, isLoginError])
 
   useEffect(() => {
     (async () => {
@@ -294,6 +301,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // Otherwise, we're ready to render the app.
     isLoggedIn = store.AuthStore.isLoggedIn
+    isLoginError = store.AuthStore.isLoginError
 
     // Get initial navigation state from AsyncStorage.
     let initialState = store.initialNavState()
@@ -308,14 +316,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       <AppearanceProvider>
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
-            <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0 } }>
+            <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0, }}>
               {canRenderNav && (
                 <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                   <RootNavigator />
                 </NavigationContainer>
               )}
               <Toaster />
-              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks}/>
+              <AppStarter ref={starterRef}
+                onRendered={handleStarterRendered}
+                onUpdateLaterPress={startApp}
+                onRetryPress={performInitialChecks} />
+              <LoginErrorModal ref={loginErrorModalRef} />
               <ScreenshotShareModal ref={screenshotShareModalRef} />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>

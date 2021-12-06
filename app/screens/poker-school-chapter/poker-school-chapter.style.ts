@@ -81,4 +81,8 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
   } as ViewStyle,
 
+  EmptyStateMessage: {
+    flex: 1
+  } as ViewStyle,
+
 })

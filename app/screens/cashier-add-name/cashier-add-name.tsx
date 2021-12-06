@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
 import { styles } from './cashier-add-name.styles'
 
-export interface AddNameProps { }
+export interface AddNameProps {
+  route: { params: ObjectType }
+}
 
 const ScreenId = 'Cashier.AddName'
 

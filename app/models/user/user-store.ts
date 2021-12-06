@@ -7,7 +7,7 @@ import { SNACKBAR_STATUS } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
-import { Device, updateUserProfileHansel, USER_PROFILE } from '@utils'
+import { updateUserProfileHansel, USER_PROFILE } from '@utils'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
@@ -58,7 +58,10 @@ export const UserModel = types
       this.updateKycScreenData(KycScreenComponentKey.PAN, pan || {})
       this.updateKycScreenData(KycScreenComponentKey.BANK, bankDetails || {})
       const { kycConfig } = self.rootStore.AppStaticConfigStore
-      Object.entries(kycConfig).map(([key, config]) => {
+
+      Object.keys(kycConfig).map((key) => {
+        const config = kycConfig[key]
+
         let isDependentDocVerified = true;
         (config?.dependencyDoc || []).map((doc) => {
           const { documentStatus } = self.kycInfo[doc]
@@ -162,7 +165,7 @@ export const UserModel = types
       }
     }),
 
-    getKycRemainingSteps: flow(function* (screenId: string) {
+    getKycRemainingSteps: flow(function* () {
       try {
         self.isLoadingKYCDetails = true
         const data = yield Api.getKycStatus()
@@ -208,7 +211,7 @@ export const UserModel = types
       return null
     }),
 
-    getStatesList: flow(function* (screenId: string) {
+    getStatesList: flow(function* () {
       try {
         const result = yield Api.getStatesList()
         const { states } = result?.msg || {}
@@ -222,7 +225,7 @@ export const UserModel = types
     /**
      *  fetches user personal info along with other profile screen data
      */
-    getKycUrl: flow(function* (screenId: string) {
+    getKycUrl: flow(function* () {
       try {
         self.isLoadingProfileDetails = true
         const data = yield Api.getKycUrl()
@@ -235,7 +238,7 @@ export const UserModel = types
     }),
 
     /** account-api-invokes call for withdraw money */
-    postKycVerifyEmailOtp: flow(function* (screenId: string, otp: number, callback: Function) {
+    postKycVerifyEmailOtp: flow(function* (screenId: string, otp: number, callback: FunctionType) {
       const payload = {
         'otp': otp,
       }
@@ -243,7 +246,7 @@ export const UserModel = types
       try {
         yield Api.postKycVerifyEmailOtp(payload)
         callback && callback()
-        yield self.getKycRemainingSteps(screenId)
+        yield self.getKycRemainingSteps()
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
@@ -268,7 +271,7 @@ export const UserModel = types
     /**
      *  Update user personal info along with other profile screen data
      */
-    updateProfileDetails: flow(function* (screenId: string, payload: object, setAvatar?: Function, fetchData?: any) {
+    updateProfileDetails: flow(function* (screenId: string, payload: ObjectType, setAvatar?: FunctionType, fetchData?: any) {
       try {
         self.isUpdatingProfileDetails = true
         yield Api.postProfileDetails(payload)
@@ -335,7 +338,7 @@ export const UserModel = types
     /**
      *  Update user account info
      */
-    postAccountDetails: flow(function* (screenId: string, payload: object) {
+    postAccountDetails: flow(function* (screenId: string, payload: ObjectType) {
       try {
         yield Api.postAccountDetails(payload)
       } catch (error) {
@@ -350,7 +353,7 @@ export const UserModel = types
     /**
      *  Update user account info
      */
-    postDocDetails: flow(function* (screenId: string, payload: object) {
+    postDocDetails: flow(function* (screenId: string, payload: ObjectType) {
       try {
         yield Api.postDocDetails(payload)
       } catch (error) {
@@ -380,7 +383,7 @@ export const UserModel = types
 
         yield Api.postDocDetails(payload.verifyPayload)
 
-        yield self.getKycRemainingSteps(screenId)
+        yield self.getKycRemainingSteps()
       } catch (error) {
         self.rootStore.showApiError({
           error,

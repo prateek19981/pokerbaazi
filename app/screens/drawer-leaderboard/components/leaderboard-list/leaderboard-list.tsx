@@ -35,13 +35,13 @@ const gameTypeStrip = {
 }
 enum GAME_VARIANT {
   texas = `HOLD'EM`,
-  plo = 'PLO 4 & 5',
+  plo = 'PLO',
 }
 
-enum ButtonText {
-  Active = 'Active Now',
-  Finished = 'Finished',
-  Starting_Soon = 'Starting soon'
+enum BUTTON_TEXT {
+  ACTIVE = 'Active Now',
+  FINISHED = 'Finished',
+  STARTING_SOON = 'Starting soon'
 }
 
 const getItemLayout = (data, index) => {
@@ -76,9 +76,9 @@ const renderButtonText = item => {
     .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
 
   if (item.isActive || isIntervalActive) {
-    return { text: ButtonText.Active, isIntervalActive, isAfterStartTime }
+    return { text: BUTTON_TEXT.ACTIVE, isIntervalActive, isAfterStartTime }
   } else if (isAfterEndTime) {
-    return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: ButtonText.Finished, finished: true, isAfterStartTime }
+    return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: BUTTON_TEXT.FINISHED, finished: true, isAfterStartTime }
   } else {
     let time
     let alreadyStarted = false
@@ -89,7 +89,7 @@ const renderButtonText = item => {
       const _time = startTime.diff(currentTime, 'hours')
       if (_time === 0) {
         const timeInMin = startTime.diff(currentTime, 'minutes')
-        time = timeInMin <= 0 ? ButtonText.Starting_Soon : `${timeInMin}m`
+        time = timeInMin <= 0 ? BUTTON_TEXT.STARTING_SOON : `${timeInMin}m`
         alreadyStarted = timeInMin <= 0
       } else if (_time < 0) {
         time = `${24 + _time}h`
@@ -106,7 +106,7 @@ const renderButtonText = item => {
         if (timeInHrs > 0) {
           time = `${timeInHrs}h`
         } else {
-          time = timeInMin <= 0 ? ButtonText.Starting_Soon : `${timeInMin}m`
+          time = timeInMin <= 0 ? BUTTON_TEXT.STARTING_SOON : `${timeInMin}m`
           alreadyStarted = timeInMin <= 0
         }
       }
@@ -178,17 +178,23 @@ export const LeaderboardListItem = ({ item, listType }) => {
         {item.description}
       </Text>
 
-      {text === ButtonText.Active && (<View style={styles.InfoContainer}>
-        {stats.map((info, index) => (
-          <View key={`state-${index}`}>
-            <Text style={styles.StatDescriptionText}>{info.title}</Text>
-            <View style={styles.StatDataWrapper}>
-              <CustomImage style={styles.StatIcon} source={images[info.icon]} />
-              <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text>
-            </View>
+      {
+        text === BUTTON_TEXT.ACTIVE && (
+          <View style={styles.InfoContainer}>
+          {
+            stats.map((info, index) => (
+              <View key={`state-${index}`}>
+                <Text style={styles.StatDescriptionText}>{info.title}</Text>
+                <View style={styles.StatDataWrapper}>
+                  <CustomImage style={styles.StatIcon} source={images[info.icon]} />
+                  <Text style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</Text>
+                </View>
+              </View>
+            ))
+          }
           </View>
-        ))}
-      </View>)}
+        )
+      }
 
       <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
         <View style={styles.CashItemContainer}>

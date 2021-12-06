@@ -31,7 +31,7 @@ const gameTypeInfoBg = {
 
 enum GAME_VARIANT {
   texas = `HOLD'EM`,
-  plo = 'PLO 4 & 5',
+  plo = 'PLO',
 }
 
 const filters = [

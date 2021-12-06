@@ -172,7 +172,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   const onNavigationHandler = async () => {
     if (remainingSteps) {
       SetIsInitiatingKyc(true)
-      await store.UserStore.getKycUrl(screenId)
+      await store.UserStore.getKycUrl()
       SetIsInitiatingKyc(false)
     } else {
       navigation.navigate('DrawerKycDetailsModal')

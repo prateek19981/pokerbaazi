@@ -1,0 +1,38 @@
+import { images } from '@utils'
+import { Emoji, ThrowingEmoji } from './assets/emoji-lotties'
+
+export default {
+  lotties: [
+    { source: Emoji.lottie0, image: images['emoji_image_0'], id: 0 },
+    { source: Emoji.lottie1, image: images['emoji_image_1'], id: 1 },
+    { source: Emoji.lottie2, image: images['emoji_image_2'], id: 2 },
+    { source: Emoji.lottie3, image: images['emoji_image_3'], id: 3 },
+    { source: Emoji.lottie4, image: images['emoji_image_4'], id: 4 },
+    { source: Emoji.lottie5, image: images['emoji_image_5'], id: 5 },
+    { source: Emoji.lottie6, image: images['emoji_image_6'], id: 6 },
+    { source: Emoji.lottie7, image: images['emoji_image_7'], id: 7 },
+    { source: Emoji.lottie8, image: images['emoji_image_8'], id: 8 },
+    { source: Emoji.lottie9, image: images['emoji_image_9'], id: 9 },
+    { source: Emoji.lottie10, image: images['emoji_image_10'], id: 10 },
+    { source: Emoji.lottie11, image: images['emoji_image_11'], id: 11 },
+    { source: Emoji.lottie12, image: images['emoji_image_12'], id: 12 },
+    { source: Emoji.lottie13, image: images['emoji_image_13'], id: 13 },
+    { source: Emoji.lottie14, image: images['emoji_image_14'], id: 14 },
+    { source: Emoji.lottie15, image: images['emoji_image_15'], id: 15 },
+    { source: Emoji.lottie16, image: images['emoji_image_16'], id: 16 },
+    { source: Emoji.lottie17, image: images['emoji_image_17'], id: 17 },
+    { source: Emoji.lottie18, image: images['emoji_image_18'], id: 18 },
+    { source: Emoji.lottie19, image: images['emoji_image_19'], id: 19 }
+  ],
+
+  throwingObjects: [
+    { source: ThrowingEmoji.lottie100, image: images['emoji_image_100'], id: 100 },
+    { source: ThrowingEmoji.lottie101, image: images['emoji_image_101'], id: 101 },
+    { source: ThrowingEmoji.lottie102, image: images['emoji_image_102'], id: 102 },
+    { source: ThrowingEmoji.lottie103, image: images['emoji_image_103'], id: 103 },
+    { source: ThrowingEmoji.lottie104, image: images['emoji_image_104'], id: 104 },
+    { source: ThrowingEmoji.lottie105, image: images['emoji_image_105'], id: 105 },
+    { source: ThrowingEmoji.lottie106, image: images['emoji_image_106'], id: 106 },
+    { source: ThrowingEmoji.lottie107, image: images['emoji_image_107'], id: 107 },
+  ]
+}

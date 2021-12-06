@@ -980,7 +980,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
-				FACEBOOK_APP_ID = 378086333414385;
+				FACEBOOK_APP_ID = 578496056538134;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
 				HANSEL_URI_SCHEME = pokerbaaziqahansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
@@ -1088,7 +1088,7 @@
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
-				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_APP_ID = 1986716021515237;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -1105,7 +1105,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
-				PRODUCT_NAME = "PokerBaazi School";
+				PRODUCT_NAME = "Poker School";
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -1272,7 +1272,7 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				ENABLE_BITCODE = NO;
 				EXCLUDED_ARCHS = "";
-				FACEBOOK_APP_ID = 378086333414385;
+				FACEBOOK_APP_ID = 578496056538134;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"$(inherited)",
 					"FB_SONARKIT_ENABLED=1",
@@ -1289,7 +1289,7 @@
 					"-lc++",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
-				PRODUCT_NAME = "PokerBaazi School";
+				PRODUCT_NAME = "Poker School";
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -1445,13 +1445,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLEVERTAP_ACCOUNT_ID = "R74-77K-RK6Z";
 				CLEVERTAP_TOKEN = "3aa-4a2";
-				CODE_PUSH_DEPLOYMENT_KEY = "ll-nlIqLQLamo58aN7dQVyocLtJl4eYmh8eiK";
+				CODE_PUSH_DEPLOYMENT_KEY = qYUp69YYCPGZESjfXEkJfiXz_BNTj8nXIba3s;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/PokerBaaziRelease.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
-				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_APP_ID = 1986716021515237;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HANSEL_URI_SCHEME = pokerbaazihansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
@@ -1465,7 +1465,7 @@
 					"-w",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
-				PRODUCT_NAME = "PokerBaazi School";
+				PRODUCT_NAME = "Poker School";
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -1578,7 +1578,7 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLEVERTAP_ACCOUNT_ID = "TEST-RZZ-87K-RK6Z";
 				CLEVERTAP_TOKEN = "TEST-3ab-112";
-				CODE_PUSH_DEPLOYMENT_KEY = "V-C2D1Ysx6wsxm1s9QgX_fqjR8SuKDuFUJjv1";
+				CODE_PUSH_DEPLOYMENT_KEY = "LKzHo7xWvMEE_xfQ4Io-8bwHiVhm-OMTxqDwl";
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/NewPokerBase.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
@@ -1598,7 +1598,7 @@
 					"-w",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
-				PRODUCT_NAME = "PokerBaazi School";
+				PRODUCT_NAME = "Poker School";
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -1711,13 +1711,13 @@
 				CLANG_ENABLE_MODULES = YES;
 				CLEVERTAP_ACCOUNT_ID = "R74-77K-RK6Z";
 				CLEVERTAP_TOKEN = "3aa-4a2";
-				CODE_PUSH_DEPLOYMENT_KEY = "DmnmhFPLZe-zY7fn3f7cBkw0gE9gqgnaaBK-G";
+				CODE_PUSH_DEPLOYMENT_KEY = LnufNHUt4i65CpLZ45TvCr9RcihjhdqsCzZXL;
 				CODE_SIGN_ENTITLEMENTS = NewPokerBase/PokerBaaziStagingProd.entitlements;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				EXCLUDED_ARCHS = "";
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
-				FACEBOOK_APP_ID = 500668337563975;
+				FACEBOOK_APP_ID = 1986716021515237;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
 				HANSEL_URI_SCHEME = pokerbaazihansel;
 				INFOPLIST_FILE = NewPokerBase/Info.plist;
@@ -1731,7 +1731,7 @@
 					"-w",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
-				PRODUCT_NAME = "PokerBaazi School";
+				PRODUCT_NAME = "Poker School";
 				SWIFT_OBJC_BRIDGING_HEADER = "NewPokerBase-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

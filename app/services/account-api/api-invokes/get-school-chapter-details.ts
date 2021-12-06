@@ -53,7 +53,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
       responseObj.chapterDetails = {
         chapterId,
         name,
-        description,
+        description: description.trim(),
         gameType,
         audience,
         thumbnail,

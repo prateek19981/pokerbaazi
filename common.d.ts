@@ -1,0 +1,15 @@
+type ObjectType = {
+  [key:string]: boolean | string | number | ObjectType
+}
+
+type ObjectTypeNumber = {
+  [key:string]: number
+}
+
+type FunctionType = (...args) => void
+
+type FunctionTypeNumber = (...args) => number
+
+type FunctionTypeString = (...args) => string
+
+type FunctionTypeObject = (...args) => ObjectType

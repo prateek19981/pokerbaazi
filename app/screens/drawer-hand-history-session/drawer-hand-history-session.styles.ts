@@ -155,5 +155,11 @@ export const styles = StyleSheet.create({
 
   IconTextRightMargin: {
     marginRight: 4
+  } as ViewStyle,
+
+  OverlappedCard: {
+    marginBottom: 12,
+    marginTop: 12
   } as ViewStyle
+
 })

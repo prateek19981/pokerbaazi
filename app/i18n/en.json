@@ -22,7 +22,7 @@
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
-    "updateProfileNote": "Note: To change your phone number and email address, contact customer support at support@pokerbaazi.com or",
+    "updateProfileNote": "Note: To change your phone number and email address, contact customer support at __SUPPORT_MAIL__ or",
     "customerCareLink": "Note: Click here to chat with a customer care representative",
     "completeKyc":"COMPLETE KYC NOW",
     "changeBankDetails":"CHANGE BANK DETAILS",
@@ -251,7 +251,7 @@
     "otpExpired": "Your otp has been expired. Please try again after some time",
     "otpVerificationExceeded": "Maximum limit of verification is exceeded. Please try again after some time",
     "fraudWithdrawHeader": "Withdrawal Pending",
-    "fraudWithdrawMessage": "Our team will process your request by next calendar day and update the status soon.\nIn case of any queries reach out to us at **support@pokerbaazi.com**\n",
+    "fraudWithdrawMessage": "Our team will process your request by next calendar day and update the status soon.\nIn case of any queries reach out to us at **__SUPPORT_MAIL__**\n",
     "getStatusBenefitsDataFailed": "Unable to fetch details. Please try again or contact support",
     "fetchAddCashAmountSuggestionsFailed": "Unable to fetch add cash amount suggestions. Please try again or contact support",
     "unableToInitiateKyc": "Unable to initiate KYC. Please try again or contact support",
@@ -309,7 +309,14 @@
     "addCashSuccess": "add_cash_success",
     "cashGameJoined": "cash_game_joined",
     "tournamentJoined": "tournament_joined",
-    "rafScreenOpen": "raf_screen_open"
+    "freeCashGameJoined": "free_cash_game_joined",
+    "freeTournamentJoined": "free_tournament_joined",
+    "cashGameSeatTaken": "cash_game_seat_taken",
+    "tournamentSeatTaken": "tournament_seat_taken",
+    "freeCashGameSeatTaken": "free_cash_game_seat_taken",
+    "freeTournamentSeatTaken": "free_tournament_seat_taken",
+    "rafScreenOpen": "raf_screen_open",
+    "registration": "registration"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
@@ -554,7 +561,7 @@
       "message": "Relax, You've already completed your KYC."
     },
     "422101": {
-      "message": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com"
+      "message": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__"
     },
     "422117": {
       "message": "Relax, You've already submitted your address proof for KYC approval."
@@ -563,7 +570,7 @@
       "message": "Relax, You've already submitted your PAN for KYC approval."
     },
     "422119": {
-      "message": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com"
+      "message": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__"
     },
     "422120": {
       "message": "Relax, You've already submitted your bank account details for KYC approval."
@@ -779,7 +786,7 @@
     "please": "Please",
     "contactCustomerSupport": "Contact Customer Support",
     "callForQueries": "in case if any queries at -",
-    "emailUsAt": "support@pokerbaazi.com",
+    "emailUsAt": "__SUPPORT_MAIL__",
     "notEligibleHeading": "You are not eligible for Invite and Earn"
   },
   "pokerSchoolStatic": {

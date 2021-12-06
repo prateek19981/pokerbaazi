@@ -18,6 +18,21 @@ import { styles } from './leaderboard-info.styles'
 
 const MAX_SCROLL_ITEMS = 20
 
+interface FieldProps {
+  label: string
+  value: string
+}
+
+const Field = memo((props: FieldProps) => {
+  const { label = '', value = '' } = props
+  return (
+    <View style={styles.infoTextView}>
+      <Text style={styles.ModalLabel}>{label}</Text>
+      <Text style={styles.ModalValue}>{value}</Text>
+    </View>
+  )
+})
+
 export interface LeaderboardInfoProps {
   route?: {
     params?: {
@@ -29,6 +44,8 @@ export interface LeaderboardInfoProps {
       overrideParams?: any
       title?: string
       desc?: string
+      leaderboardId?: string
+      goBackRoute?:string
     }
   }
 }
@@ -42,7 +59,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const flatListRef = useRef<FlatList>()
   const [date, setDate] = useState(new Date())
   const [show, setShow] = useState(false)
-  const { gameType, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime, overrideParams, title, desc } = props.route?.params
+  const { gameType, startingIn, isIntervalActive, leaderBoardFinished, isAfterStartTime, overrideParams, title, desc, goBackRoute } = props.route?.params
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
@@ -63,6 +80,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   } = store.LeaderboardStore
 
   const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+
+  const onBackButtonPress = () => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute)
+    } else {
+      navigation.goBack()
+    }
+  }
+
   const initialFilter = () => {
     const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
     const today = gameType === 'tournament' && updatedLbDate ? moment(updatedLbDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD')
@@ -131,7 +157,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        const filter = initialFilter()
+        const filter: any = initialFilter()
         await store.LeaderboardStore.fetchLeaderboardUserLists(screenId, gameType, filter, overrideParams)
         setIsLoading(false)
       })()
@@ -308,7 +334,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={title || `${leaderboardTypeDetails?.name}`} rightComponent={getRightComponent()} />
+      <ScreenHeader
+        title={title || `${leaderboardTypeDetails?.name}`}
+        rightComponent={getRightComponent()}
+        onBackButtonPress={goBackRoute && onBackButtonPress}
+      />
       {leaderboardTypeDetails && isLoading ? (
         <LoadProgress />
       ) : (
@@ -323,9 +353,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</Text>
               <TouchableOpacity
                 style={styles.LeaderboardUpdateView}
-                onPress={() => {
-                  openInfoModal()
-                }}
+                onPress={openInfoModal}
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               >
                 <Text style={styles.LeaderboardUpdateText}>
@@ -343,7 +371,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               )}
             </View>
           )}
-          <View style={styles.ListHeaderConatiner}>
+          <View style={styles.ListHeaderContainer}>
             <UserList
               floatView={floatView}
               setFloatView={setFloatView}
@@ -450,7 +478,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 <BlueInfoIcon height={76} width={76} />
               </View>
               <View style={styles.ModalInfoContainer}>
-                <View style={styles.ModalInfoInnerConatiner}>
+                <View style={styles.ModalInfoInnerContainer}>
                   <Text style={styles.ModalHeading}>{leaderboardTypeDetails?.name}</Text>
 
                   {!!info && <Field label={'Note'} value={info} />}
@@ -472,18 +500,3 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     </View>
   )
 },)
-
-interface FieldProps {
-  label: string
-  value: string
-}
-
-const Field = memo((props: FieldProps) => {
-  const { label = '', value = '' } = props
-  return (
-    <View style={styles.infoTextView}>
-      <Text style={styles.ModalLabel}>{label}</Text>
-      <Text style={styles.ModalValue}>{value}</Text>
-    </View>
-  )
-})

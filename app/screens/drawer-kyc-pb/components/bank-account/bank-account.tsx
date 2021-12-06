@@ -12,6 +12,7 @@ import BankCard from './assets/bank-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 
 import { styles } from './bank-account.styles'
+import { config } from '@config'
 
 export interface BankAccountScreenProps {}
 
@@ -270,7 +271,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
             <Text style={styles.NoteContentText}>To change your bank details, kindly send in your new</Text>
           </View>
           <Text style={styles.NoteContentText}>bank details along with the cancelled cheque/passbook copy to</Text>
-          <Text style={styles.NoteContentText}>support@pokerbaazi.com</Text>
+          <Text style={styles.NoteContentText}>config.SUPPORT_CONFIG.EMAIL_ID</Text>
         </View>
       </>
     )

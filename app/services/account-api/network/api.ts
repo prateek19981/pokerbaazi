@@ -119,6 +119,8 @@ import { PostUserSignupOTP } from '../api-invokes/post-user-signup-otp'
 import { GetStatesList } from '../api-invokes/get-state-list'
 import { DeleteCard } from '../api-invokes/delete-card'
 import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
+import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table'
+import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
 
 /**
  * Manages all requests to the API.
@@ -969,7 +971,24 @@ export class Api {
     return new DeleteCard().invoke(payload)
   }
 
+  /**
+   * Get finished leaderboards
+   */
   static async getFinishedLeaderBoard(): Promise<Types.DefaultResult> {
     return new GetFinishedLeaderboard().invoke()
+  }
+
+  /**
+   * Get table specific leaderboard
+   */
+  static async getLeaderboardForTable(payload): Promise<Types.DefaultResult> {
+    return new GetLeaderboardForTable().invoke(payload)
+  }
+
+  /**
+   * update firebase device token
+   */
+  static async updateFirebaseDeviceToken(payload): Promise<Types.DefaultResult> {
+    return new PostUpdateFirebaseDeviceToken().invoke(payload)
   }
 }

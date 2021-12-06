@@ -8,6 +8,12 @@ export const styles = StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  HeaderContainer: {
+    backgroundColor: colors.palette.blue04,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+  } as ViewStyle,
+
   ItemLeftHeaderContainer: {
     height: 55,
   } as ViewStyle,
@@ -29,7 +35,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5
-  },
+  } as ViewStyle,
 
   JoinButtonText: {
     fontSize: 14,
@@ -43,7 +49,7 @@ export const styles = StyleSheet.create({
     padding: 10,
     marginTop: 30,
     paddingVertical: 25,
-  },
+  } as ViewStyle,
 
   InviteCodeText: {
     fontSize: 20,
@@ -85,7 +91,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth - 36 * 2,
     alignItems: 'center',
     alignSelf: 'center'
-  },
+  } as ViewStyle,
 
   TableCreatedText: {
     fontSize: 14,

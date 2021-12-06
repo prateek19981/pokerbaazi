@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult, User } from '../network/api-types'
+import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'

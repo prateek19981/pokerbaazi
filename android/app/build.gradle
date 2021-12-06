@@ -73,11 +73,11 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 def enableHermes = project.ext.react.get("enableHermes", false)
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 14
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 15
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.1.7"
+  return project.hasProperty('versionName') ? versionName : "2.1.18"
 }
 
 android {
@@ -284,6 +284,7 @@ android {
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "CodePushDeploymentKey", '"QH-HNcdE28UWaEUq8vFRUjQAVYdkKK5DssawW"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
@@ -296,6 +297,7 @@ android {
       applicationIdSuffix ".pokerbaaziqa.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "CodePushDeploymentKey", '"HaiiF92gp-irz9JysGOZCdLl1uEjyfyRdeUJl"'
       resValue "string", "facebook_app_id", '"184157950400377"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
@@ -312,6 +314,7 @@ android {
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
+      resValue "string", "CodePushDeploymentKey", '"cXMdYGQ6tPN0OLszy_jzikWM7MiGihgbIodV5"'
       resValue "string", "facebook_app_id", '"563504021450944"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
@@ -323,9 +326,9 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "app_name", "Poker School"
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
@@ -335,9 +338,9 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"184157950400377"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "app_name", "Poker School"
+      resValue "string", "facebook_app_id", '"578496056538134"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
     }
@@ -347,9 +350,10 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "app_name", "Poker School"
+      resValue "string", "CodePushDeploymentKey", '"PQsm-3Yb5WqvVjNhjhGjXJSp6wWoEoxq7tqe7"'
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
@@ -359,9 +363,10 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"184157950400377"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
+      resValue "string", "app_name", "Poker School"
+      resValue "string", "CodePushDeploymentKey", '"knEo2L_sO9YBhnLDv7dPad930bNXig19FETiU"'
+      resValue "string", "facebook_app_id", '"578496056538134"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
     }
@@ -375,9 +380,10 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      resValue "string", "app_name", "PokerBaazi School"
-      resValue "string", "facebook_app_id", '"563504021450944"'
-      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
+      resValue "string", "app_name", "Poker School"
+      resValue "string", "CodePushDeploymentKey", '"1CLgXQgfm697MMcqnVY6UWPP6OkxK_i2NaVPF"'
+      resValue "string", "facebook_app_id", '"1986716021515237"'
+      resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
     }
@@ -421,6 +427,7 @@ dependencies {
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   implementation 'androidx.multidex:multidex:2.0.1'
+  implementation 'com.shield.android:shield-fraud:1.5.+'
 
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.fbjni'

@@ -1,14 +1,16 @@
 import { NativeModules } from 'react-native'
 import analytics from '@react-native-firebase/analytics'
-import messaging from '@react-native-firebase/messaging'
+
 import { config } from '@config'
+
+import { Sentry } from '../services/sentry'
+import { Hansel } from '../services/hansel-io'
+import { CleverTap } from '../services/clevertap'
+
 import { deeplinkNavigate } from './deeplink-navigate'
 import { Device } from './device'
 import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
-import { Sentry } from '../services/sentry'
-import { Hansel } from '../services/hansel-io'
-import { CleverTap } from '../services/clevertap'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 
@@ -196,12 +198,18 @@ export const trackEventCleverTap = async(eventName, userName, userId) => {
   CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams })
 }
 
+export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
+  const deviceParams = await getCommonParams()
+  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
+}
+
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventHanselRegistration(userId, username, method, deviceParams)
   await trackEventCleverTapRegistration(userId, username, user, signUpCode)
+  await trackCustomEventFB('trackingEventNames.registration', username, userId)
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
@@ -251,7 +259,7 @@ export const initBranch = async (navigation, isLoggedIn) => {
     // params will never be null if error is null
 
     if (params['+non_branch_link']) {
-      const nonBranchUrl = params['+non_branch_link']
+      // const nonBranchUrl = params['+non_branch_link']
       // Route non-Branch URL if appropriate.
       return
     }
@@ -266,77 +274,19 @@ export const initBranch = async (navigation, isLoggedIn) => {
     // Route link based on data in params, e.g.
 
     // Get title and url for route
-    const title = params.$og_title
-    const url = params.$canonical_url
-    const image = params.$og_image_url
+    // const title = params.$og_title
+    // const url = params.$canonical_url
+    // const image = params.$og_image_url
 
     // Now push the view for this URL
     handleBranchDeeplink(navigation, params, isLoggedIn)
   })
 }
 
-const onFirebaseNotificationOpenedApp = async () => {
-  messaging().onNotificationOpenedApp(remoteMessage => {
-    // navigation.navigate(remoteMessage.data.type)
-  })
-}
-
-const getInitialFirebaseNotification = async () => {
-  messaging()
-    .getInitialNotification()
-    .then(remoteMessage => {
-      if (remoteMessage) {
-        // setInitialRoute(remoteMessage.data.type) // e.g. "Settings"
-      }
-      // setLoading(false)
-    })
-}
-
-export const subscribeNotificationTopic = async (topicName: any) => {
-  messaging()
-    .subscribeToTopic(topicName)
-    .then(() => {})
-}
-
-export const unsubscribeNotificationTopic = async (topicName: any) => {
-  await messaging().unsubscribeFromTopic(topicName)
-}
-const getFirebaseNotificationToken = async () => {
-  messaging()
-    .getToken()
-    .then(token => {
-      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-    })
-  messaging().onTokenRefresh(token => {
-    Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-  })
-}
-
-const requestUserPermission = async () => {
-  const authStatus = await messaging().requestPermission()
-  return authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL
-
-}
-
 export const loadFirebaseMessagingTokenFromAsync = async () => {
   const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey, Device.isRelease)
   if (token) return token
   return ""
-}
-
-export const initFirebaseMessaging = async () => {
-
-  let subscriptionConfig = config.FIREBASE_CONFIG.defaultTopic
-  if (Device.isIOS) subscriptionConfig = config.FIREBASE_CONFIG.defaultIOSTopic
-  if (Device.isAndroid) subscriptionConfig = config.FIREBASE_CONFIG.defaultAndroidTopic
-
-  const enabled = await requestUserPermission()
-  if (enabled) {
-    await subscribeNotificationTopic(subscriptionConfig)
-    await getFirebaseNotificationToken()
-    await onFirebaseNotificationOpenedApp()
-    await getInitialFirebaseNotification()
-  }
 }
 
 const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any) => {
@@ -382,9 +332,4 @@ export const trackCustomEvent = (authDetails: any, eventName: string, eventData:
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
   trackScreenViewHansel(screenView)
-}
-
-export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
-  const deviceParams = await getCommonParams()
-  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
 }

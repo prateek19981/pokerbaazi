@@ -8,11 +8,11 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants } from '@constants'
+import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants, TourneyType } from '@constants'
 import { config } from '@config'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
-import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
 import { styles } from './home-tourney-details.styles'
@@ -25,14 +25,7 @@ const customProps = {
 export interface CashGamesModalProps {
   route: {
     params: {
-      tourney: {
-        tourneyId: number
-        tourneyName: string
-        serverId: string
-        gameType: number
-        serverUrl: string
-        status: number
-      }
+      tourney: TourneyType
     }
   }
 }

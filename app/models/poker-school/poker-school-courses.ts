@@ -2,11 +2,13 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
+import { ChapterDetailsTabs } from '../../constants/school.constants'
 
 const initialState = {
   courses: [],
   freeLessons: [],
   chapterDetails: {},
+  chapterTabs: [],
   individualCourseDetail: {
     courseId: '',
     name: '',
@@ -26,6 +28,7 @@ const initialState = {
   coursesFilters: [],
   filteredFreeLessonsData: [],
   filteredCourses: [],
+  resetFilters: false,
   activeList: [],
   quizType: '',
   currentItem: {},
@@ -40,6 +43,7 @@ const initialState = {
     videoId: ''
   },
   starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
+  ratingSubmitting: false
 }
 
 export const PokerSchoolCoursesModel = types
@@ -49,6 +53,7 @@ export const PokerSchoolCoursesModel = types
     courses: [],
     freeLessons: [],
     chapterDetails: {},
+    chapterTabs: [],
     individualCourseDetail: {
       courseId: '',
       name: '',
@@ -68,6 +73,7 @@ export const PokerSchoolCoursesModel = types
     coursesFilters: [],
     filteredFreeLessonsData: [],
     filteredCourses: [],
+    resetFilters: false,
     activeList: [],
     quizType: '',
     currentItem: {},
@@ -158,7 +164,7 @@ export const PokerSchoolCoursesModel = types
       return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed')
     },
 
-    fetchCoursesList: flow(function* (screenId: string) {
+    fetchCoursesList: flow(function* () {
       try {
         const { msg } = yield Api.getSchoolCourses()
         self.courses = msg.courses
@@ -204,6 +210,8 @@ export const PokerSchoolCoursesModel = types
         self.chapterDetails = msg.chapterDetails
         self.videos = msg.videos
         self.quizzes = msg.quizzes
+        if (self.videos.length > 0) self.chapterTabs.push({ name: ChapterDetailsTabs.VIDEOS })
+        if (self.quizzes.length > 0) self.chapterTabs.push({ name: ChapterDetailsTabs.QUIZ })
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
@@ -214,7 +222,7 @@ export const PokerSchoolCoursesModel = types
       self.quizType = quizType
     },
 
-    getWatchedVideos: flow(function* (screenId: string) {
+    getWatchedVideos: flow(function* () {
       const watchedVideoData = {}
       try {
         self.rootStore.PokerSchoolStore.appProgress.userProgress.forEach(i => {
@@ -326,4 +334,13 @@ export const PokerSchoolCoursesModel = types
       self.filteredFreeLessonsData = []
       self.freeLessons = []
     },
+
+    resetChapterDetails: () => {
+      self.chapterDetails = {}
+      self.chapterTabs = []
+    },
+
+    resetCourseFilters: () => {
+      self.resetFilters = !self.resetFilters
+    }
   }))

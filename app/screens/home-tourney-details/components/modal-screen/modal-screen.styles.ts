@@ -106,11 +106,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  StaticText: {
+  StaticTextRight: {
     color: colors.palette.grey9A,
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 12,
+    marginRight: 11
+  } as TextStyle,
+
+  StaticTextLeft: {
+    color: colors.palette.grey9A,
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 12,
+    marginLeft: 11
   } as TextStyle,
 
   BuyInRow: {

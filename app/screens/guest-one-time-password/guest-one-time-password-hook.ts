@@ -129,8 +129,6 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
-      } else {
-        setLoading(false)
       }
     } else if (apiStatus) {
       setLoading(false)

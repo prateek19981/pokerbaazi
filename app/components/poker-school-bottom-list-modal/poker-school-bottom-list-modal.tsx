@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { FlatList } from '@utils'
+import { Device, FlatList } from '@utils'
 import { colors } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'
@@ -14,7 +14,7 @@ import { PokerSchoolLessonCard } from '../poker-school-lesson-card'
 export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBottomListProps> = memo((props) => {
 
   const rootStore = useStores()
-  const { list, visible, onHideModal, nextScreen } = props
+  const { list, visible, onHideModal, nextScreen, style } = props
 
   const onModalHide = () => {
     onHideModal()
@@ -65,7 +65,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       modalStyle={styles.ModalStyle}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.Container}
-      contentContainerStyle={styles.PlaylistModal}
+      contentContainerStyle={{ height: Device.screenHeight - (Device.horizontalScale(211) + style.height + 10), ...styles.PlaylistModal }}
     >
       <FlatList
         keyExtractor={item => item.id}

@@ -36,15 +36,14 @@ const screenId = 'PokerSchoolIndividualCourse'
 export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCourseProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
   const courseId = route.params?.courseId
+  const { individualCourseDetail } = store.PokerSchoolStore.Courses
 
   const [isLoading, setIsLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
-  const [textShown, setTextShown] = useState(false) // To show ur remaining Text
   const [numLines, setNumLines] = useState(undefined)
+  const [totalNumLines, setTotalNumLines] = useState(undefined)
   const [refreshing, setRefreshing] = useState(false)
-  const { individualCourseDetail } = store.PokerSchoolStore.Courses
 
   const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
 
@@ -56,20 +55,22 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
     })()
   }, [])
 
-  useEffect(() => {
-    setNumLines(textShown ? undefined : 3)
-  }, [textShown])
-
-  const onTextLayout = useCallback(
-    (e) => {
-      if (e.nativeEvent.lines.length > 3 && !textShown) {
-        setShowMoreButton(true)
-        setNumLines(3)
-      }
-    }, [textShown])
+  const onTextLayout = (e) => {
+    if (!totalNumLines) {
+      setTotalNumLines(e.nativeEvent.lines.length)
+      setNumLines(2)
+    }
+    if (e.nativeEvent.lines.length > 2) {
+      setShowMoreButton(true)
+    }
+  }
 
   const toggleTextShown = () => {
-    setTextShown(!textShown)
+    if (numLines < totalNumLines) {
+      setNumLines(totalNumLines)
+    } else {
+      setNumLines(2)
+    }
   }
 
   const onPress = (chapter) => {
@@ -100,7 +101,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   )
 
   const watchNowHandler = async () => {
-    const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos(screenId)
+    const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos()
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
 
@@ -115,7 +116,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       {
         isLoading
           ? <LoadProgress />
-          : individualCourseDetail.courseId.length > 0 ? <View style={styles.IndividualContainer}>
+          : individualCourseDetail.courseId?.length > 0 ? <View style={styles.IndividualContainer}>
             <View style={styles.Container}>
               <View style={styles.TagContainer}>
                 <Text style={styles.Tag}>{individualCourseDetail.type}</Text>
@@ -129,11 +130,11 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 numberOfLines={numLines}
                 style={styles.DescriptionText}
                 ellipsizeMode='tail'>
-                {individualCourseDetail?.description}
+                {individualCourseDetail?.description?.trim()}
               </Text>
               {showMoreButton ? (
                 <Text onPress={toggleTextShown} style={styles.ToggleText}>
-                  {textShown ? 'Read Less' : 'Read More'}
+                  {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
                 </Text>
               ) : null}
             </View>

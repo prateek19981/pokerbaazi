@@ -1,30 +1,31 @@
 import React, { useEffect, useState } from 'react'
 import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+import moment from 'moment'
+
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
-import { styles } from './cash-leaderboard-tab.styles'
 import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import moment from 'moment'
-import { useNavigation } from '@react-navigation/native'
 
-interface CashLeaderboardInterface {}
+import { styles } from './cash-leaderboard-tab.styles'
 
-export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterface> = observer(() => {
-  const rootStore = useStores()
-  const [isLoading, setIsLoading] = useState(true)
-  const { fetchHeader, cashData, totalPromotionWinnings, updateCashListData, updateCashPromotion } = rootStore.LeaderboardStore
-  const leaderboardCashListBanners = rootStore?.AppConfigStore?.leaderboardCashList
+interface CashLeaderboardProps {}
+
+export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = observer(() => {
+  const store = useStores()
   const navigation = useNavigation()
-  const fetch = async () => {
-    await fetchHeader('cashLeaderboard', 'cash')
-  }
+
+  const [isLoading, setIsLoading] = useState(true)
+
+  const { cashData, totalPromotionWinnings } = store.LeaderboardStore
+  const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await fetch()
+        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
         setIsLoading(false)
       })()
     })
@@ -37,8 +38,8 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardInterfac
       style={styles.CardContainer}
       isTouchable={true}
       onPress={() => {
-        updateCashPromotion(item)
-        updateCashListData(item.leaderboardGroup)
+        store.LeaderboardStore.updateCashPromotion(item)
+        store.LeaderboardStore.updateCashListData(item.leaderboardGroup)
         navigation.navigate('CashLeaderboardListing', {
           title: item.promotionName,
         })

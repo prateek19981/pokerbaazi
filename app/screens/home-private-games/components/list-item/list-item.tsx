@@ -16,7 +16,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
 
   const getContentValue = (item) => {
     if (item) {
-      return (`${convertNumberToCommasKLC(smallBlind, true, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false)}`)
+      return (`${convertNumberToCommasKLC(smallBlind, true, false, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false, false)}`)
     } else {
       return 0
     }
@@ -36,10 +36,6 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               <View style={styles.ContentWrapper} >
                 {isShareableContent &&
                   <View style={styles.TimerWrapper} >
-                    {/* <View style={styles.TimerView}> */}
-                    {/* <CustomImage source={timerIcon} style={styles.TimerIcon} /> */}
-                    {/* <Text style={styles.TimerText} >6 hrs 30m left</Text> */}
-                    {/* </View> */}
                     <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
                       <CustomImage source={images['image_red_delete']} style={styles.DeleteIcon} />
                     </TouchableOpacity>

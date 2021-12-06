@@ -6,7 +6,7 @@ import { Button } from '@components'
 
 import { Story, UseCase } from '../../views'
 
-import { Tabs } from '../../../app/screens/poker-table-main/components/tabs/tabs'
+import { Tabs } from '../../../app/screens/poker-tables/poker-table-main/components/tabs/tabs'
 import { styles } from './table-tabs.styles'
 
 declare const module
@@ -65,7 +65,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
   }, [])
 
   return (
-    <View style={{ flex: 1, paddingBottom: 50 }}>
+    <View style={styles.Container}>
       <View style={styles.TabsContainer}>
         <Tabs
           ref={tabs}
@@ -74,7 +74,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
         />
       </View>
       <Story>
-        <UseCase text={'Insert Tabs'} style={styles.Container}>
+        <UseCase text={'Insert Tabs'} style={styles.UseContainer}>
           <Button title="Insert Tab"
             onPress={insertButton}
             titleStyle={styles.ButtonTitle}
@@ -82,7 +82,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
           />
         </UseCase>
 
-        <UseCase text={'Remove Tabs'} style={styles.Container}>
+        <UseCase text={'Remove Tabs'} style={styles.UseContainer}>
           {buttons.map((_, index) =>
             <Button
               key={`remove-${index}`}
@@ -93,7 +93,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
             />)}
         </UseCase>
 
-        <UseCase text={'Toggle User Turn'} style={styles.Container}>
+        <UseCase text={'Toggle User Turn'} style={styles.UseContainer}>
           {buttons.map((_, index) =>
             <Button
               key={`remove-${index}`}
@@ -104,7 +104,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
             />)}
         </UseCase>
 
-        <UseCase text={'Toggle Highlight'} style={styles.Container}>
+        <UseCase text={'Toggle Highlight'} style={styles.UseContainer}>
           {buttons.map((_, index) =>
             <Button
               key={`highlight-${index}`}
@@ -115,7 +115,7 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
             />)}
         </UseCase>
 
-        <UseCase text={'Set Highlight & Remove Other Highlights'} style={styles.Container}>
+        <UseCase text={'Set Highlight & Remove Other Highlights'} style={styles.UseContainer}>
           {buttons.map((_, index) =>
             <Button
               key={`highlight-${index}`}

@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { LottieView, Header } from '@components'
-import { Device, generateBranchObjectLink, ScrollView } from '@utils'
+import { generateBranchObjectLink, ScrollView } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -72,7 +72,6 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
       })
     } catch (error) {
       Sentry.log(`On share table :${JSON.stringify({ error })}`)
-      // console.error(error.message)
     }
   }
 
@@ -81,11 +80,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
       <Header
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
-        containerStyle={{
-          backgroundColor: colors.palette.blue04,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <ScrollView>
         <View>

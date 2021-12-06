@@ -47,7 +47,7 @@ export default {
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
   DEEP_LINKING_CONFIG: {
-    deepLinkItemStorageKey: 'DEEP_LINKING_ITEM'
+    deepLinkItemStorageKey: 'DEEP_LINKING_ITEM',
   },
 
   BIOMETRICS_CONFIG: {
@@ -74,7 +74,7 @@ export default {
     details: enableBlocks && true,
     rit: enableBlocks && true,
     handStrengthMeter: enableBlocks && true,
-    throwingObjects: enableBlocks && true
+    throwingObjects: enableBlocks && true,
   },
 
   ENABLED_MODALS: {
@@ -110,33 +110,41 @@ export default {
   },
 
   STATIC_SCREENS: {
-    BAAZI_CARE: "https://www.pokerbaazi.com/responsible-gaming",
-    TDS_POLICY: "https://www.pokerbaazi.com/tds-policy",
-    RESPONSIBLE_GAMING: "https://www.pokerbaazi.com/responsible-gaming",
-    BALANCE_MECHANICS: "https://mobile.pokerbaazi.com/static-web/faq.html",
-    PROMOTIONS_OFFERS: "https://www.pokerbaazi.com/promotions",
-    CASH_PROMOTIONS_OFFERS: "https://www.pokerbaazi.com/promotions/cash-smash-extreme",
-    TOURNAMENT_PROMOTIONS_OFFERS: "https://www.pokerbaazi.com/tournaments",
-    REWARDS: "https://www.pokerbaazi.com/baazi-rewards-info",
-    HOW_TO_PLAY_POKER: "https://mobile.pokerbaazi.com/static-web/how-to-play.html",
-    HELP_DESK: "https://mobile.pokerbaazi.com/static-web/faq.html",
-    POKERBAAZI_SCHOOL: "https://www.pokerbaazi.com/pokerbaazi-school",
-    SECURITY_PP: "https://www.pokerbaazi.com/privacy-policy",
-    RNG_CERTIFICATIONS: "https://www.pokerbaazi.com/rngcertification",
-    JOBS: "https://www.pokerbaazi.com/careers",
-    ABOUT_US: "https://www.pokerbaazi.com/aboutus",
-    TERMS_OF_USE: "https://www.pokerbaazi.com/terms-of-use",
-    TERMS_OF_USE_FREE: "https://www.pokerbaazi.net/terms-of-use/",
-    TERMS_OF_USE_SCHOOL: "https://pokerschool.co.in/terms-conditions/",
-    LEGALITY: "https://www.pokerbaazi.com/legality",
-    FAQ: "https://mobile.pokerbaazi.com/static-web/faq.html",
-    REWARDS_FAQ: "https://mobile.pokerbaazi.com/static-web/faq.html",
-    SUPPORT: "https://www.pokerbaazi.com/support",
-    SUPPORT_FREE: "https://www.pokerbaazi.net/contact-us",
-    COMMISSION_TRANSACTIONS: "https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission",
-    APT_SPECIAL_SERIES: "https://mobile.pokerbaazi.com/static-web/apt-india.html",
-    HOW_TO_PLAY_SNG: "https://pokerbaazi.app.link/e/sit-go-mobile",
-    REWARDS_TERMS_CONDITIONS: "https://www.pokerbaazi.com/terms-of-use",
-    CHAT_WITH_US: "https://www.pokerbaazi.com/support"
-  }
+    BAAZI_CARE: 'https://www.pokerbaazi.com/responsible-gaming',
+    TDS_POLICY: 'https://www.pokerbaazi.com/tds-policy',
+    RESPONSIBLE_GAMING: 'https://www.pokerbaazi.com/responsible-gaming',
+    BALANCE_MECHANICS: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+    PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/promotions',
+    CASH_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/promotions/cash-smash-extreme',
+    TOURNAMENT_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/tournaments',
+    REWARDS: 'https://www.pokerbaazi.com/baazi-rewards-info',
+    HOW_TO_PLAY_POKER: 'https://mobile.pokerbaazi.com/static-web/how-to-play.html',
+    HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+    POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
+    SECURITY_PP: 'https://www.pokerbaazi.com/privacy-policy',
+    RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification',
+    JOBS: 'https://www.pokerbaazi.com/careers',
+    ABOUT_US: 'https://www.pokerbaazi.com/aboutus',
+    TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use',
+    TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use/',
+    TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
+    LEGALITY: 'https://www.pokerbaazi.com/legality',
+    FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+    REWARDS_FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+    SUPPORT: 'https://www.pokerbaazi.com/support',
+    SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us',
+    COMMISSION_TRANSACTIONS: 'https://dashboard.alphabetabox.com/home/withdraw-money?screen=commission',
+    APT_SPECIAL_SERIES: 'https://mobile.pokerbaazi.com/static-web/apt-india.html',
+    HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',
+    REWARDS_TERMS_CONDITIONS: 'https://www.pokerbaazi.com/terms-of-use',
+    CHAT_WITH_US: 'https://www.pokerbaazi.com/support',
+  },
+  SUPPORT_CONFIG: {
+    EMAIL_ID: 'support@pokerbaazi.com',
+  },
+
+  SHIELD_CONFIG: {
+    SITE_ID: 'e07223826cddd57b8fea985211d18f77868b67d5',
+    SECRET_KEY: 'f878726100000000e07223826cddd57b8fea985211d18f77868b67d5',
+  },
 }

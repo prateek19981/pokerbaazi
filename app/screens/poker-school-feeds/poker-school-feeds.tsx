@@ -40,10 +40,13 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   }
 
   useEffect(() => {
-    if (isFocused && filteredFeeds.length === 0) {
-      (async () => {
-        await fetchData()
-      })()
+    if (isFocused) {
+      store.PokerSchoolStore.Courses.resetCourseFilters()
+      if (filteredFeeds.length === 0) {
+        (async () => {
+          await fetchData()
+        })()
+      }
     }
   }, [isFocused])
 
@@ -123,8 +126,8 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {filteredFeeds &&
-      <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} />}
+      {filteredFeeds.length > 0 &&
+      <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={isFocused}/>}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
         : onVideoError ? <View style={styles.AbsoluteLoader}>{onVideoErrorComponent()}</View> : <FlatList
         keyExtractor={(item, index) => String(index)}

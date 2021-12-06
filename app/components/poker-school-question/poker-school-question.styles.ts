@@ -44,7 +44,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontWeight: '400',
     fontSize: 18,
-    lineHeight: 20,
+    lineHeight: 23,
     color: colors.palette.blue2D
   } as TextStyle,
 
@@ -90,8 +90,7 @@ export const styles = StyleSheet.create({
     marginTop: 60,
     marginHorizontal: 22,
     paddingHorizontal: 21,
-    paddingTop: 16,
-    paddingBottom: 44
+    paddingVertical: 16,
   } as ViewStyle,
 
   SolutionHeading: {

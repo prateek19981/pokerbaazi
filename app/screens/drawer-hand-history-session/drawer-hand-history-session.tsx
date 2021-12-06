@@ -2,9 +2,8 @@ import React, { useCallback, useEffect } from 'react'
 import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -20,11 +19,48 @@ const ITEM_HEIGHT = 127
 
 const screenId = 'HandHistory.HandHistorySession'
 
-const formatDate = (date) => {
-  return moment(date).format("DD MMMM YYYY, h:mm A")
-}
-
 const OFFSET_KEY = 'session'
+
+const HandItem = (props) => {
+  const navigation = useNavigation()
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
+  const SVG = winLoss > 0 ? UpArrow : DownArrow
+  const isOverlappedCard = tableRitCards && tableRitCards.length > 0
+
+  const onPress = () => {
+    setSelectedHandIndex(index)
+    navigation.navigate('DrawerHandHistoryItemModal')
+  }
+
+  return (
+    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
+      <View style={styles.ItemHeader}>
+        <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
+        <View style={styles.TimeContainer}>
+          <Icon size={14} name={'watch'} color={colors.palette.black00} />
+          <Text style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
+        </View>
+      </View>
+      <View style={styles.ItemBody}>
+        <View style={styles.TextInfoWrapper}>
+          <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard && styles.OverlappedCard}/>
+          <Text style={styles.CardInfoDescText}>My Cards</Text>
+        </View>
+        <View style={styles.TextInfoWrapper}>
+          <OverlapCardHolder cards={[tableCards, tableRitCards]}/>
+          <Text style={styles.CardInfoDescText}>Board Cards</Text>
+        </View>
+        <View style={styles.TextInfoWrapper}>
+          <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
+            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <SVG/>
+          </View>
+          <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
+        </View>
+      </View>
+    </CardView>
+  )
+}
 
 export const DrawerHandHistorySession = observer(() => {
   const rootStore = useStores()
@@ -70,7 +106,7 @@ export const DrawerHandHistorySession = observer(() => {
               ) : (
                 <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId]?.toUpperCase()}</Text>
               )}
-              <Text style={styles.HeaderRightText}>{formatDate(startDateTime)}</Text>
+              <Text style={styles.HeaderRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
             </View>
             {isTournament ? (
               <View style={styles.ItemBody}>
@@ -146,44 +182,3 @@ export const DrawerHandHistorySession = observer(() => {
     </View>
   )
 })
-
-const HandItem = (props) => {
-  const navigation = useNavigation()
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
-  const isOverlappedCard = tableRitCards && tableRitCards.length > 0
-
-  const onPress = () => {
-    setSelectedHandIndex(index)
-    navigation.navigate('DrawerHandHistoryItemModal')
-  }
-
-  return (
-    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
-      <View style={styles.ItemHeader}>
-        <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
-        <View style={styles.TimeContainer}>
-          <Icon size={14} name={'watch'} color={colors.palette.black00} />
-          <Text style={styles.ItemRightText}>{formatDate(startDateTime)}</Text>
-        </View>
-      </View>
-      <View style={styles.ItemBody}>
-        <View style={styles.TextInfoWrapper}>
-          <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard ? { marginBottom: 12, marginTop: 12 } : {}}/>
-          <Text style={styles.CardInfoDescText}>My Cards</Text>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <OverlapCardHolder cards={[tableCards, tableRitCards]}/>
-          <Text style={styles.CardInfoDescText}>Board Cards</Text>
-        </View>
-        <View style={styles.TextInfoWrapper}>
-          <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-            <SVG/>
-          </View>
-          <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
-        </View>
-      </View>
-    </CardView>
-  )
-}

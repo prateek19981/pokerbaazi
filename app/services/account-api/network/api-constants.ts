@@ -64,6 +64,7 @@ export const API_PATH = {
   RETRIEVE_LEADERBOARD_HISTORY_V2: 'v2/leaderboard/history',
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
+  RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALCODE_V2: '/v2/user/referral/refer',
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',
@@ -105,6 +106,7 @@ export const API_PATH = {
   FORGET_PASSWORD: '/oauth/activate/forget-password',
   USER_SIGNIN_OTP: '/oauth/user/signin/otp',
   USER_SIGNUP_OTP: '/oauth/user/signup/otp',
+  UPDATE_FIREBASE_DEVICE_TOKEN: '/oauth/activate/update-device-token',
   RETRIEVE_STATES_LIST: '/state',
   DELETE_DEBIT_CARD: '/user/payment/credential',
 

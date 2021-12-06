@@ -23,10 +23,11 @@ interface DrawerKycWrapperProps {
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
+
   const { releaseDocument, aadharDigilockerUrl, isEditable } = props?.route?.params || {}
-  const { kycRemainingSteps: kyc, getKycRemainingSteps, getStatesList, states, updateProfileDetails, addressProof } = store.UserStore
-  const { showSnackbar } = store.ToasterStore
+  const { kycRemainingSteps: kyc, states, addressProof } = store.UserStore
   const { activeMethod = "", kycRemainingStep = 4 } = kyc
+
   const [isLoading, setLoading] = useState(true)
   const [showLoader, setShowLoader] = useState(false)
 
@@ -34,11 +35,11 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     (async () => {
       if (!aadharDigilockerUrl) {
         setLoading(true)
-        await getKycRemainingSteps(screenId)
+        await store.UserStore.getKycRemainingSteps()
       }
       if (!((states || []).length > 0)) {
         setLoading(true)
-        await getStatesList(screenId)
+        await store.UserStore.getStatesList()
       }
       setLoading(false)
     })()
@@ -47,7 +48,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   const onStateSelect = async (state) => {
     setShowLoader(true)
     const payload = { 'state': state?.label || '', 'state_id': state?.value || '' }
-    await updateProfileDetails(screenId, payload, null, ['address_proof'])
+    await store.UserStore.updateProfileDetails(screenId, payload, null, ['address_proof'])
     setShowLoader(false)
   }
 
@@ -105,12 +106,12 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     const { url: currentWebViewUrl } = webViewState
     if ((currentWebViewUrl || '').includes(config.AADHAAR_RETURN_URL)) {
       setLoading(true)
-      const kyc = await getKycRemainingSteps(screenId)
+      const kyc = await store.UserStore.getKycRemainingSteps()
       const { documentStatus, documentComment } = kyc?.docDetails?.address || {}
       if (documentStatus === KycDocStatus.SUCCESS) {
         navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
       } else {
-        showSnackbar(
+        store.ToasterStore.showSnackbar(
           { id: screenId, status: SNACKBAR_STATUS.ERROR, error: documentComment || 'accountApi.aadhaarVerificationFail' },
           { translate: !documentComment }
         )

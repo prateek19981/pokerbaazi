@@ -76,8 +76,8 @@ export const apiErrorMessages = {
   '422070': {
     'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
     'documentNumberAlreadyExists': 'oh-oh. Looks like the uploaded document number already exist. Try again.',
-    'nameCheckedFailed': 'oh-oh. your name didn\'t match with our record, Try again or reach out to us at support@pokerbaazi.com',
-    'userIsMinor': 'oh-oh. Looks like you are under age. Try again or reach out to us at support@pokerbaazi.com',
+    'nameCheckedFailed': 'oh-oh. your name didn\'t match with our record, Try again or reach out to us at __SUPPORT_MAIL__',
+    'userIsMinor': 'oh-oh. Looks like you are under age. Try again or reach out to us at __SUPPORT_MAIL__',
     'belongingToBannedState': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
   },
   '422079': {
@@ -90,7 +90,7 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Relax, You\'ve already completed your KYC.',
   },
   '422101': {
-    'fallbackMessage': 'oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at support@pokerbaazi.com',
+    'fallbackMessage': 'oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__',
   },
   '422117': {
     'fallbackMessage': 'Relax, You\'ve already submitted your address proof for KYC approval.',
@@ -99,7 +99,7 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Relax, You\'ve already submitted your PAN for KYC approval.',
   },
   '422119': {
-    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at support@pokerbaazi.com',
+    'fallbackMessage': 'oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__',
   },
   '422120': {
     'fallbackMessage': 'Relax, You\'ve already submitted your bank account details for KYC approval.',
@@ -236,7 +236,7 @@ export const apiErrorMessages = {
   '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
   '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
   '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
-  '1002': { 'fallbackMessage': 'Expected User info from serve' },
+  '1002': { 'fallbackMessage': 'Expected user info from server' },
   '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
   '401000': { 'fallbackMessage': 'Unauthorized to access' },
   '401001': { 'fallbackMessage': 'Invalid Credentials' },
@@ -253,6 +253,7 @@ export const apiErrorMessages = {
   '422005': { 'fallbackMessage': 'Invalid signup bonus. Please try again' },
   // '422007': { 'fallbackMessage': 'The code is not valid for you.' },
   '422017': { 'fallbackMessage': 'The auth type field is required' },
+  '422128': { 'fallbackMessage': 'As per Government regulations, you are restricted from playing poker. For more info, please email us at support@pokerbaazi.com' },
   '422089': { 'fallbackMessage': 'Password is expired, Please change your password.' },
   '422125': { 'fallbackMessage': 'Referral benefit can not be provided since referrer and referee are signing up from the same device.' },
   '422126': { 'fallbackMessage': 'Referral benefit will be provided only to the 1st account created in a device.' },

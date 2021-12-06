@@ -19,8 +19,12 @@ export class Reminder {
     const eventStreamId = await Storage.loadString('eventStreamId', false)
     let eventId, result
     if (eventStreamId?.length > 0) {
-      const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId)
-      eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+      const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId) || {}
+      try {
+        eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+      } catch (e) {
+        return DIALOG_STATE.FAILURE
+      }
     }
     const calendars = await RNCalendarEvents.findCalendars()
     const calendar = calendars.find(cal => (cal.allowsModifications && cal.isPrimary))
@@ -89,6 +93,31 @@ export class Reminder {
     //     console.error(result)
     //   },
     // )
+    return reminderResponse
+  }
+
+  getSavedCalenderEvent = async (eventData) => {
+    const eventStreamId = await Storage.loadString('eventStreamId', false)
+    let eventId
+    if (eventStreamId?.length > 0) {
+      try {
+        const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId)
+        eventId = await RNCalendarEvents.findEventById(currentEventObj.eventId)
+      } catch (e) {
+        return !!eventId
+      }
+    }
+    return !!eventId
+  }
+
+  checkIfEventExists = async (eventData) => {
+    let reminderResponse: boolean
+    const setReminderResult = await RNCalendarEvents.requestPermissions()
+    if (setReminderResult === 'authorized') {
+      reminderResponse = await this.getSavedCalenderEvent(eventData)
+    } else {
+      return false
+    }
     return reminderResponse
   }
 

@@ -185,7 +185,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         updateInfo = await update.checkForUpdate()
       } catch (err) {
         Sentry.log(`Error updating the app: ${err}`)
-        console.error('Error updating the app:', err)
       }
     }
 
@@ -205,7 +204,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         appMaintenance = await checkAppMaintenance()
       } catch (err) {
         Sentry.log(`Error in fetching maintenance: ${err}`)
-        console.error('Error in fetching maintenance:', err)
       }
     }
 

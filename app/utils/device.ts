@@ -126,6 +126,19 @@ const getAppType = (): number => {
   }
 }
 
+const getAppGroupType = (): number => {
+
+  if (BuildConfig.APP_TYPE === 'free') {
+    return 3
+
+  } else if (BuildConfig.APP_TYPE === 'school') {
+    return 2
+
+  }
+
+  return 1
+}
+
 function isIphoneX() {
   return isIOS && !Platform['isPad'] && !Platform['isTVOS'] && (screenHeight >= 812 || screenWidth >= 812)
 }
@@ -206,6 +219,7 @@ export const Device = {
   set isTablet(value: boolean) { isTablet = value },
   get statusBarHeight() { return statusBarHeight },
   get appType() { return getAppType() },
+  get appGroupType() { return getAppGroupType() },
   get uniqueId() { return getUniqueId() },
   get model() { return getModel() },
   get systemName() { return getSystemName() },

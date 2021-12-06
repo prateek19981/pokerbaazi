@@ -67,6 +67,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   useEffect(() => {
     if (isFocused) {
+      store.PokerSchoolStore.Courses.resetCourseFilters()
       store.CashierStore.getCashierData('balance-home', false, false)
     }
   }, [isFocused])
@@ -147,7 +148,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </ScrollView>
       </>
     )
-  }, [homeScreenQuizzes])
+  }, [homeScreenQuizzes, userQuizzesResponses])
 
   const CourseHome = useCallback(() => {
     return (
@@ -331,14 +332,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     </View>
   )
 
-  const getCenterComponent = () => {
-    return (
-      <View style={styles.HeaderCenterComponent}>
-        <PokerSchoolIcon height={30} width={138} />
-      </View>
-    )
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -347,7 +340,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
         rightComponent={getRightComponent()}
-        // centerComponent={getCenterComponent()}
         centerContainerStyle={styles.HeaderCenterContainer}
       />
       {
