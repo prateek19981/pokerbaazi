@@ -51,7 +51,7 @@ export const tabBarOptions: BottomTabNavigationOptions = {
   tabBarAllowFontScaling: false,
   tabBarShowLabel: false,
   tabBarAdaptive: false,
-  tabBarStyle: { justifyContent: 'flex-start' },
+  tabBarStyle: { justifyContent: 'flex-start', position: 'absolute' },
   lazy: true,
   headerShown: false,
   tabBarItemStyle: { height: 45 }
