@@ -5,6 +5,7 @@ import RNAdvertisingId from 'react-native-advertising-id'
 import { AppGeoLocation } from './app-geo-location'
 import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
+import { Shield } from '../services/shield-io'
 
 const getScreenSize = (): string => {
   try {
@@ -79,6 +80,7 @@ const getCommonParams = async () => {
     'pack_version': getPackVersion(),
     'build_version': getBuildVersion(),
     'device_token': await getFirebaseNotificationToken(),
+    'user_id_game': await Shield.getSessionId()
   }
 }
 
