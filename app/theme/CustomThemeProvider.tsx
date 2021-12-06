@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { FunctionComponent, createContext, useContext, useEffect, useState } from 'react'
 import { useColorScheme } from 'react-native'
 import { colors } from './colors'
 import { darkColors } from './colors.dark'
@@ -10,20 +10,20 @@ export interface Theme {
   setScheme: (val: 'dark' | 'light') => void
 }
 
-export const ThemeContext = React.createContext<Theme>({
+export const ThemeContext = createContext<Theme>({
   isDark: false,
   colors: colors,
   setScheme: () => {},
 })
 
-export const CustomThemeProvider: React.FC = (props) => {
+export const CustomThemeProvider: FunctionComponent = (props) => {
   const store = useStores()
   const { darkThemeEnabled } = store.AppStaticConfigStore
-  // const colorScheme = darkThemeEnabled ? "dark" : "light"
-  const colorScheme = useColorScheme()
-  const [isDark, setIsDark] = React.useState<boolean>(colorScheme === "dark")
+  const colorScheme = darkThemeEnabled ? "dark" : "light"
+  // const colorScheme = useColorScheme()
+  const [isDark, setIsDark] = useState<boolean>(colorScheme === "dark")
 
-  React.useEffect(() => {
+  useEffect(() => {
     setIsDark(colorScheme === "dark")
   }, [colorScheme])
 
@@ -40,4 +40,4 @@ export const CustomThemeProvider: React.FC = (props) => {
   )
 }
 
-export const useTheme = () => React.useContext(ThemeContext)
+export const useTheme = () => useContext(ThemeContext)
