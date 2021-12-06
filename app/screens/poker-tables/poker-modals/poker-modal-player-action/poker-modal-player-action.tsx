@@ -82,7 +82,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       <>
         <PokerModalCommon ref={commonModalRef} />
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {actionData?.fold ? (
+          {actionData?.fold ?(
             <Button
               title={'Fold'}
               containerStyle={styles.ButtonCommon}

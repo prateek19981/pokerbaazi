@@ -21,7 +21,6 @@ import {
   deeplinkNavigate,
   Device,
   getPackVersion,
-  initFirebaseMessaging,
   initImages,
   initSounds,
   ScreenshotDetector,
@@ -29,7 +28,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, Sentry } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
@@ -50,7 +49,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
   const [starterReady, setStarterReady] = useState(false) // #2 - This is how we know RN-based splash screen is ready.
   const [canRenderNav, setCanRenderNav] = useState(false) // #3 - Only render navigation after session has been checked.
-  
+
   const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
@@ -132,7 +131,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // As requested by Avneet, we should not wait for the following calls execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
-    initFirebaseMessaging()
+    initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
     appTrackingTransparency()
     store.AppConfigStore.fetchAppConfig()
     store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -213,6 +212,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             starterRef.current.disconnect()
           } else {
             // Initial checks complete
+            Shield.initShield()
             await startApp()
           }
         }

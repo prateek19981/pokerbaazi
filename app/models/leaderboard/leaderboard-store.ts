@@ -304,7 +304,7 @@ export const LeaderboardModel = types
           { key: 'mini_game_type', value: gameType },
           { key: 'big_blind', value: bigBlind },
         ])
-        return msg?.leaderboardId
+        return msg
       } catch (e) {
       }
     })

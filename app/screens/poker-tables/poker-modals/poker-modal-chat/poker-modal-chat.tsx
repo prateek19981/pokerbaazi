@@ -13,7 +13,7 @@ import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
 
-import { PokerTableChatHistoryItemModel } from '../poker-table-main/poker-table-main-state.props'
+import { PokerTableChatHistoryItemModel } from '../../poker-table-main/poker-table-main-state.props'
 
 import { PokerModalChatComponentProps, PokerModalChatProps } from './poker-modal-chat.props'
 import { styles } from './poker-modal-chat.style'

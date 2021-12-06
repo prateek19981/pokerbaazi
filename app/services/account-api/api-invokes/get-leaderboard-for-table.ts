@@ -22,7 +22,8 @@ export class GetLeaderboardForTable implements BaseApiHandler {
 
   transformResponse = (result) => {
     return {
-      leaderboardId: result?.response?.data?.leaderboard_id
+      leaderboardId: result?.response?.data?.leaderboard_id,
+      groupId: result?.response?.data?.group_id
     }
 
   }

@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
   Container: {
     width: Device.windowWidth,
     backgroundColor: colors.palette.black18,
-    borderWidth: 2,
+    borderWidth: 1,
     borderColor: colors.palette.black4E,
   } as ViewStyle,
 
@@ -119,7 +119,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotesContainer: {
-    height: Device.verticalScale(165),
+    height: Device.verticalScale(120),
   } as ViewStyle,
 
   SubUserDetailContainer: {
@@ -347,7 +347,7 @@ export const styles = StyleSheet.create({
   StaticText: {
     color: colors.palette.grey9A,
     lineHeight: 14,
-    fontSize: 12,
+    fontSize: 11,
     fontFamily: fonts.regular,
     marginLeft: 16,
     marginBottom: Device.horizontalScale(5),
@@ -399,6 +399,10 @@ export const styles = StyleSheet.create({
     marginVertical: Device.verticalScale(5),
     marginHorizontal: Device.horizontalScale(5)
   } as ImageStyle,
+
+  ThrowableContainer: {
+    backgroundColor: colors.palette.black1C,
+  } as ViewStyle,
 
   LottieIcon: {
     height: Device.horizontalScale(72),
