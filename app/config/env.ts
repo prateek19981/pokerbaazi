@@ -142,4 +142,9 @@ export default {
   SUPPORT_CONFIG: {
     EMAIL_ID: 'support@pokerbaazi.com',
   },
+
+  SHIELD_CONFIG: {
+    SITE_ID: '5652d95874b2247ded9e12f222687a4d1d5c6a21',
+    SECRET_KEY: '2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21',
+  },
 }

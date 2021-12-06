@@ -9,6 +9,7 @@ import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.detector.DetectorPackage;
 import com.baazigames.newpoker.hansel.HanselPackage;
+import com.baazigames.newpoker.shield.ShieldPackage;
 import com.baazigames.newpoker.utils.UtilsPackage;
 import com.baazigames.newpoker.ctnotification.CTNotificationPackage;
 import com.baazigames.newpoker.ctnotification.CTSaveNotification;
@@ -64,6 +65,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       packages.add(new UtilsPackage());
       packages.add(new DetectorPackage());
       packages.add(new CTNotificationPackage());
+      packages.add(new ShieldPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.asList(
