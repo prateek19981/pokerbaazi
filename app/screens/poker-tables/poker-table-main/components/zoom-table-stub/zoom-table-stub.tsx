@@ -38,9 +38,19 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
     // leaveZoomLobby(zoomLobbyName)
   }
 
-  useFocusEffect(useCallback(() => {
-    zoomGameBuyIn.current && zoomGameBuyIn.current.show({ smallBlind: 1, bigBlind: 2, tableId: 'est', minBuyIn: 20, maxBuyIn: 100 })
-  }, []))
+  useFocusEffect(
+    useCallback(() => {
+      const activeTable = store.PokerTables.activeTable.c
+      zoomGameBuyIn.current &&
+        zoomGameBuyIn.current.show({
+          smallBlind: activeTable.roomProperties.smallBlind,
+          bigBlind: activeTable.roomProperties.bigBlind,
+          tableId: 'random',
+          minBuyIn: activeTable.roomProperties.minBuyIn,
+          maxBuyIn: activeTable.roomProperties.maxBuyIn,
+        })
+    }, []),
+  )
   // const onButtonPress = useRef(() => {
   //   navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   // }).current
