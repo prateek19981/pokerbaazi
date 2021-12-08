@@ -20,19 +20,27 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
   const store = useStores()
   const { referralCode } = store.ReferralStore
 
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referShareMessage = translate(`inviteAndEarn.referShareMessageMoreOption`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
     'sign_up_code': referralCode.referralCode,
   }
-  const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
-  const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
+  const whatsAppShareUrl = translate(`inviteAndEarn.whatsAppShareUrl`)
+  const twitterShareUrl = translate(`inviteAndEarn.twitterShareUrl`)
 
   const onFacebookShare = async () => {
-    const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink: any = await generateBranchObjectLink(
+      referLinkTitle,
+      referLinkDescription,
+      referShareCustomMetadata,
+      translate(`inviteAndEarn.branchShareReferFeature`),
+      translate(`inviteAndEarn.branchShareReferGenericChannel`),
+      translate(`inviteAndEarn.branchShareReferCampaign`),
+      translate(`inviteAndEarn.branchShareReferDesktopUrl`)
+    )
     const shareLinkContent: any = {
       contentType: 'link',
       contentUrl: branchObjectLink.url,
@@ -46,7 +54,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
   }
 
   const onWhatsAppShare = async () => {
-    const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`inviteAndEarn.branchShareReferFeature`), translate(`inviteAndEarn.branchShareReferGenericChannel`), translate(`inviteAndEarn.branchShareReferCampaign`), translate(`inviteAndEarn.branchShareReferDesktopUrl`))
     const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
     Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
       if (supported) {
@@ -56,7 +64,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
   }
 
   const onTwitterShare = async () => {
-    const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`inviteAndEarn.branchShareReferFeature`), translate(`inviteAndEarn.branchShareReferGenericChannel`), translate(`inviteAndEarn.branchShareReferCampaign`), translate(`inviteAndEarn.branchShareReferDesktopUrl`))
     const twitterParameters = []
     twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
     const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')
@@ -96,7 +104,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
       <View style={styles.ProgressBarContainer}>
         <ProgressBar style={styles.LevelProgress}
           width={Device.windowWidth * 0.85}
-          progressStyle={{ backgroundColor: colors.palette.yellowFFF, borderRadius: 2 }}
+          progressStyle={styles.ProgressBar}
           progress={60} />
       </View>
       <View style={styles.CrossIconContainer}>

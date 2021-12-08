@@ -2,28 +2,76 @@ import * as SFS2X from 'sfs2x-api'
 import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function playerNotesRequest(this:RoomHandler, notes, type, room) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      notes: notes,
-      type: type,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(PLAYER_NOTES_REQUEST, data, room))
-  } catch (err) {
-    console.error(err)
+function processPlayerNotes(this: RoomHandler, response) {
+  const result = { userNotes: [], timestamp: 0, userName: null }
+  const notes = {}
+
+  if (response.notes) {
+    const players: any = Object.values(response.notes)
+    for (const player of players) {
+      const userName = this.parseString(player.opponentUsername)
+      result.userNotes.push({
+        userName,
+        color: this.decodeBase64(this.parseString(player.color)),
+        message: this.decodeBase64(this.parseString(player.message)),
+      })
+      notes[userName] = {
+        userName,
+        color: this.decodeBase64(this.parseString(player.color)),
+        message: this.decodeBase64(this.parseString(player.message)),
+      }
+    }
+    result.userName = response?.userName
+    result.timestamp = response.timestamp
+    this.fireDataEvent('table-update-user-notes', notes)
+    this.fireDataEvent('table-user-update-player-notes', result)
+    this.fireAnimationEvent('table-user-update-player-notes', result)
   }
+
+  return result
 }
 
-async function processPlayerNotes(this:RoomHandler, params) {
+async function playerNotesRequest(this: RoomHandler, opponentUsername, message, color) {
+  try {
+    const params: any = { opponentUsername }
+    if (message || message === '') {
+      params.message = this.encodeBase64(message)
+    }
+    if (color || color === '') {
+      params.color = this.encodeBase64(color)
+    }
+    const data = new SFS2X.SFSObject()
+    data.putUtfString('data', JSON.stringify({
+      notes: params,
+      type: 'addOrUpdate',
+    }))
+    const responseObj: any = await this.emitAsync(
+      PLAYER_NOTES_REQUEST, data, [{
+        triggerAction: PLAYER_NOTES_REQUEST,
+        processMethod: (res) => res,
+      }],
+      10000,
+    )
+    const response = responseObj[PLAYER_NOTES_REQUEST]
+    if (response?.isSuccess) {
 
+      response.notes.push(params)
+      response.userName = opponentUsername
+
+      processPlayerNotes.call(this, response)
+      return { success: true }
+    } else {
+      return { success: false }
+    }
+  } catch (err) {
+    return { success: false }
+  }
 }
 
 export default {
   requestMethod: playerNotesRequest,
   responseHandlers: [{
     triggerAction: PLAYER_NOTES_REQUEST,
-    processMethod: processPlayerNotes
-  }]
+    processMethod: processPlayerNotes,
+  }],
 }

@@ -16,7 +16,7 @@ import { styles } from './member-ship-status-card.styles'
 import { cardColorStyles } from '../../constants'
 
 export interface MemberShipStatusCardProps {
-  membershipInfo: object
+  membershipInfo: ObjectType
 }
 
 export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardProps> = (props: any) => {
@@ -26,19 +26,27 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   const store = useStores()
   const { referralCode } = store.ReferralStore
 
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referShareMessage = translate(`inviteAndEarn.referShareMessageMoreOption`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
     'sign_up_code': referralCode.referralCode,
   }
-  const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
-  const twitterShareUrl = translate(`accountApi.twitterShareUrl`)
+  const whatsAppShareUrl = translate(`inviteAndEarn.whatsAppShareUrl`)
+  const twitterShareUrl = translate(`inviteAndEarn.twitterShareUrl`)
 
   const onFacebookShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(
+      referLinkTitle,
+      referLinkDescription,
+      referShareCustomMetadata,
+      translate(`inviteAndEarn.branchShareReferFeature`),
+      translate(`inviteAndEarn.branchShareReferGenericChannel`),
+      translate(`inviteAndEarn.branchShareReferCampaign`),
+      translate(`inviteAndEarn.branchShareReferDesktopUrl`)
+    )
     const shareLinkContent: any = {
       contentType: 'link',
       contentUrl: branchObjectLink.url,
@@ -52,7 +60,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   }
 
   const onWhatsAppShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`inviteAndEarn.branchShareReferFeature`), translate(`inviteAndEarn.branchShareReferGenericChannel`), translate(`inviteAndEarn.branchShareReferCampaign`), translate(`inviteAndEarn.branchShareReferDesktopUrl`))
     const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', branchObjectLink.url)
     Linking.canOpenURL(finalWhatsAppUrl).then((supported) => {
       if (supported) {
@@ -62,7 +70,15 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   }
 
   const onTwitterShare = async () => {
-    const branchObjectLink = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+    const branchObjectLink = await generateBranchObjectLink(
+      referLinkTitle,
+      referLinkDescription,
+      referShareCustomMetadata,
+      translate(`inviteAndEarn.branchShareReferFeature`),
+      translate(`inviteAndEarn.branchShareReferGenericChannel`),
+      translate(`inviteAndEarn.branchShareReferCampaign`),
+      translate(`inviteAndEarn.branchShareReferDesktopUrl`)
+    )
     const twitterParameters = []
     twitterParameters.push('text=' + encodeURI(referShareMessage.replace('__LINK__', branchObjectLink.url)))
     const finalTwitterUrl = twitterShareUrl + twitterParameters.join('&')
@@ -94,7 +110,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                     ? cardColorStyles[membershipInfo.currentLevel.levelName]
                     : {}
                 ]}>
-                {membershipInfo?. currentLevel?. levelName}
+                {membershipInfo?.currentLevel?.levelName}
               </Text>
               <Text
                 style={[
@@ -118,7 +134,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                 ? cardColorStyles[membershipInfo.currentLevel.levelName]
                 : {}
             ]}>
-              {membershipInfo?. name}
+              {membershipInfo?.name}
             </Text>
           </View>
           <View style={styles.MemberShipShareContainer}>

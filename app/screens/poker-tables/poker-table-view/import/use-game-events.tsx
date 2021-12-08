@@ -483,7 +483,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-user-update-player-notes') {
-      const currentUser = gameState.state?.userSeats.find(seat => seat.userId === params.userId)
+      const { userSeats = [] } = gameState.state
+      const table = store.PokerTables.activeTable
+      const currentUser = table.newGameEngine ? userSeats.find(seat => seat.username === params.userName) : userSeats.find(seat => seat.userId === params.userId)
       blocks.player.current && blocks.player.current.updateBorder(currentUser.seatId, params)
     }
 

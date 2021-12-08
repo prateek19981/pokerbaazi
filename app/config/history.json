@@ -1,5 +1,21 @@
 [
   {
+    "time": "2021-12-06T13:21:43.494Z",
+    "version": "2.1.33+release.hard.force",
+    "changes": [
+      "General bug fixes and performance improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.33.apk"
+  },
+  {
+    "time": "2021-12-03T05:57:32.528Z",
+    "version": "2.1.31+release.soft.force",
+    "changes": [
+      "This new year, return to retro with PB Classics 5 CR. Play our 9 biggest hits between 2 - 9 Jan '22!"
+    ]
+  },
+  {
     "time": "2021-12-02T13:53:11.770Z",
     "version": "2.1.30+staging-prod.soft",
     "changes": [
