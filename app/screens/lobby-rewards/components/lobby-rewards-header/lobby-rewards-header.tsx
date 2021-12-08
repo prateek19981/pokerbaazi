@@ -95,10 +95,10 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
 
-  const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referShareMessage = translate(`accountApi.referShareMessage`).replace('__REFERRAL_CODE__', referralCode.referralCode)
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
+  const referShareMessage = translate(`inviteAndEarn.referShareMessageMoreOption`).replace('__REFERRAL_CODE__', referralCode.referralCode)
+  const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
     'redirection_url': 'GuestRegisterInvite',
@@ -107,7 +107,15 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
 
   const onShare = async () => {
     try {
-      const branchObjectLink: any = await generateBranchObjectLink(referLinkTitle, referLinkDescription, referShareCustomMetadata, translate(`accountApi.branchShareReferFeature`), translate(`accountApi.branchShareReferGenericChannel`), translate(`accountApi.branchShareReferCampaign`), translate(`accountApi.branchShareReferDesktopUrl`))
+      const branchObjectLink: any = await generateBranchObjectLink(
+        referLinkTitle,
+        referLinkDescription,
+        referShareCustomMetadata,
+        translate(`inviteAndEarn.branchShareReferFeature`),
+        translate(`inviteAndEarn.branchShareReferGenericChannel`),
+        translate(`inviteAndEarn.branchShareReferCampaign`),
+        translate(`inviteAndEarn.branchShareReferDesktopUrl`)
+      )
       await Share.open({
         message: referShareMessage.replace('__LINK__', branchObjectLink.url),
         title: referShareTitle,
