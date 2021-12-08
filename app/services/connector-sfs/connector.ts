@@ -501,6 +501,9 @@ export class SfsConnector extends SfSBaseConnector {
   handleExtensionResponse(evtParams: any) {
     if (evtParams.cmd === 'zoomlobby.join_similar_table' || evtParams.cmd === 'zoomlobby.join_table') {
       console.log(evtParams.cmd, 'evtparams', JSON.parse(evtParams.params.getUtfString('data')))
+      if (evtParams.cmd === 'zoomlobby.join_similar_table') {
+        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
+      }
     }
 
     if (this.joinedRoom[evtParams?.room?._name]) {

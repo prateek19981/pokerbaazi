@@ -75,38 +75,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate('HomePrivateGames')
       } else if (gameState.state?.isZoomGame) {
         if (store.PokerTables.activeTable?.isJoinSimilarTableAllowed) {
-          console.log('test')
           store.PokerTables.setJoinSimilarInProgress(true)
-          const navigateToTable = async (table) => {
-            if (blockerRef?.current) {
-              await blockerRef.current.show(200, 'Joining a table...', 'cash')
-            }
-            store.PokerTables.setJoinSimilarInProgress(false)
-            store.PokerTables.setActiveTable(table)
-            navigation.navigate(table.id, { disableAnimation: true })
-          }
-          navigation.navigate('ZoomTableStub', { navigateToTable })
-          // const table = await store.PokerTables.joinZoomTable()
-          // if (!table) {
-          //   Alert.alert(
-          //     'Information',
-          //     'No similar table found!',
-          //     [
-          //       {
-          //         text: "Cancel",
-          //         style: "cancel"
-          //       },
-          //       {
-          //         text: "Lobby",
-          //         style: "default",
-          //         onPress: () => { navigation.navigate('HomeZoomGames') }
-          //       }
-          //     ]
-          //   )
-          // } else {
-          //   store.PokerTables.setActiveTable(table)
-          //   navigation.navigate(table.id, { disableAnimation: true })
-          // }
+          navigation.navigate('ZoomTableStub', {
+            blocker: blockerRef
+          })
 
         } else {
           Alert.alert(
