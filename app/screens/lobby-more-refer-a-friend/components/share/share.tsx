@@ -6,15 +6,15 @@ import Share from 'react-native-share'
 export const onShare = async (store: any, trackEvent = false) => {
   const { referralCode, shareTextInHindi } = store.ReferralStore
 
-  const referShareTitle = translate(`accountApi.referShareTitle`)
+  const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
   const referShareMessage = translate(
-    shareTextInHindi ? 'accountApi.referShareMessageHindiMoreOption' : `accountApi.referShareMessageMoreOption`,
+    shareTextInHindi ? 'inviteAndEarn.referShareMessageHindiMoreOption' : `inviteAndEarn.referShareMessageMoreOption`,
   )
     .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
+  const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
   )
@@ -28,10 +28,10 @@ export const onShare = async (store: any, trackEvent = false) => {
       referLinkTitle,
       referLinkDescription,
       referShareCustomMetadata,
-      translate(`accountApi.branchShareReferFeature`),
-      translate(`accountApi.branchShareReferGenericChannel`),
-      translate(`accountApi.branchShareReferCampaign`),
-      translate(`accountApi.branchShareReferDesktopUrl`),
+      translate(`inviteAndEarn.branchShareReferFeature`),
+      translate(`inviteAndEarn.branchShareReferGenericChannel`),
+      translate(`inviteAndEarn.branchShareReferCampaign`),
+      translate(`inviteAndEarn.branchShareReferDesktopUrl`),
     )
 
     const shareOptions = {
