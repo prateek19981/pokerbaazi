@@ -1,20 +1,33 @@
 import { HAND_STRENGTH_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-function getHandRank(this:RoomHandler, handInfo) {
-  return handInfo.split(':')[0]
+enum HAND_RANK {
+  HighCard = 'High card',
+  Pair = 'One pair',
+  TwoPair = 'Two pair',
+  ThreeOfAKind = 'Three of a kind',
+  Straight = 'Straight',
+  Flush = 'Flush',
+  FullHouse = 'Full house',
+  FourOfAKind = 'Four of a kind',
+  StraightFlush = 'Straight flush',
+  RoyalFlush = 'Royal flush',
 }
 
-function getHandStrengthInfo(this:RoomHandler, response) {
+function getHandRank(this: RoomHandler, handRank) {
+  return HAND_RANK[handRank]
+}
+
+function getHandStrengthInfo(this: RoomHandler, response) {
   const result = { handStrength: null, timestamp: null }
-  if (response.userBestHand?.handInfo) {
-    result.handStrength = getHandRank.call(this, response.userBestHand.handInfo)
+  if (response.userBestHand?.handRank) {
+    result.handStrength = getHandRank.call(this, response.userBestHand.handRank)
     result.timestamp = response.timestamp
   }
   return result
 }
 
-async function processHandStrengthInfo(this:RoomHandler, response) {
+async function processHandStrengthInfo(this: RoomHandler, response) {
   const handStrengthInfo = getHandStrengthInfo.call(this, response)
   if (handStrengthInfo.handStrength) {
     this.fireAnimationEvent('table-player-hand-strength-show', handStrengthInfo)
@@ -23,8 +36,10 @@ async function processHandStrengthInfo(this:RoomHandler, response) {
 }
 
 export default {
-  responseHandlers: [{
-    triggerAction: HAND_STRENGTH_REQUEST,
-    processMethod: processHandStrengthInfo
-  }]
+  responseHandlers: [
+    {
+      triggerAction: HAND_STRENGTH_REQUEST,
+      processMethod: processHandStrengthInfo,
+    },
+  ],
 }
