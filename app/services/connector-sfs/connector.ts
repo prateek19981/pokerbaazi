@@ -48,6 +48,7 @@ import handStrength from './methods/game-table/table-hand-strength'
 import resetTableData from './methods/game-table/table-reset'
 import straddle from './methods/game-table/table-set-straddle'
 import joinSimilar from './methods/game-table/lobby-join-similar-table'
+import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -161,6 +162,7 @@ export class RoomHandler extends SfSBaseConnector {
   autoPostBBRStateRequest = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   runItTwiceRequest = runItTwice.requestMethod
+  getGameHandHistory = tableGetGameHandHistory.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod

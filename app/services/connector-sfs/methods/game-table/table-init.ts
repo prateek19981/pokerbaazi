@@ -194,14 +194,14 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 }
 
 function getUserNotesInfo(this: RoomHandler, params: any) {
-  const source = params.classObj
+  const currentUserNotes = params?.playerNotesResponseData?.notes || []
   const result = []
 
-  if (source.players) {
-    const userInfo: any = Object.values(source.players)
-    for (const user of userInfo) {
+  if (currentUserNotes.length) {
+    const userNotesInfo: any = Object.values(currentUserNotes)
+    for (const user of userNotesInfo) {
       result.push({
-        userId: this.parseInt(user.userId),
+        userName: this.parseString(user.opponentUsername),
         color: this.decodeBase64(this.parseString(user.color)),
         message: this.decodeBase64(this.parseString(user.message))
       })
@@ -211,14 +211,14 @@ function getUserNotesInfo(this: RoomHandler, params: any) {
 }
 
 function getUserNotes(this: RoomHandler, params: any) {
-  const source = params.classObj
+  const currentUserNotes = params?.playerNotesResponseData?.notes || []
   const result = {}
 
-  if (source.players) {
-    const players: any = Object.values(source.players)
+  if (currentUserNotes.length) {
+    const players: any = Object.values(currentUserNotes)
     for (const player of players) {
-      result[this.parseInt(player.userId)] = {
-        userId: this.parseInt(player.userId),
+      result[this.parseString(player.opponentUsername)] = {
+        userName: this.parseString(player.opponentUsername),
         color: this.decodeBase64(this.parseString(player.color)),
         message: this.decodeBase64(this.parseString(player.message))
       }
@@ -517,8 +517,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const gamePots = getSplitPotsInfo.call(this, params)
     const gamePotsRit = getSplitPotsRitInfo.call(this, params)
     const userSeats = getUserSeatInfo.call(this, params)
-    // const userNotes = getUserNotesInfo.call(this, params)
-    // const allUserNotes = getUserNotes.call(this, params)
+    const userNotes = getUserNotesInfo.call(this, params)
+    const allUserNotes = getUserNotes.call(this, params)
     const openCards = getOpenCardsInfo.call(this, params)
     const gameChips = getGameChipsInfo.call(this, params)
     const flopState = getFlopStateInfo.call(this, params)
@@ -596,7 +596,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.userSeats = userSeats.seats
     gameState.userSeated = userSeated
     gameState.userInGame = userInGame
-    // gameState.userNotes = userNotes
+    gameState.userNotes = userNotes
     gameState.isFolded = isFolded
     gameState.isSitOut = isSitOut
     gameState.flopState = flopState
@@ -660,7 +660,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     userSeatedState.timestamp = params.timestamp
     console.log('table-init', params)
     this.fireDataEvent('table-init', gameState)
-    // this.fireDataEvent('table-update-user-notes', allUserNotes)
+    this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
