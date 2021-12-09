@@ -1,41 +1,95 @@
-import React, { useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useRef } from 'react'
+import { Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomImage, CustomImageBackground } from '@components'
 import { useStores } from '@models'
-import { translate } from '@translate'
-import { config } from '@config'
 
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 
 import { styles } from '../../poker-table-main.styles'
+import { ZoomModalBuyIn } from '../../../../home-zoom-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { StackActions, useFocusEffect } from '@react-navigation/native'
 
-export const ZoomTableStub: React.FunctionComponent = () => {
+export interface ZoomTableStubProps {
+  route: any
+}
+export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ route }) => {
   const store = useStores()
   const navigation = useNavigation()
+  const zoomGameBuyIn = useRef(null)
+  const blocker = route?.params?.blocker
 
-  // const onButtonPress = useRef(() => {
-  //   navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-  // }).current
+  const onPressBuyIn = useRef(async (buyInAmount) => {
+    const table = await store.PokerTables.joinZoomTable(buyInAmount)
+    const popAction = StackActions.pop(1)
+    navigation.navigate('SwitchTabs', {
+      screen: 'PokerTableMain',
+      params: { openTableIds: null, disableAnimation: true },
+    })
+    if (!table) {
+      Alert.alert('Information', 'No similar table found!', [
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+        {
+          text: 'Lobby',
+          style: 'default',
+          onPress: () => {
+            navigation.navigate('HomeZoomGames')
+          },
+        },
+      ])
+    } else {
+      if (blocker?.current) {
+        await blocker.current.show(200, 'Joining a table...', 'cash')
+      }
+      store.PokerTables.setJoinSimilarInProgress(false)
+      store.PokerTables.setActiveTable(table)
+      navigation.navigate(table.id, { disableAnimation: true })
+    }
+    setTimeout(() => navigation.dispatch(popAction), 100)
+  }).current
+
+  const onHideBuyInModal = () => {
+    const popAction = StackActions.pop(1)
+    navigation.navigate('SwitchTabs', {
+      screen: 'PokerTableMain',
+      params: { openTableIds: null, disableAnimation: true },
+    })
+    store.PokerTables.setJoinSimilarInProgress(false)
+    setTimeout(() => navigation.dispatch(popAction), 100)
+  }
+
+  useFocusEffect(
+    useCallback(() => {
+      const activeTable = store.PokerTables.activeTable.c
+      zoomGameBuyIn.current &&
+        zoomGameBuyIn.current.show({
+          smallBlind: activeTable.roomProperties.smallBlind,
+          bigBlind: activeTable.roomProperties.bigBlind,
+          tableId: 'random',
+          minBuyIn: activeTable.roomProperties.minBuyIn,
+          maxBuyIn: activeTable.roomProperties.maxBuyIn,
+        })
+    }, []),
+  )
 
   return (
-    <CustomImageBackground
-      source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
-      style={styles.Container}
-    >
-      <CustomImage
-        style={styles.TableBackground}
-        source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
-        fadeDuration={0}
-        resizeMode={'contain'}
-      />
-      {/* <View style={styles.TableContentContainer}> */}
-      {/*  <Text style={styles.TableText}>{translate('pokerTable.noTableToShow')}</Text> */}
-      {/*  <TouchableOpacity onPress={onButtonPress} style={styles.TableButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}> */}
-      {/*    <Text style={styles.TableButtonText}>{translate('pokerTable.backToLobby')}</Text> */}
-      {/*  </TouchableOpacity> */}
-      {/* </View> */}
-    </CustomImageBackground>
+    <>
+      <CustomImageBackground
+        source={assets.Background[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+        style={styles.Container}
+      >
+        <CustomImage
+          style={styles.TableBackground}
+          source={assets.Desk[store.PokerTables.pokerTableSettings.currentTheme?.backgroundType || 'classic']}
+          fadeDuration={0}
+          resizeMode={'contain'}
+        />
+      </CustomImageBackground>
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} />
+    </>
   )
 }

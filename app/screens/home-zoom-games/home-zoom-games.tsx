@@ -9,7 +9,7 @@ import { ScreenHeader } from '@components'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 enum GameId {
-  Holdem=1
+  Holdem = 1,
 }
 
 interface HomeZoomProps {}
@@ -17,7 +17,22 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   const store = useStores()
   const zoomGameBuyIn = useRef(null)
   const navigation = useNavigation()
-  const { isLoading, isFailed, fetch, list, joinZoomLobby, openBuyInModal, setBuyInModal, leaveZoomLobby, joinZoomGameRequest, zoomTableData, zoomLobbyName, setZoomTableData } = store.HomeZoomGames
+  const {
+    isLoading,
+    isFailed,
+    fetch,
+    list,
+    joinZoomLobby,
+    openBuyInModal,
+    setBuyInModal,
+    leaveZoomLobby,
+    joinZoomGameRequest,
+    zoomTableData,
+    zoomLobbyData,
+    zoomLobbyName,
+    setZoomTableData,
+    setZoomLobbyData
+  } = store.HomeZoomGames
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -26,20 +41,24 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   }, [])
 
   useEffect(() => {
-    if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
+    console.log('working')
+    if (Object.keys(zoomTableData).length > 0 && zoomGameItem && !store.PokerTables.isJoinSimilarInProgress) {
       setBuyInModal(false)
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
-          openTableIds: [{
-            roomId: zoomTableData.tableName,
-            serverAddress: zoomTableData.serverAddress,
-            newGameEngine: true,
-            gameId: GameId[zoomGameItem.gameVarient],
-            id: zoomTableData.tableName.replaceAll(' ', '-')
-          }],
+          openTableIds: [
+            {
+              roomId: zoomTableData.tableName,
+              serverAddress: zoomTableData.serverAddress,
+              newGameEngine: true,
+              gameId: GameId[zoomGameItem.gameVarient],
+              id: zoomTableData.tableName.replaceAll(' ', '-'),
+              ...zoomLobbyData
+            },
+          ],
           disableAnimation: true,
-        }
+        },
       })
     }
   }, [zoomTableData])
@@ -50,11 +69,14 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     }
   }, [openBuyInModal])
 
-  useFocusEffect(useCallback(() => {
-    return () => {
-      setZoomTableData({})
-    }
-  }, []))
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        setZoomTableData({})
+        // setZoomLobbyData({})
+      }
+    }, []),
+  )
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
