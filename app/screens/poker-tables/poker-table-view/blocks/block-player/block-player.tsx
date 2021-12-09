@@ -6,6 +6,7 @@ import { Device, images, isNumber } from '@utils'
 import { CustomImage, CustomImageBackground, IconAvatar } from '@components'
 import { scaleAvatar, styles } from './block-player.styles'
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
+import { useStores } from '@models'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
 
@@ -214,6 +215,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       duration,
       blocksCommonValues
     } = props
+    const store = useStores()
+    const table = store.PokerTables.activeTable
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const statusAnimated = null // Keeps reference of the animation running to show or hide badge
@@ -257,9 +260,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
       }
 
-      const setBorderColor = (userId?: number, userNotes = []) => {
+      const setBorderColor = (userId?: number, userNotes = [], userName = '') => {
         const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
-        const userNote = userNotes.find(user => user.userId === userId)
+        const userNote = table.newGameEngine ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === userId)
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
@@ -558,7 +561,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         status(time, user.seatId, user.state)
         meta.setName(user.username)
         meta.setBalance(user.stake)
-        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
+        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
         meta.setAvatar(user.avatarId)
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
@@ -646,7 +649,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (meta) {
           meta.setName(user.username)
           meta.setBalance(user.stake)
-          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
           meta.setAvatar(user.avatarId)
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
@@ -670,9 +673,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     }
 
     const updateBorder = (seatId, params) => {
-      const { userId, userNotes } = params
+      const { userId, userName, userNotes } = params
       const meta = metadata[seatId]
-      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes)
+      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes, userName)
     }
 
     const setOnFire = (seatIds = []) => {
