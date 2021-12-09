@@ -3,13 +3,13 @@ import { RoomHandler } from '../../connector'
 import { THROW_OBJECT } from '../sfs-connector-methods'
 
 function processThrowObject(this: RoomHandler, response: any) {
-  if (response.message !== 'success') {
+  if (response.message !== 'Success.') {
     this.fireAnimationEvent('table-throw-objects-message', { message: response.message })
   } else {
     const result = {
       objectId: this.parseInt(response.objectId),
-      toSeatId: this.parseInt(response.toSeatId),
-      fromSeatId: this.parseInt(response.fromSeatId),
+      toSeatId: this.parseInt(response.toSeatId) - 1,
+      fromSeatId: this.parseInt(response.fromSeatId) - 1,
       timestamp: response.timestamp,
     }
 
@@ -19,10 +19,11 @@ function processThrowObject(this: RoomHandler, response: any) {
 
 async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: number, objectId: number) {
   try {
+    console.log(fromSeatId, toSeatId, objectId)
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
-      fromSeatId: fromSeatId,
-      toSeatId: toSeatId,
+      fromSeatId: fromSeatId + 1,
+      toSeatId: toSeatId + 1,
       objectId: objectId,
     })
     data.putUtfString('data', params)
