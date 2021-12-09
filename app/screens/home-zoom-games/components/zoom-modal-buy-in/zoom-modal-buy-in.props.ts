@@ -4,4 +4,5 @@ export interface PokerModalBuyInComponentProps {
   gameId: number
   onModalHide: () => void
   onPress: (buyInAMount) => void
+  isLoading: boolean
 }

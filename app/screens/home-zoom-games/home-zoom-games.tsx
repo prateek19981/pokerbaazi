@@ -35,6 +35,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   } = store.HomeZoomGames
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isTableLoading, setTableLoading] = useState(false)
 
   useEffect(() => {
     fetch()
@@ -59,6 +60,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
           disableAnimation: true,
         },
       })
+      setTableLoading(false)
     }
   }, [zoomTableData])
 
@@ -91,6 +93,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   }).current
 
   const onPressBuyIn = useRef((buyInAmount) => {
+    setTableLoading(true)
     joinZoomGameRequest(buyInAmount)
   }).current
   const onHideBuyInModal = () => {
@@ -110,7 +113,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
         showEmptyFooter={false}
         keyExtractor={keyExtractor}
       />
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} isLoading={isTableLoading} />
     </View>
   )
 })

@@ -15,7 +15,7 @@ import { useStores } from '@models'
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading } = props
 
     const buyInData = useRef({
       minBuyIn: 0,
@@ -225,8 +225,9 @@ const PokerModalBuyInComponent = memo(
                 activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 style={styles.BuyInButton}
                 onPress={onPressBuyIn}
+                disabled={isLoading}
               >
-                <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
+                <Text style={styles.BuyInButtonText}>{isLoading ? 'Opening Table..' : translate('pokerTable.buyIn')}</Text>
               </TouchableOpacity>
             </View>
           </View>
@@ -238,6 +239,7 @@ const PokerModalBuyInComponent = memo(
 interface ZoomModalBuyInProps{
   onPress: (buyInAmount) => void
   onHideBuyInModal: () => void
+  isLoading: boolean
 }
 export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
   const store = useStores()
@@ -301,6 +303,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
       gameId={data.gameId || 1} // gameId not coming in response
       onModalHide={hide}
       onPress={props.onPress}
+      isLoading={props.isLoading}
     />
   )
 })
