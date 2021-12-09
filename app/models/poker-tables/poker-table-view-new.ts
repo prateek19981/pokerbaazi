@@ -236,14 +236,8 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   exit: flow(function* () {
-    // Tell server player is leaving, but only
-    // if player is sitting at the game table.
-    // if (self.userSeated || self.userInGame) {
-    // Note that table quit request is returning a corrupt JSON,
-    // so we need to wrap this into a try/catch. Issue has been
-    // reported to the backend team.
     try {
-      yield self.c.quit()
+      yield self.c.leaveSeat()
     } catch (err) {}
     // }
   }),
