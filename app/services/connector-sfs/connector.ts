@@ -627,6 +627,9 @@ export class SfsConnector extends SfSBaseConnector {
   onLoginError(evtParams: any) {
     this.connected = false
     this.emit('login_failure', evtParams)
+    if (evtParams.errorCode === 2) {
+      this.disconnect()
+    }
     console.info('Login failure: ' + evtParams.errorMessage)
   }
 
