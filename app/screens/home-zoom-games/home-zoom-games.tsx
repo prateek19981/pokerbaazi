@@ -41,8 +41,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   }, [])
 
   useEffect(() => {
-    console.log('working')
-    if (Object.keys(zoomTableData).length > 0 && zoomGameItem && !store.PokerTables.isJoinSimilarInProgress) {
+    if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
