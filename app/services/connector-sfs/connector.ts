@@ -501,25 +501,25 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd === 'zoomlobby.join_similar_table' || evtParams.cmd === 'zoomlobby.join_table') {
-      console.log(evtParams.cmd, 'evtparams', JSON.parse(evtParams.params.getUtfString('data')))
-      if (evtParams.cmd === 'zoomlobby.join_similar_table') {
-        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
-      }
-    }
-
-    if (this.joinedRoom[evtParams?.room?._name]) {
-      this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+    if (
+      evtParams.cmd === 'zoomlobby.join_table' &&
+      JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilarTable
+    ) {
+      this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
     } else {
-      const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
-      const eventName = evtParams.cmd
-      // console.info(eventName, JSON.stringify(parsedResult,null,2), 'parseResponse',this.address)
-      const autoResponseModules = this.processExtensionResponse()
-      const handlerMethod = autoResponseModules[eventName]
-      if (handlerMethod && handlerMethod.responseHandlers) {
-        for (const handler of handlerMethod.responseHandlers) {
-          if (eventName === handler.triggerAction) {
-            handler.processMethod && handler.processMethod.call(this, parsedResult)
+      if (this.joinedRoom[evtParams?.room?._name]) {
+        this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+      } else {
+        const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
+        const eventName = evtParams.cmd
+        // console.info(eventName, JSON.stringify(parsedResult,null,2), 'parseResponse',this.address)
+        const autoResponseModules = this.processExtensionResponse()
+        const handlerMethod = autoResponseModules[eventName]
+        if (handlerMethod && handlerMethod.responseHandlers) {
+          for (const handler of handlerMethod.responseHandlers) {
+            if (eventName === handler.triggerAction) {
+              handler.processMethod && handler.processMethod.call(this, parsedResult)
+            }
           }
         }
       }

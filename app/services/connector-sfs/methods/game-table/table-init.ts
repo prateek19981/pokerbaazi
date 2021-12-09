@@ -658,7 +658,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     userSeatedState.userSeated = userSeated
     userSeatedState.timestamp = params.timestamp
-    console.log('table-init', params)
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
