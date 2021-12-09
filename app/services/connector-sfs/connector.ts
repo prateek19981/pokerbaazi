@@ -54,7 +54,8 @@ import { hash } from '@utils'
 import EventEmitter from 'events'
 
 export const RESPONSE_TIMEOUT = 5000
-const SERVER_ADDRESS_MAP = "3.7.76.141:8081;3.7.76.141:9934"
+const LOBBY_ROOM_NAME = 'Lobby'
+const SERVER_ADDRESS_MAP = '3.7.76.141:8081;3.7.76.141:9934'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -590,6 +591,9 @@ export class SfsConnector extends SfSBaseConnector {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
+      if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
+        this.joinRoomRequest(LOBBY_ROOM_NAME)
+      }
     }
   }
 
@@ -636,18 +640,20 @@ export class SfsConnector extends SfSBaseConnector {
   onRoomJoined(evtParams: any) {
     try {
       console.info('onRoomJoined called ', evtParams.room._name)
-      if (evtParams.room._name.includes('Lobby_ZOOM_')) {
-        const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser } = JSON.parse(
-          evtParams.room.getVariable('ZoomLobbyRoomProperties')._value,
-        )
-        this.fireDataEvent('open-zoom-buy-in', { isJoinSimilarTableAllowed, maxTablesPerUser })
-      } else {
-        this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
-        this.emit('room_joined', this.joinedRoom[evtParams.room._name])
-      }
+      if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
+        if (evtParams.room._name.includes('Lobby_ZOOM_')) {
+          const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser } = JSON.parse(
+            evtParams.room.getVariable('ZoomLobbyRoomProperties')._value,
+          )
+          this.fireDataEvent('open-zoom-buy-in', { isJoinSimilarTableAllowed, maxTablesPerUser })
+        } else {
+          this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
+          this.emit('room_joined', this.joinedRoom[evtParams.room._name])
+        }
 
-      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+        this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+        this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+      }
     } catch (e) {
       console.log(e, 'err')
     }
