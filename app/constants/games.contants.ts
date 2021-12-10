@@ -11,6 +11,7 @@ export const GameVariants = {
 export enum GAME_LIST_TYPE {
   CASH_GAME = 'cashGame',
   PRACTICE_GAME = 'practiceGame',
+  ZOOM_GAME = 'Zoom'
 }
 
 export enum GAME_TYPE {

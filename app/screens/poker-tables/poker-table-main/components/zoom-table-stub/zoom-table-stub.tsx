@@ -52,7 +52,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
     setTimeout(() => navigation.dispatch(popAction), 100)
   }).current
 
-  const onHideBuyInModal = () => {
+  const handleBuyInModal = () => {
     const popAction = StackActions.pop(1)
     navigation.navigate('SwitchTabs', {
       screen: 'PokerTableMain',
@@ -89,7 +89,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           resizeMode={'contain'}
         />
       </CustomImageBackground>
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal} />
     </>
   )
 }

@@ -44,6 +44,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
       navigation.navigate('SwitchTabs', {
         screen: 'PokerTableMain',
         params: {
@@ -96,7 +97,8 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     setTableLoading(true)
     joinZoomGameRequest(buyInAmount)
   }).current
-  const onHideBuyInModal = () => {
+
+  const handleBuyInModal = () => {
     leaveZoomLobby(zoomLobbyName)
   }
 
@@ -113,7 +115,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
         showEmptyFooter={false}
         keyExtractor={keyExtractor}
       />
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} onHideBuyInModal={onHideBuyInModal} isLoading={isTableLoading} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal} isLoading={isTableLoading} />
     </View>
   )
 })

@@ -15,6 +15,7 @@ import { CustomSafeAreaView, CheckBox, Header } from '@components'
 const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
+  { title: 'Zoom', key: 'Zoom' },
 ]
 const _blindsFilterValues = [
   { title: 'Low', key: 'blindsLow' },

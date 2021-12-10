@@ -1,9 +1,17 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCarousel, ScreenHeader, HeaderAddCashButton } from '@components'
+import {
+  Tooltip,
+  CustomImageBackground,
+  GenericErrorLottie,
+  IconHeader,
+  TinyCarousel,
+  ScreenHeader,
+  HeaderAddCashButton,
+} from '@components'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -13,9 +21,13 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { GameList, FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
+import { ZoomModalBuyIn } from '../home-zoom-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 
+enum GameId {
+  Holdem = 1,
+}
 export interface HomeCashGamesProps {
-  route: any,
+  route: any
   showBanners?: boolean
 }
 
@@ -30,38 +42,109 @@ const dropDownData = [
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
     navigateTo: 'Leaderboards',
-    navigationParams: { screen: 'Cash', goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME } },
+    navigationParams: {
+      screen: 'Cash',
+      goBackRoute: 'HomeCashGames',
+      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
+    },
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
-  }
+    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER },
+  },
 ]
 
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
-  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
+  const {
+    isLoading,
+    isZoomLoading,
+    isFailed,
+    isZoomFailed,
+    filteredList,
+    filterDetails,
+    fetchZoomList,
+    joinZoomLobby,
+    openBuyInModal,
+    setBuyInModal,
+    leaveZoomLobby,
+    joinZoomGameRequest,
+    zoomTableData,
+    zoomLobbyName,
+    zoomLobbyData,
+    setZoomLobbyData,
+    setZoomTableData,
+  } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const [zoomGameItem, setZoomGameItem] = useState(null)
+  const zoomGameBuyIn = useRef(null)
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
+  const [isTableLoading, setTableLoading] = useState(false)
 
   const tooltipRef = useRef(null)
 
   const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
+  useEffect(() => {
+    if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
+      setBuyInModal(false)
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
+      navigation.navigate('SwitchTabs', {
+        screen: 'PokerTableMain',
+        params: {
+          openTableIds: [
+            {
+              roomId: zoomTableData.tableName,
+              serverAddress: zoomTableData.serverAddress,
+              newGameEngine: true,
+              gameId: GameId[zoomGameItem.gameVarient],
+              id: zoomTableData.tableName.replaceAll(' ', '-'),
+              ...zoomLobbyData,
+            },
+          ],
+          disableAnimation: true,
+        },
+      })
+      setTableLoading(false)
+    }
+  }, [zoomTableData])
+  useEffect(() => {
+    if (openBuyInModal) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
+    }
+  }, [openBuyInModal])
 
-  const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        setZoomTableData({})
+        // setZoomLobbyData({})
+      }
+    }, []),
+  )
+
+  const onPress = useRef((item) => {
+    if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
+      zoomGameBuyIn.current.show(item)
+      setZoomGameItem(item)
+      joinZoomLobby(item.roomName)
+    } else {
+      navigation.navigate('HomeCashGamesItemModal', { item })
+    }
+  }).current
   const fetchData = useRef(async () => {
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
   }).current
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
+    fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
     await fetchData()
     setRefreshing(false)
   }).current
@@ -74,7 +157,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           const popAction = StackActions.pop(1)
           navigation.dispatch(popAction)
         }, 200)
-
       })
     } else {
       navigation.setParams({ from: null })
@@ -84,7 +166,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        await store.HomeCashGamesGroupsStore.fetch(gameListType)
+        fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
+        await fetchData()
         setFetchingData(false)
       }
     })
@@ -103,10 +186,27 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [])
 
+  const onPressBuyIn = useRef((buyInAmount) => {
+    setTableLoading(true)
+    joinZoomGameRequest(buyInAmount)
+  }).current
+
+  const handleBuyInModal = () => {
+    leaveZoomLobby(zoomLobbyName)
+  }
+
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity key={`key-${index}`} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
+        <TouchableOpacity
+          key={`key-${index}`}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          style={styles.DropDownItem}
+          onPress={() => {
+            navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+            tooltipRef.current.toggleTooltip()
+          }}
+        >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </TouchableOpacity>
@@ -116,7 +216,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton/>
+      <HeaderAddCashButton />
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -127,61 +227,73 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <IconHeader icon="header-more"
+        <IconHeader
+          icon="header-more"
           color={colors.palette.white}
           size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}/>
+          style={[styles.TableRoundButton, styles.IconMore]}
+        />
       </Tooltip>
     </View>
   )
 
+  const keyExtractor = useRef((item, index) => item.id || item.roomName + index).current
+
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
-        {isCashGames
-          ? <>
+        {isCashGames ? (
+          <>
             <ScreenHeader
               rightComponent={getRightComponent()}
               title={customProps.title}
               showTitleDropDown
               onBackButtonPress={() => {
-                navigation.dispatch((state) => (
+                navigation.dispatch((state) =>
                   CommonActions.reset({
                     ...state,
-                    history: []
-                  })))
+                    history: [],
+                  }),
+                )
                 navigation.navigate('LobbyNavigator')
               }}
             />
             <FilterButtons filterDetails={filterDetails} />
           </>
-          : null}
+        ) : null}
         {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
         <View style={styles.ListContainer}>
-          {
-            isFailed
-              ? (<GenericErrorLottie
-                detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                lottieSource={images['image_no_internet']}
-                isLottie={false}
-                isImage={true}
-                onPress={fetchData}
-              />)
-              : (
-                <GameList
-                  isLoading={isLoading}
-                  isRefreshing={isRefreshing}
-                  isPlaceholderVisible={isFetchingData || isLoading}
-                  list={filteredList}
-                  onRefresh={onRefresh}
-                  onItemPress={onPress}
-                  showEmptyFooter = {gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
-                />
-                )
-          }
+          {isFailed && isZoomFailed ? (
+            <GenericErrorLottie
+              detail={translate(`emptyStateMessages.noInternetAvailable`)}
+              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+              lottieSource={images['image_no_internet']}
+              isLottie={false}
+              isImage={true}
+              onPress={fetchData}
+            />
+          ) : (
+            <>
+              <GameList
+                isLoading={isLoading && isZoomLoading}
+                isRefreshing={isRefreshing}
+                isPlaceholderVisible={isFetchingData || isLoading}
+                list={filteredList}
+                onRefresh={onRefresh}
+                onItemPress={onPress}
+                showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
+                keyExtractor={keyExtractor}
+              />
+            </>
+          )}
         </View>
       </CustomImageBackground>
+      <ZoomModalBuyIn
+        ref={zoomGameBuyIn}
+        onPress={onPressBuyIn}
+        handleBuyInModal={handleBuyInModal}
+        isLoading={isTableLoading}
+      />
     </View>
   )
 })

@@ -1,5 +1,6 @@
 export interface HomeCashGamesItemInterface {
   id?: number,
+  listType?: string,
   gameId?: number,
   coinType?: number,
   bigBlind?: number,

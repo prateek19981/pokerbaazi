@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   GameTypeBadge: {
-    minWidth: 64,
+    width: 64,
     minHeight: 20,
     position: 'absolute',
     top: 2,
@@ -38,9 +38,44 @@ export const styles = StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  ZoomGameTypeBadge: {
+    position: 'absolute',
+    top: 2,
+    left: 100,
+    overflow: 'hidden',
+    elevation: 1000,
+    zIndex: 100,
+    alignItems: "center",
+  } as ViewStyle,
+
+  Badge: {
+    position: 'absolute',
+    top: 2,
+    left: 105,
+    overflow: 'hidden',
+    elevation: 1000,
+    flexDirection: "row",
+    alignItems: "center",
+    zIndex: 1
+  },
+
+  Rectangle: {
+  },
+
+  GameTypeBadgeText1: {
+    position: "absolute",
+    left: 124, 
+    top: 2, 
+    overflow: 'hidden',
+    elevation: 1000,
+    zIndex: 100
+
+  } as TextStyle,
+
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
+    overflow: "hidden"
   } as ViewStyle,
 
   ContentContainer: {
@@ -102,4 +137,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey9E,
   } as TextStyle,
+
+  ZoomListBackground: {
+    position: 'absolute',
+    top: 17,
+    right: -5,
+    width: 34,
+    height: "60%",
+  } as ImageStyle,
+
 })

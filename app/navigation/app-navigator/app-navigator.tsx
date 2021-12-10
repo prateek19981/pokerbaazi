@@ -58,7 +58,6 @@ import {
   GuestForgotPassword,
   GuestPasswordExpired,
   HomeCashGames,
-  HomeZoomGames,
   HomeCashGamesFilterModal,
   HomeCashGamesItemModal,
   HomeNavigationModal,
@@ -124,6 +123,7 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   PokerSchoolPracticeGames,
+  HomeZoomGames,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'

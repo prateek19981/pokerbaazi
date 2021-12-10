@@ -103,7 +103,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      onModalHide()
+      onModalHide(false)
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -238,7 +238,7 @@ const PokerModalBuyInComponent = memo(
 )
 interface ZoomModalBuyInProps{
   onPress: (buyInAmount) => void
-  onHideBuyInModal: () => void
+  handleBuyInModal: () => void
   isLoading: boolean
 }
 export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
@@ -286,11 +286,13 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     updateModalUI(data)
   }
 
-  const hide = () => {
+  const hide = (handleBuyIn) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-    props.onHideBuyInModal()
+    if(handleBuyIn){
+      props.handleBuyInModal()
+    }
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
