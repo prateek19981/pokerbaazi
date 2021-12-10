@@ -202,7 +202,7 @@ function getUserNotesInfo(this: RoomHandler, params: any) {
     for (const user of userNotesInfo) {
       result.push({
         userName: this.parseString(user.opponentUsername),
-        color: this.decodeBase64(this.parseString(user.color)),
+        color: this.parseString(user.color),
         message: this.decodeBase64(this.parseString(user.message))
       })
     }
@@ -219,7 +219,7 @@ function getUserNotes(this: RoomHandler, params: any) {
     for (const player of players) {
       result[this.parseString(player.opponentUsername)] = {
         userName: this.parseString(player.opponentUsername),
-        color: this.decodeBase64(this.parseString(player.color)),
+        color: this.parseString(player.color),
         message: this.decodeBase64(this.parseString(player.message))
       }
     }

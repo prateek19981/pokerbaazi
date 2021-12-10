@@ -12,38 +12,14 @@ function getCardRank(this: RoomHandler, rank: string) {
   }
 }
 
-function getCardSuit(this: RoomHandler, suit: string) {
-  if (suit === 'heart') return 'H'
-  else if (suit === 'spade') return 'S'
-  else if (suit === 'club') return 'C'
-  else if (suit === 'diamond') return 'D'
-  else {
-    Sentry.log(`Not found suit in HandHistoryResponse: ${JSON.stringify({ suit })}`)
-    return null
-  }
-}
-
 function getFormattedCards(this: RoomHandler, cards: any) {
   const result = []
 
   if (cards) {
-    cards.split('~').toString().split(',').forEach(item => {
-
-      item = this.parseString(item)
-
-      if (item === 'card_back') {
-        result.push('CB')
-      } else if (item === '0' || item === '1') {
-      } else if (item === 'null') {
-        result.push(null)
-      } else {
-        const cardsSplitted = item.split('_')
-        const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
-        const cardRank = this.parseInt(cardsSplitted[1]) > 10
-          ? getCardRank.call(this, this.parseString(cardsSplitted[1]))
-          : this.parseString(cardsSplitted[1])
-        result.push(cardRank + cardSuit)
-      }
+    cards.forEach((card) => {
+      const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
+      const cardName = card.slice(cardNo.length, cardNo.length + 1)
+      result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
     })
   }
 
@@ -61,7 +37,7 @@ function getPlayerDetails(this: RoomHandler, playerDetails: any) {
         winType: this.parseString(player.winType),
         cardFlip: this.parseBool(player.isCardFlip),
         userPosition: this.parseString(player.playerPosition),
-        holeCards: getFormattedCards.call(this, this.parseString(player.holeCards.join())),
+        holeCards: getFormattedCards.call(this, player.holeCards),
         isFold: this.parseBool(player.isFold),
         isMuck: this.parseBool(player.isMuck),
         handRank: player.handRank,
@@ -116,8 +92,8 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
         numberOfPlayers: this.parseInt(hand.numberOfPlayers),
         hasRit: this.parseBool(hand.hasRit),
         numberOfHoleCards: this.parseInt(hand.numberOfHoleCards),
-        communityCards: getFormattedCards.call(this, this.parseString(hand.communityCards?.join() || '')),
-        communityCardsRIT: getFormattedCards.call(this, this.parseString(hand.communityCardsRIT?.join() || '')),
+        communityCards: hand?.communityCards && hand?.communityCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityCards),
+        communityCardsRIT: hand?.communityRITCards && hand?.communityRITCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityRITCards),
         playerDetails: getPlayerDetails.call(this, hand.playerDetailsData),
         roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap),
         totalPot: this.parseFloat(hand.totalPot),
@@ -136,6 +112,7 @@ async function getGameHandHistory(this: RoomHandler) {
       }],
     )
     return response
+    // return processGameHandHistoryDetails.call(this, response)
   } catch {
     return { success: false }
   }

@@ -12,12 +12,12 @@ function processPlayerNotes(this: RoomHandler, response) {
       const userName = this.parseString(player.opponentUsername)
       result.userNotes.push({
         userName,
-        color: this.decodeBase64(this.parseString(player.color)),
+        color: this.parseString(player.color),
         message: this.decodeBase64(this.parseString(player.message)),
       })
       notes[userName] = {
         userName,
-        color: this.decodeBase64(this.parseString(player.color)),
+        color: this.parseString(player.color),
         message: this.decodeBase64(this.parseString(player.message)),
       }
     }
@@ -38,7 +38,7 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       params.message = this.encodeBase64(message)
     }
     if (color || color === '') {
-      params.color = this.encodeBase64(color)
+      params.color = color
     }
     const data = new SFS2X.SFSObject()
     data.putUtfString('data', JSON.stringify({

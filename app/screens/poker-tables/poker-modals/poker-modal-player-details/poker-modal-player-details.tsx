@@ -150,7 +150,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     if (table) {
       const userInfo = table.newGameEngine ? currentUserName.current : currentUserId.current
       const userNote = note === null && table.newGameEngine ? playerNote.current : note
-      const response = await table.c.updatePlayerNotes(userInfo, userNote, color)
+      const selectedColor = activeColorIndex.current ? colorLiterals[activeColorIndex.current] : ''
+      const noteColor = color === null && table.newGameEngine ? selectedColor : color
+      const response = await table.c.updatePlayerNotes(userInfo, userNote, noteColor)
       if (response?.success) { return true }
     }
     store.ToasterStore.showSnackbar({
