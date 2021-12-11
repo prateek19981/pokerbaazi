@@ -12,6 +12,7 @@ import { CustomImage } from '../custom-image'
 
 import { styles } from './tiny-carousel.styles'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 export interface TinyCarouselProps {
   tournamentBanners?: any
@@ -51,8 +52,11 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                   navigation,
                   item,
                   true,
-                  from || "",
-                  authDetails
+                  translate(`trackingEventNames.marketingBannerClicked`),
+                  authDetails,
+                  {
+                    bannerType: from || ""
+                  }
                 )
               }
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}

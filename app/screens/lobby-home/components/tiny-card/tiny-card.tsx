@@ -45,8 +45,11 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
                   navigation,
                   tinyCarouselItem,
                   true,
-                  translate(`trackingEventNames.tinyCarouselItemClicked`),
-                  authDetails
+                  translate(`trackingEventNames.marketingBannerClicked`),
+                  authDetails,
+                  {
+                    bannerType: translate(`trackingEventNames.tinyCarouselItemClicked`)
+                  }
                 )
               }
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}>

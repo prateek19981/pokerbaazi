@@ -8,9 +8,16 @@ import { Storage } from './storage'
 import { Device } from './device'
 import { trackCustomEvent } from './track-events'
 
-export const deeplinkNavigate = async (navigation, item, isLoggedIn = true, eventName = "", authDetails) => {
-  if (eventName && authDetails) {
-    trackCustomEvent(authDetails, eventName, item)
+export const deeplinkNavigate = async (navigation, item, isLoggedIn = true, eventName = "", authDetails, extraTrackingParams) => {
+  if (eventName && authDetails && item.name && item.buttonText) {
+    trackCustomEvent(
+      authDetails,
+      eventName,
+      {
+        ...{ name: item.name, buttonText: item.buttonText },
+        ...extraTrackingParams
+      }
+    )
   }
 
   if (item.redirectionType && item.redirectionType === "EXIT") {

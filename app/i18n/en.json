@@ -323,6 +323,7 @@
     "gameThrowableClicked": "GAME_THROWABLE_CLICKED",
     "cashierOffersManualInputClicked": "CASHIER_OFFERS_MANUAL_INPUT_CLICKED",
     "cashierOffersManualInputApplied": "CASHIER_OFFERS_MANUAL_INPUT_APPLIED",
+    "marketingBannerClicked": "MARKETING_BANNER_CLICKED",
     "cashGamesBannerClicked": "CASH_GAMES_BANNER_CLICKED",
     "tournamentsBannerClicked": "TOURNAMENTS_BANNER_CLICKED",
     "practiceGamesBannerClicked": "PRACTICE_GAMES_BANNER_CLICKED",
