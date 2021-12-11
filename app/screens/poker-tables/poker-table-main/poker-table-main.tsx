@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, AppKeepAwake } from '@utils'
+import { AppHaptics, AppKeepAwake, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -45,15 +45,44 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       table.closeTableBuyIn()
     }
     sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
   }, [])
 
   const handleOpenStat = useCallback(() => {
+    const table = store.PokerTables.activeTable
     const gameState = useGameState(store.PokerTables.activeTable?.roomId)
     if (gameState.state?.isTourney) {
       sharedComponents?.componentsRef?.miniTourney?.current && sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
       sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameStatsClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
   }, [store.PokerTables.activeTable])
 
   const handleOpenTable = useCallback(async (table) => {
@@ -102,6 +131,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate(table.id, { disableAnimation: true })
         }
       }
+      trackCustomEvent(
+        store.AuthStore,
+        translate(`trackingEventNames.gameJoinSimilarClicked`),
+        {
+          miniGameTypeId: store.PokerTables.activeTable?.gameId,
+          bigBlind: gameState.state?.gameBigBlind,
+          gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+          isFreeRollTourney: gameState.state?.isFreeRollTourney,
+          isPracticeGame: gameState.state?.isPracticeGame,
+          isPrivateTable: gameState.state?.isPrivateTable,
+          isSng: gameState.state?.isSng,
+          isTournament: gameState.state?.isTourney
+        },
+      )
     }
   }, [])
 

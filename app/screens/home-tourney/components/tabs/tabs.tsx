@@ -10,6 +10,7 @@ import { FilterButtons } from '../filter-buttons/filter-buttons'
 
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
+import { translate } from '@translate'
 
 const windowWidth = Device.screenWidth
 
@@ -158,7 +159,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         })}
       </CardView>
       <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
-      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} />}
+      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} from={translate(`trackingEventNames.tournamentsBannerClicked`)} />}
     </View>
   )
 }

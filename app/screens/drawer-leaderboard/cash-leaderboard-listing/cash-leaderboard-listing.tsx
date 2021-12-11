@@ -11,6 +11,7 @@ import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './cash-leaderboard-listing.styles'
+import { translate } from '@translate'
 
 export const CashLeaderboardListing = props => {
   const store = useStores()
@@ -24,6 +25,10 @@ export const CashLeaderboardListing = props => {
     selectedCashPromotion?.promotionType === 'lic'
       ? store?.AppConfigStore?.licBanners
       : store?.AppConfigStore?.cashSmashBanners
+  const trackingEventName =
+    selectedCashPromotion?.promotionType === 'lic'
+      ? translate(`trackingEventNames.cashLeaderboardLicBannerClicked`)
+      : translate(`trackingEventNames.cashLeaderboardCashSmashBannerClicked`)
 
   useEffect(() => {
     return () => {
@@ -64,7 +69,7 @@ export const CashLeaderboardListing = props => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {banners && <TinyCarousel tournamentBanners={banners} />}
+      {banners && <TinyCarousel tournamentBanners={banners} from={trackingEventName} />}
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
         <FilterButtons setFilter={setFilter} filter={filter} />
       </View>

@@ -314,12 +314,21 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
 
 const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any) => {
   try {
+    let username = ""
+    if (authDetails?.userNickname)
+      username = authDetails?.userNickname.toString()
+    else if (authDetails?.username)
+      username = authDetails?.username.toString()
+    const data = {
+      userId: authDetails?.userId?.toString(),
+      username: username,
+      ...eventData,
+    }
+    console.log("userId", authDetails.userId.toString())
+    console.log("eventName", eventName.toString())
+    console.log('data', JSON.stringify(data, 0, 2))
     await analytics().setUserId(authDetails.userId.toString())
-    await analytics().logEvent(eventName.toString(), {
-      userId: authDetails.userId.toString(),
-      username: authDetails.userNickname.toString(),
-      eventData: eventData.toString(),
-    })
+    await analytics().logEvent(eventName.toString(), data)
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
     console.error('Exception in trackCustomEventFirebase', e)
