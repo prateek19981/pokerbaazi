@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomGradient } from '@components'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 import { colors } from '@theme'
@@ -40,18 +40,18 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
             <TouchableOpacity
               style={styles.TinyCarouselItem}
               key={`lottie-${index}`}
-              onPress={() =>
-                deeplinkNavigate(
-                  navigation,
-                  tinyCarouselItem,
-                  true,
-                  translate(`trackingEventNames.marketingBannerClicked`),
+              onPress={() => {
+                deeplinkNavigate(navigation, tinyCarouselItem, true)
+                trackCustomEvent(
                   authDetails,
+                  translate(`trackingEventNames.marketingBannerClicked`),
                   {
+                    name: tinyCarouselItem.name || "",
+                    buttonText: tinyCarouselItem.buttonText || "",
                     bannerType: translate(`trackingEventNames.tinyCarouselItemClicked`)
                   }
                 )
-              }
+              }}
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
               <View key={index} style={styles.LottieView}>
                 <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />

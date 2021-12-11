@@ -3,7 +3,7 @@ import { TouchableOpacity, View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { deeplinkNavigate, Device } from '@utils'
+import { deeplinkNavigate, Device, trackCustomEvent } from '@utils'
 import { config } from '@config'
 
 import { Carousel, Pagination } from '../carousel'
@@ -47,18 +47,18 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         {
           item?.imageUri
             ? <TouchableOpacity
-              onPress={() =>
-                deeplinkNavigate(
-                  navigation,
-                  item,
-                  true,
-                  translate(`trackingEventNames.marketingBannerClicked`),
+              onPress={() => {
+                deeplinkNavigate(navigation, item, true)
+                trackCustomEvent(
                   authDetails,
+                  translate(`trackingEventNames.marketingBannerClicked`),
                   {
+                    name: item.name || "",
+                    buttonText: item.buttonText || "",
                     bannerType: from || ""
                   }
                 )
-              }
+              }}
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={[styles.CardViewImage, { height, width }]}
             >
