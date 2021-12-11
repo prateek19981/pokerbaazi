@@ -11,6 +11,7 @@ import { CustomGradient } from '../custom-gradient'
 import { CustomImage } from '../custom-image'
 
 import { styles } from './tiny-carousel.styles'
+import { useStores } from '@models'
 
 export interface TinyCarouselProps {
   tournamentBanners?: any
@@ -18,17 +19,21 @@ export interface TinyCarouselProps {
   width?: number
   showPaginationDots?: boolean
   style?: ViewStyle | Array<ViewStyle>
+  from?: string
 }
 
 const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props) => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+  const store = useStores()
+  const authDetails = store.AuthStore
 
   const {
     tournamentBanners,
     height = 70,
     width = Device.windowWidth - 40,
-    showPaginationDots = true
+    showPaginationDots = true,
+    from = ""
   } = props
 
   const renderTinyItem = ({ item }) => (
@@ -41,7 +46,15 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         {
           item?.imageUri
             ? <TouchableOpacity
-              onPress={() => deeplinkNavigate(navigation, item, true)}
+              onPress={() =>
+                deeplinkNavigate(
+                  navigation,
+                  item,
+                  true,
+                  from || "",
+                  authDetails
+                )
+              }
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={[styles.CardViewImage, { height, width }]}
             >

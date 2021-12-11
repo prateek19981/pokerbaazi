@@ -9,6 +9,7 @@ import { config } from '@config'
 import { colors } from '@theme'
 
 import { styles } from './tiny-card.styles'
+import { translate } from '@translate'
 
 interface Props {
   preset: string
@@ -18,6 +19,8 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
   (props: Props) => {
     const store = useStores()
     const navigation = useNavigation()
+
+    const authDetails = store.AuthStore
 
     const { preset } = props
 
@@ -37,7 +40,15 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
             <TouchableOpacity
               style={styles.TinyCarouselItem}
               key={`lottie-${index}`}
-              onPress={() => deeplinkNavigate(navigation, tinyCarouselItem, true)}
+              onPress={() =>
+                deeplinkNavigate(
+                  navigation,
+                  tinyCarouselItem,
+                  true,
+                  translate(`trackingEventNames.tinyCarouselItemClicked`),
+                  authDetails
+                )
+              }
               activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
               <View key={index} style={styles.LottieView}>
                 <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />

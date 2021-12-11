@@ -184,7 +184,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
-      {sngBanners && <TinyCarousel tournamentBanners={sngBanners} />}
+      {sngBanners && <TinyCarousel tournamentBanners={sngBanners} from={translate(`trackingEventNames.sitGoBannerClicked`)} />}
       <>
         {isFailed
           ? <GenericErrorLottie

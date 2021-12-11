@@ -165,7 +165,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <FilterButtons filterDetails={filterDetails} />
           </>
           : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={translate(`trackingEventNames.cashGamesBannerClicked`)}/>}
         <View style={styles.ListContainer}>
           {
             isFailed

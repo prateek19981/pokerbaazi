@@ -6,8 +6,13 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { Storage } from './storage'
 import { Device } from './device'
+import { trackCustomEvent } from './track-events'
 
-export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+export const deeplinkNavigate = async (navigation, item, isLoggedIn = true, eventName = "", authDetails) => {
+  if (eventName && authDetails) {
+    trackCustomEvent(authDetails, eventName, item)
+  }
+
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
     return
