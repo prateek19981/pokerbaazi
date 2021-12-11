@@ -20,14 +20,14 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const { referralCode, updateShareTextInHindi, shareTextInHindi } = store.ReferralStore
   const [isCopy, setIsCopy] = useState(false)
   const referShareMessage = translate(
-    shareTextInHindi ? 'accountApi.referShareMessageHindiWhatsApp' : `accountApi.referShareMessageWhatsApp`,
+    shareTextInHindi ? 'inviteAndEarn.referShareMessageHindiWhatsApp' : `inviteAndEarn.referShareMessageWhatsApp`,
   )
     .replace('__REFERRAL_CODE__', referralCode.referralCode)
     .replace('__REFERRER_NAME__', store.AuthStore.userNickname)
 
-  const referShareTitle = translate(`accountApi.referShareTitle`)
-  const referLinkTitle = translate(`accountApi.referLinkTitle`)
-  const referLinkDescription = translate(`accountApi.referLinkDescription`).replace(
+  const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
+  const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
+  const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
     '__REFERRAL_CODE__',
     referralCode.referralCode,
   )
@@ -55,7 +55,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const shareOnIOSDevice = url => {
-    const whatsAppShareUrl = translate(`accountApi.whatsAppShareUrl`)
+    const whatsAppShareUrl = translate(`inviteAndEarn.whatsAppShareUrl`)
     const finalWhatsAppUrl = whatsAppShareUrl + referShareMessage.replace('__LINK__', url)
     Linking.canOpenURL(finalWhatsAppUrl).then(supported => {
       if (supported) {
@@ -74,10 +74,10 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
       referLinkTitle,
       referLinkDescription,
       referShareCustomMetadata,
-      translate(`accountApi.branchShareReferFeature`),
-      translate(`accountApi.branchShareReferGenericChannel`),
-      translate(`accountApi.branchShareReferCampaign`),
-      translate(`accountApi.branchShareReferDesktopUrl`),
+      translate(`inviteAndEarn.branchShareReferFeature`),
+      translate(`inviteAndEarn.branchShareReferGenericChannel`),
+      translate(`inviteAndEarn.branchShareReferCampaign`),
+      translate(`inviteAndEarn.branchShareReferDesktopUrl`),
     )
 
     const imageUrl = shareTextInHindi ? base64WhatsappHindi : base64Whatsapp
