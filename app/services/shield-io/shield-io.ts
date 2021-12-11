@@ -42,7 +42,8 @@ export const Shield = {
         ShieldModule.sendAttributes(screenName, data)
       }
     } catch (err) {
-      Sentry.log(`ShieldModule Error getSessionId: ${err}`)
+      // console.log('ShieldModule Error sendShieldAttributes', err)
+      Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
   }
 }
