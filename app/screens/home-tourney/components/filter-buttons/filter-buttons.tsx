@@ -7,6 +7,9 @@ import { AnimatedButton } from './animated-button'
 import { LOBBY_TYPE } from '@constants'
 
 import { styles } from './filter-buttons.styles'
+import { trackCustomEvent } from '@utils'
+import { translate } from '@translate'
+import { useStores } from '@models'
 
 const filters = [
   { title: 'My Tourneys', key: 'categoryMyTourneys' },
@@ -28,6 +31,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterOfTourney.numberOfFilters
 
   const navigation = useNavigation()
+  const store = useStores()
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
@@ -55,6 +59,15 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     const newValue = !value
+
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.tournamentFilterApplied`),
+      {
+        filterName: key,
+        filterValue: !value,
+      },
+    )
 
     const animations = [
       Animated.timing(animatedButton, {

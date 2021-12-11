@@ -9,7 +9,7 @@ import { observer } from 'mobx-react-lite'
 
 import { styles } from './home-cash-games-item-modal.styles'
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
-import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -62,6 +62,21 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Go back to HomeCashGames to close model/popup.
     // Otherwise it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.cashTableSelected`),
+      {
+        averageStack: item.averageStack,
+        bigBlind: item.bigBlind,
+        currentPlayersCount: item.currentPlayersCount,
+        maxPlayersCount: item.maxPlayersCount,
+        miniGameTypeId: item.gameType,
+        runItTwice: item.runItTwice,
+        straddle: item.straddle,
+        isPrivate: item.isPrivate,
+        isAnonymous: item.isAnonymous
+      },
+    )
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {

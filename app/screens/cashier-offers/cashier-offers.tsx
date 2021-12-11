@@ -53,6 +53,14 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
     if (code) {
+      trackCustomEvent(
+        authDetails,
+        translate(`trackingEventNames.cashierOffersManualInputApplied`),
+        {
+          codeApplied: code,
+          codeMinDeposit: minDeposit
+        },
+      )
       navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
     }
   }
@@ -71,7 +79,11 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   )
 
   const sendFirebaseEvent = () => {
-    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `DEPOSIT_SEARCH_CLICKED`)
+    trackCustomEvent(
+      authDetails,
+      translate(`trackingEventNames.cashierOffersManualInputClicked`),
+      { },
+    )
   }
 
   return (
