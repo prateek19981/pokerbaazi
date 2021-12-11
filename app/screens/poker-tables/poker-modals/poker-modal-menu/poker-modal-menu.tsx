@@ -215,6 +215,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTopUpPress = () => {
     hide()
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuTopupClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (topUpRef?.current) {
         topUpRef.current.show(gameState)
@@ -266,6 +280,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onLeaderboardPress = () => {
     hide()
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuLeaderboardClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     navigation.navigate('Leaderboards', {
       screen: 'Cash',
       goBackRouteParams: { openTableIds: null },
