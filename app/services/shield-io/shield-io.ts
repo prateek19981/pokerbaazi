@@ -21,11 +21,28 @@ export const Shield = {
     try {
       if (Device.isAndroid) {
         sessionId = await ShieldModule.getSessionId()
+        // console.log('shield sessionId', sessionId)
       }
       return sessionId
     } catch (err) {
       Sentry.log(`ShieldModule Error getSessionId: ${err}`)
       return sessionId
+    }
+  },
+
+  sendShieldAttributes: async (screenName = "", userId, username, method, deviceParams) => {
+    try {
+      if (Device.isAndroid) {
+        const data = {
+          user_id: userId.toString(),
+          username: username.toString(),
+          method: method.toString(),
+        }
+        // console.log('data', JSON.stringify(data, 0, 2))
+        ShieldModule.sendAttributes(screenName, data)
+      }
+    } catch (err) {
+      Sentry.log(`ShieldModule Error getSessionId: ${err}`)
     }
   }
 }

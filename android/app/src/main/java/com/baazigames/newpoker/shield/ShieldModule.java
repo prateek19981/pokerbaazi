@@ -1,9 +1,15 @@
 package com.baazigames.newpoker.shield;
 
+import android.util.Log;
+
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
+import com.facebook.react.bridge.ReadableMap;
 import com.shield.android.Shield;
+
+import java.util.HashMap;
+import java.util.Map;
 
 public class ShieldModule extends ReactContextBaseJavaModule {
 
@@ -45,6 +51,23 @@ public class ShieldModule extends ReactContextBaseJavaModule {
       }
     } catch (IllegalStateException e) {
       // Log.d("ReactNative", e.getLocalizedMessage());
+    }
+  }
+
+  @ReactMethod
+  public void sendAttributes(String screenName, ReadableMap json) {
+    try {
+      if (isShieldInitialized()) {
+        HashMap<String,String> data =new HashMap<String,String>();
+        for (Map.Entry<String, Object> entry : json.toHashMap().entrySet()) {
+          data.put(entry.getKey(), (String) entry.getValue());
+        }
+        Shield.getInstance().sendAttributes(screenName, data);
+      } else {
+         Log.e("Shield sendAttributes", "Shield Not Initialized");
+      }
+    } catch (IllegalStateException e) {
+      Log.e("Shield sendAttributes", e.toString());
     }
   }
 
