@@ -54,24 +54,30 @@ export const Shield = {
   },
 
   addDeviceResultsListener: async (listener) => {
-    if (Device.isAndroid) {
-      const shieldEvents = new NativeEventEmitter(ShieldModule)
-      shieldEvents.addListener(
-        ShieldEventsName.ShieldDeviceResultSuccess,
-        (data) => {
-          // console.log('data', data)
-          listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
-        }
-      )
-      shieldEvents.addListener(
-        ShieldEventsName.ShieldDeviceResultFailure,
-        (error) => {
-          // console.log('error', error)
-          listener(ShieldEventsName.ShieldDeviceResultFailure, error)
-        }
-      )
-      return shieldEvents
+    try {
+      if (Device.isAndroid) {
+        const shieldEvents = new NativeEventEmitter(ShieldModule)
+        shieldEvents.addListener(
+          ShieldEventsName.ShieldDeviceResultSuccess,
+          (data) => {
+            // console.log('data', data)
+            listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
+          }
+        )
+        shieldEvents.addListener(
+          ShieldEventsName.ShieldDeviceResultFailure,
+          (error) => {
+            // console.log('error', error)
+            listener(ShieldEventsName.ShieldDeviceResultFailure, error)
+          }
+        )
+        return shieldEvents
+      }
+      return false
+    } catch (err) {
+      console.log('ShieldModule Error addDeviceResultsListener', err)
+      Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
+      return false
     }
-    return false
   }
 }

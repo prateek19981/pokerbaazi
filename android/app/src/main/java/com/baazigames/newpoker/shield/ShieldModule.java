@@ -82,7 +82,6 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
   @Override
   public void onSuccess(@Nullable JSONObject jsonObject) {
     if (jsonObject != null) {
-      Log.e("SHIELD DEVICE_RESULTS SUCCESS", jsonObject.toString());
       reactContext
         .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
         .emit("ShieldDeviceResultsSuccess", jsonObject.toString());
@@ -93,7 +92,6 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
   @Override
   public void onFailure(@Nullable ShieldException e) {
     if (e != null) {
-      Log.e("SHIELD DEVICE_RESULTS FAILURE", e.toString());
       reactContext
         .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
         .emit("ShieldDeviceResultsFailure", e.getLocalizedMessage());
