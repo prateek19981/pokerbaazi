@@ -12,10 +12,16 @@ import { PokerModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 
 import { styles } from './zoom-modal-buy-in.styles'
 import { useStores } from '@models'
+import { useNavigation } from '@react-navigation/native'
+
+const screenId = 'PokerModalTopup'
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading } = props
+
+    const store = useStores()
+    const navigation = useNavigation()
 
     const buyInData = useRef({
       minBuyIn: 0,
@@ -130,7 +136,15 @@ const PokerModalBuyInComponent = memo(
       onPress(parseInt(buyInData.sliderContent))
     }
 
-    const onPressAddCashError = () => null
+    const goToAddCash = () => {
+      if (Device.isFree) {
+        store.CashierStore.claimPracticeChips(screenId)
+      } else {
+        closeModal()
+        const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+        navigation.navigate('CashierAddCash', params)
+      }
+    }
 
     useImperativeHandle(ref, () => ({
       show,
@@ -183,7 +197,7 @@ const PokerModalBuyInComponent = memo(
                   <TouchableOpacity
                     activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                     style={styles.AddCashButton}
-                    onPress={onPressAddCashError}
+                    onPress={goToAddCash}
                   >
                     <Text style={styles.SmallText}>
                       {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
