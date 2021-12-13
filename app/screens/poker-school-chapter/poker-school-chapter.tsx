@@ -32,12 +32,13 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const [totalNumLines, setTotalNumLines] = useState(undefined)
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
 
-  const { fetchChapterDetails, chapterDetails, chapterTabs } = store.PokerSchoolStore.Courses
+  const { chapterDetails, chapterTabs, currentCourseId, courseChapterDetails } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await fetchChapterDetails(screenId, chapterIdRef.chapterId)
+      await store.PokerSchoolStore.Courses.fetchChapterDetails(screenId, chapterIdRef.chapterId)
+      await store.PokerSchoolStore.Courses.fetchCourseDetails(screenId, currentCourseId)
       setIsLoading(false)
     })()
     return () => {
@@ -64,14 +65,14 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   }
 
   useEffect(() => {
-    if (!isEmpty(chapterDetails)) {
-      store.PokerSchoolStore.Courses.updateActiveList(chapterDetails.videoAndQuiz, 'chapter')
+    if (courseChapterDetails.length > 0) {
+      store.PokerSchoolStore.Courses.updateActiveList(courseChapterDetails, 'chapter')
     }
-  }, [chapterDetails])
+  }, [courseChapterDetails])
 
   const fetchData = async () => {
     setIsLoading(true)
-    await fetchChapterDetails(screenId, chapterIdRef.chapterId)
+    await store.PokerSchoolStore.Courses.fetchChapterDetails(screenId, chapterIdRef.chapterId)
     setIsLoading(false)
   }
 

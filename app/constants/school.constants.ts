@@ -17,6 +17,15 @@ export enum ChapterDetailsTabs {
   QUIZ = 'QUIZ'
 }
 
+export enum SchoolItemType {
+  VIDEO = 'video',
+  QUIZ = 'quiz'
+}
+
+export enum SchoolQuizFinalStatus {
+  COMPLETED = 'completed'
+}
+
 export const promotionalData = [
   {
     id: 1,

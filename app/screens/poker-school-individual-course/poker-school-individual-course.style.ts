@@ -127,6 +127,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   WatchButton: {
+    height: 50,
     borderWidth: 1,
     borderRadius: 10,
     borderColor: colors.palette.blue28

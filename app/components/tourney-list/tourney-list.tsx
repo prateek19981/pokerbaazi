@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { Device, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 
 import { TourneyListItem } from '../tourney-list-item'
@@ -11,6 +11,7 @@ import { RecyclerView, LayoutProvider } from '../recycler-view'
 
 import { styles } from './tourney-list.styles'
 import { TourneysListProps } from './tourney-list.props'
+import { useStores } from '@models'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -35,6 +36,8 @@ const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
+
+  const store = useStores()
 
   const tabFocusedRef = useRef(tabFocused)
 
@@ -112,6 +115,24 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   )
 
   const onTourneyPress = useRef((tourney) => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.tournamentSelected`),
+      {
+        buyIn: tourney.buyIn,
+        featured: tourney.featured,
+        miniGameTypeId: tourney.gameId,
+        isSatellite: tourney.isSatellite,
+        playerCount: tourney.playerCount,
+        tournamentStartTime: tourney.startTime,
+        tournamentPrize: tourney.winAmount,
+        tournamentName: tourney.tourneyName,
+        tournamentId: tourney.tourneyId,
+        isMultiDay: tourney.isMultiDay,
+        isBountyTournament: tourney.bountyTournament,
+        isWinTheButtonTournament: tourney.winTheButtons
+      },
+    )
     if (tabFocusedRef.current) {
       navigation.navigate('HomeTourneyDetails', {
         tourney: {

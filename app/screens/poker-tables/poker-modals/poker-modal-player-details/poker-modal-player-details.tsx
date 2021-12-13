@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TextInput } from 'react-native'
 
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, trackCustomEvent } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -14,7 +14,7 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import Preset from './poker-modal-player-details.presets'
 
-import { SharedComponentsRef } from '../use-game-shared-components'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 const colorLiterals = [
   colors.palette.white,
@@ -188,12 +188,26 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [])
 
   const onEmojiPress = useCallback((emojiId: number) => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameEmojiClicked`),
+      {
+        emojiId: emojiId,
+      },
+    )
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
     store.PokerTables.activeTable.c.sendEmoji(emojiId)
   }, [store.PokerTables.activeTable])
 
   const onThrowingObjectPress = useCallback((objectId: number) => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameThrowableClicked`),
+      {
+        emojiId: objectId,
+      },
+    )
     hide()
     const userSeatId = currGameState.current.state.userSeatId
     store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)

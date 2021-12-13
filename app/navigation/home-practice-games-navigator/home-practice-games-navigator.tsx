@@ -10,6 +10,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { TinyCarousel } from '@components'
+import { translate } from '@translate'
 
 export interface HomePracticeGamesTopNavigatorProps {
   route: {
@@ -36,7 +37,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
     const practiceGamesFreeBanners = store?.AppConfigStore?.freerRollList
     return (
       <>
-        {practiceGamesFreeBanners && <TinyCarousel tournamentBanners={practiceGamesFreeBanners} />}
+        {practiceGamesFreeBanners && <TinyCarousel tournamentBanners={practiceGamesFreeBanners} from={translate(`trackingEventNames.practiceGamesBannerClicked`)} />}
         <FreerollsGamesList showBanners={false} route={{ params: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } }}/>
       </>
     )

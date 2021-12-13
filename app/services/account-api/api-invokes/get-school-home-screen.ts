@@ -3,6 +3,7 @@ import { APIResult, BaseApiHandler } from '../network/api-types'
 
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
+import { SchoolItemType } from '@constants'
 
 export class GetSchoolHomeScreen implements BaseApiHandler {
   /**
@@ -24,7 +25,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       homeScreen: [],
       homeScreenOrder: [],
       homeScreenLiveStream: [],
@@ -53,12 +54,12 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
             responseObj.homeScreenFreeLessons = sectionObj[sectionKey].data || []
             responseObj.homeScreenFreeLessons = responseObj.homeScreenFreeLessons.map(freeLesson => {
               const videoId = freeLesson.videoURL.split('v=')[1]
-              return { ...freeLesson, videoId, id: freeLesson.lessonId, type: 'video' }
+              return { ...freeLesson, videoId, id: freeLesson.lessonId, type: SchoolItemType.VIDEO }
             })
-          } else if (sectionKey === 'quiz') {
+          } else if (sectionKey === SchoolItemType.QUIZ) {
             responseObj.homeScreenQuizzes = sectionObj[sectionKey].data?.filter(item => Number(item.questionCount) !== 0) || []
             responseObj.homeScreenQuizzes = responseObj.homeScreenQuizzes.map(quiz => {
-              return { ...quiz, id: quiz.quizId, type: 'quiz' }
+              return { ...quiz, id: quiz.quizId, type: SchoolItemType.QUIZ }
             })
           } else if (sectionKey === 'Banner') {
             responseObj.homeScreenBanners = sectionObj[sectionKey].data || []

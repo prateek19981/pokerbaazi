@@ -18,6 +18,11 @@ export const styles = StyleSheet.create({
     marginBottom: 8,
   } as ViewStyle,
 
+  ProgressBar: {
+    backgroundColor: colors.palette.yellowFFF,
+    borderRadius: 2
+  } as ViewStyle,
+
   ImageContainer: {
 
   } as ViewStyle,

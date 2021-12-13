@@ -171,24 +171,6 @@
     "noCareerStatisticsFoundMessage": "We have not recorded any of your statistics yet. Start playing cash games or tournaments and comeback later to view your statistics",
     "failedToSavePaymentDetails": "Unable to save payment details",
     "failedToBeTopUser": "You are not in top 50. Play more to get spot in this leaderboard.",
-    "referShareTitle": "Play Poker on PokerBaazi",
-    "referShareMessage": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__ at __LINK__. I'll see you at the felts!",
-    "referShareMessageWhatsApp": "On PokerBaazi, referring is caring. I am winning big prizes playing real money games with 2 million+ users on India’s biggest poker platform. You can win too! Start your poker journey smoothly in style with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get the app: __LINK__",
-    "referShareMessageMoreOption": "Referring is caring. I am winning big prizes playing real money games with 2 million+ players on PokerBaazi. You can too! Start your poker journey in style with my referral code __REFERRAL_CODE__ and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get it now: __LINK__",
-    "referShareMessageHindiWhatsApp": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। इंतज़ार किसका है? पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
-    "referShareMessageHindiMoreOption": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड : __REFERRAL_CODE__ इंस्टॉल लिंक:  __LINK__",
-    "referLinkTitle": "Play Poker on PokerBaazi",
-    "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
-    "branchShareReferFeature": "share",
-    "branchShareReferGenericChannel": "social-media",
-    "branchShareReferFacebookChannel": "facebook",
-    "branchShareReferFacebookMessengerChannel": "facebook-messenger",
-    "branchShareReferTwitterChannel": "twitter",
-    "branchShareReferWhatsappChannel": "whatsapp",
-    "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
-    "branchShareReferDesktopUrl": "https://www.pokerbaazi.com/promotions",
-    "whatsAppShareUrl": "whatsapp://send?text=",
-    "twitterShareUrl": "https://twitter.com/intent/tweet?",
     "belongToBannedState": "Resident of STATE_NAME are restricted to make deposits",
     "juspayError": "juspayError",
     "invalidExpiryYear": "Expiry year should be of 4 digits",
@@ -316,7 +298,46 @@
     "freeCashGameSeatTaken": "free_cash_game_seat_taken",
     "freeTournamentSeatTaken": "free_tournament_seat_taken",
     "rafScreenOpen": "raf_screen_open",
-    "registration": "registration"
+    "registration": "registration",
+    "drawerAvatarIconClicked": "DRAWER_AVATAR_ICON_CLICKED",
+    "chatTemplateIconClicked": "GAME_CHAT_TEMPLATE_ICON_CLICKED",
+    "chatTemplateMessageSent": "GAME_CHAT_TEMPLATE_MESSAGE_SENT",
+    "chatMessageSent": "GAME_CHAT_MESSAGE_SENT",
+    "activeTableBadgeClicked": "ACTIVE_TABLE_BADGE_CLICKED",
+    "cashStakeSelected": "CASH_STAKE_SELECTED",
+    "cashTableSelected": "CASH_TABLE_SELECTED",
+    "cashFilterApplied": "CASH_FILTER_APPLIED",
+    "tournamentSelected": "TOURNAMENT_SELECTED",
+    "tournamentFilterApplied": "TOURNAMENT_FILTER_APPLIED",
+    "tournamentRegister": "TOURNAMENT_REGISTER",
+    "tournamentUnregister": "TOURNAMENT_UNREGISTER",
+    "gameMenuClicked": "GAME_MENU_CLICKED",
+    "gameStatsClicked": "GAME_STATS_CLICKED",
+    "gameJoinSimilarClicked": "GAME_JOIN_SIMILAR_CLICKED",
+    "gameHandHistoryClicked": "GAME_HAND_HISTORY_CLICKED",
+    "gameChatClicked": "GAME_CHAT_CLICKED",
+    "gameTopupShortcutClicked": "GAME_TOPUP_SHORTCUT_CLICKED",
+    "gameLeaderboardShortcutClicked": "GAME_LEADERBOARD_SHORTCUT_CLICKED",
+    "gameMenuTopupClicked": "GAME_MENU_TOPUP_CLICKED",
+    "gameMenuLeaderboardClicked": "GAME_MENU_LEADERBOARD_CLICKED",
+    "gameMenuThemeClicked": "GAME_MENU_THEME_SETTINGS_CLICKED",
+    "gameMenuSettingsClicked": "GAME_MENU_SETTINGS_CLICKED",
+    "gameThemeApplied": "GAME_THEME_APPLIED",
+    "gameEmojiClicked": "GAME_EMOJI_CLICKED",
+    "gameThrowableClicked": "GAME_THROWABLE_CLICKED",
+    "cashierOffersManualInputClicked": "CASHIER_OFFERS_MANUAL_INPUT_CLICKED",
+    "cashierOffersManualInputApplied": "CASHIER_OFFERS_MANUAL_INPUT_APPLIED",
+    "marketingBannerClicked": "MARKETING_BANNER_CLICKED",
+    "cashGamesBannerClicked": "CASH_GAMES_BANNER_CLICKED",
+    "tournamentsBannerClicked": "TOURNAMENTS_BANNER_CLICKED",
+    "practiceGamesBannerClicked": "PRACTICE_GAMES_BANNER_CLICKED",
+    "sitGoBannerClicked": "SIT_AND_GO_BANNER_CLICKED",
+    "privateGamesBannerClicked": "PRIVATE_GAMES_BANNER_CLICKED",
+    "cashLeaderboardBannerClicked": "CASH_LEADERBOARD_BANNER_CLICKED",
+    "cashLeaderboardLicBannerClicked": "CASH_LEADERBOARD_LIC_BANNER_CLICKED",
+    "cashLeaderboardCashSmashBannerClicked": "CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED",
+    "tournamentLeaderboardBannerClicked": "TOURNAMENT_LEADERBOARD_BANNER_CLICKED",
+    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
@@ -378,6 +399,7 @@
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
     "noTicketsAvailableActionText": "VIEW OFFERS"
   },
+
   "tableTourneyMessages": {
     "normalBlindsUp": "Blinds Up",
     "finalLevelRebuysBlindsUp": "Blinds Up (Final level for rebuys)",
@@ -407,6 +429,7 @@
     "tourneyThemeDisabled": "Theme update is disabled for this table",
     "tourneyDealInfo": "Deal option is only available on the final table. You may opt in for a deal by clicking the 'Agree ICM Chop Deal'.\n\nICM (Independent Chip Model) is a mathematical model used to approximately calculate a player's overall equity in a tournament. This model uses stack sizes to determine how often a player will finish in each position.\n\nOnce all the players agree for ICM Chop Deal, tournament will go on a break for 30s where you will have an option to give a final confirmation for the deal"
   },
+
   "sitAndGo": {
     "sitAndGoStarting": "Sit & Go starting",
     "couldNotStartSitAndGo": "You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby.",
@@ -422,6 +445,7 @@
     "dealHigherRank": "This sit & go supports deal on the final table. Sit & Go will continue once a deal has been made successfully so that the players may play for a higher rank",
     "dealAwardedRank": "This sit & go supports deal on the final table. Sit & Go will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal"
   },
+
   "tourney": {
     "ticket": "Ticket",
     "announced": "Announced",
@@ -451,6 +475,7 @@
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
     "promoBalanceNotAllowed": "Cash Bonus buy-ins not allowed"
   },
+
   "pokerTable": {
     "backToLobby": "BACK TO LOBBY",
     "retry": "TRY AGAIN",
@@ -502,6 +527,7 @@
     "freeTrial": "*1 Month Free Trial",
     "colorTagPlayer": "You can color tag this player"
   },
+
   "privateTable": {
     "createdTableValidHours": "Private table created is valid for a period of 8 hours.",
     "createPrivateTable": "CREATE PRIVATE TABLE",
@@ -524,9 +550,11 @@
     "deletePrivateTable": "Are you sure you want to delete this table?",
     "deletePrivateTableTitle": "Delete Private Table"
   },
+
   "homeCashGame": {
     "thisIsPrivateTable": "This is a private table please try to open some other table."
   },
+
   "tdsCertificate": {
     "tdsTitle": "Showing TDS certificates for FY YEAR",
     "selectDifferentYear": "SELECT DIFFERENT YEAR",
@@ -538,109 +566,7 @@
     "downloadFailed": "TDS Certificate download failed",
     "loadFailed": "TDS Certificate loading failed"
   },
-  "apiErrorCodes": {
-    "422073": {
-      "message": "oh-oh. You've exceeded the maximum limit of attempts to upload your KYC document. We are eager to put a face on you too. Try again later."
-    },
-    "422074": {
-      "message": "oh-oh. Looks like there's no user by that name."
-    },
-    "422076": {
-      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
-    },
-    "422070": {
-      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
-    },
-    "422079": {
-      "message": "oh-oh. You've exceeded the maximum limit of attempts to verify bank details."
-    },
-    "422087": {
-      "message": "oh-oh. Looks like we are unable to find your domicile state."
-    },
-    "422100": {
-      "message": "Relax, You've already completed your KYC."
-    },
-    "422101": {
-      "message": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__"
-    },
-    "422117": {
-      "message": "Relax, You've already submitted your address proof for KYC approval."
-    },
-    "422118": {
-      "message": "Relax, You've already submitted your PAN for KYC approval."
-    },
-    "422119": {
-      "message": "oh-oh. Looks like the uploaded account number is already linked to another User. Try again with a different account or reach out to us at __SUPPORT_MAIL__"
-    },
-    "422120": {
-      "message": "Relax, You've already submitted your bank account details for KYC approval."
-    }
-  },
-  "apiErrorMessages": {
-    "Document verification failed": {
-      "message": "Half way there! "
-    },
-    "Partial match found": {
-      "message": "Document Verification incomplete."
-    },
-    "Wait for our response": {
-      "message": "Please wait for our team to get back to you!"
-    },
-    "The doc type field is required": {
-      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
-    },
-    "The selected doc type is invalid": {
-      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
-    },
-    "Belonging to banned state": {
-      "message": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point."
-    },
-    "Unprocessable: document found": {
-      "message": "oh-oh. Looks like you have uploaded an incorrect doc format. Try again with jpg,png,jpeg format."
-    },
-    "The doc no field is required": {
-      "message": "oh-oh. You have missed the mandatory field of doc number. (DOC FIELD REQUIRED)"
-    },
-    "The selected doc number is invalid": {
-      "message": "oh-oh. The selected doc number is invalid. Try again (INVALID DOC NUMBER)"
-    },
-    "Document number already exists": {
-      "message": "oh-oh. Looks like the uploaded document number already exist. Try again."
-    },
-    "The doc sub type field is required": {
-      "message": "oh-oh. You have missed the mandatory field of doc sub-type."
-    },
-    "The selected doc sub type is invalid": {
-      "message": "oh-oh. The selected doc sub-type is invalid. Try again."
-    },
-    "Front file docs not exists on bucket": {
-      "message": "oh-oh. Looks like you have missed out the front image of the uploaded document. Try again."
-    },
-    "Back file docs not exists on bucket": {
-      "message": "oh-oh. Looks like you have missed out the back image of the uploaded document. Try again."
-    },
-    "The back file name field is required": {
-      "message": "oh-oh. You have missed the mandatory field of back file name"
-    },
-    "The back file name format is invalid": {
-      "message": "oh-oh. You have missed the mandatory field of back file"
-    },
-    "The selected  back file name is invalid": {
-      "message": "oh-oh. The selected back file name is invalid. Try again"
-    },
-    "The front file name field is required": {
-      "message": "oh-oh. You have missed the mandatory field of front file name"
-    },
-    "The selected  front file name is invalid": {
-      "message": "oh-oh. The selected front file name is invalid. Try again."
-    },
-    "The bank_name field is required": {
-      "message": "oh-oh. You've missed the mandatory field of bank name."
-    },
-    "The selected bank_name is invalid": {
-      "message": "oh-oh. The selected bank name is invalid. Try again."
-    }
-  },
+
   "commonMessages": {
     "maximumTableOpened": "Maximum Tables Opened",
     "3TablesAllowed": "You are only allowed to open 3 tables at a time",
@@ -661,6 +587,7 @@
     "featureLocked": "Coming Soon",
     "installAppMessage": "We are glad you are interested in this feature. This feature will be coming soon in our future updates"
   },
+
   "auth": {
     "register": "Register",
     "mobileNo": "Mobile No.",
@@ -681,6 +608,7 @@
     "signUpAndEarnBonus": "Sign Up and Claim Your Bonus",
     "claimYourBonusOnRegistration": "Claim your bonus on registration"
   },
+
   "bonusModal": {
     "verifyPanTitle": "Verify __DOC__ to claim ",
     "bonus": " __BONUS__ & play",
@@ -691,6 +619,7 @@
     "note": "Note",
     "disclaimer": "We never share your personal details with any third party"
   },
+
   "cashier": {
     "title": "Cashier",
     "cashBalance": "Cash Balance",
@@ -718,21 +647,45 @@
     "ftd": "1st Deposit Bonus",
     "voucher": "Gift Card"
   },
+
   "pokerSchoolApi": {
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
     "postUserDataFailed": "Unable to submit your responses. Please try again or contact support",
     "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
   },
+
   "pokerSchoolEmptyMessage": {
     "noDataFound": "Unable to fetch details. Please try again",
     "noVideoAvailable": "Unable to play the video. Please reload."
   },
+
   "inviteAndEarn": {
     "inviteAndEarn": "Invite And Earn",
+    "referShareTitle": "Play Poker on PokerBaazi",
+    "referShareMessageWhatsApp": "I am winning big prizes playing real money games on India’s biggest poker platform. Now it’s your turn to start your poker journey with PokerBaazi’s ‘₹10 Mein 10 Lakhpati Har Din’ tournament!  Download the app with my referral code to get your FREE ticket to the tournament and become a lakhpati!\nNot only this, the more friends you refer, the more you earn and become a Referral Rockstar.\nCode: *__REFERRAL_CODE__*\nLink: __LINK__",
+    "referShareMessageMoreOption": "I am winning big prizes playing real money games on India’s biggest poker platform. Now it’s your turn to start your poker journey with PokerBaazi’s ‘₹10 Mein 10 Lakhpati Har Din’ tournament!  Download the app with my referral code to get your FREE ticket to the tournament and become a lakhpati!\nNot only this, the more friends you refer, the more you earn and become a Referral Rockstar.\nCode: __REFERRAL_CODE__\nLink: __LINK__",
+    "referShareMessageHindiWhatsApp": "भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर लाखों पोकर प्लेयर्स रियल मनी गेम खेलकर जीत रहे हैं रियल कैश। अपने पोकर का सफ़र शुरू करें पोकरबाज़ी के '₹10 में 10 लखपति हर दिन' टूर्नामेंट के साथ! मेरे रेफरल कोड के साथ एप डाउनलोड करें और अपनी फ़्री टिकट से खेलना शुरू करें। यही नहीं, आप जितने ज्यादा दोस्त रेफेर करेंगे, उतना कमाएंगे और बनेंगे 'रेफेरल रॉकस्टार'.\nकोड: *__REFERRAL_CODE__*\nइंस्टॉल लिंक:  __LINK__",
+    "referShareMessageHindiMoreOption": "भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर लाखों पोकर प्लेयर्स रियल मनी गेम खेलकर जीत रहे हैं रियल कैश। अपने पोकर का सफ़र शुरू करें पोकरबाज़ी के '₹10 में 10 लखपति हर दिन' टूर्नामेंट के साथ! मेरे रेफरल कोड के साथ एप डाउनलोड करें और अपनी फ़्री टिकट से खेलना शुरू करें। यही नहीं, आप जितने ज्यादा दोस्त रेफेर करेंगे, उतना कमाएंगे और बनेंगे 'रेफेरल रॉकस्टार'.\nकोड: __REFERRAL_CODE__\nइंस्टॉल लिंक:  __LINK__",
+    "referLinkTitle": "Play Poker on PokerBaazi",
+    "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
+    "branchShareReferFeature": "share",
+    "branchShareReferGenericChannel": "social-media",
+    "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
+    "branchShareReferDesktopUrl": "https://www.pokerbaazi.com/promotions",
+    "whatsAppShareUrl": "whatsapp://send?text=",
+    "twitterShareUrl": "https://twitter.com/intent/tweet?",
+
+    "please": "Please",
+    "contactCustomerSupport": "Contact Customer Support",
+    "callForQueries": "in case if any queries at -",
+    "emailUsAt": "__SUPPORT_MAIL__",
+    "notEligibleHeading": "You are not eligible for Invite and Earn",
+
     "transactions": {
       "screenId": "ReferralTransaction"
     },
+
     "referAndEarn":{
       "inviteNow": "Invite Now",
       "withdrawNow": "Withdraw Now",
@@ -740,6 +693,7 @@
       "bonusBreakupTitle": "Breakup of Bonus Earned",
       "bonusEarned": "Bonus Earned"
     },
+
     "inviteBanner":{
       "heading": "Refer. Reward. Repeat.",
       "subHeadingOne": "Invite your friends and",
@@ -748,10 +702,12 @@
       "moreOptionsButton": "More Options",
       "whatsappButton": "Whatsapp"
     },
+
     "earnMore": {
       "pokeFriendButton": "Poke Friend",
       "inviteButton": "Invite Now"
     },
+
     "friendsInvited":{
       "screenId": "ReferAndEarn",
       "totalCoinsEarned": "Total Coins Earned",
@@ -762,9 +718,11 @@
       "earning": "Earning",
       "expectedEarning": "Expected Earning"
     },
+
     "howItWorks": {
       "somethingWentWrong": "Something went wrong. Please try again later."
     },
+
     "banners":{
       "bonusEarnedTitle": "The More, The Merrier",
       "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
@@ -773,6 +731,7 @@
       "friendsInvitedSubHeading": "Invite more, unlock more!",
       "friendsInvited": "Friends Invited"
     },
+
     "hiw": {
       "title": "How does it work?",
       "sectionOneHeading": "Sign up Bonus",
@@ -782,13 +741,10 @@
       "sectionTwoDescription": "Earn 100 when your friends join PokerBaazi*",
       "gotIt": "Got it",
       "tellMeMore": "Tell Me More"
-    },
-    "please": "Please",
-    "contactCustomerSupport": "Contact Customer Support",
-    "callForQueries": "in case if any queries at -",
-    "emailUsAt": "__SUPPORT_MAIL__",
-    "notEligibleHeading": "You are not eligible for Invite and Earn"
+    }
+
   },
+
   "pokerSchoolStatic": {
     "questionAnalysis": "QUESTION ANALYSIS",
     "outOfTotalQuestions": "Out of __TotalQuestion__",
@@ -801,7 +757,7 @@
     "quiz": "Quiz",
     "allPracticeQuizzes": "All Practice Quizzes",
     "allFreeLessons": "All Individual Lessons",
-    "feed": "Feed",
+    "feed": "Feeds",
     "allCourses": "All Courses",
     "video": "Videos",
     "quizzes": "Quizzes",
@@ -823,9 +779,10 @@
     "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__",
     "texasHoldem": "Texas Hold'em",
     "readMore": "Read More",
-    "readLess": "Read Less"
-
+    "readLess": "Read Less",
+    "upcoming": "Upcoming"
   },
+
   "mediaPlayer": {
     "audio": "endBossAnthem"
   }

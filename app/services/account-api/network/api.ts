@@ -93,7 +93,7 @@ import { PostActivatePowerUps } from '../api-invokes/post-activate-powerups'
 import { GetPendingBonus } from '../api-invokes/get-pending-bonus'
 import { GetCashierData } from '../api-invokes/get-cashier-data'
 import { GetPokerSchoolQuiz } from '../api-invokes/get-poker-school-quiz'
-import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
+import { GetSchoolCoursesChaptersDetails } from '../api-invokes/get-school-courses-chapters-details'
 import { GetPokerSchoolUserProgress } from '../api-invokes/get-poker-school-user-progress'
 import { PostUserSchoolProgress } from '../api-invokes/post-user-school-progress'
 import { GetSchoolHomeScreen } from '../api-invokes/get-school-home-screen'
@@ -121,6 +121,7 @@ import { DeleteCard } from '../api-invokes/delete-card'
 import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table'
 import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
+import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
 
 /**
  * Manages all requests to the API.
@@ -804,7 +805,7 @@ export class Api {
   }
 
   /**
-   * Get quiz
+   * Get free quizzes
    */
   static async getPokerSchoolFreeQuizzes() {
     return new GetPokerSchoolFreeQuizzes().invoke()
@@ -825,7 +826,14 @@ export class Api {
   }
 
   /**
-   * Get quiz
+   * Get Courses Chapters Details
+   */
+  static async getSchoolCoursesChaptersDetails(params): Promise<Types.APIResult> {
+    return new GetSchoolCoursesChaptersDetails().invoke(params)
+  }
+
+  /**
+   * Get school progress
    */
   static async getPokerSchoolUserProgress() {
     return new GetPokerSchoolUserProgress().invoke()
@@ -839,7 +847,7 @@ export class Api {
   }
 
   /**
-   * Get School Home Data
+   * Get School Home screen sections
    */
   static async getSchoolHomeScreen() {
     return new GetSchoolHomeScreen().invoke()

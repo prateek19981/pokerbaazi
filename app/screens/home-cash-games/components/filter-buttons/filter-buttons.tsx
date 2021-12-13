@@ -7,6 +7,9 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
+import { trackCustomEvent } from '@utils'
+import { useStores } from '@models'
+import { translate } from '@translate'
 
 const filters = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -27,6 +30,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterDetails.numberOfFilters
 
   const navigation = useNavigation()
+  const store = useStores()
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current
@@ -55,6 +59,15 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     const gamePlo = filterValues[1]
 
     const newValue = !value
+
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.cashFilterApplied`),
+      {
+        filterName: key,
+        filterValue: !value,
+      },
+    )
 
     const animations = [Animated.timing(animatedButton, {
       duration: ANIMATION_DURATION,

@@ -1,20 +1,24 @@
-import React, { memo } from 'react'
-import { View } from 'react-native'
+import React, { memo, useState } from 'react'
+import { View, Text } from 'react-native'
 
 import { Device, FlatList } from '@utils'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { SwipeModal } from '../swipe-modal'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-bottom-list-modal.styles'
 import { PokerSchoolQuizCard } from '../poker-school-quiz-card/poker-school-quiz-card'
-import { PokerSchoolBottomListProps } from './poker-school-bottom-list-modal.props'
 import { PokerSchoolLessonCard } from '../poker-school-lesson-card'
+import { PokerSchoolCourseQuizCard } from '../poker-school-course-quiz-card'
+import { PokerSchoolCourseVideoCard } from '../poker-school-course-video-card'
+
+import { PokerSchoolBottomListProps } from './poker-school-bottom-list-modal.props'
+import { SchoolItemType } from '@constants'
 
 export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBottomListProps> = memo((props) => {
 
   const rootStore = useStores()
-  const { list, visible, onHideModal, nextScreen, style } = props
+  const { list, visible, onHideModal, nextScreen, style, courseName, currentSelectedCard } = props
 
   const onModalHide = () => {
     onHideModal()
@@ -26,7 +30,25 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
   }
 
   const renderItem = ({ item }) => {
-    if (item.type === 'quiz') {
+    if (item.courseContentType === 'courseQuiz') {
+      return <PokerSchoolCourseQuizCard
+        title={item.quizTitle}
+        question={item.questionCount}
+        containerStyle={item.id === currentSelectedCard && styles.CourseQuizTile}
+        quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
+        key={item.id}
+        onPress={() => navigationHandler(item.id, item.type)}
+      />
+    } else if (item.courseContentType === 'courseVideo') {
+      return <PokerSchoolCourseVideoCard
+        containerStyle={item.id === currentSelectedCard && styles.CourseLessonCard}
+        lessonTitle={item.title}
+        lessonNumber={item.lessonNumber}
+        duration={item.duration}
+        key={item.id}
+        onPress={() => navigationHandler(item.id, item.type)}
+      />
+    } else if (item.type === SchoolItemType.QUIZ) {
       return (
         <PokerSchoolQuizCard
           title={item.quizTitle}
@@ -34,10 +56,10 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
           containerStyle={styles.QuizTile}
           quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
           key={item.id}
-          onPress = {() => navigationHandler(item.id, item.type)}
+          onPress={() => navigationHandler(item.id, item.type)}
         />
       )
-    } else {
+    } else if (item.type === SchoolItemType.VIDEO) {
       return <PokerSchoolLessonCard
         containerStyle={styles.LessonCard}
         source={item.thumbnail}
@@ -47,6 +69,10 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         key={item.id}
         onPress={() => navigationHandler(item.id, item.type)}
       />
+    } else {
+      return <View style={styles.ChapterHeader}>
+        <Text style={styles.HeaderText}>{item.title} {item.chapterNumber}</Text>
+      </View>
     }
   }
 
@@ -67,15 +93,21 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       containerStyle={styles.Container}
       contentContainerStyle={{ height: Device.screenHeight - (Device.horizontalScale(211) + style.height + 10), ...styles.PlaylistModal }}
     >
-      <FlatList
-        keyExtractor={item => item.id}
-        data={list}
-        renderItem={renderItem}
-        contentContainerStyle={styles.ContentContainer}
-        ItemSeparatorComponent={listItemSeparator}
-        ListHeaderComponent={listItemSeparator}
-        ListFooterComponent={listItemSeparator}
-      />
+      <>
+        {courseName && <View style={styles.CourseHeader}>
+          <Text style={styles.CourseHeaderText}>{courseName}</Text>
+          <Icon name={'header-cross'} size={20} color={colors.palette.grey65} onPress={onModalHide} />
+        </View>}
+        <FlatList
+          keyExtractor={item => item.id}
+          data={list}
+          renderItem={renderItem}
+          contentContainerStyle={styles.ContentContainer}
+          ItemSeparatorComponent={listItemSeparator}
+          ListHeaderComponent={listItemSeparator}
+          ListFooterComponent={listItemSeparator}
+        />
+      </>
     </SwipeModal>
   )
 })
