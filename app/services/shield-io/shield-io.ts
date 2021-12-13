@@ -12,6 +12,23 @@ const ShieldModule = NativeModules.ShieldModule
 
 export const Shield = {
 
+  restrictAppAccess: async (deviceData) => {
+    try {
+      deviceData = JSON.parse(deviceData)
+      if (deviceData && deviceData?.device_intelligence) {
+        const deviceIntelligence = deviceData.device_intelligence
+        if (deviceIntelligence.app_tampering) return true
+        if (deviceIntelligence.is_jailbroken) return true
+        if (deviceIntelligence.running_clone_apps) return true
+        if (deviceIntelligence.device_score && deviceIntelligence.device_score <= 60) return true
+      }
+      return false
+    } catch (err) {
+      Sentry.log(`ShieldModule Error restrictAppAccess: ${err}`)
+      return false
+    }
+  },
+
   initShield: () => {
     try {
       if (Device.isAndroid) {
@@ -48,7 +65,7 @@ export const Shield = {
         ShieldModule.sendAttributes(screenName, data)
       }
     } catch (err) {
-      console.log('ShieldModule Error sendShieldAttributes', err)
+      // console.log('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
   },
@@ -75,7 +92,7 @@ export const Shield = {
       }
       return false
     } catch (err) {
-      console.log('ShieldModule Error addDeviceResultsListener', err)
+      // console.log('ShieldModule Error addDeviceResultsListener', err)
       Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
       return false
     }

@@ -8,6 +8,7 @@ import {
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   ScreenshotShareModal,
+  AppBlockModal,
   ThemeProvider,
   Toaster,
 } from '@components'
@@ -55,6 +56,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
+  const appBlockModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
@@ -68,15 +70,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const onShieldDeviceResults = async (eventName, data) => {
+  const onShieldDeviceResults = useRef(async (eventName, data) => {
     if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
-      console.log('data', data)
+      // console.log('data', JSON.stringify(data, 0, 2))
+      // if (await Shield.restrictAppAccess(data)) {
+      //   appBlockModalRef.current && appBlockModalRef.current.blockAppAccess()
+      // }
     } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
-      console.log('error', data)
+      // console.log('error', data)
     } else {
-      console.log('Shield incorrect eventName received', eventName, data)
+      // console.log('Shield incorrect eventName received', eventName, data)
     }
-  }
+  }).current
 
   const onScreenshot = useRef(() => {
     screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
@@ -350,6 +355,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               onRetryPress={performInitialChecks} />
             <LoginErrorModal ref={loginErrorModalRef} />
             <ScreenshotShareModal ref={screenshotShareModalRef} />
+            <AppBlockModal ref={appBlockModalRef} />
             <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
           </CustomSafeAreaAssets.SafeAreaProvider>
         </RootStoreProvider>
