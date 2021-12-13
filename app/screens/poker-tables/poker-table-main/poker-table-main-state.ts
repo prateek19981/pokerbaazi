@@ -127,7 +127,11 @@ const state: PokerTableState = {
 
   isChatBlocked: false,
 
-  isZoomGame: false
+  isZoomGame: false,
+
+  isJoinSimilarTableAllowed: false,
+
+  maxTablesPerUser: 0
 }
 
 const gameState: PokerTableState | ObjectType = { }

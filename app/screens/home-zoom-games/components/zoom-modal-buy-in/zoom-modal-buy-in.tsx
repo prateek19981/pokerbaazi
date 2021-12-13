@@ -103,7 +103,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      onModalHide(false)
+      onModalHide(true)
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -290,7 +290,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-    if(handleBuyIn){
+    if (handleBuyIn) {
       props.handleBuyInModal()
     }
   }

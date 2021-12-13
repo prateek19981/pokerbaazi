@@ -368,5 +368,9 @@ export interface PokerTableState {
 
   isChatBlocked: boolean,
 
-  isZoomGame: boolean
+  isZoomGame: boolean,
+
+  isJoinSimilarTableAllowed: boolean,
+
+  maxTablesPerUser: number
 }

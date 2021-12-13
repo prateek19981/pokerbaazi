@@ -43,24 +43,9 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
+      console.log('zoomTabledata')
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
-      // navigation.navigate('SwitchTabs', {
-      //   screen: 'PokerTableMain',
-      //   params: {
-      //     openTableIds: [
-      //       {
-      //         roomId: zoomTableData.tableName,
-      //         serverAddress: zoomTableData.serverAddress,
-      //         newGameEngine: true,
-      //         gameId: GameId[zoomGameItem.gameVarient],
-      //         id: zoomTableData.tableName.replaceAll(' ', '-'),
-      //         ...zoomLobbyData
-      //       },
-      //     ],
-      //     disableAnimation: true,
-      //   },
-      // })
       setTableLoading(false)
     }
   }, [zoomTableData])
@@ -79,7 +64,7 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
       }
     }, []),
   )
-
+  console.log(isTableLoading, 'asjhsja')
   const onRefresh = useRef(async () => {
     setRefreshing(true)
     fetch()

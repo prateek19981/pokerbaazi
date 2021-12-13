@@ -44,6 +44,7 @@ export const HomeZoomGamesListModel = types
           self.setBuyInModal(true)
           self.setZoomLobbyData(data)
         } else if (event === 'zoom-go-to-table') {
+          console.log('akjndadas')
           self.setZoomTableData(data)
         }
       }
