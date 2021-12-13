@@ -23,7 +23,7 @@ export class GetSchoolCourses implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       courses: []
     }
     if (typeof response !== 'string') {

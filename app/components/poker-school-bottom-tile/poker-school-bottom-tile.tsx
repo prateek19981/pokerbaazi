@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { View, Text, TouchableOpacity } from 'react-native'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
@@ -7,29 +7,31 @@ import { CustomImage } from '../custom-image'
 import { styles } from './poker-school-bottom-tile.styles'
 import { PokerSchoolBottomTileProps } from './poker-school-bottom-tile.props'
 import { translate } from '@translate'
+import { SchoolItemType } from '@constants'
 
-export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTileProps> = props => {
+export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTileProps> = memo(props => {
 
   const { onPress, item } = props
 
   return <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
-      <View style={styles.ContentContainer}>
-        {item.type === 'quiz' ? (<><View style={styles.BottomTileThumbnail}>
-          <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'contain'} />
+    <View style={[styles.ThumbnailContainer, item.type === SchoolItemType.QUIZ && styles.QuizThumbnailPL]}>
+      {item.type === SchoolItemType.QUIZ ? <View style={styles.Thumbnail}>
+        <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'contain'} />
+      </View> : <View style={[styles.Thumbnail, styles.VideoThumbnail]}>
+        <CustomImage source={{ uri: item.thumbnail }} style={styles.Image} resizeMode={'contain'}/>
+      </View>}
+    </View>
+    <View style={styles.LabelsContainer}>
+      <View style={styles.UpcomingContainer}><Text style={styles.UpcomingLabel}>{translate(`pokerSchoolStatic.upcoming`)}</Text></View>
+      <View style={styles.CenterContentContainer}>
+        <Text style={styles.ItemTitle} numberOfLines={1} ellipsizeMode={'tail'}>{item.quizTitle || item.title}</Text>
+        <View style={styles.ItemTypeArrowContainer}>
+          <View style={styles.ItemTypeContainer}>
+          <Text style={styles.ItemTypeLabel}>{item.type}</Text>
         </View>
-          <View style={styles.BottomTileTextContainer}>
-            <Text style={styles.BottomTileTitle} numberOfLines={2} ellipsizeMode={'tail'}>
-              {translate(`pokerSchoolStatic.next`)}: {item.quizTitle}</Text>
-          </View></>) : (<><View style={[styles.BottomTileThumbnail, { backgroundColor: colors.palette.black }]}>
-            <CustomImage source={{ uri: item.thumbnail }} style={styles.Image} resizeMode={'contain'}/>
-          </View>
-        <View style={styles.BottomTileTextContainer}>
-          <Text numberOfLines={2} style={styles.BottomTileTitle}>
-            {translate(`pokerSchoolStatic.next`)}: {item.title}
-          </Text>
-        </View></>
-        )}
+        <Icon name={'table-arrow-down'} style={styles.ArrowIcon} color={colors.palette.grey41} size={12}/></View>
       </View>
-      <Icon name={'table-arrow-down'} style={styles.ArrowIcon} />
-    </TouchableOpacity>
-}
+      {item.chapterTitle ? <Text style={styles.ChapterTitle}>{item.chapterTitle}</Text> : null}
+    </View>
+  </TouchableOpacity>
+})

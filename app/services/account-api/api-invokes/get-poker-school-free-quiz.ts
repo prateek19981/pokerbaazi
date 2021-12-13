@@ -3,6 +3,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
+import { SchoolItemType } from '@constants'
 
 export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
   /**
@@ -19,12 +20,12 @@ export class GetPokerSchoolFreeQuizzes implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       quizzes: []
     }
     if (typeof response !== 'string') {
       responseObj.quizzes = response.data.map(quiz => {
-        return { ...quiz, id: quiz.quizId, type: 'quiz' }
+        return { ...quiz, id: quiz.quizId, type: SchoolItemType.QUIZ }
       })
     }
     return responseObj

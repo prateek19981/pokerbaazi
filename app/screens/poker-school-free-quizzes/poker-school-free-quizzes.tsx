@@ -10,6 +10,7 @@ import { translate } from '@translate'
 import { images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
+import { SchoolQuizFinalStatus } from '@constants'
 
 const screenId = 'PokerSchoolFreeQuizzes'
 
@@ -44,7 +45,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })

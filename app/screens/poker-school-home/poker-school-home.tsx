@@ -3,7 +3,7 @@ import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, Vi
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { config } from '@config'
-import PokerSchoolIcon from './assets/poker-school-logo.svg'
+
 import {
   GenericErrorLottie,
   HeaderSection,
@@ -27,7 +27,7 @@ import { translate } from '@translate'
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
 import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
-import { DialogStatus } from '@constants'
+import { DialogStatus, SchoolItemType, SchoolQuizFinalStatus } from '@constants'
 
 export interface SchoolHomeProps {}
 
@@ -59,7 +59,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   useEffect(() => {
     (async () => {
       setIsLoading(true)
-      await store.PokerSchoolStore.fetchUserProgress(screenId)
+      await store.PokerSchoolStore.fetchUserProgress()
       await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
       setIsLoading(false)
     })()
@@ -74,7 +74,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.fetchUserProgress(screenId)
+    await store.PokerSchoolStore.fetchUserProgress()
     await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
     setRefreshing(false)
   }
@@ -86,7 +86,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -266,7 +266,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     switch (item) {
       case 'livestream':
         return <LiveStream setShowModal={setModalStatus} />
-      case 'quiz':
+      case SchoolItemType.QUIZ:
         return <QuizHome />
       case 'courses':
         return <CourseHome />

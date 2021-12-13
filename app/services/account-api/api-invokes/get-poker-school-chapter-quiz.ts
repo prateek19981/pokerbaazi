@@ -21,7 +21,7 @@ export class GetPokerSchoolChapterQuiz implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       quiz: [],
       quizId: '',
       totalQuestions: 0

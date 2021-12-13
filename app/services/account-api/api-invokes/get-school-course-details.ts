@@ -4,6 +4,7 @@ import { APIResult, BaseApiHandler } from '../network/api-types'
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
 import { getQueryString } from '@utils'
+import { SchoolItemType } from '@constants'
 
 export class GetSchoolCourseDetails implements BaseApiHandler {
   /**
@@ -26,11 +27,27 @@ export class GetSchoolCourseDetails implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
-      course: []
+    const responseObj: any = {
+      courseDetails: {},
+      courseChapterDetails: []
     }
-    if (typeof response !== 'string') {
-      responseObj.course = response.data[0] || []
+    if (typeof response !== 'string' && response.data[0]) {
+      const { chapterData, name = '', description = '', ...restCourse } = response.data[0]
+      responseObj.courseDetails = { name: name.trim(), description: description.trim(), ...restCourse }
+      chapterData.forEach((chapter, index) => {
+        const { videoAndQuiz, title = '', description = '', chapterId } = chapter
+        responseObj.courseChapterDetails.push({ title: title.trim(), description: description.trim(), chapterNumber: index + 1, id: chapterId })
+        let lessonNumber = 0
+        videoAndQuiz.forEach(chapterItem => {
+          if (chapterItem.type === SchoolItemType.VIDEO) {
+            lessonNumber = lessonNumber + 1
+            const videoId = chapterItem.url.split('v=')[1]
+            responseObj.courseChapterDetails.push({ ...chapterItem, videoId, courseContentType: 'courseVideo', lessonNumber, thumbnail: chapterItem.videoThumbnail, chapterTitle: title.trim() })
+          } else {
+            responseObj.courseChapterDetails.push({ ...chapterItem, courseContentType: 'courseQuiz', id: chapterItem.quizId, chapterTitle: title.trim() })
+          }
+        })
+      })
     }
     return responseObj
   }

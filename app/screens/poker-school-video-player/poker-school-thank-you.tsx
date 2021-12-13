@@ -17,6 +17,7 @@ import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
+import { SchoolItemType, SchoolQuizFinalStatus } from '@constants'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -63,7 +64,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = { goBackRoute, quizId }
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -119,7 +120,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
           <>
             <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
             <View style={styles.NextItemContainer}>
-              {nextItem?.type === 'video' ? (
+              {nextItem?.type === SchoolItemType.VIDEO ? (
                 <PokerSchoolLessonCard
                   lessonTitle={nextItem.description}
                   lessonNumber={nextItem.title}
@@ -128,7 +129,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
                   videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
                   onPress={() => videoNavigationHandler(nextItem.id)}
                 />
-              ) : nextItem?.type === 'quiz' ? (
+              ) : nextItem?.type === SchoolItemType.QUIZ ? (
                 <PokerSchoolQuizCard
                   title={nextItem.quizTitle}
                   containerStyle={styles.QuizTile}
