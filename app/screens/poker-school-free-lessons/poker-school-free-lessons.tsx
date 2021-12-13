@@ -1,6 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { FlatList, RefreshControl, View } from 'react-native'
-
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,16 +7,18 @@ import {
   CustomSafeAreaView,
   LoadProgress,
   ScreenHeader,
-  FilterButtonsMultiple,
   PokerSchoolLessonCard,
   GenericErrorLottie,
+  SwipeModal,
+  CheckBox,
 } from '@components'
 import { Device, images } from '@utils'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-free-lessons.style'
 import { translate } from '@translate'
+import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolFreeLessonsProps {}
 
@@ -28,6 +29,10 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const navigation = useNavigation()
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const [appliedFilter, setAppliedFilter] = useState({})
+  const [isType, setIsType] = useState('')
+  const [isSelected, setIsSelection] = useState({})
 
   const { freeLessonsFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
 
@@ -42,26 +47,16 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
 
   const onRefresh = async () => {
     setRefreshing(true)
+    setAppliedFilter({})
+    setIsSelection({})
     await store.PokerSchoolStore.Courses.fetchFreeLessons(screenId, [])
     setRefreshing(false)
-  }
-
-  const getDataFilter = (selectedFilter) => {
-    store.PokerSchoolStore.Courses.getFilteredFreeLessons(selectedFilter)
   }
 
   const lessonNavigationHandler = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList, 'chapter')
     navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolFreeLessons', id: lessonId })
   }
-
-  const listEmptyComponent = () => (
-      <GenericErrorLottie
-        detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-        lottieSource={images['image_no_results']}
-        isLottie={false}
-        isImage={true}
-      />)
 
   const renderItem = ({ item }) => {
     const audienceGameType = `${item.audience} ${'|'} ${item.gameType.toLowerCase() === 'holdem' ? translate(`pokerSchoolStatic.texasHoldem`) : item.gameType}`
@@ -76,6 +71,37 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     )
   }
 
+  const onSelection = (index, data) => {
+    setIsSelection({ ...isSelected, ...index })
+  }
+
+  const onRemoveFilter = (type) => {
+    const tempAppliedFilter = appliedFilter
+    delete tempAppliedFilter[type]
+    const tempIsSelected = isSelected
+    delete tempIsSelected[type]
+    setAppliedFilter({ ...tempAppliedFilter })
+    setIsSelection({ ...tempIsSelected })
+  }
+
+  const renderData = () => Object.keys(appliedFilter).length === 0
+    ? freeLessons
+    : freeLessons.filter((item) => {
+      for (const key in appliedFilter) {
+        if (item[key] === undefined || item[key] !== appliedFilter[key])
+          return false
+      }
+      return true
+    })
+
+  const listEmptyComponent = () => (
+      <GenericErrorLottie
+        detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+        lottieSource={images['image_no_results']}
+        isLottie={false}
+        isImage={true}
+      />)
+
   return (
       <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -86,17 +112,62 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           barStyle={'dark-content'}
         />
         {freeLessonsFilters.length > 0 &&
-        <FilterButtonsMultiple filters={freeLessonsFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing}/>}
-        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+        <FilterButtons filters={[filteredFreeLessonsData.gameType, filteredFreeLessonsData.audience]}
+          filterDetails={appliedFilter}
+          filterAudience={appliedFilter['audience']}
+          filterGame={appliedFilter['gameType']}
+          filterLanguage={appliedFilter['language']}
+          removeFilter={onRemoveFilter}
+          onPress={(title) => {
+            setIsVisible(true)
+            setIsType(title)
+          }} />}
+        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
           : <FlatList
             keyExtractor={(item, index) => String(index)}
-            data={filteredFreeLessonsData}
+            data={renderData()}
             renderItem={renderItem}
             contentContainerStyle={styles.ScrollContainer}
             showsHorizontalScrollIndicator={false}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             ListEmptyComponent={listEmptyComponent}
           />}
+        <SwipeModal
+          isVisible={isVisible}
+          onBackdropPress={() => setIsVisible(false)}
+          slideDirection={'bottom'}
+          onModalHide={() => setIsVisible(false)}
+          animationOffset={-500}
+          showHeader={false}
+          containerStyle={styles.FilterModalContainer}
+          modalStyle={styles.FilterModalStyle}
+        >
+          <View style={styles.Container}>
+            <View style={styles.FilterHeaderContainer}>
+              <Text style={styles.FilterModalHeader}>Select {isType}</Text>
+              <Text style={styles.FilterDoneText}
+                onPress={() => {
+                  setIsVisible(false)
+                  setAppliedFilter({ ...isSelected })
+                }}
+              >Done</Text>
+            </View>
+            {[...new Map(freeLessons.map(item =>
+              [item[isType], item])).values()].map((item, index) => {
+              return <CheckBox key={index}
+                  checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
+                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
+                  selection={isSelected[isType] === item[isType]}
+                  checked={isSelected[isType] === item[isType]}
+                  title={item[isType]}
+                  onPress={() => onSelection({ [isType]: item[isType] }, item)}
+                  iconRight={true}
+                  containerStyle={styles.FilterModalOptionContainer}
+                  wrapperStyle={styles.FilterModalWrapper}
+                />
+            },)}
+          </View>
+        </SwipeModal>
       </CustomSafeAreaView>
   )
 },

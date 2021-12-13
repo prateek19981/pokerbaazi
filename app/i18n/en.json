@@ -757,7 +757,7 @@
     "quiz": "Quiz",
     "allPracticeQuizzes": "All Practice Quizzes",
     "allFreeLessons": "All Individual Lessons",
-    "feed": "Feed",
+    "feed": "Feeds",
     "allCourses": "All Courses",
     "video": "Videos",
     "quizzes": "Quizzes",
@@ -779,8 +779,8 @@
     "thisReminderHasAlreadyBeenSetFor": "This reminder has already been set for __Time__",
     "texasHoldem": "Texas Hold'em",
     "readMore": "Read More",
-    "readLess": "Read Less"
-
+    "readLess": "Read Less",
+    "upcoming": "Upcoming"
   },
 
   "mediaPlayer": {

@@ -2,13 +2,16 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import uniqBy from 'lodash/uniqBy'
-import { ChapterDetailsTabs } from '../../constants/school.constants'
+import { ChapterDetailsTabs, SchoolItemType, SchoolQuizFinalStatus } from '../../constants/school.constants'
 
 const initialState = {
   courses: [],
   freeLessons: [],
   chapterDetails: {},
   chapterTabs: [],
+  courseDetails: {},
+  courseChapterDetails: [],
+  currentCourseId: '',
   individualCourseDetail: {
     courseId: '',
     name: '',
@@ -36,7 +39,6 @@ const initialState = {
   videoStatus: {},
   isVideoCompleted: false,
   totalRecords: 0,
-  isUserDetailLoading: true,
   ratings: {
     individualRating: 0,
     globalRating: 0,
@@ -54,6 +56,9 @@ export const PokerSchoolCoursesModel = types
     freeLessons: [],
     chapterDetails: {},
     chapterTabs: [],
+    courseDetails: {},
+    courseChapterDetails: [],
+    currentCourseId: '',
     individualCourseDetail: {
       courseId: '',
       name: '',
@@ -81,7 +86,6 @@ export const PokerSchoolCoursesModel = types
     videoStatus: {},
     isVideoCompleted: false,
     totalRecords: 0,
-    isUserDetailLoading: true,
     ratings: {
       individualRating: 0,
       globalRating: 0,
@@ -161,7 +165,7 @@ export const PokerSchoolCoursesModel = types
   }))
   .actions(self => ({
     getVideoStatus: (videoId) => {
-      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === 'completed')
+      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === SchoolQuizFinalStatus.COMPLETED)
     },
 
     fetchCoursesList: flow(function* () {
@@ -175,16 +179,33 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-    fetchCoursesDetails: flow(function* (screenId: string, courseId: string) {
+    updateCurrentCourseId: (courseId:string) => {
+      self.currentCourseId = courseId
+    },
+
+    fetchCourseDetails: flow(function* (screenId: string, courseId: string) {
       const params = [
         { key: 'courseId', value: courseId },
       ]
       try {
         const { msg } = yield Api.getSchoolCourseDetails(params)
+        self.courseChapterDetails = msg.courseChapterDetails
+        self.courseDetails = msg.courseDetails
+        self.activeList = msg.courseChapterDetails
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
+      }
+    }),
+
+    fetchCoursesChaptersDetails: flow(function* (screenId: string, courseId: string) {
+      const params = [
+        { key: 'courseId', value: courseId },
+      ]
+      try {
+        const { msg } = yield Api.getSchoolCoursesChaptersDetails(params)
         self.individualCourseDetail = msg.course
       } catch (error) {
-        self.isUserDetailLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesChaptersDetailsFailed', sentryLogText: 'getSchoolCoursesChaptersDetails' })
       }
     }),
 
@@ -253,7 +274,7 @@ export const PokerSchoolCoursesModel = types
         ]
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
-        self.activeList = msg.chapterDetails.videoAndQuiz
+        // self.activeList = msg.chapterDetails.videoAndQuiz
         self.quizType = 'chapter'
         return msg.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
@@ -273,7 +294,7 @@ export const PokerSchoolCoursesModel = types
         self.isVideoCompleted = true
         yield Api.postUserSchoolProgress(payload)
         self.videoStatus[payload.componentId] = {
-          status: 'completed'
+          status: SchoolQuizFinalStatus.COMPLETED
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
@@ -291,12 +312,14 @@ export const PokerSchoolCoursesModel = types
 
     getNextItemFromActiveList(currentItemId) {
       const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)
-      self.nextItem = (currentItemIndex + 1 < self.activeList.length) ? self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
+      self.nextItem = (currentItemIndex + 1 < self.activeList.length)
+        ? self.activeList[currentItemIndex + 1].chapterNumber
+          ? self.activeList[currentItemIndex + 2] : self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
     },
 
     getCurrentItemFromActiveList(currentItemId) {
       const currentItem = self.activeList.find(item => item.id === currentItemId)
-      if (currentItem.type === 'video') {
+      if (currentItem.type === SchoolItemType.VIDEO) {
         self.currentItem = currentItem
       }
       return currentItem
@@ -338,6 +361,8 @@ export const PokerSchoolCoursesModel = types
     resetChapterDetails: () => {
       self.chapterDetails = {}
       self.chapterTabs = []
+      self.courseChapterDetails = []
+      self.courseDetails = {}
     },
 
     resetCourseFilters: () => {

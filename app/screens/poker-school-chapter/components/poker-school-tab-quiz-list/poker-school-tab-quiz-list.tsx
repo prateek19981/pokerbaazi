@@ -9,6 +9,7 @@ import { translate } from '@translate'
 import { images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-tab-quiz-list.style'
+import { SchoolQuizFinalStatus } from '@constants'
 
 export interface PokerSchoolTabQuizListProps {}
 
@@ -22,7 +23,7 @@ export const PokerSchoolTabQuizList: React.FunctionComponent<PokerSchoolTabQuizL
 
   const quizNavigationHandler = (quizId) => {
     const routeParams = { goBackRoute: 'PokerSchoolChapter', quizId }
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)

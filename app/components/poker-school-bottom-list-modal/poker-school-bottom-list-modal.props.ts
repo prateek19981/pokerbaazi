@@ -5,4 +5,6 @@ export interface PokerSchoolBottomListProps {
   onHideModal: () => void
   nextScreen: (item, itemType) => void
   style?: any
+  courseName: string
+  currentSelectedCard: string
 }

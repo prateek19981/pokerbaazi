@@ -4,6 +4,7 @@ import { APIResult, BaseApiHandler } from '../network/api-types'
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
 import { getQueryString } from '@utils'
+import { SchoolItemType } from '@constants'
 
 export class GetSchoolChapterDetails implements BaseApiHandler {
   /**
@@ -26,7 +27,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       chapterDetails: {},
       videos: [],
       quizzes: []
@@ -44,7 +45,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
       } = response.data[0]
 
       const transformedVideoAndQuiz = response.data[0].videoAndQuiz.map(videoQuiz => {
-        if (videoQuiz.type === 'video') {
+        if (videoQuiz.type === SchoolItemType.VIDEO) {
           const videoId = videoQuiz.url.split('v=')[1]
           return { ...videoQuiz, videoId }
         }
@@ -61,7 +62,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
         videoAndQuiz: transformedVideoAndQuiz
       }
       transformedVideoAndQuiz.filter(item => item?.questionCount !== 0).forEach(videoQuiz => {
-        if (videoQuiz.type === 'video') {
+        if (videoQuiz.type === SchoolItemType.VIDEO) {
           responseObj.videos.push(videoQuiz)
         } else {
           responseObj.quizzes.push(videoQuiz)

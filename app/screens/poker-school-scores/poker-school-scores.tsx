@@ -13,7 +13,7 @@ import {
 } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
-import { AnswerType } from '@constants'
+import { AnswerType, SchoolItemType, SchoolQuizFinalStatus } from '@constants'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -45,11 +45,11 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const currentItemIdRef = useRef({ currentItem: currentItemId }).current
 
   const { homeScreenBanners } = store.PokerSchoolStore.Home
-  const { activeList, nextItem, quizType } = store.PokerSchoolStore.Courses
+  const { activeList, nextItem, quizType, courseDetails } = store.PokerSchoolStore.Courses
   const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
 
   const fetchData = async (quizId) => {
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
     }
@@ -113,16 +113,16 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   }
 
   const nextButtonHandler = async (currentItemId, itemType) => {
-    if (itemType === 'video') {
+    if (itemType === SchoolItemType.VIDEO) {
       navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute, id: currentItemId })
       return
     }
     if (currentItemIdRef.currentItem === currentItemId) return
-    if (userQuizzesResponses[currentItemId]?.status === 'completed') {
+    if (userQuizzesResponses[currentItemId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       currentItemIdRef.currentItem = currentItemId
       await fetchNextButtonData(currentItemId)
     }
-    if (userQuizzesResponses[currentItemId]?.status !== 'completed') {
+    if (userQuizzesResponses[currentItemId]?.status !== SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId })
     }
   }
@@ -187,7 +187,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
           onPress={viewSolutionsHandler}
-          disabled={userQuizzesResponses[currentItemIdRef.currentItem]?.status !== 'completed'}
+          disabled={userQuizzesResponses[currentItemIdRef.currentItem]?.status !== SchoolQuizFinalStatus.COMPLETED}
         />
       </View>
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler} /> : null} */}
@@ -198,6 +198,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       visible={isVisible}
       onHideModal={onHideModalHandler}
       nextScreen={nextButtonHandler}
+      courseName={courseDetails.name}
+      currentSelectedCard={currentItemIdRef.currentItem}
     />
     <PokerSchoolBottomTile
       item={nextItem}
