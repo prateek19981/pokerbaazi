@@ -28,7 +28,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
@@ -67,6 +67,16 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
+
+  const onShieldDeviceResults = async (eventName, data) => {
+    if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
+      console.log('data', data)
+    } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
+      console.log('error', data)
+    } else {
+      console.log('Shield incorrect eventName received', eventName, data)
+    }
+  }
 
   const onScreenshot = useRef(() => {
     screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
@@ -213,6 +223,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           } else {
             // Initial checks complete
             Shield.initShield()
+            Shield.addDeviceResultsListener(onShieldDeviceResults)
             await startApp()
           }
         }

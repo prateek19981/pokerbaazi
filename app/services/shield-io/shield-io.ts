@@ -1,7 +1,13 @@
-import { NativeModules } from 'react-native'
+import { NativeEventEmitter, NativeModules } from 'react-native'
 import { config } from '@config'
 import { Device } from '../../utils/device'
 import { Sentry } from '../sentry'
+
+export enum ShieldEventsName {
+  ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',
+  ShieldDeviceResultFailure = 'ShieldDeviceResultsFailure'
+}
+
 const ShieldModule = NativeModules.ShieldModule
 
 export const Shield = {
@@ -42,8 +48,30 @@ export const Shield = {
         ShieldModule.sendAttributes(screenName, data)
       }
     } catch (err) {
-      // console.log('ShieldModule Error sendShieldAttributes', err)
+      console.log('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
+  },
+
+  addDeviceResultsListener: async (listener) => {
+    if (Device.isAndroid) {
+      const shieldEvents = new NativeEventEmitter(ShieldModule)
+      shieldEvents.addListener(
+        ShieldEventsName.ShieldDeviceResultSuccess,
+        (data) => {
+          // console.log('data', data)
+          listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
+        }
+      )
+      shieldEvents.addListener(
+        ShieldEventsName.ShieldDeviceResultFailure,
+        (error) => {
+          // console.log('error', error)
+          listener(ShieldEventsName.ShieldDeviceResultFailure, error)
+        }
+      )
+      return shieldEvents
+    }
+    return false
   }
 }
