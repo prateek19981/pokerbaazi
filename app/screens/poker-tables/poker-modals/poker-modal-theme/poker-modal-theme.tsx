@@ -3,10 +3,10 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
 
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { images } from '@utils'
+import { images, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
 
 const tabPreviews = {
@@ -35,7 +35,7 @@ const tabItems = [
 
 const themeTabItems = [
   { key: 'classic', name: 'Classic', isActive: false },
-  { key: 'modern', name: 'Vegas', isActive: false },
+  { key: 'modern', name: 'Christmas', isActive: false },
   { key: 'futuristic', name: 'Arena', isActive: false },
   { key: 'retro', name: 'Modern', isActive: false },
   { key: 'theme5', name: 'Space', isActive: false },
@@ -167,6 +167,15 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }
 
   const applyTheme = () => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameThemeApplied`),
+      {
+        tableThemeName: themeItemsList[selectedThemeIndex.current].name,
+        cardFrontThemeName: cardsItemsList[selectedCardIndex.current].name,
+        cardBackThemeName: cardBackItemsList[selectedCardBackIndex.current].name
+      },
+    )
     store.PokerTables.setThemeSettings(
       themeItemsList[selectedThemeIndex.current].key,
       cardsItemsList[selectedCardIndex.current].key,

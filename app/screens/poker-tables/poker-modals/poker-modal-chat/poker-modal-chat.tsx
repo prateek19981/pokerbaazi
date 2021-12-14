@@ -387,7 +387,11 @@ const PokerModalChatComponent = memo(
       actionModalRef.current = true
       actionSheetRef?.current && actionSheetRef.current.show()
       Keyboard.dismiss()
-      trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), `CLICKED_TEMPLATE_CHAT_MESSAGE_ICON`)
+      trackCustomEvent(
+        authDetails,
+        translate(`trackingEventNames.chatTemplateIconClicked`),
+        { }
+      )
     }
 
     const closeOptionSheet = () => {
@@ -484,7 +488,13 @@ const PokerModalChatComponent = memo(
           replyToMessage: replyInfo.current.replyMessage,
         }),
       }
-
+      trackCustomEvent(
+        authDetails,
+        translate(`trackingEventNames.chatMessageSent`),
+        {
+          "chatMessage": `${inputText.current}`
+        }
+      )
       await onSendPress(data)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
@@ -529,7 +539,13 @@ const PokerModalChatComponent = memo(
       onSendPress(data).then()
       closeActionSheet()
       replyInfo.current = null
-      trackCustomEvent(authDetails, translate(`trackingEventNames.templateChatMsg`), `TEMPLATE_MESSAGE - ${item}`)
+      trackCustomEvent(
+        authDetails,
+        translate(`trackingEventNames.chatTemplateMessageSent`),
+        {
+          "chatMessage": `${item}`
+        }
+      )
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {

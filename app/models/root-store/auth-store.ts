@@ -436,7 +436,6 @@ const authSessionActions = (self) => ({
       // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
       return yield user.getIdToken()
     } catch (error) {
-      console.log('getFirebaseIdToken fail: ', error)
       Sentry.log(`get firebase idToken failed :${error}`)
       if (error?.code === 'auth/user-token-expired') {
         // Token expired/invalidated from backend, showing custom message

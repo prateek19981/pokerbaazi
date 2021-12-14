@@ -20,6 +20,7 @@ import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import { Device, images } from '@utils'
+import { SchoolItemType, SchoolQuizFinalStatus } from '@constants'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -37,7 +38,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const navigation = useNavigation()
   const rootStore = useStores()
 
-  const { videoStatus, currentItem, nextItem, activeList } = rootStore.PokerSchoolStore.Courses
+  const { videoStatus, currentItem, nextItem, activeList, courseDetails } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const { id: currentItemId } = props.route?.params || {}
@@ -101,16 +102,16 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const onChangeStateCustom = useCallback(async (state) => {
     if (state === 'ended') {
-      if (videoStatus[currentItemIdRef.currentItemId]?.status !== 'completed') {
+      if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizFinalStatus.COMPLETED) {
         const payload = {
           'componentId': currentItemIdRef.currentItemId,
-          'componentType': 'video',
+          'componentType': SchoolItemType.VIDEO,
           'progressData': {
-            'status': 'completed',
+            'status': SchoolQuizFinalStatus.COMPLETED,
           },
         }
         await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
-        await rootStore.PokerSchoolStore.fetchUserProgress(screenId)
+        await rootStore.PokerSchoolStore.fetchUserProgress()
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
     }
@@ -125,7 +126,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       goBackRoute,
       quizId,
     }
-    if (userQuizzesResponses[quizId]?.status === 'completed') {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -133,13 +134,13 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [userQuizzesResponses])
 
   const bottomListNavigationHandler = useCallback((currentItemId, itemType) => {
-    if (itemType === 'quiz') {
+    if (itemType === SchoolItemType.QUIZ) {
       quizNavigationHandler(currentItemId)
     } else {
       currentItemIdRef.currentItemId = currentItemId
       fetchData(currentItemIdRef.currentItemId)
     }
-  }, [])
+  }, [userQuizzesResponses])
 
   useEffect(() => {
     return () => rootStore.PokerSchoolStore.Courses.resetCurrentItem()
@@ -204,7 +205,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 </Text>
                 )
               : null}
-            {nextItem.type === 'quiz'
+            {nextItem.type === SchoolItemType.QUIZ
               ? <>
                 <Text style={styles.PostVideoHeader}>
                   {translate('pokerSchoolStatic.postVideoQuiz')}
@@ -232,6 +233,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         visible={isVisible}
         onHideModal={onHideModalHandler}
         nextScreen={bottomListNavigationHandler}
+        courseName={courseDetails.name}
+        currentSelectedCard={currentItemIdRef.currentItemId}
       />
     </CustomSafeAreaView>
   )

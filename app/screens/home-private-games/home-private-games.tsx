@@ -291,7 +291,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         }}
       />
       <View style={styles.MarginHelper} />
-      <TinyCarousel tournamentBanners={privateTablesListBanners} />
+      <TinyCarousel tournamentBanners={privateTablesListBanners} from={translate(`trackingEventNames.privateGamesBannerClicked`)} />
       <View style={styles.ActionButtonWrapper} >
         <TouchableOpacity onPress={handleNavigateToCreateTableModal} activeOpacity={0.5} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>

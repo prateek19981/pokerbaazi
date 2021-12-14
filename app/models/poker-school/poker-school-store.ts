@@ -45,7 +45,7 @@ const schoolRootStoreActions = (self) => ({
     })
   },
 
-  fetchUserProgress: flow(function* (screenId: string) {
+  fetchUserProgress: flow(function* () {
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg

@@ -51,7 +51,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
       userId: store.AuthStore.userId,
       username: store.AuthStore.userNickname,
     })
-    trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), 'CLICKED_DRAWER_AVATAR_ICON')
+    trackCustomEvent(
+      authDetails,
+      translate(`trackingEventNames.drawerAvatarIconClicked`),
+      { },
+    )
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {

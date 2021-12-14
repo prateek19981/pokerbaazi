@@ -4,13 +4,13 @@ import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
 import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
-import { Device, AppHaptics, images } from '@utils'
+import { Device, AppHaptics, images, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { GAME_LIST_TYPE } from '@constants'
 
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-menu.styles'
 
 interface PokerModalMenuComponentProps {
@@ -138,6 +138,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       cardEnabled: true,
       cardBackEnabled: true
     }
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuThemeClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (themeRef?.current) {
         themeRef.current.show(themeConfig)
@@ -179,6 +193,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTableSettingsPress = () => {
     hide()
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuSettingsClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (settingsRef?.current) {
         settingsRef.current.show()
@@ -189,6 +217,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTopUpPress = () => {
     hide()
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuTopupClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (topUpRef?.current) {
         topUpRef.current.show(gameState)
@@ -240,6 +282,20 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onLeaderboardPress = () => {
     hide()
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.gameMenuLeaderboardClicked`),
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     navigation.navigate('Leaderboards', {
       screen: 'Cash',
       goBackRouteParams: { openTableIds: null },

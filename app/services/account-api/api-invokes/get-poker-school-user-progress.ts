@@ -19,7 +19,7 @@ export class GetPokerSchoolUserProgress implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       userProgress: []
     }
     if (typeof response !== 'string') {

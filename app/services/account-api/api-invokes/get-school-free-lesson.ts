@@ -4,6 +4,7 @@ import { APIResult, BaseApiHandler } from '../network/api-types'
 import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
 import { getQueryString } from '@utils'
+import { SchoolItemType } from '@constants'
 
 export class GetSchoolFreeLessons implements BaseApiHandler {
   /**
@@ -26,13 +27,13 @@ export class GetSchoolFreeLessons implements BaseApiHandler {
   }
 
   transformResponse(response) {
-    const responseObj = {
+    const responseObj: any = {
       freeLessons: []
     }
     if (typeof response !== 'string') {
       responseObj.freeLessons = response.data.map(video => {
         const videoId = video.videoURL.split('v=')[1]
-        return { ...video, videoId, id: video.lessonId, type: 'video' }
+        return { ...video, videoId, id: video.lessonId, type: SchoolItemType.VIDEO }
       })
     }
     return responseObj
