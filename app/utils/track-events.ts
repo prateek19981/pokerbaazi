@@ -324,9 +324,9 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       username: username,
       ...eventData,
     }
-    console.log("userId", authDetails.userId.toString())
-    console.log("eventName", eventName.toString())
-    console.log('data', JSON.stringify(data, 0, 2))
+    // console.log("userId", authDetails.userId.toString())
+    // console.log("eventName", eventName.toString())
+    // console.log('data', JSON.stringify(data, 0, 2))
     await analytics().setUserId(authDetails.userId.toString())
     await analytics().logEvent(eventName.toString(), data)
   } catch (e) {

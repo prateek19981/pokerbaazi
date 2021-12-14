@@ -355,7 +355,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               onRetryPress={performInitialChecks} />
             <LoginErrorModal ref={loginErrorModalRef} />
             <ScreenshotShareModal ref={screenshotShareModalRef} />
-            <AppBlockModal ref={appBlockModalRef} />
+            {/* <AppBlockModal ref={appBlockModalRef} /> */}
             <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
           </CustomSafeAreaAssets.SafeAreaProvider>
         </RootStoreProvider>
