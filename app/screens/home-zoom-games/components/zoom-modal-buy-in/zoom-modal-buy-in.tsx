@@ -304,7 +304,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-    if(handleBuyIn){
+    if (handleBuyIn) {
       props.handleBuyInModal()
     }
   }

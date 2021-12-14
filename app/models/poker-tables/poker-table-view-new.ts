@@ -24,10 +24,6 @@ const pokerTableProps = {
   serverAddress: types.string,
   gameId: types.integer,
   id: types.identifier,
-  isJoinSimilarTableAllowed: types.boolean,
-  maxTablesPerUser: types.number
-  // tableId: types.identifier,
-  // gameType: types.string
 }
 
 const pokerTableInstances = () => ({

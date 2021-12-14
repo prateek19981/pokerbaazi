@@ -150,8 +150,6 @@ const pokerTableMainActions = (self) => ({
         newGameEngine: true,
         gameId: self.activeTable.c.roomProperties.miniGamesTypeId,
         id: tableData.tableName.replaceAll(' ', '-'),
-        isJoinSimilarTableAllowed: self.activeTable.isJoinSimilarTableAllowed,
-        maxTablesPerUser: self.activeTable.maxTablesPerUser
       }
       const table = PokerTableViewNewModel.create(tableInfo)
       self.openTables.push(table)

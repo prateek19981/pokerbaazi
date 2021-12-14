@@ -58,8 +58,6 @@ export const PokerSetTables = observer(
                 newGameEngine: true,
                 gameId: 1,
                 id: data.tableName.replaceAll(' ', '-'),
-                isJoinSimilarTableAllowed: true,
-                maxTablesPerUser: 1,
               },
             ],
             disableAnimation: true,

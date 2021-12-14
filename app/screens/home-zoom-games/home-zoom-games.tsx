@@ -28,10 +28,8 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     leaveZoomLobby,
     joinZoomGameRequest,
     zoomTableData,
-    zoomLobbyData,
     zoomLobbyName,
     setZoomTableData,
-    setZoomLobbyData
   } = store.HomeZoomGames
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -45,23 +43,6 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
-      // navigation.navigate('SwitchTabs', {
-      //   screen: 'PokerTableMain',
-      //   params: {
-      //     openTableIds: [
-      //       {
-      //         roomId: zoomTableData.tableName,
-      //         serverAddress: zoomTableData.serverAddress,
-      //         newGameEngine: true,
-      //         gameId: GameId[zoomGameItem.gameVarient],
-      //         id: zoomTableData.tableName.replaceAll(' ', '-'),
-      //         ...zoomLobbyData
-      //       },
-      //     ],
-      //     disableAnimation: true,
-      //   },
-      // })
-      setTableLoading(false)
     }
   }, [zoomTableData])
 
@@ -75,9 +56,11 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     useCallback(() => {
       return () => {
         setZoomTableData({})
-        // setZoomLobbyData({})
+        if (isTableLoading) {
+          setTableLoading(false)
+        }
       }
-    }, []),
+    }, [isTableLoading]),
   )
 
   const onRefresh = useRef(async () => {

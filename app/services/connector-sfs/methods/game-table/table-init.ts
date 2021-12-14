@@ -1,5 +1,5 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler, Sentry } from '@services'
+import { joinedZoomLobby, RoomHandler, Sentry } from '@services'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 
@@ -499,6 +499,20 @@ function getExtraTimeAvailability(this: RoomHandler, params) {
   return isExtraTimeEnabled
 }
 
+function getJoinSimilarData(this:RoomHandler) {
+  const result = {
+    isJoinSimilarTableAllowed: false,
+    maxTablesPerUser: 0,
+  }
+  const zoomLobbyDetails = joinedZoomLobby.get(this.roomProperties.configId)
+  if (zoomLobbyDetails) {
+    result.isJoinSimilarTableAllowed = zoomLobbyDetails.isJoinSimilarTableAllowed
+    result.maxTablesPerUser = zoomLobbyDetails.maxTablesPerUser
+  }
+
+  return result
+}
+
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   try {
     // console.log(JSON.stringify({ ...params, ...this.roomProperties }, null, 2))
@@ -533,6 +547,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const extraTimeSeat = getExtraTimer.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
     const showExtraTimer = getExtraTimeAvailability.call(this, params)
+    const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
     const {
       availableExtraTime,
@@ -644,6 +659,9 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.tableShifting = isShiftingTable
     gameState.timestamp = params.timestamp
     gameState.isChatBlocked = false
+
+    gameState.isJoinSimilarTableAllowed = isJoinSimilarTableAllowed
+    gameState.maxTablesPerUser = maxTablesPerUser
 
     dealerState.dealSeatId = dealSeatId
     dealerState.timestamp = params.timestamp

@@ -11,7 +11,6 @@ export const HomeZoomGamesListModel = types
     openBuyInModal: false,
     zoomLobbyName: null,
     zoomTableData: {},
-    zoomLobbyData: {}
   })).actions(self => ({
     setList: function(list) {
       self.list = list
@@ -28,9 +27,6 @@ export const HomeZoomGamesListModel = types
     setZoomTableData: function(data) {
       self.zoomTableData = data
     },
-    setZoomLobbyData: function(data) {
-      self.zoomLobbyData = data
-    }
   }))
   .actions(self => ({
     fetch: flow(function*(listType: string) {
@@ -42,7 +38,6 @@ export const HomeZoomGamesListModel = types
           self.setLoader(false)
         } else if (event === 'open-zoom-buy-in') {
           self.setBuyInModal(true)
-          self.setZoomLobbyData(data)
         } else if (event === 'zoom-go-to-table') {
           self.setZoomTableData(data)
         }
@@ -58,7 +53,6 @@ export const HomeZoomGamesListModel = types
     leaveZoomLobby: flow(function*(zoomLobbyName) {
       yield self.env.sfsConnector[8080].leaveRoomRequest(zoomLobbyName)
       self.setZoomLobbyName('')
-      self.setZoomLobbyData({})
       self.setBuyInModal(false)
     }),
     joinZoomGameRequest: flow(function*(buyInAmount) {
