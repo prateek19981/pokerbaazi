@@ -6,7 +6,7 @@ function processPlayerNotes(this: RoomHandler, response) {
   const result = { userNotes: [], timestamp: 0, userName: null }
   const notes = {}
 
-  if (response.notes) {
+  if (response.isSuccess) {
     const players: any = Object.values(response.notes)
     for (const player of players) {
       const userName = this.parseString(player.opponentUsername)
@@ -53,8 +53,9 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       10000,
     )
     const response = responseObj[PLAYER_NOTES_REQUEST]
+    console.log(response, 'response')
     if (response?.isSuccess) {
-
+      console.log('working======')
       response.notes.push(params)
       response.userName = opponentUsername
 
