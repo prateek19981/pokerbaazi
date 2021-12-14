@@ -39,7 +39,6 @@ export const HomeZoomGamesListModel = types
         } else if (event === 'open-zoom-buy-in') {
           self.setBuyInModal(true)
         } else if (event === 'zoom-go-to-table') {
-          console.log('akjndadas')
           self.setZoomTableData(data)
         }
       }
