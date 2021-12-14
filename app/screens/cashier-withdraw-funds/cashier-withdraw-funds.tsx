@@ -34,12 +34,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const { kycRemainingSteps, personalInformation } = store.UserStore
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
   const { showDialog } = store.ToasterStore
-  const { setCurrentScreen, showWithdrawTutorial, setShowTutorial } = store.AuthStore
-
-  useEffect(() => {
-    setShowTutorial(true)
-    setCurrentScreen("Withdraw")
-  }, [])
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)

@@ -58,12 +58,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     goBackRouteParams
   } = route.params || {}
 
-  const { setCurrentScreen, showAddCashTutorial, setShowTutorial } = store.AuthStore
-
-  useEffect(() => {
-    setShowTutorial(true)
-    setCurrentScreen("Add Cash")
-  }, [])
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
 

@@ -34,7 +34,6 @@ import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } fr
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
 import { LoginErrorModal } from './components/error-login'
-import { TutorialModal } from './components/tutorial-modal'
 
 ReactScreens.enableScreens()
 
@@ -61,14 +60,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
-  const tutorialModalRef = useRef(null)
 
   let store = rootStoreRef.current
   let rootTheme = rootThemeRef.current
 
   let isLoggedIn = !!store?.AuthStore?.isLoggedIn
   let isLoginError = !!store?.AuthStore?.isLoginError
-  let showTutorial = !!store?.AuthStore?.showTutorial
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
@@ -145,7 +142,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // Initialize firebase app
     await store.AuthStore.init()
-    // store.AuthStore.setShowTutorial(true)
 
     // As requested by Avneet, we should not wait for the following calls execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
@@ -328,7 +324,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Otherwise, we're ready to render the app.
     isLoggedIn = store.AuthStore.isLoggedIn
     isLoginError = store.AuthStore.isLoginError
-    showTutorial = store.AuthStore.showTutorial
+
     // Get initial navigation state from AsyncStorage.
     let initialState = store.initialNavState()
 
@@ -359,7 +355,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               onRetryPress={performInitialChecks} />
             <LoginErrorModal ref={loginErrorModalRef} />
             <ScreenshotShareModal ref={screenshotShareModalRef} />
-            {showTutorial && <TutorialModal appNavRef={appNavRef}/>}
             <AppBlockModal ref={appBlockModalRef} />
             <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
           </CustomSafeAreaAssets.SafeAreaProvider>
@@ -367,7 +362,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       </ThemeProvider>
     )
 
-  }, [showTutorial, isLoggedIn, canRenderApp, canRenderNav])
+  }, [isLoggedIn, canRenderApp, canRenderNav])
 
 })
 

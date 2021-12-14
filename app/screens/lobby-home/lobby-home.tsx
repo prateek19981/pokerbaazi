@@ -57,7 +57,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
 
   const tinyCarouselData = Object.keys(tinyCarousel || { })
-  const { showTutorial, setShowTutorial, setScreenTutorialDone, showLobbyHomeTutorial, setCurrentScreen } = store.AuthStore
 
   const { avatarImage, totalPlayers, totalTournaments } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
@@ -65,11 +64,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
-
-  useEffect(() => {
-    setShowTutorial(true)
-    setCurrentScreen("LobbyHome")
-  }, [])
 
   useFocusEffect(
     React.useCallback(() => {
@@ -127,7 +121,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   useEffect(() => {
     if (isFocused) {
-      store.AuthStore.setShowTutorial(true)
       store.CashierStore.getCashierData('balance-home', false, false)
       Device.isFull && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
@@ -278,7 +271,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         data={mainBanners}
         contentContainerStyle={styles.MainCarouselContent}
         style={styles.MainCarousel}
-        autoplay={isFocused && !showLobbyHomeTutorial}
+        autoplay={isFocused}
         loop
         interval={5000}
         renderItem={renderMainItem}
