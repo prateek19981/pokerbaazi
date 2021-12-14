@@ -267,7 +267,7 @@ export const styles = StyleSheet.create({
   MainCardView: {
     paddingHorizontal: 10,
     paddingVertical: 20,
-    justifyContent: 'center',
+    // justifyContent: 'center',
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
   } as ViewStyle,

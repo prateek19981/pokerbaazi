@@ -69,6 +69,14 @@ const authInstance = () => ({
   totalTournaments: 0,
   userPromoBalance: 0,
   isLoginError: false,
+  showTutorial: false,
+  navigateToNext: false,
+  showLobbyHomeTutorial: true,
+  showCashierTutorial: true,
+  showAddCashTutorial: true,
+  showWithdrawTutorial: true,
+  showPaymentTutorial: true,
+  currentScreen: '',
 })
 
 const authViews = (self) => ({
@@ -94,10 +102,60 @@ const authSessionActions = (self) => ({
       // Failed to connect to game
       // Sign out from firebase
       yield signOutFirebase()
+      // self.showTutorial = false
       return false
     }
+    self.showTutorial = true
     return true
   }),
+
+  setNavigation: () => {
+    self.navigateToNext = true
+  },
+
+  setShowTutorial: (flag = true) => {
+    self.showTutorial = flag
+  },
+
+  setScreenTutorialDone: (screen) => {
+    switch (screen) {
+      case 'LobbyHome':
+        self.showLobbyHomeTutorial = false
+        break
+      case 'Cashier':
+        self.showCashierTutorial = false
+        break
+      case 'Add Cash':
+        self.showAddCashTutorial = false
+        break
+      case 'Withdraw':
+        self.showWithdrawTutorial = false
+        break
+      case 'Payment':
+        self.showPaymentTutorial = false
+        break
+    }
+  },
+  setCurrentScreen: (screen) => {
+    self.currentScreen = screen
+    switch (screen) {
+      case 'LobbyHome':
+        self.showLobbyHomeTutorial ? self.setShowTutorial(true) : self.setShowTutorial(false)
+        break
+      case 'Cashier':
+        self.showCashierTutorial ? self.setShowTutorial(true) : self.setShowTutorial(false)
+        break
+      case 'Add Cash':
+        self.showAddCashTutorial ? self.setShowTutorial(true) : self.setShowTutorial(false)
+        break
+      case 'Withdraw':
+        self.showWithdrawTutorial ? self.setShowTutorial(true) : self.setShowTutorial(false)
+        break
+      case 'Payment':
+        self.showPaymentTutorial ? self.setShowTutorial(true) : self.setShowTutorial(false)
+        break
+    }
+  },
 
   checkPokerSchoolSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
@@ -153,7 +211,7 @@ const authSessionActions = (self) => ({
     return false
   }),
 
-  onFailure: flow(function*(error:string) {
+  onFailure: flow(function* (error: string) {
     yield self.reset(true, false)
     yield signOutFirebase()
     yield self.clearUserSession()
@@ -198,7 +256,7 @@ const authSessionActions = (self) => ({
                 'firebase_id_token': firebaseIdToken,
                 'user_id': gameUserId,
                 'firebase_messaging_token': firebaseMessagingToken,
-                'location': location
+                'location': location,
               }
               const gameTokenResponse = yield Api.gameLogin({
                 ...deviceParams,
@@ -207,6 +265,7 @@ const authSessionActions = (self) => ({
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
+
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${gameTokenResponse}`)
                 self.rootStore.ToasterStore.showSnackbar({
@@ -215,7 +274,6 @@ const authSessionActions = (self) => ({
                 }, { priority: ToasterPriority.HIGH })
               }
             }
-
             self.isLoggedIn = true
 
             if (gameAuthToken) {
@@ -367,6 +425,7 @@ const authSessionActions = (self) => ({
   onLoginError: flow(function* () {
     self.isLoginError = false
     self.isLoggedIn = false
+    self.showTutorial = false
   }),
 
   logout: flow(function* () {
@@ -408,6 +467,7 @@ const authSessionActions = (self) => ({
       self.isLoggedIn = false
       self.autoLogout = autoLogout
       self.isVerified = true
+      self.showTutorial = false
     }
   }),
 
@@ -435,9 +495,9 @@ const authSessionActions = (self) => ({
   updateFirebaseDeviceToken: flow(function* (data) {
     Api.updateFirebaseDeviceToken({
       'device_token': data.deviceToken,
-      'firebase_token': data.firebaseToken
+      'firebase_token': data.firebaseToken,
     })
-  })
+  }),
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
@@ -456,6 +516,7 @@ const authUserDataActions = (self) => ({
       userCredentials,
       ...credentialListFromStorage.filter(item => item.username.toLowerCase() !== username.toLowerCase()),
     ]
+    self.showTutorial = true
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
   },
 
@@ -468,6 +529,7 @@ const authUserDataActions = (self) => ({
       userMobile,
       ...credentialListFromStorage.filter(item => item.mobile.toLowerCase() !== mobile.toLowerCase()),
     ]
+    self.showTutorial = true
     await Storage.save(SECURE_STORAGE_USER_MOBILE, credentialListToSave, Device.isRelease)
   },
 
@@ -541,15 +603,18 @@ const authUtil = (self) => ({
       defaultError,
       sentryLogText: sentryLogText || defaultError,
       snackbarOptions: {
-        priority: ToasterPriority.HIGH
-      }
+        priority: ToasterPriority.HIGH,
+      },
     })
   },
 
   sendOTP: flow(function* (request: SendOtp, isProtected = true, dontHandleError) {
     const commonParams = yield getCommonParams()
     const location = yield AppGeoLocation.getGeoCoordinates()
-    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams, ...{ "location": location } }, isProtected })
+    const result = yield Api.postUserSendOTP({
+      body: { ...request, ...commonParams, ...{ 'location': location } },
+      isProtected,
+    })
     const response = self.validateResponse(result.msg)
     if (dontHandleError) {
       return response
@@ -614,8 +679,8 @@ const authSignupInCreds = (self) => ({
                   defaultError: 'signInCredsUserInfo',
                   sentryLogText: 'signInCredsUserInfo',
                   snackbarOptions: {
-                    priority: ToasterPriority.HIGH
-                  }
+                    priority: ToasterPriority.HIGH,
+                  },
                 })
               }
               const mfaChannels: MfaChannels = { phno: data.phno, for_app: Device.appGroupType }
@@ -697,7 +762,10 @@ const authSignUpInOTP = (self) => ({
       // check server support for Custom MFA
       // check the default set
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
-        const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode }, for_app: Device.appGroupType }
+        const mfaChannels: MfaChannels = {
+          phno: { 'number': phno, 'country_code': countryCode },
+          for_app: Device.appGroupType,
+        }
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
         if (!apiStatus?.error) {
           return ({
@@ -757,7 +825,7 @@ const authSignUpInOTP = (self) => ({
             if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
               const mfaChannels: MfaChannels = {
                 phno: signUpOtp.phno,
-                for_app: Device.appGroupType
+                for_app: Device.appGroupType,
               }
               // send new observable back to the front en
               yield self.sendOTP({ 'mfa_channels': mfaChannels }, false)

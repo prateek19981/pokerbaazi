@@ -86,7 +86,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
 
   const isMounted = useRef(false)
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, setCurrentScreen, showCashierTutorial, setShowTutorial, showAddCashTutorial } = store.AuthStore
   const { kycRemainingSteps: kyc } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
 
@@ -103,6 +103,10 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   } = store.CashierStore
 
   const { kycRemainingStep = 4 } = kyc
+  useEffect(() => {
+    setShowTutorial(true)
+    setCurrentScreen("Cashier")
+  }, [])
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
@@ -217,6 +221,10 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const onAddCashPress = () => {
+    if (showAddCashTutorial) {
+      setShowTutorial(true)
+      setCurrentScreen("Add Cash")
+    }
     navigation.navigate('CashierAddCash')
   }
 

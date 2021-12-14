@@ -37,6 +37,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const [isLoading, setLoader] = useState(false)
   const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
+  const { setShowTutorial, setCurrentScreen } = rootStore.AuthStore
+
+  useEffect(() => {
+    setShowTutorial(true)
+    setCurrentScreen("Payment")
+  }, [])
 
   const {
     amount,
