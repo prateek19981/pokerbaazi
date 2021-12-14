@@ -8,6 +8,8 @@ export const HomeCashGamesGroupsListModel = types
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    zoomGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
     list: [],
@@ -23,6 +25,16 @@ export const HomeCashGamesGroupsListModel = types
   .views((self) => ({
     get filteredList() {
       const filteredListData = self.filterDetails.filter(self.list, self.zoomList)
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
+    },
+    get cashGameList() {
+      const filteredListData = self.filterDetails.filter(self.list)
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
+    },
+    get zoomGameList() {
+      const filteredListData = self.filterDetails.filter([], self.zoomList)
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
@@ -68,6 +80,7 @@ export const HomeCashGamesGroupsListModel = types
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
         self.filterDetails.setListType(listType)
+        self.cashGameDetails.setListType(listType)
         self.setList(response.list)
         self.isLoading = false
         return response.list
