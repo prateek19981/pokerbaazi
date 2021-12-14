@@ -74,8 +74,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     joinZoomGameRequest,
     zoomTableData,
     zoomLobbyName,
-    zoomLobbyData,
-    setZoomLobbyData,
     setZoomTableData,
   } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
@@ -95,7 +93,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
-      setTableLoading(false)
     }
   }, [zoomTableData])
   useEffect(() => {
@@ -108,9 +105,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     useCallback(() => {
       return () => {
         setZoomTableData({})
-        // setZoomLobbyData({})
+        if (isTableLoading) {
+          setTableLoading(false)
+        }
       }
-    }, []),
+    }, [isTableLoading]),
   )
 
   const onPress = useRef((item) => {

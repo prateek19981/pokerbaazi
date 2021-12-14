@@ -654,7 +654,7 @@ export class SfsConnector extends SfSBaseConnector {
             evtParams.room.getVariable('ZoomLobbyRoomProperties')._value,
           )
           joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: evtParams.room._name })
-          this.fireDataEvent('open-zoom-buy-in', { isJoinSimilarTableAllowed, maxTablesPerUser })
+          this.fireDataEvent('open-zoom-buy-in', {})
         } else {
           this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
           this.emit('room_joined', this.joinedRoom[evtParams.room._name])

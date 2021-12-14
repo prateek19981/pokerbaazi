@@ -28,10 +28,8 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     leaveZoomLobby,
     joinZoomGameRequest,
     zoomTableData,
-    zoomLobbyData,
     zoomLobbyName,
     setZoomTableData,
-    setZoomLobbyData
   } = store.HomeZoomGames
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -43,10 +41,8 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
-      console.log('zoomTabledata')
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
-      setTableLoading(false)
     }
   }, [zoomTableData])
 
@@ -60,11 +56,13 @@ export const HomeZoomGames: FunctionComponent<HomeZoomProps> = observer(() => {
     useCallback(() => {
       return () => {
         setZoomTableData({})
-        // setZoomLobbyData({})
+        if (isTableLoading) {
+          setTableLoading(false)
+        }
       }
-    }, []),
+    }, [isTableLoading]),
   )
-  console.log(isTableLoading, 'asjhsja')
+
   const onRefresh = useRef(async () => {
     setRefreshing(true)
     fetch()

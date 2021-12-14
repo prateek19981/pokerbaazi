@@ -48,7 +48,6 @@ export const PokerSetTables = observer(
         )
           RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })
       } else if (event === 'zoom-go-to-table') {
-        console.log('testa')
         RootNavigation.navigate('SwitchTabs', {
           screen: 'PokerTableMain',
           params: {
