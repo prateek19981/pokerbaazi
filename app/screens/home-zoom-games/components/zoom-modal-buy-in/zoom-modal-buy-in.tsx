@@ -109,7 +109,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      onModalHide(false)
+      onModalHide(true)
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)

@@ -66,6 +66,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     isZoomFailed,
     filteredList,
     filterDetails,
+    cashGameList,
+    zoomGameList,
     fetchZoomList,
     joinZoomLobby,
     openBuyInModal,
