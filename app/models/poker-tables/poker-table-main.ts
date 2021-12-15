@@ -83,6 +83,12 @@ const EmojiUsedModel = types.model({
   counter: 0
 })
 
+const RecentlyPlayedCashGamesModel = types.model({
+  gameType: types.number,
+  smallBlind: types.number,
+  bigBlind: types.number
+})
+
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   betOptionsLabels: types.optional(types.array(types.number), [25, 50, 75]),
@@ -366,7 +372,8 @@ const pokerTableMainInstances = () => ({
 
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
-  emojiUsed: types.optional(EmojiUsedModel, {})
+  emojiUsed: types.optional(EmojiUsedModel, {}),
+  recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel)
 }
 
 const pokerTableSettingsActions = self => ({
@@ -428,6 +435,16 @@ const pokerTableSettingsActions = self => ({
   setEmojiFrequency: (id) => {
     self.emojiUsed.counter = ++self.emojiUsed.counter
     self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
+  },
+
+  setCashGamesRecentlyPlayedFrequency: (gameType, smallBlind, bigBlind) => {
+    const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
+      item.gameType === gameType && item.smallBlind === smallBlind && item.bigBlind === bigBlind
+    ))
+    if (cashGamesItemIndex > -1) {
+      self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
+    }
+    self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
   }
 
 })

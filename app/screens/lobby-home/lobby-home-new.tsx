@@ -46,6 +46,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+  // console.log('recently', JSON.stringify(store.PokerTables.recentlyPlayedCashGames))
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
 
