@@ -49,7 +49,11 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useCallback(() => {
     InteractionManager.runAfterInteractions(() => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
-      trackCustomEvent(authDetails, translate(`trackingEventNames.buttonClick`), "CLICKED_ACTIVE_TABLE_BADGE")
+      trackCustomEvent(
+        authDetails,
+        translate(`trackingEventNames.activeTableBadgeClicked`),
+        { },
+      )
     })
   }, [])
 

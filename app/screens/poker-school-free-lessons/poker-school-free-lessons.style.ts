@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    zIndex: 2,
     backgroundColor: colors.palette.white,
     borderBottomColor: colors.palette.grey4E4,
     borderBottomWidth: 1,
@@ -28,16 +27,61 @@ export const styles = StyleSheet.create({
     marginTop: 34
   } as ViewStyle,
 
-  EmptyStateMessage: {
-    flex: 1
-  } as ViewStyle,
-
   AbsoluteLoader: {
     zIndex: 1,
     ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
 
   Container: {
+    backgroundColor: colors.palette.white,
+    bottom: 0,
+    width: '100%'
+  },
+
+  FilterModalStyle: {
+    margin: 0,
+    backgroundColor: colors.transparent,
+    zIndex: 10,
+  } as ViewStyle,
+
+  FilterModalContainer: {
+    justifyContent: 'flex-end',
+    bottom: 0,
+  } as ViewStyle,
+
+  FilterModalOptionContainer: {
+    borderWidth: 0,
+    borderBottomWidth: 1,
+    borderColor: colors.palette.greyEB,
+    backgroundColor: colors.palette.white,
+    height: 44,
+    padding: 9,
+    marginHorizontal: 17,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  FilterModalWrapper: {
     flex: 1,
-  }
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  FilterModalHeader: {
+    fontSize: 15,
+    color: colors.palette.grey8B,
+    paddingLeft: 11,
+  } as TextStyle,
+
+  FilterDoneText: {
+    fontSize: 15,
+    color: colors.palette.blueAFF,
+  } as TextStyle,
+
+  FilterHeaderContainer: {
+    backgroundColor: colors.palette.whiteF8,
+    height: 44,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 9,
+    flexDirection: 'row',
+  } as ViewStyle
 })

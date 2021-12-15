@@ -8,6 +8,9 @@ import { LOBBY_TYPE } from '@constants'
 
 import { makeStyles } from './filter-buttons.styles'
 import { useTheme } from '@theme'
+import { trackCustomEvent } from '@utils'
+import { translate } from '@translate'
+import { useStores } from '@models'
 
 const filters = [
   { title: 'My Tourneys', key: 'categoryMyTourneys' },
@@ -29,6 +32,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterOfTourney.numberOfFilters
 
   const navigation = useNavigation()
+  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -58,6 +62,15 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     }
 
     const newValue = !value
+
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.tournamentFilterApplied`),
+      {
+        filterName: key,
+        filterValue: !value,
+      },
+    )
 
     const animations = [
       Animated.timing(animatedButton, {

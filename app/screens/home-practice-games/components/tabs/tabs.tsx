@@ -9,6 +9,7 @@ import { config } from '@config'
 import { TabsProps } from './tabs.props'
 import { makeStyles } from './tabs.styles'
 import { useTheme } from '@theme'
+import { translate } from '@translate'
 
 const windowWidth = Device.screenWidth
 
@@ -100,7 +101,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
       </CardView>
 
       <View style={styles.CarouselContainer}>
-        <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} />
+        <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} from={translate(`trackingEventNames.practiceGamesBannerClicked`)} />
       </View>
 
     </View>

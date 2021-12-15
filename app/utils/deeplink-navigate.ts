@@ -8,6 +8,7 @@ import { Storage } from './storage'
 import { Device } from './device'
 
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
     return

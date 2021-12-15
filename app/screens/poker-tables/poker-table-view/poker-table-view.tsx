@@ -314,8 +314,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         {blocks.renderBlocks()}
 
-        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState}/>
-        <TableChatButton sharedComponents={sharedComponents} gameState={gameState}/>
+        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
+        <TableChatButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
 
         {tests.renderButtons()}
 

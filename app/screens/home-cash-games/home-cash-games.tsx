@@ -7,7 +7,7 @@ import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCar
 import { translate } from '@translate'
 import { colors, Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, trackEventCleverTap } from '@utils'
+import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { GAME_LIST_TYPE } from '@constants'
 
@@ -57,7 +57,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
 
-  const onPress = useRef((item) => navigation.navigate('HomeCashGamesItemModal', { item })).current
+  const onPress = useRef((item) => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.cashStakeSelected`),
+      {
+        ...item
+      },
+    )
+    navigation.navigate('HomeCashGamesItemModal', { item })
+  }).current
   const fetchData = useRef(async () => {
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
   }).current
@@ -158,7 +167,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <FilterButtons filterDetails={filterDetails} />
           </>
           : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} />}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={translate(`trackingEventNames.cashGamesBannerClicked`)}/>}
         <View style={styles.ListContainer}>
           {
             isFailed

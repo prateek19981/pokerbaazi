@@ -13,6 +13,7 @@ import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
+import { Shield } from '../services/shield-io'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
@@ -119,6 +120,26 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
   }
 }
 
+const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {
+  try {
+    await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
+  } catch (e) {
+    Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    console.error('Exception in trackEventShieldLogin', e)
+    console.error('Tried user: ', userId, username, method, deviceParams)
+  }
+}
+
+const trackEventShieldRegistration = async (userId, username, signUpCode, method, deviceParams) => {
+  try {
+    await Shield.sendShieldAttributes("REGISTER", userId, username, method, deviceParams)
+  } catch (e) {
+    Sentry.log(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    console.error('Exception in trackEventShieldRegistration', e)
+    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
+  }
+}
+
 const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
     await analytics().setUserId(userId.toString())
@@ -207,6 +228,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   const deviceParams = await getCommonParams()
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
+  await trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventHanselRegistration(userId, username, method, deviceParams)
   await trackEventCleverTapRegistration(userId, username, user, signUpCode)
   await trackCustomEventFB('trackingEventNames.registration', username, userId)
@@ -216,6 +238,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
   await trackEventBranchLogin(userId, username, method, user, deviceParams)
   await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
+  await trackEventShieldLogin(userId, username, method, user, deviceParams)
   await trackEventHanselLogin(userId, username, method, user, deviceParams)
   await trackEventCleverTapOnBoard(userId, username, user)
 }
@@ -291,12 +314,21 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
 
 const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any) => {
   try {
+    let username = ""
+    if (authDetails?.userNickname)
+      username = authDetails?.userNickname.toString()
+    else if (authDetails?.username)
+      username = authDetails?.username.toString()
+    const data = {
+      userId: authDetails?.userId?.toString(),
+      username: username,
+      ...eventData,
+    }
+    // console.log("userId", authDetails.userId.toString())
+    // console.log("eventName", eventName.toString())
+    // console.log('data', JSON.stringify(data, 0, 2))
     await analytics().setUserId(authDetails.userId.toString())
-    await analytics().logEvent(eventName.toString(), {
-      userId: authDetails.userId.toString(),
-      username: authDetails.userNickname.toString(),
-      eventData: eventData.toString(),
-    })
+    await analytics().logEvent(eventName.toString(), data)
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
     console.error('Exception in trackCustomEventFirebase', e)

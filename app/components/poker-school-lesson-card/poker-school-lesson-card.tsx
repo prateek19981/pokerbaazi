@@ -33,31 +33,32 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
   }
 
   return (
-    <TouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
-      <View style={styles.ImageContainer}>
-        <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'} />
-        <Icon name='play'
-          size={18}
-          color={colors.palette.white}
-          style={styles.PlayIcon}
-        />
+    <TouchableOpacity onPress={onPress}>
+      <View style={[styles.Container, containerStyle]}>
+        <View style={styles.ImageContainer}>
+          <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'} />
+          <Icon name='play'
+            size={18}
+            color={colors.palette.white}
+            style={styles.PlayIcon}
+          />
+        </View>
+        <View style={styles.DetailContainer}>
+          <View style={styles.TitleContainer}>{videoStatus &&
+          <Icon name={'tick-icon'} size={14} color={colors.palette.green22} style={styles.TickIcon}/>}<Text
+            numberOfLines={1}
+            style={styles.LessonTitle}>{lessonTitle}</Text></View>
+          <Text numberOfLines={numLines} style={styles.LessonNumber} onTextLayout={onTextLayout}>{lessonNumber}</Text>
+          { showMoreButton
+            ? (
+              <Text style={styles.ViewMore}>
+                {textShown ? null : 'View More'}
+              </Text>
+              )
+            : null }
+          <Text style={showMoreButton ? styles.Duration : styles.DurationWithoutViewMore}>{duration}</Text>
+        </View>
       </View>
-      <View style={styles.DetailContainer}>
-        <View style={styles.TitleContainer}>{videoStatus &&
-        <Icon name={'tick-icon'} size={14} color={colors.palette.green22} style={styles.TickIcon}/>}<Text
-          numberOfLines={1}
-          style={styles.LessonTitle}>{lessonTitle}</Text></View>
-        <Text numberOfLines={numLines} style={styles.LessonNumber} onTextLayout={onTextLayout}>{lessonNumber}</Text>
-        { showMoreButton
-          ? (
-            <Text style={styles.ViewMore}>
-              {textShown ? null : 'View More'}
-            </Text>
-            )
-          : null }
-        <Text style={showMoreButton ? styles.Duration : styles.DurationWithoutViewMore}>{duration}</Text>
-      </View>
-
     </TouchableOpacity>
   )
 })

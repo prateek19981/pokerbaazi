@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, ScrollView, Alert, RefreshControl } from 'react-native'
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { View, Text, ScrollView, RefreshControl } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -12,7 +12,7 @@ import {
   PokerSchoolCourseCard,
   GenericErrorLottie,
 } from '@components'
-import { Device, images, isEmpty } from '@utils'
+import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -37,19 +37,21 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const navigation = useNavigation()
   const store = useStores()
   const courseId = route.params?.courseId
-  const { individualCourseDetail } = store.PokerSchoolStore.Courses
+  const { individualCourseDetail, currentCourseId } = store.PokerSchoolStore.Courses
 
   const [isLoading, setIsLoading] = useState(true)
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [numLines, setNumLines] = useState(undefined)
   const [totalNumLines, setTotalNumLines] = useState(undefined)
   const [refreshing, setRefreshing] = useState(false)
+  const [isButtonLoading, setIsButtonLoading] = useState(false)
 
-  const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesDetails(screenId, courseId)
+  const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesChaptersDetails(screenId, courseId)
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
+      store.PokerSchoolStore.Courses.updateCurrentCourseId(courseId)
       await fetchDetails()
       setIsLoading(false)
     })()
@@ -101,7 +103,10 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   )
 
   const watchNowHandler = async () => {
+    setIsButtonLoading(true)
     const videoToWatch = await store.PokerSchoolStore.Courses.getWatchedVideos()
+    await store.PokerSchoolStore.Courses.fetchCourseDetails(screenId, currentCourseId)
+    setIsButtonLoading(false)
     navigation.navigate('PokerSchoolVideoPlayer', { id: videoToWatch.id, goBackRoute: 'PokerSchoolIndividualCourse' })
   }
 
@@ -163,6 +168,10 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 type={'outline'}
                 titleStyle={styles.ButtonTitle}
                 buttonStyle={styles.WatchButton}
+                disabledStyle={styles.WatchButton}
+                disabled={isButtonLoading}
+                loading={isButtonLoading}
+                loadingProps={{ color: colors.palette.blue28 }}
               />
               {
                 individualCourseDetail.chapter?.length
