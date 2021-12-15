@@ -185,9 +185,9 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
-      tabBarBackground: () => (
-        <BlurView blurType={isDark ? darkBlurType : lightBlurType} blurAmount={100} style={{ height: 100 }}/>
-      ),
+      // tabBarBackground: () => (
+      //   <BlurView blurType={isDark ? darkBlurType : lightBlurType} blurAmount={100} style={{ height: 100 }}/>
+      // ),
     }
   }, [isDark])
 

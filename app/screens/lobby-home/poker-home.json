@@ -144,7 +144,8 @@
             "redirectionType": "SCREEN",
             "redirectionParams": {
               "browserHeaderName": "",
-              "redirectionUrl": "HomeCashGames",
+              "redirectionUrl": "HomeNavigationModal",
+              "gameType": "CASH",
               "browserRedirection": "",
               "extraParams": {}
             }
@@ -175,10 +176,11 @@
           "redirectionTextStyle": null,
           "redirectionContainerStyle": null,
           "deeplinkParams": {
-            "redirectionType": "SCREEN",
+            "redirectionType": "GAMELISTING",
             "redirectionParams": {
               "browserHeaderName": "",
-              "redirectionUrl": "HomeCashGames",
+              "redirectionUrl": "HomeNavigationModal",
+              "gameType": "CASH",
               "browserRedirection": "",
               "extraParams": {}
             }
@@ -374,7 +376,7 @@
         "mainTitleStyle": null,
         "subTitleStyle": null,
         "sectionRedirection": {
-          "redirectionAvailable": true,
+          "redirectionAvailable": false,
           "redirectionText": "View All",
           "redirectionTextStyle": null,
           "redirectionContainerStyle": null,
