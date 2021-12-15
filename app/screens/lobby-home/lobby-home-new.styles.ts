@@ -190,4 +190,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     width: 70,
     height: 26
   } as ViewStyle,
+
+  AmountText: {
+    color: colors.palette.black,
+  } as TextStyle,
 })

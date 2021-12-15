@@ -19,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.black,
+    color: colors.palette.white,
     marginRight: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
