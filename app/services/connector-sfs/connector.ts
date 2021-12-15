@@ -544,6 +544,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
+    this.connected = false
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       this.emit('disconnected')
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {

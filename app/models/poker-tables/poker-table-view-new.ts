@@ -169,7 +169,7 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
-      if (!self.connector.connected) {
+      if (!self.connector.connected || !self.connector.sfs.isConnected) {
         self.connector.initSFS()
       } else {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
