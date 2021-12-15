@@ -173,6 +173,9 @@ class ApiService {
     } else if (response.status === 401) {
       return this.handleUnauthorizedError(response)
     } else {
+      if (data.code === undefined) {
+        data.code = response.status
+      }
       return this.errorHandler(data)
     }
   }

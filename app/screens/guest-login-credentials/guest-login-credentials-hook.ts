@@ -34,40 +34,38 @@ export const useLoginCredentials = () => {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
         }
-      } else if (apiStatus && typeof apiStatus === 'object') {
-        if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-          setLoading(false)
-          navigation.navigate('GuestOneTimePassword', {
-            creds,
-            apiStatus,
-            phoneNo: apiStatus.userInfo?.phno?.number,
-            flowType: FlowType.SignInCredential,
-            mfaType: MfaType.CustomMfa,
-          })
-        } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          setLoading(false)
-          navigation.navigate('GuestOneTimePassword', {
-            creds,
-            apiStatus,
-            phoneNo: apiStatus.userInfo?.phno?.number,
-            flowType: FlowType.SignInCredential,
-            mfaType: MfaType.CustomMfa,
-          })
-        } else if ('errCode' in apiStatus) {
-          setLoading(false)
-          if (apiStatus.errCode === 124) {
-            // phoneNotVerified
-            const activateCreds: ActivateLegacy = {
-              key_type: creds.key_type,
-              userKey: creds.userKey,
-              pass: creds.pass,
+      } else {
+        if (apiStatus && typeof apiStatus === 'object') {
+          if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+            navigation.navigate('GuestOneTimePassword', {
+              creds,
+              apiStatus,
+              phoneNo: apiStatus.userInfo?.phno?.number,
+              flowType: FlowType.SignInCredential,
+              mfaType: MfaType.CustomMfa,
+            })
+          } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
+            navigation.navigate('GuestOneTimePassword', {
+              creds,
+              apiStatus,
+              phoneNo: apiStatus.userInfo?.phno?.number,
+              flowType: FlowType.SignInCredential,
+              mfaType: MfaType.CustomMfa,
+            })
+          } else if ('errCode' in apiStatus) {
+            if (apiStatus.errCode === 124) {
+              // phoneNotVerified
+              const activateCreds: ActivateLegacy = {
+                key_type: creds.key_type,
+                userKey: creds.userKey,
+                pass: creds.pass,
+              }
+              navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+            } else if (apiStatus.errCode === 422089) {
+              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
             }
-            navigation.navigate('GuestActivateLegacyUser', { activateCreds })
-          } else if (apiStatus.errCode === 422089) {
-            navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
           }
         }
-      } else {
         setLoading(false)
       }
     } catch (apiError) {
