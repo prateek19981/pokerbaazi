@@ -44,7 +44,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors)
+  const styles = makeStyles(colors, isDark)
   const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
