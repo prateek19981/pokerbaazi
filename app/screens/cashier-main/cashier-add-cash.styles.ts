@@ -159,7 +159,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   PaddingBottom: {
-    height: 20,
+    height: 100,
   } as ViewStyle,
 
   CancelKYCButton: {

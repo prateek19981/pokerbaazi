@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NeedHelpContainer: {
     position: 'absolute',
     right: 32,
-    bottom: 10,
+    bottom: 80,
     height: 36,
     width: 92,
     borderRadius: 4,
