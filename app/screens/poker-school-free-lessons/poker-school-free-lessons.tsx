@@ -34,7 +34,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
 
-  const { freeLessonsFilters, filteredFreeLessonsData, freeLessons } = store.PokerSchoolStore.Courses
+  const { freeLessons } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     (async () => {
@@ -111,19 +111,18 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           backgroundColor={colors.palette.white}
           barStyle={'dark-content'}
         />
-        {freeLessonsFilters.length > 0 &&
-        <FilterButtons filters={[filteredFreeLessonsData.gameType, filteredFreeLessonsData.audience]}
-          filterDetails={appliedFilter}
-          filterAudience={appliedFilter['audience']}
-          filterGame={appliedFilter['gameType']}
-          filterLanguage={appliedFilter['language']}
-          removeFilter={onRemoveFilter}
-          onPress={(title) => {
-            setIsVisible(true)
-            setIsType(title)
-          }} />}
         {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
-          : <FlatList
+          : <>{freeLessons.length > 0 &&
+            <FilterButtons
+              filterDetails={appliedFilter}
+              filterAudience={appliedFilter['audience']}
+              filterGame={appliedFilter['gameType']}
+              filterLanguage={appliedFilter['language']}
+              removeFilter={onRemoveFilter}
+              onPress={(title) => {
+                setIsVisible(true)
+                setIsType(title)
+              }} />}<FlatList
             keyExtractor={(item, index) => String(index)}
             data={renderData()}
             renderItem={renderItem}
@@ -131,7 +130,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
             showsHorizontalScrollIndicator={false}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             ListEmptyComponent={listEmptyComponent}
-          />}
+          /></>}
         <SwipeModal
           isVisible={isVisible}
           onBackdropPress={() => setIsVisible(false)}

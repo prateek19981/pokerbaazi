@@ -32,12 +32,13 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
   const renderItem = ({ item }) => {
     if (item.courseContentType === 'courseQuiz') {
       return <PokerSchoolCourseQuizCard
+        containerStyle={item.id === currentSelectedCard && styles.CourseQuizTile}
         title={item.quizTitle}
         question={item.questionCount}
-        containerStyle={item.id === currentSelectedCard && styles.CourseQuizTile}
-        quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
         key={item.id}
         onPress={() => navigationHandler(item.id, item.type)}
+        quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
+        quizProgress={rootStore.PokerSchoolStore.Quiz.getQuizProgress(item.id)}
       />
     } else if (item.courseContentType === 'courseVideo') {
       return <PokerSchoolCourseVideoCard
@@ -47,6 +48,8 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
         duration={item.duration}
         key={item.id}
         onPress={() => navigationHandler(item.id, item.type)}
+        videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(item.id)}
+        videoProgress={rootStore.PokerSchoolStore.Courses.getVideoProgress(item.id)}
       />
     } else if (item.type === SchoolItemType.QUIZ) {
       return (

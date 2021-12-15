@@ -1,5 +1,33 @@
 [
   {
+    "time": "2021-12-15T04:04:52.930Z",
+    "version": "2.1.39+staging-test.soft",
+    "changes": [
+      "Raise logic updated"
+    ]
+  },
+  {
+    "time": "2021-12-14T14:49:18.386Z",
+    "version": "2.1.38+release.hard.force",
+    "changes": [
+      "❄️🎄 Wishing you a Merry Christmas in Advance! 🎄❄️",
+      "We come bearing gifts for you 🎁🎅",
+      "Celebrate the Christmas spirit with new table themes and emoticons"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.38.apk"
+  },
+  {
+    "time": "2021-12-14T13:44:48.891Z",
+    "version": "2.1.37+staging-prod.hard",
+    "changes": [
+      "X-mas theme updated",
+      "Bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.37.apk"
+  },
+  {
     "time": "2021-12-14T12:02:33.497Z",
     "version": "2.1.36+staging-test.hard",
     "changes": [

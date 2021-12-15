@@ -186,6 +186,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 onVideoProgress={onVideoProgress}
                 onChangeStateCustom={onChangeStateCustom}
                 onErrorCustom={onErrorCustom}
+                videoProgress={rootStore.PokerSchoolStore.Courses.getViewedDuration(currentItemIdRef.currentItemId)}
               />}
           </View>
           <ScrollView style={styles.ContentContainer}>

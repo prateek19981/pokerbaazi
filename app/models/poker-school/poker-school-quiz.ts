@@ -18,6 +18,7 @@ const initialState = {
   isQuizSubmitted: false,
   freeQuizzes: [],
   quizStatus: {},
+  quizProgress: 0
 }
 
 export const PokerSchoolQuizModel = types
@@ -25,12 +26,35 @@ export const PokerSchoolQuizModel = types
     // userResponses: types.frozen({})
   })
   .extend(withRootStore)
-  .volatile(() => initialState)
+  .volatile(() => ({
+    questionnaire: [],
+    totalQuestions: 0,
+    quizId: '',
+    userQuizzesResponses: {},
+    questionnaireScore: {
+      [AnswerType.CORRECT]: 0,
+      [AnswerType.WRONG]: 0,
+      [AnswerType.SKIPPED]: 0,
+    },
+    questionnaireData: [],
+    isQuizSubmitted: false,
+    freeQuizzes: [],
+    quizStatus: {},
+    quizProgress: 0
+  }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizFinalStatus.COMPLETED ? StatusType.COMPLETED
         : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
           : StatusType.STARTED
+    },
+
+    getQuizProgress: (quizId) => {
+      if (self.userQuizzesResponses[quizId]) {
+        const quizObj = self.rootStore.PokerSchoolStore.Courses.activeList.find(listObj => listObj?.quizId === quizId)
+        return (Object.keys(self.userQuizzesResponses[quizId].userAnswers).length / quizObj.questionCount) * 100
+      }
+      return 0
     },
 
     fetchQuestionnaire: flow(function* (screenId: string, quizId: string, quizType = 'freeQuiz') {

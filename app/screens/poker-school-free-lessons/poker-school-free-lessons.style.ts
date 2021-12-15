@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    zIndex: 2,
     backgroundColor: colors.palette.white,
     borderBottomColor: colors.palette.grey4E4,
     borderBottomWidth: 1,
@@ -28,10 +27,6 @@ export const styles = StyleSheet.create({
     marginTop: 34
   } as ViewStyle,
 
-  EmptyStateMessage: {
-    flex: 1
-  } as ViewStyle,
-
   AbsoluteLoader: {
     zIndex: 1,
     ...StyleSheet.absoluteFillObject,
@@ -46,7 +41,6 @@ export const styles = StyleSheet.create({
   FilterModalStyle: {
     margin: 0,
     backgroundColor: colors.transparent,
-    ...StyleSheet.absoluteFillObject,
     zIndex: 10,
   } as ViewStyle,
 

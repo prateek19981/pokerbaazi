@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { FlatList, RefreshControl, View } from 'react-native'
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,14 +9,15 @@ import {
   LoadProgress,
   PokerSchoolCourseCard,
   ScreenHeader,
-  StatusBar,
+  StatusBar, CheckBox, SwipeModal,
 } from '@components'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-courses.style'
 import { translate } from '@translate'
 import { images } from '@utils'
+import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolCoursesProps {}
 
@@ -26,8 +27,12 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const [appliedFilter, setAppliedFilter] = useState({})
+  const [isType, setIsType] = useState('')
+  const [isSelected, setIsSelection] = useState({})
 
-  const { coursesFilters, filteredCourses, resetFilters } = store.PokerSchoolStore.Courses
+  const { coursesFilters, filteredCourses, resetFilters, courses } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     if (isFocused && filteredCourses.length === 0) {
@@ -69,6 +74,32 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       videoCount={item.videoCount} />
   }
 
+  const onSelection = (index, data) => {
+    setIsSelection({ ...isSelected, ...index })
+  }
+
+  const onRemoveFilter = (type) => {
+    const tempAppliedFilter = appliedFilter
+    delete tempAppliedFilter[type]
+    const tempIsSelected = isSelected
+    delete tempIsSelected[type]
+    setAppliedFilter({ ...tempAppliedFilter })
+    setIsSelection({ ...tempIsSelected })
+  }
+
+  const renderData = () => Object.keys(appliedFilter).length === 0
+    ? courses
+    : courses.filter((item) => {
+      for (const key in appliedFilter) {
+        if (item[key] === undefined || item[key] !== appliedFilter[key])
+          return false
+      }
+      return true
+    })
+
+  const listArray = [...new Map(courses.map(item =>
+    [item[isType], item])).values()]
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -78,17 +109,59 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {filteredCourses.length > 0 &&
-      <PokerSchoolFilterButtons filters={coursesFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={resetFilters}/>}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
-        : <FlatList
+        : <>{courses.length > 0 &&
+          <FilterButtons
+            filterDetails={appliedFilter}
+            filterAudience={appliedFilter['type']}
+            filterLanguage={appliedFilter['language']}
+            removeFilter={onRemoveFilter}
+            onPress={(title) => {
+              setIsVisible(true)
+              setIsType(title)
+            }} />}<FlatList
           keyExtractor={(item, index) => String(index)}
-          data={filteredCourses}
+          data={renderData()}
           renderItem={renderItem}
           contentContainerStyle={styles.DataContainer}
           refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
           ListEmptyComponent={listEmptyComponent}
-        />}
+        /></>}
+      <SwipeModal
+        isVisible={isVisible}
+        onBackdropPress={() => setIsVisible(false)}
+        slideDirection={'bottom'}
+        onModalHide={() => setIsVisible(false)}
+        animationOffset={-500}
+        showHeader={false}
+        containerStyle={styles.FilterModalContainer}
+        modalStyle={styles.FilterModalStyle}
+      >
+        <View style={styles.ModalContainer}>
+          <View style={styles.FilterHeaderContainer}>
+            <Text style={styles.FilterModalHeader}>Select {isType}</Text>
+            <Text style={styles.FilterDoneText}
+              onPress={() => {
+                setIsVisible(false)
+                setAppliedFilter({ ...isSelected })
+              }}
+            >Done</Text>
+          </View>
+          {listArray.map((item, index) => {
+            return <CheckBox key={index}
+              checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
+              uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
+              selection={isSelected[isType] === item[isType]}
+              checked={isSelected[isType] === item[isType]}
+              title={item[isType]}
+              onPress={() => onSelection({ [isType]: item[isType] }, item)}
+              iconRight={true}
+              containerStyle={styles.FilterModalOptionContainer}
+              wrapperStyle={styles.FilterModalWrapper}
+            />
+          },)}
+        </View>
+      </SwipeModal>
     </View>
   )
 })
