@@ -176,4 +176,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontFamily: "FiraSans-Regular",
     marginTop: 12
   },
+
+  AddCashButton: {
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    backgroundColor: colors.palette.white,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginRight: 5,
+    paddingHorizontal: 5,
+    width: 70,
+    height: 26
+  } as ViewStyle,
 })

@@ -128,7 +128,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance/>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButton}/>
       <TouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon='header-notification' color={isDark ? colors.palette.white : colors.palette.black} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
