@@ -27,9 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddCashButton: {
     borderRadius: 20,
-    borderWidth: 1,
-    borderColor: colors.palette.greyB3,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.blue99F,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
