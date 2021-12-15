@@ -95,24 +95,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
+      setZoomTableData({})
+      if (isTableLoading) {
+        setTableLoading(false)
+      }
     }
   }, [zoomTableData])
   useEffect(() => {
-    if (openBuyInModal) {
+    if (openBuyInModal && zoomGameItem) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
     }
   }, [openBuyInModal])
-
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        setZoomTableData({})
-        if (isTableLoading) {
-          setTableLoading(false)
-        }
-      }
-    }, [isTableLoading]),
-  )
 
   const onPress = useRef((item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
