@@ -138,7 +138,7 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
               {preset !== 'freerolls' ? (
                 <Icon name={'online-players-count-icon'}
                   style={styles.ContentIcon}
-                  color={colors.palette.grayfc}
+                  color={colors.palette.grayFC}
                   size={14} />
               ) : (
                 <Icon name={'online-players-count-dark-icon'}
