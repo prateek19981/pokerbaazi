@@ -40,7 +40,7 @@ function getPlayerDetails(this: RoomHandler, playerDetails: any) {
         holeCards: getFormattedCards.call(this, player.holeCards),
         isFold: this.parseBool(player.isFold),
         isMuck: this.parseBool(player.isMuck),
-        handRank: player.handRank,
+        handRank: player.handRankList.map(item => ({ rank: item.handRank, isWin: item.isWin })),
       })
     })
   }
@@ -48,7 +48,7 @@ function getPlayerDetails(this: RoomHandler, playerDetails: any) {
   return result
 }
 
-function getUserAction(this: RoomHandler, roundDetail: any) {
+function getUserAction(this: RoomHandler, roundDetail: any, playerPositionMap: any) {
   const result = []
 
   if (roundDetail) {
@@ -57,7 +57,7 @@ function getUserAction(this: RoomHandler, roundDetail: any) {
         username: playerAction.playerName,
         userAction: playerAction.playerAction,
         amount: playerAction.betAmount,
-        userPosition: playerAction.userPosition,
+        userPosition: playerPositionMap[playerAction.playerName],
         time: playerAction.timeStamp,
       })
     })
@@ -66,14 +66,19 @@ function getUserAction(this: RoomHandler, roundDetail: any) {
   return result
 }
 
-function getRoundDetails(this: RoomHandler, roundDetails: any) {
+function getRoundDetails(this: RoomHandler, roundDetails: any, playerDetailsData: any) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
 
+  const playerPositionMap = playerDetailsData.reduce((previousValue, currentValue) => ({
+    ...previousValue,
+    [currentValue.playerName]: currentValue.playerPosition,
+  }), {})
+
   if (roundDetails) {
-    result.preFlop = getUserAction.call(this, roundDetails['PREFLOP'])
-    result.flop = getUserAction.call(this, roundDetails['FLOP'])
-    result.turn = getUserAction.call(this, roundDetails['TURN'])
-    result.river = getUserAction.call(this, roundDetails['RIVER'])
+    result.preFlop = getUserAction.call(this, roundDetails['PREFLOP'], playerPositionMap)
+    result.flop = getUserAction.call(this, roundDetails['FLOP'], playerPositionMap)
+    result.turn = getUserAction.call(this, roundDetails['TURN'], playerPositionMap)
+    result.river = getUserAction.call(this, roundDetails['RIVER'], playerPositionMap)
   }
 
   return result
@@ -95,7 +100,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
         communityCards: hand?.communityCards && hand?.communityCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityCards),
         communityCardsRIT: hand?.communityRITCards && hand?.communityRITCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityRITCards),
         playerDetails: getPlayerDetails.call(this, hand.playerDetailsData),
-        roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap),
+        roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
         totalPot: this.parseFloat(hand.totalPot),
       })
     }
@@ -112,7 +117,6 @@ async function getGameHandHistory(this: RoomHandler) {
       }],
     )
     return response
-    // return processGameHandHistoryDetails.call(this, response)
   } catch {
     return { success: false }
   }
