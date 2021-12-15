@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-15T04:04:52.930Z",
+    "version": "2.1.39+staging-test.soft",
+    "changes": [
+      "Raise logic updated"
+    ]
+  },
+  {
     "time": "2021-12-14T14:49:18.386Z",
     "version": "2.1.38+release.hard.force",
     "changes": [
