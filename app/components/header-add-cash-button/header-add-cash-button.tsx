@@ -1,8 +1,8 @@
 import React from 'react'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './header-add-cash-button.style'
+import { makeStyles } from './header-add-cash-button.style'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -21,6 +21,8 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
   const { showBalance = false, addChipsButtonStyle = {}, amountTextStyle = {} } = props || {}
   const navigation = useNavigation()
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
 
   const navigateToCashier = () => {
