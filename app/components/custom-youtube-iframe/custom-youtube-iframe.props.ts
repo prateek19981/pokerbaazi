@@ -28,4 +28,9 @@ export interface CustomYoutubeIframeProps {
    * callback for when the player encountered error.
    */
   onErrorCustom?: (event: string) => void;
+
+  /**
+   * Specifies the YouTube Video progress of the video to be played.
+   */
+  videoProgress?: number
 }

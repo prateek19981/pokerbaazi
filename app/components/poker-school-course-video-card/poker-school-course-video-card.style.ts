@@ -22,6 +22,12 @@ export const styles = StyleSheet.create({
     borderRadius: 24,
   } as ViewStyle,
 
+  Tick: {
+    position: 'absolute',
+    top: 3,
+    left: 3
+  } as ViewStyle,
+
   CourseDetailContainer: {
     flex: 1,
     justifyContent: 'center',
