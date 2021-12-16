@@ -42,7 +42,7 @@ export const HomeZoomGamesListModel = types
           self.setZoomTableData(data)
         }
       }
-      self.env.sfsConnector[8080].on('sfsConnector', zoomDataListener)
+      self.env.sfsConnector[8080].once('sfsConnector', zoomDataListener)
       yield self.env.sfsConnector[8080].getLobbyDetails(11)
 
     }),
