@@ -184,9 +184,12 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function* () {
-    yield self.connector.joinRoomRequest(self.roomId)
+    console.log('initialize')
+    if (self.connector.connected && self.connector.sfs.isConnected) {
+      yield self.connector.joinRoomRequest(self.roomId)
 
-    self.setReplacingTable(false)
+      self.setReplacingTable(false)
+    }
   }),
 
   getPlayerStats: flow(function* (isTourney, userIds) {
