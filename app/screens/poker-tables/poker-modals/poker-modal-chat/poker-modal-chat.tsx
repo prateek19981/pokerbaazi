@@ -1000,7 +1000,7 @@ const PokerModalChatComponent = memo(
                     multiline={true}
                   />
                   <View style={styles.SendMsgIconContainer}>
-                    <TouchableOpacity
+                    {!store.PokerTables.activeTable?.newGameEngine && <TouchableOpacity
                       activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                       style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
                       onPress={checkPermissionAudio}
@@ -1008,9 +1008,9 @@ const PokerModalChatComponent = memo(
                       <AnimatedFastImage
                         source={images['image_audio_note']}
                         style={[styles.StartRecordButton, { opacity: iconOpacity }]}
-                        resizeMode="contain"
+                        resizeMode='contain'
                       />
-                    </TouchableOpacity>
+                    </TouchableOpacity>}
                     <TouchableOpacity
                       activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                       onPress={submitText}

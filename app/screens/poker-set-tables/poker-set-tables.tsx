@@ -45,8 +45,9 @@ export const PokerSetTables = observer(
           receivedOpenTable.current.newGameEngine &&
           receivedOpenTable.current.currentGameEngine &&
           openTableList.current.length > 0
-        )
+        ) {
           RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })
+        }
       } else if (event === 'zoom-go-to-table') {
         RootNavigation.navigate('SwitchTabs', {
           screen: 'PokerTableMain',
