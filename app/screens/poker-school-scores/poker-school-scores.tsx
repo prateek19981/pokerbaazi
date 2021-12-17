@@ -13,7 +13,7 @@ import {
 } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
-import { AnswerType, SchoolItemType, SchoolQuizFinalStatus } from '@constants'
+import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -49,7 +49,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
 
   const fetchData = async (quizId) => {
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
     }
@@ -118,11 +118,11 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       return
     }
     if (currentItemIdRef.currentItem === currentItemId) return
-    if (userQuizzesResponses[currentItemId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[currentItemId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       currentItemIdRef.currentItem = currentItemId
       await fetchNextButtonData(currentItemId)
     }
-    if (userQuizzesResponses[currentItemId]?.status !== SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId })
     }
   }
@@ -187,7 +187,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           buttonStyle={styles.ViewSolutionsButton}
           titleStyle={styles.ViewSolutionsButtonText}
           onPress={viewSolutionsHandler}
-          disabled={userQuizzesResponses[currentItemIdRef.currentItem]?.status !== SchoolQuizFinalStatus.COMPLETED}
+          disabled={userQuizzesResponses[currentItemIdRef.currentItem]?.status !== SchoolQuizVideoFinalStatus.COMPLETED}
         />
       </View>
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler} /> : null} */}

@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { Device, images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-questionnaire.styles'
-import { SchoolItemType, SchoolQuizFinalStatus, StatusType } from '@constants'
+import { SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
 
 interface QuestionnaireProps {
   route: {
@@ -39,8 +39,8 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
   const { quizType } = store.PokerSchoolStore.Courses
 
-  const isShowSolution = userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED && enabledSolution
-  const quizStatus = userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED && enabledSolution ? StatusType.COMPLETED : null
+  const isShowSolution = userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED && enabledSolution
+  const quizStatus = userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED && enabledSolution ? StatusType.COMPLETED : null
 
   const fetchData = async () => {
     setIsLoading(true)
@@ -90,7 +90,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
           'componentId': quizId,
           'componentType': SchoolItemType.QUIZ,
           'progressData': {
-            'status': SchoolQuizFinalStatus.COMPLETED,
+            'status': SchoolQuizVideoFinalStatus.COMPLETED,
           },
           'userAnswers': userQuizzesResponses[quizId].userAnswers,
         }
