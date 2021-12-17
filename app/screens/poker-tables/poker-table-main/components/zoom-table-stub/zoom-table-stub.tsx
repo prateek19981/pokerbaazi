@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
@@ -19,8 +19,16 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   const navigation = useNavigation()
   const zoomGameBuyIn = useRef(null)
   const blocker = route?.params?.blocker
+  const [isTableLoading, setTableLoading] = useState(false)
+
+  const handleTableLoading =()=>{
+    if (isTableLoading) {
+      setTableLoading(false)
+    }
+  }
 
   const onPressBuyIn = useRef(async (buyInAmount) => {
+    setTableLoading(true)
     const table = await store.PokerTables.joinZoomTable(buyInAmount)
     const popAction = StackActions.pop(1)
     navigation.navigate('SwitchTabs', {
@@ -53,6 +61,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   }).current
 
   const handleBuyInModal = () => {
+    handleTableLoading()
     const popAction = StackActions.pop(1)
     navigation.navigate('SwitchTabs', {
       screen: 'PokerTableMain',
@@ -89,7 +98,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           resizeMode={'contain'}
         />
       </CustomImageBackground>
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal}  isLoading={isTableLoading} />
     </>
   )
 }

@@ -109,8 +109,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       navigation.navigate('HomePrivateGames')
     } else if (gameState.state?.isPracticeGame) {
       navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
-    } else if (gameState.state?.isZoomGame) {
-      navigation.navigate('HomeZoomGames')
     } else {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
     }

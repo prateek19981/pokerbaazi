@@ -2,7 +2,7 @@ export interface PokerModalBuyInComponentProps {
   bigBlind: number
   smallBlind: number
   gameId: number
-  onModalHide: (leaveLobby: boolean) => void
+  onModalHide: () => void
   onPress: (buyInAMount) => void
   isLoading: boolean
 }
