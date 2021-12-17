@@ -1,16 +1,24 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { View, Alert, RefreshControl } from 'react-native'
+import { View, Alert, RefreshControl, Text, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuizCard, PokerSchoolPromotionalCard } from '@components'
-import { colors } from '@theme'
+import {
+  GenericErrorLottie,
+  LoadProgress,
+  ScreenHeader,
+  PokerSchoolQuizCard,
+  PokerSchoolPromotionalCard,
+  CheckBox, SwipeModal, CustomSafeAreaView,
+} from '@components'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { images, ScrollView } from '@utils'
+import { Device, images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 import { SchoolQuizFinalStatus } from '@constants'
+import { FilterButtons } from './filter-buttons/filter-buttons'
 
 const screenId = 'PokerSchoolFreeQuizzes'
 
@@ -24,9 +32,13 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const [appliedFilter, setAppliedFilter] = useState({})
+  const [isType, setIsType] = useState('')
+  const [isSelected, setIsSelection] = useState({})
 
-  const fetchData = async () => {
-    await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
+  const fetchData = () => {
+    store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
   }
 
   useEffect(() => {
@@ -39,6 +51,8 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
 
   const onRefresh = async () => {
     setRefreshing(true)
+    setAppliedFilter({})
+    setIsSelection({})
     await fetchData()
     setRefreshing(false)
   }
@@ -65,8 +79,44 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
     Alert.alert('To be discussed')
   }
 
+  const onSelection = (index, data) => {
+    setIsSelection({ ...isSelected, ...index })
+  }
+
+  const onRemoveFilter = (type) => {
+    const tempAppliedFilter = appliedFilter
+    delete tempAppliedFilter[type]
+    const tempIsSelected = isSelected
+    delete tempIsSelected[type]
+    setAppliedFilter({ ...tempAppliedFilter })
+    setIsSelection({ ...tempIsSelected })
+  }
+
+  const renderItem = ({ item }) => {
+    return (
+      <PokerSchoolQuizCard
+        containerStyle={styles.Tile}
+        title={item.quizTitle}
+        question={item.questionCount}
+        quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
+        key={item.quizId}
+        onPress={() => quizNavigationHandler(item.quizId, freeQuizzes)}
+      />
+    )
+  }
+
+  const renderData = () => Object.keys(appliedFilter).length === 0
+    ? freeQuizzes
+    : freeQuizzes.filter((item) => {
+      for (const key in appliedFilter) {
+        if (item[key] === undefined || item[key] !== appliedFilter[key])
+          return false
+      }
+      return true
+    })
+
   return (
-    <View style={styles.Container}>
+    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
@@ -74,22 +124,61 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
-      <ScrollView
-        contentContainerStyle={styles.Container}
-        style={styles.ListContentContainer}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh}/>}
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
+        : <>{freeQuizzes.length > 0 &&
+          <FilterButtons
+            filterDetails={appliedFilter}
+            filterLanguage={appliedFilter['language']}
+            removeFilter={onRemoveFilter}
+            onPress={(title) => {
+              setIsVisible(true)
+              setIsType(title)
+            }} />}<FlatList
+        keyExtractor={(item, index) => String(index)}
+        data={renderData()}
+        renderItem={renderItem}
+        contentContainerStyle={styles.ScrollContainer}
+        showsHorizontalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+        ListEmptyComponent={listEmptyComponent}
+      /></>}
+      {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
+      <SwipeModal
+        isVisible={isVisible}
+        onBackdropPress={() => setIsVisible(false)}
+        slideDirection={'bottom'}
+        onModalHide={() => setIsVisible(false)}
+        animationOffset={-500}
+        showHeader={false}
+        containerStyle={styles.FilterModalContainer}
+        modalStyle={styles.FilterModalStyle}
       >
-        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : freeQuizzes.length ? <>{freeQuizzes.map(item => <PokerSchoolQuizCard
-          containerStyle={styles.Tile}
-          title={item.quizTitle}
-          question={item.questionCount}
-          quizStatus={store.PokerSchoolStore.Quiz.getQuizStatus(item.quizId)}
-          key={item.quizId}
-          onPress={() => quizNavigationHandler(item.quizId, freeQuizzes)}
-        />)}
-        {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
-        </> : <View style={styles.EmptyStateMessage}>
-          {listEmptyComponent()}</View>}</ScrollView>
-    </View>
+        <View style={styles.ModalContainer}>
+          <View style={styles.FilterHeaderContainer}>
+            <Text style={styles.FilterModalHeader}>Select {isType}</Text>
+            <Text style={styles.FilterDoneText}
+              onPress={() => {
+                setIsVisible(false)
+                setAppliedFilter({ ...isSelected })
+              }}
+            >Done</Text>
+          </View>
+          {[...new Map(freeQuizzes.map(item =>
+            [item[isType], item])).values()].map((item, index) => {
+            return <CheckBox key={index}
+              checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
+              uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
+              selection={isSelected[isType] === item[isType]}
+              checked={isSelected[isType] === item[isType]}
+              title={item[isType]}
+              onPress={() => onSelection({ [isType]: item[isType] }, item)}
+              iconRight={true}
+              containerStyle={styles.FilterModalOptionContainer}
+              wrapperStyle={styles.FilterModalWrapper}
+            />
+          })}
+        </View>
+      </SwipeModal>
+    </CustomSafeAreaView>
   )
 })

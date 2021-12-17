@@ -46,7 +46,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const [isLoading, setIsLoading] = useState(true)
 
-  const { nextItem, starRating, ratings, ratingSubmitting } = rootStore.PokerSchoolStore.Courses
+  const { nextItem, starRating, ratingSubmitting } = rootStore.PokerSchoolStore.Courses
   const [userRating, setUserRating] = useState(starRating)
 
   useEffect(() => {
@@ -111,7 +111,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer} pointerEvents={ratingSubmitting ? 'none' : 'box-none'}>
           {Object.keys(userRating).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={!!ratings.individualRating || ratingSubmitting }>
+            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
               {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
             </TouchableOpacity>
           ))}

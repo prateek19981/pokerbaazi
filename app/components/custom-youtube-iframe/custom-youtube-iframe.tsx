@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
@@ -11,9 +11,10 @@ import { LogBox } from 'react-native'
 
 export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
 
-  const { onChangeStateCustom, onVideoProgress, onErrorCustom, ...rest } = props
+  const { onChangeStateCustom, onVideoProgress, onErrorCustom, videoProgress, ...rest } = props
   const playerRef = useRef(null)
   const intervalRef = useRef({ interval: null }).current
+  const seekToRef = useRef(true)
 
   const onError = (syntheticEvent) => {
     onErrorCustom(syntheticEvent)
@@ -26,6 +27,8 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   const addVideoProgressListener = () => {
+    !!videoProgress && seekToRef.current && playerRef.current.seekTo(videoProgress, true)
+    seekToRef.current = false
     intervalRef.interval = setInterval(async () => {
       const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
       onVideoProgress(elapsedSec)
@@ -44,6 +47,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     ])
 
     if (props.videoId) {
+      seekToRef.current = true
       removeVideoProgressListener()
     }
   }, [props.videoId])

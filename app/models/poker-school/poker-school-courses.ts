@@ -1,8 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
+import uniqBy from 'lodash/uniqBy'
+import moment from 'moment'
+
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
-import uniqBy from 'lodash/uniqBy'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizFinalStatus } from '../../constants/school.constants'
+import { SNACKBAR_STATUS } from '@constants'
 
 const initialState = {
   courses: [],
@@ -168,6 +171,19 @@ export const PokerSchoolCoursesModel = types
       return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === SchoolQuizFinalStatus.COMPLETED)
     },
 
+    getVideoProgress: (videoId) => {
+      if (self.videoStatus[videoId]) {
+        if (self.videoStatus[videoId].status && self.videoStatus[videoId].status === SchoolQuizFinalStatus.COMPLETED) return 100
+        const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
+        return Math.round(Math.round(self.videoStatus[videoId].userViewed) / moment.duration(`00:${videoObj.duration}`).asSeconds() * 100)
+      }
+      return 0
+    },
+
+    getViewedDuration: (videoId) => {
+      return self.videoStatus[videoId]?.userViewed ? self.videoStatus[videoId]?.userViewed : 0
+    },
+
     fetchCoursesList: flow(function* () {
       try {
         const { msg } = yield Api.getSchoolCourses()
@@ -287,6 +303,7 @@ export const PokerSchoolCoursesModel = types
         ...self.videoStatus[videoId],
         userViewed: viewedDuration
       }
+      self.videoStatus = { ...self.videoStatus }
     },
 
     postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
@@ -331,6 +348,11 @@ export const PokerSchoolCoursesModel = types
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
         self.ratingSubmitting = false
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'accountApi.updateRatingSuccess',
+        })
         return true
       } catch (error) {
         self.ratingSubmitting = false

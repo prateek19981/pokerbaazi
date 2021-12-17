@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View, FlatList, RefreshControl, TouchableOpacity, Text, Alert, InteractionManager } from 'react-native'
+import { View, FlatList, RefreshControl, Text, Alert, InteractionManager } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CustomImage,
+  CustomImage, CustomTouchableOpacity,
   GenericErrorLottie,
   HeaderAddCashButton,
   IconHeader,
@@ -233,15 +233,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity
+        <CustomTouchableOpacity
           key={`key-${index}`}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }
         >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ))}
     </View>
   )
@@ -293,14 +292,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <View style={styles.MarginHelper} />
       <TinyCarousel tournamentBanners={privateTablesListBanners} from={translate(`trackingEventNames.privateGamesBannerClicked`)} />
       <View style={styles.ActionButtonWrapper} >
-        <TouchableOpacity onPress={handleNavigateToCreateTableModal} activeOpacity={0.5} style={styles.ActionButton} >
+        <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
           <CustomImage source={images['image_create']} style={styles.Icon} />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} activeOpacity={0.5} style={styles.ActionButton}>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} style={styles.ActionButton}>
           <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
           <CustomImage source={images['image_join']} style={styles.Icon} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       {isLoading
         ? <LoadProgress visible={true} />

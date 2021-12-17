@@ -73,11 +73,13 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
                   </View>
                 </View>
               </View>
-              {isShareableContent &&
+              {
+                isShareableContent &&
                 <TouchableOpacity activeOpacity={0.5} onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
                   <Text style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</Text>
                   <CustomImage source={images['image_share']} style={styles.shareIcon} />
-                </TouchableOpacity>}
+                </TouchableOpacity>
+              }
             </View>
           </>
         )}

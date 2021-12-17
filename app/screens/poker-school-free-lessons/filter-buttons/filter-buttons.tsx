@@ -23,9 +23,9 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const [isVisible, setVisible] = useState(show)
 
   const filters = [
+    { title: filterLanguage, key: 'language' },
     { title: filterGame, key: 'gameType' },
-    { title: filterAudience, key: 'audience' },
-    { title: filterLanguage, key: 'language' }
+    { title: filterAudience, key: 'audience' }
   ]
 
   const totalFilterCount = Object.keys(filterDetails).length

@@ -10,7 +10,7 @@ export class PostLegacyUserActivateUpdate implements BaseApiHandler {
   async invoke(payload): Promise<AuthResult> {
     const result = await ApiService.getInstance().post(`${API_PATH.UPDATE_LEGACY_USER}`, payload, {
       baseURL: config.AUTH_URL,
-      extras: {                              
+      extras: {
         timeout: AUTH_API_TIMEOUT,
       }
     })

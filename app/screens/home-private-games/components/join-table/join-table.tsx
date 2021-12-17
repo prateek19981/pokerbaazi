@@ -1,8 +1,8 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { View, TouchableOpacity, Text, Alert, ActivityIndicator } from 'react-native'
+import { View, Text, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { BetterInput, CardView, Header } from '@components'
+import { BetterInput, CardView, CustomTouchableOpacity, Header } from '@components'
 import { styles } from './join-table.style'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -37,9 +37,9 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
   const [errorMsg, setErrorMsg] = useState('')
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (
@@ -99,11 +99,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       <Header
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
-        containerStyle={{
-          backgroundColor: colors.palette.blue04,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <CardView style={styles.CardView} >
         <View style={styles.InputWrapper} >
@@ -125,12 +121,12 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           />
           <Text style={styles.InfoText} >{translate(`privateTable.enterInviteCode`)}</Text>
         </View>
-        <TouchableOpacity onPress={handleJoinPrivateTable} activeOpacity={0.5} style={styles.JoinButton}>
+        <CustomTouchableOpacity onPress={handleJoinPrivateTable} style={styles.JoinButton}>
           {isLoading
             ? <ActivityIndicator color={colors.palette.whiteFF}/>
             : <Text style={styles.JoinButtonText}>{translate(`privateTable.joinPrivateTable`)}</Text>}
 
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </CardView>
     </View>
   )
