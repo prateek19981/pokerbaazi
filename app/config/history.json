@@ -1,5 +1,13 @@
 [
   {
+    "time": "2021-12-17T06:37:57.067Z",
+    "version": "2.1.40+staging-prod.soft",
+    "changes": [
+      "Logs added for auth flow",
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2021-12-15T04:04:52.930Z",
     "version": "2.1.39+staging-test.soft",
     "changes": [
