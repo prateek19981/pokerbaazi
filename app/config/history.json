@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-17T07:26:57.544Z",
+    "version": "2.1.41+staging-prod.soft",
+    "changes": [
+      "GIft lottie updated"
+    ]
+  },
+  {
     "time": "2021-12-17T06:37:57.067Z",
     "version": "2.1.40+staging-prod.soft",
     "changes": [
