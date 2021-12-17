@@ -17,7 +17,7 @@ import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
-import { SchoolItemType, SchoolQuizFinalStatus } from '@constants'
+import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -64,7 +64,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = { goBackRoute, quizId }
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -78,8 +78,8 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     }), [])
 
   const ratingHandler = async (rating) => {
-    for (let i = 1; i <= rating; i++) {
-      userRating[i] = true
+    for (let i = 1; i <= 5; i++) {
+      userRating[i] = i <= rating
     }
     setUserRating(userRating)
     const payload = {

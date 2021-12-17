@@ -81,3 +81,5 @@ export * from './horizontal-filter/horizontal-filter'
 export * from './poker-school-filter-buttons/poker-school-filter-buttons'
 export * from './poker-school-course-video-card/poker-school-course-video-card'
 export * from './poker-school-course-quiz-card/poker-school-course-quiz-card'
+export * from './poker-school-course-progress-card/poker-school-course-progress-card'
+

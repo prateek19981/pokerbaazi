@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { AnswerType, SchoolQuizFinalStatus, StatusType } from '@constants'
+import { AnswerType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -44,7 +44,7 @@ export const PokerSchoolQuizModel = types
   }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
-      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizFinalStatus.COMPLETED ? StatusType.COMPLETED
+      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? StatusType.COMPLETED
         : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
           : StatusType.STARTED
     },
@@ -159,7 +159,7 @@ export const PokerSchoolQuizModel = types
         self.isQuizSubmitted = true
         yield Api.postUserSchoolProgress(payload)
         self.userQuizzesResponses[payload.componentId] = {
-          status: SchoolQuizFinalStatus.COMPLETED,
+          status: SchoolQuizVideoFinalStatus.COMPLETED,
           userAnswers: { ...self.userQuizzesResponses[payload.componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }
