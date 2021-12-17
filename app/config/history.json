@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-17T09:46:40.380Z",
+    "version": "2.1.42+release.soft.force",
+    "changes": [
+      "Bug Fixes and Performance Improvements"
+    ]
+  },
+  {
     "time": "2021-12-17T07:26:57.544Z",
     "version": "2.1.41+staging-prod.soft",
     "changes": [
