@@ -585,17 +585,19 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful!')
-    this.connected = true
+    // this.connected = true
     this.sfs.enableLagMonitor(true, 3)
-    this.emit('login_success', evtParams)
+    if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
+      this.joinRoomRequest(LOBBY_ROOM_NAME)
+      console.log(this.address)
+    }
     if (!SfsConnector.sessionId) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
-      if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
-        this.joinRoomRequest(LOBBY_ROOM_NAME)
-      }
     }
+    // this.emit('login_success', evtParams)
+
   }
 
   onLogout() {
@@ -648,7 +650,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onRoomJoined(evtParams: any) {
     try {
-      console.info('onRoomJoined called ', evtParams.room._name)
+      console.info('onRoomJoined called ', evtParams.room._name, this.address)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
           const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser, configId } = JSON.parse(
@@ -661,9 +663,16 @@ export class SfsConnector extends SfSBaseConnector {
           this.emit('room_joined', this.joinedRoom[evtParams.room._name])
         }
 
-        this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-        this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
       }
+      if (evtParams.room?._name === LOBBY_ROOM_NAME) {
+        setTimeout(() => {
+          this.connected = true
+          this.emit('login_success', evtParams)
+
+        }, 100)
+      }
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
       console.log(e, 'err')
     }
@@ -672,6 +681,8 @@ export class SfsConnector extends SfSBaseConnector {
   onRoomJoinError(evtParams: any) {
     console.info('join room failure!', evtParams.errorMessage)
     this.emit('room_join_error', evtParams)
+    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
 
   onUserExitRoom(evtParams: any) {

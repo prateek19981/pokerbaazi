@@ -169,7 +169,7 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
-      if (!self.connector.connected || !self.connector.sfs.isConnected) {
+      if (!self.connector.connected || !self.connector.sfs?.isConnected) {
         self.connector.initSFS()
       } else {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
@@ -177,14 +177,15 @@ const pokerTableModelHooks = (self) => ({
         self.setConnectStatus(CONNECT_STATUS.CONNECTED)
       }
       // yield self.connector.connect()
-    } catch {}
+    } catch (e) {
+      console.error(e, 'connect')
+    }
 
     // Flags are set in socket handlers.
     // See error, connected, disconnect.
   }),
 
   initialize: flow(function* () {
-    console.log('initialize')
     if (self.connector.connected && self.connector.sfs.isConnected) {
       yield self.connector.joinRoomRequest(self.roomId)
 
