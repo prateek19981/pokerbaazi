@@ -101,7 +101,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
       })
     } else {
-      navigation.setParams({ from: null })
+      navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
 

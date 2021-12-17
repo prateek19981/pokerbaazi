@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
-import { View, TouchableOpacity, Text, Share, Pressable, Clipboard, TextInput } from 'react-native'
+import { View, Text, Share, Clipboard, TextInput } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LottieView, Header } from '@components'
+import { LottieView, Header, CustomTouchableOpacity } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -52,9 +52,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   }
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (
@@ -103,7 +103,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
           <View style={styles.InviteCodeView} >
             <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
-            <Pressable onPress={copyToClipboard}>
+            <CustomTouchableOpacity onPress={copyToClipboard}>
               <View pointerEvents="none">
                 <TextInput
                   ref={inviteCodeRef}
@@ -112,11 +112,11 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
                   editable={false}
                 />
               </View>
-            </Pressable>
+            </CustomTouchableOpacity>
           </View>
-          <TouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
+          <CustomTouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
             <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </ScrollView>
     </View>

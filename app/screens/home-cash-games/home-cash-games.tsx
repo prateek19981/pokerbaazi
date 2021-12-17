@@ -86,7 +86,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
       })
     } else {
-      navigation.setParams({ from: null })
+      navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
 
