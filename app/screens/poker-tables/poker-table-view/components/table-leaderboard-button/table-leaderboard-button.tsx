@@ -44,7 +44,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
     const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
 
-    if (data.leaderboardId) {
+    if (data?.leaderboardId) {
       const { leaderboardId, groupId } = data
       await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
 

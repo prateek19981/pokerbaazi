@@ -141,8 +141,7 @@ const PokerModalBuyInComponent = memo(
         store.CashierStore.claimPracticeChips(screenId)
       } else {
         closeModal()
-        const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-        navigation.navigate('CashierAddCash', params)
+        navigation.navigate('CashierAddCash')
       }
     }
 
