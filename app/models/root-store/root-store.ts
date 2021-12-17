@@ -52,7 +52,6 @@ import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
-import { HomeZoomGamesListModel } from '../home-zoom-games/home-zoom-games-list'
 import { SnackbarOptions } from '../toaster/toaster-store'
 
 const rootStoreProps = {
@@ -72,7 +71,6 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
-  HomeZoomGames: types.optional(HomeZoomGamesListModel, {}),
 
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),

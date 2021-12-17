@@ -253,7 +253,7 @@ const PokerModalBuyInComponent = memo(
 interface ZoomModalBuyInProps{
   onPress: (buyInAmount) => void
   handleBuyInModal: () => void
-  isLoading: boolean
+  isLoading?: boolean
 }
 export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
   const store = useStores()

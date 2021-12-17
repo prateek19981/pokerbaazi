@@ -21,7 +21,7 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { GameList, FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
-import { ZoomModalBuyIn } from '../home-zoom-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 
 enum GameId {
   Holdem = 1,

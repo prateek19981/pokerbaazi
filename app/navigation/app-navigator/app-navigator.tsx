@@ -123,7 +123,6 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   PokerSchoolPracticeGames,
-  HomeZoomGames,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
@@ -359,7 +358,6 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='HomeCashGames' component={HomeCashGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourney' component={HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeSitAndGo' component={HomeSitAndGo} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='HomeZoomGames' component={HomeZoomGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeTourneyDetails' component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='TourneySatelliteListing' component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePracticeGames' component={HomePracticeGames} options={styles.mainScreenConfig}/>

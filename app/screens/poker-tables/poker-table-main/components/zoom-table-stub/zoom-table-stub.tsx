@@ -8,7 +8,7 @@ import { useStores } from '@models'
 import { assets } from '../../../poker-table-view/poker-table-view.assets'
 
 import { styles } from '../../poker-table-main.styles'
-import { ZoomModalBuyIn } from '../../../../home-zoom-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { ZoomModalBuyIn } from '../../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { StackActions, useFocusEffect } from '@react-navigation/native'
 
 export interface ZoomTableStubProps {
@@ -37,7 +37,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           text: 'Lobby',
           style: 'default',
           onPress: () => {
-            navigation.navigate('HomeZoomGames')
+            navigation.navigate('HomeCashGames')
           },
         },
       ])

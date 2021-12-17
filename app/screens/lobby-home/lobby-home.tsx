@@ -53,36 +53,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const isFocused = useIsFocused()
   const store = useStores()
 
-  const { mainBanners: _mainBanners } = store.AppStaticConfigStore
-  const mainBanners = [..._mainBanners, {
-    type: 'zoom-game',
-    titleOne: 'Zoom',
-    titleTwo: ' Games',
-    imageSrc: 'CashGames',
-    imageUri: '',
-    contentTextColor: '#FFFFFF',
-    backgroundColor: '#041B67',
-    buttonText: 'VIEW ALL',
-    buttonBackgroundColor: '#041B67',
-    buttonBorderColor: '#FFFFFF',
-    buttonTextColor: '#FFFFFF',
-    showEyeButton: false,
-    toolTipText:
-      "Poker games played with a minimum buy-in but not a pre-determined fixed amount. Players start with a chip stack equal to their buy-in amount. Players compete to win other players' chips.",
-    helperText: 'Now playing',
-    helperText2: '652',
-    locked: true,
-    onTap: {
-      type: 'navigation',
-      screen: 'HomeZoomGames',
-      redirectionType: 'SCREEN',
-      redirectionParams: {
-        redirectionUrl: "HomeZoomGames"
-      },
-      params: {
-      },
-    },
-  }]
+  const { mainBanners } = store.AppStaticConfigStore
 
   const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
   const tinyCarouselData = Object.keys(tinyCarousel || { })

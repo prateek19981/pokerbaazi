@@ -123,7 +123,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               {
                 text: "Lobby",
                 style: "default",
-                onPress: () => { navigation.navigate('HomeZoomGames') }
+                onPress: () => { navigation.navigate('HomeCashGames') }
               }
             ]
           )
