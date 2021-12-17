@@ -22,7 +22,7 @@ export enum SchoolItemType {
   QUIZ = 'quiz'
 }
 
-export enum SchoolQuizFinalStatus {
+export enum SchoolQuizVideoFinalStatus {
   COMPLETED = 'completed'
 }
 

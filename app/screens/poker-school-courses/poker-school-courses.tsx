@@ -4,12 +4,13 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  PokerSchoolFilterButtons,
   GenericErrorLottie,
   LoadProgress,
   PokerSchoolCourseCard,
   ScreenHeader,
-  StatusBar, CheckBox, SwipeModal,
+  StatusBar,
+  CheckBox,
+  SwipeModal,
 } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'

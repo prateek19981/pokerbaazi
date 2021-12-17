@@ -27,7 +27,7 @@ import { translate } from '@translate'
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
 import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
-import { DialogStatus, SchoolItemType, SchoolQuizFinalStatus } from '@constants'
+import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface SchoolHomeProps {}
 
@@ -92,7 +92,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)

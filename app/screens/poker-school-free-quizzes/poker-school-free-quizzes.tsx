@@ -17,7 +17,7 @@ import { translate } from '@translate'
 import { Device, images, ScrollView } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
-import { SchoolQuizFinalStatus } from '@constants'
+import { SchoolQuizVideoFinalStatus } from '@constants'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
 const screenId = 'PokerSchoolFreeQuizzes'
@@ -59,7 +59,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })

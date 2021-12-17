@@ -119,4 +119,5 @@ export * from './poker-school-scores/poker-school-scores'
 export * from './poker-school-video-player/poker-school-video-player'
 export * from './poker-school-video-player/poker-school-thank-you'
 export * from './poker-school-practice-games/poker-school-practice-games'
+export * from './poker-school-learning/poker-school-learning'
 //* ***************************************************************************************
