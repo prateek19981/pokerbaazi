@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, forwardRef, useImperativeHandle, useCallback, useEffect, useMemo, useRef, useState, Ref } from 'react'
-import { ActivityIndicator, Animated, Text, TouchableOpacity, View, StatusBar, TextInput } from 'react-native'
+import { ActivityIndicator, Animated, Text, View, StatusBar, TextInput } from 'react-native'
 
 import RNBootSplash from 'react-native-bootsplash'
 import isFunction from 'lodash/isFunction'
@@ -7,7 +7,7 @@ import isFunction from 'lodash/isFunction'
 import { Updater, checkAppMaintenance, Sentry } from '@services'
 import { AppKeepAwake, Device, FlatList, images } from '@utils'
 import { config } from '@config'
-import { CustomImage, LottieView, ProgressBar, SwipeModal } from '@components'
+import { CustomImage, CustomTouchableOpacity, LottieView, ProgressBar, SwipeModal } from '@components'
 
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { styles, STARTER_COLOR } from './app-starter.styles'
@@ -303,9 +303,9 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         />
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
-        <TouchableOpacity activeOpacity={0.5} onPress={onRetryPress}>
+        <CustomTouchableOpacity onPress={onRetryPress}>
           <Text style={styles.FailedDialogButtonText}>Retry</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <Text style={styles.FailedTitle}>Your Internet is disconnected.</Text>
       </Animated.View>
     </>)
@@ -336,13 +336,13 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           <View style={styles.UpdateDialogButtonContainer}>
             {
               !isForce
-                ? <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onLaterPress}>
+                ? <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onLaterPress}>
                   <Text style={styles.TextLater}>Later</Text>
-                </TouchableOpacity> : null
+                </CustomTouchableOpacity> : null
             }
-            <TouchableOpacity style={styles.UpdateDialogButton} activeOpacity={0.5} onPress={onUpdatePress}>
+            <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onUpdatePress}>
               <Text style={styles.TextUpdate}>Update</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </SwipeModal>

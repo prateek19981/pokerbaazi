@@ -19,14 +19,32 @@ export const Sentry = {
   },
 
   log: (message: string, captureContext?: CaptureContext | Severity) => {
-    return !Device.isDebug ? SentryService.captureMessage(message, captureContext) : ''
+    if (Device.isDebug) {
+      console.log(message, captureContext)
+    } else {
+      SentryService.captureMessage(message, captureContext)
+    }
   },
 
   error: (exception: any, captureContext?: CaptureContext) => {
-    return !Device.isDebug ? SentryService.captureException(exception, captureContext) : ''
+    if (Device.isDebug) {
+      console.log(exception, captureContext)
+    } else {
+      SentryService.captureException(exception, captureContext)
+    }
   },
 
   event: (event: Event) => {
     return !Device.isDebug ? SentryService.captureEvent(event) : ''
+  },
+
+  addBreadcrumb: (message: string | ObjectType) => {
+    message = typeof message === 'string' ? message : JSON.stringify(message)
+
+    if (Device.isDebug) {
+      console.log(message)
+    } else {
+      SentryService.addBreadcrumb({ message: message })
+    }
   }
 }

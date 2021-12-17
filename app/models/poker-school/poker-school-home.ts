@@ -4,6 +4,12 @@ import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {
   homeScreen: [],
+  homeScreenLiveStreamHeader: '',
+  homeScreenCoursesHeader: '',
+  homeScreenFreeLessonsHeader: '',
+  homeScreenQuizzesHeader: '',
+  homeScreenBannersHeader: '',
+  homeScreenFeedsHeader: '',
   homeScreenLiveStream: [],
   homeScreenCourses: [],
   homeScreenFreeLessons: [],
@@ -18,6 +24,12 @@ export const PokerSchoolHomeModel = types
   .model('PokerSchoolHome', {}).extend(withRootStore)
   .volatile(() => ({
     homeScreen: [],
+    homeScreenLiveStreamHeader: '',
+    homeScreenCoursesHeader: '',
+    homeScreenFreeLessonsHeader: '',
+    homeScreenQuizzesHeader: '',
+    homeScreenBannersHeader: '',
+    homeScreenFeedsHeader: '',
     homeScreenLiveStream: [],
     homeScreenCourses: [],
     homeScreenFreeLessons: [],
@@ -38,6 +50,12 @@ export const PokerSchoolHomeModel = types
         self.homeScreenQuizzes = msg.homeScreenQuizzes
         self.homeScreenBanners = msg.homeScreenBanners
         self.homeScreenFeeds = msg.homeScreenFeeds
+        self.homeScreenLiveStreamHeader = msg.homeScreenLiveStreamHeader
+        self.homeScreenCoursesHeader = msg.homeScreenCoursesHeader
+        self.homeScreenFreeLessonsHeader = msg.homeScreenFreeLessonsHeader
+        self.homeScreenQuizzesHeader = msg.homeScreenQuizzesHeader
+        self.homeScreenBannersHeader = msg.homeScreenBannersHeader
+        self.homeScreenFeedsHeader = msg.homeScreenFeedsHeader
         self.homeScreenOrder = msg.homeScreenOrder
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })

@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
-import { View, TouchableOpacity, Text, ActivityIndicator } from 'react-native'
+import { View, Text, ActivityIndicator } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, RangeSlider, Header } from '@components'
+import { CardView, CustomImage, RangeSlider, Header, CustomTouchableOpacity } from '@components'
 import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -113,9 +113,9 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
   }).current
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (
@@ -223,13 +223,12 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                       {
                         !item.slider && item?.options?.map((option, i) => {
                           return (
-                            <TouchableOpacity
+                            <CustomTouchableOpacity
                               ref={ref => {
                                 buttonsRef[item.key][i] = ref }}
                               onPress={() => {
                                 handleChange(item.key, option[item.key], i) }}
                               key={`${i + index}`}
-                              activeOpacity={0.5}
                               style={[
                                 styles.CheckIconWrapper,
                                 option.selected && styles.ActiveCheckIconWrapper
@@ -245,7 +244,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                                   option.selected ? styles.Active : styles.InActive
                                 ]}
                               />
-                            </TouchableOpacity>
+                            </CustomTouchableOpacity>
                           ) })
                       }
                     </View>
@@ -254,17 +253,16 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
               })
             }
           </View>
-          <TouchableOpacity
+          <CustomTouchableOpacity
             disabled={isCreateTableLoading}
             onPress={handleCreatePrivateTable}
-            activeOpacity={0.5}
             style={styles.JoinButton}
           >
             {isCreateTableLoading
               ? <ActivityIndicator color={colors.palette.white} />
               : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
             }
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
           <Text style={styles.InfoText} >{translate(`privateTable.createdTableValidHours`)}</Text>
         </CardView>

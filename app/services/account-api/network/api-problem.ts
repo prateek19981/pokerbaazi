@@ -29,8 +29,8 @@ export function getGeneralApiProblem(data): GeneralApiProblem {
     throw new APIError(data.message, 0)
   }
 
-  const { error } = data
-  const { code, message, details } = error[0]
+  const { error } = data || {}
+  const { code, message, details } = (error && (error[0] || error)) || data
   if (GENERAL_ERROR_CODES.includes(code)) {
     // TODO: Show Notification Toast
     // rootStore.toastStore.showToast(message)

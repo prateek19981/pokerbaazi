@@ -1,4 +1,30 @@
 export const apiErrorMessages = {
+  '0': { 'fallbackMessage': 'Network Error. Please try again' },
+  '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
+  '100': { 'fallbackMessage': 'Two factor authentication required' },
+  '101': {
+    'fallbackMessage': 'Please enter a valid OTP',
+    // 'userMfaFailed': 'User MFA Failed'
+  },
+  '102': {
+    'fallbackMessage': 'There was an error in sending OTP. Please try again or contact support',
+    'userNotFound': 'User not found.',
+  },
+  '103': { 'fallbackMessage': 'Session expired. Please login again' },
+  '120': { 'fallbackMessage': 'We could not find any details for this account. Please try again' },
+  '121': { 'fallbackMessage': 'There seems to be multiple accounts with these details. Please contact support' },
+  '122': { 'fallbackMessage': 'These details are already in use. Either choose different information or try to log-in' },
+  '123': { 'fallbackMessage': 'USER_FLOW_VALIDATION_FAILED' },
+  '124': { 'fallbackMessage': 'Phone number is not verified, Please verify once.' },
+  '125': { 'fallbackMessage': 'User\'s email is not verified , this flow requires email to be verified' },
+  '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
+  '403': { 'fallbackMessage': 'You are restricted from playing poker. For more info, please contact support' },
+  '500': { 'fallbackMessage': 'We are facing issues while connecting to our servers. Please try again' },
+  '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
+  '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
+  '1002': { 'fallbackMessage': 'Expected user info from server' },
+  '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
+
   '422028': {
     'fallbackMessage': 'The amount must be at least AMOUNT',
   },
@@ -214,30 +240,6 @@ export const apiErrorMessages = {
   '422180': {
     'fallbackMessage': 'Unable to verify document! Please check that the document ID entered matches with the uploaded document',
   },
-  '0': { 'fallbackMessage': 'Network Error. Please try again' },
-  '50': { 'fallbackMessage': 'There seems to be a technical glitch. Please try again after sometime or contact support' },
-  '100': { 'fallbackMessage': 'Two factor authentication required' },
-  '101':
-    {
-      'fallbackMessage': 'Please enter a valid OTP',
-      'UserMfaFailed': 'User MFA Failed'
-    },
-  '102': {
-    'fallbackMessage': 'There was an error in sending OTP. Please try again or contact support',
-    'userNotFound': 'User not found.',
-  },
-  '103': { 'fallbackMessage': 'Session expired. Please login again' },
-  '120': { 'fallbackMessage': 'We could not find any details for this account. Please try again' },
-  '121': { 'fallbackMessage': 'There seems to be multiple accounts with these details. Please contact support' },
-  '122': { 'fallbackMessage': 'These details are already in use. Either choose different information or try to log-in' },
-  '123': { 'fallbackMessage': 'USER_FLOW_VALIDATION_FAILED' },
-  '124': { 'fallbackMessage': 'Phone number is not verified, Please verify once.' },
-  '125': { 'fallbackMessage': 'User\'s email is not verified , this flow requires email to be verified' },
-  '130': { 'fallbackMessage': 'Phone number is already registered with another account' },
-  '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
-  '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
-  '1002': { 'fallbackMessage': 'Expected user info from server' },
-  '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
   '401000': { 'fallbackMessage': 'Unauthorized to access' },
   '401001': { 'fallbackMessage': 'Invalid Credentials' },
   '401002': { 'fallbackMessage': 'Invalid Token' },

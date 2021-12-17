@@ -50,6 +50,12 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenFreeLessons,
     homeScreenQuizzes,
     homeScreenBanners,
+    homeScreenLiveStreamHeader,
+    homeScreenCoursesHeader,
+    homeScreenFreeLessonsHeader,
+    homeScreenQuizzesHeader,
+    homeScreenBannersHeader,
+    homeScreenFeedsHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
@@ -117,7 +123,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               setShowModal={setShowModal}
               streamId={liveStream.streamId}
               key={liveStream.streamId}
-              title={liveStream.title}
+              title={homeScreenLiveStreamHeader}
               tags={liveStream.tags}
               videoURL={liveStream.videoId}
               broadcastDate={liveStream.dateTime}
@@ -132,7 +138,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const QuizHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Practice Quizzes'} navigationScreen={'PokerSchoolFreeQuizzes'} />
+        <HeaderSection title={homeScreenQuizzesHeader} navigationScreen={'PokerSchoolFreeQuizzes'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {
             homeScreenQuizzes.map((quizzes) =>
@@ -153,7 +159,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const CourseHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Courses'} navigationScreen={'PokerSchoolCourses'} />
+        <HeaderSection title={homeScreenCoursesHeader} navigationScreen={'PokerSchoolCourses'} />
         <ScrollView
           horizontal={true}
           showsHorizontalScrollIndicator={false}
@@ -182,7 +188,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const FreeLessonHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={'Individual Lessons'} navigationScreen={'PokerSchoolFreeLessons'} />
+        <HeaderSection title={homeScreenFreeLessonsHeader} navigationScreen={'PokerSchoolFreeLessons'} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
           {homeScreenFreeLessons.map((lesson) =>
             <PokerSchoolHomeFreeLessons

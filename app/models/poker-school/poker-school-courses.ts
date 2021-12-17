@@ -5,6 +5,7 @@ import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizFinalStatus } from '../../constants/school.constants'
+import { SNACKBAR_STATUS } from '@constants'
 
 const initialState = {
   courses: [],
@@ -347,6 +348,11 @@ export const PokerSchoolCoursesModel = types
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
         self.ratingSubmitting = false
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'accountApi.updateRatingSuccess',
+        })
         return true
       } catch (error) {
         self.ratingSubmitting = false
