@@ -1,7 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const ChangePasswordModel = types
@@ -12,7 +11,7 @@ export const ChangePasswordModel = types
     isPasswordStatusLoading: true,
   }))
   .actions((self) => ({
-    getPasswordStatus: flow(function* (screenId: string) {
+    getPasswordStatus: flow(function* () {
       try {
         self.isPasswordStatusLoading = true
         const resData = yield Api.getChangePasswordStatus()
@@ -34,4 +33,4 @@ export const ChangePasswordModel = types
   })
   )
 
-export type ChangePasswordStoreType = typeof ChangePasswordModel.Type;
+export type ChangePasswordStoreType = typeof ChangePasswordModel.Type

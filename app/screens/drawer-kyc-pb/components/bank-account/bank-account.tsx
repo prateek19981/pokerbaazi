@@ -12,7 +12,6 @@ import BankCard from './assets/bank-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
 
 import { styles } from './bank-account.styles'
-import { config } from '@config'
 
 export interface BankAccountScreenProps {}
 
@@ -102,7 +101,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps(screenId)
+        const { kycRemainingStep } = await store.UserStore.getKycRemainingSteps()
         if (kycRemainingStep === 0) await getDetails()
         setIsLoadingProfileDetails(false)
       })()
@@ -131,7 +130,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
 
     setIsLoading(true)
     await store.UserStore.postAccountDetails(screenId, payload)
-    await store.UserStore.getKycRemainingSteps(screenId)
+    await store.UserStore.getKycRemainingSteps()
     setIsLoading(false)
   }
 

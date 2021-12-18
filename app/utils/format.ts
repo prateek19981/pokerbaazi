@@ -202,3 +202,12 @@ export const isEmpty = (obj) => {
   }
   return true
 }
+
+/**
+ * Format the number with Local.
+ * ex : 2530000 will convert to 2,53,0000
+ * @param number
+ */
+export const formatNumber = (number: number): string => {
+  return number.toLocaleString('en-IN')
+}

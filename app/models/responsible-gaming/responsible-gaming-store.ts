@@ -1,13 +1,13 @@
 import { types } from 'mobx-state-tree'
 
 import { PokerBreakStore } from './poker-break-store'
-import { TableLimitStore } from './table-limit-store'
 import { DepositLimitStore } from './deposit-limit-store'
+import { TableLimitModel } from './table-limit-store'
 
 export const ResponsibleGamingModel = types.model('ResponsibleGamingStore', {
-  pokerBreakStore: PokerBreakStore,
-  tableLimitStore: TableLimitStore,
-  depositLimitStore: DepositLimitStore,
+  PokerBreakStore: PokerBreakStore,
+  TableLimitStore: TableLimitModel,
+  DepositLimitStore: DepositLimitStore,
 })
 
 export type ResponsibleGamingStoreType = typeof ResponsibleGamingModel.Type;

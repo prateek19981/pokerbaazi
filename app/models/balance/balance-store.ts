@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Api, Sentry } from '@services'
+import { Api } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
 import * as ApiConstants from '../../services/account-api/network/api-constants'
@@ -19,31 +19,24 @@ export const BalanceModel = types
     tdsPolicyCommissionBal: 0,
     isLoading: false,
   }))
-  .actions((self) => {
-    /**
-     * Update Balance store
-     * @param data
-     */
-    const updateBalanceStore = (balances) => {
-      self.totalCashBal = balances.totalCashBal
-      self.withdrawableBal = balances.withdrawableBal
-      self.lockedBal = balances.lockedBal
-      self.tdsCarnivalRewardPoint = balances.tdsCarnivalRewardPoint
-      self.tdsCarnivalEligiblePoint = balances.tdsCarnivalEligiblePoint
-      self.tdsCarnivalRedeemedBonus = balances.tdsCarnivalRedeemedBonus
-      self.tdsPolicyCommissionBal = balances.tdsPolicyCommissionBal
-    }
-
+  .actions((self) => ({
     /**
      * Get Balance Data
      */
-    const getBalanceDetails = flow(function* (screenId: string) {
+    getBalanceDetails: flow(function* (screenId: string) {
       try {
         self.isLoading = true
         const storeData = yield Api.getBalances()
         self.isLoading = false
         if (storeData.kind === ApiConstants.API_OK) {
-          updateBalanceStore(storeData.msg)
+          const balances = storeData.msg
+          self.totalCashBal = balances.totalCashBal
+          self.withdrawableBal = balances.withdrawableBal
+          self.lockedBal = balances.lockedBal
+          self.tdsCarnivalRewardPoint = balances.tdsCarnivalRewardPoint
+          self.tdsCarnivalEligiblePoint = balances.tdsCarnivalEligiblePoint
+          self.tdsCarnivalRedeemedBonus = balances.tdsCarnivalRedeemedBonus
+          self.tdsPolicyCommissionBal = balances.tdsPolicyCommissionBal
         } else {
           self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.getBalanceDetailFailed' })
         }
@@ -52,8 +45,6 @@ export const BalanceModel = types
         self.rootStore.showApiError({ error, defaultError: 'getBalanceDetailFailed', sentryLogText: 'getBalances' })
       }
     })
+  }))
 
-    return { getBalanceDetails }
-  })
-
-export type BalanceStoreType = typeof BalanceModel.Type;
+export type BalanceStoreType = typeof BalanceModel.Type

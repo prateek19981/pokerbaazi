@@ -8,7 +8,6 @@ export const API_SUCCESS = 'success'
 export const API_RESPONSE_TYPE = 'json'
 export type API_TYPE_OK = 'ok';
 // auth token expired code
-export const TOKEN_ERROR_CODES = [401000, 401001, 401002, 401003, 401004, 401005, 401006, 401007]
 
 // API name constant
 export const API_PATH = {

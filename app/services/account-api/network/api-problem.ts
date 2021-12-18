@@ -1,8 +1,6 @@
-import { GENERAL_ERROR_CODES } from './api-error-code'
+import { GENERAL_ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 
-import { TOKEN_ERROR_CODES } from './api-constants'
-
-export interface ERRORMSG {
+export interface ERROR_MSG {
   kind: string;
   errorMsg: string;
 }
@@ -17,7 +15,7 @@ export class APIError extends Error {
   }
 }
 
-export type GeneralApiProblem = ERRORMSG;
+export type GeneralApiProblem = ERROR_MSG;
 
 /**
  * Attempts to get a common cause of problems from an account-api-invokes response.

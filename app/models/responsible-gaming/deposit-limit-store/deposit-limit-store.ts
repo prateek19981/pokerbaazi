@@ -1,11 +1,10 @@
-import { Sentry } from '@services'
 import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
-import { cooldownDaysCalculator } from '../../../services/account-api/utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
+import { cooldownDaysCalculator } from '@utils'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -19,16 +18,16 @@ const depositStore = types.model({
   limitPerMonth: limits,
 })
 
-const errortypes = types.model('errortypes', {
-  dayLowerthanPerTransaction: types.boolean,
-  weekLowerthanPerDay: types.boolean,
-  monthLowerthanWeek: types.boolean,
+const errorTypes = types.model('errorTypes', {
+  dayLowerThanPerTransaction: types.boolean,
+  weekLowerThanPerDay: types.boolean,
+  monthLowerThanWeek: types.boolean,
   limitPerTransaction: types.boolean
 })
 
 const errors = types.model('errors', {
-  numberOfTransactions: errortypes,
-  depositLimitAmount: errortypes,
+  numberOfTransactions: errorTypes,
+  depositLimitAmount: errorTypes,
 })
 
 const DepositLimitStore = types
@@ -122,10 +121,10 @@ const DepositLimitStore = types
       self.editStore = clone(self.originalStore)
     }
 
-    const getDespositLimitData = flow(function*(screenId: string) {
+    const getDepositLimitData = flow(function*() {
       self.isDepositLimitDataLoading = true
       try {
-        const response = yield Api.getDespositLimitData()
+        const response = yield Api.getDepositLimitData()
         const { msg } = response
         const { updatedDate, isWinningPlayer } = msg
         self.isWinningPlayer = isWinningPlayer
@@ -135,7 +134,7 @@ const DepositLimitStore = types
         self.isDepositLimitDataLoading = false
       } catch (error) {
         self.isDepositLimitDataLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDespositLimitData' })
+        self.rootStore.showApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDepositLimitData' })
       }
     })
 
@@ -174,7 +173,7 @@ const DepositLimitStore = types
             })
           }
         }
-        yield getDespositLimitData(screenId)
+        yield getDepositLimitData()
       } catch (error) {
         self.isPostDepositLimitDataLoading = false
         if (error.code === 422025) {
@@ -187,7 +186,7 @@ const DepositLimitStore = types
         } else {
           self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
         }
-        yield getDespositLimitData(screenId)
+        yield getDepositLimitData()
       }
     })
 
@@ -205,9 +204,9 @@ const DepositLimitStore = types
       const LIMIT_PER_DAY = 'limitPerDay'
       const LIMIT_PER_WEEK = 'limitPerWeek'
       const LIMIT_PER_MONTH = 'limitPerMonth'
-      const DAY_LOWER_THAN_PER_TRANSACTION = 'dayLowerthanPerTransaction'
-      const WEEK_LOWER_THAN_PER_DAY = 'weekLowerthanPerDay'
-      const MONTH_LOWER_THAN_WEEK = 'monthLowerthanWeek'
+      const DAY_LOWER_THAN_PER_TRANSACTION = 'dayLowerThanPerTransaction'
+      const WEEK_LOWER_THAN_PER_DAY = 'weekLowerThanPerDay'
+      const MONTH_LOWER_THAN_WEEK = 'monthLowerThanWeek'
       const minValue = 0
       const maxValue = 500000
       const config = {
@@ -324,7 +323,7 @@ const DepositLimitStore = types
       updateIncreaseLimitMode,
       updateActiveField,
       handleCancelClick,
-      getDespositLimitData,
+      getDepositLimitData,
       postDepositLimitData,
       handleValueChange,
       updateEditStore,

@@ -16,8 +16,8 @@ export interface ResponsibleGamingProps {}
 
 export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(() => {
   const rootStore = useStores()
-  const { getTableLimitData } = rootStore.ResponsibleGamingStore.tableLimitStore
-  const { getPokerBreakData } = rootStore.ResponsibleGamingStore.pokerBreakStore
+  const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
+  const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
   const { showDialog } = rootStore.ToasterStore
 
   useEffect(() => {

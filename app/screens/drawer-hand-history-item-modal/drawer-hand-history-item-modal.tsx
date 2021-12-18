@@ -12,17 +12,17 @@ import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-hi
 
 import { styles } from './drawer-hand-history-item-modal.styles'
 
-const ScreenId = 'HandHistoryModal'
-
 interface DrawerHandHistoryItemModalProps {}
 
 export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItemModalProps> = observer(() => {
   const navigation = useNavigation()
-  const rootStore = useStores()
-  const { selectedHandIndex, getHandHistoryDetail, handsHistory } = rootStore.GamingHistoryStore
+  const store = useStores()
+  const { selectedHandIndex, handsHistory } = store.GamingHistoryStore
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handsHistory.hands[selectedHandIndex]
 
-  useEffect(() => { getHandHistoryDetail(ScreenId) }, [])
+  useEffect(() => {
+    store.GamingHistoryStore.getHandHistoryDetail()
+  }, [])
 
   return (
     <View style={styles.Container}>

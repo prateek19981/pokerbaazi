@@ -20,15 +20,20 @@ export const getFirebaseCustomClaimsUsername = async (user) => {
 export function getFirebaseUser () {
   let timeout
   return new Promise((resolve, reject) => {
-    const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(() => {
-      clearTimeout(timeout)
-      unsubscribe()
-      resolve(getFirebaseInstance().auth().currentUser)
-    })
-    timeout = setTimeout(() => {
-      unsubscribe()
-      reject(new Error('Timeout expired while checking FireBase user.'))
-    }, CHECK_FIREBASE_USER_TIMEOUT)
+    const auth = getFirebaseInstance().auth()
+    if (auth?.currentUser) {
+      return resolve(auth?.currentUser)
+    } else {
+      const unsubscribe = getFirebaseInstance().auth().onAuthStateChanged(() => {
+        clearTimeout(timeout)
+        unsubscribe()
+        resolve(getFirebaseInstance().auth().currentUser)
+      })
+      timeout = setTimeout(() => {
+        unsubscribe()
+        reject(new Error('Timeout expired while checking FireBase user.'))
+      }, CHECK_FIREBASE_USER_TIMEOUT)
+    }
   })
 }
 export const getDecodedToken: any = () => {
@@ -47,7 +52,7 @@ export async function initFirebase() {
 
     auth.onAuthStateChanged(async (user) => {
       if (user && user.isAnonymous) {
-        // user is a anon user
+        // user is an anon user
         // used by the SDK to protect some endpoints
         // do nothing
       } else {

@@ -1,20 +1,17 @@
-import * as React from 'react'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-
-import { CardView, CustomImage, Header } from '../../components'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-import { makeStyles } from './home-cash-games-item-modal.styles'
-import { CashGamesModalProps } from './home-cash-games-item-modal.props'
+import { CardView, CustomImage, Header, IconHighlightActiveTable } from '@components'
 import { convertNumberToCommasKLC, Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
-
-import { colors, Icon, useTheme } from '@theme'
+import { useStores } from '@models'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
-import { IconHighlightActiveTable } from '../../components/icon-highlight-active-table/icon-highlight-active-table'
 import { GameVariants } from '@constants'
+
+import { CashGamesModalProps } from './home-cash-games-item-modal.props'
+import { makeStyles } from './home-cash-games-item-modal.styles'
 
 const arrFilters = [
   { title: 'Heads Up', key: 'headsUp' },
@@ -63,23 +60,25 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.
-    // Otherwise it's it will display over the game table!
+    // Otherwise, it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.cashTableSelected`),
-      {
-        averageStack: item.averageStack,
-        bigBlind: item.bigBlind,
-        currentPlayersCount: item.currentPlayersCount,
-        maxPlayersCount: item.maxPlayersCount,
-        miniGameTypeId: item.gameType,
-        runItTwice: item.runItTwice,
-        straddle: item.straddle,
-        isPrivate: item.isPrivate,
-        isAnonymous: item.isAnonymous
-      },
-    )
+    if (item) {
+      trackCustomEvent(
+        store.AuthStore,
+        translate(`trackingEventNames.cashTableSelected`),
+        {
+          averageStack: item.averageStack,
+          bigBlind: item.bigBlind,
+          currentPlayersCount: item.currentPlayersCount,
+          maxPlayersCount: item.maxPlayersCount,
+          miniGameTypeId: item.gameType,
+          runItTwice: item.runItTwice,
+          straddle: item.straddle,
+          isPrivate: item.isPrivate,
+          isAnonymous: item.isAnonymous,
+        },
+      )
+    }
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
     } else {
@@ -328,11 +327,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
         rightComponent={getRightComponent()}
-        containerStyle={{
-          backgroundColor: colors.headerColor,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <View style={styles.ContentContainer}>
         <View style={styles.ModalWrapper}>

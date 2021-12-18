@@ -602,7 +602,7 @@ const authSignupInCreds = (self) => ({
         return false
       }
       Sentry.addBreadcrumb(`Trying to sign-in using creds`)
-      const result = yield Api.postUserSigninCreds(creds)
+      const result = yield Api.postUserSignInCreds(creds)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Sign-in using creds success`)
@@ -673,7 +673,7 @@ const authSignUpInOTP = (self) => ({
         return false
       }
       Sentry.addBreadcrumb(`Trying to sign-in using OTP`)
-      const result = yield Api.postUserSigninOTP(signInOtp)
+      const result = yield Api.postUserSignInOTP(signInOtp)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Sign-in sign-in OTP success`)

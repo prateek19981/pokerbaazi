@@ -38,10 +38,6 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
     setEndDatePickerVisibility(false)
   }
 
-  const handleEndConfirm = () => {
-    hideEndDatePicker()
-  }
-
   const handleStartDateConfirm = (date) => {
 
     const selectedStartDate = moment(date).format('YYYY-MM-DD')
@@ -78,7 +74,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
                 <DateRangeIcon height={24} width={24} />
               </TouchableOpacity>
             </View>
-            <Text style={styles.DateSeperator}> - </Text>
+            <Text style={styles.DateSeparator}> - </Text>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
               <TouchableOpacity
@@ -91,7 +87,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
             </View>
           </View>
 
-          <Text style={totalCoins.length > 0 ? styles.DiscriptionText : styles.ErrorDiscriptionText}>
+          <Text style={totalCoins.length > 0 ? styles.DescriptionText : styles.ErrorDescriptionText}>
             Select start and end date to view your accumulated coins
           </Text>
         </View>
@@ -125,7 +121,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         date={new Date(startDate)}
         customCancelButtonIOS={() => null}
         pickerContainerStyleIOS={styles.PickerContainer}
-        modalStyleIOS={{ justifyContent: 'center' }}
+        modalStyleIOS={styles.PickerModal}
         isVisible={isStartDatePickerVisible}
         mode='date'
         headerTextIOS={'Select Start Date'}
@@ -139,7 +135,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         date={new Date(endDate)}
         customCancelButtonIOS={() => null}
         pickerContainerStyleIOS={styles.PickerContainer}
-        modalStyleIOS={{ justifyContent: 'center' }}
+        modalStyleIOS={styles.PickerModal}
         isVisible={isEndDatePickerVisible}
         mode='date'
         headerTextIOS={'Select End Date'}

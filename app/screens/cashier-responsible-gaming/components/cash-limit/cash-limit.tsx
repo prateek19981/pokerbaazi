@@ -15,32 +15,31 @@ const screenId = 'ResponsibleGaming.CashLimit'
 interface CashLimitProps {}
 
 export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
-  const rootStore = useStores()
-  const { cashLimitStore } = rootStore.ResponsibleGamingStore.tableLimitStore
+  const store = useStores()
+
+  const { kycRemainingSteps } = store.UserStore
+
   const {
     selectedOption,
-    postCashLimitData,
-    updateSelectedOption,
-    getFilteredOptionsList,
     isLoading,
     defaultOption
-  } = cashLimitStore
-  const { kycRemainingSteps } = rootStore.UserStore
+  } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
+
   const [show, setShow] = useState(false)
 
-  const cashLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
+  const cashLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
 
   const items = cashLimitOptionList.map(({ label, value }) => ({ label, value }))
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
-    label && updateSelectedOption(screenId, { label, value })
+    label && store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.updateSelectedOption(screenId, { label, value })
   }, [])
 
   const onSetLimit = () => {
-    postCashLimitData(screenId)
+    store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.postCashLimitData(screenId)
   }
 
-  const isButtonDiabled = defaultOption.value === selectedOption.value
+  const isButtonDisabled = defaultOption.value === selectedOption.value
 
   return (
     <>
@@ -55,7 +54,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           pickerText: styles.InputAndroidPicker
         }} onPress={() => setShow(true)}/>
         <View style={styles.CView}>
-          <TouchableOpacity disabled={isButtonDiabled} onPress={onSetLimit} style={[styles.Button, isButtonDiabled && styles.DisableButton]}>
+          <TouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
             <Text style={styles.ButtonText}>SET LIMIT</Text>
           </TouchableOpacity>
           <Text style={styles.FooterText}>
