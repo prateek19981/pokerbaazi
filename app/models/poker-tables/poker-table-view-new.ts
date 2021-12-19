@@ -281,13 +281,13 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   destroy: flow(function* () {
+    // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
+    if (Object.keys(self.connector.joinedRoom).length === 1) {
+      self.connector.setReconnectedAfterJoiningTable(false)
+    }
     delete self.connector.joinedRoom[self.roomId]
     delete self.connector
     delete self.room
-    // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
-    if (Object.keys(self.connector.joinedRoom).length === 0) {
-      self.connector.setReconnectedAfterJoiningTable(false)
-    }
     destroy(self)
   }),
 
