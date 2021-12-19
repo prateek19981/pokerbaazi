@@ -425,6 +425,7 @@ export class SfsConnector extends SfSBaseConnector {
   sfs = null
   connected = false
   isReconnectedAfterJoiningTable = false
+  isLoginInProgress = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
@@ -569,6 +570,7 @@ export class SfsConnector extends SfSBaseConnector {
   getConnection(evtParams: any) {
     if (evtParams.success) {
       this.emit('connected', evtParams)
+      this.isLoginInProgress = true
       if (SfsConnector.sessionId) {
         this.loginRequest(
           SfsConnector.username,
@@ -658,6 +660,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLoginError(evtParams: any) {
     this.connected = false
+    this.isLoginInProgress = false
     this.emit('login_failure', evtParams)
     if (evtParams.errorCode === 2) {
       this.disconnect()
@@ -687,6 +690,7 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
       if (evtParams.room?._name === LOBBY_ROOM_NAME) {
+        this.isLoginInProgress = false
         setTimeout(() => {
           this.connected = true
           this.emit('login_success', evtParams)
