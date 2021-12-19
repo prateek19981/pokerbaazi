@@ -114,6 +114,7 @@ const pokerTableModelHooks = (self) => ({
       self.setInitialized(false)
       self.connector._removeAllListeners()
       self.connector.connected = false
+      console.log('Disconnected', self.rootStore.sfsLobbyConnector.isConnected)
       if (self.rootStore.sfsLobbyConnector.isConnected) {
         self.connect()
       }
@@ -123,6 +124,7 @@ const pokerTableModelHooks = (self) => ({
   },
   reconnectedListener: () => {
     if (isAlive(self)) {
+      console.log(self.connector.isConnected, 'reconnectlistener')
       !self.connector.isConnected && self.connect()
       // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
       // }
@@ -169,6 +171,7 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
+      console.log(self.connector.connected, self.connector.sfs?.isConnected, 'connect')
       if (!self.connector.connected || !self.connector.sfs?.isConnected) {
         self.connector.initSFS()
       } else {
@@ -186,6 +189,8 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function* () {
+    console.log(self.connector.connected, self.connector.sfs?.isConnected, 'initialize', self.roomId)
+
     if (self.connector.connected && self.connector.sfs.isConnected) {
       yield self.connector.joinRoomRequest(self.roomId)
 
