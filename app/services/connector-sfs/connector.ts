@@ -465,7 +465,7 @@ export class SfsConnector extends SfSBaseConnector {
     }
 
     const config = {
-      host: '3.7.76.141',
+      host: '3.6.194.29',
       port: this.address,
       zone: 'PokerGame',
       // debug: true,
