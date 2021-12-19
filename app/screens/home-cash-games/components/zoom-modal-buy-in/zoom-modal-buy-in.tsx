@@ -109,7 +109,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      onModalHide(true)
+      onModalHide()
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -141,8 +141,7 @@ const PokerModalBuyInComponent = memo(
         store.CashierStore.claimPracticeChips(screenId)
       } else {
         closeModal()
-        const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-        navigation.navigate('CashierAddCash', params)
+        navigation.navigate('CashierAddCash')
       }
     }
 
@@ -300,13 +299,13 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     updateModalUI(data)
   }
 
-  const hide = (handleBuyIn) => {
+  const hide = () => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-    if (handleBuyIn) {
+    // if (handleBuyIn) {
       props.handleBuyInModal()
-    }
+    // }
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

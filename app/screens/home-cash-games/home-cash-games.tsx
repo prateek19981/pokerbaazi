@@ -23,9 +23,6 @@ import { GameList, FilterButtons } from './components'
 import { styles } from './home-cash-games.styles'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 
-enum GameId {
-  Holdem = 1,
-}
 export interface HomeCashGamesProps {
   route: any
   showBanners?: boolean
@@ -94,11 +91,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
       setZoomTableData({})
-      if (isTableLoading) {
-        setTableLoading(false)
-      }
+      handleTableLoading()
     }
   }, [zoomTableData])
   useEffect(() => {
@@ -106,6 +101,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
     }
   }, [openBuyInModal])
+
+  const handleTableLoading =()=>{
+    if (isTableLoading) {
+      setTableLoading(false)
+    }
+  }
 
   const onPress = useRef((item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
@@ -178,6 +179,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const handleBuyInModal = () => {
+    handleTableLoading()
     leaveZoomLobby(zoomLobbyName)
   }
 
