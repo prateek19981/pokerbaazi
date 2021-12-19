@@ -599,6 +599,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      this.joinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           serverRoomSetMap[serverAddress].forEach((tableName) => {

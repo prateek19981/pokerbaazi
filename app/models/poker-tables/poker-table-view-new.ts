@@ -114,6 +114,7 @@ const pokerTableModelHooks = (self) => ({
       self.setInitialized(false)
       self.connector._removeAllListeners()
       self.connector.connected = false
+      self.connector.setReconnectedAfterJoiningTable(true)
       console.log('Disconnected', self.rootStore.sfsLobbyConnector.isConnected)
       if (self.rootStore.sfsLobbyConnector.isConnected) {
         self.connect()
@@ -199,8 +200,8 @@ const pokerTableModelHooks = (self) => ({
       'initialise reconnect',
     )
     if (!self.connector.isLoginInProgress) {
-      if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
-        if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
+      if (self.connector.isReconnectedAfterJoiningTable) {
+        if (self.connector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             console.log('send room join request')
             yield self.connector.joinRoomRequest(self.roomId)
@@ -284,8 +285,8 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector
     delete self.room
     // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
-    if (Object.keys(self.rootStore.sfsLobbyConnector).length === 0) {
-      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
+    if (Object.keys(self.connector.joinedRoom).length === 0) {
+      self.connector.setReconnectedAfterJoiningTable(false)
     }
     destroy(self)
   }),
