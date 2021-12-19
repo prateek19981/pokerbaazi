@@ -190,11 +190,28 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     console.log(self.connector.connected, self.connector.sfs?.isConnected, 'initialize', self.roomId)
-
-    if (self.connector.connected && self.connector.sfs.isConnected) {
-      yield self.connector.joinRoomRequest(self.roomId)
-
-      self.setReplacingTable(false)
+    if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
+      if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
+        if (self.connector.connected && self.connector.sfs.isConnected) {
+          yield self.connector.joinRoomRequest(self.roomId)
+          self.setReplacingTable(false)
+        } else {
+          self.connector.connected = false
+          self.connect()
+        }
+      } else {
+        const timestamp = null
+        self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
+        self.autoExitTable()
+      }
+    } else {
+      if (self.connector.connected && self.connector.sfs.isConnected) {
+        yield self.connector.joinRoomRequest(self.roomId)
+        self.setReplacingTable(false)
+      } else {
+        self.connector.connected = false
+        self.connect()
+      }
     }
   }),
 
@@ -251,6 +268,10 @@ const pokerTableModelHooks = (self) => ({
     delete self.connector.joinedRoom[self.roomId]
     delete self.connector
     delete self.room
+    // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
+    if (Object.keys(self.rootStore.sfsLobbyConnector).length === 0) {
+      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
+    }
     destroy(self)
   }),
 
