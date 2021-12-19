@@ -196,14 +196,14 @@ const pokerTableModelHooks = (self) => ({
     console.log(`Log on process ${self.connector.isLoginInProgress}`)
     console.log(self.connector.connected, self.connector.sfs?.isConnected, 'initialize', self.roomId)
     console.log(
-      self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable,
+      self.connector.isReconnectedAfterJoiningTable,
       self.rootStore.sfsLobbyConnector.joinedTables,
       self.roomId,
       'initialise reconnect',
     )
     if (!self.connector.isLoginInProgress) {
       if (self.connector.isReconnectedAfterJoiningTable) {
-        if (self.connector.joinedTables.includes(self.roomId)) {
+        if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             console.log('send room join request')
             yield self.connector.joinRoomRequest(self.roomId)
