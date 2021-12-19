@@ -198,7 +198,7 @@ const pokerTableModelHooks = (self) => ({
       self.roomId,
       'initialise reconnect',
     )
-    if (self.connector.isLoginInProgress) {
+    if (!self.connector.isLoginInProgress) {
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
         if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
