@@ -547,6 +547,7 @@ export class SfsConnector extends SfSBaseConnector {
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
     this.connected = false
+    console.log(`Disconnected ${reason} address - ${this.address}`)
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       this.emit('disconnected')
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
@@ -586,7 +587,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful!')
+    console.info('Login successful! for' + this.address)
     // this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
@@ -603,6 +604,7 @@ export class SfsConnector extends SfSBaseConnector {
           })
         }
       })
+      console.log(this.joinedTables, 'joinedTables')
       this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
     }
@@ -660,7 +662,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.errorCode === 2) {
       this.disconnect()
     }
-    console.info('Login failure: ' + evtParams.errorMessage)
+    console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)
   }
 
   onRoomJoined(evtParams: any) {
@@ -698,7 +700,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams.errorMessage)
+    console.info('join room failure!', evtParams.errorMessage, 'address', this.address)
     this.emit('room_join_error', evtParams)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
@@ -716,6 +718,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.connected = false
     this.initSFS()
     this.emit('reconnected')
+    console.log(this.joinedRoom, 'reconnecting')
     if (Object.keys(this.joinedRoom).length > 0) {
       this.setReconnectedAfterJoiningTable(true)
     } else {

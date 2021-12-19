@@ -138,6 +138,7 @@ const pokerTableModelHooks = (self) => ({
 
   loginSuccessListener: () => {
     if (isAlive(self)) {
+      console.log('login success listener')
       self.initialize()
     }
   },
@@ -190,25 +191,36 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     console.log(self.connector.connected, self.connector.sfs?.isConnected, 'initialize', self.roomId)
+    console.log(
+      self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable,
+      self.rootStore.sfsLobbyConnector.joinedTables,
+      self.roomId,
+      'initialise reconnect',
+    )
     if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
       if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
         if (self.connector.connected && self.connector.sfs.isConnected) {
+          console.log('send room join request')
           yield self.connector.joinRoomRequest(self.roomId)
           self.setReplacingTable(false)
         } else {
+          console.log('initialised failed as not connected')
           self.connector.connected = false
           self.connect()
         }
       } else {
+        console.log('send message for table closing')
         const timestamp = null
         self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
         self.autoExitTable()
       }
     } else {
       if (self.connector.connected && self.connector.sfs.isConnected) {
+        console.log('send room join request without reconnect')
         yield self.connector.joinRoomRequest(self.roomId)
         self.setReplacingTable(false)
       } else {
+        console.log('initialised failed as not connected without isReconnect')
         self.connector.connected = false
         self.connect()
       }
