@@ -3,7 +3,7 @@ import { AuthResult, BaseApiHandler } from '../network/api-types'
 import { API_OK, API_PATH, AUTH_API_TIMEOUT } from '../network/api-constants'
 import { config } from '@config'
 
-export class PostUserSigninOTP implements BaseApiHandler {
+export class PostUserSignInOTP implements BaseApiHandler {
   /**
    * Function to invoke POST API for User Signin OTP
    */

@@ -73,3 +73,12 @@ export const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
 export const formatDate = (inputDate, outputFormat) => {
   return moment(inputDate).format(outputFormat)
 }
+
+/**
+ * Function to return days difference in today and passed date
+ * @param date string
+ */
+export const cooldownDaysCalculator = (date = '') => {
+  const today = moment()
+  return today.diff(moment(date), 'days')
+}

@@ -66,7 +66,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.green22
   } as ViewStyle,
 
-  DecreaeLimit: {
+  DecreaseLimit: {
     borderColor: colors.palette.redD5
   } as ViewStyle,
 
@@ -99,7 +99,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 20
   } as ViewStyle,
 
-  DecreaeLimitText: {
+  DecreaseLimitText: {
     color: colors.palette.redD5
   } as TextStyle,
 
@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
     marginBottom: 4
   } as TextStyle,
 
-  CardWraper: {
+  CardWrapper: {
     paddingHorizontal: 18,
   } as ViewStyle,
 

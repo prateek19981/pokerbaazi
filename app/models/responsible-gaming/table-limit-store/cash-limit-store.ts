@@ -1,32 +1,34 @@
-import { flow, getParent, types } from 'mobx-state-tree'
-
-import { Api } from '../../../../services/account-api/network/api'
-import { TableLimitStoreType } from '../index'
-import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
-import { withRootStore } from '../../../extensions/with-root-store'
 
-const options = types.model('options', {
-  label: types.string,
-  value: types.string,
-})
+import { Api } from '@services'
+import { cooldownDaysCalculator } from '@utils'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
-const CashLimitStore = types
+import { withRootStore } from '../../extensions/with-root-store'
+
+export const CashLimitModel = types
   .model('CashLimitStore', {
-    cashLimitOptionList: types.array(options),
-    defaultOption: options,
-    selectedOption: options,
-    updatedDate: types.string,
   })
   .extend(withRootStore)
   .volatile(() => ({
-    isIncreaesedLimit: false,
+    cashLimitOptionList: [],
+    defaultOption: { value: '', label: '' },
+    selectedOption: { value: '', label: '' },
+    updatedDate: '',
+    isIncreasedLimit: false,
     daysForCooldown: 7,
     isCoolDown: false,
     isLoading: false,
-  })).actions((self) => {
-    const updateCashLimitData = (pokerStoreData) => {
+  })).actions((self) => ({
+
+    onCancelClick: () => {
+      const { value = '', label = '' } = self.defaultOption
+      self.selectedOption = { label, value }
+    }
+
+  })).actions((self) => ({
+    updateCashLimitData: (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
       const selectedOption = (defaultOption && +defaultOption > 0)
         ? options.find((item) => +item.value === +defaultOption)
@@ -35,36 +37,31 @@ const CashLimitStore = types
       self.selectedOption = selectedOption
       self.cashLimitOptionList = options
       self.updatedDate = updatedDate
-    }
+    },
 
-    const getFilteredOptionsList = (isKYCApproved: boolean) => {
+    getFilteredOptionsList: (isKYCApproved: boolean) => {
       const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       return self.cashLimitOptionList.filter(({ label, value }, index) => {
         return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
       })
-    }
+    },
 
-    const updateSelectedOption = (screenId: string, value) => {
+    updateSelectedOption: (screenId: string, value) => {
       self.isCoolDown = false
       const selectedOptionIndex = self.cashLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultIndex = self.cashLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
-      self.isIncreaesedLimit = selectedOptionIndex > defaultIndex
+      self.isIncreasedLimit = selectedOptionIndex > defaultIndex
       const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-      if (defaultIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
+      if (defaultIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreasedLimit && isUserInCooldown) {
         self.isCoolDown = true
       }
       self.selectedOption = value
-    }
+    },
 
-    const onCancelClick = () => {
-      const { value = '', label = '' } = self.defaultOption
-      self.selectedOption = { label, value }
-    }
-
-    const postCashLimitData = flow(function* (screenId: string) {
+    postCashLimitData: flow(function* (screenId: string) {
       if (self.isCoolDown) {
         const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
-        onCancelClick()
+        self.onCancelClick()
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.FAILURE,
@@ -82,10 +79,10 @@ const CashLimitStore = types
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
-        if (self.isIncreaesedLimit) {
+        if (self.isIncreasedLimit) {
           self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
         }
-        const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
+        const snackbarMessage = self.isIncreasedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
@@ -99,16 +96,7 @@ const CashLimitStore = types
           self.rootStore.showApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
         }
         self.isLoading = false
-        yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
+        yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()
       }
     })
-    return {
-      updateCashLimitData,
-      updateSelectedOption,
-      onCancelClick,
-      postCashLimitData,
-      getFilteredOptionsList
-    }
-  })
-
-export default CashLimitStore
+  }))

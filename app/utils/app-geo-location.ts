@@ -37,7 +37,7 @@ const getGeoCoordinates = async () => {
     const hasPermission = Device.isIOS ? await hasIOSPermission() : await hasAndroidPermission()
     if (hasPermission) {
       latLong.hasPermission = true
-      return new Promise ((resolve, reject) => {
+      return new Promise ((resolve) => {
         Geolocation.getCurrentPosition(
           (position) => {
             latLong.latitude = position.coords.latitude
@@ -45,7 +45,7 @@ const getGeoCoordinates = async () => {
             return resolve(latLong)
           },
           (error) => {
-            Sentry.log(`errorCallback in fetching location: ${error}`)
+            Sentry.log(`errorCallback in fetching location: ${JSON.stringify(error)}`)
             return resolve(latLong)
           },
           {

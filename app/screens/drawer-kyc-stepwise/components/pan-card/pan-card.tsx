@@ -1,21 +1,26 @@
 import React, { useReducer, useState } from 'react'
-import { Platform, Text, View } from 'react-native'
+import { Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { styles } from './pan-card.styles'
+import { useNavigation } from '@react-navigation/native'
+
 import { BetterInput, Button, CardView, CustomImage } from '@components'
-import { ImagePicker } from '../image-picker/image-picker'
 import { useStores } from '@models'
+import { images, validate } from '@utils'
 import {
   formErrors,
-  formReducer, KycDocStatus, KycScreenComponentKey, PanButtonAndErrorText,
+  formReducer,
+  KycDocStatus,
+  KycScreenComponentKey,
+  PanButtonAndErrorText,
   panCardDefaultForm,
   panNumberConstraints,
   uploadDocConstraints,
 } from '../../kyc-constants'
-import { images, validate } from '@utils'
+import { ImagePicker } from '../image-picker/image-picker'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
-import { useNavigation } from '@react-navigation/native'
+
+import { styles } from './pan-card.styles'
 
 const screenId = 'KycPanCard'
 interface PanCardProps {
@@ -25,13 +30,14 @@ interface PanCardProps {
 
 export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) => {
   const { isSelectedKycType = false, releaseDocument } = props || {}
-  const rootStore = useStores()
+  const store = useStores()
   const navigation = useNavigation()
-  const { initKyc, uploadDocImage, kycInfo, getKycRemainingSteps, postDocDetails, kycRemainingSteps } = rootStore.UserStore
+
+  const { kycInfo, kycRemainingSteps } = store.UserStore
   const { documentStatus, documentNumber, documentComment } = kycInfo[KycScreenComponentKey.PAN]
   const { activeMethod = "" } = kycRemainingSteps
 
-  const { userNickname } = rootStore.AuthStore
+  const { userNickname } = store.AuthStore
   const replacedName = userNickname.replace(/[^a-z0-9]/gi, '_')
 
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
@@ -97,7 +103,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
         }
       }
 
-      const isImagesUploaded = await uploadDocImage(screenId, uploadPayload)
+      const isImagesUploaded = await store.UserStore.uploadDocImage(screenId, uploadPayload)
       if (!isImagesUploaded) {
         setIsLoading(false)
         return null
@@ -105,12 +111,12 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     }
 
     if (activeMethod !== 'invoid-stepwise') {
-      await postDocDetails(screenId, {
+      await store.UserStore.postDocDetails(screenId, {
         'doc_type': 'pan',
         'doc_no': formState.inputValues.panNumber,
       })
     } else {
-      const success = await initKyc(screenId, {
+      const success = await store.UserStore.initKyc(screenId, {
         'doc_type': 'pan',
         'doc_no': formState.inputValues.panNumber,
         'front_file_name': frontImageName
@@ -119,7 +125,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
         resetForm()
       }
     }
-    const kyc = await getKycRemainingSteps(screenId)
+    const kyc = await store.UserStore.getKycRemainingSteps()
     const status = kyc?.docDetails?.pan?.documentStatus
     if (isSelectedKycType && status === KycDocStatus.SUCCESS) {
       navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
@@ -129,7 +135,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
 
   const onCancelImagePicker = () => {
     if (!frontImage.uri) {
-      // rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
+      // store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.cancelKycImagePic' })
     }
   }
 
@@ -153,7 +159,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   }
 
   return (
-    <View style={styles.Container}>
+    <ScrollView style={styles.Container}>
       <View style={styles.Container}>
         {KycDocStatus.SUCCESS === documentStatus ? (
           <SuccessScreen/>
@@ -173,7 +179,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
               isError={formState.inputValidities.panNumber}
               errorText={formState.inputValidities.panNumber}
               editable={!isLoading}
-              // onSubmitEditing={() => Keyboard.dismiss()}
               keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
               autoFocus={true}
             />
@@ -214,6 +219,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
       </View>
       {documentStatus === KycDocStatus.PENDING && <Text style={styles.NoteText}>Our team will manually verify within 24 hours</Text>}
       <KycFooter/>
-    </View>
+    </ScrollView>
   )
 })

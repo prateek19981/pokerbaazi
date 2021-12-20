@@ -7,10 +7,12 @@ import { CustomPickerProps } from './custom-picker.props'
 import { ReactNativeModal } from '../rn-modal/rn-modal'
 import { colors } from '@theme'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
+
 // Custom Picker for android
 // Needed due to https://github.com/facebook/react-native/issues/31245 - this issue in RN 0.64 causing crash
-// Can revert back to RNPickerSelect which uses native picker once the above issue get resolved
+// Can revert to RNPickerSelect which uses native picker once the above issue get resolved
 // Status for above issue https://github.com/react-native-community/releases/issues/221
+
 export const PickerText = ({ onPress, text, style = { pickerView: {}, pickerText: {} }, disabled = false }) => (
   <TouchableWithoutFeedback onPress={onPress} disabled={disabled}>
     <View

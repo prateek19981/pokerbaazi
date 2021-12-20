@@ -3,11 +3,13 @@ import axios from 'axios'
 import { config } from '@config'
 import { SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 
+import { Sentry } from '../../sentry'
+import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
+
 import { getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
-import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
-import { TOKEN_ERROR_CODES, API_TIMEOUT } from './api-constants'
-import { Sentry } from '../../sentry'
+import { API_TIMEOUT } from './api-constants'
+import { TOKEN_ERROR_CODES } from './api-error-code'
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
@@ -189,9 +191,11 @@ class ApiService {
     this.axiosClient.interceptors.request.use(async (request) => {
       if (request.headers.common.Authorization && this.tokenExpirationTime - new Date().getTime() < REFRESH_TOKEN_TIME) {
         try {
-          const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
-          request.headers.common.Authorization = 'Bearer ' + idToken
-          this.updateAuthToken(idToken)
+          const idToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
+          if (idToken) {
+            request.headers.common.Authorization = 'Bearer ' + idToken
+            this.updateAuthToken(idToken)
+          }
         } catch (error) {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message

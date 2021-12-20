@@ -1,17 +1,16 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+
 import { LoadProgress, ScreenHeader, Button, CustomImage } from '@components'
-import { styles } from './drawer-kyc.styles'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 import { config } from '@config'
 
-const screenId = 'KYC'
+import { styles } from './drawer-kyc.styles'
 
 const StatusIcon = [
   images['image_kyc_pending_next_icon'],
@@ -65,7 +64,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
     if (newNavState.url.includes('/user/kyc/return')) {
       navigation.goBack()
       setIsLoadingKycDetails(true)
-      await store.UserStore.getKycRemainingSteps(screenId)
+      await store.UserStore.getKycRemainingSteps()
       setIsLoadingKycDetails(false)
     }
   }
@@ -73,7 +72,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   const backPress = async () => {
     navigation.goBack()
     setIsLoadingKycDetails(true)
-    await store.UserStore.getKycRemainingSteps(screenId)
+    await store.UserStore.getKycRemainingSteps()
     setIsLoadingKycDetails(false)
   }
 

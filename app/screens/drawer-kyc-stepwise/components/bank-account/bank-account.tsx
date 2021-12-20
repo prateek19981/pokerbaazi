@@ -1,24 +1,28 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
 import { Keyboard, Platform, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { styles } from './bank-account.styles'
+
 import { BetterInput, Button, CardView, CustomImage } from '@components'
+import { images, validate } from '@utils'
+import { useStores } from '@models'
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
   bankAccountConstraints,
-  bankAccountDefaultForm, BankButtonAndErrorText, BonusReleaseDocType,
+  bankAccountDefaultForm,
+  BankButtonAndErrorText,
+  BonusReleaseDocType,
   formReducer,
   KycDocStatus,
   KycScreenComponentKey,
 } from '../../kyc-constants'
-import { colors } from '@theme'
-import { images, validate } from '@utils'
-import { useStores } from '@models'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
-import { useNavigation } from '@react-navigation/native'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+
+import { styles } from './bank-account.styles'
 
 const screenId = 'KycBankAccount'
+
 interface BankAccountProps {
   isSelectedKycType?: boolean
   releaseDocument?: string
@@ -26,10 +30,11 @@ interface BankAccountProps {
 }
 
 export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((props) => {
-  const rootStore = useStores()
   const navigation = useNavigation()
+  const store = useStores()
+
   const { releaseDocument = '', isEditable = false } = props || {}
-  const { initKyc, kycInfo, getKycRemainingSteps, getProfileDetails, account } = rootStore.UserStore
+  const { kycInfo, account } = store.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
 
   const ifscNumberRef = useRef(null)
@@ -72,7 +77,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    rootStore.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
   }
 
   const onSuccess = () => {
@@ -101,13 +106,13 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       bank_name: bankName,
     }
     setIsLoading(true)
-    const success = await initKyc(screenId, payload)
+    const success = await store.UserStore.initKyc(screenId, payload)
     if (success) {
-      const { account: data = {} } = await getProfileDetails(screenId, ['account_detail'])
+      const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
       if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
         onSuccess()
       } else {
-        rootStore.ToasterStore.showSnackbar({
+        store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
           error: 'accountApi.verificationFailed',
         })
@@ -127,12 +132,12 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
-    const success = await initKyc(screenId, payload)
+    const success = await store.UserStore.initKyc(screenId, payload)
     if (success) {
-      await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+      await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
       resetForm()
     }
-    const kyc = await getKycRemainingSteps(screenId)
+    const kyc = await store.UserStore.getKycRemainingSteps()
     const { pan, address, bankDetails } = kyc?.docDetails
     if (
       (

@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { ScrollView, View } from 'react-native'
+import { View } from 'react-native'
 import { styles } from './drawer-kyc-stepwise.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenComponentKey, KycDocStatus, BonusReleaseDocType } from './kyc-constants'
 import { SnackbarStatus } from '@constants'
-import { Device } from '@utils'
 import { capitalize } from 'lodash'
 import { stringifyArray } from '../../utils/helper'
 
@@ -42,18 +41,22 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   }, [])
 
   const onChangeHeader = (headerInfo) => {
-    const { index } = headerInfo
-    const [key, config] = Object.entries(kycConfig).filter(([_, config]) => (config?.orderIndex === index))[0]
-    if (kycInfo[key].isDisabled) {
+    const { index, isDisabled } = headerInfo
+    const config : any = Object.values(kycConfig).find((config:any) => (config?.orderIndex === index))
+    console.log(kycConfig)
+    console.log(index)
+    console.log(config)
+    console.log(headerInfo)
+    if (isDisabled) {
       const error = `Verify your ${capitalize(stringifyArray(config?.dependencyDoc))} first`
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error }, { translate: false })
     } else {
-      setCurrentIndex(index)
+      setCurrentIndex(index || 0)
     }
   }
 
   const getComponents = (currentIndex) => {
-    const key = Object.entries(kycConfig).filter(([_, config]) => config?.orderIndex === currentIndex)[0][0]
+    const key = Object.keys(kycConfig).find((key) => kycConfig[key]?.orderIndex === currentIndex)
     const Component = ScreenComponent[key]
     return <Component isSelectedKycType={key === kycType} releaseDocument={releaseDocument} isEditable={isEditable}/>
   }
@@ -96,9 +99,9 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
               onPress={onChangeHeader}
             />
           )}
-          <ScrollView contentContainerStyle={[styles.Container, { height: Device.screenHeight - (!kycType ? 220 : 100) }]}>
+          <View style={styles.Container}>
             {getComponents(currentIndex)}
-          </ScrollView>
+          </View>
         </View>
       )}
     </View>

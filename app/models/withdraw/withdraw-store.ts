@@ -1,12 +1,10 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
+import { formatNumber } from '@utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { formatNumber } from '../../services/account-api/utils'
-
 import { TdsStore } from './tds-store'
 
 export const WithdrawModel = types

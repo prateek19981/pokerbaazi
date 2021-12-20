@@ -155,6 +155,14 @@ export const styles = StyleSheet.create({
     padding: 12
   } as ViewStyle,
 
+  DatePickerModal: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  OverFlowHidden: {
+    overflow: 'hidden'
+  } as ViewStyle,
+
   DescriptiveText: {
     margin: 0,
     fontSize: 10,

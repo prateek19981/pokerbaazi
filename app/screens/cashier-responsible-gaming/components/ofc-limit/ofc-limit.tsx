@@ -1,11 +1,13 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
-import { styles } from './ofc-limit.styles'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
+import { useStores } from '@models'
 import { colors } from '@theme'
 import { Device } from '@utils'
+
+import { styles } from './ofc-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.OfcLimit'
@@ -13,28 +15,28 @@ const screenId = 'ResponsibleGaming.OfcLimit'
 interface OFCLimitProps {}
 
 export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
-  const rootStore = useStores()
-  const [show, setShow] = useState(false)
+  const store = useStores()
+
+  const { kycRemainingSteps } = store.UserStore
 
   const {
     selectedOption,
-    updateSelectedOption,
-    postOFCLimitData,
-    getFilteredOptionsList,
     isLoading,
     defaultOption
-  } = rootStore.ResponsibleGamingStore.tableLimitStore.ofcLimitStore
-  const { kycRemainingSteps } = rootStore.UserStore
-  const ofcLimitOptionList = getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
+  } = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore
+
+  const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
-  const isButtonDiabled = defaultOption.value === selectedOption.value
+  const isButtonDisabled = defaultOption.value === selectedOption.value
+
+  const [show, setShow] = useState(false)
 
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
-    label && updateSelectedOption(screenId, { label, value })
+    label && store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.updateSelectedOption(screenId, { label, value })
   }, [])
 
-  const onSetLimit = () => { postOFCLimitData(screenId) }
+  const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId) }
 
   return (
     <>
@@ -51,7 +53,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
             pickerText: styles.InputAndroidPicker
           }}
           onPress={() => setShow(true)}/>
-        <TouchableOpacity disabled={isButtonDiabled} onPress={onSetLimit} style={[styles.Button, isButtonDiabled && styles.DisableButton]}>
+        <TouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>
         </TouchableOpacity>
         <Text style={styles.FooterText}>

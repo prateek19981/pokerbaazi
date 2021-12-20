@@ -3,8 +3,8 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { GameVariants } from '@constants'
@@ -16,8 +16,6 @@ import Presets from '../home-cash-games/components/game-list-item/game-list-item
 import { styles } from './drawer-hand-history-session.styles'
 
 const ITEM_HEIGHT = 127
-
-const screenId = 'HandHistory.HandHistorySession'
 
 const OFFSET_KEY = 'session'
 
@@ -63,19 +61,20 @@ const HandItem = (props) => {
 }
 
 export const DrawerHandHistorySession = observer(() => {
-  const rootStore = useStores()
-  const { getHandHistory, handsHistory, setSelectedHandIndex, isHandHistoryLoading, gameType, increaseOffset, resetOffset, isHandSessionHistoryAppending } = rootStore.GamingHistoryStore
+  const store = useStores()
+
+  const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
 
   useEffect(() => {
-    getHandHistory(screenId)
-    return () => { resetOffset(OFFSET_KEY) }
+    store.GamingHistoryStore.getHandHistory()
+    return () => { store.GamingHistoryStore.resetOffset(OFFSET_KEY) }
   }, [])
 
   const isTournament = gameType === 'tournament'
 
   const renderItem = useCallback(({ item, index }) => {
-    return <HandItem {...item} index={index} setSelectedHandIndex={setSelectedHandIndex}/>
+    return <HandItem {...item} index={index} setSelectedHandIndex={store.GamingHistoryStore.setSelectedHandIndex}/>
   }, [])
 
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
@@ -83,8 +82,8 @@ export const DrawerHandHistorySession = observer(() => {
 
   const onEndReached = () => {
     if (totalRecords > hands.length) {
-      increaseOffset(OFFSET_KEY)
-      getHandHistory(screenId)
+      store.GamingHistoryStore.increaseOffset(OFFSET_KEY)
+      store.GamingHistoryStore.getHandHistory()
     }
   }
 

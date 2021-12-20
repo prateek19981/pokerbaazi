@@ -1,8 +1,6 @@
-import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
-import { SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const GamingHistoryModel = types
@@ -142,7 +140,7 @@ export const GamingHistoryModel = types
     }),
   })).actions((self) => ({
 
-    getHandHistory: flow(function* (screenId: string) {
+    getHandHistory: flow(function* () {
       try {
         const isOffsetIncreased = self.offsets.session > 0
         self.isHandHistoryLoading = !isOffsetIncreased
@@ -169,7 +167,7 @@ export const GamingHistoryModel = types
       }
     }),
 
-    getHandHistoryDetail: flow(function* (screenId: string) {
+    getHandHistoryDetail: flow(function* () {
       try {
         self.isHandHistoryDetailLoading = true
         const payload = [

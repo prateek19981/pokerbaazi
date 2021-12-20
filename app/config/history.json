@@ -1,5 +1,14 @@
 [
   {
+    "time": "2021-12-20T08:06:28.461Z",
+    "version": "2.1.43+staging-test.hard",
+    "changes": [
+      "New home screen added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.43.apk"
+  },
+  {
     "time": "2021-12-17T09:46:40.380Z",
     "version": "2.1.42+release.soft.force",
     "changes": [

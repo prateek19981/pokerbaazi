@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 16,
   } as ViewStyle,
 
-  DiscriptionText: {
+  DescriptionText: {
     textAlign: 'center',
     fontSize: 10,
     lineHeight: 15,
@@ -67,7 +67,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
-  DateSeperator: {
+  DateSeparator: {
     textAlign: 'center',
     marginHorizontal: 8,
     alignSelf: 'center'
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
-  ErrorDiscriptionText: {
+  ErrorDescriptionText: {
     textAlign: 'center',
     fontSize: 10,
     lineHeight: 15,
@@ -88,6 +88,10 @@ export const styles = StyleSheet.create({
   PickerContainer: {
     padding: 15,
     paddingBottom: 0
+  } as ViewStyle,
+
+  PickerModal: {
+    justifyContent: 'center'
   } as ViewStyle,
 
   DetailsContainer: {
