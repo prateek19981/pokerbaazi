@@ -1,12 +1,13 @@
-import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated } from 'react-native'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { Animated, Image, View } from 'react-native'
 import FastImage from 'react-native-fast-image'
+import { images } from '@utils'
 
 export interface CustomImageRef {
   setNativeProps?: (nativeProps: object) => void
 }
 
-export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: ForwardedRef<CustomImageRef>) => {
+export const CustomImage = forwardRef(({ source, style, placeholder, ...rest }: any, ref: ForwardedRef<CustomImageRef>) => {
   // To prevent crash on android if source is an invalid url
   const normalisedSource = () => {
     const normalisedSource =
@@ -19,14 +20,32 @@ export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: For
       : source
   }
   const imageRef = useRef(null)
+  const [loaded, setLoaded] = useState(false)
 
   const setNativeProps = (nativeProps: any) => {
     imageRef.current.setNativeProps(nativeProps)
   }
 
-  useImperativeHandle(ref, () => ({ setNativeProps }))
+  const onImageLoad = () => {
+    rest.onLoad && rest.onLoad()
+    setLoaded(true)
+  }
 
-  return <FastImage ref={imageRef} source={source} style={style} {...rest}/>
+  useImperativeHandle(ref, () => ({ setNativeProps }))
+  console.log('source', source)
+  return (
+    <View style={[style, { overflow: 'hidden' }]}>
+      <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
+      {!loaded && !source?.isLocal && <Image
+        source={placeholder || images['image_placeholder']}
+        style={[style, {
+          position: 'absolute'
+        }]
+        }
+        {...rest}/>
+      }
+    </View>
+  )
 
 })
 

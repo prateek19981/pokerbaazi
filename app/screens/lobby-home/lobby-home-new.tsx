@@ -60,23 +60,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const { avatarImage } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
-  const { filteredList } = store.HomeCashGamesGroupsStore
-
-  console.log('filteredList', filteredList)
+  const { list } = store.HomeCashGamesGroupsStore
 
   const branchUnsubscribe = useRef(null)
 
   const [isFetchingData, setFetchingData] = useState(true)
-
-  // useFocusEffect(useCallback(() => {
-  //   (async () => {
-  //     setFetchingData(true)
-  //     if (store.isLobbyConnected) {
-  //       await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
-  //       setFetchingData(false)
-  //     }
-  //   })()
-  // }, [store.isLobbyConnected]))
 
   useEffect(() => {
     (async () => {
@@ -245,8 +233,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
 
   const renderRecentlyPlayed = () => {
     const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames.slice(0, 2)
-    console.log('fullRecentlyPlayedCashGames', JSON.stringify(recentlyPlayedCashGames, 0, 2))
-    console.log('slicedRecentlyPlayedCashGames', JSON.stringify(slicedRecentlyPlayedCashGames, 0, 2))
     return (
       <>
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
@@ -262,15 +248,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
               smallBlind: cashGamesItem.smallBlind
             }
             if (store.isLobbyConnected && !isFetchingData) {
-              const realCashGamesItem = filteredList.find(item => {
+              const realCashGamesItem = list.find(item => {
                 return ((item.gameId === cashGamesItem.gameType) && (item.smallBlind === cashGamesItem.smallBlind) && (item.bigBlind === cashGamesItem.bigBlind))
               })
               if (realCashGamesItem) {
                 recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
                 recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-                console.log('Found Real Item', realCashGamesItem)
               } else {
-                console.log('Not Found', cashGamesItem)
                 return null
               }
             }
