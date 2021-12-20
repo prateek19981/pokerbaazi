@@ -2,9 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
-    backgroundColor: colors.headerColor,
+    backgroundColor: colors.headerColorAlternate,
+    borderBottomWidth: 1,
   } as ViewStyle,
 
   BalanceFieldContainer: {
@@ -64,7 +65,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 25,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: colors.palette.white,
+    borderColor: isDark ? colors.palette.white : colors.palette.black00,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -72,7 +73,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   RightComponentText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: isDark ? colors.palette.white : colors.palette.black00,
   },
 
   VerifyButton: {
@@ -177,7 +178,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   CashBalanceTitle: {

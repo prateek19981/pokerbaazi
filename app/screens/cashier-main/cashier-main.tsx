@@ -82,7 +82,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors)
+  const styles = makeStyles(colors, isDark)
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
@@ -496,6 +496,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
         rightComponent={<RightHeaderComponent/>}
         containerStyle={styles.HeaderContainer}
         title={translate('cashier.title')}
+        titleColor={colors.headerTitleColorAlternate}
       />
 
       {

@@ -76,6 +76,9 @@ export const darkColors = {
    */
 
   headerColor: palette.blue1CF2,
+  headerColorAlternate: palette.blue1CF2,
+  headerTitleColor: palette.white,
+  headerTitleColorAlternate: palette.white,
 
   screenBackgroundColorLow: palette.black0E1F,
   screenBackgroundColorHigh: palette.black,

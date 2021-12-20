@@ -164,6 +164,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
     <View style={styles.Container}>
       <ScreenHeader
         title={'Winners'}
+        titleColor={colors.headerTitleColorAlternate}
         avatarImage={authDetails.avatarImage}
         containerStyle={styles.HeaderContainer}
       />

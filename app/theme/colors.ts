@@ -76,6 +76,9 @@ export const colors = {
    */
 
   headerColor: palette.blue04,
+  headerColorAlternate: palette.white,
+  headerTitleColor: palette.white,
+  headerTitleColorAlternate: palette.black00,
 
   screenBackgroundColorLow: palette.greyF2,
   screenBackgroundColorHigh: palette.white,

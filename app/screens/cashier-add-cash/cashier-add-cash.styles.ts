@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
   },
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   KeyboardView: {

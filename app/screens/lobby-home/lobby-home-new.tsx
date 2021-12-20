@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Alert,
   BackHandler,
@@ -13,7 +13,7 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import SectionRedirection from './assets/section-redirection.svg'
 import {
-  AudioPlayerComponent, CardView,
+  AudioPlayerComponent,
   CustomImage,
   HeaderAddCashButton,
   IconHeader,
@@ -27,7 +27,7 @@ import {
   deeplinkNavigate,
   Device, images,
   initBranch,
-  Storage,
+  Storage, trackCustomEvent,
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
@@ -36,6 +36,8 @@ import { translate } from '@translate'
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { config } from '@config'
 import LobbyHomeNewConfig from './poker-home.json'
+import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
+import { GAME_LIST_TYPE } from '@constants'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -46,7 +48,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  // console.log('recently', JSON.stringify(store.PokerTables.recentlyPlayedCashGames))
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
 
@@ -54,11 +55,48 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const homeConfigTheme = isDark ? homeConfig.theme.darkTheme : homeConfig.theme.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
+  const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
+
   const { avatarImage } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
+  const { filteredList } = store.HomeCashGamesGroupsStore
+
+  console.log('filteredList', filteredList)
 
   const branchUnsubscribe = useRef(null)
+
+  const [isFetchingData, setFetchingData] = useState(true)
+
+  // useFocusEffect(useCallback(() => {
+  //   (async () => {
+  //     setFetchingData(true)
+  //     if (store.isLobbyConnected) {
+  //       await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+  //       setFetchingData(false)
+  //     }
+  //   })()
+  // }, [store.isLobbyConnected]))
+
+  useEffect(() => {
+    (async () => {
+      if (isFocused && store.isLobbyConnected) {
+        await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+        setFetchingData(false)
+      }
+    })()
+  }, [store.isLobbyConnected, isFocused])
+
+  const onPress = useRef((item) => {
+    trackCustomEvent(
+      store.AuthStore,
+      translate(`trackingEventNames.cashStakeSelected`),
+      {
+        ...item
+      },
+    )
+    navigation.navigate('HomeCashGamesItemModal', { item })
+  }).current
 
   useFocusEffect(
     React.useCallback(() => {
@@ -205,14 +243,50 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
         )
   )
 
-  const renderRecentlyPlayed = () => (
-    <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-      <View style={{ paddingHorizontal: 16, marginVertical: 16, flex: 1, flexDirection: 'row' }}>
-        <CardView style={{ backgroundColor: colors.cardViewBackgroundColor, width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
-        <CardView style={{ backgroundColor: colors.cardViewBackgroundColor, width: 244, height: 63, borderRadius: 12, marginRight: 16, }}><Text></Text></CardView>
-      </View>
-    </ScrollView>
-  )
+  const renderRecentlyPlayed = () => {
+    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames.slice(0, 2)
+    console.log('fullRecentlyPlayedCashGames', JSON.stringify(recentlyPlayedCashGames, 0, 2))
+    console.log('slicedRecentlyPlayedCashGames', JSON.stringify(slicedRecentlyPlayedCashGames, 0, 2))
+    return (
+      <>
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+          {recentlyPlayedCashGames.map((cashGamesItem) => {
+            const recentlyPlayedItem = {
+              bigBlind: cashGamesItem.bigBlind,
+              coinType: 1,
+              id: 0,
+              gameId: cashGamesItem.gameType,
+              listType: GAME_LIST_TYPE.CASH_GAME,
+              minBuyIn: 0,
+              playersCount: 0,
+              smallBlind: cashGamesItem.smallBlind
+            }
+            if (store.isLobbyConnected && !isFetchingData) {
+              const realCashGamesItem = filteredList.find(item => {
+                return ((item.gameId === cashGamesItem.gameType) && (item.smallBlind === cashGamesItem.smallBlind) && (item.bigBlind === cashGamesItem.bigBlind))
+              })
+              if (realCashGamesItem) {
+                recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
+                recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
+                console.log('Found Real Item', realCashGamesItem)
+              } else {
+                console.log('Not Found', cashGamesItem)
+                return null
+              }
+            }
+            return (
+              <GameListItem
+                key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
+                item={recentlyPlayedItem}
+                isPlaceholder={false}
+                onPress={onPress}
+              />
+            )
+          })}
+        </ScrollView>
+      </>
+    )
+  }
 
   const renderSectionBody = (section) => {
     if (section.key) {
@@ -295,6 +369,32 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     )
   }
 
+  const renderSection = (section) => {
+    if (section.key) {
+      switch (section.key) {
+        case "RECENTLY_PLAYED":
+          if (!recentlyPlayedCashGames.length) {
+            return null
+          } else {
+            return (
+              <>
+                {renderSectionHeader(section)}
+                {renderSectionBody(section)}
+              </>
+            )
+          }
+        default:
+          return (
+            <>
+              {renderSectionHeader(section)}
+              {renderSectionBody(section)}
+            </>
+          )
+      }
+    }
+    return null
+  }
+
   const renderHomeScreen = () => (
     <ScrollView
       showsVerticalScrollIndicator={false}
@@ -303,8 +403,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
       <View style={styles.SectionParentContainer}>
         {homeConfig.sections.map((section) => (
           <View key={section.key} style={styles.SectionContainer}>
-            {renderSectionHeader(section)}
-            {renderSectionBody(section)}
+            {renderSection(section)}
           </View>
         ))}
       </View>

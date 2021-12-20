@@ -95,7 +95,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </TouchableOpacity>
         )}
-        {Device.isFull && rewardsEnabled ? (
+        {Device.isFull && rewardsEnabled && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('Rewards')}
@@ -104,16 +104,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Icon name={'footer-rewards-inactive'} size={20} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
-        ) : (
-          Device.isFull && (
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}>
-              <Icon name={'lobby-drawer-rewards'} size={20} />
-              <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-              <View style={styles.ComingSoonContainer}>
-                <Text style={styles.ComingSoonText}>COMING SOON</Text>
-              </View>
-            </TouchableOpacity>
-          )
         )}
         {Device.isFull && (
           <TouchableOpacity

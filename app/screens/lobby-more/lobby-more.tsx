@@ -75,6 +75,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
     <View style={styles.Container}>
       <ScreenHeader
         avatarImage={authDetails.avatarImage}
+        containerStyle={styles.HeaderContainer}
       />
 
       <FlatList
