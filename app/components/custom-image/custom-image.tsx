@@ -32,7 +32,7 @@ export const CustomImage = forwardRef(({ source, style, placeholder, ...rest }: 
   }
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
-  console.log('source', source)
+
   return (
     <View style={[style, { overflow: 'hidden' }]}>
       <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
