@@ -1,7 +1,7 @@
 import React, { memo, useRef } from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
 
-import { config } from '@config'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { CardViewProps } from './card-view.props'
 import { shadow, styles } from './card-view.styles'
@@ -39,13 +39,9 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
       styles.Container,
       style,
       disabled ? styles.Disabled : shadow(animatedShadow),
-      {
-        transform: [{
-          translateY,
-        }],
-      },
+      { transform: [{ translateY }] },
     ]}>
-      <TouchableOpacity
+      <CustomTouchableOpacity
         disabled={disabled || !onPress}
         activeOpacity={1}
         onPress={onPress}
@@ -53,21 +49,20 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
         onPressOut={shadowActive}
       >
         {children}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </Animated.View>
   )
 })
 
 const renderCardViewWithTouchable = (children, style, disabled, onPress) => {
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       style={[styles.ContainerWithShadow, style]}
       disabled={disabled || !onPress}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
       onPress={(onPress)}
     >
       {children}
-    </TouchableOpacity>)
+    </CustomTouchableOpacity>)
 }
 
 const renderCardView = (children, style) => {

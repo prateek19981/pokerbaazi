@@ -17,7 +17,7 @@ import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
-import { SchoolItemType, SchoolQuizFinalStatus } from '@constants'
+import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -46,7 +46,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const [isLoading, setIsLoading] = useState(true)
 
-  const { nextItem, starRating, ratings, ratingSubmitting } = rootStore.PokerSchoolStore.Courses
+  const { nextItem, starRating, ratingSubmitting } = rootStore.PokerSchoolStore.Courses
   const [userRating, setUserRating] = useState(starRating)
 
   useEffect(() => {
@@ -64,7 +64,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
 
   const quizNavigationHandler = useCallback((quizId) => {
     const routeParams = { goBackRoute, quizId }
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -78,8 +78,8 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     }), [])
 
   const ratingHandler = async (rating) => {
-    for (let i = 1; i <= rating; i++) {
-      userRating[i] = true
+    for (let i = 1; i <= 5; i++) {
+      userRating[i] = i <= rating
     }
     setUserRating(userRating)
     const payload = {
@@ -111,7 +111,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer} pointerEvents={ratingSubmitting ? 'none' : 'box-none'}>
           {Object.keys(userRating).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={!!ratings.individualRating || ratingSubmitting }>
+            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
               {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
             </TouchableOpacity>
           ))}

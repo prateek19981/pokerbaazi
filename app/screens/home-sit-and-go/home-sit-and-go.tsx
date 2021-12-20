@@ -103,7 +103,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
 
       })
     } else {
-      navigation.setParams({ from: null })
+      navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
 

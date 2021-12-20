@@ -173,6 +173,7 @@ const authSessionActions = (self) => ({
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
+        Sentry.addBreadcrumb({ gameUserId })
         if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
@@ -205,10 +206,11 @@ const authSessionActions = (self) => ({
                 ...gameLoginParams,
               })
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
+                Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
               } else {
-                Sentry.log(`Game token not present for user: ${gameUserId}, response: ${gameTokenResponse}`)
+                Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.rootStore.ToasterStore.showSnackbar({
                   status: SnackbarStatus.ERROR,
                   error: 'authApi.getGameTokenNotPresent',
@@ -250,16 +252,18 @@ const authSessionActions = (self) => ({
 
               try {
 
-                // Now we're using an update tocken check on the server side (when client tries to
-                // establish a connection). For now we assume that same approach is used at the backend,
+                // Now we're using an update token check on the server side (when client tries to
+                // establish a connection). For now, we assume that same approach is used at the backend,
                 // which means: SERVER WILL TELL US TOKEN ISN'T VALID BY REJECTING A CONNECT (catch block).
 
                 // An improvement point is to make this server-client communication more explicit.
 
                 // This is weird, but we're checking SessionID by trying to connect to a WebSocket.
                 // What about using REST API for the same?
+                Sentry.addBreadcrumb(`Trying to connect lobby for user : ${gameUserId}`)
                 yield lobbyConnector.connect()
                 self.rootStore.PokerTables.reconnectTables()
+                Sentry.addBreadcrumb(`Lobby connected Successfully for user : ${gameUserId}`)
 
               } catch (err) {
                 Sentry.log(`Lobby connection failed: ${err}`)
@@ -276,6 +280,7 @@ const authSessionActions = (self) => ({
                   self.totalPlayers = userInfo.totalPlayers
                   self.totalTournaments = userInfo.totalTournaments
                   self.rootStore.PokerTables.setData(userInfo)
+                  Sentry.addBreadcrumb(`Got user info from lobby for user : ${gameUserId}, response : ${JSON.stringify(userInfo)} `)
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)
                   self.onFailure('authApi.getUserInfoFailed')
@@ -513,7 +518,9 @@ export const SDK_API_VERSION_NOT_SUPPORTED = 1001
 
 const authUtil = (self) => ({
   makeFirebaseSession: flow(function* (customToken: string) {
+    Sentry.addBreadcrumb(`Trying to create firebase session`)
     const session = yield getFirebaseInstance().auth().signInWithCustomToken(customToken)
+    Sentry.addBreadcrumb(`Firebase session created : ${JSON.stringify(session?.user?.providerData)}`)
     return !!session?.user
   }),
 
@@ -546,10 +553,12 @@ const authUtil = (self) => ({
   },
 
   sendOTP: flow(function* (request: SendOtp, isProtected = true, dontHandleError) {
+    Sentry.addBreadcrumb(`Sending OTP to user`)
     const commonParams = yield getCommonParams()
     const location = yield AppGeoLocation.getGeoCoordinates()
     const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams, ...{ "location": location } }, isProtected })
     const response = self.validateResponse(result.msg)
+    Sentry.addBreadcrumb(`Sending OTP response : ${JSON.stringify(response)}`)
     if (dontHandleError) {
       return response
     } else {
@@ -592,9 +601,11 @@ const authSignupInCreds = (self) => ({
         self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'authApi.apiNotImplemented' })
         return false
       }
+      Sentry.addBreadcrumb(`Trying to sign-in using creds`)
       const result = yield Api.postUserSigninCreds(creds)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
+        Sentry.addBreadcrumb(`Sign-in using creds success`)
         return self.makeFirebaseSession(response.data)
       } else {
         const err = response.error
@@ -661,9 +672,11 @@ const authSignUpInOTP = (self) => ({
         self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'authApi.apiNotImplemented' })
         return false
       }
+      Sentry.addBreadcrumb(`Trying to sign-in using OTP`)
       const result = yield Api.postUserSigninOTP(signInOtp)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
+        Sentry.addBreadcrumb(`Sign-in sign-in OTP success`)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error
@@ -697,11 +710,11 @@ const authSignUpInOTP = (self) => ({
       // check the default set
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
         const mfaChannels: MfaChannels = { phno: { 'number': phno, 'country_code': countryCode }, for_app: Device.appGroupType }
+        Sentry.addBreadcrumb(`Sending OTP for sign-in mfaChannels : ${JSON.stringify(mfaChannels)}`)
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
         if (!apiStatus?.error) {
-          return ({
-            'mfa_flow': 'CUSTOM_MFA',
-          })
+          Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
+          return ({ 'mfa_flow': 'CUSTOM_MFA' })
         } else {
           const error = apiStatus.error
           switch (error?.errCode) {
@@ -743,9 +756,11 @@ const authSignUpInOTP = (self) => ({
         self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'authApi.apiNotImplemented' })
         return false
       }
+      Sentry.addBreadcrumb(`Trying to signup using OTP`)
       const result = yield Api.postUserSignupOTP(signUpOtp)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
+        Sentry.addBreadcrumb(`Signup using OTP success`)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error
@@ -813,6 +828,7 @@ const activateLegacyUser = (self) => ({
   sendOtpLegacyUser: flow(function* (creds: ActivateSendOtp) {
     if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
       try {
+        Sentry.addBreadcrumb(`Activate legacy user sending OTP`)
         const result = yield Api.postLegacyUserActivateSendOTP(creds)
         if (result.msg.status !== API_OK) {
           self.rootStore.ToasterStore.showSnackbar({
@@ -821,6 +837,7 @@ const activateLegacyUser = (self) => ({
           }, { translate: false })
           return result.msg.errCode
         } else {
+          Sentry.addBreadcrumb(`Activate legacy user sending OTP success`)
           return result.msg
         }
       } catch (apiError) {
@@ -929,8 +946,10 @@ const userPassword = (self) => ({
 
   forgetPassword: flow(function* (creds: ForgetPassword) {
     try {
+      Sentry.addBreadcrumb(`Sending forgot password request`)
       const result = yield Api.putForgetPassword(creds)
       if (result.msg.status === API_OK) {
+        Sentry.addBreadcrumb(`Forgot password request success`)
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
           error: 'accountApi.resetPasswordSuccess',

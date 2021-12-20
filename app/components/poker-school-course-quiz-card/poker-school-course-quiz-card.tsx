@@ -6,17 +6,14 @@ import { images } from '@utils'
 
 import { PokerSchoolCourseQuizCardProps } from './poker-school-course-quiz-card.props'
 import { styles } from './poker-school-course-quiz-card.style'
-import { colors } from '@theme'
+import { colors, Icon } from '@theme'
 import { CircularProgress } from '../animated-circular-progress'
+import { StatusType } from '@constants'
 
 export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCourseQuizCardProps> = memo((props: PokerSchoolCourseQuizCardProps) => {
-  const { title, question, onPress, containerStyle } = props
+  const { title, question, onPress, containerStyle, quizProgress, quizStatus } = props
 
-  const animatedCircularRef = useRef(null)
-
-  useEffect(() => {
-    animatedCircularRef.current && animatedCircularRef.current.animate((1 / 3) * 100, 1, Easing.quad)
-  }, [])
+  const renderTickIcon = () => quizStatus === StatusType.COMPLETED ? colors.palette.blue06 : colors.palette.transparent
 
   return (
     <TouchableOpacity onPress={onPress} activeOpacity={0.6}>
@@ -26,14 +23,12 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
             <CircularProgress
               size={24}
               width={2}
-              fill={0}
+              fill={quizProgress}
               rotation={0}
-              ref={(ref) => {
-                animatedCircularRef.current = ref
-              }}
               style={styles.AnimatedProgress}
               tintColor={colors.palette.blue06}
               backgroundColor={colors.palette.greyD3}
+              renderCap={() => <View style={styles.Tick}><Icon name={'tick'} color={renderTickIcon()} size={18}/></View>}
             />
           </View>
           <View style={styles.CourseDetailContainer}>

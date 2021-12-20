@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { AnswerType, SchoolQuizFinalStatus, StatusType } from '@constants'
+import { AnswerType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -18,6 +18,7 @@ const initialState = {
   isQuizSubmitted: false,
   freeQuizzes: [],
   quizStatus: {},
+  quizProgress: 0
 }
 
 export const PokerSchoolQuizModel = types
@@ -39,12 +40,21 @@ export const PokerSchoolQuizModel = types
     isQuizSubmitted: false,
     freeQuizzes: [],
     quizStatus: {},
+    quizProgress: 0
   }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
-      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizFinalStatus.COMPLETED ? StatusType.COMPLETED
+      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? StatusType.COMPLETED
         : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
           : StatusType.STARTED
+    },
+
+    getQuizProgress: (quizId) => {
+      if (self.userQuizzesResponses[quizId]) {
+        const quizObj = self.rootStore.PokerSchoolStore.Courses.activeList.find(listObj => listObj?.quizId === quizId)
+        return (Object.keys(self.userQuizzesResponses[quizId].userAnswers).length / quizObj.questionCount) * 100
+      }
+      return 0
     },
 
     fetchQuestionnaire: flow(function* (screenId: string, quizId: string, quizType = 'freeQuiz') {
@@ -149,7 +159,7 @@ export const PokerSchoolQuizModel = types
         self.isQuizSubmitted = true
         yield Api.postUserSchoolProgress(payload)
         self.userQuizzesResponses[payload.componentId] = {
-          status: SchoolQuizFinalStatus.COMPLETED,
+          status: SchoolQuizVideoFinalStatus.COMPLETED,
           userAnswers: { ...self.userQuizzesResponses[payload.componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }

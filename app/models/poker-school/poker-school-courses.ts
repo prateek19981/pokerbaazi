@@ -1,11 +1,15 @@
 import { flow, types } from 'mobx-state-tree'
+import uniqBy from 'lodash/uniqBy'
+import moment from 'moment'
+
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
-import uniqBy from 'lodash/uniqBy'
-import { ChapterDetailsTabs, SchoolItemType, SchoolQuizFinalStatus } from '../../constants/school.constants'
+import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
+import { SNACKBAR_STATUS } from '@constants'
 
 const initialState = {
   courses: [],
+  learningCourses: [],
   freeLessons: [],
   chapterDetails: {},
   chapterTabs: [],
@@ -53,6 +57,7 @@ export const PokerSchoolCoursesModel = types
   .extend(withRootStore)
   .volatile(() => ({
     courses: [],
+    learningCourses: [],
     freeLessons: [],
     chapterDetails: {},
     chapterTabs: [],
@@ -153,8 +158,8 @@ export const PokerSchoolCoursesModel = types
       try {
         const { msg } = yield Api.getSchoolVideoRating(params)
         self.ratings = msg.ratingsData
-        for (let i = 1; i <= self.ratings.individualRating; i++) {
-          self.starRating[i] = true
+        for (let i = 1; i <= 5; i++) {
+          self.starRating[i] = i <= self.ratings.individualRating
         }
         return self.starRating
       } catch (error) {
@@ -165,7 +170,20 @@ export const PokerSchoolCoursesModel = types
   }))
   .actions(self => ({
     getVideoStatus: (videoId) => {
-      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === SchoolQuizFinalStatus.COMPLETED)
+      return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED)
+    },
+
+    getVideoProgress: (videoId) => {
+      if (self.videoStatus[videoId]) {
+        if (self.videoStatus[videoId].status && self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED) return 100
+        const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
+        return Math.round(Math.round(self.videoStatus[videoId].userViewed) / moment.duration(`00:${videoObj.duration}`).asSeconds() * 100)
+      }
+      return 0
+    },
+
+    getViewedDuration: (videoId) => {
+      return self.videoStatus[videoId]?.userViewed ? self.videoStatus[videoId]?.userViewed : 0
     },
 
     fetchCoursesList: flow(function* () {
@@ -176,6 +194,15 @@ export const PokerSchoolCoursesModel = types
         self.getCoursesFilters(self.courses)
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesFailed', sentryLogText: 'getSchoolCourses' })
+      }
+    }),
+
+    fetchLearningList: flow(function* () {
+      try {
+        const { msg } = yield Api.getSchoolCourses()
+        self.learningCourses = msg.courses
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getSchoolLearningFailed', sentryLogText: 'getSchoolCourses' })
       }
     }),
 
@@ -287,6 +314,7 @@ export const PokerSchoolCoursesModel = types
         ...self.videoStatus[videoId],
         userViewed: viewedDuration
       }
+      self.videoStatus = { ...self.videoStatus }
     },
 
     postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
@@ -294,7 +322,7 @@ export const PokerSchoolCoursesModel = types
         self.isVideoCompleted = true
         yield Api.postUserSchoolProgress(payload)
         self.videoStatus[payload.componentId] = {
-          status: SchoolQuizFinalStatus.COMPLETED
+          status: SchoolQuizVideoFinalStatus.COMPLETED
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
@@ -331,6 +359,11 @@ export const PokerSchoolCoursesModel = types
         yield Api.postSchoolVideoRating(payload)
         yield self.fetchVideoRating(screenId, payload.videoId)
         self.ratingSubmitting = false
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'pokerSchoolApi.updateRatingSuccess',
+        })
         return true
       } catch (error) {
         self.ratingSubmitting = false

@@ -20,7 +20,7 @@ import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
 import { Device, images } from '@utils'
-import { SchoolItemType, SchoolQuizFinalStatus } from '@constants'
+import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface PokerSchoolVideoProps {
   route: {
@@ -102,12 +102,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const onChangeStateCustom = useCallback(async (state) => {
     if (state === 'ended') {
-      if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizFinalStatus.COMPLETED) {
+      if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
         const payload = {
           'componentId': currentItemIdRef.currentItemId,
           'componentType': SchoolItemType.VIDEO,
           'progressData': {
-            'status': SchoolQuizFinalStatus.COMPLETED,
+            'status': SchoolQuizVideoFinalStatus.COMPLETED,
           },
         }
         await rootStore.PokerSchoolStore.Courses.postUserSchoolVideoProgress(screenId, payload)
@@ -126,7 +126,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       goBackRoute,
       quizId,
     }
-    if (userQuizzesResponses[quizId]?.status === SchoolQuizFinalStatus.COMPLETED) {
+    if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
     } else {
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
@@ -186,6 +186,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
                 onVideoProgress={onVideoProgress}
                 onChangeStateCustom={onChangeStateCustom}
                 onErrorCustom={onErrorCustom}
+                videoProgress={rootStore.PokerSchoolStore.Courses.getViewedDuration(currentItemIdRef.currentItemId)}
               />}
           </View>
           <ScrollView style={styles.ContentContainer}>

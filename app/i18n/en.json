@@ -652,7 +652,8 @@
     "getDetailsFailed": "Failed to fetch details. Please try again",
     "noQuestionnaireAvailable": "We couldn't load questionnaire for you. Please try again later or contact support",
     "postUserDataFailed": "Unable to submit your responses. Please try again or contact support",
-    "getUserProgressFailed": "Failed to fetch old progress. Please try again later"
+    "getUserProgressFailed": "Failed to fetch old progress. Please try again later",
+    "updateRatingSuccess": "Rating updated successfully!"
   },
 
   "pokerSchoolEmptyMessage": {
@@ -780,7 +781,8 @@
     "texasHoldem": "Texas Hold'em",
     "readMore": "Read More",
     "readLess": "Read Less",
-    "upcoming": "Upcoming"
+    "upcoming": "Upcoming",
+    "learning": "My learning"
   },
 
   "mediaPlayer": {
