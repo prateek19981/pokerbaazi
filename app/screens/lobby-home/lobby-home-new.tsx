@@ -35,7 +35,6 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { config } from '@config'
-import LobbyHomeNewConfig from './poker-home.json'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 
@@ -51,8 +50,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
 
-  const homeConfig = LobbyHomeNewConfig.homeConfig
-  const homeConfigTheme = isDark ? homeConfig.theme.darkTheme : homeConfig.theme.lightTheme
+  const { homeConfig } = store.AppStaticConfigStore
+  const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
