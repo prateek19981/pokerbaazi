@@ -1,4 +1,4 @@
-import { Linking } from 'react-native'
+import { Alert, Linking } from 'react-native'
 
 import { config } from '@config'
 import { colors } from '@theme'
@@ -7,7 +7,29 @@ import { GAME_LIST_TYPE } from '@constants'
 import { Storage } from './storage'
 import { Device } from './device'
 
+const parseBool = (value): boolean => {
+  if (typeof value === 'string') {
+    return value !== 'false'
+  }
+  return value
+}
+
+const isAlert = (item) => {
+  if (
+    !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
+    item?.redirectionParams?.extraParams?.alertText
+  ) {
+    Alert.alert("", item?.redirectionParams?.extraParams?.alertText)
+    return true
+  }
+  return false
+}
+
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+
+  if (isAlert(item)) {
+    return
+  }
 
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
