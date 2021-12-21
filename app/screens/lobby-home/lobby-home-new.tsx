@@ -7,7 +7,8 @@ import {
   NativeModules,
   ScrollView,
   Text,
-  FlatList
+  FlatList,
+  Animated,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -166,6 +167,28 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   )
 
   const renderItem = useCallback(({ item }, section) => {
+    const animatedButtonScale = new Animated.Value(1)
+
+    const onPressIn = () => {
+      Animated.timing(animatedButtonScale, {
+        toValue: 0.95,
+        useNativeDriver: true,
+        duration: 150,
+      }).start()
+    }
+
+    const onPressOut = (item) => {
+      Animated.timing(animatedButtonScale, {
+        toValue: 1,
+        useNativeDriver: true,
+        duration: 100,
+      }).start()
+    }
+
+    const animatedScaleStyle = {
+      transform: [{ scale: animatedButtonScale }]
+    }
+
     let width = section.itemWidth
     let height = section.itemHeight
     let marginHorizontalMultiple = 2
@@ -181,23 +204,26 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     }
     return (
       <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+        activeOpacity={1}
         onPress={() => navigateTo(item)}
+        onPressIn={onPressIn}
+        onPressOut={onPressOut}
         style={[
           styles.SectionBanner,
           section.itemShadow && styles.SectionBannerShadow,
           { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
         ]}
       >
-
-        <CustomImage
-          resizeMode={'cover'}
-          style={[
-            styles.SectionBannerImage,
-            { width: width, height: height }
-          ]}
-          source={{ uri: item.imageUri }}
-        />
+        <Animated.View style={animatedScaleStyle}>
+          <CustomImage
+            resizeMode={'cover'}
+            style={[
+              styles.SectionBannerImage,
+              { width: width, height: height }
+            ]}
+            source={{ uri: item.imageUri }}
+          />
+        </Animated.View>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
       </TouchableOpacity>
     )
