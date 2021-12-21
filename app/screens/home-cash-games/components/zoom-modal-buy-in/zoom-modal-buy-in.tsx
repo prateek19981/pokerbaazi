@@ -38,6 +38,8 @@ const PokerModalBuyInComponent = memo(
     const inputRef = useRef<TextInput>(null)
     const balanceTextRef = useRef<TextInput>(null)
     const sliderRef = useRef(null)
+    const topUpMessageRef = useRef<TextInput>(null)
+    const errorTrueRef = useRef<View>(null)
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
@@ -56,6 +58,18 @@ const PokerModalBuyInComponent = memo(
 
     const setMaxBuyInRef = useRef((value) => {
       maxBuyInText.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setTopUpMessageRef = useRef((value) => {
+      topUpMessageRef.current.setNativeProps({ text: `${value}` })
+    }).current
+
+    const setErrorTrueRef = useRef((value) => {
+      errorTrueRef.current.setNativeProps({ display: `${value}` })
+    }).current
+
+    const setErrorFalseRef = useRef((value) => {
+      errorFalseRef.current.setNativeProps({ display: `${value}` })
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -154,6 +168,9 @@ const PokerModalBuyInComponent = memo(
       setMaxBuyInRef,
       setBuyInData,
       setBalance,
+      setTopUpMessageRef,
+      setErrorFalseRef,
+      setErrorTrueRef,
     }))
 
     return (
@@ -180,7 +197,7 @@ const PokerModalBuyInComponent = memo(
               </Text>
             </View>
           </View>
-          <View ref={errorFalseRef}>
+          <View>
             <View style={styles.ContentContainer}>
               <View style={styles.AddCashProgressContainer}>
                   <View style={styles.BalanceContainer}>
@@ -203,45 +220,63 @@ const PokerModalBuyInComponent = memo(
                     </Text>
                   </TouchableOpacity>
               </View>
-              <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
-              <TextInput
-                ref={inputRef}
-                style={styles.BuyInInput}
-                onChangeText={(text) => changeText(text)}
-                onBlur={validateBuyInAmount}
-                keyboardType={'number-pad'}
-                maxLength={7}
-                returnKeyType={'done'}
-                underlineColorAndroid={null}
-              />
-              <View style={styles.SliderContainer}>
-                <RangeSlider
-                  ref={sliderRef}
-                  horizontal={true}
-                  type={'value'}
-                  step={smallBlind || 1}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={+buyInData.sliderContent}
-                  onValueChange={setSliderValue}
-                  debounceDelay={0}
+              <View ref={errorFalseRef}>
+                <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
+                <TextInput
+                  ref={inputRef}
+                  style={styles.BuyInInput}
+                  onChangeText={(text) => changeText(text)}
+                  onBlur={validateBuyInAmount}
+                  keyboardType={'number-pad'}
+                  maxLength={7}
+                  returnKeyType={'done'}
+                  underlineColorAndroid={null}
+                />
+                <View style={styles.SliderContainer}>
+                  <RangeSlider
+                    ref={sliderRef}
+                    horizontal={true}
+                    type={'value'}
+                    step={smallBlind || 1}
+                    handleSize={20}
+                    barWidth={10}
+                    snapping={true}
+                    activeColor={colors.palette.black27}
+                    inActiveColor={colors.palette.yellow42}
+                    value={+buyInData.sliderContent}
+                    onValueChange={setSliderValue}
+                    debounceDelay={0}
+                  />
+                </View>
+                <View style={styles.BuyInLabelContainer}>
+                  <TextInput ref={minBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null} />
+                  <TextInput ref={maxBuyInText}
+                    style={styles.BuyInLabel}
+                    editable={false}
+                    underlineColorAndroid={null} />
+                </View>
+                <TouchableOpacity
+                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                  style={styles.BuyInButton}
+                  onPress={onPressBuyIn}
+                  disabled={isLoading}
+                >
+                  <Text style={styles.BuyInButtonText}>{isLoading ? 'Opening Table..' : translate('pokerTable.buyIn')}</Text>
+                </TouchableOpacity>
+              </View>
+              <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
+                <TextInput
+                  ref={topUpMessageRef}
+                  style={styles.AvailabilityMessage}
+                  editable={false}
+                  pointerEvents={'none'}
+                  multiline={true}
+                  underlineColorAndroid={null}
                 />
               </View>
-              <View style={styles.BuyInLabelContainer}>
-                <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-                <TextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
-              </View>
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.BuyInButton}
-                onPress={onPressBuyIn}
-                disabled={isLoading}
-              >
-                <Text style={styles.BuyInButtonText}>{isLoading ? 'Opening Table..' : translate('pokerTable.buyIn')}</Text>
-              </TouchableOpacity>
             </View>
           </View>
         </TouchableOpacity>
@@ -275,6 +310,11 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
 
     if (totalBalance || totalBalance === 0) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(totalBalance)
+    }
+    if (totalBalance < minBuyIn) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
     }
 
     zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)

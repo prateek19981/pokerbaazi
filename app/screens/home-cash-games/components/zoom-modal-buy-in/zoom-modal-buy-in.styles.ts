@@ -186,4 +186,20 @@ export const styles = StyleSheet.create({
     right: -2,
   } as ViewStyle,
 
+  TopupErrorMessageContainer: {
+    display: 'none',
+    flex: 1,
+    flexDirection: 'column',
+    justifyContent: 'center',
+    marginHorizontal: 0,
+  } as ViewStyle,
+
+  AvailabilityMessage: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    lineHeight: 21,
+    marginHorizontal: 8,
+  } as TextStyle,
 })
