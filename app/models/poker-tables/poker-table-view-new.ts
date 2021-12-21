@@ -78,8 +78,10 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('login_failure', self.loginFailureListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    self.connector.removeListener('reconnected', self.reconnectedListener)
+    // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
+    self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
+    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
   }),
 
   initializeConnector: flow(function* () {
@@ -89,6 +91,10 @@ const pokerTableModelHooks = (self) => ({
     self.connector = self.env.getSfsConnector(port)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
+    if (self.connector !== self.rootStore.sfsLobbyConnector) {
+      self.rootStore.sfsLobbyConnector.on('login_success', self.lobbyConnectedListener)
+      self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+    }
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
     self.connector.on('connection_failed', self.connectionFailedListener)
@@ -96,9 +102,23 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('login_failure', self.loginFailureListener)
     self.connector.on('room_joined', self.roomJoinListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
-    self.connector.on('reconnected', self.reconnectedListener)
+    // self.connector.on('reconnected', self.reconnectedListener)
     self.room.on('auto_quit_table', self.quitTableListener)
   }),
+
+  lobbyConnectedListener: () => {
+    if (isAlive(self)) {
+      console.log(';lobby connected listener')
+      self.connect()
+    }
+  },
+
+  lobbyDisconnectedListener: () => {
+    if (isAlive(self)) {
+      console.log('lobby disconnected listener')
+      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+    }
+  },
 
   connectedListener: () => {
     if (isAlive(self)) {
@@ -115,22 +135,27 @@ const pokerTableModelHooks = (self) => ({
       self.connector._removeAllListeners()
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
-      console.log('Disconnected', self.rootStore.sfsLobbyConnector.isConnected)
-      if (self.rootStore.sfsLobbyConnector.isConnected) {
+      console.log(
+        'Disconnected',
+        self.rootStore.isSfsLobbyConnected,
+        'is app minimized',
+        !self.rootStore.isAppMinimized,
+      )
+      if (self.rootStore.isSfsLobbyConnected && !self.rootStore.isAppMinimized) {
         self.connect()
       }
       // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
       // }
     }
   },
-  reconnectedListener: () => {
-    if (isAlive(self)) {
-      console.log(self.connector.isConnected, 'reconnectlistener')
-      !self.connector.isConnected && self.connect()
-      // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
-      // }
-    }
-  },
+  // reconnectedListener: () => {
+  //   if (isAlive(self)) {
+  //     console.log(self.connector.isConnected, 'reconnectlistener')
+  //     !self.connector.isConnected && self.connect()
+  //     // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+  //     // }
+  //   }
+  // },
 
   connectionFailedListener: () => {
     if (isAlive(self)) {
@@ -173,7 +198,7 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
-      console.log(self.connector.connected, self.connector.sfs?.isConnected, 'connect')
+      console.log(self.connector.connected, self.connector.sfs?.isConnected, 'connect', self.connector.isLoginInProgress)
       if (!self.connector.isLoginInProgress) {
         if (!self.connector.connected || !self.connector.sfs?.isConnected) {
           self.connector.initSFS()
@@ -194,15 +219,18 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     console.log(`Log on process ${self.connector.isLoginInProgress}`)
-    console.log(self.connector.connected, self.connector.sfs?.isConnected, 'initialize', self.roomId)
     console.log(
-      self.connector.isReconnectedAfterJoiningTable,
-      self.rootStore.sfsLobbyConnector.joinedTables,
-      self.roomId,
-      'initialise reconnect',
+      ` For room id - ${self.roomId} login_success indicator value ${self.connector.connected}, is server connected - ${self.connector.sfs?.isConnected}, 'initialize'`,
+    )
+    console.log(
+      `Reconnect information ${JSON.stringify({
+        currentReconnected: self.connector.isReconnectedAfterJoiningTable,
+        lobbyReconnected: self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable,
+      })}`,
+      `Joined Table Information -`, self.rootStore.sfsLobbyConnector.joinedTables,
     )
     if (!self.connector.isLoginInProgress) {
-      if (self.connector.isReconnectedAfterJoiningTable) {
+      if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
         if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             console.log('send room join request')
@@ -217,6 +245,7 @@ const pokerTableModelHooks = (self) => ({
           console.log('send message for table closing')
           const timestamp = null
           self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
+          self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
           self.autoExitTable()
         }
       } else {
@@ -286,6 +315,7 @@ const pokerTableModelHooks = (self) => ({
     // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
     if (Object.keys(self.connector.joinedRoom).length === 1) {
       self.connector.setReconnectedAfterJoiningTable(false)
+      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     }
     delete self.connector.joinedRoom[self.roomId]
     delete self.connector
@@ -301,8 +331,10 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('login_failure', self.loginFailureListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    self.connector.removeListener('reconnected', self.reconnectedListener)
+    // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
+    self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
+    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     self.c.destroy()
   }),
 })

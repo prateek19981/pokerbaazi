@@ -132,8 +132,8 @@ const rootAppStateActions = (self) => {
     setLobbyConnector: (value) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
-        self.lobbyConnector.on('connected', () => self.setLobbyConnected(true))
-        self.lobbyConnector.on('disconnect', () => self.setLobbyConnected(false))
+        self.lobbyConnector.on('connected', () => { console.log('connected lobby root'); self.setLobbyConnected(true) })
+        self.lobbyConnector.on('disconnect', () => { console.log('disconnected lobby root'); self.setLobbyConnected(false) })
       }
     },
     setLobbyConnected: (value) => {
@@ -143,11 +143,13 @@ const rootAppStateActions = (self) => {
       if (self.sfsLobbyConnector !== value) {
         self.sfsLobbyConnector = value
         self.sfsLobbyConnector.on('login_success', () => {
+          console.log('connected sfslobby root')
           self.setSfsLobbyConnected(true)
         })
         self.sfsLobbyConnector.on('disconnected', () => {
           self.setSfsLobbyConnected(false)
-          self.sfsLobbyConnector.onReconnect()
+          console.log('disconnected sfslobby root')
+          !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
         })
       }
     },

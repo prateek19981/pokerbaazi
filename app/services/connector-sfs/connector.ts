@@ -56,6 +56,7 @@ import EventEmitter from 'events'
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 const LOBBY_ROOM_NAME = 'Lobby'
+const SFS_LOBBY_CONNECTOR_PORT = 8080
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -426,6 +427,7 @@ export class SfsConnector extends SfSBaseConnector {
   connected = false
   isReconnectedAfterJoiningTable = false
   isLoginInProgress = false
+  isConnectionInProgress = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
@@ -467,24 +469,34 @@ export class SfsConnector extends SfSBaseConnector {
       SfsConnector.setFirebaseToken(firebaseToken)
     }
 
-    const config = {
-      host: '3.6.194.29',
-      port: this.address,
-      zone: 'PokerGame',
-      // debug: true,
+    console.log(`InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    console.log(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
+
+    if (this.sfs?.isConnected) {
+      console.log(`Is Server connected - ${this.sfs.isConnected} for ${this.address}`)
+      return
     }
-    // Create SmartFox client instance
-    this.sfs = new SFS2X.SmartFox(config)
-    // this.sfs = address
 
-    // Add event listeners
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+    if (!this.isConnectionInProgress) {
+      this.isConnectionInProgress = true
+      const config = {
+        host: '3.6.194.29',
+        port: this.address,
+        zone: 'PokerGame',
+      // debug: true,
+      }
+      // Create SmartFox client instance
+      this.sfs = new SFS2X.SmartFox(config)
+      // this.sfs = address
 
-    // Connect to SFS2X
-    this.sfs.connect()
+      // Add event listeners
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+
+      // Connect to SFS2X
+      this.sfs.connect() }
   }
 
   disconnect() {
@@ -548,6 +560,8 @@ export class SfsConnector extends SfSBaseConnector {
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
     this.connected = false
+    this.isLoginInProgress = false
+    this.isConnectionInProgress = false
     console.log(`Disconnected ${reason} address - ${this.address}`)
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       this.emit('disconnected')
@@ -596,7 +610,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
       console.log(this.address)
     }
-    if (!SfsConnector.sessionId) {
+    if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       this.joinedTables = []
@@ -692,6 +706,7 @@ export class SfsConnector extends SfSBaseConnector {
       }
       if (evtParams.room?._name === LOBBY_ROOM_NAME) {
         this.isLoginInProgress = false
+        this.isConnectionInProgress = false
         setTimeout(() => {
           this.connected = true
           this.emit('login_success', evtParams)
@@ -723,12 +738,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.connected = false
     this.initSFS()
     this.emit('reconnected')
-    console.log(this.joinedRoom, 'reconnecting')
-    if (Object.keys(this.joinedRoom).length > 0) {
-      this.setReconnectedAfterJoiningTable(true)
-    } else {
-      this.setReconnectedAfterJoiningTable(false)
-    }
   }
 
   setReconnectedAfterJoiningTable(value: boolean) {
