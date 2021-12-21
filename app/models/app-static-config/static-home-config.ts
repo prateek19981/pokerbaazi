@@ -402,6 +402,42 @@ export const homeConfigDefault = {
       "items": []
     },
     {
+      "key": "BAAZI_STORE",
+      "order": 3,
+      "mainTitle": "Exclusive Gaming Merchandise",
+      "subTitle": "Shop now on Baazi Store",
+      "mainTitleStyle": null,
+      "subTitleStyle": null,
+      "sectionRedirection": {
+        "redirectionAvailable": true,
+        "redirectionText": "Full Collection",
+        "redirectionTextStyle": null,
+        "redirectionContainerStyle": null,
+        "deeplinkParams": {
+          "redirectionType": "WEBLINK",
+          "redirectionParams": {
+            "browserHeaderName": "Baazi Store",
+            "redirectionUrl": "https://www.baazistore.com",
+            "browserRedirection": "internal",
+            "extraParams": {
+              "showHeader": true
+            }
+          }
+        }
+      },
+      "isHorizontal": true,
+      "itemsPerRow": 0,
+      "itemWidth": 140,
+      "itemHeight": 200,
+      "itemShadow": true,
+      "marginRight": 16,
+      "marginBottom": 16,
+      "showTitle": false,
+      "buttonTextStyle": null,
+      "itemsKey": "homeBaaziStore",
+      "items": []
+    },
+    {
       "key": "TRUSTED",
       "order": 8,
       "mainTitle": "",
