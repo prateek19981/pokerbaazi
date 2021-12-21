@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-21T07:35:15.589Z",
+    "version": "2.1.46+staging-prod.soft",
+    "changes": [
+      "Baazo store added in lobby"
+    ]
+  },
+  {
     "time": "2021-12-21T07:23:33.479Z",
     "version": "2.1.45+staging-test.soft",
     "changes": [
