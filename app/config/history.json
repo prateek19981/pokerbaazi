@@ -1,5 +1,12 @@
 [
   {
+    "time": "2021-12-21T07:23:33.479Z",
+    "version": "2.1.45+staging-test.soft",
+    "changes": [
+      "Baazi store added in lobby"
+    ]
+  },
+  {
     "time": "2021-12-20T09:03:08.091Z",
     "version": "2.1.44+staging-prod.hard",
     "changes": [
