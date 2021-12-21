@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, Alert, RefreshControl, Text, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -14,7 +14,7 @@ import {
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Device, images, ScrollView } from '@utils'
+import { Device, images, randomNumberGenerator } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 import { SchoolQuizVideoFinalStatus } from '@constants'
@@ -36,9 +36,10 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const [appliedFilter, setAppliedFilter] = useState({})
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
+  const randomNumberRef = useRef(randomNumberGenerator())
 
-  const fetchData = () => {
-    store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
+  const fetchData = async () => {
+    await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
   }
 
   useEffect(() => {
@@ -65,15 +66,6 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     }
   }
-
-  const listEmptyComponent = () => (
-    <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
-      isLottie={false}
-      isImage={true}
-    />
-  )
 
   const appBannerHandler = () => {
     Alert.alert('To be discussed')
@@ -115,6 +107,15 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       return true
     })
 
+  const listEmptyComponent = () => {
+    return <GenericErrorLottie
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      isLottie={false}
+      isImage={true}
+    />
+  }
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -125,7 +126,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         barStyle={'dark-content'}
       />
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
-        : <>{freeQuizzes.length > 0 &&
+        : <>{freeQuizzes?.length > 0 &&
           <FilterButtons
             filterDetails={appliedFilter}
             filterLanguage={appliedFilter['language']}
@@ -163,7 +164,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
               }}
             >Done</Text>
           </View>
-          {[...new Map(freeQuizzes.map(item =>
+          {[...new Map(freeQuizzes?.map(item =>
             [item[isType], item])).values()].map((item, index) => {
             return <CheckBox key={index}
               checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}

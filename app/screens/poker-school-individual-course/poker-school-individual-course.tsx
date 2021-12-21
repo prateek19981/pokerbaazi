@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, Text, ScrollView, RefreshControl } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -12,7 +12,7 @@ import {
   PokerSchoolCourseCard,
   GenericErrorLottie,
 } from '@components'
-import { Device, images } from '@utils'
+import { Device, images, randomNumberGenerator } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -45,6 +45,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const [totalNumLines, setTotalNumLines] = useState(undefined)
   const [refreshing, setRefreshing] = useState(false)
   const [isButtonLoading, setIsButtonLoading] = useState(false)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesChaptersDetails(screenId, courseId)
 
@@ -94,7 +95,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
       actionText={translate(`pokerSchoolStatic.tryAgain`)}
