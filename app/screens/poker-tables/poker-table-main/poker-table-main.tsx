@@ -303,7 +303,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef?.current && blockerRef.current.hide(200)
       }
-    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
+    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable, store.PokerTables.openTables.length])
   )
 
   const renderTable = useRef((tableIndex: number) => {
