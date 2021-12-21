@@ -16,12 +16,12 @@ import {
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 
 import { ListItem } from './components/list-item/list-item'
-import { styles } from './home-private-games.style'
+import { makeStyles } from './home-private-games.style'
 import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 export interface HomePrivateGamesProps {
@@ -55,6 +55,8 @@ const dropDownData = [
 ]
 
 export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -294,11 +296,15 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       <View style={styles.ActionButtonWrapper} >
         <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
-          <CustomImage source={images['image_create']} style={styles.Icon} />
+          <View style={styles.IconContainer}>
+            <CustomImage source={images['image_create']} style={styles.Icon} />
+          </View>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} style={styles.ActionButton}>
           <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
-          <CustomImage source={images['image_join']} style={styles.Icon} />
+          <View style={styles.IconContainer}>
+            <CustomImage source={images['image_join']} style={styles.Icon} />
+          </View>
         </CustomTouchableOpacity>
       </View>
       {isLoading

@@ -22,8 +22,11 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     marginLeft: 10,
   },
 
-  CardIconOffset: {
+  CardIconOffsetContainer: {
     marginLeft: 6,
+  } as ViewStyle,
+
+  CardIconOffset: {
     height: 24,
     width: 24
   },

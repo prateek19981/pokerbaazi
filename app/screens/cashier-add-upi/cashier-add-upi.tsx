@@ -69,7 +69,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
       <View key={appName} style={styles.RecommendedContainer}>
         <View style={styles.MoreOptionWrapper}>
           <View style={styles.RecommendedImageContainer}>
-            <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
+            <View style={styles.PaytmLogoContainer}>
+              <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
+            </View>
             <Text style={styles.UpiAppName}>{appName}</Text>
           </View>
           <TouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>

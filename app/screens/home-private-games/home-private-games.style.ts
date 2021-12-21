@@ -1,10 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
   } as ViewStyle,
 
@@ -72,10 +72,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular
   } as TextStyle,
 
+  IconContainer: {
+    marginLeft: 10,
+  } as ViewStyle,
+
   Icon: {
     width: 16,
     height: 16,
-    marginLeft: 10
   } as ImageStyle,
 
   IconWallet: {

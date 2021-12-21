@@ -256,16 +256,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17
   } as TextStyle,
 
-  TorneyImage: {
+  TorneyImageContainer: {
     marginRight: 10,
     marginLeft: 3,
+  } as ViewStyle,
+
+  TorneyImage: {
     height: 20,
     width: 20,
   } as ImageStyle,
 
-  PrizeImage: {
+  PrizeImageContainer: {
     marginRight: 3,
     marginLeft: 12,
+  } as ViewStyle,
+
+  PrizeImage: {
     height: 16,
     width: 16,
   } as ImageStyle,

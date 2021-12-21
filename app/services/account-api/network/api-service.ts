@@ -191,8 +191,10 @@ class ApiService {
     this.axiosClient.interceptors.request.use(async (request) => {
       if (request.headers.common.Authorization && this.tokenExpirationTime - new Date().getTime() < REFRESH_TOKEN_TIME) {
         try {
+          Sentry.addBreadcrumb('Fetching current user token for authorization header')
           const idToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
           if (idToken) {
+            Sentry.addBreadcrumb('Got current user token for authorization header')
             request.headers.common.Authorization = 'Bearer ' + idToken
             this.updateAuthToken(idToken)
           }

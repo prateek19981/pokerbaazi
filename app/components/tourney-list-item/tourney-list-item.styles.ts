@@ -206,10 +206,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 84
   } as ViewStyle,
 
+  RibbonIconContainer: {
+    marginHorizontal: 16,
+  } as ViewStyle,
+
   RibbonIcon: {
     width: 34,
     height: 34,
-    marginHorizontal: 16,
   } as ImageStyle,
 
   FeaturedText: {

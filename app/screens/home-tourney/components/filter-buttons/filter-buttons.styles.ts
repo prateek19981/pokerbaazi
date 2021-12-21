@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     paddingHorizontal: 16,
     paddingTop: 16,
     width: '100%',

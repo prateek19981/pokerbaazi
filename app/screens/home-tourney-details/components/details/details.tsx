@@ -296,7 +296,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               <CardView style={styles.FirstCardContainer}>
                 <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
+                    <View style={styles.IconStyleContainer}>
                     <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
+                    </View>
                     <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                       {
                         isEntryTicket
@@ -311,7 +313,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                       !isEntryTicket &&
                       <View>
                         {renderBreakIn()}
-                        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                        <View style={styles.InfoIconContainer}>
+                          <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                        </View>
                       </View>
                     }
                   </View>

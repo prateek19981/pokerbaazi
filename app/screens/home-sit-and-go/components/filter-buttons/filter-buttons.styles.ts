@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
-    backgroundColor: colors.headerColor,
+    backgroundColor: colors.screenBackgroundColorHigh,
     paddingTop: 16,
     width: '100%',
   } as ViewStyle,
@@ -90,7 +90,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     paddingBottom: 10,
     zIndex: 1,
-    backgroundColor: colors.headerColor,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   FilterButtonsWrapper: {

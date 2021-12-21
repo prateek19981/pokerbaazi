@@ -186,7 +186,9 @@ export const CashierPaymentStatus = observer(() => {
                 <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage}/>
                 <View style={styles.FdtTextContainer}>
                   <Text style={styles.VerifyPanTitleText}>{translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
-                    <CustomImage source={images['image_bonus_cash']} style={styles.CashIcon}/>
+                    <View style={styles.CashIconContainer}>
+                      <CustomImage source={images['image_bonus_cash']} style={styles.CashIcon}/>
+                    </View>
                     {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
                   </Text>
                   <Text style={styles.VerifyPanDescText}>

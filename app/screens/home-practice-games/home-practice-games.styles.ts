@@ -7,14 +7,14 @@ const viewportHeight = Device.screenHeight
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
   } as ViewStyle,
 
   ListContainer: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   // header

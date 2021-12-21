@@ -80,11 +80,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 20,
   } as ViewStyle,
 
-  ContentIcon: {
+  ContentIconContainer: {
     position: 'absolute',
+    opacity: 0.9,
     top: 8,
     left: 0,
-    opacity: 0.9,
+  } as ViewStyle,
+
+  ContentIcon: {
     width: 16,
     height: 16,
   } as ImageStyle,

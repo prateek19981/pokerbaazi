@@ -27,6 +27,7 @@ export const AppConfigData = {
   homeAllGames: [],
   homeFooterImage: [],
   homeSocialIcons: [],
+  homeBaaziStore: [],
 }
 
 export const AppConfigModel = types
@@ -54,6 +55,7 @@ export const AppConfigModel = types
     homeAllGames: types.maybe(types.frozen()),
     homeFooterImage: types.maybe(types.frozen()),
     homeSocialIcons: types.maybe(types.frozen()),
+    homeBaaziStore: types.maybe(types.frozen()),
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -103,6 +105,7 @@ export const AppConfigModel = types
           self.homeAllGames = data.homeAllGames
           self.homeFooterImage = data.homeFooterImage
           self.homeSocialIcons = data.homeSocialIcons
+          self.homeBaaziStore = data.homeBaaziStore
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
           self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
 

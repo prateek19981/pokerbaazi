@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -35,7 +35,16 @@ export const styles = StyleSheet.create({
     color: colors.palette.green65,
   } as TextStyle,
 
-  GiftCardImg: { width: 343, height: 212, resizeMode: 'contain', alignSelf: 'center', marginTop: 70 },
+  GiftCardImgContainer: {
+    alignSelf: 'center',
+    marginTop: 70,
+  } as ViewStyle,
+
+  GiftCardImg: {
+    width: 343,
+    height: 212,
+    resizeMode: 'contain',
+  } as ImageStyle,
 
   Footer: {
     position: 'absolute',

@@ -166,10 +166,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.black,
   } as TextStyle,
 
+  PaytmLogoContainer: {
+    marginRight: 10,
+  } as ViewStyle,
+
   PaytmLogo: {
     height: 36,
     width: 36,
-    marginRight: 10
   } as ImageStyle,
 
   MoreOptionWrapper: {

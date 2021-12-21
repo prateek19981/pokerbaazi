@@ -225,7 +225,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('CashierOffers')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
-            <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
+            <View style={styles.CardIconOffsetContainer}>
+              <CustomImage source={images['image_offers']} style={styles.CardIconOffset} />
+            </View>
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Offers</Text>
               <Text style={styles.OtherGreySubText}>Deposit codes & offers</Text>
@@ -244,7 +246,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('ResponsibleGaming')}>
         <View style={styles.SpaceBetweenRow}>
           <View style={styles.SpaceBetweenRow}>
-            <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
+            <View style={styles.CardIconOffsetContainer}>
+              <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
+            </View>
             {/* <LockIcon style={styles.CardIconOffset} /> */}
             <View style={styles.ButtonTextContainer}>
               <Text style={styles.OtherGreyStaticText}>Deposit Limits</Text>

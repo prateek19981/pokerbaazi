@@ -534,8 +534,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  CardIconOffset: {
+  CardIconOffsetContainer: {
     marginLeft: 6,
+  } as ViewStyle,
+
+  CardIconOffset: {
     height: 24,
     width: 24
   },

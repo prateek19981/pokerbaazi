@@ -58,7 +58,9 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   return (
     <CardView style={styles.Container} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       <View style={styles.SubContainer}>
-        <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
+        <View style={styles.RibbonIconContainer}>
+          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
+        </View>
         <View style={styles.DetailsContainer}>
           <View style={styles.MainContent}>
             <View style={styles.TournamentName}>

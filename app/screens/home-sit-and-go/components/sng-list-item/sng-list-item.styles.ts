@@ -22,8 +22,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Footer: {
-    backgroundColor: colors.screenBackgroundColorHigh,
-    borderBottomLeftRadius: 8
+    backgroundColor: colors.screenBackgroundColorLow,
+    borderBottomLeftRadius: 6
   } as ViewStyle,
 
   FooterInfoContainer: {

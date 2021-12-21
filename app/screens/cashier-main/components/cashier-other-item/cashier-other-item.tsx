@@ -20,7 +20,9 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
       <View style={styles.Row}>
-        <CustomImage source={images[icon]} style={styles.CardIconOffset} />
+        <View style={styles.CardIconOffsetContainer}>
+          <CustomImage source={images[icon]} style={styles.CardIconOffset} />
+        </View>
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>{title}</Text>
           <Text style={styles.OtherGreySubText}>{description}</Text>

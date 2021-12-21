@@ -37,7 +37,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     return (
       <IconHeader
         icon="header-wallet"
-        color={colors.palette.black}
+        color={colors.palette.white}
         onPress={() => navigation.navigate('Cashier')}
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}

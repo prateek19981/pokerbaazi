@@ -51,12 +51,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CardSvgContainer: {
+    marginRight: 10
   } as ViewStyle,
 
   AddCardType: {
     height: 12,
     width: 37,
-    marginRight: 10
   } as ImageStyle,
 
   Flex: {
