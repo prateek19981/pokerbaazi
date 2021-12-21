@@ -11,7 +11,7 @@ const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
   } as ViewStyle,

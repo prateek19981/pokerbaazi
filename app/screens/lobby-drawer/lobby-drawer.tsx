@@ -37,7 +37,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const renderSocialMediaIcons = () => {
     return socialMedia.map(item => (
-      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)}>
+      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
         <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
       </TouchableOpacity>
     ))
@@ -245,12 +245,26 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         </View>}
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
-          {Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />}
-          {Device.isAndroid && <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />}
+          {Device.isIOS &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />
+            </View>
+          }
+          {Device.isAndroid &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
+            </View>
+          }
           {Device.isDebug && isHermes && (
-            <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
+            </View>
           )}
-          {Device.isDebug && <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />}
+          {Device.isDebug &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            </View>
+          }
         </View>
       </TouchableOpacity>
     </View>

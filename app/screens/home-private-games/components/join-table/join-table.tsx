@@ -3,10 +3,10 @@ import { useState } from 'react'
 import { View, Text, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CustomTouchableOpacity, Header } from '@components'
-import { styles } from './join-table.style'
+import { makeStyles } from './join-table.style'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
@@ -28,7 +28,8 @@ const customProps = {
 }
 
 export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTableProps> = observer(props => {
-
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds

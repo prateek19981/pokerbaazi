@@ -41,30 +41,36 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           {!isPlaceholder && (
             <>
               <View style={styles.TopContent}>
-                <CustomImage
-                  style={styles.ContentIcon}
-                  source={images['image_cash_games_blinds_icon']}
-                />
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_blinds_icon']}
+                  />
+                </View>
                 <Text style={styles.ContentValue}>
                   {getContentValue(item)}
                 </Text>
                 <Text style={styles.ContentText}>Blinds</Text>
               </View>
               <View style={styles.MiddleContent}>
-                <CustomImage
-                  style={styles.ContentIcon}
-                  source={images['image_cash_games_players_icon']}
-                />
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_players_icon']}
+                  />
+                </View>
                 <Text style={styles.ContentValue}>
                   {item && playersCount}
                 </Text>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>
               <View style={styles.BottomContent}>
-                <CustomImage
-                  style={styles.ContentIcon}
-                  source={images['image_cash_games_buy_in_icon']}
-                />
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_buy_in_icon']}
+                  />
+                </View>
                 <Text
                   style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
                 <Text style={styles.ContentText}>Min Buy-in</Text>

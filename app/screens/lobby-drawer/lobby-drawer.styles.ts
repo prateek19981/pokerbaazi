@@ -152,11 +152,14 @@ export const styles = StyleSheet.create({
     marginTop: 12,
   } as ViewStyle,
 
+  AppVersionLogoContainer: {
+    marginLeft: 8,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   AppVersionLogo: {
     width: 30,
     height: 30,
-    marginLeft: 8,
-    justifyContent: 'center',
     resizeMode: 'contain',
   } as ImageStyle,
 
@@ -178,10 +181,13 @@ export const styles = StyleSheet.create({
     paddingTop: 14,
   },
 
+  SocialMediaIconContainer: {
+    marginHorizontal: 8,
+  } as ViewStyle,
+
   SocialMediaIcon: {
     width: 30,
     height: 30,
-    marginHorizontal: 8,
-  }
+  } as ImageStyle,
 
 })

@@ -92,8 +92,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.grey3E3,
     height: 30,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 6,
+    borderBottomRightRadius: 6,
     paddingHorizontal: 16
   } as ViewStyle,
 
@@ -149,11 +149,14 @@ export const styles = StyleSheet.create({
     height: 20,
   } as ViewStyle,
 
-  ContentIcon: {
+  ContentIconContainer: {
     position: 'absolute',
     top: 8,
     left: 0,
     opacity: 0.9,
+  } as ViewStyle,
+
+  ContentIcon: {
     width: 16,
     height: 16,
   } as ImageStyle,

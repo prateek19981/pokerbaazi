@@ -231,11 +231,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
   )
 
   const renderRecentlyPlayed = () => {
-    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames.slice(0, 2)
+    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames.slice(0, 5)
     return (
       <>
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          {recentlyPlayedCashGames.map((cashGamesItem) => {
+          {slicedRecentlyPlayedCashGames.map((cashGamesItem) => {
             const recentlyPlayedItem = {
               bigBlind: cashGamesItem.bigBlind,
               coinType: 1,
@@ -356,9 +356,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
-          if (!recentlyPlayedCashGames.length) {
-            return null
-          } else {
+          if (recentlyPlayedCashGames.length) {
             return (
               <>
                 {renderSectionHeader(section)}
@@ -366,13 +364,16 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
               </>
             )
           }
+          break
         default:
-          return (
-            <>
-              {renderSectionHeader(section)}
-              {renderSectionBody(section)}
-            </>
-          )
+          if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
+            return (
+              <>
+                {renderSectionHeader(section)}
+                {renderSectionBody(section)}
+              </>
+            )
+          }
       }
     }
     return null

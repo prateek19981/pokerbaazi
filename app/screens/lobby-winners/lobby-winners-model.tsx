@@ -134,7 +134,9 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                   <View>
                     <View style={styles.RecentActivityCardTop}>
                       <View style={styles.RecentActivityInnerView}>
-                        <CustomImage source={images['image_tourney_cup']} style={styles.TorneyImage} />
+                        <View style={styles.TorneyImageContainer}>
+                          <CustomImage source={images['image_tourney_cup']} style={styles.TorneyImage} />
+                        </View>
                         <Text style={styles.RecentActivityText}>{item.tournamentName}</Text>
                       </View>
 
@@ -147,7 +149,9 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                     <View style={styles.RecentActivityCardBottom}>
                       <View style={styles.RecentActivityInnerView}>
                         <Text style={styles.RecentActivityText}>Prize:</Text>
-                        <CustomImage source={images['image_buy_in']} style={styles.PrizeImage} />
+                        <View style={styles.PrizeImageContainer}>
+                          <CustomImage source={images['image_buy_in']} style={styles.PrizeImage} />
+                        </View>
                         <Text style={styles.RecentActivityText}>
                           {'\u20B9'}
                           {convertNumberToCommasKLC(item.prize, true, false)}
