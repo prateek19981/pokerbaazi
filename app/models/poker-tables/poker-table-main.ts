@@ -453,7 +453,6 @@ const pokerTableSettingsActions = self => ({
   setThrowableFrequency: (id) => {
     self.throwableUsed.counter = ++self.throwableUsed.counter
     self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
-    console.log('self.throwableUsed', self.throwableUsed)
   },
 
   setCashGamesRecentlyPlayedFrequency: (gameType, smallBlind, bigBlind) => {
