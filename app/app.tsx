@@ -220,18 +220,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         starterRef.current.disconnect()
       } else {
         starterRef.current.updateInitStatus('Checking for updates')
+        // TODO - revert this back before merging into dev
         // Check for app updates
-        const appUpdate = await starterRef.current.checkForUpdate() || {}
-        if (!appUpdate.enabled) {
-          if (appUpdate.networkError) {
-            starterRef.current.disconnect()
-          } else {
-            // Initial checks complete
-            Shield.initShield()
-            Shield.addDeviceResultsListener(onShieldDeviceResults)
-            await startApp()
-          }
-        }
+        // const appUpdate = await starterRef.current.checkForUpdate() || {}
+        // if (!appUpdate.enabled) {
+        //   if (appUpdate.networkError) {
+        //     starterRef.current.disconnect()
+        //   } else {
+        // Initial checks complete
+        Shield.initShield()
+        Shield.addDeviceResultsListener(onShieldDeviceResults)
+        await startApp()
+        //   }
+        // }
       }
     }
   }).current

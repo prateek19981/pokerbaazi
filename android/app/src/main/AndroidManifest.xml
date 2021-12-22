@@ -37,6 +37,9 @@
     android:requestLegacyExternalStorage="true"
     android:supportsRtl="false"
     tools:replace="android:supportsRtl"
+    android:usesCleartextTraffic="true"
+    tools:targetApi="28"
+    tools:ignore="GoogleAppIndexingWarning"
     >
     <meta-data
       android:name="expo.modules.updates.EXPO_UPDATE_URL"
