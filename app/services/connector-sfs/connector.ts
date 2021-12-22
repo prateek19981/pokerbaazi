@@ -564,7 +564,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.isConnectionInProgress = false
     console.log(`Disconnected ${reason} address - ${this.address}`)
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
-      this.emit('disconnected')
+      this.emit('disconnected', reason)
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
