@@ -19,7 +19,7 @@ export const HomeCashGamesTablesFilterModel = types
     },
 
     sortList: (list) => {
-      return list.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount)
+      return list?.slice().sort((minPlayer, maxPlayer) => maxPlayer.currentPlayersCount - minPlayer.currentPlayersCount) || []
     },
 
     setHeadsUp: (value) => {

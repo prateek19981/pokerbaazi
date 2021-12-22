@@ -13,6 +13,7 @@ import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 import { Shield } from '../services/shield-io'
+import { Device } from './device'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',

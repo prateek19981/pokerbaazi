@@ -262,7 +262,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   )
 
   const renderRecentlyPlayed = () => {
-    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames.slice(0, 5)
+    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
     return (
       <>
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
