@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -8,11 +8,10 @@ import {
   LoadProgress,
   ScreenHeader,
   PokerSchoolLessonCard,
-  GenericErrorLottie,
   SwipeModal,
-  CheckBox,
+  CheckBox, GenericErrorLottie,
 } from '@components'
-import { Device, images } from '@utils'
+import { Device, images, randomNumberGenerator } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -33,6 +32,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const [appliedFilter, setAppliedFilter] = useState({})
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { freeLessons } = store.PokerSchoolStore.Courses
 
@@ -86,7 +86,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
 
   const renderData = () => Object.keys(appliedFilter).length === 0
     ? freeLessons
-    : freeLessons.filter((item) => {
+    : freeLessons?.filter((item) => {
       for (const key in appliedFilter) {
         if (item[key] === undefined || item[key] !== appliedFilter[key])
           return false
@@ -94,13 +94,13 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       return true
     })
 
-  const listEmptyComponent = () => (
-      <GenericErrorLottie
-        detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-        lottieSource={images['image_no_results']}
-        isLottie={false}
-        isImage={true}
-      />)
+  const listEmptyComponent = () =>
+     <GenericErrorLottie
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
+      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
+      isLottie={false}
+      isImage={true}
+    />
 
   return (
       <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
@@ -122,15 +122,16 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
               onPress={(title) => {
                 setIsVisible(true)
                 setIsType(title)
-              }} />}<FlatList
-            keyExtractor={(item, index) => String(index)}
-            data={renderData()}
-            renderItem={renderItem}
-            contentContainerStyle={styles.ScrollContainer}
-            showsHorizontalScrollIndicator={false}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-            ListEmptyComponent={listEmptyComponent}
-          /></>}
+              }} />}
+            <FlatList
+              keyExtractor={(item, index) => String(index)}
+              data={renderData()}
+              renderItem={renderItem}
+              contentContainerStyle={styles.ScrollContainer}
+              showsHorizontalScrollIndicator={false}
+              refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+              ListEmptyComponent={listEmptyComponent}
+            /></>}
         <SwipeModal
           isVisible={isVisible}
           onBackdropPress={() => setIsVisible(false)}
@@ -154,17 +155,17 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
             {[...new Map(freeLessons.map(item =>
               [item[isType], item])).values()].map((item, index) => {
               return <CheckBox key={index}
-                  checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
-                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
-                  selection={isSelected[isType] === item[isType]}
-                  checked={isSelected[isType] === item[isType]}
-                  title={item[isType]}
-                  onPress={() => onSelection({ [isType]: item[isType] }, item)}
-                  iconRight={true}
-                  containerStyle={styles.FilterModalOptionContainer}
-                  wrapperStyle={styles.FilterModalWrapper}
-                />
-            },)}
+                checkedIcon={<Icon name={'tick-icon'} size={20} color={colors.palette.green22} />}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.black} />}
+                selection={isSelected[isType] === item[isType]}
+                checked={isSelected[isType] === item[isType]}
+                title={item[isType]}
+                onPress={() => onSelection({ [isType]: item[isType] }, item)}
+                iconRight={true}
+                containerStyle={styles.FilterModalOptionContainer}
+                wrapperStyle={styles.FilterModalWrapper}
+              />
+            })}
           </View>
         </SwipeModal>
       </CustomSafeAreaView>

@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { PokerSchoolChapterNavigator } from '../../navigation/poker-school-chapter-navigator'
 
 import { styles } from './poker-school-chapter.style'
-import { images, isEmpty } from '@utils'
+import { images, randomNumberGenerator } from '@utils'
 import { translate } from '@translate'
 
 export interface SchoolChapterProps {
@@ -31,6 +31,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const [numLines, setNumLines] = useState(undefined)
   const [totalNumLines, setTotalNumLines] = useState(undefined)
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { chapterDetails, chapterTabs, currentCourseId, courseChapterDetails } = store.PokerSchoolStore.Courses
 
@@ -79,7 +80,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
       actionText={translate(`pokerSchoolStatic.tryAgain`)}

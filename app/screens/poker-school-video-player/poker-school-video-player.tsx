@@ -19,7 +19,7 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
-import { Device, images } from '@utils'
+import { Device, images, randomNumberGenerator } from '@utils'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface PokerSchoolVideoProps {
@@ -52,6 +52,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const [numLines, setNumLines] = useState(undefined)
   const [onVideoError, setOnVideoError] = useState(false)
   const [modalHeight, setModalHeight] = useState(0)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   useEffect(() => {
     setNumLines(textShown ? undefined : 3)
@@ -153,7 +154,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   const onVideoErrorComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noVideoAvailable`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={false}
       actionText={'Reload'}

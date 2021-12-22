@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -17,7 +17,7 @@ import { useStores } from '@models'
 
 import { styles } from './poker-school-courses.style'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, randomNumberGenerator } from '@utils'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolCoursesProps {}
@@ -32,6 +32,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const [appliedFilter, setAppliedFilter] = useState({})
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { coursesFilters, filteredCourses, resetFilters, courses } = store.PokerSchoolStore.Courses
 
@@ -54,7 +55,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
     />
@@ -62,6 +63,8 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
   const onRefresh = async () => {
     setRefreshing(true)
+    setAppliedFilter({})
+    setIsSelection({})
     await store.PokerSchoolStore.Courses.fetchCoursesList()
     setRefreshing(false)
   }

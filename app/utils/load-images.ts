@@ -699,6 +699,9 @@ export const images = {
   'image_filled_star': getSource(require('../screens/poker-school-video-player/assets/star-filled.png')),
   'image_unfilled_star': getSource(require('../screens/poker-school-video-player/assets/star-unfilled.png')),
   'image_placeholder': getSource(require('../components/custom-image/assets/placeholder-image.jpg')),
+  'image_no_data_school_1': getSource(require('../components/generic-error-lottie/assets/no-data.png')),
+  'image_no_data_school_2': getSource(require('../components/generic-error-lottie/assets/no-data-2.png')),
+  'image_no_data_school_3': getSource(require('../components/generic-error-lottie/assets/no-data-3.png')),
 }
 
 export const initImages = () => {

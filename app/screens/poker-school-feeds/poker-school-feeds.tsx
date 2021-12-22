@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, Text, FlatList, RefreshControl } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -11,7 +11,7 @@ import {
   FilterButtonsMultiple,
   GenericErrorLottie,
 } from '@components'
-import { Device, images } from '@utils'
+import { images, randomNumberGenerator } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -30,6 +30,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const [playing, setPlaying] = useState(null)
   const [refreshing, setRefreshing] = useState(false)
   const [onVideoError, setOnVideoError] = useState(false)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { filteredFeeds, feedFilters } = store.PokerSchoolStore.Feeds
 
@@ -80,7 +81,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const onVideoErrorComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noVideoAvailable`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={false}
       actionText={'Reload'}
