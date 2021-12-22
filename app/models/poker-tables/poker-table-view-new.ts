@@ -87,7 +87,6 @@ const pokerTableModelHooks = (self) => ({
   initializeConnector: flow(function* () {
     const address = self.serverAddress.split(';')
     const port = parseInt(address[0].split(':')[1])
-
     self.connector = self.env.getSfsConnector(port)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
@@ -313,10 +312,12 @@ const pokerTableModelHooks = (self) => ({
 
   destroy: flow(function* () {
     // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
-    if (Object.keys(self.connector.joinedRoom).length === 1) {
-      self.connector.setReconnectedAfterJoiningTable(false)
-      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-    }
+    // console.log(Object.keys(self.connector.joinedRoom), 'how many joined rooms')
+    // if (Object.keys(self.connector.joinedRoom).length === 1) {
+    //   console.log('this is working')
+    //   self.connector.setReconnectedAfterJoiningTable(false)
+    //   self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
+    // }
     delete self.connector.joinedRoom[self.roomId]
     delete self.connector
     delete self.room
