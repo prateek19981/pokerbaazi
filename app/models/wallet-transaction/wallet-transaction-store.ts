@@ -2,7 +2,6 @@ import { flow, types } from 'mobx-state-tree'
 import { get } from 'lodash'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
 
 import { WALLET_TRANSACTION_CONSTANTS } from '../../services/account-api/constants'
 import { Api } from '../../services/account-api/network/api'
@@ -60,7 +59,7 @@ export const WalletTransactionModel = types
           is_fraud: isFraud
         } = item
         const formattedQuestion: TransactionDataType = {
-          amount: JSON.parse(amount),
+          amount: amount ? JSON.parse(amount) : '',
           balance: balance ? JSON.parse(balance) : 0,
           date,
           status,
@@ -165,7 +164,7 @@ export const WalletTransactionModel = types
     })
 
     // revert transaction account-api-invokes call
-    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number, callback: Function) {
+    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number, callback: FunctionType) {
       toggleRevertStatus(true)
       const payload = {
         'txn_id': transactionId,

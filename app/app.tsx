@@ -10,7 +10,7 @@ import {
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   ScreenshotShareModal,
-  AppBlockModal,
+  // AppBlockModal,
   Toaster,
 } from '@components'
 import { canExit, RootNavigator } from '@navigation'
@@ -56,7 +56,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
-  const appBlockModalRef = useRef(null)
+  // const appBlockModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
@@ -70,7 +70,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const onShieldDeviceResults = useRef(async (eventName, data) => {
+  const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
     if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
       // console.log('data', JSON.stringify(data, 0, 2))
       // if (await Shield.restrictAppAccess(data)) {
@@ -199,10 +199,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const startApp = async () => {
     try {
-      starterRef.current.updateInitStatus('Logging you in')
+      starterRef.current?.updateInitStatus('Logging you in')
       await appCheckSession()
 
-      starterRef.current.updateInitStatus('')
+      starterRef.current?.updateInitStatus('')
       setCanRenderNav(true)
 
     } catch (err) {

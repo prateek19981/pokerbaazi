@@ -196,7 +196,7 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   }, [animatedValue, newList, shouldAnimate])
 
   const animatedList = useMemo(
-    () => (list.length && union(oldList.slice(0, 7 + numberItemsAbove), newList.slice(0, 7 + numberItemsAbove))) || [],
+    () => (list.length && union(oldList?.slice(0, 7 + numberItemsAbove) || [], newList?.slice(0, 7 + numberItemsAbove) || [])) || [],
     [newList, numberItemsAbove, oldList],
   )
 

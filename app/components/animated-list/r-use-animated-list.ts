@@ -206,7 +206,6 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
 
   useEffect(() => {
     if (shouldAnimate) {
-      // @ts-ignore
       value.setValue(END)
     } else if (!shouldAnimate) {
       setOldList(newList)
@@ -214,8 +213,8 @@ const useAnimatedList = (list: Array<any>, options: AnimatedListOptions = initOp
   }, [newList, shouldAnimate, value])
 
   const animatedList = useMemo(() => union(
-    oldList.slice(0, 7 + numberItemsAbove),
-    newList.slice(0, 7 + numberItemsAbove),
+    oldList?.slice(0, 7 + numberItemsAbove) || [],
+    newList?.slice(0, 7 + numberItemsAbove) || [],
   ), [newList, numberItemsAbove, oldList])
 
   return {

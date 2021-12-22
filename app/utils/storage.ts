@@ -1,5 +1,4 @@
 import RealAsyncStorage from '@react-native-async-storage/async-storage'
-import * as RealSecureStorage from 'expo-secure-store'
 import * as Keychain from 'react-native-keychain'
 
 /**
@@ -8,15 +7,10 @@ import * as Keychain from 'react-native-keychain'
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const saveString = async (
-  key: string,
-  value: string,
-  securely: boolean,
-  options?: Keychain.Options,
-): Promise<boolean> => {
+const saveString = async (key: string, value: string, securely :boolean): Promise<boolean> => {
   try {
     if (securely) {
-      await Keychain.setGenericPassword(key, value, { service: key, ...options })
+      await Keychain.setGenericPassword(key, value, { service: key })
     } else {
       await RealAsyncStorage.setItem(key, value)
     }
@@ -31,26 +25,14 @@ const saveString = async (
  *
  * @param key The key to fetch.
  */
-const loadString = async (
-  key: string,
-  securely: boolean,
-  options?: RealSecureStorage.SecureStoreOptions,
-): Promise<string | null> => {
+const loadString = async (key: string, securely :boolean): Promise<string | null> => {
   try {
     if (securely) {
-      const checkValue = await RealSecureStorage.getItemAsync(key, options)
-      if (checkValue) {
-        const saved = await saveString(key, checkValue, true)
-        if (saved) {
-          await RealSecureStorage.deleteItemAsync(key)
-        }
-        return checkValue
-      } else {
-        const credentials = await Keychain.getGenericPassword({ service: key })
-        return credentials ? credentials.password : null
-      }
+      const credentials = await Keychain.getGenericPassword({ service: key })
+      return credentials ? credentials.password : null
+    } else {
+      return await RealAsyncStorage.getItem(key)
     }
-    return await RealAsyncStorage.getItem(key)
   } catch {
     // not sure why this would fail... even reading the RN docs I'm unclear
     return null
@@ -63,15 +45,10 @@ const loadString = async (
  * @param key The key to fetch.
  * @param value The value to store.
  */
-const save = async (
-  key: string,
-  value: any,
-  securely: boolean,
-  options?: Keychain.Options,
-): Promise<boolean> => {
+const save = async (key: string, value: any, securely :boolean): Promise<boolean> => {
   try {
     if (securely) {
-      await Keychain.setGenericPassword(key, JSON.stringify(value), { service: key, ...options })
+      await Keychain.setGenericPassword(key, JSON.stringify(value), { service: key })
     } else {
       await RealAsyncStorage.setItem(key, JSON.stringify(value))
     }
@@ -83,33 +60,20 @@ const save = async (
 }
 
 /**
- * Loads something from storage and runs it thru JSON.parse.
+ * Loads something from storage and runs it through JSON.parse.
  *
  * @param key The key to fetch.
  */
-const load = async (
-  key: string,
-  securely: boolean,
-  options?: RealSecureStorage.SecureStoreOptions,
-): Promise<any | null> => {
+const load = async (key: string, securely :boolean): Promise<any | null> => {
   try {
-    let almostThere: string
+    let dataFromStorage: string
     if (securely) {
-      const checkValue = await RealSecureStorage.getItemAsync(key, options)
-      if (checkValue) {
-        const saved = await save(key, checkValue, true)
-        if (saved) {
-          await RealSecureStorage.deleteItemAsync(key)
-        }
-        almostThere = checkValue
-      } else {
-        const credentials = await Keychain.getGenericPassword({ service: key })
-        almostThere = credentials ? credentials.password : null
-      }
+      const credentials = await Keychain.getGenericPassword({ service: key })
+      dataFromStorage = credentials ? credentials.password : null
     } else {
-      almostThere = await RealAsyncStorage.getItem(key)
+      dataFromStorage = await RealAsyncStorage.getItem(key)
     }
-    return JSON.parse(almostThere)
+    return JSON.parse(dataFromStorage)
   } catch (err) {
     console.error('Error from load method of Storage: ', err)
     return null
@@ -121,10 +85,9 @@ const load = async (
  *
  * @param key The key to kill.
  */
-const remove = async (key: string, securely: boolean, options?: RealSecureStorage.SecureStoreOptions): Promise<void> => {
+const remove = async (key: string, securely :boolean): Promise<void> => {
   try {
     if (securely) {
-      await RealSecureStorage.deleteItemAsync(key)
       await Keychain.resetGenericPassword({ service: key })
     } else {
       await RealAsyncStorage.removeItem(key)
@@ -147,7 +110,7 @@ const getAllKeys = async (): Promise<any | null> => {
  *
  * @param keys The key to kill.
  */
-const multiRemove = async (keys: [], securely?: boolean, options?: RealSecureStorage.SecureStoreOptions): Promise<void> => {
+const multiRemove = async (keys: []): Promise<void> => {
   try {
     await RealAsyncStorage.multiRemove(keys)
   } catch {}
