@@ -808,6 +808,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `${params.message}` }, { translate: false })
     }
 
+    else if (event === 'table-closed-message') {
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `${params.message}` }, { translate: false })
+    }
+
   }, [table, gameState])
 
   return {

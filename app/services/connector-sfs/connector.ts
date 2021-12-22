@@ -56,6 +56,7 @@ import EventEmitter from 'events'
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 const LOBBY_ROOM_NAME = 'Lobby'
+const SFS_LOBBY_CONNECTOR_PORT = 8080
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -424,12 +425,16 @@ export class SfsConnector extends SfSBaseConnector {
 
   sfs = null
   connected = false
+  isReconnectedAfterJoiningTable = false
+  isLoginInProgress = false
+  isConnectionInProgress = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
 
+  joinedTables = []
   joinedRoom = {}
   autoOpenTableData = {}
 
@@ -464,24 +469,34 @@ export class SfsConnector extends SfSBaseConnector {
       SfsConnector.setFirebaseToken(firebaseToken)
     }
 
-    const config = {
-      host: '3.6.194.29',
-      port: this.address,
-      zone: 'PokerGame',
-      // debug: true,
+    console.log(`InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    console.log(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
+
+    if (this.sfs?.isConnected) {
+      console.log(`Is Server connected - ${this.sfs.isConnected} for ${this.address}`)
+      return
     }
-    // Create SmartFox client instance
-    this.sfs = new SFS2X.SmartFox(config)
-    // this.sfs = address
 
-    // Add event listeners
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+    if (!this.isConnectionInProgress) {
+      this.isConnectionInProgress = true
+      const config = {
+        host: '3.6.194.29',
+        port: this.address,
+        zone: 'PokerGame',
+      // debug: true,
+      }
+      // Create SmartFox client instance
+      this.sfs = new SFS2X.SmartFox(config)
+      // this.sfs = address
 
-    // Connect to SFS2X
-    this.sfs.connect()
+      // Add event listeners
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+
+      // Connect to SFS2X
+      this.sfs.connect() }
   }
 
   disconnect() {
@@ -545,6 +560,9 @@ export class SfsConnector extends SfSBaseConnector {
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
     this.connected = false
+    this.isLoginInProgress = false
+    this.isConnectionInProgress = false
+    console.log(`Disconnected ${reason} address - ${this.address}`)
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       this.emit('disconnected')
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
@@ -566,6 +584,7 @@ export class SfsConnector extends SfSBaseConnector {
   getConnection(evtParams: any) {
     if (evtParams.success) {
       this.emit('connected', evtParams)
+      this.isLoginInProgress = true
       if (SfsConnector.sessionId) {
         this.loginRequest(
           SfsConnector.username,
@@ -584,20 +603,29 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful!')
+    console.info('Login successful! for' + this.address)
     // this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
       console.log(this.address)
     }
-    if (!SfsConnector.sessionId) {
+    if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+      const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      this.joinedTables = []
+      Object.keys(serverRoomSetMap).forEach((serverAddress) => {
+        if (serverRoomSetMap[serverAddress].length > 0) {
+          serverRoomSetMap[serverAddress].forEach((tableName) => {
+            this.joinedTables.push(tableName)
+          })
+        }
+      })
+      console.log(this.joinedTables, 'joinedTables')
       this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
     }
     // this.emit('login_success', evtParams)
-
   }
 
   onLogout() {
@@ -607,15 +635,17 @@ export class SfsConnector extends SfSBaseConnector {
 
   autoOpenTables() {
     const openTableList = []
-    Object.keys(this.autoOpenTableData).forEach(serverAddress => {
+    Object.keys(this.autoOpenTableData).forEach((serverAddress) => {
       if (this.autoOpenTableData[serverAddress].length > 0) {
         const address = serverAddress.split(';')[0]
         this.autoOpenTableData[serverAddress].forEach((tableName) => {
           if (tableName.includes('Lobby_ZOOM_')) {
             const room = this.sfs.getRoomByName(tableName)
-            const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser, configId } = JSON.parse(
-              room.getVariable('ZoomLobbyRoomProperties')._value,
-            )
+            const {
+              isJoinSimilarTableAllowed,
+              maxPlayersPerUser: maxTablesPerUser,
+              configId,
+            } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
             joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: room._name })
           } else {
             openTableList.push({
@@ -633,6 +663,10 @@ export class SfsConnector extends SfSBaseConnector {
     if (openTableList.length > 0) {
       this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
     }
+
+    // Once auto open table is called, reinitializing `autoOpenTableData`
+    // to prevent opening of table again and initializing issue
+    this.autoOpenTableData = {}
   }
 
   onPingPong() {
@@ -641,11 +675,12 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLoginError(evtParams: any) {
     this.connected = false
+    this.isLoginInProgress = false
     this.emit('login_failure', evtParams)
     if (evtParams.errorCode === 2) {
       this.disconnect()
     }
-    console.info('Login failure: ' + evtParams.errorMessage)
+    console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)
   }
 
   onRoomJoined(evtParams: any) {
@@ -653,22 +688,28 @@ export class SfsConnector extends SfSBaseConnector {
       console.info('onRoomJoined called ', evtParams.room._name, this.address)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
-          const { isJoinSimilarTableAllowed, maxPlayersPerUser: maxTablesPerUser, configId } = JSON.parse(
-            evtParams.room.getVariable('ZoomLobbyRoomProperties')._value,
-          )
-          joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: evtParams.room._name })
+          const {
+            isJoinSimilarTableAllowed,
+            maxPlayersPerUser: maxTablesPerUser,
+            configId,
+          } = JSON.parse(evtParams.room.getVariable('ZoomLobbyRoomProperties')._value)
+          joinedZoomLobby.set(configId, {
+            isJoinSimilarTableAllowed,
+            maxTablesPerUser,
+            lobbyName: evtParams.room._name,
+          })
           this.fireDataEvent('open-zoom-buy-in', {})
         } else {
           this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
           this.emit('room_joined', this.joinedRoom[evtParams.room._name])
         }
-
       }
       if (evtParams.room?._name === LOBBY_ROOM_NAME) {
+        this.isLoginInProgress = false
+        this.isConnectionInProgress = false
         setTimeout(() => {
           this.connected = true
           this.emit('login_success', evtParams)
-
         }, 100)
       }
       this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
@@ -679,7 +720,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams.errorMessage)
+    console.info('join room failure!', evtParams.errorMessage, 'address', this.address)
     this.emit('room_join_error', evtParams)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
@@ -697,6 +738,12 @@ export class SfsConnector extends SfSBaseConnector {
     this.connected = false
     this.initSFS()
     this.emit('reconnected')
+  }
+
+  setReconnectedAfterJoiningTable(value: boolean) {
+    if (value !== this.isReconnectedAfterJoiningTable) {
+      this.isReconnectedAfterJoiningTable = value
+    }
   }
 }
 

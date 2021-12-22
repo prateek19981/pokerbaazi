@@ -170,6 +170,7 @@ const authSessionActions = (self) => ({
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
       self.isVerified = false
+      console.log('test', self.isVerified)
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
@@ -233,17 +234,20 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
+                console.log(data, 'chlrha hai')
                 if (data?.type === 'TransportError') {
                   lobbyConnector.connect()
                 } else {
                   await self.clearUserSession()
                   lobbyConnector && lobbyConnector.disconnect()
                   if (autoLogin && (includes(data, 'Invalid Session'))) {
+                    console.log('auto login')
                     // Auto login on 'Invalid Session' error and 'Transport Error'
                     self.reset()
                     self.check()
 
                   } else {
+                    console.log('working')
                     self.reset(true, false)
                     await signOutFirebase()
                   }
@@ -252,6 +256,22 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.detachEventHandler()
               lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+
+              if (!self.rootStore.isSfsLobbyConnected) {
+                let resolver
+                let sfsLoginPromise = new Promise(resolve => { resolver = resolve })
+                sfsConnector.once('login_success', data => {
+                  console.log('auth sfs login')
+                  resolver(data)
+                  sfsLoginPromise = new Promise(resolve => { resolver = resolve })
+                })
+                try {
+                  sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                  yield sfsLoginPromise
+                } catch (e) {
+                  sfsConnector.removeAllListeners()
+                }
+              }
 
               try {
 
@@ -273,12 +293,6 @@ const authSessionActions = (self) => ({
                 lobbyConnector && lobbyConnector.disconnect()
                 self.onFailure('authApi.lobbyConnectionFailed')
                 return false
-              }
-
-              try {
-                sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-              } catch (e) {
-                sfsConnector.removeAllListeners()
               }
 
               // Should send a getUserInfo request to server after successful lobby socket connection
@@ -359,6 +373,7 @@ const authSessionActions = (self) => ({
     if (Device.isSchool) {
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
+      console.log('check')
       return yield self.checkPokerSession(force, autoLogin)
     }
   }),
