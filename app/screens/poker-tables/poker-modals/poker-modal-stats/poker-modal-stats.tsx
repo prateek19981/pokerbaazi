@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 
-import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-stats.styles'
 
 interface PokerModalStatsComponentProps {
@@ -280,11 +280,11 @@ const PokerModalStatsComponent = memo(
             {isSeated ? (
               <>
                 <ChartSection
-                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', flopSeen)}
+                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}%`)}
                   chartData={flopSeenData}
                 />
                 <ChartSection
-                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', wonHands)}
+                  headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}%`)}
                   chartData={handsWonData}
                   numberOfPlayedHands={numberOfPlayedHands}
                 />
