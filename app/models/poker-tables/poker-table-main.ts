@@ -83,6 +83,18 @@ const EmojiUsedModel = types.model({
   counter: 0
 })
 
+const ThrowableUsedModel = types.model({
+  'emojiId-100': 0,
+  'emojiId-101': 0,
+  'emojiId-102': 0,
+  'emojiId-103': 0,
+  'emojiId-104': 0,
+  'emojiId-105': 0,
+  'emojiId-106': 0,
+  'emojiId-107': 0,
+  counter: 0
+})
+
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
   smallBlind: types.number,
@@ -373,6 +385,7 @@ const pokerTableMainInstances = () => ({
 const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
   emojiUsed: types.optional(EmojiUsedModel, {}),
+  throwableUsed: types.optional(ThrowableUsedModel, {}),
   recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel)
 }
 
@@ -435,6 +448,12 @@ const pokerTableSettingsActions = self => ({
   setEmojiFrequency: (id) => {
     self.emojiUsed.counter = ++self.emojiUsed.counter
     self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
+  },
+
+  setThrowableFrequency: (id) => {
+    self.throwableUsed.counter = ++self.throwableUsed.counter
+    self.throwableUsed[`emojiId-${id}`] = ++self.throwableUsed[`emojiId-${id}`]
+    console.log('self.throwableUsed', self.throwableUsed)
   },
 
   setCashGamesRecentlyPlayedFrequency: (gameType, smallBlind, bigBlind) => {
