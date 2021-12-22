@@ -134,12 +134,6 @@ const pokerTableModelHooks = (self) => ({
       self.connector._removeAllListeners()
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
-      console.log(
-        'Disconnected',
-        self.rootStore.isSfsLobbyConnected,
-        'is app minimized',
-        !self.rootStore.isAppMinimized,
-      )
       if (self.rootStore.isSfsLobbyConnected && !self.rootStore.isAppMinimized) {
         self.connect()
       }
@@ -163,7 +157,6 @@ const pokerTableModelHooks = (self) => ({
 
   loginSuccessListener: () => {
     if (isAlive(self)) {
-      console.log('login success listener')
       self.initialize()
     }
   },
@@ -197,7 +190,6 @@ const pokerTableModelHooks = (self) => ({
 
   connect: flow(function* () {
     try {
-      console.log(self.connector.connected, self.connector.sfs?.isConnected, 'connect', self.connector.isLoginInProgress)
       if (!self.connector.isLoginInProgress) {
         if (!self.connector.connected || !self.connector.sfs?.isConnected) {
           self.connector.initSFS()
@@ -217,17 +209,6 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function* () {
-    console.log(`Log on process ${self.connector.isLoginInProgress}`)
-    console.log(
-      ` For room id - ${self.roomId} login_success indicator value ${self.connector.connected}, is server connected - ${self.connector.sfs?.isConnected}, 'initialize'`,
-    )
-    console.log(
-      `Reconnect information ${JSON.stringify({
-        currentReconnected: self.connector.isReconnectedAfterJoiningTable,
-        lobbyReconnected: self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable,
-      })}`,
-      `Joined Table Information -`, self.rootStore.sfsLobbyConnector.joinedTables,
-    )
     if (!self.connector.isLoginInProgress) {
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
         if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {

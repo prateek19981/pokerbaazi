@@ -251,7 +251,6 @@ const pokerTableMainActions = (self) => ({
   },
 
   reconnectTables: () => {
-    console.log('reconnect table', JSON.stringify(self.openTables))
     self.openTables.forEach(table => table.reconnectTable())
   },
 

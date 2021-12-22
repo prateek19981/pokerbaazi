@@ -170,7 +170,6 @@ const authSessionActions = (self) => ({
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
       self.isVerified = false
-      console.log('test', self.isVerified)
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
@@ -234,20 +233,17 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
-                console.log(data, 'chlrha hai')
                 if (data?.type === 'TransportError') {
                   lobbyConnector.connect()
                 } else {
                   await self.clearUserSession()
                   lobbyConnector && lobbyConnector.disconnect()
                   if (autoLogin && (includes(data, 'Invalid Session'))) {
-                    console.log('auto login')
                     // Auto login on 'Invalid Session' error and 'Transport Error'
                     self.reset()
                     self.check()
 
                   } else {
-                    console.log('working')
                     self.reset(true, false)
                     await signOutFirebase()
                   }
@@ -261,7 +257,6 @@ const authSessionActions = (self) => ({
                 let resolver
                 let sfsLoginPromise = new Promise(resolve => { resolver = resolve })
                 sfsConnector.once('login_success', data => {
-                  console.log('auth sfs login')
                   resolver(data)
                   sfsLoginPromise = new Promise(resolve => { resolver = resolve })
                 })
@@ -373,7 +368,6 @@ const authSessionActions = (self) => ({
     if (Device.isSchool) {
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
-      console.log('check')
       return yield self.checkPokerSession(force, autoLogin)
     }
   }),
