@@ -483,7 +483,7 @@ export class SfsConnector extends SfSBaseConnector {
         host: '3.6.194.29',
         port: this.address,
         zone: 'PokerGame',
-      // debug: true,
+        // debug: true,
       }
       // Create SmartFox client instance
       this.sfs = new SFS2X.SmartFox(config)
@@ -528,7 +528,6 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
         const eventName = evtParams.cmd
-        // console.info(eventName, JSON.stringify(parsedResult,null,2), 'parseResponse',this.address)
         const autoResponseModules = this.processExtensionResponse()
         const handlerMethod = autoResponseModules[eventName]
         if (handlerMethod && handlerMethod.responseHandlers) {
