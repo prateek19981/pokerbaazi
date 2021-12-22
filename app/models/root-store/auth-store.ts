@@ -253,7 +253,7 @@ const authSessionActions = (self) => ({
               lobbyConnector.detachEventHandler()
               lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
 
-              if (!self.rootStore.isSfsLobbyConnected) {
+              if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
                 let resolver, rejector
                 const sfsLoginPromise = new Promise((resolve, reject) => { resolver = resolve; rejector = reject })
                 const loginSuccess = data => {
@@ -264,28 +264,28 @@ const authSessionActions = (self) => ({
                   self.rootStore.ToasterStore.showSnackbar({
                     status: SnackbarStatus.ERROR,
                     error: data.errorMessage,
-                  }, { translate: false, priority: ToasterPriority.HIGH })
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   rejector(data)
                 }
                 const disconnected = data => {
                   self.rootStore.ToasterStore.showSnackbar({
                     status: SnackbarStatus.ERROR,
                     error: `Disconnected from SmartFox reason - ${data ?? 'unkown'}`,
-                  }, { translate: false, priority: ToasterPriority.HIGH })
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   rejector(data)
                 }
                 const connectionFailed = () => {
                   self.rootStore.ToasterStore.showSnackbar({
                     status: SnackbarStatus.ERROR,
                     error: `Not able to connect to Game Engine Server`,
-                  }, { translate: false, priority: ToasterPriority.HIGH })
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   rejector()
                 }
                 const lobbyRoomFailed = (data) => {
                   self.rootStore.ToasterStore.showSnackbar({
                     status: SnackbarStatus.ERROR,
                     error: `Lobby Room join failed - ${data.errorMessage}`,
-                  }, { translate: false, priority: ToasterPriority.HIGH })
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   rejector(data)
                 }
                 sfsConnector.once('login_failure', loginFailure)
