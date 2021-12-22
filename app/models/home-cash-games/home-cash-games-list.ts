@@ -86,6 +86,7 @@ export const HomeCashGamesGroupsListModel = types
         return response.list
       } else {
         self.isFailed = true
+        self.isLoading = false
       }
     }),
     fetchZoomList: flow(function* (listType: string) {
