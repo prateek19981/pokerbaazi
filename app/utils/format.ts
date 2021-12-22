@@ -211,3 +211,10 @@ export const isEmpty = (obj) => {
 export const formatNumber = (number: number): string => {
   return number.toLocaleString('en-IN')
 }
+
+export const parseBool = (value): boolean => {
+  if (typeof value === 'string') {
+    return value !== 'false'
+  }
+  return value
+}
