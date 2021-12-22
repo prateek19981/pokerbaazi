@@ -49,8 +49,8 @@ const TransactionSubTypes = types
           deposit_code: depositCode
         } = item
         const formattedQuestion: any = {
-          amount: JSON.parse(amount),
-          balance: JSON.parse(balance),
+          amount: amount ? JSON.parse(amount) : '',
+          balance: balance ? JSON.parse(balance) : '',
           date,
           status,
           subType,

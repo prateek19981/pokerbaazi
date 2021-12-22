@@ -10,7 +10,7 @@ import {
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   ScreenshotShareModal,
-  AppBlockModal,
+  // AppBlockModal,
   Toaster,
 } from '@components'
 import { canExit, RootNavigator } from '@navigation'
@@ -56,7 +56,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
-  const appBlockModalRef = useRef(null)
+  // const appBlockModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)

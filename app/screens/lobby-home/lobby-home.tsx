@@ -22,6 +22,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, makeStyles, tinyCarouselStyle } from './lobby-home.styles'
+import { Sentry } from '@services'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -105,9 +106,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       if (Device.isAndroid) {
         NativeModules.CTNotification.readOnceAsync(data => {
-          if (data) {
-            const item = JSON.parse(data.data)
-            deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+          if (data?.data) {
+            try {
+              const item = JSON.parse(data.data)
+              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+            } catch (err) {
+              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+            }
           }
         })
       }

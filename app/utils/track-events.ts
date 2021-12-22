@@ -8,7 +8,6 @@ import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 
 import { deeplinkNavigate } from './deeplink-navigate'
-import { Device } from './device'
 import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'

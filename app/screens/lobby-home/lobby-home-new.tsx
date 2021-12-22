@@ -38,13 +38,14 @@ import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { config } from '@config'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
+import { Sentry } from '@services'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
 
-export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props => {
+export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -120,9 +121,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
 
       if (Device.isAndroid) {
         NativeModules.CTNotification.readOnceAsync(data => {
-          if (data) {
-            const item = JSON.parse(data.data)
-            deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+          if (data?.data) {
+            try {
+              const item = JSON.parse(data.data)
+              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+            } catch (err) {
+              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+            }
           }
         })
       }
@@ -177,7 +182,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(props
       }).start()
     }
 
-    const onPressOut = (item) => {
+    const onPressOut = () => {
       Animated.timing(animatedButtonScale, {
         toValue: 1,
         useNativeDriver: true,

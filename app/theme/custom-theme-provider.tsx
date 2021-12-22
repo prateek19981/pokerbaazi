@@ -1,5 +1,5 @@
 import React, { FunctionComponent, createContext, useContext, useEffect, useState } from 'react'
-import { useColorScheme } from 'react-native'
+// import { useColorScheme } from 'react-native'
 import { colors } from './colors'
 import { darkColors } from './colors.dark'
 import { useStores } from '../models/root-store/root-store-context'
