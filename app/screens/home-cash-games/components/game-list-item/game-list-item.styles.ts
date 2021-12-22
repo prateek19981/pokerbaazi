@@ -61,8 +61,8 @@ export const styles = StyleSheet.create({
 
   ZoomBadgeText: {
     position: "absolute",
-    left: 124, 
-    top: 2, 
+    left: 124,
+    top: 2,
     overflow: 'hidden',
     elevation: 1000,
     zIndex: 100

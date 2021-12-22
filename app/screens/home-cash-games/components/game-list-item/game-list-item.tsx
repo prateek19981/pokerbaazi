@@ -14,7 +14,7 @@ import Badge from '../../assets/rectangle.svg'
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, isPlaceholder } = props
   const { gameId = 0, bigBlind = 1, smallBlind = 1, playersCount = 0, minBuyIn = 0 } = item
-  const isZoomGame = item.listType === GAME_LIST_TYPE.ZOOM_GAME ? true : false
+  const isZoomGame = item.listType === GAME_LIST_TYPE.ZOOM_GAME
 
   const getContentValue = (item) => {
     if (item) {
@@ -76,7 +76,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
             <Badge width={132} height={20} />
           </View>
           <View style={styles.ZoomBadgeText}>
-            <Text style={[styles.GameTypeBadgeText]}>Fast play with zoom</Text>
+            <Text style={styles.GameTypeBadgeText}>Fast play with zoom</Text>
           </View>
         </>
       )}
