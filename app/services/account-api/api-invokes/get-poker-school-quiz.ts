@@ -26,7 +26,7 @@ export class GetPokerSchoolQuiz implements BaseApiHandler {
       quizId: '',
       totalQuestions: 0
     }
-    if (typeof response !== 'string') {
+    if (response.data?.length) {
       responseObj.quiz = response.data[0].questions.map(question => {
         if (question.videoURL) {
           const videoId = question.videoURL.split('v=')[1]

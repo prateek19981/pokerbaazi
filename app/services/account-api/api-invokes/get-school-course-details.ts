@@ -31,7 +31,7 @@ export class GetSchoolCourseDetails implements BaseApiHandler {
       courseDetails: {},
       courseChapterDetails: []
     }
-    if (typeof response !== 'string' && response.data[0]) {
+    if (response.data[0]) {
       const { chapterData, name = '', description = '', ...restCourse } = response.data[0]
       responseObj.courseDetails = { name: name.trim(), description: description.trim(), ...restCourse }
       chapterData.forEach((chapter, index) => {

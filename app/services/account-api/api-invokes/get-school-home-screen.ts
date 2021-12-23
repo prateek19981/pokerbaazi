@@ -41,7 +41,7 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
       homeScreenBannersHeader: '',
       homeScreenFeedsHeader: '',
     }
-    if (typeof response !== 'string') {
+    if (response.data?.length) {
       responseObj.homeScreen = response.data
       response.data.forEach(sectionObj => Object.keys(sectionObj)
         .forEach(sectionKey => {
