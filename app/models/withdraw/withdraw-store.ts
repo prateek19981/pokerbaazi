@@ -7,10 +7,18 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { TdsStore } from './tds-store'
 
+const limits = types.model({
+  coinsGeneratedMin: types.number, // min withdraw limit
+  coinsGeneratedMax: types.number, // max withdraw limit
+  limit: types.number, // withdraw limit
+})
+
+
 export const WithdrawModel = types
   .model('WithDrawStore', {
     amount: types.string,
     tdsStore: TdsStore,
+    withdrawLimits: types.array(limits),
   }).extend(withRootStore)
   .volatile(() => ({
     isKYCDialogOpen: false,
@@ -21,7 +29,11 @@ export const WithdrawModel = types
     intAmount: 0,
     withdrawDone: false,
     isAmountTransferred: false,
-    isFraud: false
+    isFraud: false,
+    perTransactionAmountLimit: 0,
+    dailyTransactionAmountLimit: 0,
+    dailyTransactionAmountLimitUsed: 0,
+
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -49,6 +61,21 @@ export const WithdrawModel = types
       }
     }
 
+    const updateWithdrawLimits = (data): void => {
+      self.perTransactionAmountLimit = data.per_transaction_amount_limit
+      self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
+      self.dailyTransactionAmountLimitUsed = data.daily_transaction_amount_limit_used
+      self.withdrawLimits = data.withdrawLimits
+    }
+    const getWithdrawLimits = flow(function* (screenId: string) {
+      try {
+        const result = yield Api.withdrawLimits()
+        updateWithdrawLimits(result.msg.response.data)
+      } catch (error) {
+        console.log(error)
+      }
+    })
+
     /** account-api-invokes call for withdraw money */
     const withdrawMoney = flow(function* (screenId: string, otp, isCommission = false, isTransfer = false) {
       const payload = {
@@ -67,6 +94,7 @@ export const WithdrawModel = types
         const result = yield Api.withdrawAmount(payload)
         self.isWithdrawAmountLoading = false
         const { msg } = result
+        console.log(result)
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         /**
          * to save the error message to be used in catch block in case
@@ -85,7 +113,11 @@ export const WithdrawModel = types
           toggleWithdrawDoneStatus(true)
         }
         if (!isTransfer && !self.isFraud) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.successWithdraw' })
+          self.rootStore.ToasterStore.showSnackbar({
+            id: screenId,
+            status: SNACKBAR_STATUS.SUCCESS,
+            error: 'accountApi.successWithdraw',
+          })
         }
       } catch (error) {
         if ([422006, 422124, 422123].includes(error?.code)) {
@@ -118,9 +150,17 @@ export const WithdrawModel = types
         'txn_type': isTransfer ? 'transfer' : 'withdraw',
       }
       if (isTransfer && self.intAmount < 1) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.postTransferAmountAtLeastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.postTransferAmountAtLeastFailed',
+        })
       } else if (!isTransfer && self.intAmount < 100) {
-        self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.postWithdrawAmountAtLeastFailed' })
+        self.rootStore.ToasterStore.showSnackbar({
+          id: screenId,
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.postWithdrawAmountAtLeastFailed',
+        })
       } else {
         try {
           self.isPostWithdrawAmountLoading = true
@@ -144,7 +184,11 @@ export const WithdrawModel = types
           self.isPostWithdrawAmountLoading = false
         } catch (error) {
           self.isPostWithdrawAmountLoading = false
-          self.rootStore.showApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'postWithdrawAmountFailed',
+            sentryLogText: 'postWithdrawAmount',
+          })
         }
       }
     })
@@ -157,7 +201,8 @@ export const WithdrawModel = types
       withdrawMoney,
       toggleWithdrawDoneStatus,
       toggleTransferSuccessModal,
-      toggleTransferConfirmDialog
+      toggleTransferConfirmDialog,
+      getWithdrawLimits,
     }
   })
 

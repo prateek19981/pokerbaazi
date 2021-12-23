@@ -1,0 +1,130 @@
+import * as React from 'react'
+import { View, Text, TouchableOpacity, FlatList } from 'react-native'
+import { SwipeModal } from '../../../swipe-modal/swipe-modal'
+import { styles } from './dialog-with-view.style'
+import BlueInfoIcon from '../../assets/blue-info-icon.svg'
+import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
+import SuccessInfoIcon from '../../assets/success-info-icon.svg'
+import { useEffect, useState } from 'react'
+import { fonts } from '@theme'
+import { useStores } from '@models'
+import { AppHaptics } from '@utils'
+
+interface DialogWithViewMessageItem {
+  label: string,
+  description: string,
+  labelStyle?: any,
+  descriptionStyle?: any
+}
+
+interface DialogWithViewProps {
+  header: string
+  message?: string | DialogWithViewMessageItem[]
+  status: string
+  note?: string
+  buttons?: any
+  remove: any
+  style?: any
+  renderableView: any
+}
+
+const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
+
+const getInfoIcon = (status) => {
+  switch (status) {
+    case 'requested': return <OrangeInfoIcon height={76} width={76}/>
+    case 'failure': return <OrangeInfoIcon height={76} width={76}/>
+    case 'success': return <SuccessInfoIcon height={76} width={76}/>
+    default: return <BlueInfoIcon height={76} width={76}/>
+  }
+}
+
+export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (props) => {
+  const { header, message, status, note, remove, style, renderableView } = props
+  const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
+  const store = useStores()
+  const [isVisible, setVisible] = useState(true)
+  // const isTextMessage = typeof message === 'string'
+  // const isObjectTypeMessage = typeof message === 'object'
+  // const description = isTextMessage && message.split('\n')
+
+  useEffect(() => {
+    (async () => {
+      if (store.PokerTables.isVibrationSelected) {
+        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
+      } })()
+  }, [])
+
+  const removeDialogFromStore = () => {
+    setTimeout(remove, 250)
+  }
+
+  const onConfirm = (action = () => {}) => {
+    setVisible(false)
+    action()
+    removeDialogFromStore()
+  }
+  const onModalHide = () => {
+    setVisible(false)
+    removeDialogFromStore()
+  }
+
+  const styledText = (text) => {
+    const textArr = text.split('**')
+    const updatedText = []
+    for (let i = 0; i < textArr.length; i++) {
+      if (i % 2 !== 0) {
+        updatedText.push(<Text key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</Text>)
+      } else {
+        updatedText.push(<Text key={i}>{textArr[i]}</Text>)
+      }
+    }
+    return updatedText
+  }
+
+  const listItem = ({ item, index }) => {
+    return (
+      <View key={`${item?.label}-${index}`} style={styles.ListItemWrapper}>
+        <Text style={[styles.ListItemLabelText, item?.labelStyle]}>{item?.label}</Text>
+        <Text style={[styles.ListItemDescriptionText, item?.descriptionStyle]}>{item?.description}</Text>
+      </View>
+    )
+  }
+
+  return (
+    <SwipeModal
+      isVisible={isVisible}
+      onBackdropPress={onModalHide}
+      slideDirection={'top'}
+      onModalHide={onModalHide}
+      animationOffset={-500}
+      showHeader={false}
+      containerStyle={styles.ModalContainer}
+    >
+      <View style={styles.Container} >
+        <View style={styles.AlertIconContainer}>
+          {getInfoIcon(status)}
+        </View>
+        <View style={styles.AlertInfoContainer}>
+          <View style={styles.InfoContainer}>
+            <Text style={styles.TitleText}>{header}</Text>
+            {renderableView && (
+              renderableView()
+            )}
+            {!!note && <Text style={styles.NoteText}>{note}</Text>}
+            <View style={styles.ButtonWrapper}>
+              {buttons.map(({ actionText, action, style }, index) => {
+                const { button, text } = style || {}
+                return (
+                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                    <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
+                  </TouchableOpacity>
+                )
+              })}
+            </View>
+          </View>
+        </View>
+      </View>
+    </SwipeModal>
+  )
+}
