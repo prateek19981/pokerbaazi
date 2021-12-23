@@ -13,6 +13,8 @@ import { config } from '@config'
 
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
 import { styles } from './withdrawals.styles'
+import ArrowDown from '../../assets/status-arrow-down.svg'
+import ArrowUp from '../../assets/status-arrow-up.svg'
 
 const screenId = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
@@ -26,6 +28,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
+  const [showStatusDetails, setShowStatusDetails] = useState(false)
 
   const { totalPages, withdrawalTransactions } = store.WalletTransactionStore
   const { showDialog } = store.ToasterStore
@@ -51,11 +54,70 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       id: screenId,
       status: DIALOG_STATE.REQUESTED,
       header: 'accountApi.fraudWithdrawHeader',
-      message: translate('accountApi.fraudWithdrawMessage').replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID),
-      style: styles.SupportMailText
+      message: translate('accountApi.fraudWithdrawMessage').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID),
+      style: styles.SupportMailText,
     })
   }
+  const toggleDetailsStatus = () => {
+    setShowStatusDetails(v => !v)
+  }
 
+  const renderStatusDetailsView = (status) => {
+    return (
+      <View style={styles.DetailsView}>
+        <View style={styles.ArrowView}>
+          <View style={styles.TopOuterCircle}>
+            <View style={styles.TopInnerCircle} />
+          </View>
+          {status !== 'Rejected' && (
+            <View>
+              <View style={styles.DashLine} />
+              <View style={styles.BottomOuterCircle}>
+                <View style={styles.BottomInnerCircle} />
+              </View>
+            </View>
+          )
+          }
+        </View>
+        {status === 'Pending' && (
+          <View style={styles.DetailsTextContainer}>
+            <Text style={styles.DetailsText1}>Internal Verification Pending</Text>
+            <Text style={styles.DetailsText2}>Withdrawal subject to internal checks</Text>
+            <View style={styles.DetailsText3View}>
+              <Text style={styles.DetailsText3}>Estimated Resolution Time</Text>
+              <Text style={styles.DetailsText4}>72 Hours</Text>
+            </View>
+          </View>)
+        }
+        {status === 'Failed' && (
+          <View style={styles.DetailsTextContainer}>
+            <Text style={styles.DetailsText1}>Third Party Error</Text>
+            <Text style={styles.DetailsText2}>The system will try to process withdrawal again</Text>
+            <View style={styles.DetailsText3View}>
+              <Text style={styles.DetailsText3}>Estimated Resolution Time</Text>
+              <Text style={styles.DetailsText4}>Next Calendar Day</Text>
+            </View>
+          </View>)
+        }
+        {status === 'Initiated' && (
+          <View style={styles.DetailsTextContainer}>
+            <Text style={styles.DetailsText1}>Gateway Response Awaited</Text>
+            <Text style={styles.DetailsText2}>Withdrawal process may be stuck at gateway or bank</Text>
+            <View style={styles.DetailsText3View}>
+              <Text style={styles.DetailsText3}>Estimated Resolution Time</Text>
+              <Text style={styles.DetailsText4}>Next Banking Day</Text>
+            </View>
+          </View>)
+        }
+        {status === 'Rejected' && (
+          <View style={styles.DetailsTextContainer}>
+            <Text style={styles.DetailsText1}>Withdrawal Request Rejected</Text>
+            <Text style={styles.DetailsText2}>The amount is still in your wallet</Text>
+          </View>)
+        }
+      </View>
+    )
+  }
   const renderItem = useCallback(({ item }) => {
     const isPending = item.status.toLowerCase() === 'pending'
     const statusColor = (isPending || item.status.toLowerCase() === 'initiated') ? 'orange' : (item.status.toLowerCase() === 'success' || item.status.toLowerCase() === 'approved' || item.status.toLowerCase() === 'credited') ? 'green0F' : 'redC5'
@@ -68,12 +130,25 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         <View style={styles.CardContent}>
           <View>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={!(isPending && item.isFraud)} style={styles.StatusContainer} onPress={onPendingPress}>
-              <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
-                <Text style={styles.LeftTextStatus}>{item.status}</Text>
-              </View>
-              {(isPending && item.isFraud) && <CustomImage style={styles.InfoIcon} source={images['image_info']} />}
-            </TouchableOpacity>
+            <View style={{ flexDirection: 'row' }}>
+              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                disabled={!(isPending && item.isFraud)}
+                style={styles.StatusContainer}
+                onPress={onPendingPress}>
+                <View style={[styles.LeftTextStatusContainer, { backgroundColor: colors.palette[statusColor] }]}>
+                  <Text style={styles.LeftTextStatus}>{item.status}</Text>
+                </View>
+              </TouchableOpacity>
+              {(item.isFraud) && (
+                <TouchableOpacity style={styles.ViewStatusButton} onPress={toggleDetailsStatus}>
+                  <Text style={styles.ViewStatusText}>View Status</Text>
+                  {showStatusDetails ? (<ArrowUp />) : (<ArrowDown />)}
+                </TouchableOpacity>
+              )}
+            </View>
+            {showStatusDetails && (
+              renderStatusDetailsView(item.status)
+            )}
           </View>
           {(isPending && !item.isFraud) &&
           <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
@@ -83,7 +158,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         </View>
       </CardView>
     )
-  }, [])
+  }, [showStatusDetails])
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
@@ -109,12 +184,12 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
 
   const listFooterComponent = () => (
     isRefreshingFromBottom ? (
-      <ActivityIndicator
-        style={styles.ActivityIndicator}
-        hidesWhenStopped={true}
-        color={colors.palette.blue04}
-        size="large"
-      />)
+        <ActivityIndicator
+          style={styles.ActivityIndicator}
+          hidesWhenStopped={true}
+          color={colors.palette.blue04}
+          size='large'
+        />)
       : null
   )
 

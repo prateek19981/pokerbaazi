@@ -122,6 +122,7 @@ import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table'
 import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
+import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 
 /**
  * Manages all requests to the API.
@@ -655,6 +656,13 @@ export class Api {
    */
   static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new WithdrawAmount().invoke(payload)
+  }
+
+  /**
+   * to request withdraw limits
+   */
+  static async withdrawLimits(): Promise<Types.APIResult> {
+    return new GetWithdrawLimits().invoke()
   }
 
   /**

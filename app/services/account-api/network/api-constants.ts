@@ -116,6 +116,7 @@ export const API_PATH = {
   /* Uses txn api endpoint */
   VALIDATE_DEPOSIT_AMOUNT: '/user/payment/check',
   WITHDRAW_AMOUNT: '/user/payment/withdraw',
+  RETRIEVE_WITHDRAW_LIMITS: '/user/payment/withdraw-limits',
   REVERT_WALLET_TRANSACTION: '/user/payment/withdraw-revert',
   RETRIEVE_PAYMENT_GATEWAY: '/user/payment/gateway',
   DEPOSIT_PAYMENT: '/user/payment/deposit',

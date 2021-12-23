@@ -28,7 +28,7 @@ export class GetPokerSchoolVideoRating implements BaseApiHandler {
         videoId: ''
       }
     }
-    if (typeof response !== 'string') {
+    if (response.data[0]) {
       responseObj.ratingsData = response.data[0]
     }
     return responseObj

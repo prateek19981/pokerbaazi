@@ -2,14 +2,11 @@ import React, { useCallback, useState } from 'react'
 import { ScrollView, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-
 import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
-
 import { styles } from './drawer-my-info-modal.styles'
-
 const screenId = 'MyProfileModal'
 
 export interface DrawerMyInfoModalProps {
