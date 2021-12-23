@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -66,9 +66,9 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
         headerData.map((headerCard, index) => {
           const { backgroundColor, text } = getStatusInfo(headerCard.documentStatus)
           return (
-          <>
-            {index ? (<Text key={`space-card-${index}`} numberOfLines={1} style={styles.Divider}>--</Text>) : null}
-            <View key={`header-card-${index}`} style={styles.CardContainer}>
+          <Fragment key={`header-key-${index}`}>
+            {index ? (<Text numberOfLines={1} style={styles.Divider}>--</Text>) : null}
+            <View style={styles.CardContainer}>
               <CardView
                 style={[
                   styles.Card, {
@@ -92,7 +92,7 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
                 </View>
                </CardView>
             </View>
-          </>
+          </Fragment>
           )
         })
       }
