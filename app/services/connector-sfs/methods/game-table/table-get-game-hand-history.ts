@@ -98,7 +98,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
         hasRit: this.parseBool(hand.hasRit),
         numberOfHoleCards: this.parseInt(hand.numberOfHoleCards),
         communityCards: hand?.communityCards && hand?.communityCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityCards),
-        communityCardsRIT: hand?.communityRITCards && hand?.communityRITCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityRITCards),
+        communityCardsRIT: this.parseBool(hand.hasRit) && hand?.communityRITCards && hand?.communityRITCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityRITCards),
         playerDetails: getPlayerDetails.call(this, hand.playerDetailsData),
         roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
         totalPot: this.parseFloat(hand.totalPot),
@@ -116,7 +116,7 @@ async function getGameHandHistory(this: RoomHandler) {
         processMethod: processGameHandHistoryDetails,
       }],
     )
-    return response
+    return response[GAME_HAND_HISTORY]
   } catch {
     return { success: false }
   }
