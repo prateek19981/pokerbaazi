@@ -6,8 +6,8 @@ export interface CustomImageRef {
 }
 
 export interface CustomImageProps extends FastImageProps {
-  source :{ uri:string, isLocal:boolean }
-  placeholder? :Source | number
-  containerStyle? :ViewStyle
-  ref? :CustomImageRef
+  source : { uri: string, isLocal?: boolean }
+  placeholder? : Source | number
+  containerStyle? : ViewStyle
+  ref? : CustomImageRef
 }

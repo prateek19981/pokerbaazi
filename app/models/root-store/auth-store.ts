@@ -51,6 +51,7 @@ import {
   PASSWORD_VALIDATION,
   SDK_API_UNKNOWN_SERVER_ERROR,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -90,7 +91,7 @@ const authSessionActions = (self) => ({
 
   login: flow(function* () {
     const completed = yield self.check(true, false)
-    if (!completed) {
+    if (!completed.success) {
       // Failed to connect to game
       // Sign out from firebase
       yield signOutFirebase()
@@ -269,7 +270,7 @@ const authSessionActions = (self) => ({
                 Sentry.log(`Lobby connection failed: ${err}`)
                 lobbyConnector && lobbyConnector.disconnect()
                 self.onFailure('authApi.lobbyConnectionFailed')
-                return false
+                return { success: true }
               }
 
               // Should send a getUserInfo request to server after successful lobby socket connection
@@ -284,12 +285,12 @@ const authSessionActions = (self) => ({
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)
                   self.onFailure('authApi.getUserInfoFailed')
-                  return false
+                  return { success: false }
                 }
               } catch (error) {
                 Sentry.log(`Get user info failed for user: ${gameUserId}, error: ${error}`)
                 self.onFailure('authApi.getUserInfoFailed')
-                return false
+                return { success: false }
               }
 
               if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
@@ -303,11 +304,14 @@ const authSessionActions = (self) => ({
 
               autoLogin = true
               yield self.saveUserSession(userSessionData)
-              return true
+              return { success: true }
             }
 
           } catch (error) {
             Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
+            if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
+              return { success: false, networkError: true }
+            }
             if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
               self.rootStore.ToasterStore.showSnackbar({
@@ -329,10 +333,10 @@ const authSessionActions = (self) => ({
             yield self.clearUserSession()
             yield self.reset(true, false)
             yield signOutFirebase()
-            return false
+            return { success: false }
           }
         }
-        return true
+        return { success: true }
       }
 
       yield self.reset(true, false)
@@ -343,7 +347,7 @@ const authSessionActions = (self) => ({
 
     }
 
-    return false
+    return { success: false }
   }),
 
   check: flow(function* (force = false, autoLogin = true) {

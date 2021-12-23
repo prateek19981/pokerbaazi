@@ -102,10 +102,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
       await store.setAppMinimized(false)
 
-      // We don't know for how long our app was minimized,
-      // so need to make sure our session is still valid.
-      // await rootStore.AuthStore.check()
-
       attachScreenshotListener()
     } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
@@ -143,7 +139,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Initialize firebase app
     await store.AuthStore.init()
 
-    // As requested by Avneet, we should not wait for the following calls execution.
+    // As requested by Avneet, we should not wait for the following calls' execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
@@ -168,19 +164,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     const prevIsLoggedIn = isLoggedIn
 
-    // If we reopen/reload the app and the
-    // session is no longer valid, we reset
-    // user session.
-    if (await store.AuthStore.check(true)) {
-      if (!prevIsLoggedIn)
-        await appResetSession()
-    } else {
-      if (prevIsLoggedIn)
-        await appResetSession()
+    // When we reopen/reload the app
+    // if the user session is no longer valid,
+    // we reset user session.
+    const checkSession = await store.AuthStore.check(true)
+    if (checkSession.networkError) {
+      return false
     }
 
-    // Required to clear the navigation state
-    await store.validateNavState()
+    if (checkSession.success !== prevIsLoggedIn) {
+      await appResetSession()
+    }
+
+    return true
 
   }
 
@@ -200,14 +196,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const startApp = async () => {
     try {
       starterRef.current?.updateInitStatus('Logging you in')
-      await appCheckSession()
+      const checkSessionComplete = await appCheckSession()
+      if (checkSessionComplete) {
+        // Required to clear the navigation state
+        await store.validateNavState()
 
-      starterRef.current?.updateInitStatus('')
-      setCanRenderNav(true)
-
+        starterRef.current?.updateInitStatus('')
+        setCanRenderNav(true)
+      } else {
+        starterRef.current.disconnect()
+      }
     } catch (err) {
       Sentry.log(`'[appCheckSession]': ${err}`)
-      starterRef.current.disconnect()
     }
   }
 
@@ -328,8 +328,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Get initial navigation state from AsyncStorage.
     let initialState = store.initialNavState()
 
-    // We ignore initialState when player is sitting at at least one table.
-    // Then we open tables player is sitting at, in app-navigator.tsx.
+    // We ignore initialState when player is sitting at least one table.
+    // Then we open tables on which player is sitting, in app-navigator.tsx.
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
     if (store.isPlayingTable) initialState = null
 

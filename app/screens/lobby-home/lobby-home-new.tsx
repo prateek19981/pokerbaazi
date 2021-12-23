@@ -39,6 +39,7 @@ import { config } from '@config'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
+import { ImageStyle } from 'react-native-fast-image'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -222,10 +223,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
             resizeMode={'cover'}
-            style={[
-              styles.SectionBannerImage,
-              { width: width, height: height }
-            ]}
+            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
             source={{ uri: item.imageUri }}
           />
         </Animated.View>
