@@ -8,7 +8,6 @@ import com.airbnb.android.react.lottie.LottiePackage;
 import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.detector.DetectorPackage;
-import com.baazigames.newpoker.hansel.HanselPackage;
 import com.baazigames.newpoker.shield.ShieldPackage;
 import com.baazigames.newpoker.utils.UtilsPackage;
 import com.baazigames.newpoker.ctnotification.CTNotificationPackage;
@@ -28,13 +27,11 @@ import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
 import com.microsoft.codepush.react.CodePush;
-import com.netcore.android.Smartech;
 import com.rnfs.RNFSPackage;
 
 import org.unimodules.adapters.react.ModuleRegistryAdapter;
 import org.unimodules.adapters.react.ReactModuleRegistryProvider;
 
-import java.lang.ref.WeakReference;
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
@@ -61,7 +58,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
 
       packages.add(new LottiePackage());
       packages.add(new BuildConfigPackage());
-      packages.add(new HanselPackage());
       packages.add(new UtilsPackage());
       packages.add(new DetectorPackage());
       packages.add(new CTNotificationPackage());
@@ -104,7 +100,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     SoLoader.init(this, /* native exopackage */ false);
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
     RNBranchModule.getAutoInstance(this);
-    Smartech.getInstance(new WeakReference<>(this)).initializeSdk(this);
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);

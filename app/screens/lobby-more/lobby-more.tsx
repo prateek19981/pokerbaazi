@@ -1,12 +1,12 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, ScreenHeader } from '@components'
-import { colors, Icon, palette, useTheme } from '@theme'
+import { Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { FlatList, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { FlatList } from '@utils'
 import { config } from '@config'
 
 import { makeStyles } from '../lobby-more/lobby-more.styles'
@@ -59,17 +59,6 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
   const getItemLayout = useCallback((data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
-
-  useEffect(() => {
-    return navigation.addListener('tabPress', () => {
-      if (store.NavigationState.currentRouteName !== 'More') {
-        trackCustomEventHansel(TRACK_EVENTS.MORE_TAB_PRESS, {
-          userId: store.AuthStore.userId,
-          username: store.AuthStore.userNickname
-        })
-      }
-    })
-  }, [navigation])
 
   return (
     <View style={styles.Container}>

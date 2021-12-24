@@ -32,7 +32,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   useImperativeHandle(ref, () => ({ setNativeProps }))
   if (source?.isLocal) {
     return (
-      <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
+      <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onLoad}/>
     )
   } else {
     return (

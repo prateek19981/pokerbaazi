@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { deeplinkNavigate, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
@@ -32,13 +32,11 @@ export const BannerModal: FunctionComponent = observer(() => {
   const closeBannerModal = useRef(() => {
     bannerState.visible = false
     store.AppBannersStore.setVisible(false)
-    trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
   const onBannerPress = useRef(() => {
     closeBannerModal()
     deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, true).then(() => {})
-    trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
   if (!homeScreenBanner) return null

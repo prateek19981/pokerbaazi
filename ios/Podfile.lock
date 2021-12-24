@@ -600,15 +600,6 @@ PODS:
   - Sentry (7.7.0):
     - Sentry/Core (= 7.7.0)
   - Sentry/Core (7.7.0)
-  - Smartech-iOS-SDK (3.1.8)
-  - smartech-reactnative-module (1.0.4):
-    - React
-    - Smartech-iOS-SDK
-  - Smartech-ReactNative-Nudges (1.0.10):
-    - React
-    - SmartechNudges (>= 8.5.0)
-  - SmartechNudges (8.5.14):
-    - Smartech-iOS-SDK (>= 3.1.0)
   - SSZipArchive (2.2.3)
   - UMAppLoader (2.2.0)
   - UMCore (7.1.1)
@@ -711,10 +702,6 @@ DEPENDENCIES:
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
   - RNZipArchive (from `../node_modules/react-native-zip-archive`)
-  - Smartech-iOS-SDK (~> 3.1.4)
-  - smartech-reactnative-module (from `../node_modules/smartech-reactnative-module`)
-  - Smartech-ReactNative-Nudges (from `../node_modules/smartech-reactnative-nudges`)
-  - SmartechNudges (~> 8.5.6)
   - UMAppLoader (from `../node_modules/unimodules-app-loader/ios`)
   - "UMCore (from `../node_modules/@unimodules/core/ios`)"
   - "UMReactNativeAdapter (from `../node_modules/@unimodules/react-native-adapter/ios`)"
@@ -754,8 +741,6 @@ SPEC REPOS:
     - SDWebImage
     - SDWebImageWebPCoder
     - Sentry
-    - Smartech-iOS-SDK
-    - SmartechNudges
     - SSZipArchive
 
 EXTERNAL SOURCES:
@@ -927,10 +912,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-vector-icons"
   RNZipArchive:
     :path: "../node_modules/react-native-zip-archive"
-  smartech-reactnative-module:
-    :path: "../node_modules/smartech-reactnative-module"
-  Smartech-ReactNative-Nudges:
-    :path: "../node_modules/smartech-reactnative-nudges"
   UMAppLoader:
     :path: "../node_modules/unimodules-app-loader/ios"
   UMCore:
@@ -1058,10 +1039,6 @@ SPEC CHECKSUMS:
   SDWebImage: 4dc3e42d9ec0c1028b960a33ac6b637bb432207b
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: e58e062056a061ae1145e22ad3dff6e506bff177
-  Smartech-iOS-SDK: 82b14182d29decfd63f3783ee9f0213e11c948c2
-  smartech-reactnative-module: 5643037610c57c95bbd218298867fdb2409eeadc
-  Smartech-ReactNative-Nudges: f0a365d96a1187cc700feb7bd4b8954b51c562d4
-  SmartechNudges: 605bc3cc86e253858dbc25fffe2ae571d7cc2d7d
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 21af63390e55c82e037fb9752d93114a80ecf16e
   UMCore: 2f671796d7439604a1cf8ac7bbe5809cd5c50437
@@ -1069,6 +1046,6 @@ SPEC CHECKSUMS:
   UMTaskManagerInterface: 2be431101b73604e64fbfffcf759336f9d8fccbb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
 
-PODFILE CHECKSUM: a3934bc6bc50756feecac390582491206f22dabe
+PODFILE CHECKSUM: e73e25cb8aac628487ac52d280849e1b9d22679b
 
 COCOAPODS: 1.11.2

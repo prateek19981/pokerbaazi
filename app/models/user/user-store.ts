@@ -7,7 +7,6 @@ import { SNACKBAR_STATUS } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
-import { updateUserProfileHansel, USER_PROFILE } from '@utils'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
@@ -178,13 +177,8 @@ export const UserModel = types
           docDetails,
           invoidFail,
           message,
-          stateName,
         } = data.msg
 
-        const hanselProfilePayload: any = {}
-        hanselProfilePayload[USER_PROFILE.KYC_STATUS] = kycRemainingStep === 0 ? 'DONE' : 'NOT DONE'
-        updateUserProfileHansel(hanselProfilePayload)
-        self.updateSelectedStateName(stateName)
         self.kycRemainingSteps = {
           ...self.kycRemainingSteps,
           kycRemainingStep,

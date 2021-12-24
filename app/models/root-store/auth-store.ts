@@ -8,8 +8,6 @@ import {
   getCommonParams,
   addLoginEvent,
   getAvatarIcon,
-  trackCustomEventHansel,
-  TRACK_EVENTS,
   AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
@@ -786,7 +784,6 @@ const authSignUpInOTP = (self) => ({
               return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: { phno: signUpOtp.phno } })
           }
           case 122: {
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             if (apiError.data && apiError.data.length !== 0) {
               const error = {}
               apiError.data.forEach(field => {
@@ -805,7 +802,6 @@ const authSignUpInOTP = (self) => ({
           case 422126:
           case 422125: {
             // DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
@@ -814,14 +810,12 @@ const authSignUpInOTP = (self) => ({
             return apiError
           }
           default: {
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             self.handleError(apiError, 'signUpOtpFailed', 'signUpOtp')
             return apiError
           }
         }
       }
     } catch (apiError) {
-      trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
       self.handleError(apiError, 'signUpOtpFailed', 'signUpOtp')
       return apiError
     }

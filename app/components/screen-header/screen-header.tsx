@@ -3,7 +3,7 @@ import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { Device, TRACK_EVENTS, trackCustomEvent, trackCustomEventHansel } from '@utils'
+import { Device, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -50,10 +50,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, {
-      userId: store.AuthStore.userId,
-      username: store.AuthStore.userNickname,
-    })
     trackCustomEvent(
       authDetails,
       translate(`trackingEventNames.drawerAvatarIconClicked`),

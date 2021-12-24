@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
-import { addRegisterEvent, countryCode, FlowType, getMessage, getSignUpParams, MfaType, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType } from '@utils'
 import { useStores } from '@models'
 
 export function useIsMounted() {
-  const isMounted = useRef(false);
+  const isMounted = useRef(false)
   useEffect(() => {
     isMounted.current = true
     return () => {
