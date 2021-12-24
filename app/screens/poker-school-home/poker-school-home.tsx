@@ -170,8 +170,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         >
           {
             homeScreenCourses.map((course) => {
-              return course.videoCount !== 0 &&
-                <PokerSchoolHomeCourseCard title={course.name}
+              return <PokerSchoolHomeCourseCard title={course.name}
                   thumbnailSource={course.thumbnail}
                   videoCount={course.videoCount}
                   quizCount={course.quizCount}
@@ -299,7 +298,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return <View style={styles.ListItemSeparator}/>
   }
 
-  const listHeaderComponent = () => {
+  const listHeaderComponent = useCallback(() => {
     return (
       <ScrollView horizontal={true}>
         <View style={styles.TinyCarouselViewContainer}>
@@ -327,7 +326,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </View>
       </ScrollView>
     )
-  }
+  }, [])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>

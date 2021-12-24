@@ -64,8 +64,6 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
       videoCount={item.videoCount} />
   }
 
-  const renderData = () => learningCourses
-
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -77,11 +75,12 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
         : <FlatList
-          keyExtractor={(item, index) => String(index)}
-          data={renderData()}
+          keyExtractor={item => item.courseId}
+          data={learningCourses}
           renderItem={renderItem}
           contentContainerStyle={styles.DataContainer}
-          refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+          refreshing={refreshing}
+          onRefresh={onRefresh}
           ListEmptyComponent={listEmptyComponent}
         />}
     </View>
