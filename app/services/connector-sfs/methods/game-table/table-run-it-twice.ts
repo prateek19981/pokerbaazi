@@ -2,19 +2,19 @@ import * as SFS2X from 'sfs2x-api'
 import { RIT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function runItTwiceRequest(this:RoomHandler, isRit, room) {
+async function runItTwiceRequest(this:RoomHandler, isRit) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       isRit: isRit,
     })
     data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(RIT_REQUEST, data, room))
+    this.sfs.send(new SFS2X.ExtensionRequest(RIT_REQUEST, data, this.room))
   } catch (err) {
     console.error(err)
   }
 }
 
 export default {
-  requestMethod: runItTwiceRequest
+  requestMethod: runItTwiceRequest,
 }

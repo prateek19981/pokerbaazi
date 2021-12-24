@@ -158,7 +158,7 @@ export class RoomHandler extends SfSBaseConnector {
   showCardsRequest = showCardsRequest.requestMethod
   autoPostBBRStateRequest = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
-  runItTwiceRequest = runItTwice.requestMethod
+  setRit = runItTwice.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
