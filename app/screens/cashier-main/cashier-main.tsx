@@ -188,7 +188,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const onWithdrawPress = (isCommission = false) => {
-    if (kycRemainingStep) {
+    if (!kycRemainingStep) {
       if (isCommission) {
         navigation.navigate('CashierCommission', { fetchData: false })
       } else {
