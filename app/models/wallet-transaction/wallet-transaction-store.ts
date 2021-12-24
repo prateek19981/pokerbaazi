@@ -38,8 +38,13 @@ export const WalletTransactionModel = types
     offset: {},
     limit: 10,
     totalPages: {},
+    showCashierRAFPopup: true,
   }))
   .actions((self) => {
+
+    const toggleShowCashierRAFPopUp = (status: boolean) =>{
+      self.showCashierRAFPopup = status
+    }
 
     const toggleRevertStatus = (status: boolean) => {
       self.isRevertSuccessful = status
@@ -198,7 +203,7 @@ export const WalletTransactionModel = types
       }
     })
 
-    return { fetchTransactions, revertTransaction, resetData }
+    return { fetchTransactions, revertTransaction, resetData, toggleShowCashierRAFPopUp }
 
   })
 

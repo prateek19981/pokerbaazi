@@ -31,6 +31,19 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     width: 100,
     marginLeft: -46,
+  },
+  EndColorView: {
+    height: 4,
+    width: '100%',
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+  FillColorView: {
+    height: 4,
+    position: 'absolute',
+    top: 0,
+    left: 0,
   }
 
 })

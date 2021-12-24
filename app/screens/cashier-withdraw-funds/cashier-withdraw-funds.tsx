@@ -116,8 +116,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every
-              day</Text>
+            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every day</Text>
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -168,7 +167,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
-            <Text style={styles.PopUpText2}>Withdrawals more than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimit, false, true)} cannot be instant</Text>
+            <Text style={styles.PopUpText2}>Withdrawals more
+              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimit, false, true)} cannot be instant</Text>
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -195,8 +195,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       </View>
     )
   }
-
-
   const renderPopUpForGatewayFee = () => {
     const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
@@ -524,11 +522,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </TouchableOpacity>
               </CardView>
               <CardView style={styles.WithdrawLimitContainer}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5 }}>
+                <View style={styles.WithdrawLimitHeaderView}>
                   <Text style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</Text>
                   <Text style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimit, false, true)}</Text>
                 </View>
-                <View style={{ paddingVertical: 5, marginBottom: 10 }}>
+                <View style={styles.WithdrawLimitSlider}>
                   <LinearProgress
                     width={Device.screenWidth - 50}
                     progress={0}
@@ -538,17 +536,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   />
                   <SliderDragArrow />
                 </View>
-                <View style={{
-                  borderRadius: 2,
-                  height: 0.5,
-                  backgroundColor: colors.palette.greyDB,
-                  marginBottom: 10,
-                }} />
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingVertical: 5 }}>
+                <View style={styles.WithdrawLimitDivider} />
+                <View style={styles.WithdrawLimitHeaderView}>
                   <Text style={styles.WithdrawLimitHeadingText}>Daily Limit</Text>
                   <Text style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)}</Text>
                 </View>
-                <View style={{ paddingVertical: 5 }}>
+                <View style={styles.WithdrawLimitSlider}>
                   <LinearProgress
                     width={Device.screenWidth - 50}
                     progress={(dailyTransactionAmountLimitUsed === 0) ? dailyTransactionAmountLimitUsed : (dailyTransactionAmountLimitUsed / dailyTransactionAmountLimit)}

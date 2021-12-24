@@ -62,6 +62,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.black00,
   } as TextStyle,
+  LeftTextRow: {
+    flexDirection: 'row',
+  },
 
   LeftTextStatusContainer: {
     backgroundColor: colors.palette.green22,

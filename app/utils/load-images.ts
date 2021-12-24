@@ -520,6 +520,7 @@ export const images = {
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
   'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
+  'progress_drag_icon': getSource(require('../components/linear-progress/assets/slider-drag-arrow.png')),
 
   'image_all_active_icon': getSource(require('../screens/home-tourney/assets/all-active-icon.png')),
   'image_nps_icon': getSource(require('../screens/home-tourney/assets/nps-icon.png')),

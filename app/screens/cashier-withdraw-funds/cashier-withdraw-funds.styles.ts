@@ -80,6 +80,18 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     paddingVertical: 10,
   } as ViewStyle,
+  WithdrawLimitHeaderView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 5,
+  },
+  WithdrawLimitSlider: { paddingVertical: 5, marginBottom: 10 },
+  WithdrawLimitDivider: {
+    borderRadius: 2,
+    height: 0.5,
+    backgroundColor: colors.palette.greyDB,
+    marginBottom: 10,
+  },
   RangeSliderWrapper: {
     marginLeft: -18 / 2,
     marginRight: -15 / 2,
@@ -291,7 +303,7 @@ export const styles = StyleSheet.create({
     // flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 10
+    paddingTop: 10,
   } as ViewStyle,
 
   PendingStatusContainer: {

@@ -130,7 +130,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
         <View style={styles.CardContent}>
           <View>
             <Text style={styles.LeftTextType}>{item.subType}</Text>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={styles.LeftTextRow}>
               <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 disabled={!(isPending && item.isFraud)}
                 style={styles.StatusContainer}
