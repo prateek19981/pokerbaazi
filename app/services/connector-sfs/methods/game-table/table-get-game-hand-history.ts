@@ -1,3 +1,4 @@
+import reverse from 'lodash/reverse'
 import { RoomHandler, Sentry } from '@services'
 import { GAME_HAND_HISTORY } from '../sfs-connector-methods'
 
@@ -90,8 +91,9 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
 
   if (source.playersHandHistorySet && source.playersHandHistorySet) {
     const hands: any = Object.values(source.playersHandHistorySet)
+    const reverseHands = reverse(hands)
 
-    for (const hand of hands) {
+    for (const hand of reverseHands) {
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
         numberOfPlayers: this.parseInt(hand.numberOfPlayers),
@@ -118,7 +120,7 @@ async function getGameHandHistory(this: RoomHandler) {
     )
     return response[GAME_HAND_HISTORY]
   } catch {
-    return { success: false }
+    return { success: true, handHistory: [] }
   }
 }
 
