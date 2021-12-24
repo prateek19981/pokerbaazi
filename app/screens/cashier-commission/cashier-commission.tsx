@@ -53,6 +53,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     toggleTransferConfirmDialog,
     isTransferConfirmDialogOpen
   } = store.WithDrawStore
+  const {
+    toggleShowCashierRAFPopUp,
+  } = store.WalletTransactionStore
   const { showDialog } = store.ToasterStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
@@ -153,6 +156,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     const task = InteractionManager.runAfterInteractions(() => {
       setWithdrawalAmount('')
       updateCashierData()
+      toggleShowCashierRAFPopUp(true)
       navigation.navigate('CashierTransactions', { screen: 'Commission' })
       toggleWithdrawDoneStatus(false)
     })

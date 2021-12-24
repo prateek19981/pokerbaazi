@@ -9,6 +9,7 @@ import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
 import { registerScreen } from './static-auth-config'
 import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
+import { homeConfigDefault } from './static-home-config'
 import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
@@ -25,7 +26,8 @@ export const AppStaticConfigData = {
   socialMedia,
   specialThemeAnthemConfig,
   satelliteDescriptionDialog,
-  kycConfig
+  kycConfig,
+  homeConfigDefault
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -44,15 +46,22 @@ export const AppStaticConfigModel = types
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
     rewardsEnabled: types.optional(types.boolean, false),
+    darkThemeEnabled: types.optional(types.boolean, false),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog),
-    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig)
+    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
+    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault)
   })
   .actions((self) => ({
     toggleRewards: () => {
       self.rewardsEnabled = !self.rewardsEnabled
+    }
+  }))
+  .actions((self) => ({
+    toggleDarkTheme: () => {
+      self.darkThemeEnabled = !self.darkThemeEnabled
     }
   }))
   .actions((self) => ({
@@ -61,7 +70,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -76,6 +85,9 @@ export const AppStaticConfigModel = types
           }
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
+          if (data.homeConfig) {
+            self.homeConfig = homeConfig
+          }
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)

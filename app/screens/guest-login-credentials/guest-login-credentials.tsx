@@ -40,7 +40,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
   const store = useStores()
   const authDetails = store.AuthStore
-  const { addListenForOTP } = store.OtpStore;
+  const { addListenForOTP } = store.OtpStore
   const [emailUsername, setEmailUsername] = useState('')
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')

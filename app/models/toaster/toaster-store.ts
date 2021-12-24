@@ -16,7 +16,7 @@ function generateID() {
 function updateDynamicValues(text, dynamicValues) {
   const values = Object.keys(dynamicValues || {})
   if (values.length > 0) {
-    const regex = new RegExp(values.join("|"), "g")
+    const regex = new RegExp(values.join('|'), 'g')
     return text.replace(regex, (matched) => (dynamicValues && dynamicValues[matched]))
   } else {
     return text
@@ -58,6 +58,29 @@ interface DialogOptions {
   priority?: string
 }
 
+interface DialogWithViewMessageItem {
+  label: string,
+  description: string,
+  labelStyle?: any,
+  descriptionStyle?: any
+}
+
+interface DialogWithViewData {
+  id: string,
+  status: string,
+  header: string,
+  note?: string,
+  buttons?: any,
+  style?: any,
+  dynamicValues?: any,
+  renderableView?: any
+}
+
+interface DialogWithViewOptions {
+  translate?: boolean,
+  priority?: string
+}
+
 export interface SnackbarOptions {
   translate?: boolean,
   autoHide?: boolean,
@@ -70,7 +93,8 @@ const ToasterStore = types
   .extend(withRootStore)
   .volatile(() => ({
     snackbars: [],
-    dialogs: []
+    dialogs: [],
+    dialogsWithView: [],
   }))
   .actions((self) => {
     const addSnackbar = (message: string, status: string, autoHide: boolean, duration: number) => {
@@ -101,6 +125,53 @@ const ToasterStore = types
 
     const removeDialog = id => {
       self.dialogs = self.dialogs.filter(d => d.id !== id)
+    }
+
+    const addDialogWithView = (header: string, status: string, note: string, buttons, style, renderableView) => {
+      const alreadyExistIndex = self.dialogsWithView.findIndex((d) => (d.header === header))
+      if (alreadyExistIndex === -1) {
+        const id = generateID()
+        self.dialogsWithView = [...self.dialogsWithView, {
+          id,
+          status,
+          header,
+          note,
+          buttons,
+          style,
+          renderableView,
+        }]
+        return id
+      } else {
+        return ''
+      }
+    }
+
+    const removeDialogWithView = id => {
+      self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
+    }
+
+    const showDialogWithView = (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
+      let {
+        header,
+        status,
+        note,
+        buttons,
+        style = {},
+        dynamicValues = {},
+        renderableView = null,
+      } = data || {}
+      const { translate = true, priority = '' } = option || {}
+      const stack = self.rootStore.NavigationState?.state?.routeNames
+      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+        return null
+      }
+      if (translate) {
+        header = getTranslation(header)
+        note = getTranslation(note)
+      }
+      const headerText = updateDynamicValues(header, dynamicValues['header'])
+      const noteText = updateDynamicValues(note, dynamicValues['note'])
+      addDialogWithView(headerText, status, noteText, buttons, style, renderableView)
     }
 
     const showSnackbar = (data: SnackbarData, option: SnackbarOptions = {}) => {
@@ -145,7 +216,9 @@ const ToasterStore = types
       showSnackbar,
       removeSnackbar,
       removeDialog,
-      showDialog
+      showDialog,
+      showDialogWithView,
+      removeDialogWithView,
     }
   })
 

@@ -1,5 +1,4 @@
 import ApiService from './network/api-service'
-import moment from 'moment'
 
 /**
  * Set the authToken
@@ -25,22 +24,4 @@ export const getQueryString = (params) => {
 export const translate = (key: string) => {
   // TODO: Read messages from JSON /Translate message using language file
   return key
-}
-
-/**
- * Function to return days diffrence in today and passed date
- * @param date string
- */
-export const cooldownDaysCalculator = (date = '') => {
-  const today = moment()
-  return today.diff(moment(date), 'days')
-}
-
-/**
- * Format the number with Local.
- * ex : 2530000 will convert to 2,53,0000
- * @param number
- */
-export const formatNumber = (number: number): string => {
-  return number.toLocaleString('en-IN')
 }

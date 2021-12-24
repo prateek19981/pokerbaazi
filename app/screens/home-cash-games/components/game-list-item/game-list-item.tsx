@@ -7,7 +7,8 @@ import { GameVariants, GAME_LIST_TYPE } from '@constants'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
-import { styles } from './game-list-item.styles'
+import { makeStyles } from './game-list-item.styles'
+import { useTheme } from '@theme'
 import ZoomIcon from '../../assets/round-image.svg'
 import Badge from '../../assets/rectangle.svg'
 
@@ -15,6 +16,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { item, onPress, isPlaceholder } = props
   const { gameId = 0, bigBlind = 1, smallBlind = 1, playersCount = 0, minBuyIn = 0 } = item
   const isZoomGame = item.listType === GAME_LIST_TYPE.ZOOM_GAME
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getContentValue = (item) => {
     if (item) {
@@ -40,20 +44,38 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           {!isPlaceholder && (
             <>
               <View style={styles.TopContent}>
-                <CustomImage style={styles.ContentIcon} source={images['image_cash_games_blinds_icon']} />
-                <Text style={styles.ContentValue}>{getContentValue(item)}</Text>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_blinds_icon']}
+                  />
+                </View>
+                <Text style={styles.ContentValue}>
+                  {getContentValue(item)}
+                </Text>
                 <Text style={styles.ContentText}>Blinds</Text>
               </View>
               <View style={styles.MiddleContent}>
-                <CustomImage style={styles.ContentIcon} source={images['image_cash_games_players_icon']} />
-                <Text style={styles.ContentValue}>{item && playersCount}</Text>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_players_icon']}
+                  />
+                </View>
+                <Text style={styles.ContentValue}>
+                  {item && playersCount}
+                </Text>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>
               <View style={styles.BottomContent}>
-                <CustomImage style={styles.ContentIcon} source={images['image_cash_games_buy_in_icon']} />
-                <Text style={styles.ContentValue}>
-                  {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
-                </Text>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage
+                    style={styles.ContentIcon}
+                    source={images['image_cash_games_buy_in_icon']}
+                  />
+                </View>
+                <Text
+                  style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
                 <Text style={styles.ContentText}>Min Buy-in</Text>
               </View>
             </>

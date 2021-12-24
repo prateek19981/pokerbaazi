@@ -2,8 +2,8 @@ import React, { memo } from 'react'
 import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
-import { colors, commonStyles } from '@theme'
-import { Device, TRACK_EVENTS, trackCustomEvent, trackCustomEventHansel } from '@utils'
+import { palette, commonStyles, useTheme } from '@theme'
+import { Device, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -13,7 +13,7 @@ import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 
 import { ScreenHeaderProps } from './screen-header.props'
-import { styles } from './screen-header.styles'
+import { makeStyles } from './screen-header.styles'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -27,14 +27,17 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     showTitleDropDown,
     avatarImage,
     onUserAvatarPress,
-    backButtonColor = colors.palette.white,
-    titleColor = colors.palette.white,
+    backButtonColor = palette.white,
+    titleColor = palette.white,
     barStyle = 'light-content'
   } = props
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
@@ -47,10 +50,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    trackCustomEventHansel(TRACK_EVENTS.PROFILE_MENU_PRESS, {
-      userId: store.AuthStore.userId,
-      username: store.AuthStore.userNickname,
-    })
     trackCustomEvent(
       authDetails,
       translate(`trackingEventNames.drawerAvatarIconClicked`),

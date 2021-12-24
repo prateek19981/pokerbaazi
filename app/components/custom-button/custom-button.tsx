@@ -4,7 +4,8 @@ import { Text, TouchableOpacity } from 'react-native'
 import { config } from '@config'
 
 import { CustomButtonProps } from './custom-button.props'
-import { styles } from './custom-button.style'
+import { makeStyles } from './custom-button.style'
+import { useTheme } from '@theme'
 
 export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
 
@@ -13,6 +14,9 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
     style,
     ...restProps
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
 
   return (
     <TouchableOpacity style={[styles.CustomButtonContainer, style]} activeOpacity={config.BUTTON_ACTIVE_OPACITY} {...restProps}>

@@ -3,16 +3,16 @@ import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
+import { AppearanceProvider } from 'react-native-appearance'
+import { CustomThemeProvider, initFonts, initIcons, initTheme } from '@theme'
 
 import {
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   ScreenshotShareModal,
-  AppBlockModal,
-  ThemeProvider,
+  // AppBlockModal,
   Toaster,
 } from '@components'
-import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -56,7 +56,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
-  const appBlockModalRef = useRef(null)
+  // const appBlockModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
@@ -70,7 +70,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const onShieldDeviceResults = useRef(async (eventName, data) => {
+  const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
     if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
       // console.log('data', JSON.stringify(data, 0, 2))
       // if (await Shield.restrictAppAccess(data)) {
@@ -101,10 +101,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
       await store.setAppMinimized(false)
-
-      // We don't know for how long our app was minimized,
-      // so need to make sure our session is still valid.
-      // await rootStore.AuthStore.check()
 
       attachScreenshotListener()
     } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
@@ -143,7 +139,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Initialize firebase app
     await store.AuthStore.init()
 
-    // As requested by Avneet, we should not wait for the following calls execution.
+    // As requested by Avneet, we should not wait for the following calls' execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
     // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken)
@@ -168,19 +164,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     const prevIsLoggedIn = isLoggedIn
 
-    // If we reopen/reload the app and the
-    // session is no longer valid, we reset
-    // user session.
-    if (await store.AuthStore.check(true)) {
-      if (!prevIsLoggedIn)
-        await appResetSession()
-    } else {
-      if (prevIsLoggedIn)
-        await appResetSession()
+    // When we reopen/reload the app
+    // if the user session is no longer valid,
+    // we reset user session.
+    const checkSession = await store.AuthStore.check(true)
+    if (checkSession.networkError) {
+      return false
     }
 
-    // Required to clear the navigation state
-    await store.validateNavState()
+    if (checkSession.success !== prevIsLoggedIn) {
+      await appResetSession()
+    }
+
+    return true
 
   }
 
@@ -199,15 +195,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const startApp = async () => {
     try {
-      starterRef.current.updateInitStatus('Logging you in')
-      await appCheckSession()
+      starterRef.current?.updateInitStatus('Logging you in')
+      const checkSessionComplete = await appCheckSession()
+      if (checkSessionComplete) {
+        // Required to clear the navigation state
+        await store.validateNavState()
 
-      starterRef.current.updateInitStatus('')
-      setCanRenderNav(true)
-
+        starterRef.current?.updateInitStatus('')
+        setCanRenderNav(true)
+      } else {
+        starterRef.current.disconnect()
+      }
     } catch (err) {
       Sentry.log(`'[appCheckSession]': ${err}`)
-      starterRef.current.disconnect()
     }
   }
 
@@ -329,38 +329,35 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Get initial navigation state from AsyncStorage.
     let initialState = store.initialNavState()
 
-    // We ignore initialState when player is sitting at at least one table.
-    // Then we open tables player is sitting at, in app-navigator.tsx.
+    // We ignore initialState when player is sitting at least one table.
+    // Then we open tables on which player is sitting, in app-navigator.tsx.
     // This requires rootStore.PokerTables.autoOpenTables to be resolved!
     if (store.isPlayingTable) initialState = null
 
     // noinspection RequiredAttributes
     return (
-      <ThemeProvider theme={rootTheme}>
+      <AppearanceProvider>
         <RootStoreProvider value={store}>
-          <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || {
-            bottom: 0,
-            left: 0,
-            right: 0,
-            top: 0,
-          }}>
-            {canRenderNav && (
-              <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                <RootNavigator />
-              </NavigationContainer>
-            )}
-            <Toaster />
-            <AppStarter ref={starterRef}
-              onRendered={handleStarterRendered}
-              onUpdateLaterPress={startApp}
-              onRetryPress={performInitialChecks} />
-            <LoginErrorModal ref={loginErrorModalRef} />
-            <ScreenshotShareModal ref={screenshotShareModalRef} />
-            {/* <AppBlockModal ref={appBlockModalRef} /> */}
-            <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
-          </CustomSafeAreaAssets.SafeAreaProvider>
+          <CustomThemeProvider>
+            <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0, }}>
+              {canRenderNav && (
+                <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
+              )}
+              <Toaster />
+              <AppStarter ref={starterRef}
+                onRendered={handleStarterRendered}
+                onUpdateLaterPress={startApp}
+                onRetryPress={performInitialChecks} />
+              <LoginErrorModal ref={loginErrorModalRef} />
+              <ScreenshotShareModal ref={screenshotShareModalRef} />
+              {/* <AppBlockModal ref={appBlockModalRef} /> */}
+              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
+            </CustomSafeAreaAssets.SafeAreaProvider>
+          </CustomThemeProvider>
         </RootStoreProvider>
-      </ThemeProvider>
+      </AppearanceProvider>
     )
 
   }, [isLoggedIn, canRenderApp, canRenderNav])

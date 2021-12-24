@@ -7,7 +7,8 @@ import { CustomImage } from '../custom-image'
 import { LottieView } from '../lottie-view/lottie-view'
 
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
-import { styles } from './generic-error-lottie.styles'
+import { makeStyles } from './generic-error-lottie.styles'
+import { useTheme } from '@theme'
 
 export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (
   props,
@@ -26,6 +27,9 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     info,
     style
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   return (
     <View style={[styles.Container, containerStyle]}>

@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
   },
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   KeyboardView: {
@@ -534,8 +534,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  CardIconOffset: {
+  CardIconOffsetContainer: {
     marginLeft: 6,
+  } as ViewStyle,
+
+  CardIconOffset: {
     height: 24,
     width: 24
   },

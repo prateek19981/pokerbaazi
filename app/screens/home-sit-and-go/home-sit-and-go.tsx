@@ -7,7 +7,7 @@ import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, He
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { LOBBY_TYPE } from '@constants'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 
@@ -15,7 +15,7 @@ import { SngList } from './components/sng-list/sng-list'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
 
 import { HomeSitAndGoProps } from './home-sit-and-go.props'
-import { styles } from './home-sit-and-go.styles'
+import { makeStyles } from './home-sit-and-go.styles'
 
 const customProps = {
   title: 'Sit & Go',
@@ -62,6 +62,10 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { isFailed, filteredList, filterDetails } = store.HomeSitAndGoListStore
   const sngBanners = store?.AppConfigStore?.sitAndGoList
 

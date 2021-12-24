@@ -1,4 +1,4 @@
-import { Linking } from 'react-native'
+import { Alert, Linking } from 'react-native'
 
 import { config } from '@config'
 import { colors } from '@theme'
@@ -6,8 +6,25 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { Storage } from './storage'
 import { Device } from './device'
+import { openFullInternalBrowser } from './in-app-browser'
+import { parseBool } from './format'
+
+const isAlert = (item) => {
+  if (
+    !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
+    item?.redirectionParams?.extraParams?.alertText
+  ) {
+    Alert.alert("", item?.redirectionParams?.extraParams?.alertText)
+    return true
+  }
+  return false
+}
 
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+
+  if (isAlert(item)) {
+    return
+  }
 
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
@@ -48,13 +65,17 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     )
   } else if (item.redirectionType === "WEBLINK" && item.redirectionParams.redirectionUrl) {
     if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === "internal") {
-      navigation.push('BrowserView', {
-        uri: item.redirectionParams.redirectionUrl,
-        title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
-        showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
-        headerColor: (item.redirectionParams.headerColor ? item.redirectionParams.headerColor : colors.palette.blue04),
-        ...item.redirectionParams.extraParams
-      })
+      if (item.redirectionParams?.extraParams?.fullBrowser && parseBool(item.redirectionParams?.extraParams?.fullBrowser)) {
+        await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
+      } else {
+        navigation.push('BrowserView', {
+          uri: item.redirectionParams.redirectionUrl,
+          title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
+          showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
+          headerColor: (item.redirectionParams.headerColor ? item.redirectionParams.headerColor : colors.palette.blue04),
+          ...item.redirectionParams.extraParams
+        })
+      }
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }

@@ -41,46 +41,43 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
       homeScreenBannersHeader: '',
       homeScreenFeedsHeader: '',
     }
-    if (typeof response !== 'string') {
+    if (response.data?.length) {
       responseObj.homeScreen = response.data
       response.data.forEach(sectionObj => Object.keys(sectionObj)
         .forEach(sectionKey => {
-          if (sectionKey === 'LiveStream') {
-            responseObj.homeScreenLiveStream = sectionObj[sectionKey].data || []
+          if (sectionKey === 'LiveStream' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenLiveStreamHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenLiveStream = responseObj.homeScreenLiveStream.map(liveStream => {
+            responseObj.homeScreenLiveStream = sectionObj[sectionKey].data.map(liveStream => {
               const videoId = liveStream.youtubeURL.split('v=')[1]
               const tags = Array.isArray(liveStream.tags) ? liveStream.tags : Object.values(liveStream.tags)
               return { ...liveStream, videoId, tags }
             })
-          } else if (sectionKey === 'Feeds') {
+          } else if (sectionKey === 'Feeds' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenFeedsHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenFeeds = sectionObj[sectionKey].data || []
-          } else if (sectionKey === 'courses') {
+            responseObj.homeScreenFeeds = sectionObj[sectionKey].data
+          } else if (sectionKey === 'courses' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenCoursesHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenCourses = sectionObj[sectionKey].data || []
-          } else if (sectionKey === 'FreeLesson') {
+            responseObj.homeScreenCourses = sectionObj[sectionKey].data
+          } else if (sectionKey === 'FreeLesson' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenFreeLessonsHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenFreeLessons = sectionObj[sectionKey].data || []
-            responseObj.homeScreenFreeLessons = responseObj.homeScreenFreeLessons.map(freeLesson => {
+            responseObj.homeScreenFreeLessons = sectionObj[sectionKey].data.map(freeLesson => {
               const videoId = freeLesson.videoURL.split('v=')[1]
               return { ...freeLesson, videoId, id: freeLesson.lessonId, type: SchoolItemType.VIDEO }
             })
-          } else if (sectionKey === SchoolItemType.QUIZ) {
+          } else if (sectionKey === SchoolItemType.QUIZ && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenQuizzesHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data?.filter(item => Number(item.questionCount) !== 0) || []
-            responseObj.homeScreenQuizzes = responseObj.homeScreenQuizzes.map(quiz => {
+            responseObj.homeScreenQuizzes = sectionObj[sectionKey].data.map(quiz => {
               return { ...quiz, id: quiz.quizId, type: SchoolItemType.QUIZ }
             })
-          } else if (sectionKey === 'Banner') {
+          } else if (sectionKey === 'Banner' && sectionObj[sectionKey].data.length) {
             responseObj.homeScreenBannersHeader = sectionObj[sectionKey].header || ''
-            responseObj.homeScreenBanners = sectionObj[sectionKey].data || []
+            responseObj.homeScreenBanners = sectionObj[sectionKey].data
           }
         }),
       )
       response.data.forEach(sectionList => Object.keys(sectionList)
         .forEach(section => {
-          if (sectionList[section].data) {
+          if (sectionList[section].data.length) {
             responseObj.homeScreenOrder.push(section.toLowerCase())
           }
         }))

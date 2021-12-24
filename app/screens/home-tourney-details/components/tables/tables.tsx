@@ -124,7 +124,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   return (
     <View style={styles.Container}>
       <FlatList
-        data={tableList.slice()}
+        data={tableList?.slice() || []}
         getItemLayout={getItemLayout}
         ListHeaderComponent={renderHeader}
         renderItem={({ item }) => renderItem(item)}

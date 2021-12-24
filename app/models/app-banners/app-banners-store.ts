@@ -2,7 +2,6 @@ import { types, flow } from 'mobx-state-tree'
 
 import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
 import { config } from '@config'
-import { Sentry } from '@services'
 
 import { Api } from '../../services/account-api/network/api'
 
@@ -52,7 +51,7 @@ export const AppBannersModel = types
           }
         }
       } catch (err) {
-        Sentry.log(`Fetch app banners: ${err}`)
+        // Sentry.log(`Fetch app banners: ${err}`)
       }
     })
   }))

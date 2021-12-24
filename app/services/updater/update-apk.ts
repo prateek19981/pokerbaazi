@@ -50,8 +50,6 @@ export class UpdaterApk {
         totalBytes: p.contentLength
       })
 
-      RNUpdateAPK.patchSSLProvider(false, false).catch(() => console.error('Possible SSL Problem'))
-
       const remotePackage = await RNFS.downloadFile({
         fromUrl,
         toFile,

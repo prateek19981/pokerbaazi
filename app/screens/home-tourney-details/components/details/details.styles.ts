@@ -117,10 +117,13 @@ export const styles = StyleSheet.create({
     padding: 20,
   } as ViewStyle,
 
+  IconStyleContainer: {
+    marginRight: 5,
+  } as ViewStyle,
+
   IconStyle: {
     width: 16,
     height: 16,
-    marginRight: 5,
   } as ImageStyle,
 
   PrizeTicketIcon: {
@@ -217,10 +220,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
+  InfoIconContainer: {
+    marginLeft: 4,
+  } as ViewStyle,
+
   InfoIcon: {
     width: 12,
     height: 12,
-    marginLeft: 4,
   },
 
   ToolTipContainer: {

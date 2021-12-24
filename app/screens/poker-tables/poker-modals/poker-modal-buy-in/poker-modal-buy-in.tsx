@@ -463,6 +463,11 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     const isSuccess = await table.c.joinGame(currGameState.current.state.reservedSeatId, buyIn, extraParam)
     if (isSuccess) {
+      store.PokerTables.setCashGamesRecentlyPlayedFrequency(
+        currGameState.current.state.gameId || 0,
+        currGameState.current.state.gameSmallBlind || 0,
+        currGameState.current.state.gameBigBlind || 0
+      )
       let eventName
       if (Device.isFree) {
         eventName = currGameState.current.state.isTourney ? translate('trackingEventNames.freeTournamentSeatTaken') : translate('trackingEventNames.freeCashGameSeatTaken')

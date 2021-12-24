@@ -19,8 +19,6 @@
 #import <RNBranch/RNBranch.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
-#import <Smartech/Smartech.h>
-#import <SmartechNudges/Hansel-umbrella.h>
 
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
 
@@ -109,8 +107,6 @@
     [RNBootSplash initWithStoryboard:@"PokerSplash" rootView:rootView];
   }
 
-  [[Smartech sharedInstance] initSDKWithDelegate:(id)self withLaunchOptions:launchOptions];
-
   return YES;
 }
 
@@ -136,14 +132,6 @@
 -(void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler
 {
   completionHandler(UNAuthorizationOptionSound | UNAuthorizationOptionAlert | UNAuthorizationOptionBadge);
-}
-
-- (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
-    BOOL handleBySmartech = [[Smartech sharedInstance] application:app openURL:url options:options];
-    if(!handleBySmartech) {
-        //Handle the url by the app
-    }
-    return YES;
 }
 
 @end

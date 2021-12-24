@@ -1,18 +1,18 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 const TAB_WIDTH = 80
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.white,
     flex: 1,
   } as ViewStyle,
 
   LoaderContainer: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 13,
-    elevation: 5
+    elevation: 5,
   } as ViewStyle,
 
   NavigationContainer: {
@@ -42,5 +42,70 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
+
+  SwipeContentStyle: {
+    paddingTop: 580,
+  },
+
+  SwipeContainerStyle: {
+    flex: 1,
+  } as ViewStyle,
+
+  ModalContainer: {
+    backgroundColor: colors.palette.greyF2,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    padding: 10,
+    paddingBottom: 50,
+  } as ViewStyle,
+
+  DragButton: {
+    backgroundColor: colors.palette.grey9D,
+    width: 25,
+    height: 5,
+    borderRadius: 3,
+    alignSelf: 'center',
+  } as ViewStyle,
+  ContentContainer: {
+    flexDirection: 'row',
+    paddingTop: 20,
+    paddingBottom: 0,
+    paddingHorizontal: 10,
+    justifyContent: 'space-around'
+  } as ViewStyle,
+  ModalImage: {
+    width: 196 * 0.6,
+    height: 176 * 0.6,
+  } as ImageStyle,
+  InviteButton: {
+    backgroundColor: colors.palette.blue04,
+    width: '90%',
+    height: 40,
+    borderRadius: 5,
+    alignSelf: 'center',
+    paddingTop: 10,
+    marginTop: 20,
+  },
+  InviteText: {
+    fontSize: 14,
+    color: colors.palette.white,
+    alignSelf: 'center',
+    textAlign: 'center',
+  },
+  ModalText1: {
+    fontSize: 12,
+    color: colors.palette.grey777,
+  },
+  ModalText2: {
+    fontSize: 16,
+    color: colors.palette.blue04,
+    fontWeight: 'bold',
+    fontFamily: fonts.medium,
+    marginTop: 10
+  },
+  TextContainer: {
+    marginTop: 15
+    // marginLeft: 5
+  }
 
 })

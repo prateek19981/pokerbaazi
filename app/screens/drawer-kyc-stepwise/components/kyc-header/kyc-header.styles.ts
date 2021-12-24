@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     alignItems: 'center',
     marginTop: 16,
-    marginBottom: 8
+    marginBottom: 8,
   } as ViewStyle,
 
   Divider: {

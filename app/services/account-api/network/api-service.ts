@@ -1,18 +1,27 @@
-import axios from 'axios'
+import axios, { AxiosInstance } from 'axios'
 
 import { config } from '@config'
 import { SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 
-import { getGeneralApiProblem } from './api-problem'
-import * as ApiConstants from './api-constants'
-import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
-import { TOKEN_ERROR_CODES, API_TIMEOUT } from './api-constants'
 import { Sentry } from '../../sentry'
+import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
+
+import { APIError, getGeneralApiProblem } from './api-problem'
+import * as ApiConstants from './api-constants'
+import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME } from './api-constants'
+import { TOKEN_ERROR_CODES } from './api-error-code'
+
+const isUnauthorizedResponse = (res) => {
+  return res?.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
+}
 
 const responseTransformer = (res, transformResponse) => {
   if (typeof res === 'string' || res instanceof String) {
     try {
       res = JSON.parse(`${res}`)
+      if (isUnauthorizedResponse(res)) {
+        return res
+      }
     } catch (e) {
       // String is not in JSON format
       // handling specific case when api call is success and response is in string and equals to 'Success'
@@ -32,16 +41,13 @@ const responseTransformer = (res, transformResponse) => {
   return res.status === 'success' ? { ...transformedResponse, status: res.status } : transformedResponse
 }
 
-const MAX_RETRY = 2
-// This time is in ms and decides how many ms before expiration token should be refreshed
-// Keeping 59 minutes instead of 60 to handle few edge cases where token might expire just before reaching the server
-const REFRESH_TOKEN_TIME = 59 * 1000
-
 interface Options {
   transformRequest?: FunctionTypeObject,
   transformResponse?: FunctionTypeObject,
   baseURL?: string,
-  extras?: any,
+  extras?: {
+    timeout: number
+  },
 }
 
 class ApiService {
@@ -60,7 +66,7 @@ class ApiService {
    * @type {*}
    * @memberof ApiService
    */
-  axiosClient
+  axiosClient: AxiosInstance
 
   /**
    *
@@ -78,7 +84,7 @@ class ApiService {
    */
   constructor(authToken = '') {
     if (authToken) {
-      ApiConstants.API_CONFIG.headers.common['Authorization'] = authToken
+      ApiConstants.API_CONFIG.headers.Authorization = authToken
       this.setTokenExpirationTime().then(() => {})
     }
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
@@ -169,7 +175,8 @@ class ApiService {
       return { ...response, data }
     } else if (response.status === 200) {
       response.kind = ApiConstants.API_OK
-      return response
+      return { ...response, data }
+
     } else if (response.status === 401) {
       return this.handleUnauthorizedError(response)
     } else {
@@ -187,11 +194,15 @@ class ApiService {
    */
   configureInterceptors = () => {
     this.axiosClient.interceptors.request.use(async (request) => {
-      if (request.headers.common.Authorization && this.tokenExpirationTime - new Date().getTime() < REFRESH_TOKEN_TIME) {
+      if (request.headers.Authorization && this.tokenExpirationTime - new Date().getTime() < REFRESH_TOKEN_TIME) {
         try {
-          const idToken = await getFirebaseInstance().auth().currentUser.getIdToken(true)
-          request.headers.common.Authorization = 'Bearer ' + idToken
-          this.updateAuthToken(idToken)
+          Sentry.addBreadcrumb('Fetching current user token for authorization header')
+          const idToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
+          if (idToken) {
+            Sentry.addBreadcrumb('Got current user token for authorization header')
+            request.headers.Authorization = 'Bearer ' + idToken
+            this.updateAuthToken(idToken)
+          }
         } catch (error) {
           if (error?.code === 'auth/user-token-expired') {
             // Token expired/invalidated from backend, showing custom message
@@ -222,13 +233,13 @@ class ApiService {
       return Promise.reject(response.error)
     }
 
-    Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: refreshing token for ${this.unAuthApiCount[response.request.responseURL] || 1} times`)
+    Sentry.addBreadcrumb(`Handle unauthorized error: ${response.request.responseURL}: refreshing token for ${this.unAuthApiCount[response.request.responseURL] || 1} times`)
 
     // Checking the count of unauthorised api call to prevent infinite call to the function
     if (this.unAuthApiCount[response.request.responseURL]) {
       if (this.unAuthApiCount[response.request.responseURL] >= MAX_RETRY) {
-        delete this.unAuthApiCount[response.request.responseURL]
         Sentry.log(`Handle unauthorized error: ${response.request.responseURL}: max refresh reached ${this.unAuthApiCount[response.request.responseURL]} times`)
+        delete this.unAuthApiCount[response.request.responseURL]
         return Promise.reject(response.error)
       } else {
         this.unAuthApiCount[response.request.responseURL] += 1
@@ -271,16 +282,21 @@ class ApiService {
     })
   }
 
-  isUnauthorizedResponse = (res) => {
-    return res?.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
-  };
+  onException = (error, timeout) => {
+    timeout && clearTimeout(timeout)
+    if (error.name === 'TypeError') {
+      throw new APIError('Network Error', 2)
+    } else {
+      throw error
+    }
+  }
 
   /**
    *
    * GET request method
    * @memberof ApiService
    */
-  get = async (apiPath: string, options?: Options) => {
+  get = async (apiPath: string, options?: Options) : Promise<any> => {
 
     const source = axios.CancelToken.source()
     const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
@@ -294,42 +310,16 @@ class ApiService {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
-        transformResponse: (res) => {
-          if (this.isUnauthorizedResponse(res)) {
-            return res
-          }
-          // Do your own parsing here if needed ie JSON.parse(res);
-          if (options?.transformResponse) {
-            const transformedResponse = options.transformResponse(res)
-            return { ...transformedResponse, status: res.status }
-          } else {
-            return res
-          }
-        },
+        transformResponse: (res) => responseTransformer(res, options?.transformResponse),
         responseType: ApiConstants.API_RESPONSE_TYPE,
-        /*
-            validateStatus returns the response in case of error
-        */
-        validateStatus: () => {
-          return true
-        },
+        // validateStatus returns the response in case of error
+        validateStatus: () => true,
         ...options?.extras
 
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((actualError) => {
-        clearTimeout(timeout)
-        if (actualError.name === 'TypeError') {
-
-          const customError = new Error('Network Error')
-          customError.name = 'APIError'
-          throw customError
-
-        } else {
-          throw actualError
-        }
-      })
+      }).catch((error) => this.onException(error, timeout))
   }
 
   /**
@@ -337,21 +327,22 @@ class ApiService {
    * DELETE request method
    * @memberof ApiService
    */
-  delete = async (apiPath: string, payload: Record<string, any>) => {
+  delete = async (apiPath: string, payload: Record<string, any>, options?: Options) : Promise<any> => {
 
-    return await this.axiosClient.delete(apiPath, { data: payload }).then((response) => {
+    const source = axios.CancelToken.source()
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
+
+    return await this.axiosClient.delete(
+      apiPath,
+      {
+        data: payload,
+        transformResponse: (res) => responseTransformer(res, options?.transformResponse),
+        // validateStatus returns the response in case of error
+        validateStatus: () => true,
+      },
+    ).then((response) => {
       return response
-    }).catch((actualError) => {
-      if (actualError.name === 'TypeError') {
-
-        const customError = new Error('Network Error')
-        customError.name = 'APIError'
-        throw customError
-
-      } else {
-        throw actualError
-      }
-    })
+    }).catch((error) => this.onException(error, timeout))
   }
 
   /**
@@ -359,46 +350,26 @@ class ApiService {
    * POST request method
    * @memberof ApiService
    */
-  post = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
+  post = async (apiPath: string, payload: Record<string, any>, options?: Options) : Promise<any> => {
     const source = axios.CancelToken.source()
     const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
     return await this.axiosClient
       .post(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
         cancelToken: source.token,
-        headers: this.axiosClient.defaults.headers.common,
         transformRequest: [
           (data, headers) => {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
-        transformResponse: (res) => {
-          if (this.isUnauthorizedResponse(res)) {
-            return res
-          }
-          return responseTransformer(res, options?.transformResponse)
-        },
-        /*
-            validateStatus returns the response in case of error
-        */
-        validateStatus: () => {
-          return true
-        },
+        transformResponse: (res) => responseTransformer(res, options?.transformResponse),
+
+        // validateStatus returns the response in case of error
+        validateStatus: () => true,
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((actualError) => {
-        clearTimeout(timeout)
-        if (actualError.name === 'TypeError') {
-
-          const customError = new Error('Network Error')
-          customError.name = 'APIError'
-          throw customError
-
-        } else {
-          throw actualError
-        }
-      })
+      }).catch((error) => this.onException(error, timeout))
   }
 
   /**
@@ -406,7 +377,7 @@ class ApiService {
    * PUT request method
    * @memberof ApiService
    */
-  put = async (apiPath: string, payload: Record<string, any>, options?: Options) => {
+  put = async (apiPath: string, payload: Record<string, any>, options?: Options) : Promise<any> => {
     const source = axios.CancelToken.source()
     const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
 
@@ -414,34 +385,14 @@ class ApiService {
       .put(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
         cancelToken: source.token,
-        headers: this.axiosClient.defaults.headers.common,
-        transformResponse: (res) => {
-          if (this.isUnauthorizedResponse(res)) {
-            return res
-          }
-          return responseTransformer(res, options?.transformResponse)
-        },
-        /*
-         validateStatus returns the response in case of error
-        */
-        validateStatus: () => {
-          return true
-        },
+        transformResponse: (res) => responseTransformer(res, options?.transformResponse),
+
+        // validateStatus returns the response in case of error
+        validateStatus: () => true,
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((actualError) => {
-        clearTimeout(timeout)
-        if (actualError.name === 'TypeError') {
-
-          const customError = new Error('Network Error')
-          customError.name = 'APIError'
-          throw customError
-
-        } else {
-          throw actualError
-        }
-      })
+      }).catch((error) => this.onException(error, timeout))
   }
 
   /**

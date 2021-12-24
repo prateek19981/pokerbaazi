@@ -7,7 +7,8 @@ import { useStores } from '@models'
 import { config } from '@config'
 
 import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
+import { makeStyles } from './tabs.styles'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 
 const windowWidth = Device.screenWidth
@@ -33,6 +34,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
 
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   return (
     <View>

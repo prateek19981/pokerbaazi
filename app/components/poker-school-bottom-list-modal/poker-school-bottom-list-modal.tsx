@@ -1,4 +1,4 @@
-import React, { memo, useState } from 'react'
+import React, { memo } from 'react'
 import { View, Text } from 'react-native'
 
 import { Device, FlatList } from '@utils'
@@ -90,13 +90,14 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       slideDirection={'bottom'}
       onModalHide={onModalHide}
       animationOffset={-500}
-      showHeader={true}
+      showHeader={false}
       modalStyle={styles.ModalStyle}
       backdropColor={colors.palette.transparent}
       containerStyle={styles.Container}
-      contentContainerStyle={{ height: Device.screenHeight - (Device.horizontalScale(211) + style.height + 10), ...styles.PlaylistModal }}
+      contentContainerStyle={{ height: Device.screenHeight - (Device.horizontalScale(211) + style.height), ...styles.PlaylistModal }}
     >
-      <>
+      <View style={styles.ModalContentsContainer}>
+        <View style={styles.CloseButtonContainer} />
         {courseName && <View style={styles.CourseHeader}>
           <Text style={styles.CourseHeaderText}>{courseName}</Text>
           <Icon name={'header-cross'} size={20} color={colors.palette.grey65} onPress={onModalHide} />
@@ -110,7 +111,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
           ListHeaderComponent={listItemSeparator}
           ListFooterComponent={listItemSeparator}
         />
-      </>
+      </View>
     </SwipeModal>
   )
 })

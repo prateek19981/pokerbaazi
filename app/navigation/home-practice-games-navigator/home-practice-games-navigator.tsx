@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { View, Text } from 'react-native'
 import { FunctionComponent } from 'react'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { FreerollsTourneyList, Tabs } from '../../screens/home-practice-games/components'
-import { styles } from './home-practice-games-navigator.styles'
+import { makeStyles } from './home-practice-games-navigator.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { HomeCashGames as FreerollsGamesList } from '../../screens/home-cash-games/home-cash-games'
 import { GAME_LIST_TYPE } from '@constants'
@@ -26,6 +26,10 @@ const Tab = createMaterialTopTabNavigator()
 export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesTopNavigatorProps> = props => {
   const { route } = props
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { tab = 'FreerollsTourney' } = route.params || {}
 
   const tabs = [
@@ -50,8 +54,8 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
         screenOptions={{
           tabBarStyle: styles.TabBarStyle,
           tabBarIndicatorStyle: styles.IndicatorStyle,
-          tabBarActiveTintColor: colors.palette.blue04,
-          tabBarInactiveTintColor: colors.palette.grey71,
+          tabBarActiveTintColor: colors.tabBarActiveIndicatorColor,
+          tabBarInactiveTintColor: colors.tabBarInactiveIndicatorColor,
           tabBarLabelStyle: styles.LabelStyle,
           tabBarIconStyle: styles.NavigatorIconStyle,
           tabBarPressColor: colors.palette.transparent,

@@ -6,10 +6,10 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, RangeSlider, Header, CustomTouchableOpacity } from '@components'
 import { images, ScrollView, TextInput } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 
-import { styles } from './create-table.style'
+import { makeStyles } from './create-table.style'
 
 export interface CreateTableProps {
   navigation: any
@@ -92,6 +92,8 @@ const sections: any = [
 const stakeKeys = ['slider', 'picker']
 
 export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
   const rangeSliderRef = useRef(null)
@@ -235,15 +237,17 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                               ]}
                             >
                               <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>{option.option}</Text>
-                              <CustomImage
-                                ref={ref => {
-                                  imagesRef[item.key][i] = ref }}
-                                source={images['image_blue_tick']}
-                                style={[
-                                  styles.CheckedIcon,
-                                  option.selected ? styles.Active : styles.InActive
-                                ]}
-                              />
+                              <View style={styles.CheckedIconContainer}>
+                                <CustomImage
+                                  ref={ref => {
+                                    imagesRef[item.key][i] = ref }}
+                                  source={images['image_blue_tick']}
+                                  style={[
+                                    styles.CheckedIcon,
+                                    option.selected ? styles.Active : styles.InActive
+                                  ]}
+                                />
+                              </View>
                             </CustomTouchableOpacity>
                           ) })
                       }

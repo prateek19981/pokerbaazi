@@ -71,4 +71,57 @@ export const colors = {
    */
   storybookTextColor: palette.black,
 
+  /**
+  Custom App Colors
+   */
+
+  headerColor: palette.blue04,
+  headerColorAlternate: palette.white,
+  headerTitleColor: palette.white,
+  headerTitleColorAlternate: palette.black00,
+
+  screenBackgroundColorLow: palette.greyF2,
+  screenBackgroundColorHigh: palette.white,
+  screenHeadingTextColor: palette.black,
+
+  cardViewSectionHeaderLabelColor: palette.black27,
+  cardViewSectionHeaderValueColor: palette.black27,
+  cardViewBackgroundColor: palette.white,
+  cardViewPrimaryLabelColor: palette.grey61,
+  cardViewSecondaryLabelColor: palette.greyB3,
+  cardViewPrimaryValueColor: palette.black,
+  cardViewArrowColor: palette.greyA2,
+  cardViewSeparatorColor: palette.greyF2,
+
+  customButtonBorderColor: palette.blue04,
+  customButtonTextColor: palette.blue04,
+
+  inverseBlackWhiteColor: palette.black00,
+  shadowColor: palette.black00,
+
+  toolTipContainerBackgroundColor: palette.white,
+  toolTipPointerColor: palette.white,
+  toolTipTextColor: palette.grey3B,
+
+  genericErrorComponentTitleColor: palette.grey61,
+  genericErrorComponentInfoColor: palette.grey70,
+
+  filterBackgroundColor: palette.transparent,
+  filterInactiveBorderColor: palette.grey9E,
+  filterActiveBorderColor: palette.grey9E,
+  numberOfFiltersBackgroundColor: palette.blue04,
+  numberOfFiltersTextColor: palette.white,
+  filtersButtonBackgroundColor: palette.transparent,
+  filterInactiveTextColor: palette.grey9E,
+  filterActiveTextColor: palette.blue04,
+  filterCrossColor: palette.blue04,
+
+  tabBarBackgroundColor: palette.white,
+  tabBarActiveTextColor: palette.blue04,
+  tabBarInactiveTextColor: palette.grey9E,
+  tabBarActiveIndicatorColor: palette.blue04,
+  tabBarInactiveIndicatorColor: palette.transparent,
+
+  tournamentSectionHeaderTextColor: palette.grey50,
+  tournamentSectionHeaderIconColor: palette.gray52,
 }

@@ -1,12 +1,12 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   CustomButtonContainer: {
     height: 21,
     width: 72,
     borderWidth: 1,
-    borderColor: colors.palette.blue67,
+    borderColor: colors.customButtonBorderColor,
     borderRadius: 2,
     justifyContent: 'center',
     alignItems: 'center'
@@ -15,6 +15,6 @@ export const styles = StyleSheet.create({
   CustomButtonLabel: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    color: colors.customButtonTextColor
   } as TextStyle,
 })

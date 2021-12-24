@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
 
   SmallCardView: {
     marginBottom: 10,
@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   Row: {
@@ -21,21 +22,24 @@ export const styles = StyleSheet.create({
     marginLeft: 10,
   },
 
-  CardIconOffset: {
+  CardIconOffsetContainer: {
     marginLeft: 6,
+  } as ViewStyle,
+
+  CardIconOffset: {
     height: 24,
     width: 24
   },
 
   OtherGreyStaticText: {
-    color: colors.palette.grey61,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     lineHeight: 14,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   OtherGreySubText: {
-    color: colors.palette.greyB3,
+    color: colors.cardViewSecondaryLabelColor,
     fontSize: 10,
     lineHeight: 12,
     fontFamily: fonts.regular,
@@ -48,7 +52,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Arrow: {
-    borderColor: colors.palette.greyA2,
+    borderColor: colors.cardViewArrowColor,
     borderTopWidth: 0,
     borderRightWidth: 2,
     borderBottomWidth: 2,

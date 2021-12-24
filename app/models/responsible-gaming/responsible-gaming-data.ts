@@ -1,40 +1,40 @@
 export const transactionLimitValidationErrors = {
   numberOfTransactions: {
-    dayLowerthanPerTransaction: false,
-    weekLowerthanPerDay: false,
-    monthLowerthanWeek: false,
+    dayLowerThanPerTransaction: false,
+    weekLowerThanPerDay: false,
+    monthLowerThanWeek: false,
     limitPerTransaction: false
   },
   depositLimitAmount: {
-    dayLowerthanPerTransaction: false,
-    weekLowerthanPerDay: false,
-    monthLowerthanWeek: false,
+    dayLowerThanPerTransaction: false,
+    weekLowerThanPerDay: false,
+    monthLowerThanWeek: false,
     limitPerTransaction: false
   }
 }
 
 export const ResponsibleGamingData = {
-  pokerBreakStore: {
+  PokerBreakStore: {
     pokerBreakOptionList: [{ label: '', value: '' }],
     selectedOption: { label: '', value: '' },
     defaultOption: { label: '', value: '' },
     customDate: '',
   },
-  tableLimitStore: {
-    cashLimitStore: {
+  TableLimitStore: {
+    CashLimitStore: {
       cashLimitOptionList: [{ value: '', label: '' }],
       selectedOption: { label: '', value: '' },
       defaultOption: { label: '', value: '' },
       updatedDate: '',
     },
-    ofcLimitStore: {
+    OfcLimitStore: {
       ofcLimitOptionList: [{ value: '', label: '' }],
       selectedOption: { label: '', value: '' },
       defaultOption: { label: '', value: '' },
       updatedDate: '',
     },
   },
-  depositLimitStore: {
+  DepositLimitStore: {
     originalStore: {
       limitPerTransaction: { numberOfTransactions: '1', depositLimitAmount: '' },
       limitPerDay: { numberOfTransactions: '', depositLimitAmount: '' },

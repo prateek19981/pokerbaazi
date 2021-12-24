@@ -1,15 +1,15 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
+import { Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { FlatList, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { FlatList } from '@utils'
 import { config } from '@config'
 
-import { styles } from '../lobby-more/lobby-more.styles'
+import { makeStyles } from '../lobby-more/lobby-more.styles'
 
 export interface LobbyMoreProps {}
 const options = [
@@ -33,9 +33,9 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
   // const { someStore, anotherStore } = useStores()
   // OR
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const authDetails = store.AuthStore
-  // Pull in navigation via hook
-
   const navigation = useNavigation()
 
   const handleNavigate = useRef((item) => {
@@ -48,10 +48,10 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         style={styles.Content}
         onPress={() => handleNavigate(item)}>
         <View style={styles.LabelContainer}>
-          <Icon name={item.iconName} size={20} />
+          <Icon color={colors.inverseBlackWhiteColor} name={item.iconName} size={20} />
           <Text style={styles.Label}>{item.title}</Text>
         </View>
-        <Icon name={'more-arrow'} size={10} />
+        <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.black}/>
       </TouchableOpacity>
     )
   }
@@ -60,20 +60,12 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }, [ITEM_HEIGHT])
 
-  useEffect(() => {
-    return navigation.addListener('tabPress', () => {
-      if (store.NavigationState.currentRouteName !== 'More') {
-        trackCustomEventHansel(TRACK_EVENTS.MORE_TAB_PRESS, {
-          userId: store.AuthStore.userId,
-          username: store.AuthStore.userNickname
-        })
-      }
-    })
-  }, [navigation])
-
   return (
     <View style={styles.Container}>
-      <ScreenHeader avatarImage={authDetails.avatarImage} />
+      <ScreenHeader
+        avatarImage={authDetails.avatarImage}
+        containerStyle={styles.HeaderContainer}
+      />
 
       <FlatList
         data={options}

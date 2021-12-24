@@ -122,8 +122,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       }
       case 'date_time':
         intervals.forEach(({ startTime, endTime }) => {
-          const hour = startTime.slice(0, 2)
-          const endHour = endTime.slice(0, 2)
+          const hour = startTime?.slice(0, 2) || ''
+          const endHour = endTime?.slice(0, 2) || ''
           if (+currentTime >= +hour) {
             time = startTime
           } else if (+hour > +endHour && isLeaderboardActive) {
@@ -181,7 +181,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const onChange = date => {
-    const dateSliced = date.toISOString().slice(0, 10)
+    const dateSliced = date.toISOString()?.slice(0, 10) || ''
     setDate(dateSliced)
   }
 
@@ -294,7 +294,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const handleConfirm = date => {
     hideDatePicker()
-    const dateSliced = date.toISOString().slice(0, 10)
+    const dateSliced = date.toISOString()?.slice(0, 10) || ''
     setDate(dateSliced)
     if (datePickerType === 'date_time') {
       leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0, dateSliced)

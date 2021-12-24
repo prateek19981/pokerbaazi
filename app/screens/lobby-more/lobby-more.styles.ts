@@ -1,16 +1,21 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.headerColorAlternate,
+    borderBottomWidth: 1,
   } as ViewStyle,
 
   Content: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB,
+    borderBottomColor: isDark ? colors.palette.greyFC : colors.palette.greyEB,
     marginLeft: 22,
     paddingVertical: 18,
     paddingRight: 15,
@@ -27,13 +32,13 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.regular,
     paddingLeft: 17,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as ViewStyle,
 
   NeedHelpContainer: {
     position: 'absolute',
     right: 32,
-    bottom: 10,
+    bottom: 80,
     height: 36,
     width: 92,
     borderRadius: 4,

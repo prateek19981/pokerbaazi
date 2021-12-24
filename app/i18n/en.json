@@ -264,7 +264,8 @@
     "verificationFailed": "Account verification failed! Please try again after sometime",
     "removeCardMessage": "Are you sure you want to delete this Card?",
     "bonusInfo": "Bonus Info",
-    "digiLockerUrlError": "We are facing some technical issues, please try again later or contact support"
+    "digiLockerUrlError": "We are facing some technical issues, please try again later or contact support",
+    "dailyLimitExhaustHeading": "Your Withdrawal Will Not Be Instant"
   },
 
   "authApi": {
@@ -786,6 +787,6 @@
   },
 
   "mediaPlayer": {
-    "audio": "endBossAnthem"
+    "audio": ""
   }
 }

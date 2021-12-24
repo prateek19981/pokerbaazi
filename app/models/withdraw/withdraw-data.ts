@@ -8,4 +8,5 @@ export const WithdrawData = {
     tds: 0,
     fee: 0,
   },
+  withdrawLimits: []
 }

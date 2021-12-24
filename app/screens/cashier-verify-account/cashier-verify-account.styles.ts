@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
   } as ViewStyle,
 
-  MobileVerficationContainer: {
+  MobileVerificationContainer: {
     marginLeft: 11
   } as ViewStyle,
 

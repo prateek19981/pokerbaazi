@@ -9,13 +9,16 @@ import { config } from '@config'
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
 import { TabsProps } from './tabs.props'
-import { styles } from './tabs.styles'
+import { makeStyles } from './tabs.styles'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 
 const windowWidth = Device.screenWidth
 
 export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { state, descriptors, navigation, position } = props
 
@@ -123,7 +126,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           const inputRange = state.routes.map((_, i) => i)
           const opacity = position.interpolate({
             inputRange,
-            outputRange: inputRange.map(i => (i === index ? 1 : 0.5)),
+            outputRange: inputRange.map(i => (i === index ? 1 : 0.6)),
           })
 
           const getTranslateX = (position, routes, TAB_WITH) => {

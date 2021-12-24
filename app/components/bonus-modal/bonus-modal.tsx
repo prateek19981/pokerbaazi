@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { images, TRACK_EVENTS, trackCustomEventHansel } from '@utils'
+import { images } from '@utils'
 import { useStores } from '@models'
 
 import { CustomImage } from '../custom-image'
@@ -24,7 +24,6 @@ export const BonusModal: FunctionComponent = observer(() => {
   const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
   const closeBannerModal = useRef(() => {
     store.CashierStore.setShowBonusModal(false)
-    trackCustomEventHansel(TRACK_EVENTS.HOME_BANNER_CLOSE, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
   const getBonusText = useRef((bonusType) => {
@@ -60,7 +59,6 @@ export const BonusModal: FunctionComponent = observer(() => {
     } else {
       navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     }
-    trackCustomEventHansel(TRACK_EVENTS.KYC_BANNER_PRESS, { userId: store.AuthStore.userId, username: store.AuthStore.userNickname })
   }).current
 
   return (

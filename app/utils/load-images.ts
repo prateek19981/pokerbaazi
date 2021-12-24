@@ -2,7 +2,7 @@ import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
 import { Device } from './device'
 
-const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri })
+const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
 
 const getSplashImage = () => {
   if (Device.isFree) {
@@ -520,6 +520,7 @@ export const images = {
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
   'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
+  'progress_drag_icon': getSource(require('../components/linear-progress/assets/slider-drag-arrow.png')),
 
   'image_all_active_icon': getSource(require('../screens/home-tourney/assets/all-active-icon.png')),
   'image_nps_icon': getSource(require('../screens/home-tourney/assets/nps-icon.png')),
@@ -698,6 +699,10 @@ export const images = {
   'image_earn_more': getSource(require('../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
   'image_filled_star': getSource(require('../screens/poker-school-video-player/assets/star-filled.png')),
   'image_unfilled_star': getSource(require('../screens/poker-school-video-player/assets/star-unfilled.png')),
+  'image_placeholder': getSource(require('../components/custom-image/assets/placeholder-image.jpg')),
+  'image_no_data_school_1': getSource(require('../components/generic-error-lottie/assets/no-data.png')),
+  'image_no_data_school_2': getSource(require('../components/generic-error-lottie/assets/no-data-2.png')),
+  'image_no_data_school_3': getSource(require('../components/generic-error-lottie/assets/no-data-3.png')),
   'image_zoom_list': getSource(require('../screens/home-cash-games/assets/zoom-card-icon.png')),
 }
 

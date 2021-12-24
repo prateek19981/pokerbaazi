@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     right: 0,
     top: 0,
     bottom: 0,
-    elevation: 7
+    elevation: 7,
   } as ViewStyle,
   Container: {
     flex: 1,
@@ -70,6 +70,31 @@ export const styles = StyleSheet.create({
     paddingBottom: 26,
     marginBottom: 16,
     marginHorizontal: 15,
+  } as ViewStyle,
+  WithdrawLimitContainer: {
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    borderRadius: 8,
+    padding: 24,
+    marginBottom: 26,
+    marginHorizontal: 15,
+    paddingVertical: 10,
+  } as ViewStyle,
+  WithdrawLimitHeaderView: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 5,
+  },
+  WithdrawLimitSlider: { paddingVertical: 5, marginBottom: 10 },
+  WithdrawLimitDivider: {
+    borderRadius: 2,
+    height: 0.5,
+    backgroundColor: colors.palette.greyDB,
+    marginBottom: 10,
+  },
+  RangeSliderWrapper: {
+    marginLeft: -18 / 2,
+    marginRight: -15 / 2,
   } as ViewStyle,
   WithdrawInput: {
     color: colors.palette.blue67,
@@ -260,4 +285,191 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     width: '100%',
   },
+  WithdrawLimitHeadingText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.black54,
+  },
+  WithdrawLimitText: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.black54,
+  },
+
+  PopUpContent: {
+    paddingHorizontal: 15,
+    paddingBottom: 2,
+    width: '100%',
+    // flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingTop: 10,
+  } as ViewStyle,
+
+  PendingStatusContainer: {
+    // flexDirection: 'row',
+    // justifyContent: 'flex-start',
+    alignSelf: 'flex-start',
+    width: 80,
+  } as ViewStyle,
+
+  PendingTextStatusContainer: {
+    backgroundColor: colors.palette.orange,
+    // marginTop: 8,
+    borderRadius: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 4,
+    // flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
+  } as ViewStyle,
+
+  LimitCancelKYCButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.grey,
+    marginTop: 10,
+  } as ViewStyle,
+
+  LimitProceedKYCButton: {
+    marginTop: 10,
+  } as ViewStyle,
+
+  LimitCancelKYCText: {
+    color: colors.palette.greyFC,
+  } as TextStyle,
+
+  LeftTextStatus: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  PopUpRowView: { flexDirection: 'row' },
+  PopUpFirstColumnBoxView: {
+    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.grey,
+    width: '50%',
+    borderWidth: 0.5,
+    padding: 5,
+  },
+  PopUpFirstColumnText: {
+    color: colors.palette.black,
+    alignSelf: 'center',
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+  },
+  PopUpSecondColumn: {
+    backgroundColor: colors.palette.white,
+    borderColor: colors.palette.grey,
+    width: '50%',
+    borderWidth: 0.5,
+    padding: 5,
+  },
+  PopUpSecondColumnText: {
+    color: colors.palette.black,
+    alignSelf: 'center',
+    fontSize: 10,
+    lineHeight: 15,
+  },
+  PopUpFirstColumnHeader: {
+    backgroundColor: colors.palette.green22,
+    width: '50%',
+    borderTopLeftRadius: 4,
+    padding: 5,
+  },
+  PopUpSecondColumnHeader: {
+    backgroundColor: colors.palette.redC5,
+    width: '50%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  },
+  PopUpHeaderText: {
+    color: colors.palette.white, fontSize: 10, fontFamily: fonts.medium, alignSelf: 'center',
+  },
+  TableView: {
+    paddingTop: 15,
+  },
+  PopUpText1: {
+    width: '100%',
+    fontSize: 14,
+    lineHeight: 17,
+    color: colors.palette.blue04,
+  },
+  PopUpText2: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.greyFC,
+  },
+  PopUpRightContent: { width: '95%', paddingTop: 2 },
+
+  DetailsView: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', paddingVertical: 20 },
+  ArrowView: { marginTop: 5 },
+  TopOuterCircle: {
+    height: 12,
+    width: 12,
+    borderColor: colors.palette.blue04,
+    borderWidth: 2,
+    borderRadius: 6,
+    justifyContent: 'center',
+  },
+  TopInnerCircle: {
+    height: 6,
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: colors.palette.blue04,
+    alignSelf: 'center',
+  },
+  DashLine: {
+    width: 1,
+    height: 198,
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    // borderRadius: 1,
+    // borderRightColor: colors.palette.transparent,
+    borderColor: colors.palette.greyFC,
+    marginLeft: 5,
+  },
+  DashLine2: {
+    width: 1,
+    height: 54.5,
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    // borderRadius: 1,
+    // borderRightColor: colors.palette.transparent,
+    borderColor: colors.palette.greyFC,
+    marginLeft: 5,
+  },
+  BottomOuterCircle: {
+    height: 12,
+    width: 12,
+    borderColor: colors.palette.greyFC,
+    borderWidth: 2,
+    borderRadius: 6,
+    justifyContent: 'center',
+  },
+  BottomInnerCircle: {
+    height: 6,
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: colors.palette.greyFC,
+    alignSelf: 'center',
+  },
+
+  PopUpProcessingView: { position: 'absolute', bottom: 0, marginBottom: -20 },
+  ProcessingByText: {
+    color: colors.palette.black,
+    fontSize: 14,
+    lineHeight: 20,
+
+  },
+  ProcessingTimeText: {
+    color: colors.palette.greyFC,
+    fontSize: 12,
+    lineHeight: 17,
+  },
+  FeePopUpRightContainer: { width: '95%', paddingTop: 2, paddingBottom: 30 },
+
 })

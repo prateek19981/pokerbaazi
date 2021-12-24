@@ -1,33 +1,34 @@
-import { flow, getParent, types } from 'mobx-state-tree'
-
-import { Api } from '../../../../services/account-api/network/api'
-import { TableLimitStoreType } from '../index'
-import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { flow, types } from 'mobx-state-tree'
 import moment from 'moment'
-import { withRootStore } from '../../../extensions/with-root-store'
 
-const options = types.model('options', {
-  label: types.string,
-  value: types.string,
-})
+import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { Api } from '@services'
+import { cooldownDaysCalculator } from '@utils'
 
-const OFCLimitStore = types
-  .model('OFCLimitStore', {
-    ofcLimitOptionList: types.array(options),
-    defaultOption: options,
-    selectedOption: options,
-    updatedDate: types.string,
-  })
+import { withRootStore } from '../../extensions/with-root-store'
+
+export const OFCLimitModel = types
+  .model('OFCLimitStore')
   .extend(withRootStore)
   .volatile(() => ({
-    isIncreaesedLimit: false,
+    ofcLimitOptionList: [],
+    defaultOption: { value: '', label: '' },
+    selectedOption: { value: '', label: '' },
+    updatedDate: '',
+    isIncreasedLimit: false,
     daysForCooldown: 7,
     isCoolDown: false,
     isLoading: false,
-  })).actions((self) => {
+  })).actions((self) => ({
 
-    const updateOFCLimitData = (pokerStoreData) => {
+    onCancelClick: () => {
+      const { value = '', label = '' } = self.defaultOption
+      self.selectedOption = { label, value }
+    }
+
+  })).actions((self) => ({
+
+    updateOFCLimitData: (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
       const selectedOption = (defaultOption && +defaultOption > 0)
         ? options.find((item) => +item.value === +defaultOption)
@@ -36,35 +37,30 @@ const OFCLimitStore = types
       self.selectedOption = selectedOption
       self.ofcLimitOptionList = options
       self.updatedDate = updatedDate
-    }
+    },
 
-    const getFilteredOptionsList = (isKYCApproved: boolean) => {
+    getFilteredOptionsList: (isKYCApproved: boolean) => {
       const defaultIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
       return self.ofcLimitOptionList.filter(({ label, value }, index) => {
         return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
       })
-    }
+    },
 
-    const updateSelectedOption = (screenId: string, value) => {
+    updateSelectedOption: (screenId: string, value) => {
       self.isCoolDown = false
       const selectedOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === value.value)
       const defaultOptionIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
-      self.isIncreaesedLimit = selectedOptionIndex > defaultOptionIndex
+      self.isIncreasedLimit = selectedOptionIndex > defaultOptionIndex
       const isUserInCooldown = cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
-      if (defaultOptionIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreaesedLimit && isUserInCooldown) {
+      if (defaultOptionIndex !== -1 && selectedOptionIndex !== -1 && self.isIncreasedLimit && isUserInCooldown) {
         self.isCoolDown = true
       }
       self.selectedOption = value
-    }
+    },
 
-    const onCancelClick = () => {
-      const { value = '', label = '' } = self.defaultOption
-      self.selectedOption = { label, value }
-    }
-
-    const postOFCLimitData = flow(function* (screenId: string) {
+    postOFCLimitData: flow(function* (screenId: string) {
       if (self.isCoolDown) {
-        onCancelClick()
+        self.onCancelClick()
         const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
@@ -81,10 +77,10 @@ const OFCLimitStore = types
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
-        if (self.isIncreaesedLimit) {
+        if (self.isIncreasedLimit) {
           self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
         }
-        const snackbarMessage = self.isIncreaesedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
+        const snackbarMessage = self.isIncreasedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === 422025) {
@@ -98,17 +94,8 @@ const OFCLimitStore = types
           self.rootStore.showApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
         }
         self.isLoading = false
-        yield getParent<TableLimitStoreType>(self).getTableLimitData(screenId)
+        yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()
       }
     })
 
-    return {
-      postOFCLimitData,
-      updateOFCLimitData,
-      updateSelectedOption,
-      onCancelClick,
-      getFilteredOptionsList
-    }
-  })
-
-export default OFCLimitStore
+  }))

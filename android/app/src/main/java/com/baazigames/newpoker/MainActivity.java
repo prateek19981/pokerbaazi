@@ -9,7 +9,6 @@ import com.clevertap.android.sdk.CleverTapAPI;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
-import com.netcore.reactnative.SmartechReactNativeModule;
 import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
@@ -34,7 +33,6 @@ public class MainActivity extends ReactActivity {
 
     }
 
-    SmartechReactNativeModule.init(getIntent());
     CleverTapAPI.getDefaultInstance(getApplicationContext());
     hideNavigationBar();
     enableNotch();

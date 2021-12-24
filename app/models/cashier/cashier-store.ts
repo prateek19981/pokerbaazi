@@ -5,7 +5,7 @@ import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { translate } from '@translate'
-import { Device, trackEventCleverTap } from '@utils'
+import { Device, trackCustomEvent, trackEventCleverTap } from '@utils'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -172,6 +172,7 @@ export const CashierModel = types
             self.rootStore.AuthStore.userNickname,
             self.rootStore.AuthStore.userId,
           )
+          trackCustomEvent(self.rootStore.AuthStore, translate('trackingEventNames.claimPracticeChips'), {})
         }
       } catch (error) {
         if (error.code === 422095) {

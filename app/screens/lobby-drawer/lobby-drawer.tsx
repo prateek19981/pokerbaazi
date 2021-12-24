@@ -19,7 +19,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const navigation = useNavigation()
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsEnabled, socialMedia } = store.AppStaticConfigStore
+  const { rewardsEnabled, socialMedia, darkThemeEnabled } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -37,7 +37,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const renderSocialMediaIcons = () => {
     return socialMedia.map(item => (
-      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)}>
+      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
         <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
       </TouchableOpacity>
     ))
@@ -95,7 +95,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </TouchableOpacity>
         )}
-        {Device.isFull && rewardsEnabled ? (
+        {Device.isFull && rewardsEnabled && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => onPressNavigateToScreen('Rewards')}
@@ -104,16 +104,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Icon name={'footer-rewards-inactive'} size={20} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
-        ) : (
-          Device.isFull && (
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Button}>
-              <Icon name={'lobby-drawer-rewards'} size={20} />
-              <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-              <View style={styles.ComingSoonContainer}>
-                <Text style={styles.ComingSoonText}>COMING SOON</Text>
-              </View>
-            </TouchableOpacity>
-          )
         )}
         {Device.isFull && (
           <TouchableOpacity
@@ -215,6 +205,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
           </TouchableOpacity>
         )}
+        {!Device.isRelease && (
+          <TouchableOpacity
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            onPress={store.AppStaticConfigStore.toggleDarkTheme}
+            style={styles.Button}
+          >
+            <Icon name={'more-terms'} size={20} />
+            <Text style={styles.MenuItemText}>{darkThemeEnabled ? 'Disable Dark Theme' : 'Enable Dark Theme'}</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}>
           <Icon name={'table-drawer-exit'} size={20} />
           <Text style={styles.MenuItemText}>Logout</Text>
@@ -244,13 +244,27 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
         </View>}
         <View style={styles.AppVersionContainer}>
-        <Text style={styles.AppVersionText}>Zoom Version: {'0.0.9' || getDisplayVersion()}</Text>
-          {Device.isIOS && <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />}
-          {Device.isAndroid && <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />}
+          <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
+          {Device.isIOS &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />
+            </View>
+          }
+          {Device.isAndroid &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
+            </View>
+          }
           {Device.isDebug && isHermes && (
-            <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
+            </View>
           )}
-          {Device.isDebug && <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />}
+          {Device.isDebug &&
+            <View style={styles.AppVersionLogoContainer}>
+              <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+            </View>
+          }
         </View>
       </TouchableOpacity>
     </View>

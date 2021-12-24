@@ -13,15 +13,15 @@ import {
   HeaderAddCashButton,
 } from '@components'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { GameList, FilterButtons } from './components'
-import { styles } from './home-cash-games.styles'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { makeStyles } from './home-cash-games.styles'
 
 export interface HomeCashGamesProps {
   route: any
@@ -56,6 +56,8 @@ const dropDownData = [
 export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const {
     isLoading,
     isZoomLoading,

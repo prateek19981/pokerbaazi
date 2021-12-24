@@ -1,12 +1,12 @@
 import React, { FunctionComponent } from 'react'
 import { Animated, Text, TouchableOpacity } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
-import { styles } from './filter-buttons.styles'
+import { makeStyles } from './filter-buttons.styles'
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -28,14 +28,17 @@ export interface AnimatedButtonProps {
 export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) => {
   const { animatedValue, onPress, index, displayTitle, iconPosition = 'right', numberOfFilters = 0 } = props
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.palette.grey9E, colors.palette.blue04],
+    outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor],
   })
 
   const borderColor = animatedValue.interpolate({
     inputRange: [0, 1],
-    outputRange: [colors.palette.grey9E, colors.palette.blue04],
+    outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor],
   })
 
   const iconWidth = animatedValue.interpolate({
@@ -120,7 +123,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             >
               <Icon name={'header-cross-filled'}
                 style={styles.TableRoundButton}
-                color={colors.palette.blue04}
+                color={colors.filterCrossColor}
                 size={14}/>
             </Animated.View>
           )}

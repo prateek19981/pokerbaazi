@@ -19,6 +19,15 @@ export const AppConfigData = {
   referFriendBannerHowItWorks: {},
   homeLobbyBanners: [],
   tinyCarouselNew: [],
+  homePopularFormats: [],
+  homeFunFormats: [],
+  homeSpecialHighlight: [],
+  homeFeatured: [],
+  homeOffers: [],
+  homeAllGames: [],
+  homeFooterImage: [],
+  homeSocialIcons: [],
+  homeBaaziStore: [],
 }
 
 export const AppConfigModel = types
@@ -38,6 +47,15 @@ export const AppConfigModel = types
     licBanners: types.maybe(types.frozen()),
     homeLobbyBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
+    homePopularFormats: types.maybe(types.frozen()),
+    homeFunFormats: types.maybe(types.frozen()),
+    homeSpecialHighlight: types.maybe(types.frozen()),
+    homeFeatured: types.maybe(types.frozen()),
+    homeOffers: types.maybe(types.frozen()),
+    homeAllGames: types.maybe(types.frozen()),
+    homeFooterImage: types.maybe(types.frozen()),
+    homeSocialIcons: types.maybe(types.frozen()),
+    homeBaaziStore: types.maybe(types.frozen()),
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -79,6 +97,15 @@ export const AppConfigModel = types
           self.licBanners = data.lic
           self.homeLobbyBanners = data.homeLobbyBanners
           self.tinyCarouselNew = formattedTinyCarousel
+          self.homePopularFormats = data.homePopularFormats
+          self.homeFunFormats = data.homeFunFormats
+          self.homeSpecialHighlight = data.homeSpecialHighlight
+          self.homeFeatured = data.homeFeatured
+          self.homeOffers = data.homeOffers
+          self.homeAllGames = data.homeAllGames
+          self.homeFooterImage = data.homeFooterImage
+          self.homeSocialIcons = data.homeSocialIcons
+          self.homeBaaziStore = data.homeBaaziStore
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
           self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
 

@@ -4,9 +4,10 @@ import { useNavigation } from '@react-navigation/native'
 // import toLower from 'lodash/toLower'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './filter-buttons.styles'
+import { makeStyles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
+import { useTheme } from '@theme'
 import { trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -31,6 +32,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const totalFilterCount = filterDetails.numberOfFilters
 
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const activeButton = useRef(new Animated.Value(0)).current

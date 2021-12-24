@@ -84,11 +84,21 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
+
+  // Emojis Sorting
   const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
   const emojis = [...Preset.lotties].sort(
     (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
   )
   const [emojiData, setEmojiData] = useState(emojis)
+
+  // Throwables Sorting
+  const throwableClickCounter = useRef(store.PokerTables.throwableUsed.counter)
+  const throwables = [...Preset.throwingObjects].sort(
+    (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`],
+  )
+  const [throwableData, setThrowableData] = useState(throwables)
+
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
   const initialPlayerNote = useRef('')
@@ -215,6 +225,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         emojiId: objectId,
       },
     )
+    store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = currGameState.current.state.userSeatId
     store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)
@@ -231,6 +242,11 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
       emojiClickCounter.current = store.PokerTables.emojiUsed.counter
       setEmojiData([...Preset.lotties].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
+    }
+
+    if (throwableClickCounter.current !== store.PokerTables.throwableUsed.counter) { // Sorting out most frequent throwables to show in front in modal
+      throwableClickCounter.current = store.PokerTables.throwableUsed.counter
+      setThrowableData([...Preset.throwingObjects].sort((a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]))
     }
 
     const isOpponent = userSeatId !== seatId
@@ -313,7 +329,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
           playerNoteTextRef={playerNoteTextRef}
           colorRefs={colorRefs}
           onInfoIconPress={onInfoIconPress}
-          throwingObjects={Preset.throwingObjects}
+          throwingObjects={throwableData}
         />
         <NotesInput
           ref={notesInputModalRef}

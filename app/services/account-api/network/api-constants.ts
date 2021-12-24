@@ -8,7 +8,6 @@ export const API_SUCCESS = 'success'
 export const API_RESPONSE_TYPE = 'json'
 export type API_TYPE_OK = 'ok';
 // auth token expired code
-export const TOKEN_ERROR_CODES = [401000, 401001, 401002, 401003, 401004, 401005, 401006, 401007]
 
 // API name constant
 export const API_PATH = {
@@ -117,6 +116,7 @@ export const API_PATH = {
   /* Uses txn api endpoint */
   VALIDATE_DEPOSIT_AMOUNT: '/user/payment/check',
   WITHDRAW_AMOUNT: '/user/payment/withdraw',
+  RETRIEVE_WITHDRAW_LIMITS: '/user/payment/withdraw-limits',
   REVERT_WALLET_TRANSACTION: '/user/payment/withdraw-revert',
   RETRIEVE_PAYMENT_GATEWAY: '/user/payment/gateway',
   DEPOSIT_PAYMENT: '/user/payment/deposit',
@@ -151,9 +151,13 @@ export const KYC_INIT_API_TIMEOUT = 30000
 export const API_CONFIG = {
   timeout: API_DEFAULT_TIME_OUT,
   headers: {
-    common: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-    },
+    'Authorization': '',
+    'Content-Type': 'application/json',
+    'Accept': 'application/json',
   },
 }
+
+export const MAX_RETRY = 2
+// This time is in ms and decides how many ms before expiration token should be refreshed
+// Keeping 59 minutes instead of 60 to handle few edge cases where token might expire just before reaching the server
+export const REFRESH_TOKEN_TIME = 59 * 1000

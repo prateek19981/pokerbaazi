@@ -79,7 +79,9 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
           />
         </View>
       </CardView>
-      <CustomImage source={images['image_gift_card']} style={styles.GiftCardImg} />
+      <View style={styles.GiftCardImgContainer}>
+        <CustomImage source={images['image_gift_card']} style={styles.GiftCardImg} />
+      </View>
       <View style={styles.Footer}>
         <TouchableOpacity
           disabled={!isCodeVerified || isLoading}

@@ -1,12 +1,13 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     marginHorizontal: 16,
     marginVertical: 8,
-    height: 86.7
+    height: 86.7,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   SubContainer: {
@@ -27,7 +28,7 @@ export const styles = StyleSheet.create({
   TourneyName: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.greyF2 : colors.palette.black27,
     width: '130%'
   } as ViewStyle,
 
@@ -56,7 +57,7 @@ export const styles = StyleSheet.create({
   BuyInLabel: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey50,
+    color: isDark ? colors.palette.greyA2 : colors.palette.grey50,
     lineHeight: 16,
     marginRight: 8
   } as ViewStyle,
@@ -68,7 +69,7 @@ export const styles = StyleSheet.create({
   BuyInValue: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.black24,
+    color: isDark ? colors.palette.greyF2 : colors.palette.black24,
     lineHeight: 16,
     marginLeft: 5
   } as TextStyle,
@@ -76,7 +77,7 @@ export const styles = StyleSheet.create({
   BuyInTicketValue: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.black24,
+    color: isDark ? colors.palette.greyF2 : colors.palette.black24,
     lineHeight: 16,
     marginLeft: 5
   } as TextStyle,
@@ -101,7 +102,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 32,
     fontFamily: fonts.regular,
-    color: colors.palette.grey50,
+    color: isDark ? colors.palette.greyF2 : colors.palette.grey50,
   } as ViewStyle,
 
   DateTimeContainer: {
@@ -121,7 +122,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TimeText: {
-    color: colors.palette.black24,
+    color: isDark ? colors.palette.greyF2 : colors.palette.black24,
     fontSize: 16,
     fontFamily: fonts.regular,
     lineHeight: 20,
@@ -143,7 +144,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 32,
     fontFamily: fonts.regular,
-    color: colors.palette.grey50,
+    color: isDark ? colors.palette.greyF2 : colors.palette.grey50,
   } as ViewStyle,
 
   PrizeTicketIcon: {
@@ -205,10 +206,13 @@ export const styles = StyleSheet.create({
     width: 84
   } as ViewStyle,
 
+  RibbonIconContainer: {
+    marginHorizontal: 16,
+  } as ViewStyle,
+
   RibbonIcon: {
     width: 34,
     height: 34,
-    marginHorizontal: 16,
   } as ImageStyle,
 
   FeaturedText: {

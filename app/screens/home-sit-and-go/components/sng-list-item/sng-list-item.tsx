@@ -3,11 +3,11 @@ import { Text, View } from 'react-native'
 
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
 import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
-import { styles } from './sng-list-item.styles'
+import { makeStyles } from './sng-list-item.styles'
 
 const SngListItemComponent: Component<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
@@ -29,6 +29,9 @@ const SngListItemComponent: Component<SngListItemProps> = (props) => {
     tournamentMinPlayers,
     timerTournamentEndLevel = 4
   } = tourney
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const progress = (playerCount / tourneyMaxPlayers) * 100
 

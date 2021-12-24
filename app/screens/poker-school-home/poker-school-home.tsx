@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -17,7 +17,7 @@ import {
   SwipeModal,
   CustomImage, HeaderAddCashButton,
 } from '@components'
-import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate } from '@utils'
+import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate, randomNumberGenerator } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -42,6 +42,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [modalStatus, setModalStatus] = useState(null)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const {
     homeScreenOrder,
@@ -169,8 +170,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         >
           {
             homeScreenCourses.map((course) => {
-              return course.videoCount !== 0 &&
-                <PokerSchoolHomeCourseCard title={course.name}
+              return <PokerSchoolHomeCourseCard title={course.name}
                   thumbnailSource={course.thumbnail}
                   videoCount={course.videoCount}
                   quizCount={course.quizCount}
@@ -288,7 +288,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
     />
@@ -298,7 +298,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     return <View style={styles.ListItemSeparator}/>
   }
 
-  const listHeaderComponent = () => {
+  const listHeaderComponent = useCallback(() => {
     return (
       <ScrollView horizontal={true}>
         <View style={styles.TinyCarouselViewContainer}>
@@ -326,7 +326,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         </View>
       </ScrollView>
     )
-  }
+  }, [])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>

@@ -1,8 +1,9 @@
 import React from 'react'
 import { FlatList, Text, TouchableOpacity } from 'react-native'
-import { styles } from './lobby-more-refer-a-friend-navigator.styles'
+import { makeStyles } from './lobby-more-refer-a-friend-navigator.styles'
 import { CardView } from '@components'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 export interface ReferralTopNavigatorProps {
   setActiveTab: (tab) => void
@@ -11,6 +12,8 @@ export interface ReferralTopNavigatorProps {
 
 export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorProps> = props => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { setActiveTab, activeTab } = props
   const {
     updateReferralTransactionData,

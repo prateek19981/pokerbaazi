@@ -21,7 +21,7 @@ export class GameLogin implements BaseApiHandler {
       {
         baseURL: config.API_BASE_URL,
         transformResponse: this.transformResponse,
-        transformRequest: this.transformRequest
+        transformRequest: this.transformRequest,
       },
     )
     return { kind: response.kind, msg: response.data }

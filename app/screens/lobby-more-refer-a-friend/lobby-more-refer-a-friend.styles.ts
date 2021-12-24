@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { RAF_COMPONENT_HEIGHT } from '@constants'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ActiveTab: {
     display: 'flex',
     height: RAF_COMPONENT_HEIGHT
@@ -10,6 +10,10 @@ export const styles = StyleSheet.create({
   InactiveTab: {
     display: 'none',
     height: RAF_COMPONENT_HEIGHT
+  } as ViewStyle,
+
+  Container: {
+    backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle
 
 })

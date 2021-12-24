@@ -9,14 +9,14 @@ export const styles = StyleSheet.create({
   LoaderContainer: {
     ...StyleSheet.absoluteFillObject,
     zIndex: 13,
-    elevation: 5
+    elevation: 5,
   } as ViewStyle,
 
   CardContainer: {
     paddingVertical: 12,
     marginHorizontal: 15,
     marginTop: 7,
-    marginBottom: 10
+    marginBottom: 10,
   } as ViewStyle,
 
   TextContainer: {
@@ -62,6 +62,9 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.black00,
   } as TextStyle,
+  LeftTextRow: {
+    flexDirection: 'row',
+  },
 
   LeftTextStatusContainer: {
     backgroundColor: colors.palette.green22,
@@ -88,8 +91,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CashBalanceValue: {
-    flex: 0.5,
+    // flex: 0.5,
     alignItems: 'flex-end',
+    position:'absolute',
+    top: 30,
+    right: 15
   } as ViewStyle,
 
   BalanceText: {
@@ -100,12 +106,82 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ActivityIndicator: {
-    marginVertical: 20
+    marginVertical: 20,
   } as ViewStyle,
 
   InfoIcon: {
     marginTop: 8,
     width: 14,
     height: 14,
-  } as ViewStyle
+  } as ViewStyle,
+
+  ViewStatusButton: {
+    flexDirection: 'row',
+    marginTop: 10,
+  } as ViewStyle,
+
+  ViewStatusText: {
+    color: colors.palette.blue04,
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  DetailsPopUpContent: {
+    paddingHorizontal: 15,
+    paddingBottom: 2,
+    width: '100%',
+    // flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  DetailsView: { flexDirection: 'row', width: '80%', justifyContent: 'space-between', paddingVertical: 20 },
+  ArrowView: { marginTop: 5 },
+  TopOuterCircle: {
+    height: 12,
+    width: 12,
+    borderColor: colors.palette.blue04,
+    borderWidth: 2,
+    borderRadius: 6,
+    justifyContent: 'center',
+  },
+  TopInnerCircle: {
+    height: 6,
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: colors.palette.blue04,
+    alignSelf: 'center',
+  },
+  DashLine: {
+    width: 1,
+    height: 54.5,
+    borderStyle: 'dashed',
+    borderWidth: 1,
+    // borderRadius: 1,
+    borderColor: colors.palette.greyFC,
+    marginLeft: 5,
+  },
+  BottomOuterCircle: {
+    height: 12,
+    width: 12,
+    borderColor: colors.palette.greyFC,
+    borderWidth: 2,
+    borderRadius: 6,
+    justifyContent: 'center',
+  },
+  BottomInnerCircle: {
+    height: 6,
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: colors.palette.greyFC,
+    alignSelf: 'center',
+  },
+  DetailsTextContainer: { width: '95%', paddingTop: 2, paddingLeft: 5 },
+  DetailsText1: { width: '100%', fontSize: 14, color: colors.palette.blue04, lineHeight: 20, fontFamily: fonts.regular },
+  DetailsText2: { fontSize: 12, color: colors.palette.greyFC },
+  DetailsText3View: { position: 'absolute', bottom: 0, marginBottom: -20 },
+  DetailsText3: { fontSize: 14, color: colors.palette.black },
+  DetailsText4: { fontSize: 12, color: colors.palette.greyFC },
+
 })

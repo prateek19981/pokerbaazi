@@ -11,6 +11,20 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
+  ModalContentsContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  CloseButtonContainer: {
+    marginTop: 12,
+    borderTopWidth: 3,
+    borderColor: colors.palette.gray7A,
+    alignSelf: 'center',
+    opacity: 0.2,
+    width: 40,
+    marginBottom: 30
+  } as ViewStyle,
+
   CourseHeader: {
     flexDirection: 'row',
     alignItems: 'center',

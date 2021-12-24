@@ -32,7 +32,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     postPokerBreakData,
     isSelfExcluded,
     updateSelfExclusionStatus
-  } = rootStore.ResponsibleGamingStore.pokerBreakStore
+  } = rootStore.ResponsibleGamingStore.PokerBreakStore
   const authDetails = rootStore.AuthStore
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 

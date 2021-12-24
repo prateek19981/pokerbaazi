@@ -3,7 +3,7 @@ import { BaseApiHandler, APIResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 
-export class GetDespositLimitData implements BaseApiHandler {
+export class GetDepositLimitData implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch deposit limit data
    */

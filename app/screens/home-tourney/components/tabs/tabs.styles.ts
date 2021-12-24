@@ -1,10 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
     borderRadius: 0,
   } as ViewStyle,
 
@@ -19,13 +19,14 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     marginVertical: 5,
     textAlign: "center",
+    color: colors.tabBarActiveTextColor,
   } as TextStyle,
 
   IndicatorStyle: {
     height: 3,
     width: 52,
     marginTop: 3,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
   } as ViewStyle,
 
   HeaderRight: {

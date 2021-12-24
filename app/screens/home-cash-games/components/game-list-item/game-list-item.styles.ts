@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     borderRadius: 8,
@@ -72,7 +72,8 @@ export const styles = StyleSheet.create({
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
-    overflow: "hidden"
+    backgroundColor: colors.cardViewBackgroundColor,
+    // overflow: "hidden"
   } as ViewStyle,
 
   ContentContainer: {
@@ -111,11 +112,14 @@ export const styles = StyleSheet.create({
     height: 20,
   } as ViewStyle,
 
-  ContentIcon: {
+  ContentIconContainer: {
     position: 'absolute',
+    opacity: 0.9,
     top: 8,
     left: 0,
-    opacity: 0.9,
+  } as ViewStyle,
+
+  ContentIcon: {
     width: 16,
     height: 16,
   } as ImageStyle,
@@ -126,13 +130,13 @@ export const styles = StyleSheet.create({
     lineHeight: 32,
     fontFamily: fonts.medium,
     opacity: 0.9,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.white : colors.palette.black27,
   } as TextStyle,
 
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey9E,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
   } as TextStyle,
 
   ZoomListBackgroundImg: {

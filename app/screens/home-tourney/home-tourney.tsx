@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { GenericErrorLottie, IconHeader, ScreenHeader, TourneyList, Tooltip, HeaderAddCashButton } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { LOBBY_TYPE } from '@constants'
@@ -14,7 +14,7 @@ import { LOBBY_TYPE } from '@constants'
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
 import { HomeTourneyProps } from './home-tourney.props'
-import { styles } from './home-tourney.styles'
+import { makeStyles } from './home-tourney.styles'
 
 const customProps = {
   title: 'Tournaments',
@@ -66,6 +66,8 @@ const dropDownData = [
 export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(props => {
   const navigation = useNavigation()
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const tooltipRef = useRef(null)
   const { isFailed, filteredList, plsList, nlpList, satelliteList } = store.HomeTourneysListStore
 

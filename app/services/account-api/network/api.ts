@@ -7,7 +7,7 @@ import { GetBaaziRewards } from '../api-invokes/get-baazi-rewards'
 import { GetBalances } from '../api-invokes/get-balances'
 import { GetCashierBalances } from '../api-invokes/get-cashier-balances'
 import { GetDashboardData } from '../api-invokes/get-dashboard-data'
-import { GetDespositLimitData } from '../api-invokes/get-deposit-limit-data'
+import { GetDepositLimitData } from '../api-invokes/get-deposit-limit-data'
 import { GetGamingHistorySummary } from '../api-invokes/get-gaming-history-summary'
 import { GetKycStatus } from '../api-invokes/get-kyc-status'
 import { GetLockedAmount } from '../api-invokes/get-locked-amount'
@@ -104,7 +104,7 @@ import { GetPokerSchoolFreeQuizzes } from '../api-invokes/get-poker-school-free-
 import { GetSchoolFeeds } from '../api-invokes/get-school-feeds'
 import { GetFantasyGameUrl } from '../api-invokes/get-fantasy-game-url'
 import { GetPokerSchoolChapterQuiz } from '../api-invokes/get-poker-school-chapter-quiz'
-import { PostUserSigninCreds } from '../api-invokes/post-user-signin-creds'
+import { PostUserSignInCreds } from '../api-invokes/post-user-signin-creds'
 import { PostUserSendOTP } from '../api-invokes/post-user-send-otp'
 import { PostLegacyUserActivateSendOtp } from '../api-invokes/post-legacy-user-activate-send-otp'
 import { PutChangePassword } from '../api-invokes/put-change-password'
@@ -112,7 +112,7 @@ import { PostUpdatePassword } from '../api-invokes/post-update-password'
 import { PutForgetPassword } from '../api-invokes/put-forget-password'
 import { PostLegacyUserActivateInit } from '../api-invokes/post-legacy-user-activate-init'
 import { PostLegacyUserActivateUpdate } from '../api-invokes/post-legacy-user-activate-update'
-import { PostUserSigninOTP } from '../api-invokes/post-user-signin-otp'
+import { PostUserSignInOTP } from '../api-invokes/post-user-signin-otp'
 import { GetPokerSchoolVideoRating } from '../api-invokes/get-poker-school-video-rating'
 import { PostPokerSchoolVideoRating } from '../api-invokes/post-poker-school-video-rating'
 import { PostUserSignupOTP } from '../api-invokes/post-user-signup-otp'
@@ -122,13 +122,14 @@ import { GetFinishedLeaderboard } from '../api-invokes/get-finished-leaderboard'
 import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table'
 import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
+import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 
 /**
  * Manages all requests to the API.
  */
 export class Api {
   /**
-   * Get the users data using axios
+   * Get the users' data
    */
   static async getUser(): Promise<Types.GetUserResult> {
     return new GetUser().invoke()
@@ -142,14 +143,14 @@ export class Api {
   }
 
   /**
-   * Get the users data using axios
+   * Get the users data
    */
   static async getPromoCards(payload: any): Promise<Types.DefaultResult> {
     return new GetPromoCards().invoke(payload)
   }
 
   /**
-   * Create user using axios
+   * Create user
    * @param data
    */
   static async createUser(data: Types.User) {
@@ -157,7 +158,7 @@ export class Api {
   }
 
   /**
-   * Get user balances using axios
+   * Get user balances
    * @param data
    */
   static async getBalances(): Promise<Types.DefaultResult> {
@@ -165,7 +166,7 @@ export class Api {
   }
 
   /**
-   * Get user locked amount balances using axios
+   * Get user locked amount balances
    * @param data
    */
   static async getLockedAmount(payload): Promise<Types.DefaultResult> {
@@ -173,7 +174,7 @@ export class Api {
   }
 
   /**
-   * Get user withdrawable amount balances using axios
+   * Get user withdrawable amount balances
    * @param data
    */
   static async getWithDrawableBalance(): Promise<Types.DefaultResult> {
@@ -181,14 +182,14 @@ export class Api {
   }
 
   /**
-   * Get poker break data using axios
+   * Get poker break data
    */
   static async getPokerBreakData(): Promise<Types.APIResult> {
     return new GetPokerBreakData().invoke()
   }
 
   /**
-   * Get payment gateway data using axios
+   * Get payment gateway data
    */
   static async getPaymentGateway(): Promise<Types.APIResult> {
     return new GetPaymentGateway().invoke()
@@ -219,21 +220,21 @@ export class Api {
   }
 
   /**
-   * Get Table limit data using axios
+   * Get Table limit data
    */
   static async getTableLimitData(): Promise<Types.APIResult> {
     return new GetTableLimitData().invoke()
   }
 
   /**
-   * Get deposit limit data using axios
+   * Get deposit limit data
    */
-  static async getDespositLimitData() {
-    return new GetDespositLimitData().invoke()
+  static async getDepositLimitData() {
+    return new GetDepositLimitData().invoke()
   }
 
   /**
-   * Get Cashier balacnes using axios
+   * Get Cashier balances
    * @param data
    */
   static async getCashierBalances(payload) {
@@ -241,7 +242,7 @@ export class Api {
   }
 
   /**
-   * Get Ticket and offers using axios
+   * Get Ticket and offers
    * @param data
    */
   static async getTicketOffers(payload) {
@@ -249,7 +250,7 @@ export class Api {
   }
 
   /**
-   * Revert wallet transaction using axios
+   * Revert wallet transaction
    * @param data
    */
   static async revertWalletTransaction(payload) {
@@ -264,91 +265,91 @@ export class Api {
   }
 
   /**
-   * Get baazi rewards using axios
+   * Get baazi rewards
    */
   static async getBaaziRewards() {
     return new GetBaaziRewards().invoke()
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewards() {
     return new GetMyRewards().invoke()
   }
 
   /**
-   * Post rewards user claimed using axios
+   * Post rewards user claimed
    */
   static async postRewardClaimDetails(payload) {
     return new PostRewardClaimDetails().invoke(payload)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsStoreProducts(params) {
     return new GetMyRewardsStoreProducts().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsStoreCategories() {
     return new GetMyRewardsStoreCategories().invoke()
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsAddressList() {
     return new GetMyRewardsAddressList().invoke()
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsStoreAddressModalStates(params) {
     return new GetMyRewardsStoreAddressModalStates().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async postMyRewardsAddressAdd(params) {
     return new PostMyRewardsAddressAdd().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async postMyRewardsAddressUpdate(params) {
     return new PostMyRewardsAddressUpdate().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async postMyRewardsAddressDelete(params) {
     return new PostMyRewardsAddressDelete().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardStatusBenefitData() {
     return new GetMyRewardStatusBenefitData().invoke()
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async postActivatePowerUps() {
     return new PostActivatePowerUps().invoke()
   }
 
   /**
-   * Get my rewards exclusive products using axios
+   * Get my rewards exclusive products
    */
 
   static async getMyRewardsExclusiveProducts() {
@@ -356,97 +357,97 @@ export class Api {
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsHistoryTransactions(params) {
     return new GetMyRewardsHistoryTransactions().invoke(params)
   }
 
   /**
-   * Get my rewards using axios
+   * Get my rewards
    */
   static async getMyRewardsHistoryCategories() {
     return new GetMyRewardsHistoryCategories().invoke()
   }
 
   /**
-   * Get poker insurance data using axios
+   * Get poker insurance data
    */
   static async getPokerInsurance() {
     return new GetPokerInsurance().invoke()
   }
 
   /**
-   * Get user details using axios
+   * Get user details
    */
   static async getProfileDetails(params) {
     return new GetProfileDetails().invoke(params)
   }
 
   /**
-   * Get kyc url using axios
+   * Get kyc url
    */
   static async getKycUrl() {
     return new GetKycUrl().invoke()
   }
 
   /**
-   * Post user details using axios
+   * Post user details
    */
   static async postProfileDetails(payload) {
     return new PostProfileDetails().invoke(payload)
   }
 
   /**
-   * Post user account details using axios
+   * Post user account details
    */
   static async postAccountDetails(payload) {
     return new PostAccountDetails().invoke(payload)
   }
 
   /**
-   * Post user account details using axios
+   * Post user account details
    */
   static async postDocDetails(payload) {
     return new PostDocDetails().invoke(payload)
   }
 
   /**
-   * Post user account details using axios
+   * Post user account details
    */
   static async postUploadDetails(payload) {
     return new PostUploadDetails().invoke(payload)
   }
 
   /**
-   * Post user account details using axios
+   * Post user account details
    */
   static async putUploadDocs(payload) {
     return new PutUploadDocs().invoke(payload)
   }
 
   /**
-   * Post user details using axios
+   * Post user details
    */
   static async postKycVerifyEmailOtp(payload) {
     return new PostKycVerifyEmailOtp().invoke(payload)
   }
 
   /**
-   * Get user details using axios
+   * Get user details
    */
   static async getKycStatus() {
     return new GetKycStatus().invoke()
   }
 
-  /* Get wallet transaction data using axios
+  /* Get wallet transaction data
    */
   static async getWalletTransaction(params): Promise<Types.APIResult> {
     return new GetWalletTransaction().invoke(params)
   }
 
   /**
-   * Get Leader board data using axios
+   * Get Leader board data
    */
 
   static async getLeaderboard(params): Promise<Types.APIResult> {
@@ -454,7 +455,7 @@ export class Api {
   }
 
   /**
-   * Get Leader board data using axios
+   * Get Leader board data
    */
 
   static async getLeaderboardUsers(params): Promise<Types.APIResult> {
@@ -462,7 +463,7 @@ export class Api {
   }
 
   /**
-   * Get Referral code data using axios
+   * Get Referral code data
    */
 
   static async getReferralCode(): Promise<Types.APIResult> {
@@ -470,7 +471,7 @@ export class Api {
   }
 
   /**
-   * Get Referral code data using axios
+   * Get Referral code data
    */
 
   static async getReferralTransactions(params): Promise<Types.APIResult> {
@@ -478,7 +479,7 @@ export class Api {
   }
 
   /**
-   * Get Referral code data using axios
+   * Get Referral code data
    */
 
   static async getReferralList(params): Promise<Types.APIResult> {
@@ -486,42 +487,42 @@ export class Api {
   }
 
   /**
-   * Get the all promo code data using axios
+   * Get the all promo code data
    */
   static async getAllPromoCards(): Promise<Types.DefaultResult> {
     return new GetAllPromoCards().invoke()
   }
 
   /**
-   * Get dashboard data using axios
+   * Get dashboard data
    */
   static async getDashboardData() {
     return new GetDashboardData().invoke()
   }
 
   /**
-   * Get gaming history summary data using axios
+   * Get gaming history summary data
    */
   static async getGamingHistorySummary(): Promise<Types.DefaultResult> {
     return new GetGamingHistorySummary().invoke()
   }
 
   /**
-   * Check user exists using axios
+   * Check user exists
    */
   static async checkUserExists(queryString): Promise<Types.UserExistsResponse> {
     return new UserExists().invoke(queryString)
   }
 
   /**
-   * Check user log in using axios
+   * Check user log in
    */
   static async userLoggedIn(payload: Types.UserLoginRequest): Promise<Types.UserLoginResponse> {
     return new UserLogIn().invoke(payload)
   }
 
   /**
-   * Check user register in using axios
+   * Check user register in
    */
   static async userRegister(
     payload: Types.UserRegisterRequest,
@@ -530,7 +531,7 @@ export class Api {
   }
 
   /**
-   * Check verify otp in using axios
+   * Check verify otp in
    */
   static async verifyOtp(otp: string): Promise<Types.DefaultResult> {
     return new VerifyOtp().invoke(otp)
@@ -593,14 +594,14 @@ export class Api {
   }
 
   /**
-   * Get status of Two Step Verification Status of the user
+   * Get status of Two-Step Verification Status of the user
    */
   static async getTwoStepVerificationStatus(): Promise<Types.TwoStepVerificationStatusResponse> {
     return new GetTwoStepVerificationStatus().invoke()
   }
 
   /**
-   * Update Two Step Verification Status of the user
+   * Update Two-Step Verification Status of the user
    */
   static async updateTwoStepVerificationStatus(
     payload: Types.TwoStepVerificationStatusRequest,
@@ -655,6 +656,13 @@ export class Api {
    */
   static async withdrawAmount(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new WithdrawAmount().invoke(payload)
+  }
+
+  /**
+   * to request withdraw limits
+   */
+  static async withdrawLimits(): Promise<Types.APIResult> {
+    return new GetWithdrawLimits().invoke()
   }
 
   /**
@@ -840,7 +848,7 @@ export class Api {
   }
 
   /**
-   * Post user details using axios
+   * Post user details
    */
   static async postUserSchoolProgress(payload) {
     return new PostUserSchoolProgress().invoke(payload)
@@ -898,8 +906,8 @@ export class Api {
   /**
    * Post User sign-in creds
    */
-  static async postUserSigninCreds(payload) {
-    return new PostUserSigninCreds().invoke(payload)
+  static async postUserSignInCreds(payload) {
+    return new PostUserSignInCreds().invoke(payload)
   }
 
   /**
@@ -952,10 +960,10 @@ export class Api {
   }
 
   /**
-    * Post User signin otp
+    * Post User sign-in otp
    */
-  static async postUserSigninOTP(payload) {
-    return new PostUserSigninOTP().invoke(payload)
+  static async postUserSignInOTP(payload) {
+    return new PostUserSignInOTP().invoke(payload)
   }
 
   /**

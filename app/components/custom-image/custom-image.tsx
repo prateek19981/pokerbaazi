@@ -1,32 +1,49 @@
-import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated } from 'react-native'
+import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { Animated, View } from 'react-native'
 import FastImage from 'react-native-fast-image'
 
-export interface CustomImageRef {
-  setNativeProps?: (nativeProps: object) => void
-}
+import { images } from '@utils'
 
-export const CustomImage = forwardRef(({ source, style, ...rest }: any, ref: ForwardedRef<CustomImageRef>) => {
-  // To prevent crash on android if source is an invalid url
-  const normalisedSource = () => {
-    const normalisedSource =
-      // Checking valid url and for local asset
-      source && typeof source.uri === "string" && ((source.uri.includes('/') && !source.uri.split("http")[1]) || !(source.uri.split("app_")[0] === ''))
-        ? null
-        : source
-    return source && source.uri
-      ? normalisedSource
-      : source
-  }
+import { CustomImageProps, CustomImageRef } from './custom-image.props'
+import { styles } from './custom-image.styles'
+
+export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomImageRef>) => {
+  const {
+    source,
+    style,
+    containerStyle,
+    placeholder = images['image_placeholder'],
+    onLoad,
+    ...rest
+  } = props
+
   const imageRef = useRef(null)
+  const [loaded, setLoaded] = useState(false)
 
   const setNativeProps = (nativeProps: any) => {
     imageRef.current.setNativeProps(nativeProps)
   }
 
-  useImperativeHandle(ref, () => ({ setNativeProps }))
+  const onImageLoad = (e) => {
+    onLoad && onLoad(e)
+    setLoaded(true)
+  }
 
-  return <FastImage ref={imageRef} source={source} style={style} {...rest}/>
+  useImperativeHandle(ref, () => ({ setNativeProps }))
+  if (source?.isLocal) {
+    return (
+      <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onLoad}/>
+    )
+  } else {
+    return (
+      <View style={[style, styles.Container, containerStyle]}>
+        <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
+        {
+          !loaded && <FastImage source={placeholder} style={[style, styles.Placeholder]} {...rest}/>
+        }
+      </View>
+    )
+  }
 
 })
 

@@ -1,13 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
-import { Device } from '@utils'
 
-const viewportWidth = Device.screenWidth
-const viewportHeight = Device.screenHeight
-
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
     paddingHorizontal: 16,
     paddingTop: 16,
     width: '100%',
@@ -26,7 +21,7 @@ export const styles = StyleSheet.create({
   OverlayFilterButtonContainer: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey9E,
+    borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
@@ -35,7 +30,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NumberOfFiltersContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.numberOfFiltersBackgroundColor,
     width: 12,
     height: 12,
     borderRadius: 100,
@@ -44,7 +39,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NumberOfFiltersText: {
-    color: colors.palette.white,
+    color: colors.numberOfFiltersTextColor,
     lineHeight: 14,
     fontSize: 8,
     alignSelf: 'center',
@@ -66,11 +61,11 @@ export const styles = StyleSheet.create({
   ButtonBackground: {
     borderRadius: 6,
     overflow: 'hidden',
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.filtersButtonBackgroundColor,
   } as ViewStyle,
 
   TableButtonTitle: {
-    color: colors.palette.grey9E,
+    color: colors.filterInactiveTextColor,
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
@@ -87,7 +82,7 @@ export const styles = StyleSheet.create({
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey9E,
+    borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,

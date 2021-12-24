@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
@@ -7,7 +7,7 @@ const TAB_WIDTH = width / 4
 const TAB_INDICATOR_WIDTH = 80
 const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LabelStyle: {
     fontSize: 12,
     lineHeight: 17,
@@ -17,13 +17,13 @@ export const styles = StyleSheet.create({
     textTransform: 'capitalize',
     width: width / 4,
     textAlign: 'center',
-    color: colors.palette.grey9E
+    color: colors.tabBarInactiveTextColor
   } as TextStyle,
 
   TabBarStyle: {
     elevation: 4.5,
     height: 43,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
     borderRadius: 0,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     height: 2,
     width: TAB_INDICATOR_WIDTH,
     marginTop: 3,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
     marginHorizontal: TAB_INDICATOR_MARGIN,
   } as ViewStyle,
 
@@ -49,16 +49,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActiveLabelStyle: {
-    color: colors.palette.blue04
+    color: colors.tabBarActiveTextColor
   } as TextStyle,
 
   ActiveTabContainerStyle: {
     borderBottomWidth: 2,
-    borderColor: colors.palette.blue04
+    borderColor: colors.tabBarActiveIndicatorColor,
   } as ViewStyle,
 
   TabContainerStyle: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.tabBarBackgroundColor,
   } as ViewStyle,
 
 })

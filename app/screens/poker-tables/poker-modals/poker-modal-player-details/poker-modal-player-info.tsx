@@ -399,7 +399,7 @@ export const PlayerInfo = memo(
       )
     }).current
 
-    const ThrowingObjects = useRef(() => {
+    const ThrowingObjects = () => {
       return (
         <>
           <FlatList
@@ -411,7 +411,7 @@ export const PlayerInfo = memo(
           />
         </>
       )
-    }).current
+    }
 
     const OpponentDetails = useRef(() => (
         <View style={styles.NotesContainer}>

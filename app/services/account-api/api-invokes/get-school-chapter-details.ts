@@ -33,7 +33,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
       quizzes: []
     }
 
-    if (typeof response !== 'string') {
+    if (response.data[0]) {
       const {
         chapterId,
         name,
@@ -61,7 +61,7 @@ export class GetSchoolChapterDetails implements BaseApiHandler {
         order,
         videoAndQuiz: transformedVideoAndQuiz
       }
-      transformedVideoAndQuiz.filter(item => item?.questionCount !== 0).forEach(videoQuiz => {
+      transformedVideoAndQuiz.forEach(videoQuiz => {
         if (videoQuiz.type === SchoolItemType.VIDEO) {
           responseObj.videos.push(videoQuiz)
         } else {

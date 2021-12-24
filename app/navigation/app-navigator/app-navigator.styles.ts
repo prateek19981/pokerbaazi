@@ -51,7 +51,7 @@ export const tabBarOptions: BottomTabNavigationOptions = {
   tabBarAllowFontScaling: false,
   tabBarShowLabel: false,
   tabBarAdaptive: false,
-  tabBarStyle: { justifyContent: 'flex-start' },
+  tabBarStyle: { justifyContent: 'flex-start', position: 'absolute' },
   lazy: true,
   headerShown: false,
   tabBarItemStyle: { height: 45 }
@@ -75,4 +75,11 @@ export const rewardIcon: ViewStyle = {
   backgroundColor: '#ffffff50',
   top: -6,
   borderRadius: 5
+}
+
+export const tabBarTintColors = {
+  activeColor: colors.palette.blue04,
+  inactiveColor: colors.palette.gray,
+  activeColorDark: colors.palette.white,
+  inactiveColorDark: colors.palette.gray
 }

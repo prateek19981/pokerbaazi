@@ -18,10 +18,13 @@ import EarnMoreModal from '../components/earn-more-modal/earn-more-modal'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 import { onShare } from '../components/share/share'
 
-import { styles } from './refer-&-earn.styles'
+import { makeStyles } from './refer-&-earn.styles'
+import { useTheme } from '@theme'
 
 const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const [isLoading, setIsLoading] = useState(true)
   const [pageRefresh, setPageRefresh] = useState(false)
   const modalEarnMoreRef = useRef(null)

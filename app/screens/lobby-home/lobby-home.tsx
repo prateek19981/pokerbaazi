@@ -16,12 +16,13 @@ import {
 } from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, initBranch, Storage, trackScreenView } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
-import { mainCarouselStyle, styles, tinyCarouselStyle } from './lobby-home.styles'
+import { mainCarouselStyle, makeStyles, tinyCarouselStyle } from './lobby-home.styles'
+import { Sentry } from '@services'
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -52,6 +53,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { mainBanners } = store.AppStaticConfigStore
 
@@ -102,9 +106,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       if (Device.isAndroid) {
         NativeModules.CTNotification.readOnceAsync(data => {
-          if (data) {
-            const item = JSON.parse(data.data)
-            deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+          if (data?.data) {
+            try {
+              const item = JSON.parse(data.data)
+              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+            } catch (err) {
+              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+            }
           }
         })
       }
@@ -230,7 +238,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   return (
     <View style={styles.Container}>
       <CustomSvg.Svg height="160" width="100%" style={styles.BackgroundImage}>
-        <CustomSvg.Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.palette.blue04} />
+        <CustomSvg.Ellipse cx="50%" cy="70" rx="70%" ry="110" fill={colors.headerColor} />
       </CustomSvg.Svg>
       <ScreenHeader
         rightComponent={getRightComponent()}
@@ -244,8 +252,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             height: tinyCarouselStyle.height,
             marginTop: tinyCarouselStyle.marginTop,
             width: tinyCarouselStyle.width,
-            backgroundColor: colors.palette.white,
-            shadowColor: colors.palette.shadowColor,
+            backgroundColor: colors.cardViewBackgroundColor,
+            shadowColor: colors.shadowColor,
           },
         ]}
       >

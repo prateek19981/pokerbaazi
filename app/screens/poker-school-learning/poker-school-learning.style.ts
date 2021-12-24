@@ -8,10 +8,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    zIndex: 2,
     backgroundColor: colors.palette.white,
     borderBottomColor: colors.palette.grey4E4,
     borderBottomWidth: 1,
+    zIndex: 2,
   } as ViewStyle,
 
   Filter: {

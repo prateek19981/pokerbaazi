@@ -26,8 +26,8 @@ export class GetSchoolCourses implements BaseApiHandler {
     const responseObj: any = {
       courses: []
     }
-    if (typeof response !== 'string') {
-      responseObj.courses = response.data.filter(item => item.videoCount !== 0)
+    if (response.data?.length) {
+      responseObj.courses = response.data
     }
     return responseObj
   }

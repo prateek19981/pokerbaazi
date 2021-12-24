@@ -5,13 +5,13 @@ import { observer } from 'mobx-react-lite'
 
 import { LottieView, Header, CustomTouchableOpacity } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 
 import { ListItem } from '../list-item/list-item'
 import InviteFriend from '../../assets/invite-friend.json'
-import { styles } from './share-table.style'
+import { makeStyles } from './share-table.style'
 
 export interface SharePrivateTableProps {
   navigation: any
@@ -28,6 +28,8 @@ const customProps = {
 }
 
 export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePrivateTableProps> = observer(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const inviteCodeRef = useRef(null)
   const { params = {} } = props?.route

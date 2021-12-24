@@ -244,10 +244,9 @@ export interface DrawerMyInfoProps {
 }
 
 export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
-  const store = useStores()
-  const authDetails = store.AuthStore
-
   const navigation = useNavigation()
+  const store = useStores()
+
   const [isResendButtonActive, setResendButtonActive] = useState(true)
   const [resetTimer, setTimer] = useState(false)
   const [newMobile, setNewMobile] = useState('')
@@ -258,18 +257,10 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
 
-  const {
-    personalInformation,
-    addressProof,
-    panCard,
-    account,
-    getProfileDetails,
-    updateProfileDetails,
-    getKycRemainingSteps,
-    kycRemainingSteps,
-  } = store.UserStore
-  const { getPasswordStatus, resetData: changePasswordData, passwordStatus } = store.ChangePasswordStore
-  const { isOTPDialogOpen, toggleOTPDialog, requestOtp, sendingOTP, otpError, showEmailOTPOption } = store.OtpStore
+  const { avatarImage } = store.AuthStore
+  const { personalInformation, addressProof, panCard, account, kycRemainingSteps } = store.UserStore
+  const { passwordStatus } = store.ChangePasswordStore
+  const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
   const onBackButtonPress = () => {
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
@@ -277,7 +268,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   useEffect(() => {
     return () => {
-      toggleOTPDialog(screenId, false)
+      store.OtpStore.toggleOTPDialog(screenId, false)
     }
   }, [])
 
@@ -285,21 +276,21 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoadingProfileDetails(true)
-        await getPasswordStatus(screenId)
-        await getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await getKycRemainingSteps(screenId)
+        await store.ChangePasswordStore.getPasswordStatus()
+        await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
+        await store.UserStore.getKycRemainingSteps(screenId)
         setIsLoadingProfileDetails(false)
       })()
     })
     return () => {
       task.cancel()
-      changePasswordData()
+      store.ChangePasswordStore.resetData()
     }
   }, [])
 
   const updateGender = async (value) => {
     setIsUpdatingProfileDetails(true)
-    await updateProfileDetails(screenId, { gender: value })
+    await store.UserStore.updateProfileDetails(screenId, { gender: value })
     setIsUpdatingProfileDetails(false)
   }
 
@@ -316,7 +307,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           {passwordStatus ? <View style={styles.AccountSecurityView}>
             <TouchableOpacity style={styles.RowCenter}
-              onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus: passwordStatus })}>
+              onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}>
               <CardLockIcon height={18} width={18} />
               <Text style={styles.AccountSecurityText}>ACCOUNT SECURITY</Text>
               {arrow}
@@ -326,7 +317,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
             <View style={styles.AvatarWrapper}>
               <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
-                <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
+                <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
                 <EditAvatarIcon style={styles.AvatarIcon} />
               </TouchableOpacity>
               <Field label={'Name'}
@@ -349,9 +340,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     setNewMobile(text)
                     setResendButtonActive(false)
                     const payload = { 'send_to': 'both', 'mobile': text, 'send_for': 'mobile-update' }
-                    requestOtp(screenId, payload)
+                    store.OtpStore.requestOtp(screenId, payload)
                     setTimer(true)
-                    isUpdatingPhoneNumber && toggleOTPDialog(screenId, true)
+                    isUpdatingPhoneNumber && store.OtpStore.toggleOTPDialog(screenId, true)
                     // setIsUpdatingPhoneNumber(false)
                   } else {
                     setErrorMsg(translate('accountApi.mobileErrorMsg'))
@@ -368,7 +359,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             />
             {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
             {isOTPDialogOpen[screenId] &&
-            <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={showEmailOTPOption}
+            <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={store.OtpStore.showEmailOTPOption}
               showResendButton={() => {
                 setResendButtonActive(true)
                 setTimer(false)
@@ -382,7 +373,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   'email_otp': emailOtp,
                 })
                 if (resp !== null) {
-                  toggleOTPDialog(screenId, false)
+                  store.OtpStore.toggleOTPDialog(screenId, false)
                   setIsUpdatingPhoneNumber(false)
                 }
                 // setIsDialogOpen(false)

@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
 
   SectionHeader: {
     flexDirection: 'row',
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StaticText: {
-    color: colors.palette.black27,
+    color: colors.cardViewSectionHeaderLabelColor,
     fontSize: 16,
     fontFamily: fonts.regular,
     lineHeight: 19,
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BalanceText: {
-    color: colors.palette.black27,
+    color: colors.cardViewSectionHeaderValueColor,
     fontSize: 18,
     lineHeight: 22,
     fontFamily: fonts.medium,

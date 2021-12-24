@@ -1,11 +1,11 @@
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ErrorDetail: {
     fontSize: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.grey61,
+    color: colors.genericErrorComponentInfoColor,
     textAlign: 'center',
     paddingHorizontal: 20,
     marginTop: 6,
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   ErrorTitle: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.grey61,
+    color: colors.genericErrorComponentTitleColor,
     paddingHorizontal: 20,
     lineHeight: 20,
     marginTop: 6,
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
   ErrorInfo: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey70,
+    color: colors.genericErrorComponentInfoColor,
     textAlign: 'center',
     paddingHorizontal: 20,
     marginTop: 6,

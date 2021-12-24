@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemLeftHeaderContainer: {
     height: 55,
@@ -27,13 +27,13 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
     height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
@@ -43,6 +43,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 18,
     lineHeight: 25,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   LeaderboardDescription: {
@@ -50,7 +51,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.grey5D,
+    color: isDark ? colors.palette.greyE6 : colors.palette.grey5D,
   } as TextStyle,
 
   LeaderboardValuesContainer: {
@@ -70,7 +71,8 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserHistoryView: {
@@ -89,7 +91,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'left',
     lineHeight: 20,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserRank: {
@@ -107,7 +110,8 @@ export const styles = StyleSheet.create({
   UserGameCareerContainer: {
     paddingHorizontal: 4,
     paddingVertical: 3,
-    marginTop: 15
+    marginTop: 15,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   InfoDataRowWrapper: {
@@ -122,12 +126,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeftBorder: {
-    borderLeftColor: colors.palette.greyEDE,
+    borderLeftColor: isDark ? colors.palette.grey1D : colors.palette.greyEDE,
     borderLeftWidth: 1
   } as ViewStyle,
 
   TopBorder: {
-    borderTopColor: colors.palette.greyEDE,
+    borderTopColor: isDark ? colors.palette.grey1D : colors.palette.greyEDE,
     borderTopWidth: 1
   } as ViewStyle,
 
@@ -162,12 +166,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   UserInfoCard: {
-    marginTop: 20
+    marginTop: 20,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   MainContainer: {
     flex: 1,
-    paddingHorizontal: 20
+    paddingHorizontal: 20,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   UserOtherInfoMain: {
@@ -186,7 +192,8 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'left',
-    lineHeight: 20
+    lineHeight: 20,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserPhone: {
@@ -194,7 +201,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'left',
     lineHeight: 17,
-    color: colors.palette.grey64,
+    color: isDark ? colors.palette.greyE6 : colors.palette.grey64,
   } as TextStyle,
 
   Avatar: {
@@ -215,7 +222,8 @@ export const styles = StyleSheet.create({
 
   RecentActivityCardContainer: {
     marginVertical: 7,
-    shadowColor: colors.palette.grey19,
+    shadowColor: colors.shadowColor,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   RecentActivityCardTop: {
@@ -224,13 +232,13 @@ export const styles = StyleSheet.create({
     padding: 7,
     borderTopStartRadius: 6,
     borderTopEndRadius: 6,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   RecentActivityCardBottom: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    backgroundColor: colors.palette.grey3E3,
+    backgroundColor: isDark ? colors.palette.grey1D : colors.palette.grey3E3,
     padding: 7,
     borderBottomStartRadius: 6,
     borderBottomEndRadius: 6,
@@ -243,21 +251,27 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RecentActivityText: {
-    color: colors.palette.blackFF,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 12,
     lineHeight: 17
   } as TextStyle,
 
-  TorneyImage: {
+  TorneyImageContainer: {
     marginRight: 10,
     marginLeft: 3,
+  } as ViewStyle,
+
+  TorneyImage: {
     height: 20,
     width: 20,
   } as ImageStyle,
 
-  PrizeImage: {
+  PrizeImageContainer: {
     marginRight: 3,
     marginLeft: 12,
+  } as ViewStyle,
+
+  PrizeImage: {
     height: 16,
     width: 16,
   } as ImageStyle,
@@ -265,7 +279,8 @@ export const styles = StyleSheet.create({
   RankText: {
     fontSize: 14,
     textAlign: 'center',
-    lineHeight: 20
+    lineHeight: 20,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ScrollStyle: {
@@ -275,6 +290,7 @@ export const styles = StyleSheet.create({
   NoActivity: {
     justifyContent: 'center',
     alignItems: 'center',
+    color: colors.inverseBlackWhiteColor,
   } as ViewStyle,
 
   CenteredRow: {

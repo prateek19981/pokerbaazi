@@ -1,5 +1,5 @@
 import React, { useRef, useCallback, useEffect } from 'react'
-import { Text, StatusBar, View, Animated } from 'react-native'
+import { Text, StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
@@ -16,6 +16,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
+import { BlurView } from "@react-native-community/blur"
 
 import {
   AppDebug,
@@ -73,6 +74,7 @@ import {
   LeaderboardUserModal,
   LobbyWinnersModal,
   LobbyHome,
+  LobbyHomeNew,
   LobbyDrawer,
   LobbyRewards,
   LobbyWinners,
@@ -122,14 +124,17 @@ import {
   PokerSchoolScores,
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
-  PokerSchoolPracticeGames,
   PokerSchoolLearning,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
+import { useTheme } from '@theme'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
+
+const lightBlurType = Device.isIOS ? "xlight" : "light"
+const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -143,59 +148,11 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
-  const shineAnim1 = useRef(new Animated.Value(-16))
-
-  // const handleAnimation = (animation, value = 25, timing = 400): Animated.CompositeAnimation => {
-  //   return Animated.timing(animation.current, {
-  //     duration: timing,
-  //     toValue: value,
-  //     useNativeDriver: true,
-  //     easing: Easing.ease,
-  //   })
-  // }
-
-  // const animationSequence = () => {
-  //   return [
-  //     handleAnimation(shineAnim1),
-  //     handleAnimation(shineAnim1, -16, 0),
-  //     handleAnimation(shineAnim1),
-  //     handleAnimation(shineAnim1, -16, 0),
-  //   ]
-  // }
-  //
-  // const startShineAnim = () => {
-  //   Animated.loop(
-  //     Animated.sequence([
-  //       Animated.delay(1000),
-  //       ...animationSequence(),
-  //
-  //       Animated.delay(2000),
-  //       ...animationSequence(),
-  //
-  //       Animated.delay(2000),
-  //       ...animationSequence(),
-  //
-  //       Animated.delay(2000),
-  //     ]),
-  //   ).start()
-  // }
-  //
-  // useEffect(() => {
-  //   startShineAnim()
-  // }, [])
-
-  const getRewardsIcon = (focused) => {
+  const { isDark } = useTheme()
+  const getRewardsIcon = () => {
     return (
       <>
         <CustomImage source={images['image_reward_icon']} width={22} height={22} />
-        {!focused ? (
-          <>
-            <View style={styles.iconBrightness}/>
-            <Animated.View
-              style={[styles.rewardIcon, { transform: [{ translateX: shineAnim1.current }, { rotate: '-45deg' }] }]}
-            />
-          </>
-        ) : null}
       </>
     )
   }
@@ -203,21 +160,25 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
-        ? styles.tabBarOptions.tabBarActiveTintColor
-        : styles.tabBarOptions.tabBarInactiveTintColor
+        ? (
+            isDark ? styles.tabBarTintColors.activeColorDark : styles.tabBarTintColors.activeColor
+          )
+        : (
+            isDark ? styles.tabBarTintColors.inactiveColorDark : styles.tabBarTintColors.inactiveColor
+          )
     })
 
     const getTabIcon = focused => {
       switch (icon) {
         case 'footer-rewards':
           return <View>{focused ? <FooterRewardsActive width={20} height={20} />
-            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
+            : <IconFooter icon={icon} active={focused} isDarkTheme={isDark} />}<RewardsBadge width={16}
             height={8}
             style={styles.rewardsTab} /></View>
         case 'footer-refer':
-          return <View>{getRewardsIcon(focused)}</View>
+          return <View>{getRewardsIcon()}</View>
         default:
-          return <IconFooter icon={icon} active={focused} />
+          return <IconFooter icon={icon} active={focused} isDarkTheme={isDark} />
       }
     }
 
@@ -225,12 +186,16 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
+      // tabBarBackground: () => (
+      //   <BlurView blurType={isDark ? darkBlurType : lightBlurType} blurAmount={100} style={{ height: 100 }}/>
+      // ),
     }
-  }, [])
+  }, [isDark])
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbyTabs.Screen name='Home' component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyTabs.Screen name='Old Home' component={LobbyHome} options={getTabOptions('footer-home', ' Old Home')} />
       { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
       ) : (
@@ -266,6 +231,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     }
 
     return {
+      tabBarStyle: { position: 'relative' },
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
@@ -276,7 +242,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
+       {/* <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} /> */}
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
       {/* <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} /> */}
     </LobbySchoolTabs.Navigator>

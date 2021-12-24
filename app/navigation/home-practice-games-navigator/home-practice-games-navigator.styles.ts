@@ -1,8 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InitialLayout: {
     width: Device.screenWidth,
     height: 100,
@@ -15,7 +14,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TabBarStyle: {
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
   IndicatorStyle: {
     height: 3,
     width: 110,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
     marginHorizontal: (Device.screenWidth / 4 - 15) / 2,
   },
 

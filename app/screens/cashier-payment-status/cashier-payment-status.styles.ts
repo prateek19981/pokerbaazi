@@ -244,10 +244,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  CashIconContainer: {
+    marginTop: 2,
+  } as ViewStyle,
+
   CashIcon: {
     height: 20,
     width: 20,
-    marginTop: 2,
   } as ImageStyle,
 
   InnerContainer: {

@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AlignSelf: {
     alignSelf: 'flex-end',
   },
@@ -15,19 +15,19 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     margin: 0,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.screenBackgroundColorLow,
     zIndex: 3,
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
     height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   ContentContainer: {
     height: '100%',
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
   } as ViewStyle,
 
   ModalWrapper: {
@@ -170,7 +170,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     marginLeft: 4,
-    color: colors.palette.black27,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black27,
   } as TextStyle,
 
   ContentText: {
@@ -218,36 +218,36 @@ export const styles = StyleSheet.create({
   ButtonBackground: {
     borderRadius: 7,
     overflow: 'hidden',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.filtersButtonBackgroundColor,
   } as ViewStyle,
 
   ButtonBackgroundChecked: {
-    backgroundColor: colors.palette.blue4A,
+    backgroundColor: colors.filterActiveBorderColor,
   } as ViewStyle,
 
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
-    borderColor: colors.palette.grey9E,
+    borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
   } as ViewStyle,
 
   ButtonBorderChecked: {
-    borderColor: colors.palette.blue04,
+    borderColor: colors.filterActiveBorderColor,
   } as ViewStyle,
 
   TableButtonTitle: {
     fontFamily: fonts.light,
-    color: colors.palette.grey9E,
+    color: colors.filterInactiveTextColor,
     lineHeight: 22,
     fontSize: 12,
     marginVertical: 2,
   } as TextStyle,
 
   ButtonTitleChecked: {
-    color: colors.palette.blue04,
+    color: colors.filterActiveTextColor,
   } as TextStyle,
 
   IconContainer: {
@@ -277,6 +277,7 @@ export const styles = StyleSheet.create({
     // borderTopWidth: 0.5,
     marginHorizontal: 8,
     marginVertical: 4,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   CardContainer: {
@@ -309,7 +310,7 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     marginBottom: 4,
     fontFamily: fonts.regular,
-    color: colors.palette.black27,
+    color: colors.cardViewSectionHeaderValueColor,
   } as TextStyle,
 
   RITText: {
@@ -368,7 +369,7 @@ export const styles = StyleSheet.create({
 
   ListContainer: {
     paddingTop: 5,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
   } as ViewStyle,
 })

@@ -2,15 +2,15 @@ import React, { FunctionComponent, memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { convertNumberToCommasKLC, getDate, getTime, images, CustomSvg } from '@utils'
-import { colors } from '@theme'
 import { translate } from '@translate'
 import { TourneyListPresets, TOURNEY_LIST_STATUS } from '@constants'
 
 import { CustomImage } from '../custom-image'
 import { CardView } from '../card-view/card-view'
 
-import { styles } from './tourney-list-item.styles'
+import { makeStyles } from './tourney-list-item.styles'
 import { TourneyListItemProps } from './tourney-list-item.props'
+import { useTheme } from '@theme'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -45,6 +45,9 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     isMultiDay
   } = tourney
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const date = getDate(startTime)
   const time = getTime(startTime)
 
@@ -55,7 +58,9 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   return (
     <CardView style={styles.Container} isTouchable={true} onPress={() => onPress(tourney)} shadowRatio={0}>
       <View style={styles.SubContainer}>
-        <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
+        <View style={styles.RibbonIconContainer}>
+          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.RibbonIcon}/>
+        </View>
         <View style={styles.DetailsContainer}>
           <View style={styles.MainContent}>
             <View style={styles.TournamentName}>
@@ -87,8 +92,8 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
             <CustomSvg.Svg style={styles.TimeGradient} height="20" width="45">
               <CustomSvg.Defs>
                 <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-                  <CustomSvg.Stop offset="0" stopColor={colors.palette.grey8B} stopOpacity="0.3"/>
-                  <CustomSvg.Stop offset="1" stopColor={colors.palette.greyE5} stopOpacity="0.7"/>
+                  <CustomSvg.Stop offset="0" stopColor={isDark ? colors.palette.black00 : colors.palette.grey8B} stopOpacity="0.3"/>
+                  <CustomSvg.Stop offset="1" stopColor={isDark ? colors.palette.black00 : colors.palette.greyE5} stopOpacity="0.7"/>
                 </CustomSvg.LinearGradient>
                 <Text style={styles.TimeText}>{time}</Text>
               </CustomSvg.Defs>

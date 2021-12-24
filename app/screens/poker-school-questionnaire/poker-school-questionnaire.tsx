@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
@@ -8,7 +8,7 @@ import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Pok
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { Device, images, ScrollView } from '@utils'
+import { Device, images, randomNumberGenerator, ScrollView } from '@utils'
 
 import { styles } from './poker-school-questionnaire.styles'
 import { SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
@@ -35,6 +35,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const goBackRoute = props.route.params?.goBackRoute
   const [isLoading, setIsLoading] = useState(true)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
   const { quizType } = store.PokerSchoolStore.Courses
@@ -110,7 +111,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolApi.noQuestionnaireAvailable`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
       actionText={translate(`pokerSchoolStatic.tryAgain`)}

@@ -1,19 +1,17 @@
-import { NativeModules } from 'react-native'
 import analytics from '@react-native-firebase/analytics'
 
 import { config } from '@config'
 
 import { Sentry } from '../services/sentry'
-import { Hansel } from '../services/hansel-io'
 import { CleverTap } from '../services/clevertap'
 
 import { deeplinkNavigate } from './deeplink-navigate'
-import { Device } from './device'
 import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 import { Shield } from '../services/shield-io'
+import { Device } from './device'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
@@ -97,10 +95,6 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
   }
 }
 
-const trackEventHanselRegistration = async (userId, username, method, deviceParams) => {
-  Hansel.trackEvent(TRACK_EVENTS.USER_REGISTER, { userId, username, method, deviceParams })
-}
-
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
     RNBranch.default.setIdentity(userId.toString())
@@ -166,10 +160,6 @@ const trackEventFirebaseLogin = async (userId, username, method, user, devicePar
   }
 }
 
-const trackEventHanselLogin = async (userId, username, method, user, deviceParams) => {
-  Hansel.trackEvent(TRACK_EVENTS.USER_LOGIN, { userId, username, method, deviceParams })
-}
-
 const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
     Identity: userId,
@@ -229,7 +219,6 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
-  await trackEventHanselRegistration(userId, username, method, deviceParams)
   await trackEventCleverTapRegistration(userId, username, user, signUpCode)
   await trackCustomEventFB('trackingEventNames.registration', username, userId)
 }
@@ -239,7 +228,6 @@ export const trackEventLogin = async (userId, username, user, method) => {
   await trackEventBranchLogin(userId, username, method, user, deviceParams)
   await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
   await trackEventShieldLogin(userId, username, method, user, deviceParams)
-  await trackEventHanselLogin(userId, username, method, user, deviceParams)
   await trackEventCleverTapOnBoard(userId, username, user)
 }
 
@@ -324,9 +312,6 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       username: username,
       ...eventData,
     }
-    // console.log("userId", authDetails.userId.toString())
-    // console.log("eventName", eventName.toString())
-    // console.log('data', JSON.stringify(data, 0, 2))
     await analytics().setUserId(authDetails.userId.toString())
     await analytics().logEvent(eventName.toString(), data)
   } catch (e) {
@@ -343,25 +328,10 @@ const trackScreenViewFirebase = (screenView: string) => {
   }).then(() => {})
 }
 
-const trackScreenViewHansel = (screenView: string) => {
-  NativeModules.HanselRn.onUnsetScreen()
-  NativeModules.HanselRn.onSetScreen(screenView)
-  Hansel.trackEvent(TRACK_EVENTS.PAGE_LOAD, { pageName: screenView })
-}
-
-export const trackCustomEventHansel = (eventName: string, eventData: any) => {
-  Hansel.trackEvent(eventName, eventData)
-}
-
-export const updateUserProfileHansel = (profilePayload: any) => {
-  Hansel.updateUserProfile(profilePayload)
-}
-
 export const trackCustomEvent = (authDetails: any, eventName: string, eventData: any) => {
   trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
 }
 
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
-  trackScreenViewHansel(screenView)
 }

@@ -4,11 +4,9 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, ScrollView } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-
-import { cooldownDaysCalculator } from '../../../../services/account-api/utils'
 import { DIALOG_STATE } from '@constants'
 
 import { styles } from './deposit-limit.styles'
@@ -26,9 +24,9 @@ const KEYS = {
 }
 
 const ERROR = {
-  DAY_LOWER_THAN_PER_TRANSACTION: 'dayLowerthanPerTransaction',
-  WEEK_LOWER_THAN_PER_DAY: 'weekLowerthanPerDay',
-  MONTH_LOWER_THAN_WEEK: 'monthLowerthanWeek',
+  DAY_LOWER_THAN_PER_TRANSACTION: 'dayLowerThanPerTransaction',
+  WEEK_LOWER_THAN_PER_DAY: 'weekLowerThanPerDay',
+  MONTH_LOWER_THAN_WEEK: 'monthLowerThanWeek',
   LIMIT_PER_TRANSACTION: 'limitPerTransaction'
 }
 
@@ -51,15 +49,15 @@ const fieldErrors = {
       increaseMode: 'Can\'t decrease limit under increase mode',
       decreaseMode: ''
     },
-    dayLowerthanPerTransaction: {
+    dayLowerThanPerTransaction: {
       increaseMode: 'Can\'t decrease limit under increase mode',
       decreaseMode: 'Per day transaction cannot be less than per transaction amount'
     },
-    weekLowerthanPerDay: {
+    weekLowerThanPerDay: {
       increaseMode: 'Can\'t decrease limit under increase mode',
       decreaseMode: 'Per week transaction cannot be less than per day transaction amount'
     },
-    monthLowerthanWeek: {
+    monthLowerThanWeek: {
       increaseMode: 'Can\'t decrease limit under increase mode',
       decreaseMode: 'Per month transaction cannot be less than per week transaction amount'
     }
@@ -69,26 +67,86 @@ const fieldErrors = {
       increaseMode: '',
       decreaseMode: ''
     },
-    dayLowerthanPerTransaction: {
+    dayLowerThanPerTransaction: {
       increaseMode: '',
       decreaseMode: 'Day transaction count must be 1'
     },
-    weekLowerthanPerDay: {
+    weekLowerThanPerDay: {
       increaseMode: '',
       decreaseMode: 'Weekly count cannot be less than per day transaction count'
     },
-    monthLowerthanWeek: {
+    monthLowerThanWeek: {
       increaseMode: '',
       decreaseMode: 'Monthly count cannot be less than per week transaction count'
     }
   }
 }
 
+const ResponsibleGamingInput = (props) => {
+  const { editText, value, onChangeText, maxLength, amount } = props
+  if (editText) {
+    return (
+      <BetterInput
+        style={styles.InputContainerText}
+        containerStyle={styles.InputContainerStyle}
+        descriptiveText={''}
+        maxLength={maxLength}
+        returnKeyType={'done'}
+        keyboardType={'numeric'}
+        value={value}
+        onChangeText={text => {
+          if (/^\d*$/.test(text)) { onChangeText(text) }
+        }}
+        onSubmitEditing={Keyboard.dismiss}
+      />
+    )
+  } else {
+    return (
+      <Text style={styles.InputContainerText}>{amount ? convertNumberToCommasKLC(value, false, true) : value}</Text>
+    )
+  }
+}
+
+interface ListItemProps {
+  title: any,
+  fields: any
+}
+
+const ListItem = memo((props: ListItemProps) => {
+  const { title = '', fields = [] } = props || {}
+  return (
+    <View style={styles.CardWrapper}>
+      <Text style={styles.CardHeaderText}>{title}</Text>
+      <CardView style={styles.CardInner}>
+        {fields.map(({ header = '', description = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
+          return (
+            <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
+              <View key={`${index}`} style={styles.CardItemContainer}>
+                <View style={styles.FieldTextWrapper}>
+                  <Text style={styles.TransText}>{header}</Text>
+                  <Text style={styles.DescText}>{description}</Text>
+                </View>
+                <View style={styles.RowCenter}>
+                  {amount && !!value && !editable && <Text style={styles.InputContainerText}>{'\u20B9'}</Text>}
+                  <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
+                </View>
+              </View>
+              <View style={styles.ErrorContainer}>
+                {!!errorText && editable && (<Text numberOfLines={1} style={styles.ErrorText}>{errorText}</Text>)}
+              </View>
+            </View>
+          )
+        })}
+      </CardView>
+    </View>
+  )
+})
+
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(() => {
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
   const {
-    getDespositLimitData,
+    getDepositLimitData,
     isDepositLimitDataLoading,
     updateDecreaseLimitMode,
     postDepositLimitData,
@@ -98,22 +156,21 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     isUserInCooldown,
     errors,
     clearErrors,
-    isWinningPlayer,
     isDecreaseLimitMode,
     resetEditStore,
     daysForCooldown,
     updatedDate,
     originalStore
-  } = rootStore.ResponsibleGamingStore.depositLimitStore
-  const { getKycRemainingSteps, kycRemainingSteps } = rootStore.UserStore
-  const { showDialog } = rootStore.ToasterStore
+  } = store.ResponsibleGamingStore.DepositLimitStore
+  const { kycRemainingSteps } = store.UserStore
+  const { showDialog } = store.ToasterStore
 
   const fomData = editStore
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 
   useEffect(() => {
-    getDespositLimitData(screenId)
-    getKycRemainingSteps(screenId)
+    getDepositLimitData(screenId)
+    store.UserStore.getKycRemainingSteps()
     return clearErrors
   }, [])
 
@@ -144,23 +201,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     return hasChanges
   }
 
-  const openTwoTimesIncreaseRequestModal = () => {
-    showDialog({
-      id: screenId,
-      status: DIALOG_STATE.REQUESTED,
-      header: 'accountApi.increaseDepositLimitHeader',
-      message: 'accountApi.increaseDepositLimitMessage',
-      note: 'accountApi.increaseDepositLimitNote',
-      buttons: [{
-        actionText: 'SUBMIT REQUEST',
-        action: () => {
-          updateDecreaseLimitMode(false)
-          postDepositLimitData(screenId)
-        }
-      }]
-    })
-  }
-
   const openIncreasedModal = () => {
     if (isUserInCooldown) {
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
@@ -174,12 +214,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     } else {
       updateDecreaseLimitMode(false)
       setEditableBoolean({ countLimits: false, transactionsLimits: true })
-      // if (isWinningPlayer) {
-      //   updateDecreaseLimitMode(false)
-      //   setEditableBoolean({ countLimits: false, transactionsLimits: true })
-      // } else {
-      //   openTwoTimesIncreaseRequestModal()
-      // }
     }
   }
 
@@ -243,7 +277,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be greater than limit per day/week/month',
+          description: 'Cannot be greater than limit per day/week/month',
           value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
@@ -257,7 +291,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction count',
-          desciption: 'Cannot be greater than limit per week',
+          description: 'Cannot be greater than limit per week',
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
           editable: isEditable.countLimits,
@@ -265,7 +299,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be greater than limit per week',
+          description: 'Cannot be greater than limit per week',
           amount: true,
           value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
@@ -279,7 +313,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction count',
-          desciption: 'Cannot be greater than limit per month',
+          description: 'Cannot be greater than limit per month',
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
           editable: isEditable.countLimits,
@@ -287,7 +321,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be greater than limit per month',
+          description: 'Cannot be greater than limit per month',
           value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
@@ -301,7 +335,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       fields: [
         {
           header: 'Transaction count',
-          desciption: 'Cannot be less than limit per week/day/transaction',
+          description: 'Cannot be less than limit per week/day/transaction',
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
           onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
           editable: isEditable.countLimits,
@@ -309,7 +343,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           header: 'Transaction amount',
-          desciption: 'Cannot be less than limit per week/day/transaction',
+          description: 'Cannot be less than limit per week/day/transaction',
           value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
@@ -333,9 +367,9 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   <Icon name={'arrow-up'} color={colors.palette.green22} />
                   <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
                 </TouchableOpacity>
-                <TouchableOpacity style={[styles.LimitButton, styles.DecreaeLimit]} onPress={onDecreaseLimit}>
+                <TouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
                   <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                  <Text style={[styles.LimitText, styles.DecreaeLimitText]}>Decrease My Limit</Text>
+                  <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
                 </TouchableOpacity>
               </View>
               <ScrollView contentContainerStyle={styles.ScrollView}>
@@ -362,63 +396,3 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     </>
   )
 })
-
-interface ListItemProps {
-  title: any,
-  fields: any
-}
-
-const ListItem = memo((props: ListItemProps) => {
-  const { title = '', fields = [] } = props || {}
-  return (
-    <View style={styles.CardWraper}>
-      <Text style={styles.CardHeaderText}>{title}</Text>
-      <CardView style={styles.CardInner}>
-        {fields.map(({ header = '', desciption = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
-          return (
-            <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
-              <View key={`${index}`} style={styles.CardItemContainer}>
-                <View style={styles.FieldTextWrapper}>
-                  <Text style={styles.TransText}>{header}</Text>
-                  <Text style={styles.DescText}>{desciption}</Text>
-                </View>
-                <View style={styles.RowCenter}>
-                  {amount && !!value && !editable && <Text style={styles.InputContainerText}>{'\u20B9'}</Text>}
-                  <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
-                </View>
-              </View>
-              <View style={styles.ErrorContainer}>
-                {!!errorText && editable && (<Text numberOfLines={1} style={styles.ErrorText}>{errorText}</Text>)}
-              </View>
-            </View>
-          )
-        })}
-      </CardView>
-    </View>
-  )
-})
-
-const ResponsibleGamingInput = (props) => {
-  const { editText, value, onChangeText, maxLength, amount } = props
-  if (editText) {
-    return (
-      <BetterInput
-        style={styles.InputContainerText}
-        containerStyle={styles.InputContainerStyle}
-        descriptiveText={''}
-        maxLength={maxLength}
-        returnKeyType={'done'}
-        keyboardType={'numeric'}
-        value={value}
-        onChangeText={text => {
-          if (/^\d*$/.test(text)) { onChangeText(text) }
-        }}
-        onSubmitEditing={Keyboard.dismiss}
-      />
-    )
-  } else {
-    return (
-      <Text style={styles.InputContainerText}>{amount ? convertNumberToCommasKLC(value, false, true) : value}</Text>
-    )
-  }
-}

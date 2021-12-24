@@ -8,8 +8,6 @@ import {
   getCommonParams,
   addLoginEvent,
   getAvatarIcon,
-  trackCustomEventHansel,
-  TRACK_EVENTS,
   AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
@@ -51,6 +49,7 @@ import {
   PASSWORD_VALIDATION,
   SDK_API_UNKNOWN_SERVER_ERROR,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -90,7 +89,7 @@ const authSessionActions = (self) => ({
 
   login: flow(function* () {
     const completed = yield self.check(true, false)
-    if (!completed) {
+    if (!completed.success) {
       // Failed to connect to game
       // Sign out from firebase
       yield signOutFirebase()
@@ -324,7 +323,7 @@ const authSessionActions = (self) => ({
                 Sentry.log(`Lobby connection failed: ${err}`)
                 lobbyConnector && lobbyConnector.disconnect()
                 self.onFailure('authApi.lobbyConnectionFailed')
-                return false
+                return { success: true }
               }
 
               // Should send a getUserInfo request to server after successful lobby socket connection
@@ -339,12 +338,12 @@ const authSessionActions = (self) => ({
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)
                   self.onFailure('authApi.getUserInfoFailed')
-                  return false
+                  return { success: false }
                 }
               } catch (error) {
                 Sentry.log(`Get user info failed for user: ${gameUserId}, error: ${error}`)
                 self.onFailure('authApi.getUserInfoFailed')
-                return false
+                return { success: false }
               }
 
               if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
@@ -358,11 +357,14 @@ const authSessionActions = (self) => ({
 
               autoLogin = true
               yield self.saveUserSession(userSessionData)
-              return true
+              return { success: true }
             }
 
           } catch (error) {
             Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
+            if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
+              return { success: false, networkError: true }
+            }
             if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
               self.rootStore.ToasterStore.showSnackbar({
@@ -384,10 +386,10 @@ const authSessionActions = (self) => ({
             yield self.clearUserSession()
             yield self.reset(true, false)
             yield signOutFirebase()
-            return false
+            return { success: false }
           }
         }
-        return true
+        return { success: true }
       }
 
       yield self.reset(true, false)
@@ -398,7 +400,7 @@ const authSessionActions = (self) => ({
 
     }
 
-    return false
+    return { success: false }
   }),
 
   check: flow(function* (force = false, autoLogin = true) {
@@ -667,7 +669,7 @@ const authSignupInCreds = (self) => ({
         return false
       }
       Sentry.addBreadcrumb(`Trying to sign-in using creds`)
-      const result = yield Api.postUserSigninCreds(creds)
+      const result = yield Api.postUserSignInCreds(creds)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Sign-in using creds success`)
@@ -738,7 +740,7 @@ const authSignUpInOTP = (self) => ({
         return false
       }
       Sentry.addBreadcrumb(`Trying to sign-in using OTP`)
-      const result = yield Api.postUserSigninOTP(signInOtp)
+      const result = yield Api.postUserSignInOTP(signInOtp)
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Sign-in sign-in OTP success`)
@@ -847,7 +849,6 @@ const authSignUpInOTP = (self) => ({
               return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: { phno: signUpOtp.phno } })
           }
           case 122: {
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             if (apiError.data && apiError.data.length !== 0) {
               const error = {}
               apiError.data.forEach(field => {
@@ -866,7 +867,6 @@ const authSignUpInOTP = (self) => ({
           case 422126:
           case 422125: {
             // DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
@@ -875,14 +875,12 @@ const authSignUpInOTP = (self) => ({
             return apiError
           }
           default: {
-            trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
             self.handleError(apiError, 'signUpOtpFailed', 'signUpOtp')
             return apiError
           }
         }
       }
     } catch (apiError) {
-      trackCustomEventHansel(TRACK_EVENTS.USER_REGISTRATION_FAILED, apiError)
       self.handleError(apiError, 'signUpOtpFailed', 'signUpOtp')
       return apiError
     }
