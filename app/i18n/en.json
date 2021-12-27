@@ -789,5 +789,15 @@
 
   "mediaPlayer": {
     "audio": ""
+  },
+
+  "satelliteExplanation": {
+    "whatIsSatellite": "What is Satellite Tournament?",
+    "stepSatelliteTourney": "Step-Satellite Tournaments:",
+    "stepSatelliteTourneyDescription": "Players pay a minimal buy-in fee & compete against each other to qualify for the next level of the competition.",
+    "satelliteTourney": "Satellite Tournaments:",
+    "satelliteTourneyDescription": "Players pay a buy-in fee & compete against each other to qualify for a series or tournament main event / events.",
+    "multiFlightTourney": "Multi-Flight Tournaments:",
+    "multiFlightTourneyDescription": "Tournaments with multiple rounds. Each \nflight (or phase) will be played up to a certain point of the day & the remaining players will qualify for the final phase of the tournament."
   }
 }

@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, ScreenHeader } from '@components'
+import { CardView, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, FlatList, trackEventCleverTap } from '@utils'
@@ -46,7 +46,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
 
   const renderItem = ({ item }) => {
     return (
-      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+      <CustomTouchableOpacity
         style={styles.Content}
         onPress={() => handleNavigate(item)}>
         <View style={styles.LabelContainer}>
@@ -54,7 +54,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
           <Text style={styles.Label}>{item.title}</Text>
         </View>
         <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.black}/>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -77,7 +77,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
       />
 
       <CardView style={styles.NeedHelpContainer}>
-        <TouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+        <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
           onPress={() => {
             navigation.navigate('BrowserView', {
@@ -87,7 +87,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
           }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <Text style={styles.LabelNeedHelp}>Chat with us</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </CardView>
     </View>
   )

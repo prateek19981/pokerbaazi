@@ -16,7 +16,6 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import { Storybook } from '../../../storybook'
 
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { BlurView } from "@react-native-community/blur"
 
 import {
   AppDebug,
@@ -124,7 +123,7 @@ import {
   PokerSchoolScores,
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
-  PokerSchoolLearning,
+  HomeTourneySatelliteExplanation,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -132,8 +131,8 @@ import { useTheme } from '@theme'
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-const lightBlurType = Device.isIOS ? "xlight" : "light"
-const darkBlurType = Device.isIOS ? "extraDark" : "dark"
+// const lightBlurType = Device.isIOS ? "xlight" : "light"
+// const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -369,6 +368,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCard' component={CashierGiftCard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

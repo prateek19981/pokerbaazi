@@ -703,6 +703,9 @@ export const images = {
   'image_no_data_school_1': getSource(require('../components/generic-error-lottie/assets/no-data.png')),
   'image_no_data_school_2': getSource(require('../components/generic-error-lottie/assets/no-data-2.png')),
   'image_no_data_school_3': getSource(require('../components/generic-error-lottie/assets/no-data-3.png')),
+  'image_satellite_level_up': getSource(require('../screens/home-tourney-satellite-explanation/assets/level-up.webp')),
+  'image_satellite_tickets': getSource(require('../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
+  'image_satellite_winners_cup': getSource(require('../screens/home-tourney-satellite-explanation/assets/winner-cups.webp')),
 }
 
 export const initImages = () => {
