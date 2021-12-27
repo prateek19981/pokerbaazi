@@ -75,6 +75,30 @@ const getSystemVersion = (): string => {
   }
 }
 
+const getManufacturer = (): string => {
+  try {
+    return DeviceInfo.getManufacturerSync()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
+const getBrand = (): string => {
+  try {
+    return DeviceInfo.getBrand()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
+const getOSBuildId = (): string => {
+  try {
+    return DeviceInfo.getBuildIdSync()
+  } catch (e) {
+    return "NOT_FOUND"
+  }
+}
+
 const getModel = (): string => {
   try {
     return DeviceInfo.getModel()
@@ -225,6 +249,10 @@ export const Device = {
   get systemName() { return getSystemName() },
   get systemVersion() { return getSystemVersion() },
   get tableTabsTop() { return tableTabsTop },
+  get manufacturer() { return getManufacturer() },
+  get brand() { return getBrand() },
+  get oSBuildId() { return getOSBuildId() },
+  get OS() { return Platform.OS },
 
   getSafeAreaInsets: () => {
     const orientation = getOrientation(screenHeight, screenWidth)
