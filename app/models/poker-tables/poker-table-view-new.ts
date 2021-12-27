@@ -299,7 +299,6 @@ const pokerTableModelHooks = (self) => ({
     //   self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     // }
     unset(self.connector.joinedRoom, self.roomId)
-    console.log(self.connector.joinedRoom, 'joined rooms')
     delete self.connector
     delete self.room
     destroy(self)
