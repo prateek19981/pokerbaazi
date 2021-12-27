@@ -73,7 +73,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 12,
     backgroundColor: colors.cardViewBackgroundColor,
-    // overflow: "hidden"
   } as ViewStyle,
 
   ContentContainer: {
@@ -142,7 +141,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ZoomListBackgroundImg: {
     position: 'absolute',
     top: 17,
-    right: -5,
+    right: -3,
     width: 34,
     height: "60%",
   } as ImageStyle,
