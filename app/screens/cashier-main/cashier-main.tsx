@@ -496,7 +496,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
         rightComponent={<RightHeaderComponent/>}
         containerStyle={styles.HeaderContainer}
         title={translate('cashier.title')}
-        titleColor={colors.headerTitleColorAlternate}
+        titleColor={colors.headerTitleColor}
       />
 
       {

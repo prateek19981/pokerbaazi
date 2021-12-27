@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
-    backgroundColor: colors.headerColorAlternate,
+    backgroundColor: colors.headerColor,
     borderBottomWidth: 1,
   } as ViewStyle,
 
@@ -65,7 +65,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 25,
     borderRadius: 4,
     borderWidth: 1,
-    borderColor: isDark ? colors.palette.white : colors.palette.black00,
+    borderColor: isDark ? colors.palette.white : colors.palette.white,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -73,7 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RightComponentText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.white : colors.palette.black00,
+    color: isDark ? colors.palette.white : colors.palette.white,
   },
 
   VerifyButton: {
