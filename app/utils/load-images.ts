@@ -707,6 +707,7 @@ export const images = {
   'image_satellite_level_up': getSource(require('../screens/home-tourney-satellite-explanation/assets/level-up.webp')),
   'image_satellite_tickets': getSource(require('../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
   'image_satellite_winners_cup': getSource(require('../screens/home-tourney-satellite-explanation/assets/winner-cups.webp')),
+  'baazi_fair_play': getSource(require('../components/screen-blocker/assets/baazi-fair-play.webp')),
 }
 
 export const initImages = () => {
