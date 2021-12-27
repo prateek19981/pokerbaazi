@@ -8,7 +8,7 @@ import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffIn
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { DIALOG_STATE, TourneyType } from '@constants'
+import { TourneyType } from '@constants'
 import { config } from '@config'
 
 import { styles } from './details.styles'
@@ -77,7 +77,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     setShowStatusSatelliteNudge,
     showSatelliteNudge
   } = store.HomeTourneysDetails
-  const { satelliteDescriptionDialog } = store.AppStaticConfigStore
 
   const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
 
@@ -276,14 +275,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   )
 
   const openSatelliteExplanation = () => {
-    const { header, messages } = satelliteDescriptionDialog
-    if (header && messages) {
-      store.ToasterStore.showDialog({
-        status: DIALOG_STATE.NONE,
-        header,
-        messageList: messages,
-      })
-    }
+    navigation.navigate('HomeTourneySatelliteExplanation')
   }
 
   return (

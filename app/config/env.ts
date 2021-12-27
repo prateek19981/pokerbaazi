@@ -124,6 +124,7 @@ export default {
     HOW_TO_PLAY_POKER: 'https://mobile.pokerbaazi.com/static-web/how-to-play.html',
     HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
     POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
+    POKERBAAZI_SCHOOL_PLAY_STORE: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school',
     SECURITY_PP: 'https://www.pokerbaazi.com/privacy-policy',
     RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification',
     JOBS: 'https://www.pokerbaazi.com/careers',
@@ -141,9 +142,11 @@ export default {
     HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',
     REWARDS_TERMS_CONDITIONS: 'https://www.pokerbaazi.com/terms-of-use',
     CHAT_WITH_US: 'https://www.pokerbaazi.com/support',
+    BAAZI_FAIR_PLAY: 'https://mobile.pokerbaazi.com/static-web/fairplay.html',
+    SATELLITE_EXPLANATION: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
   },
   SUPPORT_CONFIG: {
-    EMAIL_ID: 'support@pokerbaazi.com',
+    EMAIL_ID: 'playerrelations@pokerbaazi.com',
   },
 
   SHIELD_CONFIG: {

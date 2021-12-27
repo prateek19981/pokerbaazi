@@ -12,7 +12,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
     source,
     style,
     containerStyle,
-    placeholder = images['image_placeholder'],
+    placeholder = images['image_placeholder_transparent'],
     onLoad,
     ...rest
   } = props

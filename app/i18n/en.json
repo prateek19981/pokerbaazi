@@ -300,6 +300,7 @@
     "freeTournamentSeatTaken": "free_tournament_seat_taken",
     "rafScreenOpen": "raf_screen_open",
     "registration": "registration",
+    "baaziFairPlayClick": "baazi_fair_play_click",
     "drawerAvatarIconClicked": "DRAWER_AVATAR_ICON_CLICKED",
     "chatTemplateIconClicked": "GAME_CHAT_TEMPLATE_ICON_CLICKED",
     "chatTemplateMessageSent": "GAME_CHAT_TEMPLATE_MESSAGE_SENT",
@@ -526,7 +527,10 @@
     "noStatsAvailable": "No Stats Available",
     "typePlayerNotes": "Type here for player notes",
     "freeTrial": "*1 Month Free Trial",
-    "colorTagPlayer": "You can color tag this player"
+    "colorTagPlayer": "You can color tag this player",
+    "initialising": "Initializing...",
+    "securedBy": "Secured by",
+    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned"
   },
 
   "privateTable": {
@@ -788,5 +792,15 @@
 
   "mediaPlayer": {
     "audio": ""
+  },
+
+  "satelliteExplanation": {
+    "whatIsSatellite": "What is Satellite Tournament?",
+    "stepSatelliteTourney": "Step-Satellite Tournaments:",
+    "stepSatelliteTourneyDescription": "Players pay a minimal buy-in fee & compete against each other to qualify for the next level of the competition.",
+    "satelliteTourney": "Satellite Tournaments:",
+    "satelliteTourneyDescription": "Players pay a buy-in fee & compete against each other to qualify for a series or tournament main event / events.",
+    "multiFlightTourney": "Multi-Flight Tournaments:",
+    "multiFlightTourneyDescription": "Tournaments with multiple rounds. Each \nflight (or phase) will be played up to a certain point of the day & the remaining players will qualify for the final phase of the tournament."
   }
 }

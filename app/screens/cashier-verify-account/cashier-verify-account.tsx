@@ -260,7 +260,6 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                 </View>
               </>
             )}
-            {/* <Text style={styles.NoteContainer}><Text style={styles.NoteText}>Note: </Text>To change your email address details, kindly contact us at support@pokerbaazi.com</Text> */}
           </ScrollView>
           <OtpModal
             enabled={isDialogOpen}
