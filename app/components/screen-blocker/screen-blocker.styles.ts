@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: 20,
     elevation: 10,
+    opacity: 1,
   } as ViewStyle,
 
   RowContainer: {
@@ -66,6 +67,30 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
-  } as TextStyle
+  } as TextStyle,
 
+  SecuredByText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+    marginTop: 36,
+    paddingHorizontal: 30,
+    opacity: 0.7
+  } as TextStyle,
+
+  FairPlayImage: {
+    height: 45,
+    width: 130,
+    marginTop: 10,
+  } as ViewStyle,
+
+  FairPlayText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+    marginTop: 12,
+    paddingHorizontal: 30,
+  } as TextStyle,
 })

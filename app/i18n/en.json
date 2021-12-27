@@ -527,7 +527,10 @@
     "noStatsAvailable": "No Stats Available",
     "typePlayerNotes": "Type here for player notes",
     "freeTrial": "*1 Month Free Trial",
-    "colorTagPlayer": "You can color tag this player"
+    "colorTagPlayer": "You can color tag this player",
+    "initialising": "Initializing...",
+    "securedBy": "Secured by",
+    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned"
   },
 
   "privateTable": {
