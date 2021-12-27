@@ -27,7 +27,7 @@ const options = [
     key: 'multi-flight',
     title: translate('satelliteExplanation.multiFlightTourney'),
     description: translate('satelliteExplanation.multiFlightTourneyDescription'),
-    imageSource: images.image_satellite_winners_cup,
+    imageSource: images.image_satellite_multi_flight,
   },
 ]
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { Linking, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -37,11 +37,14 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
   const navigation = useNavigation()
 
   const handleNavigate = useRef((item) => {
-    if (item.key === 'baazi-fair-play') {
-      trackEventCleverTap(translate('trackingEventNames.baaziFairPlayClick'), store.AuthStore.userNickname, store.AuthStore.userId)
+    if (item.key === 'poker-school') {
+      Linking.openURL(item.navigationParams.uri)
+    } else {
+      if (item.key === 'baazi-fair-play') {
+        trackEventCleverTap(translate('trackingEventNames.baaziFairPlayClick'), store.AuthStore.userNickname, store.AuthStore.userId)
+      }
+      navigation.navigate(item.navigateTo, item.navigationParams)
     }
-
-    navigation.navigate(item.navigateTo, item.navigationParams)
   }).current
 
   const renderItem = ({ item }) => {
@@ -64,10 +67,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        avatarImage={store.AuthStore.avatarImage}
-        containerStyle={styles.HeaderContainer}
-      />
+      <ScreenHeader avatarImage={store.AuthStore.avatarImage} containerStyle={styles.HeaderContainer} />
 
       <FlatList
         data={options}
