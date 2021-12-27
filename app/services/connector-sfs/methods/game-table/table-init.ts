@@ -683,6 +683,9 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     this.fireAnimationEvent('table-init', gameState)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
+    // Update table tabs game id
+    this.fireAnimationEvent('table-update-game-id', { gameId: gameState.gameId })
+
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }

@@ -426,7 +426,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       else play('flop').then(() => {})
 
       const displayHandStrength = () => { // Passing this as a callback so that hand strength will only update after table card animation completes
-        if (!table.newGameEngine) {
+        if (!table?.newGameEngine) {
           if (params.handStrength) {
             blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
             modals.handStrengthMeter.current && modals.handStrengthMeter.current.update(params.handStrength)
@@ -810,6 +810,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-closed-message') {
       store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: `${params.message}` }, { translate: false })
+    }
+
+    else if (event === 'table-update-game-id') {
+      sharedComponents.tabs.current && sharedComponents.tabs.current.updateGameId(currentTableIndex.current, params.gameId)
     }
 
   }, [table, gameState])

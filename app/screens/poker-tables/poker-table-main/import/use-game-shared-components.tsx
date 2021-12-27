@@ -27,6 +27,7 @@ interface Tabs {
   showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
   hideTabCards: (tableIndex: number, duration?: number) => void
   setTabTimer: (tableIndex: number, time: number|string) => void
+  updateGameId: (tableIndex: number, gameId: number) => void
 }
 
 export interface SharedComponentsRef {
