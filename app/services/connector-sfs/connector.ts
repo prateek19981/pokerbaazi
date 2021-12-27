@@ -747,19 +747,3 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 }
-
-class SfsInstances {
-  public readonly instances: { [key: number]: SfsConnector }
-  constructor() {
-    this.instances = {}
-  }
-
-  getSfsInstance(address) {
-    if (!this.instances[address]) {
-      this.instances[address] = new SfsConnector(address)
-    }
-    return this.instances[address]
-  }
-}
-
-export const sfsInstance = new SfsInstances()

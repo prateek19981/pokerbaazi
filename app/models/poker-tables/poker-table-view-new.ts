@@ -1,11 +1,10 @@
-import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
-
-import { RoomHandler, SfsConnector, TableConnector } from '@services'
-
+import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+import { RoomHandler, SfsConnector } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
+import unset from 'lodash/unset'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -299,7 +298,8 @@ const pokerTableModelHooks = (self) => ({
     //   self.connector.setReconnectedAfterJoiningTable(false)
     //   self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     // }
-    delete self.connector.joinedRoom[self.roomId]
+    unset(self.connector.joinedRoom, self.roomId)
+    console.log(self.connector.joinedRoom, 'joined rooms')
     delete self.connector
     delete self.room
     destroy(self)
