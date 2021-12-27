@@ -5,15 +5,15 @@ export const openFullInternalBrowser = async (url: string, headerColor: string =
   try {
     await InAppBrowser.open(url, {
       // iOS Properties
-      dismissButtonStyle: 'cancel',
+      dismissButtonStyle: 'close',
       preferredBarTintColor: headerColor,
       preferredControlTintColor: 'white',
       readerMode: false,
       animated: true,
       modalPresentationStyle: 'fullScreen',
       modalTransitionStyle: 'coverVertical',
-      modalEnabled: true,
-      enableBarCollapsing: false,
+      modalEnabled: false,
+      enableBarCollapsing: true,
       // Android Properties
       showTitle: true,
       toolbarColor: headerColor,
