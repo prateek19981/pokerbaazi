@@ -300,6 +300,7 @@
     "freeTournamentSeatTaken": "free_tournament_seat_taken",
     "rafScreenOpen": "raf_screen_open",
     "registration": "registration",
+    "baaziFairPlayClick": "baazi_fair_play_click",
     "drawerAvatarIconClicked": "DRAWER_AVATAR_ICON_CLICKED",
     "chatTemplateIconClicked": "GAME_CHAT_TEMPLATE_ICON_CLICKED",
     "chatTemplateMessageSent": "GAME_CHAT_TEMPLATE_MESSAGE_SENT",

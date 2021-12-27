@@ -255,7 +255,7 @@ export const apiErrorMessages = {
   '422005': { 'fallbackMessage': 'Invalid signup bonus. Please try again' },
   // '422007': { 'fallbackMessage': 'The code is not valid for you.' },
   '422017': { 'fallbackMessage': 'The auth type field is required' },
-  '422128': { 'fallbackMessage': 'As per Government regulations, you are restricted from playing poker. For more info, please email us at support@pokerbaazi.com' },
+  '422128': { 'fallbackMessage': 'As per Government regulations, you are restricted from playing poker. For more info, please email us at playerrelations@pokerbaazi.com' },
   '422089': { 'fallbackMessage': 'Password is expired, Please change your password.' },
   '422125': { 'fallbackMessage': 'Referral benefit can not be provided since referrer and referee are signing up from the same device.' },
   '422126': { 'fallbackMessage': 'Referral benefit will be provided only to the 1st account created in a device.' },
