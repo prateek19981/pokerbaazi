@@ -105,6 +105,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   SectionBannersScrollableVerticalView: {
     marginTop: 16,
     paddingLeft: 16,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
   } as ViewStyle,
 
   SectionBanner: {

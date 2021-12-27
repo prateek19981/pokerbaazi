@@ -233,32 +233,36 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }, [])
 
-  const renderScrollSection = (section) => (
-    section.isHorizontal
-      ? (
-          <FlatList
-            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-            data={section.items}
-            renderItem={(item) => renderItem(item, section)}
-            contentContainerStyle={styles.SectionBannersScrollableView}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-          />
-        )
-      : (
-          <FlatList
-            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-            data={section.items}
-            renderItem={(item) => renderItem(item, section)}
-            contentContainerStyle={styles.SectionBannersScrollableVerticalView}
-            horizontal={false}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            numColumns={section.itemsPerRow}
-          />
-        )
-  )
+  const renderScrollSection = (section) => {
+    if (section.isHorizontal) {
+      return (
+        <FlatList
+          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          data={section.items}
+          renderItem={(item) => renderItem(item, section)}
+          contentContainerStyle={styles.SectionBannersScrollableView}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+        />
+      )
+    } else {
+      const width = `${100 / (section.itemsPerRow || 1)}%`
+      return (
+        <View style={styles.SectionBannersScrollableVerticalView}>
+          {
+            section.items.map((item, index) => {
+              return (
+                <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
+                  {renderItem({ item, index }, section)}
+                </View>
+              )
+            })
+          }
+        </View>
+      )
+    }
+  }
 
   const renderRecentlyPlayed = () => {
     const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
