@@ -262,7 +262,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const setBorderColor = (userId?: number, userNotes = [], userName = '') => {
         const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
-        const userNote = table.newGameEngine ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === userId)
+        const userNote = table?.newGameEngine ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === userId)
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
