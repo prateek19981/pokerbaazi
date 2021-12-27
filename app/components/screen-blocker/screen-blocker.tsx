@@ -8,6 +8,7 @@ import { CustomImage } from '../custom-image'
 
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
+import { translate } from '@translate'
 
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
@@ -61,7 +62,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
       if (visibilityState.current) {
 
-        resolve()
+        resolve(true)
 
       } else if (duration > 0) {
 
@@ -71,14 +72,14 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           duration: duration,
           useNativeDriver: true,
         }).start(() => {
-          resolve()
+          resolve(true)
         })
 
       } else {
 
         visibilityState.current = true
         opacity.setValue(1)
-        resolve()
+        resolve(true)
 
       }
 
@@ -94,7 +95,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       timeoutRef.current = null
       if (!visibilityState.current) {
         loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
-        resolve()
+        resolve(true)
       } else if (duration > 0) {
 
         Animated.timing(opacity, {
@@ -107,7 +108,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
           blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
           loaderRef.current.setNativeProps({ animating: false })
           hideButton()
-          resolve()
+          resolve(true)
 
         })
 
@@ -118,7 +119,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
         loaderRef.current.setNativeProps({ animating: false })
         hideButton()
-        resolve()
+        resolve(true)
 
       }
 
@@ -136,7 +137,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
 
   return (
-    <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor, opacity: 1 }]}>
+    <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor }]}>
 
       <View style={styles.RowContainer}>
         <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
@@ -148,10 +149,13 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       <TextInput
         style={styles.MessageText}
         ref={blockerMessageRef}
-        defaultValue={'Initializing...'}
+        defaultValue={translate('pokerTable.initialising')}
         editable={false}
         underlineColorAndroid={null}
       />
+      <Text style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</Text>
+      <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play}/>
+      <Text style={styles.FairPlayText}>{translate('pokerTable.fairPlayMessage')}</Text>
       <View style={styles.ButtonContainer}>
         <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
           <Text style={styles.ButtonText}>{buttonText}</Text>
