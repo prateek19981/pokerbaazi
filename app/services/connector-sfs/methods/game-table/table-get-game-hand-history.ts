@@ -120,7 +120,7 @@ async function getGameHandHistory(this: RoomHandler) {
     )
     return response[GAME_HAND_HISTORY]
   } catch {
-    return { success: true, handHistory: [] }
+    return { success: false, handHistory: [] }
   }
 }
 

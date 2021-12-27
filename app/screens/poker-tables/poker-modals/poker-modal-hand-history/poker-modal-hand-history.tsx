@@ -238,13 +238,15 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
         gameSmallBlind,
         gameBigBlind,
         gameId,
-        roomId: table.roomId
+        roomId: table.roomId,
       })
 
-      if (isModalOpen) {
-        loaderHide()
-      }
       isDataReceived.current = true
+    } else {
+      setData({ loaded: true, handHistory: [], gameSmallBlind: 0, gameBigBlind: 0, gameId: 0, roomId: null })
+    }
+    if (isModalOpen) {
+      loaderHide()
     }
   }).current
 
