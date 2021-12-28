@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
 import { View } from 'react-native'
-import { styles } from './drawer-kyc-stepwise.styles'
+import { observer } from 'mobx-react-lite'
+import { capitalize } from 'lodash'
+
+import { useStores } from '@models'
 import { LoadProgress, ScreenHeader } from '@components'
+import { SnackbarStatus } from '@constants'
+import { stringifyArray } from '@utils'
+
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenComponentKey, KycDocStatus, BonusReleaseDocType } from './kyc-constants'
-import { SnackbarStatus } from '@constants'
-import { capitalize } from 'lodash'
-import { stringifyArray } from '../../utils/helper'
+
+import { styles } from './drawer-kyc-stepwise.styles'
 
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
@@ -23,7 +26,7 @@ interface DrawerKycStepwiseProps {
 
 export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
   const store = useStores()
-  const { kycInfo, getProfileDetails, kycRemainingSteps } = store.UserStore
+  const { kycInfo, kycRemainingSteps } = store.UserStore
   const { kycConfig } = store.AppStaticConfigStore
 
   const { kycType, releaseDocument, isEditable = false } = props?.route?.params || {}
@@ -34,7 +37,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
     (async () => {
       setIsAbsoluteLoading(true)
       if (kycRemainingSteps?.docDetails?.address?.documentStatus === KycDocStatus.SUCCESS) {
-        await getProfileDetails(screenId, ['personal_info', 'address_proof', 'account_detail'])
+        await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'account_detail'])
       }
       setIsAbsoluteLoading(false)
     })()
@@ -43,10 +46,6 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
   const onChangeHeader = (headerInfo) => {
     const { index, isDisabled } = headerInfo
     const config : any = Object.values(kycConfig).find((config:any) => (config?.orderIndex === index))
-    console.log(kycConfig)
-    console.log(index)
-    console.log(config)
-    console.log(headerInfo)
     if (isDisabled) {
       const error = `Verify your ${capitalize(stringifyArray(config?.dependencyDoc))} first`
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error }, { translate: false })

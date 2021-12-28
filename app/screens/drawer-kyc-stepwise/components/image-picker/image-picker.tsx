@@ -26,10 +26,11 @@ export const ImagePicker: React.FunctionComponent<ImagePickerProps> = (props) =>
   } = props
 
   const imageHandler = (response) => {
-    if (!response.didCancel) {
+    if (!response.didCancel && response.assets?.length) {
+      const imageData = response.assets[0]
       onSelect({
-        uri: response.uri,
-        size: (response.fileSize * 0.000001).toFixed(2)
+        uri: imageData.uri,
+        size: (imageData.fileSize * 0.000001).toFixed(2)
       })
     } else if (!selectedImage.uri) {
       onCancel()
