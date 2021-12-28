@@ -90,6 +90,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const tooltipRef = useRef(null)
 
   const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
+
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
