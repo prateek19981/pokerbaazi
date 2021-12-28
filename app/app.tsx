@@ -10,7 +10,6 @@ import {
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   ScreenshotShareModal,
-  // AppBlockModal,
   Toaster,
 } from '@components'
 import { canExit, RootNavigator } from '@navigation'
@@ -69,19 +68,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
-
-  const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
-    if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
-      // console.log('data', JSON.stringify(data, 0, 2))
-      // if (await Shield.restrictAppAccess(data)) {
-      //   appBlockModalRef.current && appBlockModalRef.current.blockAppAccess()
-      // }
-    } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
-      // console.log('error', data)
-    } else {
-      // console.log('Shield incorrect eventName received', eventName, data)
-    }
-  }).current
 
   const onScreenshot = useRef(() => {
     screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
@@ -229,7 +215,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         //   } else {
         // Initial checks complete
         Shield.initShield()
-        Shield.addDeviceResultsListener(onShieldDeviceResults)
         await startApp()
         //   }
         // }
@@ -352,7 +337,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 onRetryPress={performInitialChecks} />
               <LoginErrorModal ref={loginErrorModalRef} />
               <ScreenshotShareModal ref={screenshotShareModalRef} />
-              {/* <AppBlockModal ref={appBlockModalRef} /> */}
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
           </CustomThemeProvider>

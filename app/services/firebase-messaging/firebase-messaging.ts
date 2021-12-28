@@ -8,26 +8,28 @@ import { Device } from '../../utils/device'
 
 type TokenRefreshCallback = ({ deviceToken, firebaseIdToken }) => void
 
-export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefreshCallback) => {
-  const token = await messaging().getToken()
-  if (token) {
-    Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-  }
-  messaging().onTokenRefresh(async(deviceToken) => {
-    const user:any = await getFirebaseUser()
-    const firebaseIdToken = await user.getIdToken()
-    onTokenRefresh && onTokenRefresh({ deviceToken, firebaseIdToken })
-
-    Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-  })
-
-  return token
-}
-
 const requestUserPermission = async () => {
   const authStatus = await messaging().requestPermission()
   return authStatus === messaging.AuthorizationStatus.AUTHORIZED || authStatus === messaging.AuthorizationStatus.PROVISIONAL
 
+}
+
+export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefreshCallback) => {
+  if (await requestUserPermission()) {
+    const token = await messaging().getToken()
+    if (token) {
+      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+    }
+    messaging().onTokenRefresh(async (deviceToken) => {
+      const user: any = await getFirebaseUser()
+      const firebaseIdToken = await user.getIdToken()
+      onTokenRefresh && onTokenRefresh({ deviceToken, firebaseIdToken })
+
+      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+    })
+    return token
+  }
+  return ''
 }
 
 const onFirebaseNotificationOpenedApp = async () => {

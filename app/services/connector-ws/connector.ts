@@ -1,4 +1,3 @@
-import { Platform } from 'react-native'
 import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
@@ -117,7 +116,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   protected _responseQueue = { }
 
-  protected _responseTimers: any= {}
+  protected _responseTimers: any = {}
 
   protected constructor(config: ConnectorConfig) {
     super()
@@ -141,14 +140,13 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
       if (!this._socket) {
 
-        const ED = require('expo-device')
         const UA = [
-            `${ED.modelName} `,
-            `${ED.manufacturer} `,
-            `${ED.brand} (`,
-            `${Platform.OS} `,
-            `${ED.osVersion}; Build/`,
-            `${ED.osBuildId};)`,
+          `${Device.model} `,
+          `${Device.manufacturer} `,
+          `${Device.brand} (`,
+          `${Device.OS} `,
+          `${Device.systemVersion}; Build/`,
+          `${Device.oSBuildId};)`,
         ]
 
         const socket = SocketClient.connect(url, {

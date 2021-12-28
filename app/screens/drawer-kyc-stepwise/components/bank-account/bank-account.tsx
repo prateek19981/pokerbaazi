@@ -106,8 +106,14 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       bank_name: bankName,
     }
     setIsLoading(true)
-    const success = await store.UserStore.initKyc(screenId, payload)
-    if (success) {
+    const kycResponse = await store.UserStore.initKyc(screenId, payload)
+    if (kycResponse) {
+      if (kycResponse.message) {
+        store.ToasterStore.showSnackbar(
+          { status: SNACKBAR_STATUS.ERROR, error: kycResponse.message },
+          { translate: false }
+        )
+      }
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
       if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
         onSuccess()
@@ -120,6 +126,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
     setIsLoading(false)
   }
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     if (!hasValidValues()) return null
@@ -132,13 +139,19 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
-    const success = await store.UserStore.initKyc(screenId, payload)
-    if (success) {
+    const kycResponse = await store.UserStore.initKyc(screenId, payload)
+    if (kycResponse) {
+      if (kycResponse.message) {
+        store.ToasterStore.showSnackbar(
+          { status: SNACKBAR_STATUS.ERROR, error: kycResponse.message },
+          { translate: false }
+        )
+      }
       await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
       resetForm()
     }
     const kyc = await store.UserStore.getKycRemainingSteps()
-    const { pan, address, bankDetails } = kyc?.docDetails
+    const { pan, address, bankDetails } = kyc?.docDetails || {}
     if (
       (
         pan?.documentStatus === KycDocStatus.SUCCESS &&

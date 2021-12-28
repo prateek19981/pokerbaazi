@@ -227,7 +227,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
   await trackEventBranchLogin(userId, username, method, user, deviceParams)
   await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  await trackEventShieldLogin(userId, username, method, user, deviceParams)
+  // await trackEventShieldLogin(userId, username, method, user, deviceParams)
   await trackEventCleverTapOnBoard(userId, username, user)
 }
 
