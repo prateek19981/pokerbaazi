@@ -301,7 +301,6 @@ export const PokerSchoolCoursesModel = types
         ]
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
-        // self.activeList = msg.chapterDetails.videoAndQuiz
         self.quizType = 'chapter'
         return msg.videos.filter(video => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
@@ -383,6 +382,7 @@ export const PokerSchoolCoursesModel = types
 
     resetCurrentItem: () => {
       self.currentItem = {}
+      self.courseDetails = {}
     },
 
     resetFreeLessons: () => {
