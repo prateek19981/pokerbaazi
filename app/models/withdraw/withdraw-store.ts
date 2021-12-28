@@ -33,7 +33,9 @@ export const WithdrawModel = types
     perTransactionAmountLimit: 0,
     dailyTransactionAmountLimit: 0,
     dailyTransactionAmountLimitUsed: 0,
-
+    perTransactionAmountLimitCommission: 0,
+    dailyTransactionAmountLimitCommission: 0,
+    dailyTransactionAmountLimitUsedCommission: 0,
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -66,6 +68,9 @@ export const WithdrawModel = types
       self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
       self.dailyTransactionAmountLimitUsed = data.daily_transaction_amount_limit_used
       self.withdrawLimits = data.withdrawLimits
+      self.perTransactionAmountLimitCommission = data.commisionLimits.per_transaction_amount_limit_commision
+      self.dailyTransactionAmountLimitCommission = data.commisionLimits.daily_transaction_amount_limit_commision
+      self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
     }
     const getWithdrawLimits = flow(function* (screenId: string) {
       try {
@@ -94,7 +99,6 @@ export const WithdrawModel = types
         const result = yield Api.withdrawAmount(payload)
         self.isWithdrawAmountLoading = false
         const { msg } = result
-        console.log(result)
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         /**
          * to save the error message to be used in catch block in case
