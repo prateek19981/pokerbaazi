@@ -40,7 +40,7 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
-import NetInfo from "@react-native-community/netinfo";
+import NetInfo from "@react-native-community/netinfo"
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -84,7 +84,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         store.sfsLobbyConnector.initSFS()
       }
     })
-    return () => removeNetInfo();
+    return () => removeNetInfo()
   }, [])
 
   const onPress = useRef((item) => {
@@ -152,6 +152,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
   }, [])
+
+  useEffect(() => {
+    if (!store.isAppminimized && !store.isSfsLobbyConnected) {
+      store.sfsLobbyConnector.initSFS()
+    }
+  }, [store.isAppMinimized])
 
   useEffect(() => {
     if (isFocused) {
