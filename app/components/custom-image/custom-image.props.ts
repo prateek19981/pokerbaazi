@@ -13,4 +13,5 @@ export interface CustomImageProps extends FastImageProps {
   placeholder? : Source | number
   containerStyle? : ViewStyle
   ref? : CustomImageRef
+  fadeDuration? : number
 }
