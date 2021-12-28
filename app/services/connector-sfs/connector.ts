@@ -54,7 +54,7 @@ import { hash } from '@utils'
 import EventEmitter from 'events'
 
 export const RESPONSE_TIMEOUT = 5000
-const MAX_RECONNECTION_ATTEMPT = 10
+// const MAX_RECONNECTION_ATTEMPT = 10
 export const joinedZoomLobby = new Map()
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = 8080
@@ -438,7 +438,7 @@ export class SfsConnector extends SfSBaseConnector {
   joinedTables = []
   joinedRoom = {}
   autoOpenTableData = {}
-  reconnectAttemptCount = 0
+  // reconnectAttemptCount = 0
 
   static sessionId = null
   static username = null
@@ -479,9 +479,9 @@ export class SfsConnector extends SfSBaseConnector {
       return
     }
 
-    if (this.reconnectAttemptCount > 1 && this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
-      await new Promise(resolve => setTimeout(resolve, 8000))
-    }
+    // if (this.reconnectAttemptCount > 1 && this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
+    //   await new Promise(resolve => setTimeout(resolve, 8000))
+    // }
 
     if (!this.isConnectionInProgress) {
       this.isConnectionInProgress = true
@@ -590,7 +590,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.success) {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
-      this.reconnectAttemptCount = 0
+      // this.reconnectAttemptCount = 0
       if (SfsConnector.sessionId) {
         this.loginRequest(
           SfsConnector.username,
@@ -607,11 +607,11 @@ export class SfsConnector extends SfSBaseConnector {
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
       console.info(`Connection failed. Is the server running at all? - ${this.address}`)
-      ++this.reconnectAttemptCount
+      // ++this.reconnectAttemptCount
       this.emit('connection_failed')
-      if (this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
-        this.emit('disconnected', 'Connection failed to Server')
-      }
+      // if (this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
+      //   this.emit('disconnected', 'Connection failed to Server')
+      // }
     }
   }
 
