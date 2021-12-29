@@ -9,6 +9,7 @@ import { LoadProgress, OtpModal, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
 import InviteIcon from './assets/invite.svg'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'MyTransaction'
 
@@ -31,9 +32,12 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const {
     revertTransaction,
     isRevertSuccessful,
+  } = rootStore.WalletTransactionStore
+
+  const {
     toggleShowCashierRAFPopUp,
     showCashierRAFPopup,
-  } = rootStore.WalletTransactionStore
+  } = rootStore.WithDrawStore
 
   const [revertTransId, setRevertTransId] = useState('')
   const revertType = useRef('')
@@ -49,7 +53,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   }, [showCashierRAFPopup])
 
   const toggleRAFPopUp = (status: boolean) => {
-    toggleShowCashierRAFPopUp(status)
+    toggleShowCashierRAFPopUp(false)
   }
 
   useEffect(() => {
@@ -99,7 +103,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         onClose={onCloseHandler}
         isIncorrectOtp={otpError}
       />
-      <CashierRAFPopup visible={showRAFPopup} onClose={toggleRAFPopUp} />
+      <CashierRAFPopup visible={showRAFPopup} onClose={toggleRAFPopUp} navigation={useNavigation()} />
     </View>
   )
 })
@@ -107,10 +111,11 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
 export interface CashierRAFPopupProps {
   visible: boolean
   onClose: any
+  navigation: any
 }
 
 export const CashierRAFPopup: React.FunctionComponent<CashierRAFPopupProps> = observer((props) => {
-  const { visible, onClose } = props
+  const { visible, onClose, navigation } = props
   const rootStore = useStores()
   const onModalClose = () => {
     onClose(false)
@@ -136,7 +141,7 @@ export const CashierRAFPopup: React.FunctionComponent<CashierRAFPopupProps> = ob
             <Text style={styles.ModalText2}>Earn up to 1 LAC{'\n'}withdrawable cash{'\n'}per friend!</Text>
           </View>
         </View>
-        <TouchableOpacity style={styles.InviteButton}>
+        <TouchableOpacity style={styles.InviteButton} onPress={() => navigation.navigate('Referral')}>
           <Text style={styles.InviteText}>INVITE NOW</Text>
         </TouchableOpacity>
       </View>

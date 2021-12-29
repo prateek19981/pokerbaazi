@@ -17,6 +17,7 @@ export const toPosition = (number) => {
   return numberString + 'th'
 }
 
-export const randomNumberGenerator = (max = 3, min = 1) => {
-  return Math.floor(Math.random() * (max - min + 1)) + min
+export const randomNumberGenerator = (min = 1, max = 3, decimalPlaces = 0) => {
+  const randomValue = Math.random() * (max - min)
+  return min + (Number(randomValue.toFixed(decimalPlaces)))
 }

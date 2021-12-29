@@ -360,7 +360,7 @@ export const styles = StyleSheet.create({
   },
   DashLine: {
     width: 1,
-    height: 198,
+    height: 54.5,
     borderStyle: 'dashed',
     borderWidth: 1,
     // borderRadius: 1,
