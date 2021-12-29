@@ -50,6 +50,7 @@ import {
   SDK_API_UNKNOWN_SERVER_ERROR,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { config } from '@config'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -225,7 +226,7 @@ const authSessionActions = (self) => ({
                 USER_ID: Number(gameUserId),
               })
 
-              const sfsConnector = self.env.getSfsConnector(8080)
+              const sfsConnector = self.env.getSfsConnector(config.SFS_ADDRESS)
               self.rootStore.setSfsLobbyConnector(sfsConnector)
 
               self.rootStore.setLobbyConnector(lobbyConnector)

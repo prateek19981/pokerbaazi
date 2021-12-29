@@ -57,7 +57,7 @@ export const RESPONSE_TIMEOUT = 5000
 // const MAX_RECONNECTION_ATTEMPT = 10
 export const joinedZoomLobby = new Map()
 const LOBBY_ROOM_NAME = 'Lobby'
-const SFS_LOBBY_CONNECTOR_PORT = 8080
+const SFS_LOBBY_CONNECTOR_PORT = '3.6.194.29:8080'
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -418,7 +418,7 @@ export class RoomHandler extends SfSBaseConnector {
 }
 
 export class SfsConnector extends SfSBaseConnector {
-  private readonly address: number
+  private readonly address: string
   constructor(address) {
     super()
     this.address = address
@@ -485,10 +485,13 @@ export class SfsConnector extends SfSBaseConnector {
 
     if (!this.isConnectionInProgress) {
       this.isConnectionInProgress = true
+      const [host, port] = this.address.split(':')
+      console.log(host,typeof port,'===')
       const config = {
-        host: '3.6.194.29',
-        port: this.address,
+        host: host,
+        port: parseInt(port),
         zone: 'PokerGame',
+        useSSL: true
         // debug: true,
       }
       // Create SmartFox client instance
