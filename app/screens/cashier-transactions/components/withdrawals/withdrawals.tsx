@@ -29,7 +29,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [showStatusDetails, setShowStatusDetails] = useState(false)
+  const [showStatusDetails, setShowStatusDetails] = useState('')
   const {
     totalPages,
     withdrawalTransactions,
@@ -61,10 +61,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       style: styles.SupportMailText,
     })
   }
-  const toggleDetailsStatus = () => {
-    setShowStatusDetails(v => !v)
+  const toggleDetailsStatus = (transId) => {
+    showStatusDetails === transId ? setShowStatusDetails('') : setShowStatusDetails(transId)
   }
-
   const renderStatusDetailsView = (status) => {
     return (
       <View style={styles.DetailsView}>
@@ -143,21 +142,21 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
                 </View>
               </TouchableOpacity>
               {(item.isFraud) && (
-                <TouchableOpacity style={styles.ViewStatusButton} onPress={toggleDetailsStatus}>
+                <TouchableOpacity style={styles.ViewStatusButton} onPress={() => toggleDetailsStatus(item.transId)}>
                   <Text style={styles.ViewStatusText}>View Status</Text>
-                  {showStatusDetails ? (<ArrowUp />) : (<ArrowDown />)}
+                  {(showStatusDetails === item.transId) ? (<ArrowUp />) : (<ArrowDown />)}
                 </TouchableOpacity>
               )}
             </View>
           </View>
           {(isPending && item.isFraud) &&
-          <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
+            <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
 
         </View>
-        {item.isFraud && showStatusDetails && (
+        {item.isFraud && (showStatusDetails === item.transId) && (
           renderStatusDetailsView(item.status)
         )}
       </CardView>

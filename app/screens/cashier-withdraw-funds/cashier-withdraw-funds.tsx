@@ -59,6 +59,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
+  const timeoutRef = useRef(null)
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -71,11 +72,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       setLoading(false)
     })()
   }, []))
-  useEffect(useCallback(() => {
+  useEffect(() => {
     (async () => {
       await store.WithDrawStore.getWithdrawLimits(screenId)
     })()
-  }, []))
+    return (
+      clearTimeout(timeoutRef.current)
+    )
+  }, [])
 
   const withdrawAmount = debounce(async () => {
     await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
@@ -117,7 +121,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every day</Text>
+            <Text style={styles.PopUpText2}>You can withdraw up
+              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every
+              day</Text>
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -324,7 +330,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           style: styles.SupportMailText,
         })
       }
-      setTimeout(() => {
+      timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
         toggleShowCashierRAFPopUp(true)
         navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
