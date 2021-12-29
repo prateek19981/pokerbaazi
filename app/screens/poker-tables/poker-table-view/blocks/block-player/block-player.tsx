@@ -580,6 +580,40 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
     }
 
+    const showMultiple = (time, users, userNotes) => {
+      const animArray = []
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+        setEmpty(true)
+      }
+      users.forEach(user => {
+        const meta = metadata[user.seatId]
+        if (meta) {
+          onShowAnimationStart && onShowAnimationStart()
+
+          status(time, user.seatId, user.state)
+          meta.setName(user.username)
+          meta.setBalance(user.stake)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
+          meta.setAvatar(user.avatarId)
+
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
+            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
+            animArray.push(Animated.timing(meta.visible, {
+              toValue: 1,
+              duration: duration.PLAYER_IMAGE_SHOW - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }))
+          } else {
+            meta.visible.setValue(1)
+          }
+        }
+      })
+      Animated.parallel(animArray).start(() => {
+        onShowAnimationEnd && onShowAnimationEnd()
+      })
+    }
+
     const hide = (time: number, seatId: number) => {
 
       const meta = metadata[seatId]
@@ -627,6 +661,59 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.status.seatStatusImage.setValue(1)
         }
       }
+    }
+
+    const hideMultiple = (time:number, seatIdArr:[]) => {
+      const animArr = []
+      seatIdArr.forEach(seatId => {
+        const meta = metadata[seatId]
+        if (meta) {
+
+          meta.status.statusName = null
+          meta.status.statusType = 'seatStatusImage'
+
+          const update = () => {
+            meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
+            meta.playerRef.balanceRef.current && meta.playerRef.balanceRef.current.setNativeProps('0')
+            meta.playerRef.containerRef.current && meta.playerRef.containerRef.current.setNativeProps({
+              borderColor: colors.palette.grey70,
+              borderWidth: 0.5 * Device.tableScale
+            })
+            meta.playerRef.noteIndicatorRef.current && meta.playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
+
+            meta.setAvatar()
+            meta.status.seatStatusImage.setValue(1)
+            onHideAnimationEnd && onHideAnimationEnd()
+          }
+
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
+            const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
+            time > 0 && meta.visible.setValue(start)
+            onHideAnimationStart && onHideAnimationStart()
+            animArr.push({
+              anim: Animated.timing(meta.visible, {
+                toValue: 0,
+                duration: duration.PLAYER_IMAGE_HIDE - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              }),
+              fn: update
+            })
+          } else {
+            meta.visible.setValue(0)
+            update()
+            meta.setAvatar()
+            meta.status.seatStatusImage.setValue(1)
+          }
+        }
+      })
+
+      Animated.parallel(animArr.map(i => i.anim)).start(() => {
+        animArr.forEach(({ fn }) => {
+          fn()
+        })
+      })
+
     }
 
     const init = (time: number | null, userInfo = [], userNotes = [], clear = false) => {
@@ -686,6 +773,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       init,
       show,
       hide,
+      showMultiple,
+      hideMultiple,
       status,
       clean,
       updateAvatar,
