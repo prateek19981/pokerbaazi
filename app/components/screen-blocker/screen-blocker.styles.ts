@@ -91,6 +91,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     textAlign: 'center',
     marginTop: 12,
-    paddingHorizontal: 30,
+    width: '80%'
   } as TextStyle,
 })
