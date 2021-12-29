@@ -408,20 +408,20 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         case "RECENTLY_PLAYED":
           if (recentlyPlayedCashGames.length) {
             return (
-              <>
+              <View key={section.key} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
-              </>
+              </View>
             )
           }
           break
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
-              <>
+              <View key={section.key} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
-              </>
+              </View>
             )
           }
       }
@@ -435,11 +435,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       showsHorizontalScrollIndicator={false}
     >
       <View style={styles.SectionParentContainer}>
-        {homeConfig.sections.map((section) => (
-          <View key={section.key} style={styles.SectionContainer}>
-            {renderSection(section)}
-          </View>
-        ))}
+        {homeConfig.sections.map(renderSection)}
       </View>
     </ScrollView>
   )

@@ -16,7 +16,7 @@ export class Reminder {
   }
 
   saveReminderEvent = async (eventData) => {
-    const eventStreamId = await Storage.loadString('eventStreamId', false)
+    const eventStreamId = await Storage.loadString('eventStreamId' + eventData.streamId, false)
     let eventId, result
     if (eventStreamId?.length > 0) {
       const currentEventObj = JSON.parse(eventStreamId).find(eventObj => eventObj.streamId === eventData.streamId) || {}
@@ -52,7 +52,7 @@ export class Reminder {
         return DIALOG_STATE.FAILURE
       }
       const obj = [{ streamId: eventData.streamId, eventId: result }]
-      await Storage.saveString('eventStreamId', JSON.stringify(obj), false)
+      await Storage.saveString('eventStreamId' + eventData.streamId, JSON.stringify(obj), false)
       return DIALOG_STATE.SUCCESS
     }
     return DIALOG_STATE.NONE
@@ -97,7 +97,7 @@ export class Reminder {
   }
 
   getSavedCalenderEvent = async (eventData) => {
-    const eventStreamId = await Storage.loadString('eventStreamId', false)
+    const eventStreamId = await Storage.loadString('eventStreamId' + eventData.streamId, false)
     let eventId
     if (eventStreamId?.length > 0) {
       try {

@@ -52,7 +52,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       console.log(Date.now(), 'PokerTableView - UNMOUNT')
 
-      // Hide animation blocks (user feedback first of all).
+      // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
 
       // When our game table screen unmounts, we should stop event handling ASAP,
@@ -98,7 +98,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     } else if (type === 'animation') {
 
       if (event === 'table-init') {
-        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event queue multiple times
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
       // Ignore any events before table-init is received.
@@ -145,7 +145,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
         // Updating handler when the room id changes due to exiting or replacing a table
 
-        // Hide animation blocks (user feedback first of all).
+        // Hide animation blocks (user feedback first).
         blocks.hideBlocks()
 
         // When our game table screen unmounts, we should stop event handling ASAP,
@@ -235,7 +235,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         points.shiftPoint(0, points.dealer[1])
 
         // Points are ready
-        // Triggers a re-render during which animation blocks
+        // Triggers re-render during which animation blocks
         // will be rendered and mounted into the DOM.
         table.setPointsReady(true)
 
@@ -303,7 +303,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      {Device.isFull && <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />}
 
       <View style={styles.TableContainer}>
         <CustomImage

@@ -57,6 +57,20 @@ export const tabBarOptions: BottomTabNavigationOptions = {
   tabBarItemStyle: { height: 45 }
 }
 
+export const schoolTabBarOptions: BottomTabNavigationOptions = {
+  // We hide action bar on Android, but our bottom tabs is thinking that
+  // action bar is still there, so we need to suppress notches on Android.
+  // We can also use <SafeAreaView> wrapper around <LobbyTabs.Navigator>,
+  // as recommended here:
+  tabBarActiveTintColor: colors.palette.blue04,
+  tabBarInactiveTintColor: colors.palette.gray,
+  tabBarAllowFontScaling: false,
+  tabBarStyle: { justifyContent: 'flex-start', },
+  lazy: true,
+  headerShown: false,
+  tabBarItemStyle: { height: 45 }
+}
+
 export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 15 }
 export const tabBarLabelStyle: TextStyle = { fontSize: 10 }
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }

@@ -34,7 +34,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const [isSelected, setIsSelection] = useState({})
   const randomNumberRef = useRef(randomNumberGenerator())
 
-  const { coursesFilters, filteredCourses, resetFilters, courses } = store.PokerSchoolStore.Courses
+  const { filteredCourses, courses } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     if (isFocused && filteredCourses.length === 0) {
@@ -44,11 +44,9 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         setIsLoading(false)
       })()
     }
+    setAppliedFilter({})
+    setIsSelection({})
   }, [isFocused])
-
-  const getDataFilter = async (selectedFilter) => {
-    store.PokerSchoolStore.Courses.getFilteredCourses(selectedFilter)
-  }
 
   const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
 
@@ -70,7 +68,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   }
 
   const renderItem = ({ item }) => {
-    return item.videoCount !== 0 && <PokerSchoolCourseCard
+    return <PokerSchoolCourseCard
       source={item.thumbnail}
       onPress={() => onPressCourseCard(item)}
       courseTitle={item.name}
@@ -78,7 +76,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       videoCount={item.videoCount} />
   }
 
-  const onSelection = (index, data) => {
+  const onSelection = (index) => {
     setIsSelection({ ...isSelected, ...index })
   }
 
@@ -158,7 +156,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
               selection={isSelected[isType] === item[isType]}
               checked={isSelected[isType] === item[isType]}
               title={item[isType]}
-              onPress={() => onSelection({ [isType]: item[isType] }, item)}
+              onPress={() => onSelection({ [isType]: item[isType] })}
               iconRight={true}
               containerStyle={styles.FilterModalOptionContainer}
               wrapperStyle={styles.FilterModalWrapper}
