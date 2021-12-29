@@ -192,7 +192,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      { !Device.isProd && (<LobbyTabs.Screen name='New Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'New Home')} />) }
+      { !Device.isRelease && (<LobbyTabs.Screen name='New Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'New Home')} />) }
       <LobbyTabs.Screen name='Home' component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
       { store.AppStaticConfigStore.rewardsEnabled ? (
         <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
