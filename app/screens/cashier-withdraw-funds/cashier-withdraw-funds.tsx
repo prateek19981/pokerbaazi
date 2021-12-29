@@ -50,6 +50,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     dailyTransactionAmountLimit,
     dailyTransactionAmountLimitUsed,
     withdrawLimits,
+    toggleShowCashierRAFPopUp
   } = store.WithDrawStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -276,7 +277,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsed + withdrawalAmount >= dailyTransactionAmountLimit) {
+    if (withdrawalAmount && dailyTransactionAmountLimitUsed + withdrawalAmount > dailyTransactionAmountLimit) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
@@ -295,28 +296,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           },
         ],
         renderableView: renderPopUpForDailyLimitExhaust,
-      })
-      return
-    }
-    if (withdrawalAmount) {
-      showDialogWithView({
-        id: screenId,
-        status: DIALOG_STATE.REQUESTED,
-        header: 'accountApi.dailyLimitExhaustHeading',
-        style: styles.SupportMailText,
-        buttons: [
-          {
-            actionText: 'CANCEL',
-            action: () => {},
-            style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
-          },
-          {
-            actionText: 'PROCEED',
-            action: () => { withdrawAmount() },
-            style: { button: styles.LimitProceedKYCButton },
-          },
-        ],
-        renderableView: renderPopUpForGatewayFee,
       })
       return
     }
@@ -345,9 +324,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           style: styles.SupportMailText,
         })
       }
-      setWithdrawalAmount('')
-      navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
-      store.WithDrawStore.toggleWithdrawDoneStatus(false)
+      setTimeout(() => {
+        setWithdrawalAmount('')
+        toggleShowCashierRAFPopUp(true)
+        navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+        store.WithDrawStore.toggleWithdrawDoneStatus(false)
+      }, 1000)
     })
     return () => { task.cancel() }
   }
