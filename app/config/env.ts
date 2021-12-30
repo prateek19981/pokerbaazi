@@ -110,6 +110,7 @@ export default {
     pokerModalChat: enableMainModals && true,
     pokerModalBuyIn: enableMainModals && true,
     pokerModalTopUp: enableMainModals && true,
+    zoomModalBuyIn: enableMainModals && true
   },
 
   STATIC_SCREENS: {

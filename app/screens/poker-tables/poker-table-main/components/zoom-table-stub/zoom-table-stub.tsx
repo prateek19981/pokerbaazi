@@ -21,7 +21,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   const blocker = route?.params?.blocker
   const [isTableLoading, setTableLoading] = useState(false)
 
-  const handleTableLoading =()=>{
+  const handleTableLoading = () => {
     if (isTableLoading) {
       setTableLoading(false)
     }
@@ -98,7 +98,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           resizeMode={'contain'}
         />
       </CustomImageBackground>
-      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal}  isLoading={isTableLoading} />
+      <ZoomModalBuyIn ref={zoomGameBuyIn} onPress={onPressBuyIn} handleBuyInModal={handleBuyInModal} isLoading={isTableLoading} />
     </>
   )
 }

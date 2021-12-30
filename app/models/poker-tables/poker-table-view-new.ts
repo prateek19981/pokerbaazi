@@ -23,7 +23,7 @@ const pokerTableProps = {
   serverAddress: types.string,
   gameId: types.integer,
   id: types.identifier,
-  lobbyId: types.integer
+  lobbyId: types.integer,
 }
 
 const pokerTableInstances = () => ({
@@ -186,8 +186,14 @@ const pokerTableModelHooks = (self) => ({
       console.log('Auto Quit Table', data)
       // data.isSuccess && self.autoExitTable()
 
-      data.isSuccess && self.eventQueueManager.emit('model', 'table-buy-in-open', { timestamp: null })
-
+      data.isSuccess &&
+        self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
+          smallBlind: self.room.roomProperties.smallBlind,
+          bigBlind: self.room.roomProperties.bigBlind,
+          tableId: self.tableId,
+          minBuyIn: self.room.roomProperties.minBuyIn,
+          maxBuyIn: self.room.roomProperties.maxBuyIn
+        })
     }
   },
 

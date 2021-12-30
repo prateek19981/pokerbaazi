@@ -26,6 +26,7 @@ import {
   PokerModalDealMessage,
   PokerModalHandStrengthMeter
 } from '../../poker-modals'
+import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 
 interface Blocks {
   show: (...args) => void
@@ -35,7 +36,8 @@ interface Blocks {
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
 
-  const isTourney = table?.lobbyId !== 1 && table?.lobbyId !== 11
+  const isTourney = table?.lobbyId !== 1
+  const isZoom = table?.lobbyId === 11
 
   const modals = {
     playerAction: useRef<Blocks>(null),
@@ -55,7 +57,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     dealAction: useRef<Blocks>(null),
     deal: useRef<Blocks>(null),
     dealMessage: useRef<Blocks>(null),
-    handStrengthMeter: useRef(null)
+    handStrengthMeter: useRef(null),
+    zoomBuyIn: useRef(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -84,6 +87,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
       {config.ENABLED_MODALS.pokerModalBuyIn && !isTourney && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
+      {config.ENABLED_MODALS.zoomModalBuyIn && isZoom && <ZoomModalBuyIn ref={modals.zoomBuyIn} onPress={() => {}} handleBuyInModal={() => {}}/>}
 
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}

@@ -115,8 +115,8 @@ export const HomeCashGamesGroupsListModel = types
       self.setZoomLobbyName('')
       self.setBuyInModal(false)
     }),
-    joinZoomGameRequest: flow(function* (buyInAmount) {
-      yield self.env.sfsConnector[8080].joinZoomGameRequest(buyInAmount, self.zoomLobbyName)
+    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName) {
+      yield self.env.sfsConnector[8080].joinZoomGameRequest(buyInAmount, zoomLobbyName)
     }),
   }))
 
