@@ -14,6 +14,7 @@ import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
+import { loaderConfig } from './static-loader-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -27,7 +28,8 @@ export const AppStaticConfigData = {
   specialThemeAnthemConfig,
   satelliteDescriptionDialog,
   kycConfig,
-  homeConfigDefault
+  homeConfigDefault,
+  loaderConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -52,7 +54,8 @@ export const AppStaticConfigModel = types
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
-    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault)
+    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
+    loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -88,6 +91,7 @@ export const AppStaticConfigModel = types
           if (data.homeConfig) {
             self.homeConfig = homeConfig
           }
+          self.loaderConfig = data.loaderConfig || loaderConfig
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
@@ -100,8 +104,10 @@ export const AppStaticConfigModel = types
       const message = camelCase(errorMessage)
       const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
       const errorJson = isCodeExistInJson ? self.apiErrorMessages[errorCode] : self.apiErrorMessages['defaultErrorMessages']
-      return (isCodeExistInJson
-        ? errorJson?.[message] || errorJson?.['fallbackMessage']
-        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage']).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
+      return (
+        isCodeExistInJson
+          ? (errorJson?.[message] || errorJson?.['fallbackMessage'] || '')
+          : (errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || '')
+      ).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
     },
   }))

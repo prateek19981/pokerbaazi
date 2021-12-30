@@ -91,11 +91,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CashBalanceValue: {
-    // flex: 0.5,
+    flex: 0.6,
     alignItems: 'flex-end',
-    position:'absolute',
-    top: 30,
-    right: 15
   } as ViewStyle,
 
   BalanceText: {
@@ -136,7 +133,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  DetailsView: { flexDirection: 'row', width: '80%', justifyContent: 'space-between', paddingVertical: 20 },
+  DetailsView: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', padding: 20 },
   ArrowView: { marginTop: 5 },
   TopOuterCircle: {
     height: 12,

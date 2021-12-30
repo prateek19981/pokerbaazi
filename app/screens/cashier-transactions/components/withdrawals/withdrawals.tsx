@@ -15,6 +15,7 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { styles } from './withdrawals.styles'
 import ArrowDown from '../../assets/status-arrow-down.svg'
 import ArrowUp from '../../assets/status-arrow-up.svg'
+import { types } from 'mobx-state-tree'
 
 const screenId = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
@@ -28,9 +29,11 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
-  const [showStatusDetails, setShowStatusDetails] = useState(false)
-
-  const { totalPages, withdrawalTransactions } = store.WalletTransactionStore
+  const [showStatusDetails, setShowStatusDetails] = useState('')
+  const {
+    totalPages,
+    withdrawalTransactions,
+  } = store.WalletTransactionStore
   const { showDialog } = store.ToasterStore
 
   useEffect(() => {
@@ -58,10 +61,9 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       style: styles.SupportMailText,
     })
   }
-  const toggleDetailsStatus = () => {
-    setShowStatusDetails(v => !v)
+  const toggleDetailsStatus = (transId) => {
+    showStatusDetails === transId ? setShowStatusDetails('') : setShowStatusDetails(transId)
   }
-
   const renderStatusDetailsView = (status) => {
     return (
       <View style={styles.DetailsView}>
@@ -140,22 +142,23 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
                 </View>
               </TouchableOpacity>
               {(item.isFraud) && (
-                <TouchableOpacity style={styles.ViewStatusButton} onPress={toggleDetailsStatus}>
+                <TouchableOpacity style={styles.ViewStatusButton} onPress={() => toggleDetailsStatus(item.transId)}>
                   <Text style={styles.ViewStatusText}>View Status</Text>
-                  {showStatusDetails ? (<ArrowUp />) : (<ArrowDown />)}
+                  {(showStatusDetails === item.transId) ? (<ArrowUp />) : (<ArrowDown />)}
                 </TouchableOpacity>
               )}
             </View>
-            {showStatusDetails && (
-              renderStatusDetailsView(item.status)
-            )}
           </View>
-          {(isPending && !item.isFraud) &&
-          <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
+          {(isPending && item.isFraud) &&
+            <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
           </View>
+
         </View>
+        {item.isFraud && (showStatusDetails === item.transId) && (
+          renderStatusDetailsView(item.status)
+        )}
       </CardView>
     )
   }, [showStatusDetails])
@@ -200,7 +203,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
           <LoadProgress visible={true} />
         </View>
       ) : <FlatList
-        keyExtractor={(item) => item.transId}
+        keyExtractor= {(item) => item.transId}
         data={withdrawalTransactions}
         renderItem={renderItem}
         onEndReached={onEndReached}

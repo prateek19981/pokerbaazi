@@ -12,8 +12,6 @@ const limits = types.model({
   coinsGeneratedMax: types.number, // max withdraw limit
   limit: types.number, // withdraw limit
 })
-
-
 export const WithdrawModel = types
   .model('WithDrawStore', {
     amount: types.string,
@@ -36,9 +34,14 @@ export const WithdrawModel = types
     perTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitUsedCommission: 0,
+    showCashierRAFPopup: false,
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
+
+    const toggleShowCashierRAFPopUp = (status: boolean) => {
+      self.showCashierRAFPopup = status
+    }
 
     const toggleKYCDialog = (status = false): void => {
       self.isKYCDialogOpen = status
@@ -93,6 +96,7 @@ export const WithdrawModel = types
       }
       // to hold the error message which is to be used in catch block
       toggleWithdrawDoneStatus(false)
+      toggleShowCashierRAFPopUp(false)
       self.rootStore.OtpStore.setOtpError(false)
       try {
         self.isWithdrawAmountLoading = true
@@ -206,6 +210,7 @@ export const WithdrawModel = types
       toggleWithdrawDoneStatus,
       toggleTransferSuccessModal,
       toggleTransferConfirmDialog,
+      toggleShowCashierRAFPopUp,
       getWithdrawLimits,
     }
   })
