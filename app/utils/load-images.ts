@@ -708,6 +708,7 @@ export const images = {
   'image_satellite_tickets': getSource(require('../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
   'image_satellite_multi_flight': getSource(require('../screens/home-tourney-satellite-explanation/assets/multi-flight.webp')),
   'baazi_fair_play': getSource(require('../components/screen-blocker/assets/baazi-fair-play.webp')),
+  'tick_circle': getSource(require('../components/screen-blocker/assets/tick-circle.webp')),
 }
 
 export const initImages = () => {

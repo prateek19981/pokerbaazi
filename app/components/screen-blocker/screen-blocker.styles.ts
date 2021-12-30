@@ -69,19 +69,35 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
+  BottomViewContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    bottom: 100,
+  } as ViewStyle,
+
+  SecuredByContainer: {
+    flexDirection: 'row',
+    paddingHorizontal: 30,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TickIcon: {
+    height: 10,
+    width: 10,
+    marginEnd: 5,
+  } as ImageStyle,
+
   SecuredByText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center',
-    marginTop: 36,
-    paddingHorizontal: 30,
     opacity: 0.7
   } as TextStyle,
 
   FairPlayImage: {
-    height: 45,
-    width: 130,
+    height: 35,
+    width: 102,
     marginTop: 10,
   } as ViewStyle,
 
