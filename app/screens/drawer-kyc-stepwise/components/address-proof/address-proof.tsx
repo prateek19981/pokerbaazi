@@ -290,7 +290,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
       dispatch({ value: pickValue, input: inputIdentifier, errorMsg: '' })
     } else if (inputIdentifier === 'documentType') {
       const pickValue = addressDocuments[text]
-      dispatch({ value: pickValue.value, input: inputIdentifier, errorMsg: '' })
+      dispatch({ value: pickValue?.value || '', input: inputIdentifier, errorMsg: '' })
     } else {
       if (!/[^a-z0-9]/gi.test(text)) {
         dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })
