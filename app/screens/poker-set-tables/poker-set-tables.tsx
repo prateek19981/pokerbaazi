@@ -60,6 +60,7 @@ export const PokerSetTables = observer(
                 newGameEngine: true,
                 gameId: 1,
                 id: data.tableName.replaceAll(' ', '-'),
+                lobbyId: 11
               },
             ],
             disableAnimation: true,

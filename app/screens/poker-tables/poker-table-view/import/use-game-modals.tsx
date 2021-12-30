@@ -35,7 +35,7 @@ interface Blocks {
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
 
-  const isTourney = table?.lobbyId !== 1
+  const isTourney = table?.lobbyId !== 1 && table?.lobbyId !== 11
 
   const modals = {
     playerAction: useRef<Blocks>(null),

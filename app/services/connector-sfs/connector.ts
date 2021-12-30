@@ -667,6 +667,7 @@ export class SfsConnector extends SfSBaseConnector {
               newGameEngine: true,
               gameId: 1,
               id: tableName.replaceAll(' ', '-'),
+              lobbyId: 11
             })
           }
         })

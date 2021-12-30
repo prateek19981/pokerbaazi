@@ -23,6 +23,7 @@ const pokerTableProps = {
   serverAddress: types.string,
   gameId: types.integer,
   id: types.identifier,
+  lobbyId: types.integer
 }
 
 const pokerTableInstances = () => ({
@@ -183,7 +184,10 @@ const pokerTableModelHooks = (self) => ({
   quitTableListener: (data) => {
     if (isAlive(self)) {
       console.log('Auto Quit Table', data)
-      data.isSuccess && self.autoExitTable()
+      // data.isSuccess && self.autoExitTable()
+
+      data.isSuccess && self.eventQueueManager.emit('model', 'table-buy-in-open', { timestamp: null })
+
     }
   },
 
