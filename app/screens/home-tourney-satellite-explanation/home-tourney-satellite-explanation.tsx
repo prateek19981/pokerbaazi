@@ -15,7 +15,7 @@ const options = [
     key: 'step-satellite-tourney',
     title: translate('satelliteExplanation.stepSatelliteTourney'),
     description: translate('satelliteExplanation.stepSatelliteTourneyDescription'),
-    imageSource: images.image_satellite_level_up,
+    imageSource: images.image_satellite_step_satty,
   },
   {
     key: 'satellite-tourney',
