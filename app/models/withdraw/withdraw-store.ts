@@ -35,6 +35,7 @@ export const WithdrawModel = types
     dailyTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitUsedCommission: 0,
     showCashierRAFPopup: false,
+    lastWithdrawTxnId: null,
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -114,6 +115,7 @@ export const WithdrawModel = types
         // } else if (response.data.status === 'pending') {
         // }
         self.isFraud = !!(response.data && response.data.is_fraud)
+        self.lastWithdrawTxnId = response.data && response.data.ref_no
         if (isCommission && isTransfer) {
           toggleTransferSuccessModal(true)
         } else {

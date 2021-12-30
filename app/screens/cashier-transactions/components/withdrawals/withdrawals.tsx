@@ -34,6 +34,11 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     totalPages,
     withdrawalTransactions,
   } = store.WalletTransactionStore
+  const {
+    lastWithdrawTxnId,
+    toggleShowCashierRAFPopUp,
+    showCashierRAFPopup,
+  } = store.WithDrawStore
   const { showDialog } = store.ToasterStore
 
   useEffect(() => {
@@ -41,6 +46,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       setIsLoading(true)
       await store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
       await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
+      const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(screenId, lastWithdrawTxnId) : ''
+      paymentStatus && paymentStatus === 'success' && toggleShowCashierRAFPopUp(true)
       setIsLoading(false)
     })()
   }, [])
