@@ -8,8 +8,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../extensions/with-root-store'
 
 export const CashLimitModel = types
-  .model('CashLimitStore', {
-  })
+  .model('CashLimitStore')
   .extend(withRootStore)
   .volatile(() => ({
     cashLimitOptionList: [],
@@ -30,11 +29,9 @@ export const CashLimitModel = types
   })).actions((self) => ({
     updateCashLimitData: (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
-      const selectedOption = (defaultOption && +defaultOption > 0)
-        ? options.find((item) => +item.value === +defaultOption)
-        : { label: '', value: '' }
-      self.defaultOption = selectedOption
-      self.selectedOption = selectedOption
+      const selectedOption = (defaultOption && +defaultOption > 0) && options.find((item) => +item.value === +defaultOption)
+      self.defaultOption = selectedOption || { value: '', label: '' }
+      self.selectedOption = selectedOption || { value: '', label: '' }
       self.cashLimitOptionList = options
       self.updatedDate = updatedDate
     },
@@ -78,6 +75,7 @@ export const CashLimitModel = types
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
+        console.log('self.selectedOption', self.selectedOption)
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreasedLimit) {
           self.updatedDate = moment().format('YYYY-MM-DD H:mm:SS')
