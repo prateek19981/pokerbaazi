@@ -33,11 +33,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const {
     kycRemainingSteps,
-    personalInformation
+    personalInformation,
   } = store.UserStore
   const { CashierStore } = store
   const {
-    getCashierData
+    getCashierData,
   } = store.CashierStore
 
   const {
@@ -58,6 +58,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     perTransactionAmountLimitCommission,
     dailyTransactionAmountLimitCommission,
     dailyTransactionAmountLimitUsedCommission,
+    withdrawProcessedBy,
   } = store.WithDrawStore
   const { showDialog, showDialogWithView } = store.ToasterStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
@@ -110,7 +111,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           action: () => {},
           style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
         },
-      ]
+      ],
     })
   }
 
@@ -138,7 +139,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             action: () => {},
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
-        ]
+        ],
       })
       return
     }
@@ -196,7 +197,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     withdrawAmount()
   }
   const renderPopUpForDailyLimitExhaust = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -219,10 +219,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly every day</Text>
+            <Text style={styles.PopUpText2}>You can withdraw up
+              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
+              every day</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -230,7 +232,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     )
   }
   const renderPopUpForTransactionLimitExceed = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -254,10 +255,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
             <Text style={styles.PopUpText2}>Withdrawals more
-              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be instant</Text>
+              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
+              instant</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -324,7 +326,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       <ScreenHeader title={'Commission'} />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
         <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
+          <LoadProgress visible={true} />
         </View>
       )}
       {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
@@ -405,7 +407,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               </View>
             </CardView>
             <CardView style={styles.KycStatusContainer}>
-              <View style={ styles.BalanceDetails }>
+              <View style={styles.BalanceDetails}>
                 <Text style={styles.KycStatusLabel}>KYC Status</Text>
                 <Text style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
               </View>
@@ -413,7 +415,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             <CardView isTouchable={true} style={styles.TdsCardContainer} onPress={goToTdsPolicy}>
               <View style={styles.TdsCard}>
                 <View style={styles.TdsPolicyLabelContainer}>
-                  <TDSIcon/>
+                  <TDSIcon />
                   <View style={styles.TdsPolicyTextContainer}>
                     <Text style={styles.TdsPolicyText}>TDS Policy</Text>
                     <Text style={styles.TdsPolicySubText}>View our TDS policy</Text>
@@ -445,7 +447,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
           { info: 'Fee', value: addCommasToNumber(fee) },
           { info: 'TDS - TDS applicable on winnings', value: addCommasToNumber(tds) },
-          { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' }
+          { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' },
         ]}
         buttons={[{ actionText: 'PROCEED', action: onTdsProceed, style: { button: {}, text: {} } }]}
       />

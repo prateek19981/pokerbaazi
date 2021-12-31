@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   LinearProgress,
 } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, Device } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -50,7 +50,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     dailyTransactionAmountLimit,
     dailyTransactionAmountLimitUsed,
     withdrawLimits,
-    toggleShowCashierRAFPopUp
+    withdrawProcessedBy,
+    toggleShowCashierRAFPopUp,
   } = store.WithDrawStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -98,7 +99,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForDailyLimitExhaust = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -143,7 +143,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -151,7 +151,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForTransactionLimitExceed = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -195,7 +194,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -203,7 +202,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForGatewayFee = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -230,7 +228,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.PopUpText2}>Withdrawal made from deposited amount without playing</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -332,7 +330,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       }
       timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
-        toggleShowCashierRAFPopUp(true)
         navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
         store.WithDrawStore.toggleWithdrawDoneStatus(false)
       }, 1000)
