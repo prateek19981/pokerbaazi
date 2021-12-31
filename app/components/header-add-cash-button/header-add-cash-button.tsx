@@ -2,7 +2,7 @@ import React from 'react'
 import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
 import { makeStyles } from './header-add-cash-button.style'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -45,7 +45,22 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     )
   }
 
-  if (Device.isFree || Device.isSchool) {
+  if (Device.isFull) {
+    return (
+      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={navigateToCashier}>
+        {isBalanceInitiallyFetched ? (
+          <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+        ) : (
+          <View style={styles.LoaderContainer}>
+            <ActivityIndicator size={'small'}/>
+          </View>
+        )}
+        <View style={styles.AddIconWrapper}>
+          <Icon name={'addition'} color={colors.palette.white} size={12}/>
+        </View>
+      </TouchableOpacity>
+    )
+  } else {
     return (
       <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
@@ -61,20 +76,6 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
         </View>
       </TouchableOpacity>
     )
-  } else {
-    return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={navigateToCashier}>
-        {isBalanceInitiallyFetched ? (
-          <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
-        ) : (
-          <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'small'}/>
-          </View>
-        )}
-        <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.white} size={12}/>
-        </View>
-      </TouchableOpacity>
-    )
   }
+
 })

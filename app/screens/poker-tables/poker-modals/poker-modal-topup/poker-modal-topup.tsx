@@ -229,12 +229,12 @@ const PokerModalTopupComponent = memo(
     }
 
     const goToAddCash = () => {
-      if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
-      } else {
+      if (Device.isFull) {
         closeModal()
         const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
         navigation.navigate('CashierAddCash', params)
+      } else {
+        store.CashierStore.claimPracticeChips(screenId)
       }
     }
 
@@ -280,7 +280,7 @@ const PokerModalTopupComponent = memo(
                 style={styles.AddCashButton}
                 onPress={goToAddCash}
               >
-                <Text style={styles.SmallText}>{Device.isFree ? 'CLAIM FREE CHIPS' : 'ADD CASH'}</Text>
+                <Text style={styles.SmallText}>{Device.isFull ? 'ADD CASH' : 'CLAIM FREE CHIPS'}</Text>
               </TouchableOpacity>
             </View>
           </View>
