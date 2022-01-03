@@ -124,6 +124,7 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   HomeTourneySatelliteExplanation,
+  AppSettings,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -188,7 +189,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
         }}/>
       ),
     }
-  }, [])
+  }, [colors])
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
@@ -367,6 +368,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='AppSettings' component={AppSettings} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

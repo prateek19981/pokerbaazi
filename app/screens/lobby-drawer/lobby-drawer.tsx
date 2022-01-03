@@ -155,6 +155,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Hand History</Text>
           </TouchableOpacity>
         )}
+        {!Device.isRelease && (
+          <TouchableOpacity
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            onPress={() => onPressNavigateToScreen('AppSettings')}
+            style={styles.Button}
+          >
+            <Icon name={'more-terms'} size={20} />
+            <Text style={styles.MenuItemText}>{'App Settings'}</Text>
+          </TouchableOpacity>
+        )}
         {Device.isFree && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -203,16 +213,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           >
             <Icon name={'more-terms'} size={20} />
             <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
-          </TouchableOpacity>
-        )}
-        {!Device.isRelease && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={store.AppStaticConfigStore.toggleDarkTheme}
-            style={styles.Button}
-          >
-            <Icon name={'more-terms'} size={20} />
-            <Text style={styles.MenuItemText}>{darkThemeEnabled ? 'Disable Dark Theme' : 'Enable Dark Theme'}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}>
