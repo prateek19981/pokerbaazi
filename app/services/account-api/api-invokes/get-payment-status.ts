@@ -12,8 +12,9 @@ export class GetPaymentStatus implements BaseApiHandler {
     const queryString = getQueryString(params)
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_PAYMENT_STATUS}?${queryString}`, {
       baseURL: config.TRANSACTION_API,
-      transformResponse: this.transformResponse
+      transformResponse: this.transformResponse,
     })
+
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
   }
@@ -29,9 +30,9 @@ export class GetPaymentStatus implements BaseApiHandler {
     return {
       amount: data.amount,
       totalAmount: +data.total_amount_with_bonus || 0,
-      createdDate: data.created_date,
-      depositCode: data.deposit_code,
-      depositCodeDesc: data.deposit_code_description,
+      createdDate: data.created_date ? data.created_date : '',
+      depositCode: data.deposit_code ? data.deposit_code : '',
+      depositCodeDesc: data.deposit_code_description ? data.deposit_code_description : '',
       paymentStatus: data.status,
       txnid: data.txnid,
       updatedDate: data.updated_date,
@@ -42,7 +43,7 @@ export class GetPaymentStatus implements BaseApiHandler {
       aadharDigilockerUrl: data.digilocker_url || '',
       releaseMessage: data?.release_message || '',
       userSelectedState: data?.state_data?.state_name || '',
-      digiLockerUrlError: data?.digilocker_url_error || ''
+      digiLockerUrlError: data?.digilocker_url_error || '',
     }
   }
 }
