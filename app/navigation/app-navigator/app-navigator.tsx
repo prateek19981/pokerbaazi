@@ -124,6 +124,7 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   HomeTourneySatelliteExplanation,
+  PokerSchoolPracticeGames,
   AppSettings,
 } from '@screens'
 import * as styles from './app-navigator.styles'
@@ -241,7 +242,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
        {/* <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} /> */}
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      {/* <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} /> */}
+       <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -399,9 +400,10 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
-        {/* <LobbySchoolStack.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={styles.mainScreenConfig}/> */}
-        {/* <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/> */}
+        <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
       </LobbySchoolStack.Navigator>
+      <ActiveTableBadge/>
+      <PokerSetTables />
     </>
   )
 })
