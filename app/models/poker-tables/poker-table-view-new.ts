@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { RoomHandler, SfsConnector } from '@services'
+import { joinedZoomLobby, RoomHandler, SfsConnector } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -12,6 +12,11 @@ export enum CONNECT_STATUS {
   CANNOT_CONNECT = 2,
   CONNECTED = 3,
   ERROR = 4,
+}
+const TABLE_QUIT_MSG = {
+  NEW_TABLE: 'Shifting user to a new table',
+  BURST_OUT: 'User burst out',
+  LEFT_TABLE: 'User requested to leave table'
 }
 const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
@@ -185,13 +190,15 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       console.log('Auto Quit Table', data)
       // data.isSuccess && self.autoExitTable()
+      const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
 
       console.log({
         smallBlind: self.room.roomProperties.smallBlind,
         bigBlind: self.room.roomProperties.bigBlind,
         tableId: self.tableId,
         minBuyIn: self.room.roomProperties.minBuyIn,
-        maxBuyIn: self.room.roomProperties.maxBuyIn
+        maxBuyIn: self.room.roomProperties.maxBuyIn,
+        zoomLobbyName: zoomLobbyProperties.lobbyName
       })
       data.isSuccess &&
         self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
@@ -199,26 +206,30 @@ const pokerTableModelHooks = (self) => ({
           bigBlind: self.room.roomProperties.bigBlind,
           tableId: self.id,
           minBuyIn: self.room.roomProperties.minBuyIn,
-          maxBuyIn: self.room.roomProperties.maxBuyIn
+          maxBuyIn: self.room.roomProperties.maxBuyIn,
+          zoomLobbyName: zoomLobbyProperties.lobbyName
         })
-      self.connector.joinedRoom['Zoom-buy-in'] = self.connector.joinedRoom[self.roomId]
+      const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+      self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
       self.connector.joinedRoom[self.roomId] = undefined
       unset(self.connector.joinedRoom, self.roomId)
-      self.roomId = 'Zoom-buy-in'
+      self.roomId = `Zoom-buy-in-${tableIndex}`
     }
   },
 
-  changeToNewTable: (data) => {
-    self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom['Zoom-buy-in']
-    self.connector.joinedRoom['Zoom-buy-in'] = undefined
-    unset(self.connector.joinedRoom, 'Zoom-buy-in')
+  changeToNewTable: flow (function* (data) {
+    self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
+    self.connector.joinedRoom[self.roomId] = undefined
+    unset(self.connector.joinedRoom, self.roomId)
     self.roomId = data.tableName
-    self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
-      timestamp: null
+    self.eventQueueManager.emit('model', 'table-zoom-buy-in-hide', {
+      timestamp: null,
+      handleModal: false
     })
-    self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-    self.setInitialized(false)
-  },
+    yield self.connector.joinRoomRequest(self.roomId)
+    // self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+    // self.setInitialized(false)
+  }),
 
   connect: flow(function* () {
     try {

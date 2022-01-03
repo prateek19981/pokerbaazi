@@ -31,7 +31,6 @@ const PokerModalBuyInComponent = memo(
       reserveSeatActionMessage: '',
       reserveTimer: 0,
     }).current
-    const { joinZoomGameRequest } = store.HomeCashGamesGroupsStore
 
     const errorFalseRef = useRef<View>(null)
 
@@ -45,6 +44,7 @@ const PokerModalBuyInComponent = memo(
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
+    const zoomLobbyName = useRef(null)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -72,6 +72,11 @@ const PokerModalBuyInComponent = memo(
 
     const setErrorFalseRef = useRef((value) => {
       errorFalseRef.current.setNativeProps({ display: `${value}` })
+    }).current
+
+    const setZoomLobbyName = useRef((value) => {
+      console.log('setZoomLobbyName', value)
+      zoomLobbyName.current = value
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -149,8 +154,13 @@ const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount()
-      onPress && onPress(parseInt(buyInData.sliderContent))
-      !onPress && joinZoomGameRequest(buyInData.sliderContent)
+      if (onPress) {
+        onPress(parseInt(buyInData.sliderContent))
+      } else {
+        console.log(buyInData.sliderContent, zoomLobbyName.current, '====')
+        store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInData.sliderContent, zoomLobbyName.current)
+      }
+
     }
 
     const goToAddCash = () => {
@@ -174,6 +184,7 @@ const PokerModalBuyInComponent = memo(
       setTopUpMessageRef,
       setErrorFalseRef,
       setErrorTrueRef,
+      setZoomLobbyName
     }))
 
     return (
@@ -325,7 +336,12 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
     zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
     zoomGameBuyIn.current && zoomGameBuyIn.current.setSliderContent(roundedMaxBuyIn)
     zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
+    // zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
+    if (data.zoomLobbyName) {
+      console.log(data.zoomLobbyName, 'zoomLobbyName')
+      store.HomeCashGamesGroupsStore.joinZoomLobby(data.zoomLobbyName)
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.zoomLobbyName)
+    }
   }).current
 
   const show = async (data) => {
@@ -342,13 +358,11 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
     updateModalUI(data)
   }
 
-  const hide = () => {
+  const hide = (handleModal = true) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-    // if (handleBuyIn) {
-    props.handleBuyInModal()
-    // }
+    handleModal && props.handleBuyInModal()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

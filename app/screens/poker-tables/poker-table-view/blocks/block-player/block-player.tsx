@@ -665,6 +665,11 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
     const hideMultiple = (time:number, seatIdArr:[]) => {
       const animArr = []
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+        setEmpty(true)
+      } else {
+        setEmpty(false)
+      }
       seatIdArr.forEach(seatId => {
         const meta = metadata[seatId]
         if (meta) {
