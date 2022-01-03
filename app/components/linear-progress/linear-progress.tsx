@@ -24,7 +24,7 @@ export const LinearProgress: React.FunctionComponent<LinearProgressProps> = (pro
         <Image style={styles.Image} source={images['progress_drag_icon']} resizeMode='cover' />
       </View>
       <View style={[styles.TextContainer, { left: (progress * width - 2) }]}>
-        <Text style={styles.LimitText}>{convertNumberToCommasKLC(progress, false, true)}</Text>
+        <Text style={styles.LimitText}>{convertNumberToCommasKLC(limit, false, true)}</Text>
       </View>
     </View>
   )

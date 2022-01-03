@@ -2,21 +2,24 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 
 import { Animated, ActivityIndicator, TextInput, View, TouchableOpacity, Text } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { images } from '@utils'
+import { images, randomNumberGenerator } from '@utils'
+import { translate } from '@translate'
+import { useStores } from '@models'
 
 import { CustomImage } from '../custom-image'
 
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
-import { translate } from '@translate'
 
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) => {
 
+  const store = useStores()
+
   const {
     defaultVisible = true,
-    backgroundColor = colors.palette.black35,
+    backgroundColor = colors.palette.black60,
     timeout,
     buttonText = 'Close',
     onOpen,
@@ -29,6 +32,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   // const gameTypeImageRef = useRef<View>(null)
   const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
+  const blockerFairPlayMessageRef = useRef<TextInput>(null)
   const buttonRef = useRef<TouchableOpacity>(null)
 
   const visibilityState = useRef<boolean>(defaultVisible)
@@ -58,6 +62,12 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
       if (!timeoutRef.current && timeout && onTimeout) {
         timeoutRef.current = setTimeout(onTimeout, timeout)
+      }
+      const loaderMessages = store.AppStaticConfigStore.loaderConfig?.loaderMessages || []
+
+      if (loaderMessages.length) {
+        const randomIndex = randomNumberGenerator(0, loaderMessages.length - 1)
+        blockerFairPlayMessageRef.current.setNativeProps({ text: loaderMessages[randomIndex] })
       }
 
       if (visibilityState.current) {
@@ -153,15 +163,28 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         editable={false}
         underlineColorAndroid={null}
       />
-      <Text style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</Text>
-      <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play}/>
-      <Text style={styles.FairPlayText}>{translate('pokerTable.fairPlayMessage')}</Text>
-      <View style={styles.ButtonContainer}>
-        <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
-          <Text style={styles.ButtonText}>{buttonText}</Text>
-        </TouchableOpacity>
-      </View>
 
+      <TextInput
+        style={styles.FairPlayText}
+        ref={blockerFairPlayMessageRef}
+        defaultValue={translate('pokerTable.fairPlayMessage')}
+        editable={false}
+        underlineColorAndroid={null}
+        multiline={true}
+      />
+
+      <View style={styles.BottomViewContainer}>
+        <View style={styles.SecuredByContainer}>
+          <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
+          <Text style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</Text>
+        </View>
+        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} resizeMode={'contain'}/>
+        <View style={styles.ButtonContainer}>
+          <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
+            <Text style={styles.ButtonText}>{buttonText}</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
     </Animated.View>
   )
 }))

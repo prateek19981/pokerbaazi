@@ -1,6 +1,7 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 import { getAvatarIcon, getQueryString } from '@utils'
+import { config } from '@config'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -11,10 +12,9 @@ export class GetWithdrawLimits implements BaseApiHandler {
    */
   async invoke(): Promise<APIResult> {
     // TODO: define request type.
-    // const queryString = getQueryString('')
     const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WITHDRAW_LIMITS}`,
       {
-        baseURL: 'https://nxtgenapiqa.alphabetabox.com/txn'
+        baseURL: config.TRANSACTION_API,
       })
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {

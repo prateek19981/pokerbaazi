@@ -185,8 +185,15 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const userHide = (time) => {
     playerRef.current && playerRef.current.hide(time, seatIds[0])
   }
+  const userHideMultiple = (time) => {
+    playerRef.current && playerRef.current.hideMultiple(time, seatIds.slice(1))
+  }
   const userShow = (time) => {
     playerRef.current && playerRef.current.show(time, users[0])
+  }
+
+  const userShowMultiple = (time) => {
+    playerRef.current && playerRef.current.showMultiple(time, users.slice(1), [])
   }
 
   const userInit = (time) => {
@@ -771,6 +778,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
         </View>
         <View style={styles.Column}>
           <Button
+            title="show multiple"
+            onPress={() => userShowMultiple(0)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="50%"
+            onPress={() => userShowMultiple(100)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="null"
+            onPress={() => userShowMultiple(null)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
             title="hide"
             onPress={() => userHide(0)}
             titleStyle={styles.TableButtonTitle}
@@ -787,6 +817,29 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
           <Button
             title="null"
             onPress={() => userHide(null)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="hide multiple"
+            onPress={() => userHideMultiple(0)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="50%"
+            onPress={() => userHideMultiple(100)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="null"
+            onPress={() => userHideMultiple(null)}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}

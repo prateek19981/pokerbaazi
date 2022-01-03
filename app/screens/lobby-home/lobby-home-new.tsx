@@ -8,7 +8,7 @@ import {
   ScrollView,
   Text,
   FlatList,
-  Animated,
+  Animated, RefreshControl,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -53,6 +53,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
+
+  const [isRefreshing, setRefreshing] = useState(false)
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -165,6 +167,17 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
+
+  const getAppConfig = async() => {
+    try {
+      setRefreshing(true)
+      await store.AppConfigStore.fetchAppConfig()
+      await store.CashierStore.getCashierData('balance-home', false, false)
+      await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+    } finally {
+      setRefreshing(false)
+    }
+  }
 
   const navigateTo = (data) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
@@ -433,6 +446,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     <ScrollView
       showsVerticalScrollIndicator={false}
       showsHorizontalScrollIndicator={false}
+      refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getAppConfig} />}
     >
       <View style={styles.SectionParentContainer}>
         {homeConfig.sections.map(renderSection)}

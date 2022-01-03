@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
 import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton } from '@components'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -21,9 +21,9 @@ export interface HomePracticeGamesProps {
 }
 
 const customProps = {
-  title: Device.isFree ? 'Free Games' : 'Freerolls & Practice',
-  dropDownHeight: Device.isFree ? 90 : 180,
-  dropDownWidth: Device.isFree ? 180 : 230,
+  title: Device.isFull ? 'Freerolls & Practice' : 'Free Games',
+  dropDownHeight: Device.isFull ? 180 : 90,
+  dropDownWidth: Device.isFull ? 230 : 180,
 }
 
 const dropDownData = [
@@ -68,7 +68,7 @@ const dropDownDataFree = [
   },
 ]
 
-const finalDropDownData = Device.isFree ? dropDownDataFree : dropDownData
+const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
   const navigation = useNavigation()

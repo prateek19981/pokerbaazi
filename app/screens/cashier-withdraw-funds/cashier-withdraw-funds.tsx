@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   LinearProgress,
 } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, Device } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device } from '@utils'
 import { colors, fonts, Icon } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -50,6 +50,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     dailyTransactionAmountLimit,
     dailyTransactionAmountLimitUsed,
     withdrawLimits,
+    withdrawProcessedBy,
+    toggleShowCashierRAFPopUp,
   } = store.WithDrawStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -58,6 +60,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [isLoading, setLoading] = useState(true)
+  const timeoutRef = useRef(null)
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -70,11 +73,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       setLoading(false)
     })()
   }, []))
-  useEffect(useCallback(() => {
+  useEffect(() => {
     (async () => {
       await store.WithDrawStore.getWithdrawLimits(screenId)
     })()
-  }, []))
+    return (
+      clearTimeout(timeoutRef.current)
+    )
+  }, [])
 
   const withdrawAmount = debounce(async () => {
     await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
@@ -93,7 +99,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForDailyLimitExhaust = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -116,7 +121,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every day</Text>
+            <Text style={styles.PopUpText2}>You can withdraw up
+              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every
+              day</Text>
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -136,7 +143,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -144,7 +151,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForTransactionLimitExceed = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -188,7 +194,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </View>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -196,7 +202,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     )
   }
   const renderPopUpForGatewayFee = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -223,7 +228,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.PopUpText2}>Withdrawal made from deposited amount without playing</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -276,7 +281,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsed + withdrawalAmount >= dailyTransactionAmountLimit) {
+    if (withdrawalAmount && dailyTransactionAmountLimitUsed + withdrawalAmount > dailyTransactionAmountLimit) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
@@ -295,28 +300,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           },
         ],
         renderableView: renderPopUpForDailyLimitExhaust,
-      })
-      return
-    }
-    if (withdrawalAmount) {
-      showDialogWithView({
-        id: screenId,
-        status: DIALOG_STATE.REQUESTED,
-        header: 'accountApi.dailyLimitExhaustHeading',
-        style: styles.SupportMailText,
-        buttons: [
-          {
-            actionText: 'CANCEL',
-            action: () => {},
-            style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
-          },
-          {
-            actionText: 'PROCEED',
-            action: () => { withdrawAmount() },
-            style: { button: styles.LimitProceedKYCButton },
-          },
-        ],
-        renderableView: renderPopUpForGatewayFee,
       })
       return
     }
@@ -345,9 +328,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           style: styles.SupportMailText,
         })
       }
-      setWithdrawalAmount('')
-      navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
-      store.WithDrawStore.toggleWithdrawDoneStatus(false)
+      timeoutRef.current = setTimeout(() => {
+        setWithdrawalAmount('')
+        navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+        store.WithDrawStore.toggleWithdrawDoneStatus(false)
+      }, 1000)
     })
     return () => { task.cancel() }
   }

@@ -16,7 +16,8 @@ export const TransactionData = types.model('TransactionData', {
   status: types.string,
   subType: types.string,
   transId: types.string,
-  depositCode: types.maybeNull(types.string)
+  depositCode: types.maybeNull(types.string),
+  isFraud: types.boolean
 })
 
 export const WalletTransactionModel = types
@@ -38,13 +39,8 @@ export const WalletTransactionModel = types
     offset: {},
     limit: 10,
     totalPages: {},
-    showCashierRAFPopup: true,
   }))
   .actions((self) => {
-
-    const toggleShowCashierRAFPopUp = (status: boolean) =>{
-      self.showCashierRAFPopup = status
-    }
 
     const toggleRevertStatus = (status: boolean) => {
       self.isRevertSuccessful = status
@@ -203,7 +199,7 @@ export const WalletTransactionModel = types
       }
     })
 
-    return { fetchTransactions, revertTransaction, resetData, toggleShowCashierRAFPopUp }
+    return { fetchTransactions, revertTransaction, resetData }
 
   })
 

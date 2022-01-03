@@ -33,11 +33,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const {
     kycRemainingSteps,
-    personalInformation
+    personalInformation,
   } = store.UserStore
   const { CashierStore } = store
   const {
-    getCashierData
+    getCashierData,
   } = store.CashierStore
 
   const {
@@ -58,11 +58,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     perTransactionAmountLimitCommission,
     dailyTransactionAmountLimitCommission,
     dailyTransactionAmountLimitUsedCommission,
-    withdrawLimits,
+    withdrawProcessedBy,
   } = store.WithDrawStore
-  const {
-    toggleShowCashierRAFPopUp,
-  } = store.WalletTransactionStore
   const { showDialog, showDialogWithView } = store.ToasterStore
   const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
@@ -114,7 +111,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           action: () => {},
           style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
         },
-      ]
+      ],
     })
   }
 
@@ -142,7 +139,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             action: () => {},
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
-        ]
+        ],
       })
       return
     }
@@ -171,7 +168,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsedCommission + withdrawalAmount >= dailyTransactionAmountLimitCommission) {
+    if (withdrawalAmount && dailyTransactionAmountLimitUsedCommission + withdrawalAmount > dailyTransactionAmountLimitCommission) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
@@ -196,48 +193,10 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       })
       return
     }
-    if (withdrawalAmount) {
-      showDialogWithView({
-        id: screenId,
-        status: DIALOG_STATE.REQUESTED,
-        header: 'accountApi.dailyLimitExhaustHeading',
-        style: styles.SupportMailText,
-        buttons: [
-          {
-            actionText: 'CANCEL',
-            action: () => {},
-            style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
-          },
-          {
-            actionText: 'PROCEED',
-            action: () => {
-              isTransferring.current = !isWithdraw
-              withdrawAmount()
-            },
-            style: { button: styles.LimitProceedKYCButton },
-          },
-        ],
-        renderableView: renderPopUpForGatewayFee,
-      })
-      return
-    }
     isTransferring.current = !isWithdraw
     withdrawAmount()
   }
-  const renderLimitItem = (item) => {
-    return (
-      <View style={styles.PopUpRowView}>
-        <View style={styles.PopUpFirstColumnBoxView}>
-          <Text style={styles.PopUpFirstColumnText}>{item.item.coinsGeneratedMin > 0 ? item.item.coinsGeneratedMin + '-' : 'Upto '}{item.item.coinsGeneratedMax}</Text>
-        </View>
-        <View style={styles.PopUpSecondColumn}>
-          <Text style={styles.PopUpSecondColumnText}>{item.item.limit}</Text>
-        </View>
-      </View>
-    )
-  }
   const renderPopUpForDailyLimitExhaust = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -260,27 +219,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           </View>
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly every day</Text>
-
-            <View style={styles.TableView}>
-              <View style={styles.PopUpRowView}>
-                <View style={styles.PopUpFirstColumnHeader}>
-                  <Text style={styles.PopUpHeaderText}>Coins Generated</Text>
-                </View>
-                <View style={styles.PopUpSecondColumnHeader}>
-                  <Text style={styles.PopUpHeaderText}>Limit</Text>
-                </View>
-              </View>
-              {withdrawLimits && (
-                <FlatList data={withdrawLimits}
-                  renderItem={renderLimitItem}
-                  showsVerticalScrollIndicator={false}
-                  accessible={false} />
-              )}
-            </View>
+            <Text style={styles.PopUpText2}>You can withdraw up
+              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
+              every day</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
@@ -288,7 +232,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     )
   }
   const renderPopUpForTransactionLimitExceed = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
     return (
       <View style={styles.PopUpContent}>
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -312,69 +255,17 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           <View style={styles.PopUpRightContent}>
             <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
             <Text style={styles.PopUpText2}>Withdrawals more
-              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be instant</Text>
-
-            <View style={styles.TableView}>
-              <View style={styles.PopUpRowView}>
-                <View style={styles.PopUpFirstColumnHeader}>
-                  <Text style={styles.PopUpHeaderText}>Coins Generated</Text>
-                </View>
-                <View style={styles.PopUpSecondColumnHeader}>
-                  <Text style={styles.PopUpHeaderText}>Limit</Text>
-                </View>
-              </View>
-              {withdrawLimits && (
-                <FlatList data={withdrawLimits}
-                  renderItem={renderLimitItem}
-                  showsVerticalScrollIndicator={false}
-                  accessible={false} />
-              )}
-            </View>
+              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
+              instant</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
             </View>
           </View>
         </View>
       </View>
     )
   }
-  const renderPopUpForGatewayFee = () => {
-    const tomorrow = moment(new Date()).add(1, 'day').format('ll')
-    return (
-      <View style={styles.PopUpContent}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          disabled={false}
-          style={styles.PendingStatusContainer}
-          // onPress={onPendingPress}
-        >
-          <View style={styles.PendingTextStatusContainer}>
-            <Text style={styles.LeftTextStatus}>Pending</Text>
-          </View>
-        </TouchableOpacity>
-        <View style={styles.DetailsView}>
-          <View style={styles.ArrowView}>
-            <View style={styles.TopOuterCircle}>
-              <View style={styles.TopInnerCircle} />
-            </View>
-            <View style={styles.DashLine2} />
-            <View style={styles.BottomOuterCircle}>
-              <View style={styles.BottomInnerCircle} />
-            </View>
-          </View>
-          <View style={styles.FeePopUpRightContainer}>
-            <Text style={styles.PopUpText1}>4% Gateway Fee Applicable</Text>
-            <Text style={styles.PopUpText2}>Withdrawal made from deposited amount without playing</Text>
-            <View style={styles.PopUpProcessingView}>
-              <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{tomorrow} 11:59 PM</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-    )
-  }
-
   const onOTPSubmit = (otp) => {
     otp && withdrawMoney(screenId, otp, true, isTransferring.current)
   }
@@ -394,7 +285,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     const task = InteractionManager.runAfterInteractions(() => {
       setWithdrawalAmount('')
       updateCashierData()
-      toggleShowCashierRAFPopUp(true)
       navigation.navigate('CashierTransactions', { screen: 'Commission' })
       toggleWithdrawDoneStatus(false)
     })
@@ -436,7 +326,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       <ScreenHeader title={'Commission'} />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
         <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
+          <LoadProgress visible={true} />
         </View>
       )}
       {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
@@ -511,13 +401,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                   progress={(dailyTransactionAmountLimitUsedCommission === 0) ? 0 : (dailyTransactionAmountLimitUsedCommission / dailyTransactionAmountLimitCommission)}
                   startColor={colors.palette.green0F}
                   endColor={colors.palette.greyEB}
-                  limit={dailyTransactionAmountLimitCommission}
+                  limit={dailyTransactionAmountLimitUsedCommission}
                 />
                 <SliderDragArrow />
               </View>
             </CardView>
             <CardView style={styles.KycStatusContainer}>
-              <View style={ styles.BalanceDetails }>
+              <View style={styles.BalanceDetails}>
                 <Text style={styles.KycStatusLabel}>KYC Status</Text>
                 <Text style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</Text>
               </View>
@@ -525,7 +415,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             <CardView isTouchable={true} style={styles.TdsCardContainer} onPress={goToTdsPolicy}>
               <View style={styles.TdsCard}>
                 <View style={styles.TdsPolicyLabelContainer}>
-                  <TDSIcon/>
+                  <TDSIcon />
                   <View style={styles.TdsPolicyTextContainer}>
                     <Text style={styles.TdsPolicyText}>TDS Policy</Text>
                     <Text style={styles.TdsPolicySubText}>View our TDS policy</Text>
@@ -557,7 +447,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           { info: 'Taxable Amount', value: addCommasToNumber(taxableAmount) },
           { info: 'Fee', value: addCommasToNumber(fee) },
           { info: 'TDS - TDS applicable on winnings', value: addCommasToNumber(tds) },
-          { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' }
+          { info: '', value: taxableAmount > 0 ? `(5% of ${addCommasToNumber(taxableAmount)})` : '' },
         ]}
         buttons={[{ actionText: 'PROCEED', action: onTdsProceed, style: { button: {}, text: {} } }]}
       />

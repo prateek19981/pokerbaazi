@@ -246,6 +246,8 @@ const PokerModalBuyInComponent = memo(
                     value={+buyInData.sliderContent}
                     onValueChange={setSliderValue}
                     debounceDelay={0}
+                    sliderMax={buyInData.maxBuyIn}
+                    sliderMin={buyInData.minBuyIn}
                   />
                 </View>
                 <View style={styles.BuyInLabelContainer}>
@@ -344,7 +346,7 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
     Keyboard.dismiss()
     zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
     // if (handleBuyIn) {
-      props.handleBuyInModal()
+    props.handleBuyInModal()
     // }
   }
 
