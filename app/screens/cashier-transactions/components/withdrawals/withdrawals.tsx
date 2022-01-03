@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Text, View, TouchableOpacity } from 'react
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, CustomImage, GenericErrorLottie, CustomButton, LoadProgress } from '@components'
+import { CardView, GenericErrorLottie, CustomButton, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -15,7 +15,6 @@ import { WalletTransactionTabs } from '../../../../models/wallet-transaction/con
 import { styles } from './withdrawals.styles'
 import ArrowDown from '../../assets/status-arrow-down.svg'
 import ArrowUp from '../../assets/status-arrow-up.svg'
-import { types } from 'mobx-state-tree'
 
 const screenId = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
@@ -37,7 +36,6 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const {
     lastWithdrawTxnId,
     toggleShowCashierRAFPopUp,
-    showCashierRAFPopup,
   } = store.WithDrawStore
   const { showDialog } = store.ToasterStore
 
