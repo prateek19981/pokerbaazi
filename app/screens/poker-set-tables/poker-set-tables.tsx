@@ -50,22 +50,27 @@ export const PokerSetTables = observer(
           openTableList.current = []
         }
       } else if (event === 'zoom-go-to-table') {
-        RootNavigation.navigate('SwitchTabs', {
-          screen: 'PokerTableMain',
-          params: {
-            openTableIds: [
-              {
-                roomId: data.tableName,
-                serverAddress: data.serverAddress,
-                newGameEngine: true,
-                gameId: 1,
-                id: data.tableName.replaceAll(' ', '-'),
-                lobbyId: 11
-              },
-            ],
-            disableAnimation: true,
-          },
-        })
+        const buyinTable = store.PokerTables.find((table) => table.roomId === 'Zoom-buy-in')
+        if (buyinTable) {
+          buyinTable.changeToNewTable(data)
+        } else {
+          RootNavigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: [
+                {
+                  roomId: data.tableName,
+                  serverAddress: data.serverAddress,
+                  newGameEngine: true,
+                  gameId: 1,
+                  id: data.tableName.replaceAll(' ', '-'),
+                  lobbyId: 11,
+                },
+              ],
+              disableAnimation: true,
+            },
+          })
+        }
       }
     }).current
 

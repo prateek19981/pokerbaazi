@@ -186,15 +186,38 @@ const pokerTableModelHooks = (self) => ({
       console.log('Auto Quit Table', data)
       // data.isSuccess && self.autoExitTable()
 
+      console.log({
+        smallBlind: self.room.roomProperties.smallBlind,
+        bigBlind: self.room.roomProperties.bigBlind,
+        tableId: self.tableId,
+        minBuyIn: self.room.roomProperties.minBuyIn,
+        maxBuyIn: self.room.roomProperties.maxBuyIn
+      })
       data.isSuccess &&
         self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
           smallBlind: self.room.roomProperties.smallBlind,
           bigBlind: self.room.roomProperties.bigBlind,
-          tableId: self.tableId,
+          tableId: self.id,
           minBuyIn: self.room.roomProperties.minBuyIn,
           maxBuyIn: self.room.roomProperties.maxBuyIn
         })
+      self.connector.joinedRoom['Zoom-buy-in'] = self.connector.joinedRoom[self.roomId]
+      self.connector.joinedRoom[self.roomId] = undefined
+      unset(self.connector.joinedRoom, self.roomId)
+      self.roomId = 'Zoom-buy-in'
     }
+  },
+
+  changeToNewTable: (data) => {
+    self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom['Zoom-buy-in']
+    self.connector.joinedRoom['Zoom-buy-in'] = undefined
+    unset(self.connector.joinedRoom, 'Zoom-buy-in')
+    self.roomId = data.tableName
+    self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
+      timestamp: null
+    })
+    self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+    self.setInitialized(false)
   },
 
   connect: flow(function* () {

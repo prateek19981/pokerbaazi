@@ -13,6 +13,7 @@ import { PokerModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { styles } from './zoom-modal-buy-in.styles'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
 const screenId = 'PokerModalTopup'
 
@@ -30,6 +31,7 @@ const PokerModalBuyInComponent = memo(
       reserveSeatActionMessage: '',
       reserveTimer: 0,
     }).current
+    const { joinZoomGameRequest } = store.HomeCashGamesGroupsStore
 
     const errorFalseRef = useRef<View>(null)
 
@@ -147,7 +149,8 @@ const PokerModalBuyInComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount()
-      onPress(parseInt(buyInData.sliderContent))
+      onPress && onPress(parseInt(buyInData.sliderContent))
+      !onPress && joinZoomGameRequest(buyInData.sliderContent)
     }
 
     const goToAddCash = () => {
@@ -291,10 +294,9 @@ interface ZoomModalBuyInProps{
   handleBuyInModal: () => void
   isLoading?: boolean
 }
-export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
+export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
   const store = useStores()
   const zoomGameBuyIn = useRef(null)
-  const { totalBalance } = store.CashierStore
 
   const [data, setData] = useState({
     tableId: null,
@@ -306,14 +308,13 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
 
   const updateModalUI = useRef((data) => {
     const { minBuyIn, maxBuyIn } = data
-
     const roundedMinBuyIn = Math.ceil(minBuyIn)
     const roundedMaxBuyIn = Math.floor(maxBuyIn)
 
-    if (totalBalance || totalBalance === 0) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(totalBalance)
+    if (store.CashierStore.totalBalance || store.CashierStore.totalBalance === 0) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(store.CashierStore.totalBalance)
     }
-    if (totalBalance < minBuyIn) {
+    if (store.CashierStore.totalBalance < minBuyIn) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
       zoomGameBuyIn.current && zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
@@ -363,4 +364,4 @@ export const ZoomModalBuyIn = forwardRef((props:ZoomModalBuyInProps, ref) => {
       isLoading={props.isLoading}
     />
   )
-})
+}, { forwardRef: true })
