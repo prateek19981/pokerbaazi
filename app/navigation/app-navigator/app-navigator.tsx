@@ -146,7 +146,7 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
-  const { isDark } = useTheme()
+  const { colors } = useTheme()
   const getRewardsIcon = () => {
     return (
       <>
@@ -158,25 +158,21 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
-        ? (
-            isDark ? styles.tabBarTintColors.activeColorDark : styles.tabBarTintColors.activeColor
-          )
-        : (
-            isDark ? styles.tabBarTintColors.inactiveColorDark : styles.tabBarTintColors.inactiveColor
-          )
+        ? colors.bottomTabNavigatorIconColorActive
+        : colors.bottomTabNavigatorIconColorInactive
     })
 
     const getTabIcon = focused => {
       switch (icon) {
         case 'footer-rewards':
           return <View>{focused ? <FooterRewardsActive width={20} height={20} />
-            : <IconFooter icon={icon} active={focused} isDarkTheme={isDark} />}<RewardsBadge width={16}
+            : <IconFooter icon={icon} active={focused} />}<RewardsBadge width={16}
             height={8}
             style={styles.rewardsTab} /></View>
         case 'footer-refer':
           return <View>{getRewardsIcon()}</View>
         default:
-          return <IconFooter icon={icon} active={focused} isDarkTheme={isDark} />
+          return <IconFooter icon={icon} active={focused} />
       }
     }
 
@@ -184,11 +180,15 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
-      // tabBarBackground: () => (
-      //   <BlurView blurType={isDark ? darkBlurType : lightBlurType} blurAmount={100} style={{ height: 100 }}/>
-      // ),
+      tabBarBackground: () => (
+        <View style={{
+          height: 100,
+          backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+          opacity: 0.95,
+        }}/>
+      ),
     }
-  }, [isDark])
+  }, [])
 
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>

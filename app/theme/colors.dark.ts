@@ -122,6 +122,10 @@ export const darkColors = {
   tabBarActiveIndicatorColor: palette.white,
   tabBarInactiveIndicatorColor: palette.transparent,
 
+  bottomTabNavigatorBackgroundColor: palette.blue1CF2,
+  bottomTabNavigatorIconColorActive: palette.white,
+  bottomTabNavigatorIconColorInactive: palette.gray,
+
   tournamentSectionHeaderTextColor: palette.white,
   tournamentSectionHeaderIconColor: palette.white,
 }
