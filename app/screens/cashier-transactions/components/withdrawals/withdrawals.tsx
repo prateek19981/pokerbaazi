@@ -156,7 +156,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
               )}
             </View>
           </View>
-          {(isPending && item.isFraud) &&
+          {(isPending && !item.isFraud) &&
             <CustomButton onPress={() => { props.onRevert(item.transId) }} label={'Revert'} />}
           <View style={styles.CashBalanceValue}>
             <Text style={styles.BalanceText}>{'\u20B9'}{convertNumberToCommasKLC(item.amount, false, true)}</Text>
