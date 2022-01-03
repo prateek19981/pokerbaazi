@@ -35,6 +35,8 @@ export const WithdrawModel = types
     dailyTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitUsedCommission: 0,
     showCashierRAFPopup: false,
+    lastWithdrawTxnId: null,
+    withdrawProcessedBy: ''
   }))
   .actions((self) => {
     // TODO: need to reset store on screen change and after post account-api-invokes call
@@ -74,6 +76,7 @@ export const WithdrawModel = types
       self.perTransactionAmountLimitCommission = data.commisionLimits.per_transaction_amount_limit_commision
       self.dailyTransactionAmountLimitCommission = data.commisionLimits.daily_transaction_amount_limit_commision
       self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
+      self.withdrawProcessedBy = data.withdraw_processed_by
     }
     const getWithdrawLimits = flow(function* (screenId: string) {
       try {
@@ -114,6 +117,7 @@ export const WithdrawModel = types
         // } else if (response.data.status === 'pending') {
         // }
         self.isFraud = !!(response.data && response.data.is_fraud)
+        self.lastWithdrawTxnId = response.data && response.data.ref_no
         if (isCommission && isTransfer) {
           toggleTransferSuccessModal(true)
         } else {

@@ -34,6 +34,11 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
     totalPages,
     withdrawalTransactions,
   } = store.WalletTransactionStore
+  const {
+    lastWithdrawTxnId,
+    toggleShowCashierRAFPopUp,
+    showCashierRAFPopup,
+  } = store.WithDrawStore
   const { showDialog } = store.ToasterStore
 
   useEffect(() => {
@@ -41,6 +46,8 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
       setIsLoading(true)
       await store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
       await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
+      const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(screenId, lastWithdrawTxnId) : ''
+      paymentStatus && paymentStatus === 'success' ? toggleShowCashierRAFPopUp(true) : toggleShowCashierRAFPopUp(false)
       setIsLoading(false)
     })()
   }, [])
@@ -101,7 +108,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
             </View>
           </View>)
         }
-        {status === 'Initiated' && (
+        {(status === 'Initiated' || status === 'In-Process') && (
           <View style={styles.DetailsTextContainer}>
             <Text style={styles.DetailsText1}>Gateway Response Awaited</Text>
             <Text style={styles.DetailsText2}>Withdrawal process may be stuck at gateway or bank</Text>
@@ -141,7 +148,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
                   <Text style={styles.LeftTextStatus}>{item.status}</Text>
                 </View>
               </TouchableOpacity>
-              {(item.isFraud) && (
+              {(item.isFraud && (item.status.toLowerCase() !== 'approved')) && (
                 <TouchableOpacity style={styles.ViewStatusButton} onPress={() => toggleDetailsStatus(item.transId)}>
                   <Text style={styles.ViewStatusText}>View Status</Text>
                   {(showStatusDetails === item.transId) ? (<ArrowUp />) : (<ArrowDown />)}

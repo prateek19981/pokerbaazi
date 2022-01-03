@@ -22,20 +22,20 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   aadharDigilockerUrl: types.maybeNull(types.string),
   releaseMessage: types.maybeNull(types.string),
   userSelectedState: types.maybeNull(types.string),
-  digiLockerUrlError: types.maybeNull(types.string)
+  digiLockerUrlError: types.maybeNull(types.string),
 })
 
 const JuspayOrderInfo = types.model('', {
   id: types.string,
   orderId: types.string,
   clientAuthToken: types.string,
-  clientTokenExpiry: types.number
+  clientTokenExpiry: types.number,
 })
 
 const cardIconItem = types.model('CardIconItem', {
   name: types.string,
   code: types.string,
-  logo: types.string
+  logo: types.string,
 })
 
 export const PaymentModel = types
@@ -51,7 +51,7 @@ export const PaymentModel = types
       cardStore: CardStore,
       upiStore: UPIStore,
       netBankingStore: NetBankingStore,
-      walletStore: Wallets
+      walletStore: Wallets,
     }),
     selectedPaymentMethod: types.enumeration<PaymentMethods>(
       'PaymentMethods',
@@ -65,7 +65,7 @@ export const PaymentModel = types
     newUPI: types.string,
     juspayCustomerId: types.maybeNull(types.string),
     juspayOrderInfo: JuspayOrderInfo,
-    cardIcons: types.array(cardIconItem)
+    cardIcons: types.array(cardIconItem),
   }).extend(withRootStore)
   .volatile(() => ({
     isPaymentGatewayLoading: false,
@@ -78,7 +78,7 @@ export const PaymentModel = types
     availableApps: null,
     lastTransaction: {},
     appliedDepositCode: null,
-    amountSuggestions: null
+    amountSuggestions: null,
   }))
   .actions((self) => {
 
@@ -167,7 +167,7 @@ export const PaymentModel = types
         'amount': self.amount,
         'code': self.appliedDepositCode,
         'gateway_code': self.selectedPaymentMode,
-        'payment_method': self.selectedPaymentMethod
+        'payment_method': self.selectedPaymentMethod,
       }
       switch (self.selectedPaymentMethod) {
         case 'card': {
@@ -249,7 +249,7 @@ export const PaymentModel = types
         self.rootStore.showApiError({
           error,
           defaultError: 'getPaymentStoreDataFailed',
-          sentryLogText: 'getPaymentGateway'
+          sentryLogText: 'getPaymentGateway',
         })
         return ''
       }
@@ -268,16 +268,16 @@ export const PaymentModel = types
         const dynamicValues = {}
         if (error.code === 422028) {
           const amount = error.message.split(':')[1]
-          dynamicValues["AMOUNT"] = amount || 25
+          dynamicValues['AMOUNT'] = amount || 25
         } else if (error.code === 422104) {
           const state = error.message
-          dynamicValues["STATE_NAME"] = state
+          dynamicValues['STATE_NAME'] = state
         }
         self.rootStore.showApiError({
           error,
           dynamicValues,
           defaultError: 'validateDepositAmountFailed',
-          sentryLogText: 'validateDepositAmount'
+          sentryLogText: 'validateDepositAmount',
         })
         return false
       }
@@ -290,7 +290,7 @@ export const PaymentModel = types
         amount: self.amount,
         selectedPaymentMethod: self.selectedPaymentMethod,
         paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : '',
-        minDepositForAppliedCode: self.minDepositForAppliedCode
+        minDepositForAppliedCode: self.minDepositForAppliedCode,
       }
       updatePaymentUrl('')
       updateSelectedNetBankingOption({ value: '', label: '' })
@@ -311,17 +311,35 @@ export const PaymentModel = types
         self.isGettingPaymentStatus = true
         const payload = [{ key: 'txn_id', value: self.paymentParameters.txnid }]
         const result = yield Api.getPaymentStatus(payload)
-        result.msg.rcb = result.msg.rcb + ""
+        result.msg.rcb = result.msg.rcb + ''
         self.paymentStatusInfo = result.msg
         self.lastTransaction = {
           ...self.lastTransaction,
-          paymentStatus: self.paymentStatusInfo?.paymentStatus
+          paymentStatus: self.paymentStatusInfo?.paymentStatus,
         }
         self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
         self.isGettingPaymentStatus = false
       } catch (error) {
         self.isGettingPaymentStatus = false
-        self.rootStore.showApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'fetchPaymentStatusFailed',
+          sentryLogText: 'getPaymentStatus',
+        })
+      }
+    })
+
+    const getWithdrawPaymentStatus = flow(function* (screenId: string, txnId) {
+      try {
+        const payload = [{ key: 'txn_id', value: txnId }, { key: 'type', value: 'withdraw' }]
+        const result = yield Api.getPaymentStatus(payload)
+        return result.msg.paymentStatus
+      } catch (error) {
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'fetchPaymentStatusFailed',
+          sentryLogText: 'getPaymentStatus',
+        })
       }
     })
 
@@ -378,7 +396,8 @@ export const PaymentModel = types
       updateAvailableApps,
       clearLastTransaction,
       getAddCashAmountSuggestions,
-      deleteCard
+      getWithdrawPaymentStatus,
+      deleteCard,
     }
   })
 

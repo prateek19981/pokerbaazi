@@ -163,8 +163,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         editable={false}
         underlineColorAndroid={null}
       />
-      <Text style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</Text>
-      <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play}/>
+
       <TextInput
         style={styles.FairPlayText}
         ref={blockerFairPlayMessageRef}
@@ -174,12 +173,18 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         multiline={true}
       />
 
-      <View style={styles.ButtonContainer}>
-        <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
-          <Text style={styles.ButtonText}>{buttonText}</Text>
-        </TouchableOpacity>
+      <View style={styles.BottomViewContainer}>
+        <View style={styles.SecuredByContainer}>
+          <CustomImage source={images.tick_circle} style={styles.TickIcon}/>
+          <Text style={styles.SecuredByText}>{translate('pokerTable.securedBy')}</Text>
+        </View>
+        <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} resizeMode={'contain'}/>
+        <View style={styles.ButtonContainer}>
+          <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
+            <Text style={styles.ButtonText}>{buttonText}</Text>
+          </TouchableOpacity>
+        </View>
       </View>
-
     </Animated.View>
   )
 }))

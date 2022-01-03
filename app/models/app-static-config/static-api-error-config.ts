@@ -61,7 +61,7 @@ export const apiErrorMessages = {
     'codeIsValidForASpecificPartnerOnly': 'Code is valid for a specific partner only',
     'codeExpired': 'Offer Code has been expired',
     'promoNotYetStarted': 'Offer Code not started yet',
-    'depositCodeAlreadyUsedMaximumAllowedTimes': 'Deposit code already used maximum allowed times',
+    'depositCodeAlreadyUsedMaximumAllowedTimes': 'Oops! Deposit Code usage maximum limit reached',
   },
   '422099': {
     'fallbackMessage': 'Invalid card details',

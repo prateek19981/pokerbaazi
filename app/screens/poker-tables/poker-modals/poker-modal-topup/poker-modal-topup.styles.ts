@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     justifyContent: 'center',
     height: 25,
-    width: Device.isFree ? 110 : 85,
+    width: Device.isFull ? 85 : 110,
   },
 
   ModalStyle: {

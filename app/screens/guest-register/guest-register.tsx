@@ -85,7 +85,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const onPressContactUs = useRef(() => {
     navigation.navigate('BrowserView', {
-      uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.SUPPORT,
+      uri: Device.isFull ? config.STATIC_SCREENS.SUPPORT : config.STATIC_SCREENS.SUPPORT_FREE,
       title: translate("auth.contactUs"),
     })
   }).current
@@ -197,7 +197,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
               </TouchableOpacity>
             }
 
-            {!Device.isFree && (
+            {Device.isFull && (
               <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TNCButton} onPress={onPressTermsAndConditions}>
                 <Text style={styles.TermsTextOne}>
                   By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>

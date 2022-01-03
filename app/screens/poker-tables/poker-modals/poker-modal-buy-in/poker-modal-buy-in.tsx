@@ -126,8 +126,8 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const setPromoBalanceText = useRef(value => {
-      promoBalanceText.current.setNativeProps({ text: `${value}` })
-      promoBalanceTextErrorCase.current.setNativeProps({ text: `${value}` })
+      promoBalanceText.current?.setNativeProps({ text: `${value}` })
+      promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -213,20 +213,20 @@ const PokerModalBuyInComponent = memo(
     }, 500)
 
     const onPressAddCash = debounce(async () => {
-      if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
-      } else {
+      if (Device.isFull) {
         resetTimer()
         buyChips()
+      } else {
+        store.CashierStore.claimPracticeChips(screenId)
       }
     }, 300)
 
     const onPressAddCashError = debounce(async () => {
       hide()
-      if (Device.isFree) {
-        store.CashierStore.claimPracticeChips(screenId)
-      } else {
+      if (Device.isFull) {
         buyChips()
+      } else {
+        store.CashierStore.claimPracticeChips(screenId)
       }
     }, 300)
 
@@ -295,7 +295,7 @@ const PokerModalBuyInComponent = memo(
                     style={styles.AddCashButton}
                     onPress={onPressAddCashError}>
                     <Text style={styles.SmallText}>
-                      {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                      {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                     </Text>
                   </TouchableOpacity>
                 </View>
