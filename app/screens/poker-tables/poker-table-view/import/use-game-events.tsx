@@ -486,7 +486,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const { userSeats = [] } = gameState.state
       const table = store.PokerTables.activeTable
       const currentUser = table.newGameEngine ? userSeats.find(seat => seat.username === params.userName) : userSeats.find(seat => seat.userId === params.userId)
-      blocks.player.current && blocks.player.current.updateBorder(currentUser.seatId, params)
+      blocks.player.current && blocks.player.current.updateBorder(currentUser?.seatId, params)
     }
 
     else if (event === 'table-set-user-avatar') {
