@@ -249,7 +249,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (statusName in imageAction.userStatusImage) { // Setting user image status
           playerRef.userStatusImageRef.current && playerRef.userStatusImageRef.current.setNativeProps({ source: imageAction.userStatusImage[statusName] })
         } else if (statusName in imageAction.seatStatusImage) { // Setting seat image status
-          if ((blocksCommonValues.values.currentUserSeated && statusName === 'none') || blocksCommonValues.values.isTourney) {
+          if ((blocksCommonValues.values.currentUserSeated && statusName === 'none') || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
             playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage['empty'] })
           } else {
             playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage[statusName] })
@@ -555,7 +555,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       const meta = metadata[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
-        if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+        if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
           setEmpty(true)
         }
         status(time, user.seatId, user.state)
@@ -582,7 +582,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
     const showMultiple = (time, users, userNotes) => {
       const animArray = []
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       }
       users.forEach(user => {
@@ -618,7 +618,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const meta = metadata[seatId]
 
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       } else {
         setEmpty(false)
@@ -665,7 +665,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
     const hideMultiple = (time:number, seatIdArr:[]) => {
       const animArr = []
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       } else {
         setEmpty(false)
@@ -730,7 +730,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         })
       }
 
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       } else {
         setEmpty(false)

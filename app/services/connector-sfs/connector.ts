@@ -525,7 +525,7 @@ export class SfsConnector extends SfSBaseConnector {
   handleExtensionResponse(evtParams: any) {
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
-      JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilarTable
+      JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
     ) {
       this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
     } else {
@@ -659,7 +659,7 @@ export class SfsConnector extends SfSBaseConnector {
               maxPlayersPerUser: maxTablesPerUser,
               configId,
             } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
-            joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: room._name })
+            joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: tableName })
           } else {
             openTableList.push({
               roomId: tableName,
@@ -693,7 +693,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.emit('login_failure', evtParams)
     // Error code 2 indicates user already login in server
     // Error code 3 wrong password
-    if (evtParams.errorCode === 2 || evtParams.errorCode === 3) {
+    if (evtParams.errorCode === 2 || evtParams.errorCode === 3 || evtParams.errorCode === 7) {
       this.disconnect()
     }
     console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)

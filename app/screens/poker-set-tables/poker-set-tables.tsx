@@ -51,7 +51,7 @@ export const PokerSetTables = observer(
         }
       } else if (event === 'zoom-go-to-table') {
         const buyInTable = store.PokerTables.openTables.find((table) => table.roomId.includes('Zoom-buy-in'))
-        const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTable)
+        const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
         if (buyInTable) {
           buyInTable.changeToNewTable(data)
         } else if (prevTable) {

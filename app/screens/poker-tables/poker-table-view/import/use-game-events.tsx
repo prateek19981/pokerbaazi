@@ -157,6 +157,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       // Setting seats with no player to cross or empty icon
       blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
       blocks.commonValues.current && blocks.commonValues.current.setTourney(gameState.state?.isTourney)
+      blocks.commonValues.current && blocks.commonValues.current.setZoomGame(gameState.state?.isZoomGame)
       blocks.commonValues.current && blocks.commonValues.current.setAnonymousTable(gameState.state?.gameAnonymous)
       blocks.commonValues.current && blocks.commonValues.current.setPLO6(gameState.state?.gameNumberOfCards === 6)
 
@@ -286,6 +287,22 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       })
 
       blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+    }
+    else if (event === 'table-zoom-players-show') {
+      const seats = params.seats.map(user => {
+        const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+        return { ...user, stake }
+      })
+
+      blocks.player.current && blocks.player.current.init(params.timestamp, seats, gameState.state.userNotes)
+    }
+
+    else if (event === 'table-zoom-players-hide') {
+      if (params.userWasSeated) {
+        blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(false)
+      }
+
+      blocks.player.current && blocks.player.current.hideMultiple(time, params.seatIds)
     }
 
     else if (event === 'table-player-balance') {

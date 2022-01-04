@@ -189,6 +189,9 @@ const pokerTableModelHooks = (self) => ({
   quitTableListener: (data) => {
     if (isAlive(self)) {
       console.log('Auto Quit Table', data)
+      self.eventQueueManager.emit('model', 'table-reset', {
+        timestamp: null,
+      })
       // data.isSuccess && self.autoExitTable()
       const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
 
@@ -200,20 +203,20 @@ const pokerTableModelHooks = (self) => ({
         maxBuyIn: self.room.roomProperties.maxBuyIn,
         zoomLobbyName: zoomLobbyProperties.lobbyName
       })
-      data.isSuccess &&
-        self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
-          smallBlind: self.room.roomProperties.smallBlind,
-          bigBlind: self.room.roomProperties.bigBlind,
-          tableId: self.id,
-          minBuyIn: self.room.roomProperties.minBuyIn,
-          maxBuyIn: self.room.roomProperties.maxBuyIn,
-          zoomLobbyName: zoomLobbyProperties.lobbyName
-        })
-      const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-      self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-      self.connector.joinedRoom[self.roomId] = undefined
-      unset(self.connector.joinedRoom, self.roomId)
-      self.roomId = `Zoom-buy-in-${tableIndex}`
+      // data.isSuccess &&
+      //   self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
+      //     smallBlind: self.room.roomProperties.smallBlind,
+      //     bigBlind: self.room.roomProperties.bigBlind,
+      //     tableId: self.id,
+      //     minBuyIn: self.room.roomProperties.minBuyIn,
+      //     maxBuyIn: self.room.roomProperties.maxBuyIn,
+      //     zoomLobbyName: zoomLobbyProperties.lobbyName
+      //   })
+      // const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+      // self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
+      // self.connector.joinedRoom[self.roomId] = undefined
+      // unset(self.connector.joinedRoom, self.roomId)
+      // self.roomId = `Zoom-buy-in-${tableIndex}`
     }
   },
 
