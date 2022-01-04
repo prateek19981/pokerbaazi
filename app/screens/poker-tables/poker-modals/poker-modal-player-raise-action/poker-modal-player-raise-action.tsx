@@ -104,15 +104,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onRaiseRequest = async () => {
-      let raiseAmount = raiseValue
-
-      if (raiseAmount < values.min) {
-        raiseAmount = values.min
-      } else if (raiseAmount > values.max) {
-        raiseAmount = values.max
-      }
-      raiseAmount -= gameState.state?.currentBetAmount
-
+      const raiseAmount = validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
       await table.c.gameRaiseAction(raiseAmount)
       hide()
     }
