@@ -5,10 +5,9 @@ import { useNavigation } from '@react-navigation/native'
 import { SwipeModal } from '@components'
 import { config } from '@config'
 
-import { PokerTableState } from '../poker-table-main/poker-table-main-state.props'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
-
 import { styles } from './poker-modal-common.styles'
+import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
