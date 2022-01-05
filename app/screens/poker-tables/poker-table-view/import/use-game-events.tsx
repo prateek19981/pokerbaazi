@@ -294,7 +294,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         return { ...user, stake }
       })
 
-      blocks.player.current && blocks.player.current.init(params.timestamp, seats, gameState.state.userNotes)
+      blocks.player.current && blocks.player.current.showMultiple(time, seats, gameState.state.userNotes)
     }
 
     else if (event === 'table-zoom-players-hide') {

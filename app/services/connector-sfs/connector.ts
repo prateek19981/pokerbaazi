@@ -143,6 +143,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected gameHandId: number
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
+  protected playersChanged = false
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -246,6 +247,10 @@ export class RoomHandler extends SfSBaseConnector {
         this.gameHandId = gameHandId
       }
     }
+  }
+
+  setPlayersChanged(arePlayersChanged:boolean) {
+    this.playersChanged = arePlayersChanged
   }
 
   handleExtensionResponse(evtParams: any) {

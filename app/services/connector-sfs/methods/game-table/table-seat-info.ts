@@ -25,6 +25,7 @@ async function processSeatInfo(this:RoomHandler, params) {
   let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
+  console.log(this.userList.length, params.seatResponseDataList.length, 'seat info log', JSON.stringify({ cu: this.userList, ne: params.seatResponseDataList }))
 
   if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
     const leftUsers = this.userList.filter(({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1))
@@ -192,8 +193,13 @@ async function processSeatInfo(this:RoomHandler, params) {
     result.userSeatId = currentUser?.seatId || -1
     this.fireAnimationEvent('table-player-init-clear', result)
   } else {
-    console.log('working')
-    this.fireAnimationEvent('table-zoom-players-show', result)
+    console.log('working', this.playersChanged)
+    if (this.playersChanged) {
+      this.fireAnimationEvent('table-player-init', result)
+    } else {
+      this.fireAnimationEvent('table-zoom-players-show', result)
+      this.setPlayersChanged(true)
+    }
   }
 }
 

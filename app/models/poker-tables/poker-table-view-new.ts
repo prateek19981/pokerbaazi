@@ -189,6 +189,7 @@ const pokerTableModelHooks = (self) => ({
   quitTableListener: (data) => {
     if (isAlive(self)) {
       console.log('Auto Quit Table', data)
+      self.room.setPlayersChanged(false)
       self.eventQueueManager.emit('model', 'table-reset', {
         timestamp: null,
       })
