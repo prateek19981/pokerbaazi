@@ -543,8 +543,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-zoom-game-user-action') {
-      if (!params.actionIdList) {
-        modals.advanceAction.current && modals.advanceAction.current.hideAdvanceButton()
+      if (!params.actionIdList || (params.actionIdList.length === 1 && params.actionIdList.includes(3))) {
+        modals.advanceAction.current && modals.advanceAction.current.hideZoomAction()
       }
       const stake = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)?.stake || 0
       if (!gameState.state.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
