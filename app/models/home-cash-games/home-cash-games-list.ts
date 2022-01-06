@@ -112,29 +112,32 @@ export const HomeCashGamesGroupsListModel = types
       self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
       yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
     }),
-    connectToZoomLobby: flow(function* (serverAddress: string) {}),
     joinZoomLobby: flow(function* (zoomLobbyName) {
-      const zoomLobbyListener = (type, data, event) => {
-        if (event === 'open-zoom-buy-in') {
-          self.setBuyInModal(true)
-        } else if (event === 'zoom-go-to-table') {
-          self.setZoomTableData(data)
-        }
-      }
-      console.log(self.zoomLobbyServerAddress, 'zoomLobbyAdd')
+      self.setZoomLobbyName(zoomLobbyName)
       if (self.rootStore.isZoomLobbyConnected) {
-        self.setZoomLobbyName(zoomLobbyName)
         yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
       } else {
-        const loginListener = async() => {
-          self.setZoomLobbyName(zoomLobbyName)
-          await self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
-        }
         const zoomLobbyConnector = self.env.getSfsConnector(self.zoomLobbyServerAddress)
         self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
         zoomLobbyConnector.initSFS()
-        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+        let resolver
+        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+        const loginListener = async(data) => {
+          await self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+          resolver(data)
+        }
+        const zoomLobbyListener = (type, data, event) => {
+          if (event === 'open-zoom-buy-in') {
+            self.setBuyInModal(true)
+          } else if (event === 'zoom-go-to-table') {
+            self.setZoomTableData(data)
+          }
+        }
         zoomLobbyConnector.once('login_success', loginListener)
+        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+
+        yield zoomLobbyLogin
+
       }
     }),
     leaveZoomLobby: flow(function* (zoomLobbyName) {

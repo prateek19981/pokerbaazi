@@ -134,6 +134,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
       points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
 
+      if (gameState.state?.isZoomGame && params.isTableShifted) {
+        return
+      }
+
       // Formatting users balances
       const seats = params.userSeats.map(user => {
         const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
@@ -206,6 +210,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
       modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
+      if (gameState.state?.isZoomGame) {
+        modals.advanceAction.current && modals.advanceAction.current.reset()
+      }
 
       if (prvHandId) {
         gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })

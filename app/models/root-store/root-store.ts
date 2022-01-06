@@ -117,7 +117,8 @@ const rootStoreVolatileProps = () => ({
   sfsLobbyConnector: null,
   isSfsLobbyConnected: false,
   zoomLobbyConnector: null,
-  isZoomLobbyConnected: false
+  isZoomLobbyConnected: false,
+  isNewServerFull: false
 })
 
 const rootStoreViews = (self) => ({
@@ -170,6 +171,9 @@ const rootAppStateActions = (self) => {
     },
     setZoomLobbyConnected: (value) => {
       if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
+    },
+    setZoomServerFull: (value) => {
+      if (self.isNewServerFull !== value) self.isNewServerFull = value
     }
   }
 }

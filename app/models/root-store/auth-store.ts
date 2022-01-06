@@ -265,6 +265,9 @@ const authSessionActions = (self) => ({
                     status: SnackbarStatus.ERROR,
                     error: data.errorMessage,
                   }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                  if (data.errorCode === 7) {
+                    self.rootStore.setZoomServerFull(true)
+                  }
                   rejector(data)
                 }
                 const disconnected = data => {

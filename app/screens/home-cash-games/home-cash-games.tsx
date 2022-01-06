@@ -102,12 +102,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }
 
-  useEffect(()=>{
-    openDialog(
-      'accountApi.warning',
-      'accountApi.allTablesOccupied',
-    )
-  },[])
+  const showServerFullDialog = useRef(() => {
+    openDialog('accountApi.warning', 'accountApi.allTablesOccupied')
+  }).current
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
@@ -123,19 +120,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [openBuyInModal])
 
-  const onPress = useRef((item) => {
+  const onPress = useRef(async (item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
-      joinZoomLobby(item.roomName)
+      await joinZoomLobby(item.roomName)
       zoomGameBuyIn.current.show(item)
       setZoomGameItem(item)
     } else {
-      trackCustomEvent(
-        store.AuthStore,
-        translate(`trackingEventNames.cashStakeSelected`),
-        {
-          ...item
-        },
-      )
+      trackCustomEvent(store.AuthStore, translate(`trackingEventNames.cashStakeSelected`), {
+        ...item,
+      })
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current
@@ -261,10 +254,18 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 navigation.navigate('LobbyNavigator')
               }}
             />
-            <FilterButtons filterDetails={filterDetails} />
-          </>)
-          : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={translate(`trackingEventNames.cashGamesBannerClicked`)}/>}
+            <FilterButtons
+              filterDetails={filterDetails}
+              onPress={store.isNewServerFull ? showServerFullDialog : null}
+            />
+          </>
+        ) : null}
+        {cashGamesListBanners && showBanners && (
+          <TinyCarousel
+            tournamentBanners={cashGamesListBanners}
+            from={translate(`trackingEventNames.cashGamesBannerClicked`)}
+          />
+        )}
         <View style={styles.ListContainer}>
           {isFailed && isZoomFailed ? (
             <GenericErrorLottie

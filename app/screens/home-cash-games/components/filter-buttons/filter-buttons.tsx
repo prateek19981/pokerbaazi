@@ -23,11 +23,12 @@ const filters = [
 
 export interface FilterButtonsProps {
   filterDetails: any
+  onPress: () => void | null
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails } = props
+  const { filterDetails, onPress } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -59,6 +60,11 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const onPressButtonFilter = (index) => {
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
+
+    if (key === 'Zoom' && onPress) {
+      onPress()
+      return
+    }
     const gameTexas = filterValues[0]
     const gamePlo = filterValues[1]
     const gameZoom = filterValues[2]

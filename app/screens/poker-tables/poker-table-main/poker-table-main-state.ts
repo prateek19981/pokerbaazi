@@ -1,4 +1,4 @@
-import _ from 'lodash'
+import cloneDeep from 'lodash/cloneDeep'
 import { PokerTableState } from './poker-table-main-state.props'
 
 const state: PokerTableState = {
@@ -165,7 +165,7 @@ function setState (roomId: number, params: any) {
 
 function initializeState (roomId: number | string) {
   console.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
-  gameState[roomId] = _.cloneDeep(state)
+  gameState[roomId] = cloneDeep(state)
 }
 
 function resetGameState (roomId: number) {

@@ -14,11 +14,7 @@ export enum CONNECT_STATUS {
   CONNECTED = 3,
   ERROR = 4,
 }
-const TABLE_QUIT_MSG = {
-  NEW_TABLE: 'Shifting user to a new table',
-  BURST_OUT: 'User burst out',
-  LEFT_TABLE: 'User requested to leave table',
-}
+
 const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
   INVALID_NAMESPACE: 'Invalid namespace',
@@ -92,7 +88,6 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: flow(function* () {
     const [address] = self.serverAddress.split(';')
-    console.log(address, 'address initialize connector')
     self.connector = self.env.getSfsConnector(address)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
@@ -113,14 +108,12 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyConnectedListener: () => {
     if (isAlive(self)) {
-      console.log(';lobby connected listener')
       self.connect()
     }
   },
 
   lobbyDisconnectedListener: () => {
     if (isAlive(self)) {
-      console.log('lobby disconnected listener')
       self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
     }
   },
@@ -140,21 +133,12 @@ const pokerTableModelHooks = (self) => ({
       self.connector._removeAllListeners()
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
+      self.room.setTableShifted(false)
       if (self.rootStore.isSfsLobbyConnected && !self.rootStore.isAppMinimized) {
         self.connect()
       }
-      // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
-      // }
     }
   },
-  // reconnectedListener: () => {
-  //   if (isAlive(self)) {
-  //     console.log(self.connector.isConnected, 'reconnectlistener')
-  //     !self.connector.isConnected && self.connect()
-  //     // if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
-  //     // }
-  //   }
-  // },
 
   connectionFailedListener: () => {
     if (isAlive(self)) {
@@ -189,13 +173,10 @@ const pokerTableModelHooks = (self) => ({
 
   quitTableListener: (data) => {
     if (isAlive(self)) {
-      console.log('Auto Quit Table', data)
       // Code = 1 -> QUIT_TABLE_DUE_TO_BRUST_OUT
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
       // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
-      self.room.setUserList([])
-      self.room.setPlayersChanged(false)
       if (data.isSuccess) {
         if (data.code === 1) {
           const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
@@ -212,13 +193,22 @@ const pokerTableModelHooks = (self) => ({
           self.connector.joinedRoom[self.roomId] = undefined
           unset(self.connector.joinedRoom, self.roomId)
           self.roomId = `Zoom-buy-in-${tableIndex}`
-        } else if (data.code === 2 || data.code === 3) {
+        } else if (data.code === 2) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
           })
-        } else {
+        } else if (data.code === 3) {
+          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            seatIds: self.room.userList.map(users => users.seatId),
+            userWasSeated: true,
+            timestamp: Date.now()
+          })
+        }
+        else {
           self.autoExitTable()
         }
+        self.room.setUserList([])
+        self.room.setPlayersChanged(false)
       }
     }
   },
@@ -234,6 +224,7 @@ const pokerTableModelHooks = (self) => ({
       timestamp: null,
       handleModal: false,
     })
+    self.room.setTableShifted(true)
     yield self.connector.joinRoomRequest(self.roomId)
     // self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     // self.setInitialized(false)
@@ -264,16 +255,13 @@ const pokerTableModelHooks = (self) => ({
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
         if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
-            console.log('send room join request')
             yield self.connector.joinRoomRequest(self.roomId)
             self.setReplacingTable(false)
           } else {
-            console.log('initialised failed as not connected')
             self.connector.connected = false
             self.connect()
           }
         } else {
-          console.log('send message for table closing')
           const timestamp = null
           self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
           self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
@@ -281,11 +269,9 @@ const pokerTableModelHooks = (self) => ({
         }
       } else {
         if (self.connector.connected && self.connector.sfs.isConnected) {
-          console.log('send room join request without reconnect')
           yield self.connector.joinRoomRequest(self.roomId)
           self.setReplacingTable(false)
         } else {
-          console.log('initialised failed as not connected without isReconnect')
           self.connector.connected = false
           self.connect()
         }
@@ -331,8 +317,10 @@ const pokerTableModelHooks = (self) => ({
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
-    self.initializeConnector()
-    yield self.connect()
+    if (self.rootStore.isZoomLobbyConnected) {
+      self.initializeConnector()
+      yield self.connect()
+    }
   }),
 
   exit: flow(function* () {
@@ -343,16 +331,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   destroy: flow(function* () {
-    // Resetting the value of isReconnectedAfterJoiningTable if there are no joinedRooms
-    // console.log(Object.keys(self.connector.joinedRoom), 'how many joined rooms')
-    // if (Object.keys(self.connector.joinedRoom).length === 1) {
-    //   console.log('this is working')
-    //   self.connector.setReconnectedAfterJoiningTable(false)
-    //   self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-    // }
     unset(self.connector.joinedRoom, self.roomId)
-    delete self.connector
-    delete self.room
     destroy(self)
   }),
 

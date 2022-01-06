@@ -145,6 +145,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
   protected playersChanged = false
+  protected isTableShifted = false
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -254,9 +255,14 @@ export class RoomHandler extends SfSBaseConnector {
     this.playersChanged = arePlayersChanged
   }
 
+  setTableShifted(isTableShifted:boolean) {
+    if (this.isTableShifted !== isTableShifted) {
+      this.isTableShifted = isTableShifted
+    }
+  }
+
   handleExtensionResponse(evtParams: any) {
-    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')), 'HandleExtensionResponse')
-    // console.log(this.room.getUserList())
+
     this.setGameHandId(evtParams)
 
     try {
@@ -495,7 +501,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!this.isConnectionInProgress) {
       this.isConnectionInProgress = true
       const [host, port] = this.address.split(':')
-      console.log(host, typeof port, '===')
+
       const configuration = {
         host: host,
         port: parseInt(port),
@@ -536,9 +542,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_details') {
-      console.log(evtParams.cmd, this.address)
-    }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
@@ -637,7 +640,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
-      console.log(this.address)
     }
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
@@ -654,7 +656,7 @@ export class SfsConnector extends SfSBaseConnector {
           })
         }
       })
-      console.log(this.joinedTables, 'joinedTables')
+
       this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       SfsConnector.setSessionId(sessionId)
     }
@@ -727,6 +729,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.emit('login_failure', evtParams)
     // Error code 2 indicates user already login in server
     // Error code 3 wrong password
+    // Error code 7 server full
     if (evtParams.errorCode === 2 || evtParams.errorCode === 3 || evtParams.errorCode === 7) {
       this.disconnect()
     }

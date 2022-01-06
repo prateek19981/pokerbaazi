@@ -583,40 +583,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
     }
 
-    const showMultiple = (time, users, userNotes) => {
-      const animArray = []
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
-        setEmpty(true)
-      }
-      users.forEach(user => {
-        const meta = metadata[user.seatId]
-        if (meta) {
-          onShowAnimationStart && onShowAnimationStart()
-
-          status(time, user.seatId, user.state)
-          meta.setName(user.username)
-          meta.setBalance(user.stake)
-          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
-          meta.setAvatar(user.avatarId)
-
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
-            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
-            animArray.push(Animated.timing(meta.visible, {
-              toValue: 1,
-              duration: duration.PLAYER_IMAGE_SHOW - time,
-              useNativeDriver: true,
-              easing: Easing.linear,
-            }))
-          } else {
-            meta.visible.setValue(1)
-          }
-        }
-      })
-      Animated.parallel(animArray).start(() => {
-        onShowAnimationEnd && onShowAnimationEnd()
-      })
-    }
-
     const hide = (time: number, seatId: number) => {
 
       const meta = metadata[seatId]
@@ -664,6 +630,40 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           meta.status.seatStatusImage.setValue(1)
         }
       }
+    }
+
+    const showMultiple = (time, users, userNotes) => {
+      const animArray = []
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
+        setEmpty(true)
+      }
+      users.forEach(user => {
+        const meta = metadata[user.seatId]
+        if (meta) {
+          onShowAnimationStart && onShowAnimationStart()
+
+          status(time, user.seatId, user.state)
+          meta.setName(user.username)
+          meta.setBalance(user.stake)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
+          meta.setAvatar(user.avatarId)
+
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
+            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
+            animArray.push(Animated.timing(meta.visible, {
+              toValue: 1,
+              duration: duration.PLAYER_IMAGE_SHOW - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }))
+          } else {
+            meta.visible.setValue(1)
+          }
+        }
+      })
+      Animated.parallel(animArray).start(() => {
+        onShowAnimationEnd && onShowAnimationEnd()
+      })
     }
 
     const hideMultiple = (time:number, seatIdArr:[]) => {
