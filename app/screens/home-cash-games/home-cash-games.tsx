@@ -91,6 +91,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
 
+  const handleTableLoading = () => {
+    if (isTableLoading) {
+      setTableLoading(false)
+    }
+  }
+
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
       setBuyInModal(false)
@@ -105,17 +111,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [openBuyInModal])
 
-  const handleTableLoading =()=>{
-    if (isTableLoading) {
-      setTableLoading(false)
-    }
-  }
-
   const onPress = useRef((item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
+      joinZoomLobby(item.roomName)
       zoomGameBuyIn.current.show(item)
       setZoomGameItem(item)
-      joinZoomLobby(item.roomName)
     } else {
       trackCustomEvent(
         store.AuthStore,

@@ -5,6 +5,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
 import unset from 'lodash/unset'
+import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -16,7 +17,7 @@ export enum CONNECT_STATUS {
 const TABLE_QUIT_MSG = {
   NEW_TABLE: 'Shifting user to a new table',
   BURST_OUT: 'User burst out',
-  LEFT_TABLE: 'User requested to leave table'
+  LEFT_TABLE: 'User requested to leave table',
 }
 const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
@@ -189,46 +190,49 @@ const pokerTableModelHooks = (self) => ({
   quitTableListener: (data) => {
     if (isAlive(self)) {
       console.log('Auto Quit Table', data)
+      // Code = 1 -> QUIT_TABLE_DUE_TO_BRUST_OUT
+      // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
+      // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
+      // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
+      self.room.setUserList([])
       self.room.setPlayersChanged(false)
-      self.eventQueueManager.emit('model', 'table-reset', {
-        timestamp: null,
-      })
-      // data.isSuccess && self.autoExitTable()
-      const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-
-      console.log({
-        smallBlind: self.room.roomProperties.smallBlind,
-        bigBlind: self.room.roomProperties.bigBlind,
-        tableId: self.tableId,
-        minBuyIn: self.room.roomProperties.minBuyIn,
-        maxBuyIn: self.room.roomProperties.maxBuyIn,
-        zoomLobbyName: zoomLobbyProperties.lobbyName
-      })
-      // data.isSuccess &&
-      //   self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
-      //     smallBlind: self.room.roomProperties.smallBlind,
-      //     bigBlind: self.room.roomProperties.bigBlind,
-      //     tableId: self.id,
-      //     minBuyIn: self.room.roomProperties.minBuyIn,
-      //     maxBuyIn: self.room.roomProperties.maxBuyIn,
-      //     zoomLobbyName: zoomLobbyProperties.lobbyName
-      //   })
-      // const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-      // self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-      // self.connector.joinedRoom[self.roomId] = undefined
-      // unset(self.connector.joinedRoom, self.roomId)
-      // self.roomId = `Zoom-buy-in-${tableIndex}`
+      if (data.isSuccess) {
+        if (data.code === 1) {
+          const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+          self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
+            smallBlind: self.room.roomProperties.smallBlind,
+            bigBlind: self.room.roomProperties.bigBlind,
+            tableId: self.id,
+            minBuyIn: self.room.roomProperties.minBuyIn,
+            maxBuyIn: self.room.roomProperties.maxBuyIn,
+            zoomLobbyName: zoomLobbyProperties.lobbyName,
+          })
+          const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+          self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
+          self.connector.joinedRoom[self.roomId] = undefined
+          unset(self.connector.joinedRoom, self.roomId)
+          self.roomId = `Zoom-buy-in-${tableIndex}`
+        } else if (data.code === 2 || data.code === 3) {
+          self.eventQueueManager.emit('model', 'table-reset', {
+            timestamp: null,
+          })
+        } else {
+          self.autoExitTable()
+        }
+      }
     }
   },
 
-  changeToNewTable: flow (function* (data) {
+  changeToNewTable: flow(function* (data) {
+    const gameState = useGameState(self.roomId)
+    gameState.resetGameState(self.roomId)
     self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
     self.connector.joinedRoom[self.roomId] = undefined
     unset(self.connector.joinedRoom, self.roomId)
     self.roomId = data.tableName
     self.eventQueueManager.emit('model', 'table-zoom-buy-in-hide', {
       timestamp: null,
-      handleModal: false
+      handleModal: false,
     })
     yield self.connector.joinRoomRequest(self.roomId)
     // self.setConnectStatus(CONNECT_STATUS.DISCONNECT)

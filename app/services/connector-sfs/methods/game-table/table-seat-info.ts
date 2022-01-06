@@ -192,13 +192,18 @@ async function processSeatInfo(this:RoomHandler, params) {
     const currentUser = this.userList.find(user => user.username === this.sfs.mySelf._name)
     result.userSeatId = currentUser?.seatId || -1
     this.fireAnimationEvent('table-player-init-clear', result)
+    if (currentUser?.seatId) {
+      this.fireAnimationEvent('table-shift-seats', result)
+    }
   } else {
     console.log('working', this.playersChanged)
     if (this.playersChanged) {
       this.fireAnimationEvent('table-player-init', result)
     } else {
       this.fireAnimationEvent('table-zoom-players-show', result)
-      this.setPlayersChanged(true)
+      if (this.userList.length > 1) {
+        this.setPlayersChanged(true)
+      }
     }
   }
 }

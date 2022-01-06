@@ -70,20 +70,22 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
 
   const anim = useMemo(() => {
     Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))
     Animated.multiply(45 * Device.tableScale,
       Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
     )
+
+    const _scaleAvatar = isZoom ? 0 : scaleAvatar
     return {
       container: {
         opacity: Animated.multiply(blockOpacity, visible),
         transform: [
           { translateX: point.x },
           { translateY: point.y },
-          { scale: Animated.add(scaleAvatar, Animated.multiply(visible, 1 - scaleAvatar)) },
+          { scale: Animated.add(_scaleAvatar, Animated.multiply(visible, 1 - _scaleAvatar)) },
         ]
       } as Animated.WithAnimatedObject<ViewStyle>,
       status: {
@@ -213,7 +215,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       onShowAnimationStart,
       onShowAnimationEnd,
       duration,
-      blocksCommonValues
+      blocksCommonValues,
+      isZoom
     } = props
     const store = useStores()
     const table = store.PokerTables.activeTable
@@ -801,6 +804,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             onPress={onPress}
             statusName={meta.statusName}
             playerRef={meta.playerRef}
+            isZoom={isZoom}
           />
         ))}
       </>
