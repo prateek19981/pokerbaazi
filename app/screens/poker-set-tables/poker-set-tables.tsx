@@ -70,14 +70,16 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async () => {
-        if (store.isSfsLobbyConnected && store.AuthStore.isLoggedIn) {
+        console.log('zoom lobby connected', store.isZoomLobbyConnected, store.AuthStore.isLoggedIn, store.isSfsLobbyConnected)
+        if (store.isZoomLobbyConnected && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+          store.zoomLobbyConnector.on('sfsConnector', handleTourneyStarting)
           store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
           store.sfsLobbyConnector.autoOpenTables()
         } else {
-          store.sfsLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
+          store.zoomLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
         }
       })()
-    }, [store.isSfsLobbyConnected])
+    }, [store.isZoomLobbyConnected, store.isSfsLobbyConnected])
 
     useEffect(() => {
       (async () => {

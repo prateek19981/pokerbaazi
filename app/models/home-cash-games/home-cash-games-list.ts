@@ -3,9 +3,11 @@ import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-g
 import { withEnvironment } from '../extensions/with-environment'
 import { LOBBY_TYPE } from '@constants'
 import { config } from '@config'
+import { withRootStore } from '@models'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
+  .extend(withRootStore)
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
@@ -22,7 +24,7 @@ export const HomeCashGamesGroupsListModel = types
     openBuyInModal: false,
     zoomLobbyName: null,
     zoomTableData: {},
-    zoomLobbyServerAddress: ''
+    zoomLobbyServerAddress: '',
   }))
   .views((self) => ({
     get filteredList() {
@@ -74,9 +76,10 @@ export const HomeCashGamesGroupsListModel = types
         }
       })
     },
-    setZoomLobbyAddress: function(address:string) {
-      self.zoomLobbyServerAddress = address
-    }
+    setZoomLobbyAddress: function (address: string) {
+      const [_address] = address.split(';')
+      self.zoomLobbyServerAddress = _address
+    },
   }))
   .actions((self) => ({
     fetch: flow(function* (listType: string) {
@@ -97,19 +100,10 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* (listType: string) {
       self.isZoomLoading = true
       self.isZoomFailed = false
-      const zoomLobbyListener = (type, data, event) => {
-        if (event === 'open-zoom-buy-in') {
-          self.setBuyInModal(true)
-        } else if (event === 'zoom-go-to-table') {
-          self.setZoomTableData(data)
-        }
-      }
+
       const zoomDataListener = (type, event, data) => {
         if (event === 'zoom-games') {
           // self.filterDetails.setListType(listType)Home-cas
-          const zoomLobbyConnector = self.env.getSfsConnector(data.serverAddress)
-          zoomLobbyConnector.initSFS()
-          zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
           self.setZoomList(self.convertZoomList(data.list))
           self.setLoader(false)
           self.setZoomLobbyAddress(data.serverAddress)
@@ -118,12 +112,30 @@ export const HomeCashGamesGroupsListModel = types
       self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
       yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
     }),
-    connectToZoomLobby: flow(function*(serverAddress:string) {
-
-    }),
+    connectToZoomLobby: flow(function* (serverAddress: string) {}),
     joinZoomLobby: flow(function* (zoomLobbyName) {
-      self.setZoomLobbyName(zoomLobbyName)
-      yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+      const zoomLobbyListener = (type, data, event) => {
+        if (event === 'open-zoom-buy-in') {
+          self.setBuyInModal(true)
+        } else if (event === 'zoom-go-to-table') {
+          self.setZoomTableData(data)
+        }
+      }
+      console.log(self.zoomLobbyServerAddress, 'zoomLobbyAdd')
+      if (self.rootStore.isZoomLobbyConnected) {
+        self.setZoomLobbyName(zoomLobbyName)
+        yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+      } else {
+        const loginListener = async() => {
+          self.setZoomLobbyName(zoomLobbyName)
+          await self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+        }
+        const zoomLobbyConnector = self.env.getSfsConnector(self.zoomLobbyServerAddress)
+        self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
+        zoomLobbyConnector.initSFS()
+        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+        zoomLobbyConnector.once('login_success', loginListener)
+      }
     }),
     leaveZoomLobby: flow(function* (zoomLobbyName) {
       yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(zoomLobbyName)

@@ -115,7 +115,9 @@ const rootStoreVolatileProps = () => ({
   lobbyConnector: null,
   isLobbyConnected: false,
   sfsLobbyConnector: null,
-  isSfsLobbyConnected: false
+  isSfsLobbyConnected: false,
+  zoomLobbyConnector: null,
+  isZoomLobbyConnected: false
 })
 
 const rootStoreViews = (self) => ({
@@ -153,6 +155,21 @@ const rootAppStateActions = (self) => {
     },
     setSfsLobbyConnected: (value) => {
       if (self.isSfsLobbyConnected !== value) self.isSfsLobbyConnected = value
+    },
+    setZoomLobbyConnector: (value) => {
+      if (self.zoomLobbyConnector !== value) {
+        self.zoomLobbyConnector = value
+        self.zoomLobbyConnector.on('login_success', () => {
+          self.setZoomLobbyConnected(true)
+        })
+        self.zoomLobbyConnector.on('disconnected', () => {
+          self.setZoomLobbyConnected(false)
+          // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
+        })
+      }
+    },
+    setZoomLobbyConnected: (value) => {
+      if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
     }
   }
 }
