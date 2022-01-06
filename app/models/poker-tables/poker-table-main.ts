@@ -156,7 +156,7 @@ const pokerTableMainActions = (self) => ({
     if (!self.activeTable) return null
     let resolver
     let promise = new Promise(resolve => { resolver = resolve })
-    self.env.sfsConnector[config.SFS_SERVER.address].on('join_similar_table', (data) => {
+    self.rootStore.zoomLobbyConnector.on('join_similar_table', (data) => {
       resolver(data)
       promise = new Promise(resolve => { resolver = resolve })
     })
