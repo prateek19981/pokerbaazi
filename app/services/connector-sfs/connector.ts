@@ -52,6 +52,7 @@ import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-hi
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
+import { config } from '@config'
 
 export const RESPONSE_TIMEOUT = 5000
 // const MAX_RECONNECTION_ATTEMPT = 10
@@ -486,16 +487,16 @@ export class SfsConnector extends SfSBaseConnector {
     if (!this.isConnectionInProgress) {
       this.isConnectionInProgress = true
       const [host, port] = this.address.split(':')
-      console.log(host,typeof port,'===')
-      const config = {
+      console.log(host, typeof port, '===')
+      const configuration = {
         host: host,
         port: parseInt(port),
-        zone: 'PokerGame',
-        useSSL: true
+        zone: config.SFS_SERVER.zone,
+        useSSL: config.SFS_SERVER.useSSL
         // debug: true,
       }
       // Create SmartFox client instance
-      this.sfs = new SFS2X.SmartFox(config)
+      this.sfs = new SFS2X.SmartFox(configuration)
       // this.sfs = address
 
       // Add event listeners
@@ -526,6 +527,9 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    if (evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_details') {
+      console.log(evtParams.cmd, this.address)
+    }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilarTable
@@ -629,6 +633,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      console.log('serverRoomSetMap', serverRoomSetMap)
       this.joinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {

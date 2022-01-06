@@ -115,15 +115,14 @@ export const HomeCashGamesGroupsListModel = types
           self.setZoomLobbyAddress(data.serverAddress)
         }
       }
-      self.env.sfsConnector[config.SFS_ADDRESS].once('sfsConnector', zoomDataListener)
-      yield self.env.sfsConnector[config.SFS_ADDRESS].getLobbyDetails(11)
+      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
     }),
     connectToZoomLobby: flow(function*(serverAddress:string) {
 
     }),
     joinZoomLobby: flow(function* (zoomLobbyName) {
       self.setZoomLobbyName(zoomLobbyName)
-      console.log(self.zoomLobbyServerAddress,'==')
       yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
     }),
     leaveZoomLobby: flow(function* (zoomLobbyName) {

@@ -226,7 +226,7 @@ const authSessionActions = (self) => ({
                 USER_ID: Number(gameUserId),
               })
 
-              const sfsConnector = self.env.getSfsConnector(config.SFS_ADDRESS)
+              const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
               self.rootStore.setSfsLobbyConnector(sfsConnector)
 
               self.rootStore.setLobbyConnector(lobbyConnector)

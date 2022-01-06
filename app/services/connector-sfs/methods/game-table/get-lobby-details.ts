@@ -16,7 +16,6 @@ async function getLobbyDetails(this:SfsConnector, lobbyId) {
 }
 
 async function processLobbyDetails(this:SfsConnector, params) {
-  console.log(params.serverAddress,'serverAddress')
   const data = {
     list: [...params.mainLobbyZoomSharedData['11']['1']
     ],
