@@ -19,18 +19,13 @@ function getUserCards(this: RoomHandler, username) {
   }
   return cards
 }
-let count = 0
+
 // TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null }
   let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
-
-  if (this.userList.length === 0 && count <= 1) {
-    count++
-    return
-  }
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
   if (!currentUser) {
