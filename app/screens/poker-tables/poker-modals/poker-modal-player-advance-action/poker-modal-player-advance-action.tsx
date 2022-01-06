@@ -36,9 +36,32 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const containerRef = useRef(null)
   const advanceOptions = useRef(table.newGameEngine ? ZOOM_GAME_OPTIONS : ADVANCE_OPTIONS).current
   const isVisible = useRef(false)
+  const isZoomButtonVisible = useRef(false)
   const [buttonsData, setButtonsData] = useState([])
   const [selectedKey, setSelectedKey] = useState(-1)
   const [zoomGameActions, setZoomGameActions] = useState([])
+
+  const hideAdvanceButton = useCallback(
+    (show: boolean) => {
+
+      if (isZoomButtonVisible.current !== show) {
+        isZoomButtonVisible.current = show
+        Animated.timing(zoomButtonOpacity, {
+          toValue: isZoomButtonVisible.current ? 1 : 0,
+          duration: 50,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          if (!isZoomButtonVisible.current) {
+            setZoomGameActions([])
+          }
+        })
+      }
+    },
+    [zoomButtonOpacity],
+  )
+
+  const hideZoomAction = useRef(() => { hideAdvanceButton(false) }).current
 
   const start = useCallback(
     (show: boolean) => {
@@ -48,32 +71,9 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
         if (isVisible.current) {
           containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
         }
+        hideZoomAction()
+
         Animated.timing(opacity, {
-          toValue: isVisible.current ? 1 : 0,
-          duration: 50,
-          easing: Easing.inOut(Easing.ease),
-          useNativeDriver: true,
-        }).start(() => {
-          if (!isVisible.current) {
-            containerRef.current && containerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none' })
-            setButtonsData([])
-            setSelectedKey(-1)
-          }
-        })
-      }
-    },
-    [opacity],
-  )
-
-  const hideAdvanceButton = useCallback(
-    (show: boolean) => {
-
-      if (isVisible.current !== show) {
-        isVisible.current = show
-        if (isVisible.current) {
-          containerRef.current && containerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto' })
-        }
-        Animated.timing(zoomButtonOpacity, {
           toValue: isVisible.current ? 1 : 0,
           duration: 50,
           easing: Easing.inOut(Easing.ease),
@@ -118,13 +118,13 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }).current
 
   const hide = useRef(() => { start(false) }).current
-  const hideZoomAction = useRef(() => { hideAdvanceButton(false) }).current
 
   const reset = useCallback(() => {
-    const actionIds = table.newGameEngine ? [-1, 10] : [-1, 2]
+    const actionIds = table?.newGameEngine ? [-1, 10] : [-1, 2]
     if (!(actionIds.includes(selectedKey))) { // Resetting selection of advance checkbox after every round unless F/C is selected
       setSelectedKey(-1)
     }
+    hideZoomAction()
   }, [selectedKey])
 
   const showZoomGameActions = useRef((data) => {
@@ -139,7 +139,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   useImperativeHandle(ref, () => ({ show, hide, reset, showZoomGameActions, hideZoomAction }))
 
-  if (!buttonsData.length) return null
+  if (!buttonsData.length && !zoomGameActions?.includes(1)) return null
   return (
     <View ref={containerRef} style={styles.Container}>
       <Animated.View style={[styles.ButtonContainer, { opacity }]}>

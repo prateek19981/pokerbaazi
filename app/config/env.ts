@@ -33,7 +33,8 @@ export default {
   NEW_DEBUG: false,
 
   // Sfs Port
-  SFS_PORT: 8080,
+  // SFS_ADDRESS: '3.6.194.29:8080',
+  SFS_ADDRESS: 'zoomain.alphabetabox.com:8443',
 
   // App update
   UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',

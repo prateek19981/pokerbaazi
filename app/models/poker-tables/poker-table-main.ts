@@ -5,6 +5,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
+import { config } from '@config'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -155,7 +156,7 @@ const pokerTableMainActions = (self) => ({
     if (!self.activeTable) return null
     let resolver
     let promise = new Promise(resolve => { resolver = resolve })
-    self.env.sfsConnector[8080].on('join_similar_table', (data) => {
+    self.rootStore.zoomLobbyConnector.on('join_similar_table', (data) => {
       resolver(data)
       promise = new Promise(resolve => { resolver = resolve })
     })

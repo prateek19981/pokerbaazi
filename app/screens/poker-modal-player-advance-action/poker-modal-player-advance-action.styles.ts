@@ -1,6 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { Z_INDEX_MODALS } from '../poker-table-view/poker-table-view.config'
+import { Z_INDEX_MODALS } from '../poker-tables/poker-table-view/poker-table-view.config'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   },
 
   ButtonCommon: {
-    flex:1,
+    flex: 1,
     marginHorizontal: 5 * Device.tableScale,
   },
 

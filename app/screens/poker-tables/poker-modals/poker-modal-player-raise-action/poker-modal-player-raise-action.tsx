@@ -67,11 +67,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       opacity.setValue(1)
     }).current
 
-    const isRaiseActionVisibile = () => {
+    const isRaiseActionVisible = () => {
       return isRaiseVisible.current
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisibile }))
+    useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible }))
 
     const play = useCallback(async (sound: SoundType) => {
       try {

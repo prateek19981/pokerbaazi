@@ -90,9 +90,9 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initializeConnector: flow(function* () {
-    const address = self.serverAddress.split(';')
-    const port = parseInt(address[0].split(':')[1])
-    self.connector = self.env.getSfsConnector(port)
+    const [address] = self.serverAddress.split(';')
+    console.log(address, 'address initialize connector')
+    self.connector = self.env.getSfsConnector(address)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
     if (self.connector !== self.rootStore.sfsLobbyConnector) {

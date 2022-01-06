@@ -50,6 +50,7 @@ import {
   SDK_API_UNKNOWN_SERVER_ERROR,
 } from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { config } from '@config'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -225,7 +226,7 @@ const authSessionActions = (self) => ({
                 USER_ID: Number(gameUserId),
               })
 
-              const sfsConnector = self.env.getSfsConnector(8080)
+              const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
               self.rootStore.setSfsLobbyConnector(sfsConnector)
 
               self.rootStore.setLobbyConnector(lobbyConnector)
@@ -293,11 +294,27 @@ const authSessionActions = (self) => ({
                 sfsConnector.once('room_join_error', lobbyRoomFailed)
                 try {
                   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-                  yield sfsLoginPromise
+                  const sfsLoginData = yield sfsLoginPromise
+                  if (sfsLoginData.zoomLobbyServerAddress) {
+                    const zoomLobbyConnector = self.env.getSfsConnector(sfsLoginData.zoomLobbyServerAddress)
+                    self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
+                    if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
+                      let resolver
+                      const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+                      const loginSuccess = data => {
+                        resolver(data)
+                      }
+                      zoomLobbyConnector.once('login_success', loginSuccess)
+                      zoomLobbyConnector.initSFS()
+                      yield zoomLobbyLogin
+                      zoomLobbyConnector.setZoomLobbyData(sfsLoginData.joinedTables)
+                      zoomLobbyConnector.off('login_success', loginSuccess)
+                    }
+                  }
                 } catch (e) {
                   sfsConnector.removeAllListeners()
                 }
-                sfsConnector.off('login_success', loginFailure)
+                sfsConnector.off('login_success', loginSuccess)
                 sfsConnector.off('login_failure', loginFailure)
                 sfsConnector.off('disconnected', disconnected)
                 sfsConnector.off('connection_failed', connectionFailed)

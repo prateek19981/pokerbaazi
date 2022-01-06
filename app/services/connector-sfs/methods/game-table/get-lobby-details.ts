@@ -16,7 +16,11 @@ async function getLobbyDetails(this:SfsConnector, lobbyId) {
 }
 
 async function processLobbyDetails(this:SfsConnector, params) {
-  const data = [...params.mainLobbyZoomSharedData['11']['1']]
+  const data = {
+    list: [...params.mainLobbyZoomSharedData['11']['1']
+    ],
+    serverAddress: params.mainLobbyZoomSharedData['11']['1'][0].serverAddress
+  }
   this.fireDataEvent('zoom-games', data)
 }
 

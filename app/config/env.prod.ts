@@ -81,4 +81,21 @@ export const coreEnv = {
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
+
+  // New connector
+  NEW_HOST: '13.127.131.128',
+  NEW_PORT: 9933,
+  NEW_USE_SSL: true,
+  NEW_ZONE: 'PokerGame',
+  NEW_DEBUG: false,
+
+  // Sfs Port
+  // SFS_ADDRESS: '3.6.194.29:8080',
+  SFS_ADDRESS: 'zoomain.alphabetabox.com:8443',
+
+  SFS_SERVER: {
+    address: 'zoomain.alphabetabox.com:8443',
+    useSSL: true,
+    zone: 'PokerGame'
+  }
 }
