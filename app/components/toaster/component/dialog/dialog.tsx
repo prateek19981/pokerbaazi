@@ -5,6 +5,7 @@ import { styles } from './dialog.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
+import SorryIcon from '../../assets/sorry-icon.svg'
 import { useEffect, useState } from 'react'
 import { fonts } from '@theme'
 import { useStores } from '@models'
@@ -34,6 +35,7 @@ const getInfoIcon = (status) => {
     case 'requested': return <OrangeInfoIcon height={76} width={76}/>
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>
     case 'success': return <SuccessInfoIcon height={76} width={76}/>
+    case 'sorry': return <SorryIcon height={76} width={76}/>
     default: return <BlueInfoIcon height={76} width={76}/>
   }
 }

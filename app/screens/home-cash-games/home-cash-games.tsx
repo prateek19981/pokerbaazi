@@ -17,12 +17,13 @@ import { colors, Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { GAME_LIST_TYPE } from '@constants'
+import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import { GameList, FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 
+const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
   route: any
   showBanners?: boolean
@@ -91,11 +92,22 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
 
+  const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
+  }
+
   const handleTableLoading = () => {
     if (isTableLoading) {
       setTableLoading(false)
     }
   }
+
+  useEffect(()=>{
+    openDialog(
+      'accountApi.warning',
+      'accountApi.allTablesOccupied',
+    )
+  },[])
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {

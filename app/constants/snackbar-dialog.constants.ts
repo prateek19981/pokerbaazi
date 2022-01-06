@@ -4,6 +4,7 @@ export enum DIALOG_STATE {
   UPDATED = 'updated',
   SUCCESS = 'success',
   FAILURE = 'failure',
+  SORRY = 'sorry'
 }
 
 export enum SNACKBAR_STATUS {
