@@ -39,6 +39,12 @@ const SocialMedia = types.model('SocialMedia', {
   redirectionUrl: types.string
 })
 
+export enum AppTheme {
+  DEFAULT = 'default',
+  LIGHT = 'light',
+  DARK = 'dark',
+}
+
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
     chatPhrases: types.frozen<string[]>(AppStaticConfigData.chatPhrases),
@@ -49,6 +55,7 @@ export const AppStaticConfigModel = types
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
     rewardsEnabled: types.optional(types.boolean, false),
     darkThemeEnabled: types.optional(types.boolean, false),
+    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -65,6 +72,9 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     toggleDarkTheme: () => {
       self.darkThemeEnabled = !self.darkThemeEnabled
+    },
+    setAppTheme: (theme: AppTheme) => {
+      self.appTheme = theme
     }
   }))
   .actions((self) => ({

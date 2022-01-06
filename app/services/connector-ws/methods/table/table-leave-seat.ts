@@ -126,7 +126,7 @@ async function leaveSeat(this: TableConnector, seatId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response: any = await this.emitAsync(
+  await this.emitAsync(
     'StandRequest', {
       roomId: this.roomId,
       gameType: this.gameType,

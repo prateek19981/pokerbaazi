@@ -37,7 +37,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
     { name: 'TAB2', component: FreerollsGamesList, props: { showBanners: false }, initialParams: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } },
   ]
 
-  if (Device.isFree) {
+  if (Device.isFree || Device.isSchool) {
     const practiceGamesFreeBanners = store?.AppConfigStore?.freerRollList
     return (
       <>

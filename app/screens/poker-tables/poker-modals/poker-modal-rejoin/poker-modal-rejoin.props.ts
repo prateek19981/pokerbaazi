@@ -1,5 +1,5 @@
 import { Ref } from 'react'
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 export interface PokerModalRejoinProps {
   ref?: Ref<{ show: any, hide: any, setData: any }>

@@ -1,8 +1,10 @@
 import React, { FunctionComponent, createContext, useContext, useEffect, useState } from 'react'
-// import { useColorScheme } from 'react-native'
+import { useColorScheme } from 'react-native'
 import { colors } from './colors'
 import { darkColors } from './colors.dark'
 import { useStores } from '../models/root-store/root-store-context'
+import { observer } from 'mobx-react-lite'
+import { AppTheme } from '../models/app-static-config/app-static-config-store'
 
 export interface Theme {
   isDark: boolean
@@ -16,11 +18,11 @@ export const ThemeContext = createContext<Theme>({
   setScheme: () => {},
 })
 
-export const CustomThemeProvider: FunctionComponent = (props) => {
+export const CustomThemeProvider: FunctionComponent = observer((props) => {
   const store = useStores()
-  const { darkThemeEnabled } = store.AppStaticConfigStore
-  const colorScheme = darkThemeEnabled ? "dark" : "light"
-  // const colorScheme = useColorScheme()
+  const { darkThemeEnabled, appTheme } = store.AppStaticConfigStore
+  const systemColorScheme = useColorScheme()
+  const colorScheme = appTheme === AppTheme.DEFAULT ? systemColorScheme : appTheme
   const [isDark, setIsDark] = useState<boolean>(colorScheme === "dark")
 
   useEffect(() => {
@@ -38,6 +40,6 @@ export const CustomThemeProvider: FunctionComponent = (props) => {
       {props.children}
     </ThemeContext.Provider>
   )
-}
+})
 
 export const useTheme = () => useContext(ThemeContext)
