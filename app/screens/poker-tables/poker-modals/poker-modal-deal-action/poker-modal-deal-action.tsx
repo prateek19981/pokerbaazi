@@ -5,7 +5,7 @@ import { CustomImage } from '@components'
 import { images } from '@utils'
 import { config } from '@config'
 
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { styles } from './poker-modal-deal-action.styles'
 
 interface PokerModalDealActionProps {

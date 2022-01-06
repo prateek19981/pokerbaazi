@@ -9,9 +9,8 @@ import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
-
 import { styles } from './poker-modal-rebuy.styles'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 interface PokerModalRebuyProps {
   table: PokerTableView

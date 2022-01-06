@@ -8,9 +8,8 @@ import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { config } from '@config'
 
-import { PokerTableView } from '../../models/poker-tables/poker-table-view'
-
 import { styles } from './poker-modal-addon.styles'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 interface PokerModalAddonProps {
   table: PokerTableView

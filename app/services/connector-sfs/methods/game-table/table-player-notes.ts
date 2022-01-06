@@ -1,4 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
+import get from 'lodash/get'
 import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
@@ -21,7 +22,7 @@ function processPlayerNotes(this: RoomHandler, response) {
         message: this.decodeBase64(this.parseString(player.message)),
       }
     }
-    result.userName = response?.userName
+    result.userName = response?.userName || get(players, '[0].opponentUsername', null)
     result.timestamp = response.timestamp
     this.fireDataEvent('table-update-user-notes', notes)
     this.fireDataEvent('table-user-update-player-notes', result)
