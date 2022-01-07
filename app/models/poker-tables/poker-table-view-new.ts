@@ -325,7 +325,7 @@ const pokerTableModelHooks = (self) => ({
 
   exit: flow(function* () {
     try {
-      yield self.c.leaveSeat()
+      self.c.leaveSeat()
     } catch (err) {}
     // }
   }),
