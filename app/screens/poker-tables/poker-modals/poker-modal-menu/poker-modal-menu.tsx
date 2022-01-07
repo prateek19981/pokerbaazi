@@ -608,7 +608,11 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     }
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  const exitZoomTable = useRef(() => {
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, exitZoomTable }))
 
   return (
     <SwipeModal

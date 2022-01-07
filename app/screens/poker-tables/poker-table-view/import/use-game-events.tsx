@@ -847,6 +847,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.tabs.current && sharedComponents.tabs.current.updateGameId(currentTableIndex.current, params.gameId)
     }
 
+    else if (event === 'table-zoom-exit') {
+      sharedComponents.menu.current && sharedComponents.menu.current.exitZoomTable()
+    }
+
   }, [table, gameState])
 
   return {

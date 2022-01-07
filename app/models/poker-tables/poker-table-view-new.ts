@@ -205,6 +205,11 @@ const pokerTableModelHooks = (self) => ({
           })
         }
         else {
+          if (self.rootStore.PokerTables.openTables.length === 1) {
+            self.eventQueueManager.emit('model', 'table-zoom-exit', {
+              timestamp: null
+            })
+          }
           self.autoExitTable()
         }
         self.room.setUserList([])
