@@ -40,6 +40,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {isZoomGame && (
           <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
         )}
+        {isZoomGame ? <Text style={{ fontSize: 6, position: 'absolute', top: 15, left: 8 }}>{item.roomName} - For Testing</Text> : null}
         <View style={styles.ContentContainer}>
           {!isPlaceholder && (
             <>
