@@ -314,6 +314,9 @@ export const RangeSlider = React.memo(
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
     const setSliderRange = useCallback((sliderMin, sliderMax) => {
+      if (sliderMax === 0 && sliderMin === 0) {
+        return
+      }
       const disabled = sliderMin === sliderMax
       setDisabled(disabled)
       _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
