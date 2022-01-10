@@ -49,6 +49,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           },
         },
       ])
+      store.PokerTables.setJoinSimilarInProgress(false)
     } else {
       if (blocker?.current) {
         await blocker.current.show(200, 'Joining a table...', 'cash')

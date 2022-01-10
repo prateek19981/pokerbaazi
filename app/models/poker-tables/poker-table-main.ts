@@ -162,16 +162,19 @@ const pokerTableMainActions = (self) => ({
     })
     self.activeTable.c.joinSimilar(buyInAmount)
     const tableData = yield promise
-    if (tableData.success && tableData.tableName) {
+    if (tableData.isJoinSimilartable && tableData.tableName) {
       const tableInfo = {
         roomId: tableData.tableName,
         serverAddress: tableData.serverAddress,
         newGameEngine: true,
-        gameId: self.activeTable.c.roomProperties.miniGamesTypeId,
+        gameId: self.activeTable.c.roomProperties.miniGameTypeId,
         id: tableData.tableName.replaceAll(' ', '-'),
+        lobbyId: 11
       }
+
       const table = PokerTableViewNewModel.create(tableInfo)
       self.openTables.push(table)
+
       return table
     }
     return null
