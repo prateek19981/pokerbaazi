@@ -25,6 +25,7 @@ export const HomeCashGamesGroupsListModel = types
     zoomLobbyName: null,
     zoomTableData: {},
     zoomLobbyServerAddress: '',
+    openingTable: false
   }))
   .views((self) => ({
     get filteredList() {
@@ -65,6 +66,9 @@ export const HomeCashGamesGroupsListModel = types
     },
     setZoomTableData: function (data) {
       self.zoomTableData = data
+    },
+    setOpeningTable: function (data) {
+      self.openingTable = data
     },
     convertZoomList: function (list) {
       return list.map((item) => {

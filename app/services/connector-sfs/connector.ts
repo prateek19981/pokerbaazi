@@ -537,6 +537,7 @@ export class SfsConnector extends SfSBaseConnector {
     return {
       [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
+      [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
     }
   }

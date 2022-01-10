@@ -14,6 +14,7 @@ export const PokerSetTables = observer(
     const tourneyTables = useRef(null)
     const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
     const openTableList = useRef([])
+    const { setOpeningTable } = store.HomeCashGamesGroupsStore
 
     const showTourneyStartAlert = useCallback(
       (table) => {
@@ -73,6 +74,13 @@ export const PokerSetTables = observer(
               disableAnimation: true,
             },
           })
+        }
+        setOpeningTable(false)
+      }
+      else if(event === 'join-zoom-game'){
+        if(!data.isSuccess){
+          //TODO: redirect direct to game table
+          setOpeningTable(false)
         }
       }
     }).current

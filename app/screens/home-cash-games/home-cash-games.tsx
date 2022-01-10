@@ -77,6 +77,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     zoomTableData,
     zoomLobbyName,
     setZoomTableData,
+    openingTable,
+    setOpeningTable
   } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
@@ -86,7 +88,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
-  const [isTableLoading, setTableLoading] = useState(false)
 
   const tooltipRef = useRef(null)
 
@@ -94,12 +95,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-  }
-
-  const handleTableLoading = () => {
-    if (isTableLoading) {
-      setTableLoading(false)
-    }
   }
 
   const showServerFullDialog = useRef(() => {
@@ -111,7 +106,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
       setZoomTableData({})
-      handleTableLoading()
+      setOpeningTable(false)
     }
   }, [zoomTableData])
   useEffect(() => {
@@ -182,12 +177,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }, [])
 
   const onPressBuyIn = useRef((buyInAmount) => {
-    setTableLoading(true)
+    setOpeningTable(true)
     joinZoomGameRequest(buyInAmount)
   }).current
 
   const handleBuyInModal = () => {
-    handleTableLoading()
+    setOpeningTable(false)
     leaveZoomLobby(zoomLobbyName)
   }
 
@@ -296,7 +291,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         ref={zoomGameBuyIn}
         onPress={onPressBuyIn}
         handleBuyInModal={handleBuyInModal}
-        isLoading={isTableLoading}
+        isLoading={openingTable}
       />
     </View>
   )
