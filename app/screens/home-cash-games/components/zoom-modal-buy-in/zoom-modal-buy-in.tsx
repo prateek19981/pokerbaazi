@@ -2,13 +2,13 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
-import { Device, convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { GameVariants } from '@constants'
 import { config } from '@config'
-import { PokerModalBuyInComponentProps } from './zoom-modal-buy-in.props'
+import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 
 import { styles } from './zoom-modal-buy-in.styles'
 import { useStores } from '@models'
@@ -17,8 +17,8 @@ import { observer } from 'mobx-react-lite'
 
 const screenId = 'PokerModalTopup'
 
-const PokerModalBuyInComponent = memo(
-  forwardRef((props: PokerModalBuyInComponentProps, ref) => {
+const ZoomModalBuyInComponent = memo(
+  forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading } = props
 
     const store = useStores()
@@ -75,7 +75,6 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const setZoomLobbyName = useRef((value) => {
-      console.log('setZoomLobbyName', value)
       zoomLobbyName.current = value
     }).current
 
@@ -130,6 +129,7 @@ const PokerModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
+      console.log('Close Modal')
       onModalHide()
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
@@ -365,7 +365,7 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <PokerModalBuyInComponent
+    <ZoomModalBuyInComponent
       ref={zoomGameBuyIn}
       smallBlind={data.bigBlind}
       bigBlind={data.smallBlind}

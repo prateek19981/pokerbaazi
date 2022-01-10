@@ -1,4 +1,4 @@
-export interface PokerModalBuyInComponentProps {
+export interface ZoomModalBuyInComponentProps {
   bigBlind: number
   smallBlind: number
   gameId: number
