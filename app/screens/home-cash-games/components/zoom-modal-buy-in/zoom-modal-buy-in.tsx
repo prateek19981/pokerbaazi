@@ -157,8 +157,7 @@ const PokerModalBuyInComponent = memo(
       if (onPress) {
         onPress(parseInt(buyInData.sliderContent))
       } else {
-        console.log(buyInData.sliderContent, zoomLobbyName.current, '====')
-        store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInData.sliderContent, zoomLobbyName.current)
+        store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
       }
 
     }
@@ -338,8 +337,6 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
     zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
     // zoomGameBuyIn.current && zoomGameBuyIn.current.setIsLoading(false)
     if (data.zoomLobbyName) {
-      console.log(data.zoomLobbyName, 'zoomLobbyName')
-      store.HomeCashGamesGroupsStore.joinZoomLobby(data.zoomLobbyName)
       zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.zoomLobbyName)
     }
   }).current

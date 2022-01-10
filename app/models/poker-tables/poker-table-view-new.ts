@@ -20,6 +20,13 @@ const CONNECTION_ERROR = {
   INVALID_NAMESPACE: 'Invalid namespace',
 }
 
+enum TABLE_QUIT {
+  DUE_TO_BUST_OUT = 1,
+  DUE_TO_FOLD,
+  DUE_TO_SHUFFLING,
+  DUE_TO_PLAYER_REQUEST,
+}
+
 const pokerTableProps = {
   roomId: types.string,
   serverAddress: types.string,
@@ -178,7 +185,7 @@ const pokerTableModelHooks = (self) => ({
       // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
-        if (data.code === 1) {
+        if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
           const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
           self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
             smallBlind: self.room.roomProperties.smallBlind,
@@ -193,21 +200,20 @@ const pokerTableModelHooks = (self) => ({
           self.connector.joinedRoom[self.roomId] = undefined
           unset(self.connector.joinedRoom, self.roomId)
           self.roomId = `Zoom-buy-in-${tableIndex}`
-        } else if (data.code === 2) {
+        } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
           })
-        } else if (data.code === 3) {
+        } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-            seatIds: self.room.userList.map(users => users.seatId),
+            seatIds: self.room.userList.map((users) => users.seatId),
             userWasSeated: true,
-            timestamp: Date.now()
+            timestamp: Date.now(),
           })
-        }
-        else {
+        } else {
           if (self.rootStore.PokerTables.openTables.length === 1) {
             self.eventQueueManager.emit('model', 'table-zoom-exit', {
-              timestamp: null
+              timestamp: null,
             })
           }
           self.autoExitTable()

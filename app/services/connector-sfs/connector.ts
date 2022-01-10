@@ -740,6 +740,7 @@ export class SfsConnector extends SfSBaseConnector {
     try {
       console.info('onRoomJoined called ', evtParams.room._name, this.address)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
+        this.emit('room_joined', evtParams.room._name)
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
           const {
             isJoinSimilarTableAllowed,
@@ -754,7 +755,6 @@ export class SfsConnector extends SfSBaseConnector {
           this.fireDataEvent('open-zoom-buy-in', {})
         } else {
           this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
-          this.emit('room_joined', this.joinedRoom[evtParams.room._name])
         }
       }
       if (evtParams.room?._name === LOBBY_ROOM_NAME) {
