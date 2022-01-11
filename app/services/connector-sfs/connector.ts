@@ -262,7 +262,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-
+    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')))
     this.setGameHandId(evtParams)
 
     try {
@@ -778,7 +778,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams.errorMessage, 'address', this.address)
+    console.info('join room failure!', evtParams, 'address', this.address)
     this.emit('room_join_error', evtParams)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)

@@ -77,7 +77,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     zoomTableData,
     setZoomTableData,
     openingTable,
-    setOpeningTable
+    setOpeningTable,
+    openSelectedTable,
+    setOpenSelectedTable,
+    setZoomLobbyName
   } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
@@ -113,33 +116,87 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
     }
   }, [openBuyInModal])
-
-  const onPress = useRef(async (item) => {
-    if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
-      if (store.PokerTables.canJoinTables) {
-        await joinZoomLobby(item.roomName)
-        zoomGameBuyIn.current.show(item)
-        setZoomGameItem(item)
-      } else {
-        Alert.alert(
-          translate(`commonMessages.maximumTableOpened`),
-          translate(`commonMessages.3TablesAllowed`),
-          [
+  useEffect(() => {
+    if (Object.keys(openSelectedTable).length) {
+      navigation.navigate('SwitchTabs', {
+        screen: 'PokerTableMain',
+        params: {
+          openTableIds: [
             {
-              text: translate(`commonMessages.gotoMyTables`),
-              onPress: () => { navigation.navigate('SwitchTabs', {
-                screen: 'PokerTableMain',
-                params: {
-                  openTableIds: null,
-                  disableAnimation: true,
-                }
-              }) }
+              roomId: openSelectedTable.roomId,
+              serverAddress: openSelectedTable.serverAddress,
+              newGameEngine: true,
+              gameId: openSelectedTable.gameId,
+              id: openSelectedTable.id.replaceAll(' ', '-'),
+              lobbyId: openSelectedTable.lobbyId,
             },
-            { text: translate(`commonMessages.continue`), onPress: () => { } }
-          ]
-        )
+          ],
+          disableAnimation: true,
+        },
+      })
+      setOpenSelectedTable({})
+    }
+  }, [openSelectedTable])
+
+  const showAlert = () => {
+    Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
+      {
+        text: translate(`commonMessages.gotoMyTables`),
+        onPress: () => {
+          navigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: null,
+              disableAnimation: true,
+            },
+          })
+        },
+      },
+      { text: translate(`commonMessages.continue`), onPress: () => {} },
+    ])
+  }
+
+  const handleJoinZoomLobby = async (item) => {
+    setZoomLobbyName(item.roomName)
+    if (store.isZoomLobbyConnected) {
+      let tables = store.PokerTables.openTables
+      let joinedRooms = store.zoomLobbyConnector.sfs.getJoinedRooms()
+
+      let activeTable = joinedRooms.find((table) => {
+        let values = table.getVariable('GameRoomProperties')?._value
+        return values && JSON.parse(values).configId === item.configId
+      })
+
+      if (!store.PokerTables.canJoinTables && !activeTable) {
+        return showAlert()
       }
+
+      let isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
+
+      if (isOpenTableIndex === -1) {
+        await store.zoomLobbyConnector.joinRoomRequest(item.roomName)
+      } else {
+        setOpenSelectedTable({ ...tables[isOpenTableIndex] })
+      }
+      zoomGameBuyIn.current.show(item)
+      setZoomGameItem(item)
+      // TODO for exit table -
+      //  else {
+      //   self.env.sfsConnector[self.zoomLobbyServerAddress].fireDataEvent('zoom-go-to-table', {
+      //     tableName: activeTable?._name,
+      //     serverAddress: self.zoomLobbyServerAddress,
+      //   })
+      // }
     } else {
+      await joinZoomLobby(item.roomName, item.configId)
+    }
+  }
+
+  const onPress = useRef((item) => {
+    if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
+        handleJoinZoomLobby(item)
+      }
+    else {
       trackCustomEvent(store.AuthStore, translate(`trackingEventNames.cashStakeSelected`), {
         ...item,
       })

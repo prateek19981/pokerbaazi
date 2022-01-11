@@ -25,7 +25,8 @@ export const HomeCashGamesGroupsListModel = types
     zoomLobbyName: null,
     zoomTableData: {},
     zoomLobbyServerAddress: '',
-    openingTable: false
+    openingTable: false,
+    openSelectedTable: {}
   }))
   .views((self) => ({
     get filteredList() {
@@ -69,6 +70,9 @@ export const HomeCashGamesGroupsListModel = types
     },
     setOpeningTable: function (data) {
       self.openingTable = data
+    },
+    setOpenSelectedTable: function(data){
+      self.openSelectedTable = data
     },
     convertZoomList: function (list) {
       return list.map((item) => {
@@ -117,10 +121,6 @@ export const HomeCashGamesGroupsListModel = types
       yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName) {
-      self.setZoomLobbyName(zoomLobbyName)
-      if (self.rootStore.isZoomLobbyConnected) {
-        yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
-      } else {
         const zoomLobbyConnector = self.env.getSfsConnector(self.zoomLobbyServerAddress)
         self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
         zoomLobbyConnector.initSFS()
@@ -141,8 +141,6 @@ export const HomeCashGamesGroupsListModel = types
         zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
 
         yield zoomLobbyLogin
-
-      }
     }),
     leaveZoomLobby: flow(function* () {
       yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(self.zoomLobbyName)
