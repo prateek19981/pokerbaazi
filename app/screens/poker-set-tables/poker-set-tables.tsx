@@ -77,9 +77,12 @@ export const PokerSetTables = observer(
         }
         setOpeningTable(false)
       }
-      else if(event === 'join-zoom-game'){
-        if(!data.isSuccess){
-          //TODO: redirect direct to game table
+      else if (event === 'join-zoom-game') {
+        if (!data.isSuccess) {
+          // TODO: redirect direct to game table
+          Alert.alert(
+            "Unable to join this zoom lobby"
+          )
           setOpeningTable(false)
         }
       }
@@ -87,7 +90,6 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async () => {
-        console.log('zoom lobby connected', store.isZoomLobbyConnected, store.AuthStore.isLoggedIn, store.isSfsLobbyConnected)
         if (store.isZoomLobbyConnected && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
           store.zoomLobbyConnector.on('sfsConnector', handleTourneyStarting)
           store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)

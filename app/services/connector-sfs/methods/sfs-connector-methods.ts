@@ -53,6 +53,7 @@ export const TABLE_INIT_REQUEST = 'game.game_alldata'
 export const TABLE_QUIT_REQUEST = 'game.quit_table'
 export const TABLE_RESET = 'game.reset_data'
 export const JOIN_SIMILAR_TABLE = 'game.join_similar_table'
+export const ZOOM_GO_TO_MY_TABLE = 'zoomlobby.go_to_my_table'
 
 /** Event names emitted to game table model **/
 export const LOBBY_DETAILS = 'lobbyDetails'
@@ -178,5 +179,6 @@ export const events = [
   LEAVE_ZOOM_GAME,
   ZOOM_JOIN_TABLE_REQUEST,
   TABLE_QUIT_REQUEST,
-  JOIN_SIMILAR_TABLE
+  JOIN_SIMILAR_TABLE,
+  ZOOM_GO_TO_MY_TABLE
 ]

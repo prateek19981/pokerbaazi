@@ -159,11 +159,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const handleJoinZoomLobby = async (item) => {
     setZoomLobbyName(item.roomName)
     if (store.isZoomLobbyConnected) {
-      let tables = store.PokerTables.openTables
-      let joinedRooms = store.zoomLobbyConnector.sfs.getJoinedRooms()
+      const tables = store.PokerTables.openTables
+      const joinedRooms = store.zoomLobbyConnector.sfs.getJoinedRooms()
 
-      let activeTable = joinedRooms.find((table) => {
-        let values = table.getVariable('GameRoomProperties')?._value
+      const activeTable = joinedRooms.find((table) => {
+        const values = table.getVariable('GameRoomProperties')?._value
         return values && JSON.parse(values).configId === item.configId
       })
 
@@ -171,7 +171,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         return showAlert()
       }
 
-      let isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
+      const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
       if (isOpenTableIndex === -1) {
         await store.zoomLobbyConnector.joinRoomRequest(item.roomName)
@@ -194,8 +194,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onPress = useRef((item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
-        handleJoinZoomLobby(item)
-      }
+      handleJoinZoomLobby(item)
+    }
     else {
       trackCustomEvent(store.AuthStore, translate(`trackingEventNames.cashStakeSelected`), {
         ...item,
