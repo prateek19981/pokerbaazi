@@ -192,19 +192,16 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
     }
   }, [colors])
 
+  const HomeComponent = useRef(store.AppStaticConfigStore.homeConfig.isNewHomeScreenEnabled ? LobbyHomeNew : LobbyHome).current
+
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      { !Device.isRelease && (<LobbyTabs.Screen name='New Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'New Home')} />) }
-      <LobbyTabs.Screen name='Home' component={LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-      { store.AppStaticConfigStore.rewardsEnabled ? (
-        <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
-      ) : (
-        <LobbyTabs.Screen
-          name='Referral'
-          component={Referral}
-          options={getTabOptions('footer-refer', 'Invite & Earn')}
-        />
-      )}
+      <LobbyTabs.Screen name='Home' component={HomeComponent} options={getTabOptions('footer-home', 'Home')} />
+      {
+        store.AppStaticConfigStore.rewardsEnabled
+          ? <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
+          : <LobbyTabs.Screen name='Referral' component={Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
+      }
       <LobbyTabs.Screen name='Winners' component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyTabs.Screen name='More' component={LobbyMore} options={getTabOptions('footer-more', 'More')} />

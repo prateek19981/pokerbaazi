@@ -1,4 +1,5 @@
 export const homeConfigDefault = {
+  "isNewHomeScreenEnabled": false,
   "theme": {
     "isDarkThemeEnabled": true,
     "darkTheme": {

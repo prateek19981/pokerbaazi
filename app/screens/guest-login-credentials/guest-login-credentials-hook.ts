@@ -35,7 +35,6 @@ export const useLoginCredentials = () => {
           addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
         } else {
           setLoading(false)
-
         }
       } else {
         if (apiStatus && typeof apiStatus === 'object') {
@@ -71,8 +70,6 @@ export const useLoginCredentials = () => {
         }
         setLoading(false)
       }
-      setLoading(false)
-
     } catch (apiError) {
       setLoading(false)
     }

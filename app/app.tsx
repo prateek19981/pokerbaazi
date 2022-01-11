@@ -4,11 +4,11 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
-import { CustomThemeProvider, initFonts, initIcons, initTheme } from '@theme'
+import { initFonts, initIcons, initTheme } from '@theme'
 
 import {
   AudioPlayerComponent,
-  CustomSafeAreaAssets,
+  CustomSafeAreaAssets, CustomThemeProvider,
   ScreenshotShareModal,
   Toaster,
 } from '@components'
@@ -28,7 +28,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
