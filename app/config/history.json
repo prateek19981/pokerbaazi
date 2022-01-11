@@ -9,6 +9,11 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.61.apk"
   },
   {
+    "time": "2022-01-03T12:23:16.648Z",
+    "version": "2.1.60+staging-test.soft",
+    "changes": []
+  },
+  {
     "time": "2021-12-31T15:35:05.065Z",
     "version": "2.1.59+release.hard",
     "changes": [
