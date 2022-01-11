@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
-import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, StackActions, useNavigation, useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -116,9 +116,29 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onPress = useRef(async (item) => {
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
-      await joinZoomLobby(item.roomName)
-      zoomGameBuyIn.current.show(item)
-      setZoomGameItem(item)
+      if (store.PokerTables.canJoinTables) {
+        await joinZoomLobby(item.roomName)
+        zoomGameBuyIn.current.show(item)
+        setZoomGameItem(item)
+      } else {
+        Alert.alert(
+          translate(`commonMessages.maximumTableOpened`),
+          translate(`commonMessages.3TablesAllowed`),
+          [
+            {
+              text: translate(`commonMessages.gotoMyTables`),
+              onPress: () => { navigation.navigate('SwitchTabs', {
+                screen: 'PokerTableMain',
+                params: {
+                  openTableIds: null,
+                  disableAnimation: true,
+                }
+              }) }
+            },
+            { text: translate(`commonMessages.continue`), onPress: () => { } }
+          ]
+        )
+      }
     } else {
       trackCustomEvent(store.AuthStore, translate(`trackingEventNames.cashStakeSelected`), {
         ...item,
