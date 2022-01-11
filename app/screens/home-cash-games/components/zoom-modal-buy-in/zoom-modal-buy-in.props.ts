@@ -2,7 +2,7 @@ export interface ZoomModalBuyInComponentProps {
   bigBlind: number
   smallBlind: number
   gameId: number
-  onModalHide: () => void
+  onModalHide: (handleModal?:boolean) => void
   onPress: (buyInAMount) => void
   isLoading: boolean
 }

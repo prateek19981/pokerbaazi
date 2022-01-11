@@ -75,7 +75,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     leaveZoomLobby,
     joinZoomGameRequest,
     zoomTableData,
-    zoomLobbyName,
     setZoomTableData,
     openingTable,
     setOpeningTable
@@ -183,7 +182,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const handleBuyInModal = () => {
     setOpeningTable(false)
-    leaveZoomLobby(zoomLobbyName)
+    leaveZoomLobby()
   }
 
   const renderPopover = () => (

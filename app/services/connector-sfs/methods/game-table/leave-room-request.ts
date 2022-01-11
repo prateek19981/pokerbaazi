@@ -4,7 +4,8 @@ import { SfsConnector } from '../../connector'
 export default async function leaveRoomRequest(this:SfsConnector, roomName) {
   try {
     this.sfs.addEventListener(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom, this)
-    this.sfs.send(new SFS2X.LeaveRoomRequest(roomName))
+    const roomObject = this.sfs.getRoomByName(roomName)
+    this.sfs.send(new SFS2X.LeaveRoomRequest(roomObject))
   } catch (err) {
     console.error(err)
   }

@@ -144,8 +144,8 @@ export const HomeCashGamesGroupsListModel = types
 
       }
     }),
-    leaveZoomLobby: flow(function* (zoomLobbyName) {
-      yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(zoomLobbyName)
+    leaveZoomLobby: flow(function* () {
+      yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(self.zoomLobbyName)
       self.setZoomLobbyName('')
       self.setBuyInModal(false)
     }),
@@ -155,7 +155,7 @@ export const HomeCashGamesGroupsListModel = types
         if (currentRoom._isJoined) {
           yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
         } else {
-          // Join the Zoom lobby before sending the request for game table
+          // Join the Zoom lobby before sending the request for game table in case of bust out
           const onRoomJoined = (roomName) => {
             if (roomName === zoomLobbyName) {
               self.env.sfsConnector[self.zoomLobbyServerAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)

@@ -129,7 +129,6 @@ const ZoomModalBuyInComponent = memo(
     }
 
     const closeModal = async () => {
-      console.log('Close Modal')
       onModalHide()
       if (buyInData.reserveTimer) {
         setBuyInInput(buyInData.maxBuyIn)
@@ -158,6 +157,7 @@ const ZoomModalBuyInComponent = memo(
         onPress(parseInt(buyInData.sliderContent))
       } else {
         store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
+        onModalHide(false)
       }
 
     }
@@ -191,7 +191,7 @@ const ZoomModalBuyInComponent = memo(
         tag={'ZoomGameBuyIn'}
         ref={buyInRef}
         onBackdropPress={closeModal}
-        onModalHide={closeModal}
+        // onModalHide={closeModal}
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.ModalContainer}

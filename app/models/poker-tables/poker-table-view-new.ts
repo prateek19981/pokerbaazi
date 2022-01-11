@@ -231,10 +231,6 @@ const pokerTableModelHooks = (self) => ({
     self.connector.joinedRoom[self.roomId] = undefined
     unset(self.connector.joinedRoom, self.roomId)
     self.roomId = data.tableName
-    self.eventQueueManager.emit('model', 'table-zoom-buy-in-hide', {
-      timestamp: null,
-      handleModal: false,
-    })
     self.room.setTableShifted(true)
     yield self.connector.joinRoomRequest(self.roomId)
     // self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
