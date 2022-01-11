@@ -107,6 +107,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
       buttons.push(advanceOptions.CALL)
     } else {
       buttons.push(advanceOptions.CHECK)
+      // Hiding Fast Fold when advance bet is zero
+      hideZoomAction()
     }
     buttons.push(advanceOptions.CALL_ANY)
     setButtonsData(buttons)
