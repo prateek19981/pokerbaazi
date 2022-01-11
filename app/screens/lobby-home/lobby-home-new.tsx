@@ -40,6 +40,7 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
+import HomeLogo from './assets/pb-logo-black.svg'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -65,6 +66,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
+
+  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const branchUnsubscribe = useRef(null)
 
@@ -438,7 +441,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     </ScrollView>
   )
 
-  const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
+  const getCenterComponent = () => {
+    if (specialThemeAnthemConfig?.enabled) {
+      return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
+    } else {
+      return (<HomeLogo width={124} height={22}/>)
+    }
+  }
 
   return (
     <View
