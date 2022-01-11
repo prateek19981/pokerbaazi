@@ -1,5 +1,5 @@
 type ObjectType = {
-  [key:string]: boolean | string | number | ObjectType
+  [key:string]: boolean | string | number | ObjectType | any
 }
 
 type ObjectTypeNumber = {

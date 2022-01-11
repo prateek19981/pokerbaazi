@@ -1,5 +1,22 @@
 [
   {
+    "time": "2022-01-11T05:02:50.955Z",
+    "version": "2.1.62+staging-test.soft",
+    "changes": [
+      "Home screen has a new look",
+      "Splash screen updqted"
+    ]
+  },
+  {
+    "time": "2022-01-04T06:36:03.213Z",
+    "version": "2.1.61+release.hard.force",
+    "changes": [
+      "Bug Fixes and Performance Improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.61.apk"
+  },
+  {
     "time": "2022-01-03T12:23:16.648Z",
     "version": "2.1.60+staging-test.soft",
     "changes": []
@@ -16,13 +33,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.59.apk"
-  },
-  {
-    "time": "2021-12-31T08:12:11.318Z",
-    "version": "2.1.58+staging-test.soft",
-    "changes": [
-      "BUg fixes & improvements"
-    ]
   },
   {
     "time": "2021-12-31T04:57:43.919Z",

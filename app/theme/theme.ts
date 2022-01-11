@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { createContext, useContext } from 'react'
 import { Image, Text, TextInput } from 'react-native'
 import { fonts } from './fonts'
+import { colors } from './colors'
 
 const defaultTextStyle = {
   fontFamily: fonts.regular,
@@ -13,12 +14,12 @@ const defaultTextStyle = {
 const theme = {
   Button: {
     titleStyle: {
-      ...defaultTextStyle, // Otherwise buttons won't have same font
+      ...defaultTextStyle, // Otherwise, buttons won't have same font
     },
   },
 }
 
-export const initTheme = async (callback = null) => {
+export const initTheme = async () => {
 
   Image['defaultProps'] = Image['defaultProps'] || {}
 
@@ -41,3 +42,17 @@ export const initTheme = async (callback = null) => {
 
   return theme
 }
+
+export interface Theme {
+  isDark: boolean
+  colors: any
+  setScheme: (val: 'dark' | 'light') => void
+}
+
+export const ThemeContext = createContext<Theme>({
+  isDark: false,
+  colors: colors,
+  setScheme: () => {},
+})
+
+export const useTheme = () => useContext(ThemeContext)

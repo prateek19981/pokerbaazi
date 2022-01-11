@@ -64,6 +64,8 @@ export * from './custom-touchable-opacity'
 export * from './custom-youtube-iframe'
 export * from './filter-buttons'
 export * from './filter-buttons-multiple'
+export * from './custom-theme-provider'
+
 export * from './poker-school-bottom-list-modal'
 export * from './poker-school-quiz-card'
 export * from './poker-school-bottom-tile'
@@ -83,4 +85,3 @@ export * from './poker-school-filter-buttons/poker-school-filter-buttons'
 export * from './poker-school-course-video-card/poker-school-course-video-card'
 export * from './poker-school-course-quiz-card/poker-school-course-quiz-card'
 export * from './poker-school-course-progress-card/poker-school-course-progress-card'
-
