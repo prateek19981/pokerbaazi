@@ -130,11 +130,11 @@ const ZoomModalBuyInComponent = memo(
 
     const closeModal = async () => {
       onModalHide()
-      if (buyInData.reserveTimer) {
-        setBuyInInput(buyInData.maxBuyIn)
-        sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
-        setSliderContent(buyInData.maxBuyIn)
-      }
+      // if (buyInData.reserveTimer) {
+      setBuyInInput(buyInData.maxBuyIn)
+      sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+      setSliderContent(buyInData.maxBuyIn)
+      // }
     }
 
     const show = () => {
@@ -158,6 +158,9 @@ const ZoomModalBuyInComponent = memo(
       } else {
         store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
         onModalHide(false)
+        setBuyInInput(buyInData.maxBuyIn)
+        sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+        setSliderContent(buyInData.maxBuyIn)
       }
 
     }

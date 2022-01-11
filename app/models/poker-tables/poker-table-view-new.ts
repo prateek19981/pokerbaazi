@@ -180,7 +180,7 @@ const pokerTableModelHooks = (self) => ({
 
   quitTableListener: (data) => {
     if (isAlive(self)) {
-      // Code = 1 -> QUIT_TABLE_DUE_TO_BRUST_OUT
+      // Code = 1 -> QUIT_TABLE_DUE_TO_BUST_OUT
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
       // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
