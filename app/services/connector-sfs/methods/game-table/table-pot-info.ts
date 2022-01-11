@@ -21,6 +21,8 @@ async function processPotInfo(this:RoomHandler, params) {
   const collectChips: any = { }
   const ritMessage: any = { }
   const gamePots = getSplitPotsInfo.call(this, params)
+  const advanceAction: any = {}
+
   // const usersBalance = getUsersBalanceInfo.call(this, params)
 
   totalPot.gameTotalPotAmount = this.parseFloat(params.totalPotAmount)
@@ -33,6 +35,8 @@ async function processPotInfo(this:RoomHandler, params) {
 
   collectChips.timestamp = params.timestamp
 
+  advanceAction.timestamp = params.timestamp
+
   // Data event
   this.fireDataEvent('table-update-pot', totalPot)
 
@@ -41,6 +45,7 @@ async function processPotInfo(this:RoomHandler, params) {
   if (params.isRoundEnd) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
     this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
 }
 

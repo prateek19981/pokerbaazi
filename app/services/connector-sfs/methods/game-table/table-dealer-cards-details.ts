@@ -80,7 +80,6 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   const advanceAction: any = {}
 
   const flopState = 'postFlop'
-  const hideAdvanceActions = this.parseBool(true)
   const openCardsInfo = getOpenCardsInfo.call(this, response)
   gameState.flopState = flopState
   gameState.openCards = openCardsInfo.cards
@@ -100,9 +99,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
 
-  if (hideAdvanceActions) {
-    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
-  }
+  this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
 
   this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
 }
