@@ -2,7 +2,7 @@ import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { GameVariants, GAME_LIST_TYPE } from '@constants'
 
 import Presets from './game-list-item.presets'
@@ -40,7 +40,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {isZoomGame && (
           <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
         )}
-        {isZoomGame ? <Text style={{ fontSize: 6, position: 'absolute', top: 15, left: 8 }}>{item.roomName} - For Testing</Text> : null}
+        {isZoomGame && Device.isDebug ? <Text style={{ fontSize: 6, position: 'absolute', top: 15, left: 8 }}>{item.roomName} - For Testing</Text> : null}
         <View style={styles.ContentContainer}>
           {!isPlaceholder && (
             <>
