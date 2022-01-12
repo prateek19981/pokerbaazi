@@ -89,8 +89,8 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
-    self.rootStore.zoomLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.zoomLobbyConnectedListener)
+    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
   }),
 
   initializeConnector: flow(function* () {
@@ -98,10 +98,8 @@ const pokerTableModelHooks = (self) => ({
     self.connector = self.env.getSfsConnector(address)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
-    if (self.connector !== self.rootStore.zoomLobbyConnector) {
-      self.rootStore.zoomLobbyConnector.on('login_success', self.lobbyConnectedListener)
-      self.rootStore.zoomLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
-    }
+    self.rootStore.zoomLobbyConnector.on('login_success', self.zoomLobbyConnectedListener)
+    self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
     self.connector.on('connection_failed', self.connectionFailedListener)
@@ -113,15 +111,16 @@ const pokerTableModelHooks = (self) => ({
     self.room.on('auto_quit_table', self.quitTableListener)
   }),
 
-  lobbyConnectedListener: () => {
+  zoomLobbyConnectedListener: () => {
     if (isAlive(self)) {
-      self.connect()
+      // Reconnecting table once zoom lobby is connected
+      !self.connector.sfs.isConnected() && self.connect()
     }
   },
 
   lobbyDisconnectedListener: () => {
     if (isAlive(self)) {
-      self.rootStore.zoomLobbyConnector.setReconnectedAfterJoiningTable(true)
+      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
     }
   },
 
@@ -218,6 +217,7 @@ const pokerTableModelHooks = (self) => ({
           }
           self.autoExitTable()
         }
+        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         self.room.setUserList([])
         self.room.setPlayersChanged(false)
       }
@@ -225,16 +225,29 @@ const pokerTableModelHooks = (self) => ({
   },
 
   changeToNewTable: flow(function* (data) {
-    const gameState = useGameState(self.roomId)
-    gameState.resetGameState(self.roomId)
-    self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
-    self.connector.joinedRoom[self.roomId] = undefined
-    unset(self.connector.joinedRoom, self.roomId)
-    self.roomId = data.tableName
-    self.room.setTableShifted(true)
-    yield self.connector.joinRoomRequest(self.roomId)
-    // self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-    // self.setInitialized(false)
+    if (data.serverAddress !== self.serverAddress) {
+      self.setReplacingTable(true)
+      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
+      if (exitTableIndex >= 0) {
+        const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        yield self.rootStore.PokerTables.exitTable(exitTable, false)
+      }
+      self.destroyConnector()
+      self.roomId = data.tableName
+      self.serverAddress = data.serverAddress
+      self.initializeConnector()
+      yield self.connect()
+      self.room?.setTableShifted(true)
+    } else {
+      const gameState = useGameState(self.roomId)
+      gameState.resetGameState(self.roomId)
+      self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
+      self.connector.joinedRoom[self.roomId] = undefined
+      unset(self.connector.joinedRoom, self.roomId)
+      self.roomId = data.tableName
+      self.room.setTableShifted(true)
+      yield self.connector.joinRoomRequest(self.roomId)
+    }
   }),
 
   connect: flow(function* () {
@@ -259,8 +272,9 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     if (!self.connector.isLoginInProgress) {
-      if (self.rootStore.zoomLobbyConnector.isReconnectedAfterJoiningTable) {
-        if (self.rootStore.zoomLobbyConnector.joinedTables.includes(self.roomId)) {
+      // Checking if table availability after reconnection
+      if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
+        if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)
             self.setReplacingTable(false)
@@ -271,7 +285,7 @@ const pokerTableModelHooks = (self) => ({
         } else {
           const timestamp = null
           self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
-          self.rootStore.zoomLobbyConnector.setReconnectedAfterJoiningTable(false)
+          self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
           self.autoExitTable()
         }
       } else {
@@ -356,8 +370,8 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
-    self.rootStore.zoomLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.zoomLobbyConnectedListener)
+    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     self.c.destroy()
   }),
 })
