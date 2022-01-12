@@ -4,47 +4,46 @@ import { Animated, View } from 'react-native'
 import { CustomScrollBarStateProps } from './custom-scroll-bar.props'
 import { makeStyles } from './custom-scroll-bar.styles'
 import { useTheme } from '@theme'
-import { Device } from '@utils'
-import { useRef } from 'react'
 
-export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps> = (
-  props,
-) => {
-  const {
-    divide,
-    visibleWidth,
-    wholeWidth,
-  } = props
-
+export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const indicator = useRef(new Animated.Value(0)).current
-  const indicatorSize =
-    wholeWidth > visibleWidth
-      ? visibleWidth * visibleWidth / wholeWidth
-      : visibleWidth
-  const difference = visibleWidth > indicatorSize ? visibleWidth - indicatorSize : 1
+  const {
+    wholeWidth,
+    visibleWidth,
+    indicator,
+    indicatorWidth = 20,
+    indicatorHeight = 4,
+    containerWidth = 100,
+    containerHeight = 4,
+    indicatorColor = colors.palette.blue04,
+    backgroundColor = colors.palette.greyD3,
+    borderRadius = 100
+  } = props
+
+  const difference = Math.abs(wholeWidth - visibleWidth)
 
   return (
     <View style={{
-      flex: 1,
-      backgroundColor: colors.palette.greyD3,
-      height: 4,
-      width: Device.screenWidth / divide,
-      borderRadius: 100,
+      backgroundColor: backgroundColor,
+      height: containerHeight,
+      width: containerWidth,
+      borderRadius: borderRadius,
     }}>
-      <Animated.View style={[
-        { backgroundColor: colors.palette.blue04, height: 4, borderRadius: 100 }, {
-          width: indicatorSize / divide,
-          transform: [{
-            translateX: Animated.multiply(indicator, (visibleWidth / divide) / (wholeWidth / divide)).interpolate({
-              inputRange: [0, difference],
-              outputRange: [0, difference / divide],
-              extrapolate: 'clamp'
-            })
-          }]
-        }]} />
+      <Animated.View style={{
+        backgroundColor: indicatorColor,
+        height: indicatorHeight,
+        borderRadius: borderRadius,
+        width: indicatorWidth,
+        transform: [{
+          translateX: indicator.interpolate({
+            inputRange: [0, difference],
+            outputRange: [0, containerWidth - indicatorWidth],
+            extrapolate: 'clamp'
+          })
+        }]
+      }} />
     </View>
   )
 }

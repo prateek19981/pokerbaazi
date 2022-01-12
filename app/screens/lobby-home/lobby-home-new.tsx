@@ -40,7 +40,6 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
-import HomeLogo from './assets/pb-logo-black.svg'
 
 const recentlyPlayedCache = {}
 
@@ -48,6 +47,8 @@ export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
+
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
@@ -249,16 +250,22 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }, [])
 
-  const renderScrollSection = (section) => {
-    if (section.isHorizontal) {
+  const indicators = useRef({}).current
+  const [wholeWidth, setWholeWidth] = useState({})
+  const [visibleWidth, setVisibleWidth] = useState({})
 
-      const [wholeWidth, setWholeWidth] = useState(1)
-      const [visibleWidth, setVisibleWidth] = useState(0)
-      const indicator = useRef(new Animated.Value(0)).current
+  const renderScrollSection = (section) => {
+
+    const { showCustomScrollbar } = section
+    if ((showCustomScrollbar || true) && !indicators[section.key]) {
+      indicators[section.key] = new Animated.Value(0)
+    }
+
+    if (section.isHorizontal) {
 
       return (
         <View style={styles.SectionBannerContainer}>
-          <FlatList
+          <AnimatedFlatList
             keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
             data={section.items}
             renderItem={(item) => renderItem(item, section)}
@@ -266,16 +273,22 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             showsVerticalScrollIndicator={false}
-            onContentSizeChange={(width, height) => { setWholeWidth(width) }}
-            onLayout={({ nativeEvent: { layout: { x, y, width, height } } }) => setVisibleWidth(width)}
+            onContentSizeChange={(width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) }}
+            onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width })}
             scrollEventThrottle={16}
             onScroll={Animated.event(
-              [{ nativeEvent: { contentOffset: { x: indicator } } }],
-              { useNativeDriver: false }
+              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
+              {
+                useNativeDriver: true
+              }
             )}
           />
-          { section.showCustomScrollbar && (
-            <CustomScrollBar divide={8} visibleWidth={visibleWidth} wholeWidth={wholeWidth} />
+          { (section.showCustomScrollbar || true) && (
+            <CustomScrollBar
+              indicator={indicators[section.key]}
+              visibleWidth={visibleWidth[section.key] || 0}
+              wholeWidth={wholeWidth[section.key] || 1}
+            />
           )}
         </View>
       )
