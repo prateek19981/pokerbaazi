@@ -54,9 +54,7 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       10000,
     )
     const response = responseObj[PLAYER_NOTES_REQUEST]
-    console.log(response, 'response')
     if (response?.isSuccess) {
-      console.log('working======')
       response.notes.push(params)
       response.userName = opponentUsername
 

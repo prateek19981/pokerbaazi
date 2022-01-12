@@ -517,7 +517,6 @@ function getJoinSimilarData(this:RoomHandler) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   try {
-    // console.log(JSON.stringify({ ...params, ...this.roomProperties }, null, 2))
     const gameState: any = { }
     const dealerState: any = { }
     const showUserCards: any = { }
@@ -525,9 +524,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const hideMessageState: any = { }
     const hideActions: any = { }
     const extraTime: any = { }
-    const bountyHide: any = { }
     const userSeatedState: any = { }
-    const timerDetails: any = {}
 
     const gameSpinner = getSpinnerInfo.call(this, params)
     const gamePots = getSplitPotsInfo.call(this, params)

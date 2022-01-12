@@ -488,7 +488,6 @@ export class SfsConnector extends SfSBaseConnector {
     console.log(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
 
     if (this.sfs?.isConnected) {
-      console.log(`Is Server connected - ${this.sfs.isConnected} for ${this.address}`)
       return
     }
 

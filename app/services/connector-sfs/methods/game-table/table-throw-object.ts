@@ -19,7 +19,6 @@ function processThrowObject(this: RoomHandler, response: any) {
 
 async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: number, objectId: number) {
   try {
-    console.log(fromSeatId, toSeatId, objectId)
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
       fromSeatId: fromSeatId + 1,

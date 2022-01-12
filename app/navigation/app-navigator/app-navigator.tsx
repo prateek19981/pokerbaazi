@@ -276,7 +276,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
 
   useEffect(() => {
     if (store.lobbyConnector) {
-      store.lobbyConnector.on('connected', () => { console.log(store.isSfsLobbyConnected); store.isSfsLobbyConnected && hide() })
+      store.lobbyConnector.on('connected', () => { store.isSfsLobbyConnected && hide() })
       store.lobbyConnector.on('disconnect', show)
       store.lobbyConnector.isConnected && hide()
     }
@@ -292,7 +292,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
 
   useEffect(() => {
     if (store.sfsLobbyConnector) {
-      store.sfsLobbyConnector.on('login_success', () => { console.log(store.isLobbyConnected); store.isLobbyConnected && hide() })
+      store.sfsLobbyConnector.on('login_success', () => { store.isLobbyConnected && hide() })
       store.sfsLobbyConnector.on('disconnected', show)
       store.sfsLobbyConnector.isConnected && hide()
     }
