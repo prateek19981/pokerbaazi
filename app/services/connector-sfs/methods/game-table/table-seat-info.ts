@@ -187,6 +187,12 @@ async function processSeatInfo(this: RoomHandler, params) {
     })
   })
 
+  let moreUsersJoined = false
+
+  if (!this.playersChanged && this.userList.length === 1 && result.seats.length > 1) {
+    moreUsersJoined = true
+  }
+
   result.timestamp = params.timestamp
 
   this.setUserList(result.seats)
@@ -202,6 +208,9 @@ async function processSeatInfo(this: RoomHandler, params) {
     if (this.playersChanged) {
       this.fireAnimationEvent('table-player-init', result)
     } else {
+      if (moreUsersJoined) {
+        result.seats = result.seats.filter(user => user.username !== this.sfs.mySelf._name)
+      }
       this.fireAnimationEvent('table-zoom-players-show', result)
       if (this.userList.length > 1) {
         this.setPlayersChanged(true)
