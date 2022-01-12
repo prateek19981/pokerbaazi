@@ -10,7 +10,7 @@ import {
   FlatList,
   Animated, RefreshControl,
 } from 'react-native'
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
+import { DrawerActions, useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import SectionRedirection from './assets/section-redirection.svg'
 import {
@@ -20,7 +20,8 @@ import {
   IconHeader,
   Nudge,
   ScreenHeader,
-  CustomImageBackground
+  CustomImageBackground,
+  IconAvatar,
 } from '@components'
 import {
   AppHaptics,
@@ -62,7 +63,9 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, userNickname } = store.AuthStore
+  const authDetails = store.AuthStore
+  const openDrawer = DrawerActions.toggleDrawer()
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -445,9 +448,25 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     if (specialThemeAnthemConfig?.enabled) {
       return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
     } else {
-      return (<HomeLogo width={124} height={22}/>)
+      return (<></>)
     }
   }
+
+  const onAvatarPress = async () => {
+    trackCustomEvent(
+      authDetails,
+      translate(`trackingEventNames.drawerAvatarIconClicked`),
+      { },
+    )
+    navigation.dispatch(openDrawer)
+  }
+
+  const getLeftComponent = () => (
+    <TouchableOpacity style={[styles.LeftComponentContainer, specialThemeAnthemConfig?.enabled ? { minWidth: 80 } : { minWidth: 200 }]} hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
+      <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+      <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
+    </TouchableOpacity>
+  )
 
   return (
     <View
@@ -460,7 +479,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         <ScreenHeader
           rightComponent={getRightComponent()}
           centerComponent={getCenterComponent()}
-          avatarImage={avatarImage}
+          leftComponent={getLeftComponent()}
           containerStyle={
             homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
           }

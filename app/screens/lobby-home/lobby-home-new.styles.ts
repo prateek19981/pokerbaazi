@@ -196,4 +196,29 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   AmountText: {
     color: colors.palette.black,
   } as TextStyle,
+
+  IconAvatar: {
+    height: 32,
+    width: 32,
+    borderRadius: 32,
+  },
+
+  HitSlop: {
+    top: 5,
+    right: 5,
+    bottom: 5,
+    left: 5,
+  },
+
+  LeftComponentContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  UserNicknameText: {
+    fontSize: 16,
+    marginLeft: 8,
+  } as TextStyle,
 })
