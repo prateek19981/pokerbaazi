@@ -18,6 +18,7 @@ import { makeStyles } from './screen-header.styles'
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
     containerStyle,
+    leftContainerStyle,
     title,
     leftComponent,
     centerComponent,
@@ -26,6 +27,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     onBackButtonPress,
     showTitleDropDown,
     avatarImage,
+    showUsername = false,
     onUserAvatarPress,
     backButtonColor = palette.white,
     titleColor = palette.white,
@@ -34,6 +36,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
+  const { userNickname } = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
   const { colors, isDark } = useTheme()
@@ -63,8 +66,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   }
 
   const getUserAvatarComponent = () => (
-    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
+    <TouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+      {showUsername && <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>}
     </TouchableOpacity>
   )
 

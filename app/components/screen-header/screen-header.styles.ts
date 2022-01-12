@@ -40,6 +40,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1.5,
   },
 
+  UserAvatarComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  UserNicknameText: {
+    marginLeft: 6,
+    fontSize: 16,
+  } as TextStyle,
+
   HeaderTitleWidth: {
     width: Device.screenWidth * 0.7,
   }

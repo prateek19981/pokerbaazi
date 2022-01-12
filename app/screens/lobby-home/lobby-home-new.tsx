@@ -158,14 +158,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [isFocused])
 
   const getAppConfig = async() => {
-    try {
-      setRefreshing(true)
-      await store.AppConfigStore.fetchAppConfig()
-      await store.CashierStore.getCashierData('balance-home', false, false)
-      await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
-    } finally {
-      setRefreshing(false)
-    }
+    setRefreshing(true)
+    await store.AppConfigStore.fetchAppConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig()
+    setRefreshing(false)
+    await store.CashierStore.getCashierData('balance-home', false, false)
+    await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
   }
 
   const navigateTo = (data) => {
@@ -457,7 +455,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     if (specialThemeAnthemConfig?.enabled) {
       return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
     } else {
-      return (<HomeLogo width={124} height={22}/>)
+      return (<></>)
     }
   }
 
@@ -476,6 +474,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           containerStyle={
             homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
           }
+          showUsername={!specialThemeAnthemConfig?.enabled}
+          leftContainerStyle={specialThemeAnthemConfig?.enabled ? { width: 100 } : { width: 200 }}
           barStyle={'light-content'}
         />
         {renderHomeScreen()}
