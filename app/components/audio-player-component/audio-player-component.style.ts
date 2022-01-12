@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   TitleTextMini: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.palette.white,
     marginHorizontal: 10
   } as TextStyle,
 
