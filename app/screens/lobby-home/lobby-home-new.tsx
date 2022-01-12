@@ -257,7 +257,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const renderScrollSection = (section) => {
 
     const { showCustomScrollbar } = section
-    if ((showCustomScrollbar || true) && !indicators[section.key]) {
+    if (showCustomScrollbar && !indicators[section.key]) {
       indicators[section.key] = new Animated.Value(0)
     }
 
@@ -283,11 +283,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               }
             )}
           />
-          { (section.showCustomScrollbar || true) && (
+          { showCustomScrollbar && (
             <CustomScrollBar
               indicator={indicators[section.key]}
               visibleWidth={visibleWidth[section.key] || 0}
               wholeWidth={wholeWidth[section.key] || 1}
+              containerWidth={50}
+              indicatorWidth={15}
             />
           )}
         </View>
