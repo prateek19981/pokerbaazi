@@ -178,8 +178,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
       }
-      zoomGameBuyIn.current.show(item)
-      setZoomGameItem(item)
       // TODO for exit table -
       //  else {
       //   self.env.sfsConnector[self.zoomLobbyServerAddress].fireDataEvent('zoom-go-to-table', {
@@ -190,6 +188,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     } else {
       await joinZoomLobby(item.roomName, item.configId)
     }
+    zoomGameBuyIn.current.show(item)
+    setZoomGameItem(item)
   }
 
   const onPress = useRef((item) => {
