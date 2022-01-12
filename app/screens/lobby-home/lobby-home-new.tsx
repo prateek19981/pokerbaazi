@@ -20,7 +20,7 @@ import {
   IconHeader,
   Nudge,
   ScreenHeader,
-  CustomImageBackground
+  CustomImageBackground, CustomScrollBar,
 } from '@components'
 import {
   AppHaptics,
@@ -251,16 +251,33 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const renderScrollSection = (section) => {
     if (section.isHorizontal) {
+
+      const [wholeWidth, setWholeWidth] = useState(1)
+      const [visibleWidth, setVisibleWidth] = useState(0)
+      const indicator = useRef(new Animated.Value(0)).current
+
       return (
-        <FlatList
-          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-          data={section.items}
-          renderItem={(item) => renderItem(item, section)}
-          contentContainerStyle={styles.SectionBannersScrollableView}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
-        />
+        <View style={styles.SectionBannerContainer}>
+          <FlatList
+            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+            data={section.items}
+            renderItem={(item) => renderItem(item, section)}
+            contentContainerStyle={styles.SectionBannersScrollableView}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
+            onContentSizeChange={(width, height) => { setWholeWidth(width) }}
+            onLayout={({ nativeEvent: { layout: { x, y, width, height } } }) => setVisibleWidth(width)}
+            scrollEventThrottle={16}
+            onScroll={Animated.event(
+              [{ nativeEvent: { contentOffset: { x: indicator } } }],
+              { useNativeDriver: false }
+            )}
+          />
+          { section.showCustomScrollbar && (
+            <CustomScrollBar divide={8} visibleWidth={visibleWidth} wholeWidth={wholeWidth} />
+          )}
+        </View>
       )
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
