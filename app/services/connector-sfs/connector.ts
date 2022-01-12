@@ -671,18 +671,13 @@ export class SfsConnector extends SfSBaseConnector {
 
   autoOpenTables() {
     const openTableList = []
+    // We get already joined rooms data in main lobby server
     Object.keys(this.autoOpenTableData).forEach((serverAddress) => {
       if (this.autoOpenTableData[serverAddress].length > 0) {
         const address = serverAddress.split(';')[0]
         this.autoOpenTableData[serverAddress].forEach((tableName) => {
           if (tableName.includes('Lobby_ZOOM_')) {
-            // const room = this.sfs.getRoomByName(tableName)
-            // const {
-            //   isJoinSimilarTableAllowed,
-            //   maxPlayersPerUser: maxTablesPerUser,
-            //   configId,
-            // } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
-            // joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: room._name })
+            // Do Nothing
           } else {
             openTableList.push({
               roomId: tableName,
@@ -707,8 +702,11 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   setZoomLobbyData(data) {
+    // This method is just for zoom lobby
+    // Saving and connecting to user's lobby when zoom lobby is connected
     data.forEach(tableName => {
       if (tableName.includes('Lobby_ZOOM_')) {
+        this.joinRoomRequest(tableName)
         const room = this.sfs.getRoomByName(tableName)
         const {
           isJoinSimilarTableAllowed,
