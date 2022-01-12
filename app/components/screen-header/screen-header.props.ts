@@ -5,6 +5,7 @@ export interface ScreenHeaderProps extends HeaderProps {
   showBackButton?: boolean
   onBackButtonPress?: () => void
   avatarImage?: any
+  showUsername?: boolean
   onUserAvatarPress?: () => void
   showTitleDropDown?: boolean
   backButtonColor?: string
