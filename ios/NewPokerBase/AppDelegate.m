@@ -104,7 +104,7 @@
   if([appType isEqualToString : @"school"]){
     [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
   } else {
-    [RNBootSplash initWithStoryboard:@"PokerSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PBSplash" rootView:rootView];
   }
 
   return YES;

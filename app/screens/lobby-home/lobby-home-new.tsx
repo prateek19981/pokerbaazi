@@ -40,6 +40,9 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
+import HomeLogo from './assets/pb-logo-black.svg'
+
+const recentlyPlayedCache = {}
 import NetInfo from "@react-native-community/netinfo"
 
 export interface LobbyHomeNewProps {
@@ -66,6 +69,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
+
+  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const branchUnsubscribe = useRef(null)
 
@@ -298,37 +303,47 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return (
       <>
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          {slicedRecentlyPlayedCashGames.map((cashGamesItem) => {
-            const recentlyPlayedItem = {
-              bigBlind: cashGamesItem.bigBlind,
-              coinType: 1,
-              id: 0,
-              gameId: cashGamesItem.gameType,
-              listType: GAME_LIST_TYPE.CASH_GAME,
-              minBuyIn: 0,
-              playersCount: 0,
-              smallBlind: cashGamesItem.smallBlind
-            }
-            if (store.isLobbyConnected && !isFetchingData) {
-              const realCashGamesItem = list.find(item => {
-                return ((item.gameId === cashGamesItem.gameType) && (item.smallBlind === cashGamesItem.smallBlind) && (item.bigBlind === cashGamesItem.bigBlind))
-              })
-              if (realCashGamesItem) {
-                recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-                recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-              } else {
-                return null
+          {
+            slicedRecentlyPlayedCashGames.map((cashGamesItem) => {
+              const recentlyPlayedItem = {
+                bigBlind: cashGamesItem.bigBlind,
+                coinType: 1,
+                id: 0,
+                gameId: cashGamesItem.gameType,
+                listType: GAME_LIST_TYPE.CASH_GAME,
+                minBuyIn: 0,
+                playersCount: 0,
+                smallBlind: cashGamesItem.smallBlind
               }
-            }
-            return (
-              <GameListItem
-                key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-                item={recentlyPlayedItem}
-                isPlaceholder={false}
-                onPress={onPress}
-              />
-            )
-          })}
+              const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
+              if (store.isLobbyConnected && !isFetchingData) {
+                const realCashGamesItem = list.find(item => {
+                  return (
+                    (item.gameId === cashGamesItem.gameType) &&
+                    (item.smallBlind === cashGamesItem.smallBlind) &&
+                    (item.bigBlind === cashGamesItem.bigBlind)
+                  )
+                })
+                if (realCashGamesItem) {
+                  recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
+                  recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
+                } else {
+                  recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+                  recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
+                }
+              }
+
+              recentlyPlayedCache[cacheKey] = recentlyPlayedItem
+
+              return (
+                <GameListItem
+                  key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
+                  item={recentlyPlayedItem}
+                  isPlaceholder={false}
+                  onPress={onPress}
+                />
+              )
+            })}
         </ScrollView>
       </>
     )
@@ -454,7 +469,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     </ScrollView>
   )
 
-  const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
+  const getCenterComponent = () => {
+    if (specialThemeAnthemConfig?.enabled) {
+      return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
+    } else {
+      return (<HomeLogo width={124} height={22}/>)
+    }
+  }
 
   return (
     <View
