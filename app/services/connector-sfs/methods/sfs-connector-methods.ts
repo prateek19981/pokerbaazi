@@ -54,6 +54,7 @@ export const TABLE_QUIT_REQUEST = 'game.quit_table'
 export const TABLE_RESET = 'game.reset_data'
 export const JOIN_SIMILAR_TABLE = 'game.join_similar_table'
 export const ZOOM_GO_TO_MY_TABLE = 'zoomlobby.go_to_my_table'
+export const GAME_QUIT_TABLE = 'game.quit_table'
 
 /** Event names emitted to game table model **/
 export const LOBBY_DETAILS = 'lobbyDetails'
