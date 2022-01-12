@@ -148,6 +148,9 @@ const rootAppStateActions = (self) => {
         self.sfsLobbyConnector.on('login_success', () => {
           console.log('setSfsLobbyConnector')
           self.setSfsLobbyConnected(true)
+          if (!self.isZoomLobbyConnected && self.zoomLobbyConnector) {
+            self.zoomLobbyConnector.onReconnect()
+          }
         })
         self.sfsLobbyConnector.on('disconnected', () => {
           self.setSfsLobbyConnected(false)

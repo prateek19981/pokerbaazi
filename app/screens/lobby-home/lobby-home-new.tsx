@@ -1,14 +1,15 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Alert,
+  Animated,
   BackHandler,
-  TouchableOpacity,
-  View,
+  FlatList,
   NativeModules,
+  RefreshControl,
   ScrollView,
   Text,
-  FlatList,
-  Animated, RefreshControl,
+  TouchableOpacity,
+  View,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -16,34 +17,34 @@ import SectionRedirection from './assets/section-redirection.svg'
 import {
   AudioPlayerComponent,
   CustomImage,
+  CustomImageBackground,
   HeaderAddCashButton,
   IconHeader,
   Nudge,
   ScreenHeader,
-  CustomImageBackground
 } from '@components'
 import {
   AppHaptics,
   CustomSvg,
   deeplinkNavigate,
-  Device, images,
+  Device,
+  images,
   initBranch,
-  Storage, trackCustomEvent,
+  Storage,
+  trackCustomEvent,
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home-new.styles'
 import { config } from '@config'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
-import HomeLogo from './assets/pb-logo-black.svg'
 
 const recentlyPlayedCache = {}
-import NetInfo from "@react-native-community/netinfo"
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -85,14 +86,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     })()
   }, [store.isLobbyConnected, isFocused])
 
-  useEffect(() => {
-    const removeNetInfo = NetInfo.addEventListener((state) => {
-      if (state.isConnected && !store.isSfsLobbyConnected) {
-        store.sfsLobbyConnector.initSFS()
-      }
-    })
-    return () => removeNetInfo()
-  }, [])
+  // useEffect(() => {
+  //   const removeNetInfo = NetInfo.addEventListener((state) => {
+  //     if (state.isConnected && !store.isSfsLobbyConnected) {
+  //       store.sfsLobbyConnector.initSFS()
+  //     }
+  //   })
+  //   return () => removeNetInfo()
+  // }, [])
 
   const onPress = useRef((item) => {
     trackCustomEvent(
