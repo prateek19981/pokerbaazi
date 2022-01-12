@@ -157,13 +157,13 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         this._socket = socket
 
-        socket.on('connect', data => { this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
-        socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
-        socket.on('reconnect_attempt', data => { this.emit('reconnect_attempt', data) })
-        socket.on('reconnect_failed', data => { this.emit('reconnect_failed', data) })
-        socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
-        socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
-        socket.on('response', data => { this.handleAutoResponse(data) })
+        socket.on('connect', data => { console.log('Socket Connect'); this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
+        socket.on('connect_error', data => { console.log('Socket Connect Error'); this.emit('connect_error', data); reject(data) })
+        socket.on('reconnect_attempt', data => { console.log('Socket ReConnect Attempt'); this.emit('reconnect_attempt', data) })
+        socket.on('reconnect_failed', data => { console.log('Socket ReConnect Failed'); this.emit('reconnect_failed', data) })
+        socket.on('disconnect', data => { console.log('Socket DisConnect'); this.clearResponseTimers(); this.emit('disconnect', data) })
+        socket.on('error', data => { console.log('Socket Error'); this.clearResponseTimers(); this.emit('error', data) })
+        socket.on('response', data => { console.log('Socket Response'); this.handleAutoResponse(data) })
 
       } else if (!this._socket.connected) {
         this._socket.connect()

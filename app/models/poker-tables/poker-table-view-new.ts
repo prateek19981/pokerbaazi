@@ -332,7 +332,11 @@ const pokerTableModelHooks = (self) => ({
 
   exit: flow(function* () {
     try {
-      self.c.quit()
+      if (self.room.userList.length === 1) {
+        self.c.leaveSeat()
+      } else {
+        self.c.quit()
+      }
     } catch (err) {}
     // }
   }),

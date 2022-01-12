@@ -55,10 +55,9 @@ import EventEmitter from 'events'
 import { config } from '@config'
 
 export const RESPONSE_TIMEOUT = 5000
-// const MAX_RECONNECTION_ATTEMPT = 10
 export const joinedZoomLobby = new Map()
 const LOBBY_ROOM_NAME = 'Lobby'
-const SFS_LOBBY_CONNECTOR_PORT = '3.6.194.29:8080'
+const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value, defaultValue = 0): number {
@@ -262,7 +261,6 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')))
     this.setGameHandId(evtParams)
 
     try {
@@ -451,7 +449,7 @@ export class SfsConnector extends SfSBaseConnector {
   joinedRoom = {}
   autoOpenTableData = {}
   zoomLobbyServerAddress = null
-  // reconnectAttemptCount = 0
+  reconnectAttemptCount = 0
 
   static sessionId = null
   static username = null
@@ -494,9 +492,9 @@ export class SfsConnector extends SfSBaseConnector {
       return
     }
 
-    // if (this.reconnectAttemptCount > 1 && this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
-    //   await new Promise(resolve => setTimeout(resolve, 8000))
-    // }
+    if (this.reconnectAttemptCount > 1 && this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
+      await new Promise(resolve => setTimeout(resolve, config.SFS_CONNECTION_CONFIG.timeout))
+    }
 
     if (!this.isConnectionInProgress) {
       this.isConnectionInProgress = true
@@ -610,7 +608,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.success) {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
-      // this.reconnectAttemptCount = 0
+      this.reconnectAttemptCount = 0
       if (SfsConnector.sessionId) {
         this.loginRequest(
           SfsConnector.username,
@@ -627,11 +625,11 @@ export class SfsConnector extends SfSBaseConnector {
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
       console.info(`Connection failed. Is the server running at all? - ${this.address}`)
-      // ++this.reconnectAttemptCount
+      ++this.reconnectAttemptCount
       this.emit('connection_failed')
-      // if (this.reconnectAttemptCount <= MAX_RECONNECTION_ATTEMPT) {
-      //   this.emit('disconnected', 'Connection failed to Server')
-      // }
+      if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
+        this.emit('disconnected', 'Connection failed to Server')
+      }
     }
   }
 

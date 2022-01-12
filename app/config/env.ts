@@ -25,6 +25,11 @@ export default {
     randomizationFactor: 0,
   },
 
+  SFS_CONNECTION_CONFIG: {
+    timeout: 5000,
+    reconnectionAttempts: Infinity,
+  },
+
   // New connector
   NEW_HOST: '13.127.131.128',
   NEW_PORT: 9933,

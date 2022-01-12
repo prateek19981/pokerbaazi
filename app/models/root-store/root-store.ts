@@ -135,7 +135,7 @@ const rootAppStateActions = (self) => {
     setLobbyConnector: (value) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
-        self.lobbyConnector.on('connected', () => { self.setLobbyConnected(true) })
+        self.lobbyConnector.on('connected', () => { console.log('lobbyConnector'); self.setLobbyConnected(true) })
         self.lobbyConnector.on('disconnect', () => { self.setLobbyConnected(false) })
       }
     },
@@ -146,6 +146,7 @@ const rootAppStateActions = (self) => {
       if (self.sfsLobbyConnector !== value) {
         self.sfsLobbyConnector = value
         self.sfsLobbyConnector.on('login_success', () => {
+          console.log('setSfsLobbyConnector')
           self.setSfsLobbyConnected(true)
         })
         self.sfsLobbyConnector.on('disconnected', () => {
