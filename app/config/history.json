@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-01-13T12:28:20.607Z",
+    "version": "2.1.69+release.hard.force",
+    "changes": [
+      "Let us Start the New Year with a new way to navigate the Home Lobby",
+      "Bringing you an all New Home Lobby experience! 🌟"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.69.apk"
+  },
+  {
     "time": "2022-01-13T09:43:46.522Z",
     "version": "2.1.68+staging-prod.soft",
     "changes": [
@@ -14,20 +24,6 @@
     ]
   },
   {
-    "time": "2022-01-13T07:01:38.770Z",
-    "version": "2.1.66+staging-prod.soft",
-    "changes": [
-      "Home screen updated"
-    ]
-  },
-  {
-    "time": "2022-01-12T13:35:48.513Z",
-    "version": "2.1.65+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
     "time": "2022-01-11T09:59:23.066Z",
     "version": "2.1.63+staging-prod.hard",
     "changes": [
@@ -38,14 +34,6 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.63.apk"
   },
   {
-    "time": "2022-01-11T05:02:50.955Z",
-    "version": "2.1.62+staging-test.soft",
-    "changes": [
-      "Home screen has a new look",
-      "Splash screen updqted"
-    ]
-  },
-  {
     "time": "2022-01-04T06:36:03.213Z",
     "version": "2.1.61+release.hard.force",
     "changes": [
@@ -53,11 +41,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.61.apk"
-  },
-  {
-    "time": "2022-01-03T12:23:16.648Z",
-    "version": "2.1.60+staging-test.soft",
-    "changes": []
   },
   {
     "time": "2021-12-31T15:35:05.065Z",
@@ -80,15 +63,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.57.apk"
-  },
-  {
-    "time": "2021-12-28T06:37:15.390Z",
-    "version": "2.1.53+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.53.apk"
   },
   {
     "time": "2021-12-17T09:46:40.380Z",
