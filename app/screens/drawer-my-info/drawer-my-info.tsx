@@ -258,7 +258,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const goBackRouteParams = route.params?.goBackRouteParams
 
   const { avatarImage } = store.AuthStore
-  const { personalInformation, addressProof, panCard, account, kycRemainingSteps } = store.UserStore
+  const { personalInformation, addressProof, panCard, account, kycRemainingSteps, kycInfo } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
@@ -429,7 +429,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                       <Button
+                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started' ? <Text style={styles.BankDetailUpdateComment}>Note: {kycInfo.BANK.bankUpdateComment}</Text> : null}
+                      {kycInfo.BANK.bankUpdateStatus !== 'pending' ? <Button
                         title={translate('accountApi.changeBankDetails')}
                         type='clear'
                         raised={true}
@@ -442,7 +443,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                             isEditable: true,
                           })
                         }}
-                       />
+                       /> : null}
                     </View>
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>
