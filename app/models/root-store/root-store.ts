@@ -151,6 +151,11 @@ const rootAppStateActions = (self) => {
             self.zoomLobbyConnector.onReconnect()
           }
         })
+        self.sfsLobbyConnector.on('login_failure', (data) => {
+          if (data.errorCode === 7) {
+            self.setZoomServerFull(true)
+          }
+        })
         self.sfsLobbyConnector.on('disconnected', () => {
           self.setSfsLobbyConnected(false)
           !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()

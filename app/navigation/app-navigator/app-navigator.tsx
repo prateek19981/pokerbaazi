@@ -276,7 +276,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
 
   useEffect(() => {
     if (store.lobbyConnector) {
-      store.lobbyConnector.on('connected', () => { store.isSfsLobbyConnected && hide() })
+      store.lobbyConnector.on('connected', () => { (store.isSfsLobbyConnected || store.isNewServerFull) && hide() })
       store.lobbyConnector.on('disconnect', show)
       store.lobbyConnector.isConnected && hide()
     }
