@@ -102,6 +102,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  RecentlyPlayedScrollableView: {
+    marginTop: 16,
+    flexGrow: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  SectionBannerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   SectionBannersScrollableVerticalView: {
     marginTop: 16,
     paddingLeft: 16,

@@ -65,6 +65,7 @@ export * from './custom-youtube-iframe'
 export * from './filter-buttons'
 export * from './filter-buttons-multiple'
 export * from './custom-theme-provider'
+export * from './custom-scroll-bar'
 
 export * from './poker-school-bottom-list-modal'
 export * from './poker-school-quiz-card'
