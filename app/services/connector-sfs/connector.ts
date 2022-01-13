@@ -250,11 +250,11 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  setPlayersChanged(arePlayersChanged:boolean) {
+  setPlayersChanged(arePlayersChanged: boolean) {
     this.playersChanged = arePlayersChanged
   }
 
-  setTableShifted(isTableShifted:boolean) {
+  setTableShifted(isTableShifted: boolean) {
     if (this.isTableShifted !== isTableShifted) {
       this.isTableShifted = isTableShifted
     }
@@ -491,8 +491,11 @@ export class SfsConnector extends SfSBaseConnector {
       return
     }
 
-    if (this.reconnectAttemptCount > 1 && this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
-      await new Promise(resolve => setTimeout(resolve, config.SFS_CONNECTION_CONFIG.timeout))
+    if (
+      this.reconnectAttemptCount > 1 &&
+      this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, config.SFS_CONNECTION_CONFIG.timeout))
     }
 
     if (!this.isConnectionInProgress) {
@@ -682,7 +685,7 @@ export class SfsConnector extends SfSBaseConnector {
               newGameEngine: true,
               gameId: 1,
               id: tableName.replaceAll(' ', '-'),
-              lobbyId: 11
+              lobbyId: 11,
             })
           }
         })
@@ -701,7 +704,7 @@ export class SfsConnector extends SfSBaseConnector {
   setZoomLobbyData(data) {
     // This method is just for zoom lobby
     // Saving and connecting to user's lobby when zoom lobby is connected
-    data.forEach(tableName => {
+    data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
         this.joinRoomRequest(tableName)
         const room = this.sfs.getRoomByName(tableName)
@@ -787,7 +790,10 @@ export class SfsConnector extends SfSBaseConnector {
   onReconnect() {
     console.log('Reconnecting')
     this._removeAllListeners()
-    SfsConnector.setSessionId(null)
+    // when reconnecting we want to get the latest session id from main lobby
+    if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      SfsConnector.setSessionId(null)
+    }
     this.connected = false
     this.initSFS()
     this.emit('reconnected')
