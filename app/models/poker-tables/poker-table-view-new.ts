@@ -241,10 +241,13 @@ const pokerTableModelHooks = (self) => ({
     } else {
       const gameState = useGameState(self.roomId)
       gameState.resetGameState(self.roomId)
-      self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
-      self.connector.joinedRoom[self.roomId] = undefined
-      unset(self.connector.joinedRoom, self.roomId)
-      self.roomId = data.tableName
+      // Sometimes previousTable is same as current table
+      if (data.tableName !== self.roomId) {
+        self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
+        self.connector.joinedRoom[self.roomId] = undefined
+        unset(self.connector.joinedRoom, self.roomId)
+        self.roomId = data.tableName
+      }
       self.room.setTableShifted(true)
       yield self.connector.joinRoomRequest(self.roomId)
     }
