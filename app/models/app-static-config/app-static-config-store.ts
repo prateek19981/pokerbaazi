@@ -98,9 +98,10 @@ export const AppStaticConfigModel = types
           }
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
-          if (data.homeConfig) {
-            self.homeConfig = homeConfig
-            self.homeConfig.sections.sort((a, b) => a.order < b.order)
+          if (homeConfig) {
+            const sections = [...homeConfig.sections]
+            sections.sort((a, b) => a.order - b.order)
+            self.homeConfig = { ...homeConfig, sections }
           }
           self.loaderConfig = data.loaderConfig || loaderConfig
         }
