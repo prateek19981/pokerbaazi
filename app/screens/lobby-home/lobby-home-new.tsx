@@ -74,13 +74,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const branchUnsubscribe = useRef(null)
 
-  const [isFetchingData, setFetchingData] = useState(true)
-
   useEffect(() => {
     (async () => {
       if (isFocused && store.isLobbyConnected) {
         await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
-        setFetchingData(false)
       }
     })()
   }, [store.isLobbyConnected, isFocused])
@@ -324,7 +321,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       smallBlind: cashGamesItem.smallBlind
     }
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-    if (store.isLobbyConnected && !isFetchingData) {
+    if (list.length) {
       const realCashGamesItem = list.find(item => {
         return (
           (item.gameId === cashGamesItem.gameType) &&
@@ -351,7 +348,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         onPress={onPress}
       />
     )
-  }, [])
+  }, [list])
 
   const renderRecentlyPlayed = (section) => {
     const { showCustomScrollbar } = section
