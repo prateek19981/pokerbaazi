@@ -100,6 +100,7 @@ export const AppStaticConfigModel = types
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (data.homeConfig) {
             self.homeConfig = homeConfig
+            self.homeConfig.sections.sort((a, b) => a.order < b.order)
           }
           self.loaderConfig = data.loaderConfig || loaderConfig
         }
