@@ -150,6 +150,7 @@ export const apiErrorMessages = {
     'completeOtherKycStepsToVerifyBank': 'Oh-oh, You need to complete other KYC steps to verify bank',
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
     'invalidEmail': 'Your given email is invalid',
+    'emailIsRequired': 'Please verify your email before proceeding',
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
