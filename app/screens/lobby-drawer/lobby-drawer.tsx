@@ -155,6 +155,19 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Hand History</Text>
           </TouchableOpacity>
         )}
+        {Device.isFull && (
+          <TouchableOpacity
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            onPress={() => navigation.navigate('BrowserView', {
+              uri: config.STATIC_SCREENS.BAAZI_FAIR_PLAY,
+              title: 'Baazi Fair Play',
+              showHeader: false,
+            })}
+            style={styles.Button}>
+            <Icon name={'fair-play'} size={20} />
+            <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
+          </TouchableOpacity>
+        )}
         {!Device.isRelease && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
