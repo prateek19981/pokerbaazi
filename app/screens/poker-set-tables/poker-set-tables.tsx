@@ -79,9 +79,8 @@ export const PokerSetTables = observer(
       }
       else if (event === 'join-zoom-game') {
         if (!data.isSuccess) {
-          // TODO: redirect direct to game table
           Alert.alert(
-            "Unable to join this zoom lobby"
+            "You have already joined this zoom lobby. Table will be opened soon."
           )
           setOpeningTable(false)
         }
