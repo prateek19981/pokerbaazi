@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-01-13T09:28:59.774Z",
+    "version": "2.1.67+staging-test.soft",
+    "changes": [
+      "Home sections sorting"
+    ]
+  },
+  {
     "time": "2022-01-13T07:01:38.770Z",
     "version": "2.1.66+staging-prod.soft",
     "changes": [
