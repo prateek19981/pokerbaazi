@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.PLAYER_ADVANCE_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
-    marginHorizontal: 5,
+    paddingHorizontal: 5,
   },
 
   ButtonContainer: {
