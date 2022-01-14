@@ -1,23 +1,13 @@
 [
   {
-    "time": "2022-01-13T13:35:16.184Z",
-    "version": "2.1.70+release.hard.force",
+    "time": "2022-01-14T07:48:19.111Z",
+    "version": "2.1.72+release.hard.force",
     "changes": [
       "Let us Start the New Year with a new way to navigate the Home Lobby",
       "Bringing you an all New Home Lobby experience! 🌟"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.70.apk"
-  },
-  {
-    "time": "2022-01-13T12:28:20.607Z",
-    "version": "2.1.69+release.hard.force",
-    "changes": [
-      "Let us Start the New Year with a new way to navigate the Home Lobby",
-      "Bringing you an all New Home Lobby experience! 🌟"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.69.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.72.apk"
   },
   {
     "time": "2022-01-13T09:43:46.522Z",
