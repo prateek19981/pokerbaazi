@@ -340,7 +340,9 @@
     "cashLeaderboardLicBannerClicked": "CASH_LEADERBOARD_LIC_BANNER_CLICKED",
     "cashLeaderboardCashSmashBannerClicked": "CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED",
     "tournamentLeaderboardBannerClicked": "TOURNAMENT_LEADERBOARD_BANNER_CLICKED",
-    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED"
+    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED",
+    "homeScreenItemClicked": "HOME_SCREEN_ITEM_CLICKED",
+    "recentlyPlayedCashItemClicked": "RECENTLY_PLAYED_CASH_ITEM_CLICKED"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
