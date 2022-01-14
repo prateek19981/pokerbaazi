@@ -225,7 +225,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   changeToNewTable: flow(function* (data) {
-    if (data.serverAddress !== self.serverAddress) {
+    if (data.serverAddress.split(';')[0] !== self.serverAddress) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === data.tableName)
       if (exitTableIndex >= 0) {

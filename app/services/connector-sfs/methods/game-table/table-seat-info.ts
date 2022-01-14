@@ -172,16 +172,34 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   params.seatResponseDataList.forEach((user) => {
     const state = getUserCaption.call(this, user)
+    const userInRoom = this?.sfs?.userManager?.getUserByName(user.userName)
+    const userData = { avatarId: null, userId: null, level: null, device: null, location: null }
+    if (userInRoom) {
+      const userThemeSettings = userInRoom.getVariable('userThemeSettings')._value
+        ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
+        : null
+      const sfsUserSpecificData = userInRoom.getVariable('sfsUserSpecificData')?._value
+        ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
+        : null
+      if (userThemeSettings) {
+        userData.avatarId = userThemeSettings.avatarImage
+        userData.userId = userThemeSettings.userId
+      }
+      if (sfsUserSpecificData) {
+        userData.level = sfsUserSpecificData.level
+        userData.device = sfsUserSpecificData.device
+        userData.location = sfsUserSpecificData.location
+      }
+    }
     result.seats.push({
       seatId: user.seatId - 1,
-      userId: this.parseInt(user.userId),
-      avatarId: this.parseInt(user.avatarId),
+      userId: this.parseInt(userData.userId),
+      avatarId: this.parseInt(userData.avatarId),
       username: this.parseString(user.userName)?.trim() || 'Anon',
       stake: this.parseFloat(user.userChips),
-      level: this.parseString(user.tierLevelName),
-      device: this.parseString(user.deviceType),
-      // isOnFire: this.parseBool(user.isOnFire),
-      location: this.parseString(user.location),
+      level: this.parseString(userData.level),
+      device: this.parseString(userData.device),
+      location: this.parseString(userData.location),
       state,
       cards: getUserCards.call(this, user.userName),
     })
@@ -209,7 +227,7 @@ async function processSeatInfo(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-init', result)
     } else {
       if (moreUsersJoined) {
-        result.seats = result.seats.filter(user => user.username !== this.sfs.mySelf._name)
+        result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
       }
       this.fireAnimationEvent('table-zoom-players-show', result)
       if (this.userList.length > 1) {
