@@ -17,7 +17,14 @@ import {
   SwipeModal,
   CustomImage, HeaderAddCashButton,
 } from '@components'
-import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate, randomNumberGenerator } from '@utils'
+import {
+  DATE_FORMAT,
+  images,
+  transformDateTime,
+  deeplinkNavigate,
+  randomNumberGenerator,
+  trackEventCleverTap,
+} from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -307,7 +314,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               return (
                 <TouchableOpacity
                   activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  onPress={() => navigateTo(item)}
+                  onPress={() => { trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore.userNickname,
+                    store.AuthStore.userId,)
+                  navigateTo(item) }}
                   style={styles.TinyCarouselItem}
                   key={index}
                 >
@@ -345,7 +354,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         titleColor={colors.palette.black}
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
-        rightComponent={getRightComponent()}
         centerContainerStyle={styles.HeaderCenterContainer}
       />
       {

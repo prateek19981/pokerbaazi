@@ -16,13 +16,15 @@ const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpaci
 interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
-  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More' // Lobby Screens
+  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses' // School Lobby Screens
 ]
 
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
   'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
-  'HomePrivateGames'
+  'HomePrivateGames',
+  'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {

@@ -790,6 +790,11 @@
     "learning": "My learning"
   },
 
+  "trackingSchoolEventNames": {
+    "languageChoice": "Language Choice",
+    "courseClicked": "Course clicked"
+  },
+
   "mediaPlayer": {
     "audio": ""
   },
