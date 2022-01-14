@@ -649,7 +649,7 @@ export class SfsConnector extends SfSBaseConnector {
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           serverRoomSetMap[serverAddress].forEach((tableName) => {
-            if (tableName && !tableName.includes('Lobby_ZOOM_') && !this.zoomLobbyServerAddress) {
+            if (tableName && tableName.includes('Lobby_ZOOM_') && !this.zoomLobbyServerAddress) {
               const [address] = serverAddress.split(';')
               this.zoomLobbyServerAddress = address
             }
