@@ -66,6 +66,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
 
   const { avatarImage } = store.AuthStore
+  const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -88,7 +89,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const onPress = useRef((item) => {
     trackCustomEvent(
       store.AuthStore,
-      translate(`trackingEventNames.cashStakeSelected`),
+      translate(`trackingEventNames.recentlyPlayedCashItemClicked`),
       {
         ...item
       },
@@ -167,8 +168,17 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
   }
 
-  const navigateTo = (data) => {
+  const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    trackCustomEvent(
+      authDetails,
+      translate(`trackingEventNames.homeScreenItemClicked`),
+      {
+        bannerName: data.name || "",
+        bannerText: data.buttonText || "",
+        bannerType: sectionName
+      }
+    )
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
@@ -228,7 +238,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return (
       <TouchableOpacity
         activeOpacity={1}
-        onPress={() => navigateTo(item)}
+        onPress={() => navigateTo(item, section.key)}
         onPressIn={onPressIn}
         onPressOut={onPressOut}
         style={[
