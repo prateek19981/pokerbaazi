@@ -274,6 +274,12 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
     blockerRef.current && blockerRef.current.hide(200)
   }, [blockerRef])
 
+  const hideOnFullServer = useCallback((data) => {
+    if (data.errorCode === 7) {
+      blockerRef.current && blockerRef.current.hide(200)
+    }
+  }, [])
+
   useEffect(() => {
     if (store.lobbyConnector) {
       store.lobbyConnector.on('connected', () => { (store.isSfsLobbyConnected || store.isNewServerFull) && hide() })
@@ -294,6 +300,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
     if (store.sfsLobbyConnector) {
       store.sfsLobbyConnector.on('login_success', () => { store.isLobbyConnected && hide() })
       store.sfsLobbyConnector.on('disconnected', show)
+      store.sfsLobbyConnector.on('login_failure', hideOnFullServer)
       store.sfsLobbyConnector.isConnected && hide()
     }
 
@@ -301,6 +308,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
       if (store.sfsLobbyConnector) {
         store.sfsLobbyConnector.off('login_success', show)
         store.sfsLobbyConnector.off('disconnected', show)
+        store.sfsLobbyConnector.off('login_failure', hideOnFullServer)
       }
     }
 
