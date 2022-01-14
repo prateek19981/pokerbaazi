@@ -175,7 +175,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     const userInRoom = this?.sfs?.userManager?.getUserByName(user.userName)
     const userData = { avatarId: null, userId: null, level: null, device: null, location: null }
     if (userInRoom) {
-      const userThemeSettings = userInRoom.getVariable('userThemeSettings')._value
+      const userThemeSettings = userInRoom.getVariable('userThemeSettings')?._value
         ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
         : null
       const sfsUserSpecificData = userInRoom.getVariable('sfsUserSpecificData')?._value
