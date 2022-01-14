@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -19,6 +19,19 @@ export const styles = StyleSheet.create({
     paddingTop: 8,
     textAlign: 'center',
   },
+
+  RemainingPlayersContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginTop: 6,
+  } as ViewStyle,
+
+  RemainingPlayerText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue2A,
+  } as TextStyle,
 
   ContentValue: {
     fontSize: 18,
