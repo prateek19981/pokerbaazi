@@ -47,7 +47,7 @@ export const PokerSchoolQuizModel = types
   .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? StatusType.COMPLETED
-        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.UNCOMPLETED ? StatusType.RESUME
+        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.INCOMPLETED ? StatusType.RESUME
           : StatusType.STARTED
     },
 
@@ -97,7 +97,7 @@ export const PokerSchoolQuizModel = types
 
     setUserQuizzesResponses(answers) {
       self.userQuizzesResponses[self.quizId] = {
-        status: SchoolQuizVideoFinalStatus.UNCOMPLETED,
+        status: SchoolQuizVideoFinalStatus.INCOMPLETED,
         userAnswers: { ...self.userQuizzesResponses[self.quizId]?.userAnswers, ...answers },
       }
       self.userQuizzesResponses = { ...self.userQuizzesResponses }
@@ -163,7 +163,7 @@ export const PokerSchoolQuizModel = types
           componentId: quizId,
           componentType: SchoolItemType.QUIZ,
           progressData: {
-            status: self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.userQuizzesResponses[quizId].status : SchoolQuizVideoFinalStatus.UNCOMPLETED,
+            status: self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.userQuizzesResponses[quizId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
           },
           userAnswers: self.userQuizzesResponses[quizId].userAnswers,
         })

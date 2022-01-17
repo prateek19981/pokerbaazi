@@ -385,8 +385,10 @@ const authSessionActions = (self) => ({
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
 
-    yield self.rootStore.PokerSchoolStore.postUserSchoolProgressLastSeenData()
-    yield self.clearUserSchoolSessionData()
+    if (Device.isSchool) {
+      yield self.rootStore.PokerSchoolStore.postUserSchoolProgressLastSeenData()
+      yield self.clearUserSchoolSessionData()
+    }
     ApiService.getInstance().updateAuthToken('')
     yield Api.gameLogout()
     // Logout from firebase

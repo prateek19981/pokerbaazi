@@ -187,7 +187,7 @@ export const PokerSchoolCoursesModel = types
 
     setUserVideoWatchedDuration(videoId, watchedDuration) {
       self.videoStatus[videoId] = {
-        status: self.videoStatus[videoId]?.status ? self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : SchoolQuizVideoFinalStatus.UNCOMPLETED : SchoolQuizVideoFinalStatus.UNCOMPLETED,
+        status: self.videoStatus[videoId]?.status ? self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED,
         watchedTime: watchedDuration,
       }
       self.videoStatus = { ...self.videoStatus }
@@ -368,7 +368,7 @@ export const PokerSchoolCoursesModel = types
           componentId: videoId,
           componentType: SchoolItemType.VIDEO,
           progressData: {
-            status: self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[videoId].status : SchoolQuizVideoFinalStatus.UNCOMPLETED,
+            status: self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
             watchedTime: self.videoStatus[videoId].watchedTime
           }
         })
@@ -447,7 +447,7 @@ export const PokerSchoolCoursesModel = types
           componentId: self.userLastSeenCoursesVideo[courseId].videoId,
           componentType: SchoolItemType.VIDEO,
           progressData: {
-            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.UNCOMPLETED,
+            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
             watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].watchedTime
           }
         })
@@ -484,6 +484,7 @@ export const PokerSchoolCoursesModel = types
       self.chapterTabs = []
       self.courseChapterDetails = []
       self.courseDetails = {}
+      self["individualCourseDetail"] = initialState["individualCourseDetail"]
     },
 
     resetCourseFilters: () => {

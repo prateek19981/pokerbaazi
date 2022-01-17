@@ -64,12 +64,10 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   }, [])
 
   useEffect(() => {
-    (async () => {
-      await trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
-        store.AuthStore.userNickname,
-        store.AuthStore.userId,
-        { courseId: courseId, courseName: individualCourseDetail.name })
-    })()
+    trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+      { courseId: courseId, courseName: individualCourseDetail.name })
   }, [])
 
   const onTextLayout = (e) => {
