@@ -363,12 +363,15 @@ const authSessionActions = (self) => ({
     return unsubscribe
   }),
 
+  clearUserSchoolSessionData: flow(function* () {
+    self.rootStore.PokerSchoolStore.clearUserSchoolData()
+  }),
+
   clearUserSessionData: flow(function* () {
     self.rootStore.PaymentStore.clearLastTransaction()
     self.rootStore.MyRewardStore.clearStatusBenefitData()
     self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
-    self.rootStore.PokerSchoolStore.clearUserSchoolData()
   }),
 
   onLoginError: flow(function* () {
@@ -381,6 +384,9 @@ const authSessionActions = (self) => ({
 
     yield self.rootStore.appResetSession()
     yield self.reset(true, false)
+
+    yield self.rootStore.PokerSchoolStore.postUserSchoolProgressLastSeenData()
+    yield self.clearUserSchoolSessionData()
     ApiService.getInstance().updateAuthToken('')
     yield Api.gameLogout()
     // Logout from firebase

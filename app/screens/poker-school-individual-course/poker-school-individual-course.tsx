@@ -52,10 +52,15 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   useEffect(() => {
     (async () => {
       setIsLoading(true)
+      store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.updateCurrentCourseId(courseId)
       await fetchDetails()
       setIsLoading(false)
     })()
+
+    return () => {
+      store.PokerSchoolStore.Courses.resetChapterDetails()
+    }
   }, [])
 
   useEffect(() => {

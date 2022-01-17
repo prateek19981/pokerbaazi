@@ -126,6 +126,7 @@ import {
   HomeTourneySatelliteExplanation,
   PokerSchoolPracticeGames,
   AppSettings,
+  PokerSchoolLearning,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -237,9 +238,9 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
-       {/* <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} /> */}
+      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-       <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
     </LobbySchoolTabs.Navigator>
   )
 })

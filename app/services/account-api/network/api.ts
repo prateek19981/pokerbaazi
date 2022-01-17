@@ -123,6 +123,9 @@ import { GetLeaderboardForTable } from '../api-invokes/get-leaderboard-for-table
 import { PostUpdateFirebaseDeviceToken } from '../api-invokes/post-update-firebase-device-token'
 import { GetSchoolCourseDetails } from '../api-invokes/get-school-course-details'
 import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
+import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-details'
+import { PostPokerSchoolLastSeenCourseComponent } from '../api-invokes/post-poker-school-last-seen-course-component'
+import { GetPokerSchoolLastSeenCourseComponent } from '../api-invokes/get-poker-school-last-seen-course-component'
 
 /**
  * Manages all requests to the API.
@@ -834,6 +837,13 @@ export class Api {
   }
 
   /**
+   * Get Course Learning Details
+   */
+  static async getSchoolLearningDetails(): Promise<Types.APIResult> {
+    return new GetSchoolLearningDetails().invoke()
+  }
+
+  /**
    * Get Courses Chapters Details
    */
   static async getSchoolCoursesChaptersDetails(params): Promise<Types.APIResult> {
@@ -890,10 +900,24 @@ export class Api {
   }
 
   /**
+   * Get school last seen course component
+   */
+  static async getPokerSchoolLastSeenCourseComponent() {
+    return new GetPokerSchoolLastSeenCourseComponent().invoke()
+  }
+
+  /**
    * Post user video rating
    */
   static async postSchoolVideoRating(payload) {
     return new PostPokerSchoolVideoRating().invoke(payload)
+  }
+
+  /**
+   * Post user last seen component
+   */
+  static async postLastSeenCourseComponent(payload) {
+    return new PostPokerSchoolLastSeenCourseComponent().invoke(payload)
   }
 
   /**

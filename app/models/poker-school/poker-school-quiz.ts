@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { AnswerType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
+import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 
@@ -9,6 +9,7 @@ const initialState = {
   totalQuestions: 0,
   quizId: '',
   userQuizzesResponses: {},
+  postUserQuizzesResponses: [],
   questionnaireScore: {
     [AnswerType.CORRECT]: 0,
     [AnswerType.WRONG]: 0,
@@ -31,6 +32,7 @@ export const PokerSchoolQuizModel = types
     totalQuestions: 0,
     quizId: '',
     userQuizzesResponses: {},
+    postUserQuizzesResponses: [],
     questionnaireScore: {
       [AnswerType.CORRECT]: 0,
       [AnswerType.WRONG]: 0,
@@ -45,7 +47,7 @@ export const PokerSchoolQuizModel = types
   .actions((self) => ({
     getQuizStatus: (quizId) => {
       return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? StatusType.COMPLETED
-        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === StatusType.RESUME ? StatusType.RESUME
+        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.UNCOMPLETED ? StatusType.RESUME
           : StatusType.STARTED
     },
 
@@ -95,7 +97,7 @@ export const PokerSchoolQuizModel = types
 
     setUserQuizzesResponses(answers) {
       self.userQuizzesResponses[self.quizId] = {
-        status: StatusType.RESUME,
+        status: SchoolQuizVideoFinalStatus.UNCOMPLETED,
         userAnswers: { ...self.userQuizzesResponses[self.quizId]?.userAnswers, ...answers },
       }
       self.userQuizzesResponses = { ...self.userQuizzesResponses }
@@ -154,13 +156,27 @@ export const PokerSchoolQuizModel = types
       self.questionnaireData = []
     },
 
-    postUserSchoolProgress: flow(function* (screenId: string, payload: any) {
+    postUserQuizzesResponsesData: () => {
+      self.postUserQuizzesResponses = []
+      Object.keys(self.userQuizzesResponses).forEach((quizId: string) => {
+        self.postUserQuizzesResponses.push({
+          componentId: quizId,
+          componentType: SchoolItemType.QUIZ,
+          progressData: {
+            status: self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.userQuizzesResponses[quizId].status : SchoolQuizVideoFinalStatus.UNCOMPLETED,
+          },
+          userAnswers: self.userQuizzesResponses[quizId].userAnswers,
+        })
+      })
+    },
+
+    postUserSchoolQuizProgress: flow(function* (screenId: string, payload: any) {
       try {
         self.isQuizSubmitted = true
         yield Api.postUserSchoolProgress(payload)
-        self.userQuizzesResponses[payload.componentId] = {
+        self.userQuizzesResponses[payload.bulkData[0].componentId] = {
           status: SchoolQuizVideoFinalStatus.COMPLETED,
-          userAnswers: { ...self.userQuizzesResponses[payload.componentId].userAnswers },
+          userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }
         self.isQuizSubmitted = false
@@ -168,8 +184,8 @@ export const PokerSchoolQuizModel = types
         self.isQuizSubmitted = false
         self.rootStore.showApiError({
           error,
-          defaultError: 'postUserDataFailed',
-          sentryLogText: 'postUserSchoolProgress',
+          defaultError: 'postUserSchoolQuizProgressFailed',
+          sentryLogText: 'postUserSchoolQuizProgress',
         })
       }
     }),

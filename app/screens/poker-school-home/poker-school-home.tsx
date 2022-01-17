@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { Alert, BackHandler, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 
@@ -71,6 +71,31 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
+    if (store.isAppMinimized) {
+      (async () => {
+        await store.PokerSchoolStore.postUserSchoolBulkProgress()
+        await store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
+      })()
+    }
+  }, [store.isAppMinimized])
+
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        store.PokerSchoolStore.postUserSchoolBulkProgress()
+        store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
+        BackHandler.exitApp()
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, [])
+  )
+
+  useEffect(() => {
     (async () => {
       setIsLoading(true)
       await store.PokerSchoolStore.fetchUserProgress()
@@ -81,7 +106,9 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   useEffect(() => {
     if (isFocused) {
+      store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
+      store.PokerSchoolStore.Courses.resetCurrentCourseId()
       store.CashierStore.getCashierData('balance-home', false, false)
     }
   }, [isFocused])

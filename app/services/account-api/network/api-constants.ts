@@ -140,6 +140,8 @@ export const API_PATH = {
   SCHOOL_FEEDS_DETAILS: '/feeds',
   RETRIEVE_VIDEO_RATING: '/getuserfeedback',
   POST_VIDEO_RATING: '/postuserfeedback',
+  RETRIEVE_LAST_SEEN_COURSE_COMPONENT: '/getlastseen',
+  POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
 }
 
 // Axios config

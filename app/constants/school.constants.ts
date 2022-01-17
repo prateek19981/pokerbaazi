@@ -23,7 +23,8 @@ export enum SchoolItemType {
 }
 
 export enum SchoolQuizVideoFinalStatus {
-  COMPLETED = 'completed'
+  COMPLETED = 'completed',
+  UNCOMPLETED = 'incomplete'
 }
 
 export const promotionalData = [

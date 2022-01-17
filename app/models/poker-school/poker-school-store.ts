@@ -20,12 +20,16 @@ const initialState = {
   appProgress: [],
   appQuizProgress: {},
   appVideoProgress: {},
+  courseProgress: {},
+  appLastSeenCoursesComponent: {}
 }
 
 const schoolRootStoreVolatileProps = () => ({
   appProgress: [],
   appQuizProgress: {},
   appVideoProgress: {},
+  courseProgress: {},
+  appLastSeenCoursesComponent: {}
 })
 
 const schoolRootStoreActions = (self) => ({
@@ -36,10 +40,14 @@ const schoolRootStoreActions = (self) => ({
       chapterProgress.forEach(chapter => {
         const { quizProgress, videoProgress } = chapter
         quizProgress.forEach(quiz => {
-          self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
+          if (quiz.quizId) {
+            self.appQuizProgress[quiz.quizId] = { status: quiz.status, userAnswers: { ...quiz.userAnswers } }
+          }
         })
         videoProgress.forEach(video => {
-          self.appVideoProgress[video.videoId] = { status: video.status }
+          if (video.videoId) {
+            self.appVideoProgress[video.videoId] = { status: video.status, watchedTime: video.watchedTime ? video.watchedTime : null }
+          }
         })
       })
     })
@@ -49,6 +57,7 @@ const schoolRootStoreActions = (self) => ({
     try {
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
+      self.courseProgress = resp.msg.courseProgress
       self.getSchoolUserProgress(resp.msg.userProgress)
       self.Quiz.getSchoolQuizzesStatus()
       self.Courses.getSchoolVideosStatus()
@@ -57,11 +66,68 @@ const schoolRootStoreActions = (self) => ({
     }
   }),
 
+  postUserSchoolBulkProgress: flow(function* () {
+    try {
+      self.Quiz.postUserQuizzesResponsesData()
+      self.Courses.postUserVideoTimeElapsedData()
+      const payload = {
+        bulkData: [
+          ...self.Quiz.postUserQuizzesResponses,
+          ...self.Courses.postVideoStatus
+        ]
+      }
+      if (payload.bulkData.length) yield Api.postUserSchoolProgress(payload)
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'postUserSchoolBulkProgressFailed', sentryLogText: 'postUserSchoolBulkProgress' })
+    }
+  }),
+
+  getLastSeenCoursesComponent: (lastSeenCourses = []) => {
+    lastSeenCourses.forEach(course => {
+      const { chapterProgress, courseId } = course
+      chapterProgress.forEach(chapter => {
+        const { videoProgress } = chapter
+        videoProgress.forEach(video => {
+          self.appLastSeenCoursesComponent[courseId] = { videoId: video.videoId }
+        })
+      })
+    })
+  },
+
+  fetchLastSeenCoursesComponent: flow(function* () {
+    try {
+      const resp = yield Api.getPokerSchoolLastSeenCourseComponent()
+      self.getLastSeenCoursesComponent(resp.msg.lastSeenCourses)
+      self.Courses.getSchoolLastSeenCoursesVideo()
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'fetchLastSeenCoursesComponentFailed', sentryLogText: 'fetchLastSeenCoursesComponent' })
+    }
+  }),
+
+  postUserLastSeenCoursesVideoBulkData: flow(function* () {
+    try {
+      self.Courses.postUserLastSeenCoursesVideo()
+      const payload = {
+        LastSeenData: [
+          ...self.Courses.userLastSeenCoursesVideoData
+        ]
+      }
+      if (payload.LastSeenData.length) yield Api.postLastSeenCourseComponent(payload)
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed', sentryLogText: 'postUserLastSeenCoursesVideoBulkData' })
+    }
+  }),
+
   clearUserProgressData: () => {
     Object.keys(initialState).forEach(key => {
       self[key] = initialState[key]
     })
   },
+
+  postUserSchoolProgressLastSeenData: flow(function* () {
+    yield self.postUserSchoolBulkProgress()
+    yield self.postUserLastSeenCoursesVideoBulkData()
+  }),
 
   clearUserSchoolData: () => {
     self.Quiz.clearQuizzesData()

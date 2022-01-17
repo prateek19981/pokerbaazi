@@ -7,4 +7,5 @@ export interface PokerSchoolCourseProgressCardProps {
   courseTitle?: string,
   videoCount?: number,
   quizCount?: number,
+  courseProgress?: number
 }
