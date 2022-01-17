@@ -80,7 +80,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.SUPPORT,
+      uri: config.SUPPORT,
       title: 'Contact Us',
     })
   }

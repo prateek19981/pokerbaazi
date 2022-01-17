@@ -467,7 +467,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               <TouchableOpacity style={styles.Link}
                 onPress={() => {
                   navigation.navigate('BrowserView', {
-                    uri: config.STATIC_SCREENS.CHAT_WITH_US,
+                    uri: config.CHAT_WITH_US,
                     title: 'Helpdesk',
                   })
                 }}>

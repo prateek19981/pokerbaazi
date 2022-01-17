@@ -108,14 +108,14 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const handleTNCBtn = () => {
     navigation.navigate('BrowserView', {
       headerTitle: 'Terms & Conditions',
-      uri: Device.isFull ? config.STATIC_SCREENS.TERMS_OF_USE : config.STATIC_SCREENS.TERMS_OF_USE_FREE,
+      uri: Device.isFull ? config.TERMS_OF_USE : config.TERMS_OF_USE_FREE,
       title: 'Terms and Conditions',
     })
   }
 
   const handleContactUsBtn = () => {
     navigation.navigate('BrowserView', {
-      uri: Device.isFull ? config.STATIC_SCREENS.SUPPORT : config.STATIC_SCREENS.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
       title: 'Contact Us',
     })
   }

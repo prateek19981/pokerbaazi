@@ -159,7 +159,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() => navigation.navigate('BrowserView', {
-              uri: config.STATIC_SCREENS.BAAZI_FAIR_PLAY,
+              uri: config.BAAZI_FAIR_PLAY,
               title: 'Baazi Fair Play',
               showHeader: false,
             })}
@@ -183,7 +183,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
-                uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER,
+                uri: config.HOW_TO_PLAY_POKER,
                 title: 'How To Play Poker',
               })
             }
@@ -198,7 +198,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
-                uri: config.STATIC_SCREENS.TERMS_OF_USE_FREE,
+                uri: config.TERMS_OF_USE_FREE,
                 title: 'Terms of Use',
               })
             }
@@ -244,7 +244,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         onPress={() => {
           navigation.navigate('BrowserView', {
-            uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK,
+            uri: Device.isFree ? config.SUPPORT_FREE : config.HELP_DESK,
             title: 'Helpdesk',
             showHeader: false,
           })

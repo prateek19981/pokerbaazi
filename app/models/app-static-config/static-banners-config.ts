@@ -121,7 +121,7 @@ export const mainBannersDefault = [
       type: 'navigation',
       screen: 'BrowserView',
       params: {
-        uri: config.STATIC_SCREENS.APT_SPECIAL_SERIES,
+        uri: config.APT_SPECIAL_SERIES,
         title: 'APT India',
         headerColor: '#000',
         showHeader: false,

@@ -318,7 +318,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const goToTdsPolicy = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.TDS_POLICY, title: 'TDS policy' })
+    navigation.navigate('BrowserView', { uri: config.TDS_POLICY, title: 'TDS policy' })
   }
 
   return (

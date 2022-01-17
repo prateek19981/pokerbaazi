@@ -16,7 +16,7 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.SUPPORT,
+      uri: config.SUPPORT,
       title: 'Contact Us',
     })
   }

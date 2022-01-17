@@ -11,7 +11,7 @@ export interface AllTiersProps {}
 export const AllTiers: React.FunctionComponent<AllTiersProps> = () => {
   return (
     <View style={styles.Container}>
-      <ProgressWebView source={{ uri: config.STATIC_SCREENS.FAQ, showHeader: false }} style={styles.ProgressWebView} />
+      <ProgressWebView source={{ uri: config.FAQ, showHeader: false }} style={styles.ProgressWebView} />
     </View>
   )
 }

@@ -183,7 +183,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
       </View>
       <TouchableOpacity activeOpacity={0.6} onPress={() => {
         navigation.navigate(navigatingScreens.browser, {
-          uri: config.STATIC_SCREENS.FAQ,
+          uri: config.FAQ,
           title: 'View All',
           showHeader: false
         })
