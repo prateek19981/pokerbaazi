@@ -81,6 +81,7 @@ export const HomeCashGamesGroupsListModel = types
           playersCount: item.joinedUserCount,
           gameId: item.miniGameTypeId,
           listType: item.gameType,
+          id: item.roomName + '_' + item.configId
         }
       })
     },
@@ -111,7 +112,7 @@ export const HomeCashGamesGroupsListModel = types
 
       const zoomDataListener = (type, event, data) => {
         if (event === 'zoom-games') {
-          // self.filterDetails.setListType(listType)Home-cas
+          // self.filterDetails.setListType(listType)
           self.setZoomList(self.convertZoomList(data.list))
           self.setLoader(false)
           self.setZoomLobbyAddress(data.serverAddress)

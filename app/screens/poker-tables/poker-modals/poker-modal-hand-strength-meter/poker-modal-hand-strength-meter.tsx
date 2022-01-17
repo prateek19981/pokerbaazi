@@ -130,24 +130,24 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <TouchableOpacity ref={barContainerRef} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container} onPress={toggleRankModal}>
-          {
-            handStrengthDetails.map((handStrength, index) =>
-              <View
-                key={handStrength.rank}
-                ref={barColorRefs[index]}
-                style={styles.Bars}
-              />
-            )
-          }
+        <TouchableOpacity
+          ref={barContainerRef}
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          style={styles.Container}
+          hitSlop={{ top: 10, bottom: 15, right: 15}}
+          onPress={toggleRankModal}
+        >
+          {handStrengthDetails.map((handStrength, index) => (
+            <View key={handStrength.rank} ref={barColorRefs[index]} style={styles.Bars} />
+          ))}
         </TouchableOpacity>
         <CustomImage
           ref={modalContainerRef}
           source={images['image_hand_strength_meter']}
           style={styles.ModalContainer}
         />
-        <Animated.View ref={selectionRef} style={[styles.Selection, { transform: [{ translateY }] }]}/>
-        <TouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
+        <Animated.View ref={selectionRef} style={[styles.Selection, { transform: [{ translateY }] }]} />
+        <TouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal} />
       </>
     )
   })
