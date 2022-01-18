@@ -244,7 +244,7 @@ export const UserModel = types
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.emailVerificationFailed',
+          error: 'accountApi.updateEmailSuccess',
         })
       } catch (error) {
         if ([422006, 422124, 422123].includes(error.code)) {

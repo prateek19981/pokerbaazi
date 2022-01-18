@@ -211,7 +211,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
         {
           showEmailOTPOption ? (
             <View>
-              <View style={styles.OtpPartition}/>
+              <View style={styles.OtpPartition} />
               <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
               <Otp isFocused={visible}
                 onOTPFilled={emailOtpReceived}
@@ -359,25 +359,25 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             />
             {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
             {isOTPDialogOpen[screenId] &&
-            <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={store.OtpStore.showEmailOTPOption}
-              showResendButton={() => {
-                setResendButtonActive(true)
-                setTimer(false)
-              }}
-              resetTimer={resetTimer}
-              isIncorrectOtp={otpError}
-              onOTPSubmit={async (otp, emailOtp) => {
-                const resp = await store.UserStore.updateProfileDetails(screenId, {
-                  'mobile': newMobile,
-                  'otp': otp,
-                  'email_otp': emailOtp,
-                })
-                if (resp !== null) {
-                  store.OtpStore.toggleOTPDialog(screenId, false)
-                  setIsUpdatingPhoneNumber(false)
-                }
-                // setIsDialogOpen(false)
-              }} />}
+              <OtpComponent enabled={isOTPDialogOpen[screenId]} showEmailOTPOption={store.OtpStore.showEmailOTPOption}
+                showResendButton={() => {
+                  setResendButtonActive(true)
+                  setTimer(false)
+                }}
+                resetTimer={resetTimer}
+                isIncorrectOtp={otpError}
+                onOTPSubmit={async (otp, emailOtp) => {
+                  const resp = await store.UserStore.updateProfileDetails(screenId, {
+                    'mobile': newMobile,
+                    'otp': otp,
+                    'email_otp': emailOtp,
+                  })
+                  if (resp !== null) {
+                    store.OtpStore.toggleOTPDialog(screenId, false)
+                    setIsUpdatingPhoneNumber(false)
+                  }
+                  // setIsDialogOpen(false)
+                }} />}
             <Field label={'Email Address'}
               value={personalInformation.email}
               actionCompleted={kycRemainingSteps.kycRemainingStep !== 4}
@@ -429,7 +429,10 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started' ? <Text style={styles.BankDetailUpdateComment}>Note: {kycInfo.BANK.bankUpdateComment}</Text> : null}
+                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started'
+                        ? <Text style={styles.BankDetailUpdateComment}>Note: {kycInfo.BANK.bankUpdateComment === 'Unable to fetch Govt. Details'
+                          ? 'Your name in account details doesn\'t match with address proof document. Please retry' : kycInfo.BANK.bankUpdateComment}</Text>
+                        : null}
                       {kycInfo.BANK.bankUpdateStatus !== 'pending' ? <Button
                         title={translate('accountApi.changeBankDetails')}
                         type='clear'
@@ -443,7 +446,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                             isEditable: true,
                           })
                         }}
-                       /> : null}
+                      /> : null}
                     </View>
                     <View style={styles.HorizontalLine} />
                     <View style={styles.AddressBlock}>
@@ -463,7 +466,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 </View></>)
                 }
               </CardView>
-              <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
+              <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
               <TouchableOpacity style={styles.Link}
                 onPress={() => {
                   navigation.navigate('BrowserView', {

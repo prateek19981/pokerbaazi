@@ -21,6 +21,7 @@
     "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
+    "updateEmailSuccess": "Your email address updated successfully",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "updateProfileNote": "Note: To change your phone number and email address, contact customer support at __SUPPORT_MAIL__ or",
     "customerCareLink": "Note: Click here to chat with a customer care representative",
