@@ -109,10 +109,14 @@ export const HomeCashGamesGroupsListModel = types
     fetchZoomList: flow(function* (listType: string) {
       self.isZoomLoading = true
       self.isZoomFailed = false
+      const { zoomDisabled } = self.rootStore.AppStaticConfigStore
 
+      if(zoomDisabled) { 
+        self.setLoader(false)
+        return
+      }
       const zoomDataListener = (type, event, data) => {
         if (event === 'zoom-games') {
-          // self.filterDetails.setListType(listType)
           self.setZoomList(self.convertZoomList(data.list))
           self.setLoader(false)
           self.setZoomLobbyAddress(data.serverAddress)

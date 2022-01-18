@@ -12,10 +12,18 @@ import { trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
-const filters = [
+const allFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
   { title: 'Zoom', key: 'Zoom' },
+  { title: 'Low', key: 'blindsLow' },
+  { title: 'Mid', key: 'blindsMid' },
+  { title: 'High', key: 'blindsHigh' },
+]
+
+const zoomDisabledFilters = [
+  { title: 'Texas', key: 'gameTypeTexas' },
+  { title: 'PLO', key: 'gameTypePlo' },
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
   { title: 'High', key: 'blindsHigh' },
@@ -36,6 +44,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const { zoomDisabled } = store.AppStaticConfigStore
+  const filters = zoomDisabled? zoomDisabledFilters: allFilters
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(el => new Animated.Value(0))).current

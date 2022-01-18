@@ -15,6 +15,7 @@ import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
+import { zoomDisabled } from './static-disable-zoom'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -29,7 +30,8 @@ export const AppStaticConfigData = {
   satelliteDescriptionDialog,
   kycConfig,
   homeConfigDefault,
-  loaderConfig
+  loaderConfig,
+  zoomDisabled
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -63,6 +65,7 @@ export const AppStaticConfigModel = types
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
+    zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -83,7 +86,19 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig } = data
+          const {
+            chatConfig,
+            cashierConfig,
+            mainBannersConfig,
+            registerScreenConfig,
+            rewardsConfig,
+            socialLinkConfig,
+            specialThemeAnthemConfig,
+            satelliteDescriptionConfig,
+            kycConfig,
+            homeConfig,
+            zoomDisabled,
+          } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -102,6 +117,7 @@ export const AppStaticConfigModel = types
             self.homeConfig = homeConfig
           }
           self.loaderConfig = data.loaderConfig || loaderConfig
+          self.zoomDisabled = !!zoomDisabled
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
