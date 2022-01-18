@@ -2,8 +2,6 @@
 export const API_ERROR = 'error'
 export const API_OK = 'ok'
 export const API_SUCCESS = 'success'
-// export const API_FAIL = 'fail'
-// export const API_UPDATED = 'updated'
 
 export const API_RESPONSE_TYPE = 'json'
 export type API_TYPE_OK = 'ok';
@@ -145,9 +143,9 @@ export const API_PATH = {
 }
 
 // Axios config
-export const API_DEFAULT_TIME_OUT = 30000
-export const API_TIMEOUT = 10000
-export const AUTH_API_TIMEOUT = 15000
+export const API_DEFAULT_TIME_OUT = 5000
+export const API_TIMEOUT = 5000
+export const AUTH_API_TIMEOUT = 5000
 export const KYC_INIT_API_TIMEOUT = 30000
 
 export const API_CONFIG = {
