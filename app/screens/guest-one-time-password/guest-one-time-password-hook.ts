@@ -1,15 +1,8 @@
-import {
-  addLoginEvent,
-  addRegisterEvent,
-  countryCode,
-  FlowType,
-  getLoginMethod,
-  getSignInParams,
-  MfaType,
-} from '@utils'
 import { useEffect, useState, useRef } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, MfaType } from '@utils'
+
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 
 export function useIsMounted() {
@@ -129,6 +122,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
+      } else {
+        navigation.goBack()
       }
     } else if (apiStatus) {
       setLoading(false)

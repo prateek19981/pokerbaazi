@@ -8,7 +8,7 @@ import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react
 
 import { APIError, getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
-import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME } from './api-constants'
+import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME, RETRY_APIS } from './api-constants'
 import { ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 
 const isUnauthorizedResponse = (res) => {
@@ -169,17 +169,20 @@ class ApiService {
     }
 
     if (statusText === 'OK') {
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
     } else if (data && data.status === 'success') {
       delete data.status
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
     } else if (response.status === 200) {
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
-
     } else if (response.status === 401) {
+      delete this.retryCounter[response?.config?.url]
       return this.handleUnauthorizedError(response)
     } else {
       if (data.code === undefined) {
@@ -287,7 +290,7 @@ class ApiService {
   onException = (error, timeout, requestType, apiPath, options, payload?) => {
     timeout && clearTimeout(timeout)
 
-    if (!this.retryCounter[apiPath] || (this.retryCounter[apiPath] < MAX_RETRY)) {
+    if (RETRY_APIS.includes(apiPath) && (!this.retryCounter[apiPath] || (this.retryCounter[apiPath] < MAX_RETRY))) {
       this.retryCounter[apiPath] = (this.retryCounter[apiPath] || 0) + 1
 
       if (requestType === 'GET') {
