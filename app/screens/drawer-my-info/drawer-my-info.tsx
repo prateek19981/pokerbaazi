@@ -469,9 +469,12 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
               <TouchableOpacity style={styles.Link}
                 onPress={() => {
+                  const { getProfileQueryString } = store.UserStore
+                  const queryString = getProfileQueryString()
                   navigation.navigate('BrowserView', {
-                    uri: config.CHAT_WITH_US,
+                    uri: `${config.CHAT_WITH_US}?${queryString}`,
                     title: 'Helpdesk',
+                    showHeader: false,
                   })
                 }}>
                 <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>

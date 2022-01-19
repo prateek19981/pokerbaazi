@@ -182,8 +182,10 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         </View>
       </View>
       <TouchableOpacity activeOpacity={0.6} onPress={() => {
+        const { getProfileQueryString } = store.UserStore
+        const queryString = getProfileQueryString()
         navigation.navigate(navigatingScreens.browser, {
-          uri: config.FAQ,
+          uri: `${config.FAQ}?${queryString}`,
           title: 'View All',
           showHeader: false
         })

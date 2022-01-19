@@ -243,8 +243,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         style={styles.HelpContainer}
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         onPress={() => {
+          const { getProfileQueryString } = store.UserStore
+          const queryString = getProfileQueryString()
           navigation.navigate('BrowserView', {
-            uri: Device.isFree ? config.SUPPORT_FREE : config.HELP_DESK,
+            uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
             showHeader: false,
           })

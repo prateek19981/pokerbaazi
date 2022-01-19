@@ -3,18 +3,28 @@ import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './kyc-footer.styles'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
 
 interface KycFooterProps {}
 
 export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   const navigation = useNavigation()
+  const store = useStores()
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.FAQ, title: 'FAQs', showHeader: false })
+    const { getProfileQueryString } = store.UserStore
+    const queryString = getProfileQueryString()
+    navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    navigation.navigate('BrowserView', { uri: config.CHAT_WITH_US, title: 'Helpdesk' })
+    const { getProfileQueryString } = store.UserStore
+    const queryString = getProfileQueryString()
+    navigation.navigate('BrowserView', {
+      uri: `${config.CHAT_WITH_US}?${queryString}`,
+      title: 'Helpdesk',
+      showHeader: false,
+    })
   }
 
   return (

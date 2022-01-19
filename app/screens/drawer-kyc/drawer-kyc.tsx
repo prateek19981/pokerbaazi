@@ -186,8 +186,10 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   }
 
   const goToFaqs = () => {
+    const { getProfileQueryString } = store.UserStore
+    const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', {
-      uri: config.FAQ,
+      uri: `${config.FAQ}?${queryString}`,
       title: 'FAQ',
       showHeader: false
     })

@@ -80,9 +80,12 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
           onPress={() => {
+            const { getProfileQueryString } = store.UserStore
+            const queryString = getProfileQueryString()
             navigation.navigate('BrowserView', {
-              uri: config.CHAT_WITH_US,
+              uri: `${config.CHAT_WITH_US}?${queryString}`,
               title: 'Helpdesk',
+              showHeader: false,
             })
           }}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />

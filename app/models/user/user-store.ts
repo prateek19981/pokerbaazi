@@ -1,4 +1,4 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { KycStep, userInitialData } from './user-data'
@@ -8,6 +8,7 @@ import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
+import { getQueryString } from '@utils'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -451,6 +452,15 @@ export const UserModel = types
         return false
       }
     }),
+    getProfileQueryString: () => {
+      const { personalInformation } = self
+      const { firstName = '', lastName = '', email = '', mobile = '' } = personalInformation
+      return getQueryString([
+        { key: 'email', value: email },
+        { key: 'fullname', value: `${firstName} ${lastName}`.trim() },
+        { key: 'mobile', value: mobile }
+      ])
+    },
   }))
 
 export type UserStoreType = typeof UserModel.Type;
