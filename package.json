@@ -30,6 +30,7 @@
     "reset": "./bin/reset.sh",
     "deploy": "node ./bin/deploy.js",
     "splash": "node ./bin/splash.js",
+    "resize": "./assets/resize.sh",
     "clean": "./bin/clean.sh"
   },
   "dependencies": {
