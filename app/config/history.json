@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-01-19T11:24:08.137Z",
+    "version": "2.1.75+staging-test.soft",
+    "changes": [
+      "Marketing release"
+    ]
+  },
+  {
     "time": "2022-01-19T08:53:52.182Z",
     "version": "2.1.74+staging-test.soft",
     "changes": [
