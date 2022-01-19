@@ -1,5 +1,6 @@
 import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
