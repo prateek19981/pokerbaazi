@@ -821,9 +821,9 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if(gameState?.isZoomGame){
-      this.fireAnimationEvent('table-update-theme', {tableThemeId: 3})
-      this.fireDataEvent('table-update-theme', {tableThemeId: 3})
+    if(gameState?.isZoomGame) {
+      this.fireAnimationEvent('table-update-theme', { tableThemeId: 'Zoom' })
+      this.fireDataEvent('table-update-theme', { tableThemeId: 'Zoom' })
     }
     // if (this.isTourney) {
     //   if (finalTableDetails.isFinalTable) {
