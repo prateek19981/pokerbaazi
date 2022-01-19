@@ -373,7 +373,7 @@ class ApiService {
    */
   post = async (apiPath: string, payload: Record<string, any>, options?: Options) : Promise<any> => {
     const source = axios.CancelToken.source()
-    const timeout = setTimeout(source.cancel, 10 || options?.extras?.timeout || API_TIMEOUT)
+    const timeout = setTimeout(source.cancel, options?.extras?.timeout || API_TIMEOUT)
     return await this.axiosClient
       .post(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
