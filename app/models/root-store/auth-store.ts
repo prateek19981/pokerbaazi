@@ -104,7 +104,7 @@ const authSessionActions = (self) => ({
     if (!user) {
       yield self.reset(true, false)
       yield signOutFirebase()
-      return false
+      return { success: false }
     }
 
     if (!self.isVerified || force) {
@@ -125,7 +125,7 @@ const authSessionActions = (self) => ({
         self.autoLogout = false
         self.isVerified = true
 
-        return true
+        return { success: true }
       } catch (error) {
         if (error?.code === 'auth/user-token-expired') {
           // Token expired/invalidated from backend, showing custom message
@@ -146,10 +146,10 @@ const authSessionActions = (self) => ({
         }
         yield self.reset(true, false)
         yield signOutFirebase()
-        return false
+        return { success: false }
       }
     }
-    return false
+    return { success: false }
   }),
 
   onFailure: flow(function*(error:string) {
