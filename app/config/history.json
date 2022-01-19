@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-01-19T14:06:57.098Z",
+    "version": "2.1.78+staging-test.soft",
+    "changes": [
+      "Share images updated"
+    ]
+  },
+  {
     "time": "2022-01-19T12:26:10.983Z",
     "version": "2.1.77+staging-test.soft",
     "changes": [
