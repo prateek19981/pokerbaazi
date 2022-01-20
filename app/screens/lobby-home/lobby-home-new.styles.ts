@@ -195,7 +195,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: colors.palette.greyB3,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.transparent,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
@@ -206,6 +206,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 })

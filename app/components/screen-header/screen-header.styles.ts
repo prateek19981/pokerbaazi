@@ -49,6 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserNicknameText: {
     marginLeft: 6,
     fontSize: 16,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   HeaderTitleWidth: {
