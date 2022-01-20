@@ -161,3 +161,7 @@ export const MAX_RETRY = 2
 // This time is in ms and decides how many ms before expiration token should be refreshed
 // Keeping 59 minutes instead of 60 to handle few edge cases where token might expire just before reaching the server
 export const REFRESH_TOKEN_TIME = 59 * 1000
+
+export const RETRY_APIS = [
+  API_PATH.GET_LOGIN_TOKEN,
+]
