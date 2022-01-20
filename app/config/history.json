@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-01-20T09:15:32.650Z",
+    "version": "2.1.82+staging-prod.soft",
+    "changes": [
+      "Introducing new Table Themes for upcoming tournaments.🤩",
+      "Our Rs. 10 Mein 10 Lakhpati Tournament is back.🤑 Get ready to win 1 LAC every Sunday! 💸",
+      "Fixed the loader for better readability.🤓",
+      "Practice gratitude at the tables with our new 'Thanks' emoji. 😇"
+    ]
+  },
+  {
     "time": "2022-01-20T08:40:40.535Z",
     "version": "2.1.81+staging-test.soft",
     "changes": [
