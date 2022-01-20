@@ -1,10 +1,17 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Animated, FlatList, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomImage,
+  CustomScrollBar,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -16,12 +23,15 @@ import Ticket from './assets/ticket.svg'
 import { styles } from './cashier-add-cash.styles'
 import { SNACKBAR_STATUS } from '@constants'
 import { translate } from '@translate'
+import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 
 const ScreenId = 'Cashier.AddCash'
 
 export interface LobbyAddCashScreenProps {
   route
 }
+
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
   const navigation = useNavigation()
@@ -56,7 +66,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
 
-  const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
+  // const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
+  const featuredPromoCards = allPromoCards
 
   useEffect(() => {
     (async () => {
@@ -179,7 +190,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                     <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04} />
                   </TouchableOpacity>
                 </View>
-              ) : null
+              ) : (
+                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigateTo('CashierOffers')}>
+                  <Text style={styles.CouponCodeApplyText}>Apply Offer</Text>
+                </TouchableOpacity>
+              )
             }
             contextMenuHidden={true}
           />
@@ -267,7 +282,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName, couponTag } = item || {}
     const isExclusive = couponTag === 'MY OFFER'
     return (
-      <CardView style={styles.CarouselCard}>
+      <CardView style={[styles.CarouselCard, featuredPromoCards.length === 1 && { width: Device.screenWidth - 32 }]}>
         <View style={styles.GameTypeBadge}>
           <View style={styles.RibbonLower} />
           <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
@@ -277,7 +292,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
           <View style={styles.PromoCodeWrapper}>
             <Text style={styles.CodeText}>{code}</Text>
           </View>
-          <TouchableOpacity style={styles.ApplyButton} onPress={() => {
+          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ApplyButton} onPress={() => {
             store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
           }}>
             <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
@@ -289,7 +304,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         </View>
         <View style={styles.PromoDescriptionContainer}>
           {tournamentName ? <Ticket/> : <Coin/> }
-          <Text style={styles.PromoDescriptionText}>{description}</Text>
+          <Text numberOfLines={2} style={styles.PromoDescriptionText}>{description}</Text>
         </View>
         <View style={styles.PromoCardBottomContainer}>
           <View style={styles.PromoCardBottomValueContainer}>
@@ -335,6 +350,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
+  const indicator = new Animated.Value(0)
+  const [wholeWidth, setWholeWidth] = useState(0)
+  const [visibleWidth, setVisibleWidth] = useState(Device.screenWidth)
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
@@ -363,25 +382,49 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             {addCashCardView()}
             {featuredPromoCards?.length ? (
               <>
-                <Text style={styles.CouponSectionText}>Featured Coupons</Text>
-                <RNSnapCarousel.Carousel
-                  layout={'stack'}
-                  data={featuredPromoCards}
-                  sliderWidth={Device.screenWidth}
-                  itemWidth={Device.screenWidth}
-                  renderItem={renderWelcomeCarousel}
-                  autoplay={true}
-                  autoplayDelay={3000}
-                  autoplayInterval={3000}
-                  inactiveSlideOpacity={1}
-                  inactiveSlideShift={100}
-                  loop={true}
-                  vertical={false}
-                  contentContainerCustomStyle={styles.FeaturedOffersContainer}
-                />
+                <View style={styles.SectionHeader}>
+                  <View style={styles.SectionHeaderTextContainer}>
+                      <Text style={styles.SectionMainTitle}>Featured Offers</Text>
+                  </View>
+                  <TouchableOpacity
+                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+                    onPress={() => navigateTo('CashierOffers')}
+                  >
+                    <View style={styles.SectionHeaderRedirectionContainer}>
+                      <Text style={styles.SectionRedirectionText}>View All</Text>
+                      <SectionRedirection fill={'#000'} width={20}/>
+                    </View>
+                  </TouchableOpacity>
+                </View>
+                <View style={styles.FeaturedCarouselContainer}>
+                  <AnimatedFlatList
+                    data={featuredPromoCards}
+                    renderItem={renderWelcomeCarousel}
+                    horizontal={true}
+                    contentContainerStyle={styles.FeaturedOffersContainer}
+                    showsHorizontalScrollIndicator={false}
+                    showsVerticalScrollIndicator={false}
+                    onContentSizeChange={(width) => { setWholeWidth(width) }}
+                    onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width)}
+                    scrollEventThrottle={16}
+                    onScroll={Animated.event(
+                      [{ nativeEvent: { contentOffset: { x: indicator } } }],
+                      {
+                        useNativeDriver: true
+                      }
+                    )}
+                  />
+                  <CustomScrollBar
+                    indicator={indicator}
+                    visibleWidth={visibleWidth}
+                    wholeWidth={wholeWidth}
+                    containerWidth={50}
+                    indicatorWidth={15}
+                  />
+                </View>
               </>
-            ) : null}
-            <CardView style={[styles.LimitsCardView, { marginTop: featuredPromoCards?.length ? 0 : 16 }]}>
+            ) : offersAndPromotionsCard()}
+            <CardView style={styles.LimitsCardView}>
               <View style={styles.FirstDetailView}>
                 <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
                 <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
@@ -416,7 +459,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 </View>
               </View>
             </CardView>
-            {offersAndPromotionsCard()}
             {responsibleGamingCard()}
             <View style={styles.PaddingBottom} />
           </ScrollView>

@@ -117,6 +117,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
     marginTop: 8,
+    width: 290,
   } as ViewStyle,
 
   GameTypeBadge: {
@@ -248,7 +249,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     fontFamily: fonts.bold,
-    marginLeft: 5
+    marginLeft: 5,
+    marginRight: 10,
   } as TextStyle,
 
   PromoInfoInfoText: {
@@ -270,6 +272,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
+    marginBottom: 20,
   } as ViewStyle,
 
   LimitsCardView: {
@@ -279,6 +282,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
     marginBottom: 16,
+    marginTop: 16,
   } as ViewStyle,
 
   InternalCardView: {
@@ -518,6 +522,13 @@ export const styles = StyleSheet.create({
     marginBottom: 0,
   } as ViewStyle,
 
+  CouponCodeApplyText: {
+    color: colors.palette.blue04,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 14,
+  } as TextStyle,
+
   CouponCodeText: {
     color: colors.palette.blue04,
     fontFamily: fonts.regular,
@@ -590,5 +601,47 @@ export const styles = StyleSheet.create({
   Row: {
     flexDirection: 'row',
     alignItems: 'center'
-  }
+  },
+
+  SectionHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-around',
+    marginHorizontal: 16,
+  } as ViewStyle,
+
+  SectionHeaderTextContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  } as ViewStyle,
+
+  SectionMainTitle: {
+    color: colors.palette.black933,
+    fontSize: 18,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  SectionHeaderRedirectionContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginRight: 6,
+    marginTop: 4,
+  } as ViewStyle,
+
+  SectionRedirectionText: {
+    fontSize: 14,
+    marginRight: 8,
+    color: colors.palette.greyD4D,
+  } as TextStyle,
+
+  FeaturedCarouselContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 })
