@@ -2,7 +2,7 @@ import React, { FunctionComponent as Component } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
-import { PokerTableStakeDetails } from '../../../poker-table-main/poker-table-main-state.props'
+import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -13,6 +13,11 @@ const ITEM_HEIGHT = 40
 
 export const BlindList: Component<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
+  const currentLevels = currentLevel.split('/')
+  // let currentStakeIndex = 0
+  // currentStakeIndex = stakeDetails.findIndex((item) =>
+  //   (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
+  // )
 
   const ListHeader = () => {
     return (
@@ -26,7 +31,6 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
   }
 
   const renderItems = ({ item }: {item: PokerTableStakeDetails}) => {
-    const currentLevels = currentLevel.split('/')
     let isHighlight
     if (currentLevels.length > 1) {
       isHighlight = (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
@@ -51,6 +55,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
 
   return (
     <FlatList
+      // initialScrollIndex={currentStakeIndex || 0}
       data={stakeDetails}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}
