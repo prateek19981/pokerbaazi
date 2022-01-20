@@ -60,4 +60,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     paddingLeft: 8,
   } as ViewStyle,
+
+  ListFooter: {
+    height: 150
+  }
 })
