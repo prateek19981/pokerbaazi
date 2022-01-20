@@ -74,6 +74,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         renderItem={renderItem}
         keyExtractor={(item) => item.key}
         getItemLayout={getItemLayout}
+        ListFooterComponent={<View style={styles.ListFooter}/>}
       />
 
       <CardView style={styles.NeedHelpContainer}>
