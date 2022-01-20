@@ -14,7 +14,7 @@ import {
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Device, images, randomNumberGenerator } from '@utils'
+import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 import { SchoolQuizVideoFinalStatus } from '@constants'
@@ -161,6 +161,17 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
               onPress={() => {
                 setIsVisible(false)
                 setAppliedFilter({ ...isSelected })
+                const obj = {}
+                for (const [key, value] of Object.entries(isSelected)) {
+                  if (key === 'language') {
+                    obj[key] = value
+                  }
+                }
+
+                trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
+                  store.AuthStore.userNickname,
+                  store.AuthStore.userId,
+                  obj)
               }}
             >Done</Text>
           </View>

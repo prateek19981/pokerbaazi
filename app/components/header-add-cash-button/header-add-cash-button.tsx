@@ -15,19 +15,29 @@ interface HeaderAddCashButtonProps {
   showBalance?: boolean
   addChipsButtonStyle?: any
   amountTextStyle?: any
+  addCashTextStyle?: any
+  addIconWrapper?: any
+  addIconSize?: number
+  onPressAddCash?: FunctionType
 }
 
 export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) => {
-  const { showBalance = false, addChipsButtonStyle = {}, amountTextStyle = {} } = props || {}
   const navigation = useNavigation()
+  const {
+    showBalance = false,
+    addChipsButtonStyle = {},
+    amountTextStyle = {},
+    addCashTextStyle = {},
+    addIconWrapper = {},
+    addIconSize = 12,
+    onPressAddCash = () => {
+      navigation.navigate('CashierAddCash')
+    }
+  } = props || {}
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
-
-  const navigateToCashier = () => {
-    navigation.navigate('CashierAddCash')
-  }
 
   const addPracticeChips = () => {
     store.CashierStore.claimPracticeChips(screenId)
@@ -47,16 +57,18 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
 
   if (Device.isFull) {
     return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={navigateToCashier}>
+      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
         {isBalanceInitiallyFetched ? (
-          <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+          totalBalance > 10
+            ? <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
+            : <Text style={[styles.AddCashText, addCashTextStyle]}>ADD CASH</Text>
         ) : (
           <View style={styles.LoaderContainer}>
             <ActivityIndicator size={'small'}/>
           </View>
         )}
-        <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.white} size={12}/>
+        <View style={[styles.AddIconWrapper, addIconWrapper]}>
+          <Icon name={'addition'} color={colors.palette.white} size={addIconSize}/>
         </View>
       </TouchableOpacity>
     )

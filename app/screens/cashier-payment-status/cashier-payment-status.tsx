@@ -99,11 +99,19 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.FAQ, title: 'FAQs', showHeader: false })
+    const { getProfileQueryString } = rootStore.UserStore
+    const queryString = getProfileQueryString()
+    navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.CHAT_WITH_US, title: 'Helpdesk' })
+    const { getProfileQueryString } = rootStore.UserStore
+    const queryString = getProfileQueryString()
+    navigation.navigate('BrowserView', {
+      uri: `${config.CHAT_WITH_US}?${queryString}`,
+      title: 'Helpdesk',
+      showHeader: false,
+    })
   }
 
   const isRcbExist = !!(rcb + '').trim()

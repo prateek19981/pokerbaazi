@@ -11,7 +11,7 @@ export interface TermsConditionsProps {}
 export const TermsConditions: React.FunctionComponent<TermsConditionsProps> = () => {
   return (
     <View style={styles.Container}>
-      <ProgressWebView source={{ uri: config.STATIC_SCREENS.REWARDS_TERMS_CONDITIONS }} style={styles.ProgressWebView} />
+      <ProgressWebView source={{ uri: config.REWARDS_TERMS_CONDITIONS }} style={styles.ProgressWebView} />
     </View>
   )
 }

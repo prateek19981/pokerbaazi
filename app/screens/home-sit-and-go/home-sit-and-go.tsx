@@ -48,13 +48,13 @@ const dropDownData = [
     title: 'What is a Sit & Go?',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_SNG },
+    navigationParams: { uri: config.HOW_TO_PLAY_SNG },
   },
   {
     title: 'How to play poker',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER },
+    navigationParams: { uri: config.HOW_TO_PLAY_POKER },
   }
 ]
 

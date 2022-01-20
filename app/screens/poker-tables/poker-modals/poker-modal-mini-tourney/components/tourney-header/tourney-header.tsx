@@ -28,6 +28,7 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
     isBounty,
     addOnCount,
     rank = '-',
+    remainingPlayers = 0,
     paidPlayers = '-',
     playersEliminated,
     bountyCollected,
@@ -107,6 +108,16 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Entrants</Text>
                 <Text style={styles.Contents}>{entrants || '-'}</Text>
+                {/*{*/}
+                {/*  remainingPlayers*/}
+                {/*    ? (*/}
+                {/*        <View style={styles.RemainingPlayersContainer}>*/}
+                {/*          <Text style={styles.RemainingPlayerText}>{`${remainingPlayers} `}</Text>*/}
+                {/*          <Text style={styles.RemainingPlayerText}>Remaining</Text>*/}
+                {/*        </View>*/}
+                {/*      )*/}
+                {/*    : null*/}
+                {/*}*/}
               </View>
             </View>
             <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>

@@ -19,15 +19,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     marginRight: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  AddCashText: {
+    color: colors.inverseBlackWhiteColor,
+    marginRight: 2,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   AddCashButton: {
     borderRadius: 20,
-    backgroundColor: colors.palette.blue99F,
+    backgroundColor: colors.palette.transparent,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',

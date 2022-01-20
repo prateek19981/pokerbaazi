@@ -2,8 +2,6 @@
 export const API_ERROR = 'error'
 export const API_OK = 'ok'
 export const API_SUCCESS = 'success'
-// export const API_FAIL = 'fail'
-// export const API_UPDATED = 'updated'
 
 export const API_RESPONSE_TYPE = 'json'
 export type API_TYPE_OK = 'ok';
@@ -140,10 +138,12 @@ export const API_PATH = {
   SCHOOL_FEEDS_DETAILS: '/feeds',
   RETRIEVE_VIDEO_RATING: '/getuserfeedback',
   POST_VIDEO_RATING: '/postuserfeedback',
+  RETRIEVE_LAST_SEEN_COURSE_COMPONENT: '/getlastseen',
+  POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
 }
 
 // Axios config
-export const API_DEFAULT_TIME_OUT = 30000
+export const API_DEFAULT_TIME_OUT = 5000
 export const API_TIMEOUT = 10000
 export const AUTH_API_TIMEOUT = 15000
 export const KYC_INIT_API_TIMEOUT = 30000
@@ -161,3 +161,7 @@ export const MAX_RETRY = 2
 // This time is in ms and decides how many ms before expiration token should be refreshed
 // Keeping 59 minutes instead of 60 to handle few edge cases where token might expire just before reaching the server
 export const REFRESH_TOKEN_TIME = 59 * 1000
+
+export const RETRY_APIS = [
+  // API_PATH.GET_LOGIN_TOKEN,
+]

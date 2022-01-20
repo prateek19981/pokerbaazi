@@ -10,7 +10,7 @@ export const CashGamesListStub: React.FunctionComponent = () => {
   const headerLinks = [{
     icon: 'header-question',
     name: 'BrowserView',
-    params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+    params: { title: 'Contact Us', uri: config.SUPPORT },
   }]
 
   const screenLinks = [
@@ -63,7 +63,7 @@ export const CashGamesListItemModalStub: React.FunctionComponent = () => {
   const headerLinks = [{
     icon: 'header-question',
     name: 'BrowserView',
-    params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+    params: { title: 'Contact Us', uri: config.SUPPORT },
   }]
 
   const screenLinks = [
@@ -91,7 +91,7 @@ export const CashierAddCashStub: React.FunctionComponent = () => {
   const headerLinks = [{
     icon: 'header-question',
     name: 'BrowserView',
-    params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+    params: { title: 'Contact Us', uri: config.SUPPORT },
   }]
 
   const screenLinks = [{ title: 'Go Back to Lobby', name: 'LobbyNavigator' }]
@@ -117,7 +117,7 @@ export const CashierVerificationStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -143,7 +143,7 @@ export const CashierTransactionsStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -170,7 +170,7 @@ export const CashierWithdrawStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -292,7 +292,7 @@ export const LobbyCashierStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -322,7 +322,7 @@ export const LobbyExploreStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -347,7 +347,7 @@ export const LobbyMoreStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -372,7 +372,7 @@ export const LobbyRewardsStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -397,7 +397,7 @@ export const TourneysListStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 
@@ -425,7 +425,7 @@ export const TourneysListItemModalStub: React.FunctionComponent = () => {
   const headerLinks = [{
     icon: 'header-question',
     name: 'BrowserView',
-    params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+    params: { title: 'Contact Us', uri: config.SUPPORT },
   }]
 
   const screenLinks = [
@@ -454,7 +454,7 @@ export const TourneysListSatelliteModalStub: React.FunctionComponent = () => {
     {
       icon: 'header-question',
       name: 'BrowserView',
-      params: { title: 'Contact Us', uri: config.STATIC_SCREENS.SUPPORT },
+      params: { title: 'Contact Us', uri: config.SUPPORT },
     },
   ]
 

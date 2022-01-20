@@ -126,6 +126,7 @@ import {
   HomeTourneySatelliteExplanation,
   PokerSchoolPracticeGames,
   AppSettings,
+  PokerSchoolLearning,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -148,7 +149,7 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const getRewardsIcon = () => {
     return (
       <>
@@ -183,14 +184,16 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
-        <View style={{
-          height: 100,
-          backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-          opacity: 0.95,
-        }}/>
+        <View
+          style={{
+            height: 100,
+            backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+            opacity: 0.95,
+          }}
+        />
       ),
     }
-  }, [colors])
+  }, [colors, isDark])
 
   const HomeComponent = useRef(store.AppStaticConfigStore.homeConfig.isNewHomeScreenEnabled ? LobbyHomeNew : LobbyHome).current
 
@@ -237,9 +240,9 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
-       {/* <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} /> */}
+      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-       <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
     </LobbySchoolTabs.Navigator>
   )
 })

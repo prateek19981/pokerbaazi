@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useState } from 'react'
-import { FlatList, RefreshControl, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -26,19 +26,27 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
-  const { learningCourses } = store.PokerSchoolStore.Courses
+  const { learningCourses, learningCoursesChapterDetails } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
-    if (isFocused && learningCourses.length === 0) {
+    if (isFocused && learningCourses?.length === 0) {
       (async () => {
         setIsLoading(true)
-        await store.PokerSchoolStore.Courses.fetchLearningList()
+        await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
+        await store.PokerSchoolStore.Courses.fetchSchoolLearningList()
         setIsLoading(false)
       })()
     }
   }, [isFocused])
 
-  const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+  const onPressCourseCard = (item) => {
+    store.PokerSchoolStore.Courses.updateLearningCourseDetails()
+    store.PokerSchoolStore.Courses.updateCurrentCourseId(item.courseId)
+    const videoId = store.PokerSchoolStore.Courses.getVideoToBePlayed(item.courseId)
+    store.PokerSchoolStore.Courses.updateActiveList(learningCoursesChapterDetails[item.courseId], 'chapter')
+    const routeParams = { goBackRoute: 'PokerSchoolLearning', id: videoId }
+    navigation.navigate('PokerSchoolVideoPlayer', routeParams)
+  }
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -51,7 +59,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.Courses.fetchCoursesList()
+    await store.PokerSchoolStore.Courses.fetchSchoolLearningList()
     setRefreshing(false)
   }
 
@@ -61,7 +69,9 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
       onPress={() => onPressCourseCard(item)}
       courseTitle={item.name}
       quizCount={item.quizCount}
-      videoCount={item.videoCount} />
+      videoCount={item.videoCount}
+      courseProgress={store.PokerSchoolStore.Courses.getCourseProgress(item.courseId)}
+    />
   }
 
   return (

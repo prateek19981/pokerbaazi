@@ -88,14 +88,16 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       } else {
         const payload = {
-          'componentId': quizId,
-          'componentType': SchoolItemType.QUIZ,
-          'progressData': {
-            'status': SchoolQuizVideoFinalStatus.COMPLETED,
-          },
-          'userAnswers': userQuizzesResponses[quizId].userAnswers,
+          bulkData: [{
+            'componentId': quizId,
+            'componentType': SchoolItemType.QUIZ,
+            'progressData': {
+              'status': SchoolQuizVideoFinalStatus.COMPLETED,
+            },
+            'userAnswers': userQuizzesResponses[quizId].userAnswers,
+          }]
         }
-        await store.PokerSchoolStore.Quiz.postUserSchoolProgress(screenId, payload)
+        await store.PokerSchoolStore.Quiz.postUserSchoolQuizProgress(screenId, payload)
         await store.PokerSchoolStore.fetchUserProgress()
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }

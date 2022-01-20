@@ -85,14 +85,14 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const onPressContactUs = useRef(() => {
     navigation.navigate('BrowserView', {
-      uri: Device.isFull ? config.STATIC_SCREENS.SUPPORT : config.STATIC_SCREENS.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
     })
   }).current
 
   const onPressTermsAndConditions = useRef(() => {
     navigation.navigate('BrowserView', {
-      uri: Device.isSchool ? config.STATIC_SCREENS.TERMS_OF_USE_SCHOOL : config.STATIC_SCREENS.TERMS_OF_USE,
+      uri: Device.isSchool ? config.TERMS_OF_USE_SCHOOL : config.TERMS_OF_USE,
       title: translate("auth.termsAndCondition"),
     })
   }).current

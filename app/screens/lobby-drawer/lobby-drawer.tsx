@@ -155,6 +155,19 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Hand History</Text>
           </TouchableOpacity>
         )}
+        {Device.isFull && (
+          <TouchableOpacity
+            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            onPress={() => navigation.navigate('BrowserView', {
+              uri: config.BAAZI_FAIR_PLAY,
+              title: 'Baazi Fair Play',
+              showHeader: false,
+            })}
+            style={styles.Button}>
+            <Icon name={'fair-play'} size={20} />
+            <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
+          </TouchableOpacity>
+        )}
         {!Device.isRelease && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -170,7 +183,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
-                uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER,
+                uri: config.HOW_TO_PLAY_POKER,
                 title: 'How To Play Poker',
               })
             }
@@ -185,7 +198,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
-                uri: config.STATIC_SCREENS.TERMS_OF_USE_FREE,
+                uri: config.TERMS_OF_USE_FREE,
                 title: 'Terms of Use',
               })
             }
@@ -230,8 +243,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         style={styles.HelpContainer}
         activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         onPress={() => {
+          const { getProfileQueryString } = store.UserStore
+          const queryString = getProfileQueryString()
           navigation.navigate('BrowserView', {
-            uri: Device.isFree ? config.STATIC_SCREENS.SUPPORT_FREE : config.STATIC_SCREENS.HELP_DESK,
+            uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
             showHeader: false,
           })

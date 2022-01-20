@@ -353,7 +353,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const goToTdsPolicy = () => {
-    navigation.navigate('BrowserView', { uri: config.STATIC_SCREENS.TDS_POLICY, title: 'TDS policy' })
+    navigation.navigate('BrowserView', { uri: config.TDS_POLICY, title: 'TDS policy' })
   }
 
   const onCommissionWithdraw = () => {
@@ -362,7 +362,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const goToBalanceMechanics = () => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.BALANCE_MECHANICS,
+      uri: config.BALANCE_MECHANICS,
       title: 'Balance Mechanics',
       showHeader: false,
     })

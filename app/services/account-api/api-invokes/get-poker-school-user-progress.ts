@@ -3,6 +3,8 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
+import { formatHMSToSec } from '@utils'
+import { SchoolQuizVideoFinalStatus } from '@constants'
 
 export class GetPokerSchoolUserProgress implements BaseApiHandler {
   /**
@@ -20,10 +22,24 @@ export class GetPokerSchoolUserProgress implements BaseApiHandler {
 
   transformResponse(response) {
     const responseObj: any = {
-      userProgress: []
+      userProgress: [],
+      courseProgress: {}
     }
     if (response.data?.length) {
-      responseObj.userProgress = response.data
+      for (const obj of response.data) {
+        let videoProgressDuration = 0
+        const { courseId, chapterProgress, ...rest } = obj
+        for (const progressObj of chapterProgress) {
+          const { videoProgress } = progressObj
+          for (const videoProgressObj of videoProgress) {
+            if (videoProgressObj?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+              videoProgressDuration = videoProgressDuration + formatHMSToSec(videoProgressObj.watchedTime)
+            }
+          }
+        }
+        responseObj.userProgress.push({ courseId, videoProgressDuration, chapterProgress, ...rest })
+        responseObj.courseProgress[courseId] = { videoProgressDuration }
+      }
     }
     return responseObj
   }

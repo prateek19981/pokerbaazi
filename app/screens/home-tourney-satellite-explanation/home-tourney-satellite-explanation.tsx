@@ -39,7 +39,7 @@ export const HomeTourneySatelliteExplanation = () => {
 
   const onPress = useRef(() => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.SATELLITE_EXPLANATION,
+      uri: config.SATELLITE_EXPLANATION,
       showHeader: false
     })
   }).current

@@ -8,8 +8,8 @@ import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react
 
 import { APIError, getGeneralApiProblem } from './api-problem'
 import * as ApiConstants from './api-constants'
-import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME } from './api-constants'
-import { TOKEN_ERROR_CODES } from './api-error-code'
+import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME, RETRY_APIS } from './api-constants'
+import { ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 
 const isUnauthorizedResponse = (res) => {
   return res?.error && res.error[0]?.code && TOKEN_ERROR_CODES.includes(res.error[0].code)
@@ -77,6 +77,7 @@ class ApiService {
   static rootStore
 
   private readonly unAuthApiCount: ObjectTypeNumber
+  private readonly retryCounter: ObjectTypeNumber
   private tokenExpirationTime: number
 
   /**
@@ -90,6 +91,7 @@ class ApiService {
     this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
     this.tokenExpirationTime = new Date().getTime()
     this.unAuthApiCount = {}
+    this.retryCounter = {}
     this.configureInterceptors()
   }
 
@@ -167,17 +169,20 @@ class ApiService {
     }
 
     if (statusText === 'OK') {
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
     } else if (data && data.status === 'success') {
       delete data.status
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
     } else if (response.status === 200) {
+      delete this.retryCounter[response?.config?.url]
       response.kind = ApiConstants.API_OK
       return { ...response, data }
-
     } else if (response.status === 401) {
+      delete this.retryCounter[response?.config?.url]
       return this.handleUnauthorizedError(response)
     } else {
       if (data.code === undefined) {
@@ -282,11 +287,30 @@ class ApiService {
     })
   }
 
-  onException = (error, timeout) => {
+  onException = (error, timeout, requestType, apiPath, options, payload?) => {
     timeout && clearTimeout(timeout)
-    if (error.name === 'TypeError') {
-      throw new APIError('Network Error', 2)
+
+    if (RETRY_APIS.includes(apiPath) && (!this.retryCounter[apiPath] || (this.retryCounter[apiPath] < MAX_RETRY))) {
+      this.retryCounter[apiPath] = (this.retryCounter[apiPath] || 0) + 1
+
+      if (requestType === 'GET') {
+        return this.get(apiPath, options)
+      } else if (requestType === 'POST') {
+        return this.post(apiPath, payload, options)
+      } else if (requestType === 'PUT') {
+        return this.put(apiPath, payload, options)
+      } else if (requestType === 'DELETE') {
+        return this.delete(apiPath, payload, options)
+      } else {
+        delete this.retryCounter[apiPath]
+        throw error
+      }
+
+    } else if (error.name === 'TypeError') {
+      delete this.retryCounter[apiPath]
+      throw new APIError('Network Error', ERROR_CODES.CUSTOM_API_TYPE_ERROR)
     } else {
+      delete this.retryCounter[apiPath]
       throw error
     }
   }
@@ -319,7 +343,7 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((error) => this.onException(error, timeout))
+      }).catch((error) => this.onException(error, timeout, 'GET', apiPath, options))
   }
 
   /**
@@ -342,7 +366,7 @@ class ApiService {
       },
     ).then((response) => {
       return response
-    }).catch((error) => this.onException(error, timeout))
+    }).catch((error) => this.onException(error, timeout, 'DELETE', apiPath, options, payload))
   }
 
   /**
@@ -369,7 +393,7 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((error) => this.onException(error, timeout))
+      }).catch((error) => this.onException(error, timeout, 'POST', apiPath, options, payload))
   }
 
   /**
@@ -392,7 +416,7 @@ class ApiService {
       }).then((response) => {
         clearTimeout(timeout)
         return response
-      }).catch((error) => this.onException(error, timeout))
+      }).catch((error) => this.onException(error, timeout, 'PUT', apiPath, options, payload))
   }
 
   /**

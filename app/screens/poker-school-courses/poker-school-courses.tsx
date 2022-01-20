@@ -17,7 +17,7 @@ import { useStores } from '@models'
 
 import { styles } from './poker-school-courses.style'
 import { translate } from '@translate'
-import { images, randomNumberGenerator } from '@utils'
+import { images, randomNumberGenerator, trackEventCleverTap } from '@utils'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolCoursesProps {}
@@ -101,7 +101,6 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
   const listArray = [...new Map(courses.map(item =>
     [item[isType], item])).values()]
-
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -146,6 +145,16 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
               onPress={() => {
                 setIsVisible(false)
                 setAppliedFilter({ ...isSelected })
+                const obj = {}
+                for (const [key, value] of Object.entries(isSelected)) {
+                  if (key === 'language') {
+                    obj[key] = value
+                  }
+                }
+                trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
+                  store.AuthStore.userNickname,
+                  store.AuthStore.userId,
+                  obj)
               }}
             >Done</Text>
           </View>

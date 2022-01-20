@@ -36,7 +36,7 @@ const dropDownData = [
     title: 'How to play poker',
     IconName: 'more-about',
     navigateTo: 'BrowserView',
-    navigationParams: { uri: config.STATIC_SCREENS.HOW_TO_PLAY_POKER }
+    navigationParams: { uri: config.HOW_TO_PLAY_POKER }
   }
 ]
 
