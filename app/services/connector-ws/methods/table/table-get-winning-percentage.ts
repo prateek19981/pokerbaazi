@@ -11,7 +11,7 @@ function processWinPercentage(this: TableConnector, response: any) {
 
   if (source.tiesPercentages && Object.keys(source.tiesPercentages).length) {
     Object.keys(result.winPercentages).forEach(userId => {
-      result.winPercentages[userId] = this.parseFloat(result.winPercentages[userId]) + this.parseFloat(source.tiesPercentages[userId] || 0)
+      result.winPercentages[userId] = this.parseFloat(result.winPercentages[userId]) + (this.parseFloat(source.tiesPercentages[userId] || 0) / Object.keys(source.tiesPercentages).length)
       result.winPercentages[userId] = fixedToDecimal(result.winPercentages[userId], 2, true)
     })
   }

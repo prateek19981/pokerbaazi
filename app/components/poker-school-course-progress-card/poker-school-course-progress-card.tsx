@@ -17,6 +17,7 @@ export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolC
     courseTitle,
     videoCount,
     quizCount,
+    courseProgress
   } = props
 
   const quizCountText = <Text style={styles.LessonNumber}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
@@ -28,11 +29,11 @@ export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolC
       <View style={styles.DetailContainer}>
         <View>
           <Text numberOfLines={2} style={styles.LessonTitle}>{courseTitle}</Text>
-          <Text style={styles.LessonNumber}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCountText} </Text>
+          <Text style={styles.LessonNumber}>{videoCount} {videoCount > 1 ? 'Videos' : 'Video'} {quizCount ? quizCountText : null} </Text>
         </View>
         <View>
-          <ProgressBar progress={12} width={217} style={styles.ContainerProgress} progressStyle={styles.Progress}/>
-          <Text style={styles.UpdateStatusProgress}>2% complete</Text>
+          <ProgressBar progress={courseProgress} width={217} style={styles.ContainerProgress} progressStyle={styles.Progress}/>
+          <Text style={styles.UpdateStatusProgress}>{courseProgress}% complete</Text>
         </View>
       </View>
     </TouchableOpacity>

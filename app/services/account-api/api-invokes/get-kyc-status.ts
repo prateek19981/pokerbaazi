@@ -48,6 +48,8 @@ export class GetKycStatus implements BaseApiHandler {
           ifscCode: docDetails.bank_details.ifsc_code,
           documentStatus: docDetails.bank_details.document_status.toLowerCase(),
           documentComment: docDetails.bank_details.document_comment,
+          bankUpdateComment: docDetails.bank_details.bank_update_comment,
+          bankUpdateStatus: docDetails.bank_details.bank_update_status,
         },
       }
     }

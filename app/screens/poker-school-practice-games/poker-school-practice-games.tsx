@@ -32,7 +32,7 @@ export const PokerSchoolPracticeGames: FunctionComponent<PokerSchoolPracticeGame
     <View style={styles.Container}>
     <ScreenHeader
       avatarImage={avatarImage}
-      title={'Practice Center'}
+      title={'Practice Poker'}
       titleColor={colors.palette.black}
       barStyle={'dark-content'}
       containerStyle={styles.HeaderContainer}
@@ -41,6 +41,5 @@ export const PokerSchoolPracticeGames: FunctionComponent<PokerSchoolPracticeGame
     />
       <HomePracticeGamesTopNavigator {...props}/>
     </View>
-
   )
 }

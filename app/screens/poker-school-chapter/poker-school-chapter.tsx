@@ -42,9 +42,6 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
       await store.PokerSchoolStore.Courses.fetchCourseDetails(screenId, currentCourseId)
       setIsLoading(false)
     })()
-    return () => {
-      store.PokerSchoolStore.Courses.resetChapterDetails()
-    }
   }, [])
 
   const onTextLayout = (e) => {

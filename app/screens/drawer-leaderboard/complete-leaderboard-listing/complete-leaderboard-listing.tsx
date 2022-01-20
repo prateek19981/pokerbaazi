@@ -177,7 +177,7 @@ export const CompleteLeaderboardListing = observer(props => {
       actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
       onPress={() => {
         navigation.navigate('BrowserView', {
-          uri: config.STATIC_SCREENS.CASH_PROMOTIONS_OFFERS,
+          uri: config.CASH_PROMOTIONS_OFFERS,
           title: 'Promotions',
         })
       }}

@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react'
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
 
-import { Device } from '@utils'
+import { Device, formatSecToHMS } from '@utils'
 
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
 import { styles } from './custom-youtube-iframe.styles'
@@ -31,8 +31,8 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     seekToRef.current = false
     intervalRef.interval = setInterval(async () => {
       const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
-      onVideoProgress(elapsedSec)
-    }, 2000)
+      onVideoProgress(formatSecToHMS(Math.floor(elapsedSec)))
+    }, 1000)
   }
 
   const removeVideoProgressListener = () => {
@@ -64,7 +64,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   return <YoutubeIframe
-    webViewStyle={[styles.WebView, { height: Device.screenHeight, flex: 0 }]}
+    webViewStyle={[styles.WebView, styles.WebViewContent]}
     webViewProps={webViewConfig}
     volume={10}
     height={Device.horizontalScale(211)}

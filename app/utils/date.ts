@@ -82,3 +82,26 @@ export const cooldownDaysCalculator = (date = '') => {
   const today = moment()
   return today.diff(moment(date), 'days')
 }
+
+export const formatSecToHMS = (timeInSeconds: number) => {
+  return moment.utc(timeInSeconds * 1000).format('HH:mm:ss')
+}
+
+export const formatHMSToSec = (time) => {
+  return moment.duration(time).asSeconds()
+}
+
+export const formatStringToHHMMSS = (timeStamp) => {
+  const timeString = []
+  const splitTimeStamp = timeStamp.split(/[,.:]+/)
+  for (const timePart of splitTimeStamp) {
+    timeString.push(timePart.toString().padStart(2, '0'))
+  }
+  if (splitTimeStamp.length === 1) {
+    return `${'00:' + '00:' + timeString}`
+  } else if (splitTimeStamp.length === 2) {
+    return `${'00:' + timeString.join(':')}`
+  } else {
+    return timeString.join(':')
+  }
+}

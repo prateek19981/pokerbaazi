@@ -330,6 +330,13 @@ export const styles = StyleSheet.create({
   NoHorizontalPadding: {
     paddingHorizontal: 0,
   } as ViewStyle,
+  BankDetailUpdateComment: {
+    fontSize: 10,
+    textAlign: 'left',
+    lineHeight: 15,
+    color: colors.palette.redD5,
+    fontFamily: fonts.bold,
+  } as TextStyle,
 
   ChangeBankButton: {
     paddingTop: 9,

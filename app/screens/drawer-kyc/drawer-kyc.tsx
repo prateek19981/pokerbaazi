@@ -180,14 +180,16 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
 
   const goToContactUs = () => {
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.SUPPORT,
+      uri: config.SUPPORT,
       title: 'Contact Us',
     })
   }
 
   const goToFaqs = () => {
+    const { getProfileQueryString } = store.UserStore
+    const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', {
-      uri: config.STATIC_SCREENS.FAQ,
+      uri: `${config.FAQ}?${queryString}`,
       title: 'FAQ',
       showHeader: false
     })

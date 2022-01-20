@@ -64,6 +64,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       isTourneyOnBreak: this.parseInt(mainTourneyDetails.isBreak) > 0,
       paidPlayers: this.parseInt(source.tournamentPriceList?.length || 0),
       rank: rankRatio,
+      remainingPlayers: source?.details?.activeTournamentPlayersCount || 0,
       playersEliminated,
       bountyCollected,
       tourneyStatus

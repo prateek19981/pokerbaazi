@@ -21,11 +21,13 @@
     "updateProfileDetailsFailed": "Unable to update details. Please try again or contact support",
     "updateProfileDetailsSuccess": "Your information was saved successfully",
     "updateProfilePicSuccess": "Your profile picture was updated successfully",
+    "updateEmailSuccess": "Your email address updated successfully",
     "getProfileDetailsFailed": "Unable to fetch details. Please try again or contact support",
     "updateProfileNote": "Note: To change your phone number and email address, contact customer support at __SUPPORT_MAIL__ or",
     "customerCareLink": "Note: Click here to chat with a customer care representative",
     "completeKyc":"COMPLETE KYC NOW",
     "changeBankDetails":"CHANGE BANK DETAILS",
+    "unableToFetchGovtDetails": "Oops! Unable to fetch your details at this time. Please try again later",
     "knockOffKyc": "Knock off your KYC now!",
     "enterOtp": "Enter the OTP you received on ",
     "otpTimerMsg": "Didn't receive OTP ? Request for a new one in",
@@ -289,6 +291,7 @@
     "rafCodeCopy": "raf_code_copy",
     "fantasyClick": "fantasy_click",
     "claimPracticeChips": "claim_practice_chips",
+    "depositAttempt": "deposit_attempt",
     "freeGamesClick": "free_games_click",
     "gameTableOpen": "game_table_open",
     "addCashSuccess": "add_cash_success",
@@ -341,7 +344,9 @@
     "cashLeaderboardLicBannerClicked": "CASH_LEADERBOARD_LIC_BANNER_CLICKED",
     "cashLeaderboardCashSmashBannerClicked": "CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED",
     "tournamentLeaderboardBannerClicked": "TOURNAMENT_LEADERBOARD_BANNER_CLICKED",
-    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED"
+    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED",
+    "homeScreenItemClicked": "HOME_SCREEN_ITEM_CLICKED",
+    "recentlyPlayedCashItemClicked": "RECENTLY_PLAYED_CASH_ITEM_CLICKED"
   },
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
@@ -671,10 +676,10 @@
   "inviteAndEarn": {
     "inviteAndEarn": "Invite And Earn",
     "referShareTitle": "Play Poker on PokerBaazi",
-    "referShareMessageWhatsApp": "On PokerBaazi, referring is caring. I am winning big prizes playing real money games with 2 million+ users on India’s biggest poker platform. You can win too! Start your poker journey smoothly in style with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get the app: __LINK__",
-    "referShareMessageMoreOption": "Referring is caring. I am winning big prizes playing real money games with 2 million+ players on PokerBaazi. You can too! Start your poker journey in style with my referral code __REFERRAL_CODE__ and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get it now: __LINK__",
-    "referShareMessageHindiWhatsApp": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। इंतज़ार किसका है? पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
-    "referShareMessageHindiMoreOption": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड : __REFERRAL_CODE__ इंस्टॉल लिंक:  __LINK__",
+    "referShareMessageWhatsApp": "20 LAC+ Indian poker players are playing real poker with real money and winning daily on India’s biggest Poker platform PokerBaazi.com. Now it’s your turn to start your poker journey with PokerBaazi’s *‘₹10 Mein 10 Lakhpati Har Sunday’* tournament from 23 Jan to 20 Feb! Every Sunday, 10 players will win 1 LAC each and by 20 Feb, there will be total 50 Lakhpatis! Download the app with my referral code to get your *FREE ticket* to the tournament and become a lakhpati! *__REFERRAL_CODE__*. Get it now: __LINK__",
+    "referShareMessageMoreOption": "20 LAC+ Indian poker players are playing real poker with real money and winning daily on India’s biggest Poker platform PokerBaazi.com. Now it’s your turn!  Start your poker journey with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25 LAC+. Get it now: __LINK__",
+    "referShareMessageHindiWhatsApp": "20 लाख से ज्यादा भारतीय पोकर प्लेयर्स खेल रहे हैं रियल पोकर और जीत रहे हैं रियल कैश भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर. अब आपकी बारी है ! अपने पोकर का सफ़र शुरू करें पोकरबाज़ी के *'₹10 में 10 लखपति हर संडे’* टूर्नामेंट के साथ! 23 Jan से 20 Feb तक चलने वाले इस टूर्नामेंट में हर संडे 10 प्लेयर्स को मिलेंगे एक एक लाख रूपये. 5 संडे मतलब टोटल 50 लखपति. मेरे रेफरल कोड के साथ एप डाउनलोड करें और अपनी *फ़्री टिकट* से खेलना शुरू करें। *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
+    "referShareMessageHindiMoreOption": "20 लाख से ज्यादा भारतीय पोकर प्लेयर्स खेल रहे हैं रियल पोकर और जीत रहे हैं रियल कैश भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर, अब आपकी बारी है ! पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
     "referLinkTitle": "Play Poker on PokerBaazi",
     "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
     "branchShareReferFeature": "share",
@@ -790,6 +795,11 @@
     "readLess": "Read Less",
     "upcoming": "Upcoming",
     "learning": "My learning"
+  },
+
+  "trackingSchoolEventNames": {
+    "languageChoice": "Language Choice",
+    "courseClicked": "Course clicked"
   },
 
   "mediaPlayer": {

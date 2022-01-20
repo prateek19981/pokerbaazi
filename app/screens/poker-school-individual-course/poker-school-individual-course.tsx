@@ -12,7 +12,7 @@ import {
   PokerSchoolCourseCard,
   GenericErrorLottie,
 } from '@components'
-import { Device, images, randomNumberGenerator } from '@utils'
+import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -52,10 +52,22 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   useEffect(() => {
     (async () => {
       setIsLoading(true)
+      store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.updateCurrentCourseId(courseId)
       await fetchDetails()
       setIsLoading(false)
     })()
+
+    return () => {
+      store.PokerSchoolStore.Courses.resetChapterDetails()
+    }
+  }, [])
+
+  useEffect(() => {
+    trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+      { courseId: courseId, courseName: individualCourseDetail.name })
   }, [])
 
   const onTextLayout = (e) => {

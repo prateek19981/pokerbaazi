@@ -4,15 +4,8 @@ import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomImage,
-  LoadProgress,
-  RNSnapCarousel,
-  ScreenHeader,
-} from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { BetterInput, CardView, CustomImage, LoadProgress, RNSnapCarousel, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
@@ -22,6 +15,7 @@ import Ticket from './assets/ticket.svg'
 
 import { styles } from './cashier-add-cash.styles'
 import { SNACKBAR_STATUS } from '@constants'
+import { translate } from '@translate'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -34,6 +28,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const store = useStores()
   const [isLoading, setLoadingStatus] = useState(false)
   const [name, setName] = useState('')
+  const { userNickname, userId } = store.AuthStore
 
   const {
     appliedDepositCode,
@@ -143,6 +138,11 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     } else {
       const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
       if (isValid) {
+        trackEventCleverTap(
+          translate('trackingEventNames.depositAttempt'),
+          userNickname,
+          userId,
+        )
         navigation.navigate('CashierAddCashMethod')
       }
     }

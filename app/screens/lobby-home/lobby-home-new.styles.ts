@@ -102,6 +102,18 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  RecentlyPlayedScrollableView: {
+    marginTop: 16,
+    flexGrow: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  SectionBannerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   SectionBannersScrollableVerticalView: {
     marginTop: 16,
     paddingLeft: 16,
@@ -183,7 +195,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1,
     borderColor: colors.palette.greyB3,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.palette.transparent,
     justifyContent: 'space-between',
     alignItems: 'center',
     flexDirection: 'row',
@@ -194,6 +206,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 })

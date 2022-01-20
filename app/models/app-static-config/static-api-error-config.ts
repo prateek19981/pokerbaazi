@@ -150,6 +150,8 @@ export const apiErrorMessages = {
     'completeOtherKycStepsToVerifyBank': 'Oh-oh, You need to complete other KYC steps to verify bank',
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
     'invalidEmail': 'Your given email is invalid',
+    'emailIsRequired': 'Please verify your email before proceeding',
+    'yourGivenEmailIsAlreadyExistsInOurRecord': 'Your given email is already exists in our record'
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
@@ -352,11 +354,16 @@ export const apiErrorMessages = {
     'getSchoolFreeLessonsFailed': 'Failed to fetch details. Please try again',
     'getSchoolChapterDetailsFailed': 'Failed to fetch details. Please try again',
     'postUserSchoolProgressFailed': 'Unable to submit your responses. Please try gain or contact support',
+    'postUserSchoolVideoProgressFailed': 'Unable to submit your responses. Please try gain or contact support',
+    'postUserSchoolQuizProgressFailed': 'Unable to submit your responses. Please try gain or contact support',
     'getMyRewardsStoreProductsFailed': 'Unable to fetch details. Please try again or contact support',
     'getMyRewardsHistoryTransactionsFailed': 'Unable to fetch details. Please try again or contact support',
     'getVideoRatingFailed': 'Unable to fetch details. Please try again or contact support',
     'postVideoRatingFailed': 'Failed to update ratings. Please try again',
     'getStatesListFailed': 'Failed to fetch details. Please try again',
     'deleteCardFailed': 'Failed to remove card. Please try again',
+    'postUserLastSeenCoursesVideoBulkDataFailed': 'Unable to submit your responses. Please try gain or contact support',
+    'fetchLastSeenCoursesComponentFailed': 'Unable to fetch details. Please try again or contact support',
+    'postUserSchoolBulkProgressFailed': 'Unable to submit your responses. Please try gain or contact support'
   },
 }

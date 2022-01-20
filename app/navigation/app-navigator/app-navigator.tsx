@@ -126,16 +126,18 @@ import {
   HomeTourneySatelliteExplanation,
   PokerSchoolPracticeGames,
   AppSettings,
+  PokerSchoolLearning,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 import { useTheme } from '@theme'
+import { BlurView } from '@react-native-community/blur'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-// const lightBlurType = Device.isIOS ? "xlight" : "light"
-// const darkBlurType = Device.isIOS ? "extraDark" : "dark"
+const lightBlurType = Device.isIOS ? "xlight" : "light"
+const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -149,7 +151,7 @@ const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
   const store = useStores()
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const getRewardsIcon = () => {
     return (
       <>
@@ -184,14 +186,24 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
-        <View style={{
-          height: 100,
-          backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-          opacity: 0.95,
-        }}/>
+        Device.isIOS
+          ? <BlurView
+              blurAmount={80}
+              blurType={isDark ? darkBlurType : lightBlurType}
+              style={{
+                height: 100,
+              }}
+            />
+          : <View
+              style={{
+                height: 100,
+                backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+                opacity: 0.95,
+              }}
+            />
       ),
     }
-  }, [colors])
+  }, [colors, isDark])
 
   const HomeComponent = useRef(store.AppStaticConfigStore.homeConfig.isNewHomeScreenEnabled ? LobbyHomeNew : LobbyHome).current
 
@@ -238,9 +250,9 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
-       {/* <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} /> */}
+      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-       <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
     </LobbySchoolTabs.Navigator>
   )
 })

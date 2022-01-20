@@ -78,6 +78,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     }), [])
 
   const ratingHandler = async (rating) => {
+    if (Object.values(starRating).filter((value) => value).length === rating) return
     for (let i = 1; i <= 5; i++) {
       userRating[i] = i <= rating
     }

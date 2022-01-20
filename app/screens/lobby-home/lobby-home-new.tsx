@@ -17,11 +17,11 @@ import SectionRedirection from './assets/section-redirection.svg'
 import {
   AudioPlayerComponent,
   CustomImage,
-  CustomImageBackground,
   HeaderAddCashButton,
   IconHeader,
   Nudge,
   ScreenHeader,
+  CustomImageBackground, CustomScrollBar,
 } from '@components'
 import {
   AppHaptics,
@@ -51,6 +51,8 @@ export interface LobbyHomeNewProps {
   toolTip?: boolean
 }
 
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
+
 export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
@@ -67,6 +69,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
 
   const { avatarImage } = store.AuthStore
+  const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -75,13 +78,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const branchUnsubscribe = useRef(null)
 
-  const [isFetchingData, setFetchingData] = useState(true)
-
   useEffect(() => {
     (async () => {
       if (isFocused && store.isLobbyConnected) {
         await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
-        setFetchingData(false)
       }
     })()
   }, [store.isLobbyConnected, isFocused])
@@ -98,7 +98,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const onPress = useRef((item) => {
     trackCustomEvent(
       store.AuthStore,
-      translate(`trackingEventNames.cashStakeSelected`),
+      translate(`trackingEventNames.recentlyPlayedCashItemClicked`),
       {
         ...item
       },
@@ -183,8 +183,17 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
   }
 
-  const navigateTo = (data) => {
+  const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    trackCustomEvent(
+      authDetails,
+      translate(`trackingEventNames.homeScreenItemClicked`),
+      {
+        bannerName: data.name || "",
+        bannerText: data.buttonText || "",
+        bannerType: sectionName
+      }
+    )
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
@@ -236,7 +245,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     if (!section.isHorizontal) {
       marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
       width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / section.itemsPerRow
-      // if (width > section.itemWidth) width = section.itemWidth
+      if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
       height = width * section.itemHeight / section.itemWidth
       marginBottomFinal = section.marginBottom
       marginRightFinal = screenMargin
@@ -244,7 +253,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return (
       <TouchableOpacity
         activeOpacity={1}
-        onPress={() => navigateTo(item)}
+        onPress={() => navigateTo(item, section.key)}
         onPressIn={onPressIn}
         onPressOut={onPressOut}
         style={[
@@ -266,18 +275,49 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }, [])
 
+  const indicators = useRef({}).current
+  const [wholeWidth, setWholeWidth] = useState({})
+  const [visibleWidth, setVisibleWidth] = useState({})
+
   const renderScrollSection = (section) => {
+
+    const { showCustomScrollbar } = section
+    if (showCustomScrollbar && !indicators[section.key]) {
+      indicators[section.key] = new Animated.Value(0)
+    }
+
     if (section.isHorizontal) {
+
       return (
-        <FlatList
-          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-          data={section.items}
-          renderItem={(item) => renderItem(item, section)}
-          contentContainerStyle={styles.SectionBannersScrollableView}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
-        />
+        <View style={styles.SectionBannerContainer}>
+          <AnimatedFlatList
+            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+            data={section.items}
+            renderItem={(item) => renderItem(item, section)}
+            contentContainerStyle={styles.SectionBannersScrollableView}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
+            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
+            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
+            scrollEventThrottle={16}
+            onScroll={showCustomScrollbar && Animated.event(
+              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
+              {
+                useNativeDriver: true
+              }
+            )}
+          />
+          { showCustomScrollbar && (
+            <CustomScrollBar
+              indicator={indicators[section.key]}
+              visibleWidth={visibleWidth[section.key] || 0}
+              wholeWidth={wholeWidth[section.key] || 1}
+              containerWidth={50}
+              indicatorWidth={15}
+            />
+          )}
+        </View>
       )
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
@@ -297,54 +337,91 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }
 
-  const renderRecentlyPlayed = () => {
-    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
+  const renderRecentlyPlayedItem = useCallback(({ item: cashGamesItem }) => {
+    const recentlyPlayedItem = {
+      bigBlind: cashGamesItem.bigBlind,
+      coinType: 1,
+      id: 0,
+      gameId: cashGamesItem.gameType,
+      listType: GAME_LIST_TYPE.CASH_GAME,
+      minBuyIn: 0,
+      playersCount: 0,
+      smallBlind: cashGamesItem.smallBlind
+    }
+    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
+    if (list.length) {
+      const realCashGamesItem = list.find(item => {
+        return (
+          (item.gameId === cashGamesItem.gameType) &&
+          (item.smallBlind === cashGamesItem.smallBlind) &&
+          (item.bigBlind === cashGamesItem.bigBlind)
+        )
+      })
+      if (realCashGamesItem) {
+        recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
+        recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
+      } else {
+        recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+        recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
+      }
+    }
+
+    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
+
     return (
-      <>
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
-          {
-            slicedRecentlyPlayedCashGames.map((cashGamesItem) => {
-              const recentlyPlayedItem = {
-                bigBlind: cashGamesItem.bigBlind,
-                coinType: 1,
-                id: 0,
-                gameId: cashGamesItem.gameType,
-                listType: GAME_LIST_TYPE.CASH_GAME,
-                minBuyIn: 0,
-                playersCount: 0,
-                smallBlind: cashGamesItem.smallBlind
-              }
-              const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-              if (store.isLobbyConnected && !isFetchingData) {
-                const realCashGamesItem = list.find(item => {
-                  return (
-                    (item.gameId === cashGamesItem.gameType) &&
-                    (item.smallBlind === cashGamesItem.smallBlind) &&
-                    (item.bigBlind === cashGamesItem.bigBlind)
-                  )
-                })
-                if (realCashGamesItem) {
-                  recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-                  recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-                } else {
-                  recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-                  recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
-                }
-              }
+      <GameListItem
+        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
+        item={recentlyPlayedItem}
+        isPlaceholder={false}
+        onPress={onPress}
+      />
+    )
+  }, [list])
 
-              recentlyPlayedCache[cacheKey] = recentlyPlayedItem
-
-              return (
-                <GameListItem
-                  key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-                  item={recentlyPlayedItem}
-                  isPlaceholder={false}
-                  onPress={onPress}
-                />
-              )
-            })}
-        </ScrollView>
-      </>
+  const renderRecentlyPlayed = (section) => {
+    const { showCustomScrollbar } = section
+    if (showCustomScrollbar && !indicators[section.key]) {
+      indicators[section.key] = new Animated.Value(0)
+    }
+    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
+    if (!slicedRecentlyPlayedCashGames.length)
+      return null
+    else if (slicedRecentlyPlayedCashGames.length === 1) {
+      return (
+        renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })
+      )
+    }
+    return (
+      <View style={styles.SectionBannerContainer}>
+        <AnimatedFlatList
+          horizontal={true}
+          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          contentContainerStyle={styles.RecentlyPlayedScrollableView}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          // scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
+          onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
+          onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
+          scrollEventThrottle={16}
+          onScroll={showCustomScrollbar && Animated.event(
+            [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
+            {
+              useNativeDriver: true
+            }
+          )}
+          data={slicedRecentlyPlayedCashGames}
+          renderItem={renderRecentlyPlayedItem}
+        />
+        { showCustomScrollbar && (
+          <CustomScrollBar
+            indicator={indicators[section.key]}
+            visibleWidth={visibleWidth[section.key] || 0}
+            wholeWidth={wholeWidth[section.key] || 1}
+            containerWidth={50}
+            indicatorWidth={15}
+          />
+        )}
+      </View>
     )
   }
 
@@ -352,7 +429,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
-          return renderRecentlyPlayed()
+          return renderRecentlyPlayed(section)
         default:
           if (section.itemsKey) {
             section.items = store.AppConfigStore[section.itemsKey]

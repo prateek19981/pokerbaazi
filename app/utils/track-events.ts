@@ -203,10 +203,10 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
 }
 
 // eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-export const trackEventCleverTap = async(eventName, userName, userId) => {
+export const trackEventCleverTap = async(eventName, userName, userId, extraParams?: any) => {
   const deviceParams = await getCommonParams()
   const timeStamp = Date.now()
-  CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams })
+  CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams, ...extraParams })
 }
 
 export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {

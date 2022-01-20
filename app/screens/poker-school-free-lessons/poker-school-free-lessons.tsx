@@ -11,7 +11,7 @@ import {
   SwipeModal,
   CheckBox, GenericErrorLottie,
 } from '@components'
-import { Device, images, randomNumberGenerator } from '@utils'
+import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -149,6 +149,17 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 onPress={() => {
                   setIsVisible(false)
                   setAppliedFilter({ ...isSelected })
+                  const obj = {}
+                  for (const [key, value] of Object.entries(isSelected)) {
+                    if (key === 'language') {
+                      obj[key] = value
+                    }
+                  }
+
+                  trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
+                    store.AuthStore.userNickname,
+                    store.AuthStore.userId,
+                    obj)
                 }}
               >Done</Text>
             </View>

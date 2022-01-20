@@ -1,15 +1,18 @@
 import { flow, types } from 'mobx-state-tree'
 import uniqBy from 'lodash/uniqBy'
-import moment from 'moment'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
 import { SNACKBAR_STATUS } from '@constants'
+import { formatHMSToSec, formatStringToHHMMSS } from '@utils'
 
 const initialState = {
   courses: [],
+  learningCoursesObj: {},
   learningCourses: [],
+  learningCoursesDetails: {},
+  learningCoursesChapterDetails: {},
   freeLessons: [],
   chapterDetails: {},
   chapterTabs: [],
@@ -41,6 +44,7 @@ const initialState = {
   currentItem: {},
   nextItem: {},
   videoStatus: {},
+  postVideoStatus: [],
   isVideoCompleted: false,
   totalRecords: 0,
   ratings: {
@@ -49,7 +53,9 @@ const initialState = {
     videoId: ''
   },
   starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
-  ratingSubmitting: false
+  ratingSubmitting: false,
+  userLastSeenCoursesVideo: {},
+  userLastSeenCoursesVideoData: []
 }
 
 export const PokerSchoolCoursesModel = types
@@ -57,7 +63,10 @@ export const PokerSchoolCoursesModel = types
   .extend(withRootStore)
   .volatile(() => ({
     courses: [],
+    learningCoursesObj: {},
     learningCourses: [],
+    learningCoursesDetails: {},
+    learningCoursesChapterDetails: {},
     freeLessons: [],
     chapterDetails: {},
     chapterTabs: [],
@@ -89,6 +98,7 @@ export const PokerSchoolCoursesModel = types
     currentItem: {},
     nextItem: {},
     videoStatus: {},
+    postVideoStatus: [],
     isVideoCompleted: false,
     totalRecords: 0,
     ratings: {
@@ -97,7 +107,9 @@ export const PokerSchoolCoursesModel = types
       videoId: ''
     },
     starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
-    ratingSubmitting: false
+    ratingSubmitting: false,
+    userLastSeenCoursesVideo: {},
+    userLastSeenCoursesVideoData: []
   }))
   .actions(self => ({
     getCoursesFilters(courses) {
@@ -147,10 +159,6 @@ export const PokerSchoolCoursesModel = types
       self.freeLessonsFilters.push(...tempFilters)
     },
 
-    getSchoolVideosStatus() {
-      self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
-    },
-
     fetchVideoRating: flow(function* (screenId: string, videoId: string) {
       const params = [
         { key: 'videoId', value: videoId },
@@ -169,21 +177,42 @@ export const PokerSchoolCoursesModel = types
     }),
   }))
   .actions(self => ({
+    getSchoolVideosStatus: () => {
+      self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
+    },
+
     getVideoStatus: (videoId) => {
       return !!(self.videoStatus[videoId] && self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED)
+    },
+
+    setUserVideoWatchedDuration(videoId, watchedDuration) {
+      self.videoStatus[videoId] = {
+        status: self.videoStatus[videoId]?.status ? self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED : SchoolQuizVideoFinalStatus.INCOMPLETED,
+        watchedTime: watchedDuration,
+      }
+      self.videoStatus = { ...self.videoStatus }
     },
 
     getVideoProgress: (videoId) => {
       if (self.videoStatus[videoId]) {
         if (self.videoStatus[videoId].status && self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED) return 100
         const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
-        return Math.round(Math.round(self.videoStatus[videoId].userViewed) / moment.duration(`00:${videoObj.duration}`).asSeconds() * 100)
+        return Math.round(formatHMSToSec(self.videoStatus[videoId].watchedTime) / formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) * 100)
       }
       return 0
     },
 
-    getViewedDuration: (videoId) => {
-      return self.videoStatus[videoId]?.userViewed ? self.videoStatus[videoId]?.userViewed : 0
+    getUserWatchedDuration: (videoId) => {
+      const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
+      if (self.videoStatus[videoId]?.watchedTime) {
+        if (formatHMSToSec(self.videoStatus[videoId].watchedTime) < formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) - 20) {
+          return formatHMSToSec(self.videoStatus[videoId]?.watchedTime)
+        } else if (self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+          return formatHMSToSec(self.videoStatus[videoId]?.watchedTime) - 20
+        }
+      }
+      return 0
+      // return self.videoStatus[videoId]?.watchedTime ? self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? formatHMSToSec(self.videoStatus[videoId]?.watchedTime) - 20 : formatHMSToSec(self.videoStatus[videoId]?.watchedTime) : 0
     },
 
     fetchCoursesList: flow(function* () {
@@ -197,14 +226,41 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-    fetchLearningList: flow(function* () {
+    fetchSchoolLearningList: flow(function* () {
       try {
-        const { msg } = yield Api.getSchoolCourses()
-        self.learningCourses = msg.courses
+        const { msg } = yield Api.getSchoolLearningDetails()
+        self.learningCoursesObj = msg.courseDetails
+        self.learningCoursesDetails = msg.courseDetails
+        self.learningCoursesChapterDetails = msg.courseChapterDetails
+        self.learningCourses = Object.values(msg.courseDetails)
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolLearningFailed', sentryLogText: 'getSchoolCourses' })
       }
     }),
+
+    getCourseProgress: (courseId) => {
+      if (!self.rootStore.PokerSchoolStore.courseProgress[courseId]) return 0
+      const courseObj = self.learningCourses.find((course) => course.courseId === courseId)
+      let completedCourseDuration = 0
+      self.learningCoursesChapterDetails[courseId].forEach(chapterObj => {
+        if (self.videoStatus[chapterObj.id] && chapterObj.type === SchoolItemType.VIDEO) {
+          if (self.videoStatus[chapterObj.id].status === SchoolQuizVideoFinalStatus.COMPLETED) {
+            completedCourseDuration = completedCourseDuration + formatHMSToSec(formatStringToHHMMSS(chapterObj.duration))
+          }
+        }
+      })
+      const courseProgress = Math.round(completedCourseDuration / courseObj.totalVideoDuration * 100)
+      return courseProgress > 100 ? 100 : courseProgress
+    },
+
+    getVideoToBePlayed: (courseId) => {
+      return self.userLastSeenCoursesVideo[courseId]?.videoId ? self.userLastSeenCoursesVideo[courseId].videoId
+        : self.learningCoursesChapterDetails[courseId].find((chapterObj) => chapterObj.type === SchoolItemType.VIDEO).id
+    },
+
+    updateLearningCourseDetails: () => {
+      self.learningCoursesDetails = self.learningCoursesObj
+    },
 
     updateCurrentCourseId: (courseId:string) => {
       self.currentCourseId = courseId
@@ -219,6 +275,7 @@ export const PokerSchoolCoursesModel = types
         self.courseChapterDetails = msg.courseChapterDetails
         self.courseDetails = msg.courseDetails
         self.activeList = msg.courseChapterDetails
+        self.quizType = 'chapter'
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
       }
@@ -254,6 +311,7 @@ export const PokerSchoolCoursesModel = types
       try {
         self.videos = []
         self.quizzes = []
+        self.chapterTabs = []
         const { msg } = yield Api.getSchoolChapterDetails(params)
         self.chapterDetails = msg.chapterDetails
         self.videos = msg.videos
@@ -264,11 +322,6 @@ export const PokerSchoolCoursesModel = types
         self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
-
-    updateActiveList(list, quizType = 'none') {
-      self.activeList = list
-      self.quizType = quizType
-    },
 
     getWatchedVideos: flow(function* () {
       const watchedVideoData = {}
@@ -308,33 +361,39 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
-    setUserVideoViewedDuration(videoId, viewedDuration) {
-      self.videoStatus[videoId] = {
-        ...self.videoStatus[videoId],
-        userViewed: viewedDuration
-      }
-      self.videoStatus = { ...self.videoStatus }
+    postUserVideoTimeElapsedData: () => {
+      self.postVideoStatus = []
+      Object.keys(self.videoStatus).forEach((videoId: string) => {
+        self.postVideoStatus.push({
+          componentId: videoId,
+          componentType: SchoolItemType.VIDEO,
+          progressData: {
+            status: self.videoStatus[videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
+            watchedTime: self.videoStatus[videoId].watchedTime
+          }
+        })
+      })
     },
 
     postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
       try {
         self.isVideoCompleted = true
         yield Api.postUserSchoolProgress(payload)
-        self.videoStatus[payload.componentId] = {
-          status: SchoolQuizVideoFinalStatus.COMPLETED
+        self.videoStatus[payload.bulkData[0].componentId] = {
+          status: SchoolQuizVideoFinalStatus.COMPLETED,
+          watchedTime: self.videoStatus[payload.bulkData[0].componentId].watchedTime,
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
       } catch (error) {
         self.isVideoCompleted = false
-        self.rootStore.showApiError({ error, defaultError: 'postUserSchoolProgressFailed', sentryLogText: 'postUserSchoolProgress' })
+        self.rootStore.showApiError({ error, defaultError: 'postUserSchoolVideoProgressFailed', sentryLogText: 'postUserSchoolVideoProgress' })
       }
     }),
 
-    clearVideosData() {
-      Object.keys(initialState).forEach(key => {
-        self[key] = initialState[key]
-      })
+    updateActiveList(list, quizType = 'none') {
+      self.activeList = list
+      self.quizType = quizType
     },
 
     getNextItemFromActiveList(currentItemId) {
@@ -371,6 +430,36 @@ export const PokerSchoolCoursesModel = types
       }
     }),
 
+    setUserLastSeenCoursesVideo: (courseId, videoId) => {
+      self.userLastSeenCoursesVideo[courseId] = {
+        videoId: videoId
+      }
+    },
+
+    getSchoolLastSeenCoursesVideo() {
+      self.userLastSeenCoursesVideo = { ...self.userLastSeenCoursesVideo, ...self.rootStore.PokerSchoolStore.appLastSeenCoursesComponent }
+    },
+
+    postUserLastSeenCoursesVideo: () => {
+      self.userLastSeenCoursesVideoData = []
+      Object.keys(self.userLastSeenCoursesVideo).forEach((courseId: string) => {
+        self.userLastSeenCoursesVideoData.push({
+          componentId: self.userLastSeenCoursesVideo[courseId].videoId,
+          componentType: SchoolItemType.VIDEO,
+          progressData: {
+            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
+            watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].watchedTime
+          }
+        })
+      })
+    },
+
+    clearVideosData() {
+      Object.keys(initialState).forEach(key => {
+        self[key] = initialState[key]
+      })
+    },
+
     resetRating: () => {
       self.ratings = {
         individualRating: 0,
@@ -382,7 +471,6 @@ export const PokerSchoolCoursesModel = types
 
     resetCurrentItem: () => {
       self.currentItem = {}
-      self.courseDetails = {}
     },
 
     resetFreeLessons: () => {
@@ -396,9 +484,18 @@ export const PokerSchoolCoursesModel = types
       self.chapterTabs = []
       self.courseChapterDetails = []
       self.courseDetails = {}
+      self["individualCourseDetail"] = initialState["individualCourseDetail"]
     },
 
     resetCourseFilters: () => {
       self.resetFilters = !self.resetFilters
+    },
+
+    resetLearningList: () => {
+      self.learningCoursesDetails = {}
+    },
+
+    resetCurrentCourseId: () => {
+      self.currentCourseId = ''
     }
   }))

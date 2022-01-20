@@ -63,7 +63,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
 
   const goToContactUs = () => {
     props.navigation.navigate('BrowserView', {
-      uri: Device.isFull ? config.STATIC_SCREENS.SUPPORT : config.STATIC_SCREENS.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
       title: 'Contact Us',
     })
   }
