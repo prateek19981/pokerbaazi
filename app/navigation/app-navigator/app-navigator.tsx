@@ -130,12 +130,13 @@ import {
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
+import { BlurView } from '@react-native-community/blur'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-// const lightBlurType = Device.isIOS ? "xlight" : "light"
-// const darkBlurType = Device.isIOS ? "extraDark" : "dark"
+const lightBlurType = Device.isIOS ? "xlight" : "light"
+const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -184,13 +185,22 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
-        <View
-          style={{
-            height: 100,
-            backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-            opacity: 0.95,
-          }}
-        />
+        Device.isIOS
+          ? <BlurView
+              style={{
+                height: 100,
+              }}
+              blurRadius={10}
+              blurAmount={80}
+              blurType={isDark ? darkBlurType : lightBlurType}
+          />
+          : <View
+              style={{
+                height: 100,
+                backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+                opacity: 0.95,
+              }}
+          />
       ),
     }
   }, [colors, isDark])
