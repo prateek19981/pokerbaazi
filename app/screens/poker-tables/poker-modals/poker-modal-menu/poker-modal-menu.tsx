@@ -554,19 +554,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>
-            <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
-            {/*<HeaderAddCashButton*/}
-            {/*  showBalance*/}
-            {/*  addChipsButtonStyle={styles.AddCashButton}*/}
-            {/*  amountTextStyle={styles.AmountText}*/}
-            {/*  addCashTextStyle={styles.AddCashText}*/}
-            {/*  addIconWrapper={styles.AddIconWrapper}*/}
-            {/*  addIconSize={14}*/}
-            {/*  onPressAddCash={() => {*/}
-            {/*    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }*/}
-            {/*    navigation.navigate('CashierAddCash', params)*/}
-            {/*  }}*/}
-            {/*/>*/}
+            <HeaderAddCashButton
+              showBalance
+              addChipsButtonStyle={styles.AddCashButton}
+              amountTextStyle={styles.AmountText}
+              addCashTextStyle={styles.AddCashText}
+              addIconWrapper={styles.AddIconWrapper}
+              addIconSize={14}
+              onPressAddCash={() => {
+                const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+                navigation.navigate('CashierAddCash', params)
+              }}
+            />
           </View>
         </CustomTouchableOpacity>
       }
@@ -616,7 +615,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }
 
   const show = useRef((currGameState) => {
-    // store.CashierStore.getCashierData('poker-modal-menu', false, false)
+    store.CashierStore.getCashierData('poker-modal-menu', false, false)
     setGameState(currGameState)
     if (gameMenuModalRef?.current) {
       gameMenuModalRef.current.show()
