@@ -3,7 +3,15 @@ import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 're
 import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
-import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, IconAvatar, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageRef,
+  CustomTouchableOpacity,
+  Divider,
+  HeaderAddCashButton,
+  IconAvatar,
+  SwipeModal,
+} from '@components'
 import { Device, AppHaptics, images, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -546,7 +554,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>
-            <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
+            <HeaderAddCashButton
+              showBalance
+              addChipsButtonStyle={styles.AddCashButton}
+              amountTextStyle={styles.AmountText}
+              addCashTextStyle={styles.AddCashText}
+              addIconWrapper={styles.AddIconWrapper}
+              addIconSize={14}
+              onPressAddCash={() => {
+                const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+                navigation.navigate('CashierAddCash', params)
+              }}
+            />
           </View>
         </CustomTouchableOpacity>
       }
@@ -596,6 +615,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }
 
   const show = useRef((currGameState) => {
+    store.CashierStore.getCashierData('poker-modal-menu', false, false)
     setGameState(currGameState)
     if (gameMenuModalRef?.current) {
       gameMenuModalRef.current.show()

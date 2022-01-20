@@ -25,6 +25,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  AddCashText: {
+    color: colors.inverseBlackWhiteColor,
+    marginRight: 2,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   AddCashButton: {
     borderRadius: 20,
     backgroundColor: colors.palette.transparent,
