@@ -14,10 +14,9 @@ const ITEM_HEIGHT = 40
 export const BlindList: Component<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
   const currentLevels = currentLevel.split('/')
-  // let currentStakeIndex = 0
-  // currentStakeIndex = stakeDetails.findIndex((item) =>
-  //   (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
-  // )
+  const currentStakeIndex = stakeDetails.findIndex((item) =>
+    (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
+  )
 
   const ListHeader = () => {
     return (
@@ -55,7 +54,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
 
   return (
     <FlatList
-      // initialScrollIndex={currentStakeIndex || 0}
+      initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
       data={stakeDetails}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}
