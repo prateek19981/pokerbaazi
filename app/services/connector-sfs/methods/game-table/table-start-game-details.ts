@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
-
+import cloneDeep from 'lodash/cloneDeep'
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
 
@@ -9,10 +9,10 @@ function getUserStateInfo(this: RoomHandler, params: any) {
     const user = userList.find((_user) => _user.username === this.sfs.mySelf._name)
 
     if (user) {
-      if (user.caption === 'Sitout') {
+      if (user.state === 'Sitout') {
         result.isSitOut = true
       }
-      if (user.caption === 'Fold') {
+      if (user.state === 'Fold') {
         result.isFolded = true
       }
     }
@@ -25,9 +25,9 @@ function getGameStateInfo(this: RoomHandler, params: any) {
 
   const currentUser = this.userList.filter((user) => user.username === this.sfs.mySelf._name)
   const userSeatId = currentUser[0] ? currentUser[0].seatId : -1
-  const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
+  const userSeated = !!currentUser[0] && !(currentUser[0]?.state === 'Reserved')
   const userInGame =
-    !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+    !!currentUser[0] && !(currentUser[0]?.state === 'Reserved' || currentUser[0]?.state === 'Sitout')
 
   return {
     handStrength: null,
@@ -39,6 +39,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameBigBlind: this.parseInt(this.roomProperties.bigBlind),
     gameSmallBlind: this.parseInt(this.roomProperties.smallBlind),
     anteAmount: this.parseInt(this.roomProperties.ante),
+    // In case of zoom
+    isAutoSitout: false,
     // gameName: this.parseString(source.tournamentName),
     gameHandId: this.parseInt(this.gameHandId),
     isExtraTimeEnabled: this.parseBool(this.roomProperties.isExtraTimeEnabled),
@@ -84,12 +86,13 @@ async function processGameStartDetails(this: RoomHandler, params) {
     gameState.isSitOut = isSitOut
     gameState.flopState = flopState
     // gameState.gameTotalPotAmount = gameTotalPotAmount
-    gameState.userSeats = this.userList
+    gameState.userSeats = cloneDeep(this.userList)
     gameState.sitOutNextHand = sitOutNextHand
     gameState.gameLevel = gameLevel
     gameState.handStrength = handStrength
     gameState.timestamp = null
     gameState.isChatBlocked = false
+    gameState.isAutoSitout = isAutoSitout
 
     dealerState.dealSeatId = dealSeatId
     dealerState.timestamp = params.timestamp

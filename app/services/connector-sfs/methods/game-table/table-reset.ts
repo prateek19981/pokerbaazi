@@ -13,9 +13,30 @@ async function processResetData(this:RoomHandler, params) {
 
   // Data event
   this.fireDataEvent('table-reset', result)
-  // Resetting user list
-  // this.setUserList([])
+  // Removing folded users for zoom
+  if (this.foldedUsers.length > 0) {
+    console.log(this.foldedUsers, 'reset folded users')
+    const foldedUsers = {
+      seatIds: this.foldedUsers.map((users) => users.seatId),
+      userWasSeated: false,
+      timestamp: Date.now(),
+    }
+    const gameState:any = {}
+    this.foldedUsers.forEach(user => {
+      gameState.seatId = this.parseInt(user.seatId)
+      gameState.timestamp = params.timestamp
 
+      this.fireDataEvent('table-free-seat', gameState)
+    })
+
+    this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
+    const remainingUsers = this.userList.filter(
+      ({ username: id1 }) => !this.foldedUsers.some(({ username: id2 }) => id2 === id1),
+    )
+    this.setUserList(remainingUsers)
+    this.setFoldedUsers([])
+  }
+  this.setPlayersChanged(false)
   // Animation events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   this.fireAnimationEvent('table-player-tab-timer-hide', hideState)

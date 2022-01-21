@@ -129,14 +129,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     // console.log(`Event-${event}`, params)
 
     if (event === 'table-init') {
+      // Setting player rotation accordingly to the current position of user in 'table-seat-info' for zoom
+      if (gameState.state?.isZoomGame && params.isTableShifted) {
+        return
+      }
 
       // Set player seat rotation.
       const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
       points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
-
-      if (gameState.state?.isZoomGame && params.isTableShifted) {
-        return
-      }
 
       // Formatting users balances
       const seats = params.userSeats.map(user => {
@@ -467,6 +467,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-shift-seats') {
       points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
+    }
+
+    else if (event === 'table-zoom-shift-seats') {
+      blocks.player.current && blocks.player.current.hide(time, params.previousUserSeatId)
+      points.shiftSeats(params.userSeatId, 0, true, true)
+      blocks.player.current && blocks.player.current.show(time, params.currentUserData, gameState.state.userNotes)
     }
 
     else if (event === 'table-player-hand-strength-show') {

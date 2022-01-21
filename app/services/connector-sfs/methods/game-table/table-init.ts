@@ -389,7 +389,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameRitAllowed: this.parseBool(this.roomProperties.isRit),
     gameStraddleAllowed: this.parseBool(this.roomProperties.isStraddle),
     gameAntiBankingTime: this.parseInt(this.roomProperties.antiBankingTime),
-    // isAutoSitout: this.parseBool(source.autoBurstSitOut),
+    // In case if zoom
+    isAutoSitout: this.parseBool(false),
     // gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
     // gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
     // gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),

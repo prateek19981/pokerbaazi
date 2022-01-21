@@ -128,11 +128,15 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
 interface UserList {
   cards: any
-  betAmout: null | number
-  caption: string
   seatId: number
   stake: number
-  username: string
+  username: string,
+  state: string,
+  userId: number,
+  avatarId: number,
+  level: string,
+  device: string,
+  location: string
 }
 
 export class RoomHandler extends SfSBaseConnector {
@@ -145,6 +149,8 @@ export class RoomHandler extends SfSBaseConnector {
   protected _responseTimers: any = {}
   protected playersChanged = false
   protected isTableShifted = false
+  protected bustOutShown = false
+  protected foldedUsers: Array<UserList> = []
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -234,6 +240,10 @@ export class RoomHandler extends SfSBaseConnector {
     this.userList = userList
   }
 
+  setFoldedUsers(userList) {
+    this.foldedUsers = userList
+  }
+
   setRoomData(sfs, roomData) {
     this.sfs = sfs
     this.room = roomData
@@ -260,7 +270,14 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
+  setBustOutShown(shown: boolean) {
+    if (this.bustOutShown !== shown) {
+      this.bustOutShown = shown
+    }
+  }
+
   handleExtensionResponse(evtParams: any) {
+    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf.name)
     this.setGameHandId(evtParams)
 
     try {
@@ -601,6 +618,9 @@ export class SfsConnector extends SfSBaseConnector {
       }
     } else {
       console.log(`Disconnected from ${this.address}`)
+      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+        SfsConnector.setSessionId(null)
+      }
       this.removeAllListeners()
       this._removeAllListeners()
     }
@@ -674,14 +694,13 @@ export class SfsConnector extends SfSBaseConnector {
     // We get already joined rooms data in main lobby server
     Object.keys(this.autoOpenTableData).forEach((serverAddress) => {
       if (this.autoOpenTableData[serverAddress].length > 0) {
-        const address = serverAddress.split(';')[0]
         this.autoOpenTableData[serverAddress].forEach((tableName) => {
           if (tableName.includes('Lobby_ZOOM_')) {
             // Do Nothing
           } else {
             openTableList.push({
               roomId: tableName,
-              serverAddress: address,
+              serverAddress: serverAddress,
               newGameEngine: true,
               gameId: 1,
               id: tableName.replaceAll(' ', '-'),

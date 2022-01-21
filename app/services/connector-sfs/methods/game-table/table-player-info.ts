@@ -2,7 +2,7 @@ import { RoomHandler } from '../../connector'
 import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
-
+import cloneDeep from 'lodash/cloneDeep'
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
   else if (rank === 'two') return '2'
@@ -83,7 +83,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   result.userCards = userCards?.length ? getFormattedCards.call(this, userCards) : []
 
   result.userSeatId = userSeatId // to be derived from userList in sfs
-  result.userSeats = this.userList // to be derived from userList in sfs
+  result.userSeats = cloneDeep(this.userList) // to be derived from userList in sfs
   result.timestamp = response.timestamp
 
   return result

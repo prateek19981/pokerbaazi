@@ -114,7 +114,7 @@ const pokerTableModelHooks = (self) => ({
   zoomLobbyConnectedListener: () => {
     if (isAlive(self)) {
       // Reconnecting table once zoom lobby is connected
-      !self.connector.sfs.isConnected() && self.connect()
+      !self.connector.sfs.isConnected && self.connect()
     }
   },
 
@@ -185,28 +185,26 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-          const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-          self.eventQueueManager.emit('model', 'table-zoom-buy-in-open', {
-            smallBlind: self.room.roomProperties.smallBlind,
-            bigBlind: self.room.roomProperties.bigBlind,
-            tableId: self.id,
-            minBuyIn: self.room.roomProperties.minBuyIn,
-            maxBuyIn: self.room.roomProperties.maxBuyIn,
-            zoomLobbyName: zoomLobbyProperties.lobbyName,
-          })
-          const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-          self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-          self.connector.joinedRoom[self.roomId] = undefined
-          unset(self.connector.joinedRoom, self.roomId)
-          self.roomId = `Zoom-buy-in-${tableIndex}`
+          // const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+          // self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
+          // self.connector.joinedRoom[self.roomId] = undefined
+          // unset(self.connector.joinedRoom, self.roomId)
+          // self.roomId = `Zoom-buy-in-${tableIndex}`
+          if (self.rootStore.PokerTables.openTables.length === 1) {
+            self.eventQueueManager.emit('model', 'table-zoom-exit', {
+              timestamp: null,
+            })
+          }
+          self.autoExitTable()
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
           })
         } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
+          const currentUserName = self.room.sfs.mySelf._name
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-            seatIds: self.room.userList.map((users) => users.seatId),
-            userWasSeated: true,
+            seatIds: self.room.userList.filter(users => users.username !== currentUserName).map((users) => users.seatId),
+            userWasSeated: false,
             timestamp: Date.now(),
           })
         } else {
@@ -216,9 +214,11 @@ const pokerTableModelHooks = (self) => ({
             })
           }
           self.autoExitTable()
+          self.room.setUserList([])
         }
         self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-        self.room.setUserList([])
+        // self.room.setUserList([])
+        self.room.setFoldedUsers([])
         self.room.setPlayersChanged(false)
       }
     }
@@ -456,6 +456,19 @@ const pokerTableEventActions = (self) => ({
     }
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
+
+  openZoomTableBuyIn() {
+    const gameState: any = { }
+    gameState.gameTableMessagesDetails = {
+      id: 299,
+      message: 'You need to add more chips to the table in order to continue.',
+      timestamp: null
+    }
+    gameState.gameHandId = self.room.gameHandId
+
+    // Show no balance message
+    self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+  }
 })
 
 const pokerTableViews = (self) => ({

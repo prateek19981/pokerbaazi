@@ -2,14 +2,10 @@ import * as SFS2X from 'sfs2x-api'
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-function getCurrentUser(this: RoomHandler, response: any) {
-  return this.userList.find((_user) => _user.username === this.sfs.mySelf._name)
-}
 function processTopUpLoad(this: RoomHandler, response) {
   const result: any = {}
-  const currentUser = getCurrentUser.call(this)
 
-  result.userStake = this.parseFloat(currentUser.stake)
+  result.userStake = this.parseFloat(response.balance)
   result.isTopUpAllowed = this.parseBool(response.topupLoad)
   result.topUpAvailabilityMessage = result.isTopUpAllowed ? '' : this.parseString(response.message)
   result.gameMinBuyIn = this.parseFloat(this.roomProperties.minBuyIn)

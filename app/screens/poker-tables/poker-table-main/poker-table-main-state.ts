@@ -240,6 +240,10 @@ export function useGameState (roomId?: number | string) {
     else if (event === 'table-update-user-notes') {
       updatePlayerUserNotes(params)
     }
+    // Updating in case of zoom games
+    else if (event === 'table-update-auto-sitout-status') {
+      gameState[roomId].isAutoSitout = params.isAutoSitout
+    }
 
   }
 

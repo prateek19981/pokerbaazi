@@ -20,9 +20,33 @@ function getUserCards(this: RoomHandler, username) {
   return cards
 }
 
+function getUserData(this: RoomHandler, username) {
+  const userInRoom = this?.sfs?.userManager?.getUserByName(username)
+  const result = { avatarId: null, userId: null, level: null, device: null, location: null }
+  if (userInRoom) {
+    const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
+      ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
+      : null
+    const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
+      ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
+      : null
+    if (userThemeSettings) {
+      result.avatarId = userThemeSettings.avatarImage
+      result.userId = userThemeSettings.userId
+    }
+    if (sfsUserSpecificData) {
+      result.level = sfsUserSpecificData.level
+      result.device = sfsUserSpecificData.device
+      result.location = sfsUserSpecificData.location
+    }
+  }
+
+  return result
+}
+
 // TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
-  const result = { seats: [], timestamp: 0, userSeatId: null }
+  const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null, currentUserData: null }
   let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
@@ -31,14 +55,15 @@ async function processSeatInfo(this: RoomHandler, params) {
   if (!currentUser) {
     const currentUserLeft = this.userList.find((users) => users.username === this.sfs.mySelf._name)
     if (currentUserLeft) {
-      // If current user is leaving remove other players also in case of zoom
+      // If current user is leaving remove other players in case of zoom
+      const otherUsers = this.userList.filter((users) => users.username !== this.sfs.mySelf._name)
       const gameState: any = {}
       const handStrength: any = {}
       const hideState: any = {}
       const userSeatedState: any = {}
       const freeSeat = { seatIds: null, gameHandId: null, userWasSeated: false, timestamp: 0, seatId: null }
 
-      freeSeat.seatIds = this.userList.map((users) => this.parseInt(users.seatId))
+      freeSeat.seatIds = otherUsers.map((users) => this.parseInt(users.seatId))
       freeSeat.timestamp = params.timestamp
 
       // gameState.seatId = this.parseInt(user.seatId)
@@ -48,7 +73,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
       hideState.timestamp = null
 
-      this.userList.forEach((user) => {
+      otherUsers.forEach((user) => {
         gameState.seatId = this.parseInt(user.seatId)
         freeSeat.seatId = this.parseInt(user.seatId)
 
@@ -77,7 +102,7 @@ async function processSeatInfo(this: RoomHandler, params) {
         this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
       })
 
-      freeSeat.seatId = currentUserLeft.seatId
+      // freeSeat.seatId = currentUserLeft.seatId
 
       this.fireAnimationEvent('table-zoom-players-hide', freeSeat)
 
@@ -91,8 +116,10 @@ async function processSeatInfo(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
       this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
+
+      this.setUserList([{ ...currentUserLeft }])
     }
-    this.setUserList([])
+    this.setFoldedUsers([])
     return
   }
 
@@ -101,65 +128,22 @@ async function processSeatInfo(this: RoomHandler, params) {
       ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
     )
 
-    leftUsers.forEach((user) => {
-      const gameState: any = {}
-      const handStrength: any = {}
-      const hideState: any = {}
-      const userSeatedState: any = {}
-      const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
+    leftUsers
+      .filter((user) => user.state !== 'fold')
+      .forEach((user) => {
+        user.state = 'fold'
+        this.foldedUsers.push(user)
+        const foldDetails = { seatId: null, timestamp: 0 }
 
-      freeSeat.seatId = this.parseInt(user.seatId)
-      freeSeat.timestamp = params.timestamp
+        foldDetails.seatId = user.seatId
+        foldDetails.timestamp = params.timestamp
 
-      gameState.seatId = this.parseInt(user.seatId)
-      gameState.timestamp = params.timestamp
-
-      handStrength.timestamp = params.timestamp
-
-      hideState.timestamp = null
-
-      if (user.username === this.sfs.mySelf._name) {
-        gameState.userInGame = false
-        gameState.userSeated = false
-        gameState.isSitOut = false
-        gameState.isFolded = false
-        gameState.userSeatId = null
-        // gameState.gamePostBlind = false
-        // gameState.showPostBlindCheckbox = false
-
-        freeSeat.userWasSeated = true
-        freeSeat.gameHandId = this.parseInt(this.gameHandId)
-
-        userSeatedState.userSeated = false
-        userSeatedState.timestamp = null
-
-        this.fireAnimationEvent('table-user-seated', userSeatedState)
-      }
-
-      // Data event
-      this.fireDataEvent('table-free-seat', gameState)
-
-      // Animation events
-      this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
-      this.fireAnimationEvent('table-player-hide', freeSeat)
-      this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
-
-      if (freeSeat.userWasSeated) {
-        this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
-        this.fireAnimationEvent('table-post-blinds-hide', hideState)
-        this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-        this.fireAnimationEvent('table-player-action-hide', hideState)
-        this.fireAnimationEvent('table-rejoin-hide', hideState)
-        this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
-        this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-        this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-        this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
-      }
-    })
+        this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
+      })
   }
 
-  // TODO - confirm with backend if a param can be send to check if user seats are changed
   // When seats are changed after game.all_data event
+  let previousUserSeatId = null
   if (this.userList.length > 0) {
     for (let i = 0; i < this.userList.length; i++) {
       const user = params.seatResponseDataList.find((user) => user.userName === this.userList[i].username)
@@ -168,29 +152,18 @@ async function processSeatInfo(this: RoomHandler, params) {
         break
       }
     }
+
+    if (areSeatsChanged && this.userList.length === 1) {
+      const currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
+      if (currentUser) {
+        previousUserSeatId = currentUser.seatId
+      }
+    }
   }
 
   params.seatResponseDataList.forEach((user) => {
     const state = getUserCaption.call(this, user)
-    const userInRoom = this?.sfs?.userManager?.getUserByName(user.userName)
-    const userData = { avatarId: null, userId: null, level: null, device: null, location: null }
-    if (userInRoom) {
-      const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
-        ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
-        : null
-      const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
-        ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
-        : null
-      if (userThemeSettings) {
-        userData.avatarId = userThemeSettings.avatarImage
-        userData.userId = userThemeSettings.userId
-      }
-      if (sfsUserSpecificData) {
-        userData.level = sfsUserSpecificData.level
-        userData.device = sfsUserSpecificData.device
-        userData.location = sfsUserSpecificData.location
-      }
-    }
+    const userData = getUserData.call(this, user.userName)
     result.seats.push({
       seatId: user.seatId - 1,
       userId: this.parseInt(userData.userId),
@@ -205,35 +178,62 @@ async function processSeatInfo(this: RoomHandler, params) {
     })
   })
 
-  let moreUsersJoined = false
-
-  if (!this.playersChanged && this.userList.length === 1 && result.seats.length > 1) {
-    moreUsersJoined = true
-  }
+  result.seats = [...result.seats, ...this.foldedUsers]
 
   result.timestamp = params.timestamp
 
   this.setUserList(result.seats)
 
-  if (areSeatsChanged) {
-    const currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
-    result.userSeatId = currentUser?.seatId || -1
+  const _currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
+  result.userSeatId = _currentUser?.seatId ?? -1
+
+  if (areSeatsChanged && this.playersChanged) {
+    // If seats are changed clear previous player block and place them on latest seats
     this.fireAnimationEvent('table-player-init-clear', result)
-    if (currentUser?.seatId) {
-      this.fireAnimationEvent('table-shift-seats', result)
-    }
   } else {
-    if (this.playersChanged) {
+    if (this.userList.length === 1 && areSeatsChanged) {
+      // Shift user seat if it was changed
+      if (previousUserSeatId !== null) {
+        result.currentUserData = _currentUser
+        result.timestamp = null
+        result.previousUserSeatId = previousUserSeatId
+        this.fireAnimationEvent('table-zoom-shift-seats', result)
+      }
+    } else if (this.playersChanged) {
+      // after scale out animation use table-player-init
       this.fireAnimationEvent('table-player-init', result)
-    } else {
-      if (moreUsersJoined) {
-        result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
+    } else if (this.userList.length > 1) {
+      if (previousUserSeatId !== null) {
+        result.currentUserData = _currentUser
+        result.timestamp = null
+        result.previousUserSeatId = previousUserSeatId
+        this.fireAnimationEvent('table-zoom-shift-seats', result)
       }
+      result.timestamp = params.timestamp
+      result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
       this.fireAnimationEvent('table-zoom-players-show', result)
-      if (this.userList.length > 1) {
-        this.setPlayersChanged(true)
-      }
+      this.setPlayersChanged(true)
     }
+  }
+
+  if (currentUser && currentUser.caption === 'Sitout' && !this.bustOutShown) {
+    const reJoin = { isAutoSitout: false }
+    if (this.parseFloat(currentUser.userChips) === 0) {
+      reJoin.isAutoSitout = true
+      this.fireDataEvent('table-update-auto-sitout-status', reJoin)
+      const gameState: any = {}
+      gameState.gameTableMessagesDetails = {
+        id: 299,
+        message: 'You need to add more chips to the table in order to continue.',
+        timestamp: null,
+      }
+      gameState.gameHandId = this.parseInt(this.gameHandId)
+
+      // Show no balance message
+      this.fireAnimationEvent('table-common-message-show', gameState)
+      this.setBustOutShown(true)
+    }
+    this.fireAnimationEvent('table-rejoin-show', reJoin)
   }
 }
 

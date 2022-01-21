@@ -44,7 +44,7 @@ export const PokerSetTables = observer(
         openTableList.current.push(...data.openTableList)
         if (
           receivedOpenTable.current.newGameEngine &&
-          receivedOpenTable.current.currentGameEngine &&
+          (receivedOpenTable.current.currentGameEngine || store.isNewServerFull) &&
           openTableList.current.length > 0
         ) {
           RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })

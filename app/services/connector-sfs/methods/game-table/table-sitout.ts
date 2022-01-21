@@ -2,7 +2,7 @@ import * as SFS2X from 'sfs2x-api'
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function sitOutRequest(this:RoomHandler, doSitOut, sitOutType) {
+async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
   try {
     const data = new SFS2X.SFSObject()
     const params = JSON.stringify({
@@ -16,14 +16,19 @@ async function sitOutRequest(this:RoomHandler, doSitOut, sitOutType) {
   }
 }
 
-async function processSitOut(this:RoomHandler, params) {
-
+async function processSitOut(this: RoomHandler, params) {
+  const reJoin = { timestamp: null }
+  if (!params.sitOutMap.sitOutAll) {
+    this.fireAnimationEvent('table-rejoin-hide', reJoin)
+  }
 }
 
 export default {
   requestMethod: sitOutRequest,
-  responseHandlers: [{
-    triggerAction: SITOUT_REQUEST,
-    processMethod: processSitOut
-  }]
+  responseHandlers: [
+    {
+      triggerAction: SITOUT_REQUEST,
+      processMethod: processSitOut,
+    },
+  ],
 }
