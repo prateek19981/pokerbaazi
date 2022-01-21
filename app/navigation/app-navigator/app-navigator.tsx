@@ -131,13 +131,12 @@ import {
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 import { useTheme } from '@theme'
-import { BlurView } from '@react-native-community/blur'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-const lightBlurType = Device.isIOS ? "xlight" : "light"
-const darkBlurType = Device.isIOS ? "extraDark" : "dark"
+// const lightBlurType = Device.isIOS ? "xlight" : "light"
+// const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -186,21 +185,13 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
-        Device.isIOS
-          ? <BlurView
-              blurAmount={80}
-              blurType={isDark ? darkBlurType : lightBlurType}
-              style={{
-                height: 100,
-              }}
-            />
-          : <View
-              style={{
-                height: 100,
-                backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-                opacity: 0.95,
-              }}
-            />
+        <View
+          style={{
+            height: 100,
+            backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+            opacity: 0.95,
+          }}
+        />
       ),
     }
   }, [colors, isDark])

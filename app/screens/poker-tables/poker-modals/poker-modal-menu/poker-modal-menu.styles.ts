@@ -129,9 +129,49 @@ export const styles = StyleSheet.create({
 
   CashierText: {
     marginLeft: 17,
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,
+
+  AddCashButton: {
+    borderRadius: 40,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    backgroundColor: colors.palette.transparent,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginRight: 5,
+    paddingHorizontal: 5,
+    width: 100,
+    height: 36
+  } as ViewStyle,
+
+  AmountText: {
+    marginLeft: 6,
+    color: colors.palette.white,
+    alignItems: 'center',
+    textAlign: 'center',
+    fontSize: 16,
+  } as TextStyle,
+
+  AddCashText: {
+    marginLeft: 4,
+    color: colors.palette.white,
+    marginRight: 2,
+    fontSize: 13,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  AddIconWrapper: {
+    height: 20,
+    width: 20,
+    borderRadius: 10,
+    backgroundColor:
+    colors.palette.green22,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 
 })

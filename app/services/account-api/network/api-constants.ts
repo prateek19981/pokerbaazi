@@ -144,8 +144,8 @@ export const API_PATH = {
 
 // Axios config
 export const API_DEFAULT_TIME_OUT = 5000
-export const API_TIMEOUT = 5000
-export const AUTH_API_TIMEOUT = 5000
+export const API_TIMEOUT = 10000
+export const AUTH_API_TIMEOUT = 15000
 export const KYC_INIT_API_TIMEOUT = 30000
 
 export const API_CONFIG = {
@@ -163,5 +163,5 @@ export const MAX_RETRY = 2
 export const REFRESH_TOKEN_TIME = 59 * 1000
 
 export const RETRY_APIS = [
-  API_PATH.GET_LOGIN_TOKEN,
+  // API_PATH.GET_LOGIN_TOKEN,
 ]
