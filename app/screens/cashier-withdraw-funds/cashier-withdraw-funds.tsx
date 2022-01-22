@@ -259,7 +259,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    if (withdrawalAmount && withdrawalAmount > perTransactionAmountLimit) {
+    if (withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimit) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
@@ -281,7 +281,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsed + withdrawalAmount > dailyTransactionAmountLimit) {
+    if (withdrawalAmount && dailyTransactionAmountLimitUsed + Number(withdrawalAmount) > dailyTransactionAmountLimit) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,

@@ -143,7 +143,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       })
       return
     }
-    if (withdrawalAmount && withdrawalAmount > perTransactionAmountLimitCommission) {
+    if (isWithdraw && withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimitCommission) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
@@ -168,7 +168,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsedCommission + withdrawalAmount > dailyTransactionAmountLimitCommission) {
+    if (isWithdraw && withdrawalAmount && dailyTransactionAmountLimitUsedCommission + Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
       showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
