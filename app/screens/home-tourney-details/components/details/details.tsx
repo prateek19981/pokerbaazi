@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, LinearGradientProgress, Nudge, Tooltip } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMiliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMilliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -84,9 +84,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const upArrowRef = useRef(null)
   const isToolTipOpen = useRef(false)
   const isTourneyFinished = [5].includes(status)
-  let timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
+  let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   if (isTourneyFinished) {
-    timeDifference = getDateDiffInMiliseconds(getMillis(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
+    timeDifference = getDateDiffInMilliseconds(getMillis(tourneyEndTime, DATE_FORMAT.MMM_DD_YYYY_HHmm), Date.now())
   }
   const [remainsDays, remainsHours, remainsMinutes] = (tourneyStartTime || tourneyEndTime)
     ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))

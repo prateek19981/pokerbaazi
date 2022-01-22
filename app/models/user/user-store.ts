@@ -9,6 +9,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { getQueryString } from '@utils'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -125,9 +126,9 @@ export const UserModel = types
     },
   }))
   .actions(self => ({
-    getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
+    getCashierRelatedData: flow(function* () {
       try {
-        const result = yield Api.getCashierData(infoPrams)
+        const result = yield Api.getCashierData(['personal_info'])
         const { personalInformation, password, kyc } = result?.msg || {}
         const { activeMethod = '', kycRemainingStep = 4 } = kyc
         if (personalInformation) {
@@ -248,12 +249,12 @@ export const UserModel = types
           error: 'accountApi.updateEmailSuccess',
         })
       } catch (error) {
-        if ([422006, 422124, 422123].includes(error.code)) {
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
           callback && callback()
         }
-        if (error.code !== 422006) {
+        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
           self.rootStore.showApiError({
             error,
             defaultError: 'emailVerificationFailed',

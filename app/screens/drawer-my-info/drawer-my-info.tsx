@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
 import { InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
@@ -123,7 +123,7 @@ export interface ComponentOtpProps {
 
 }
 
-export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
+export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => {
   const {
     enabled,
     onOTPSubmit,
@@ -429,8 +429,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started' ?
-                        <Text style={styles.BankDetailUpdateComment}>Note: {translate('accountApi.unableToFetchGovtDetails') != null
+                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started'
+                        ? <Text style={styles.BankDetailUpdateComment}>Note: {translate('accountApi.unableToFetchGovtDetails') != null
                           ? translate('accountApi.unableToFetchGovtDetails') : kycInfo.BANK.bankUpdateComment}</Text>
                         : null}
                       {kycInfo.BANK.bankUpdateStatus !== 'pending' ? <Button

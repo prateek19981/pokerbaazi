@@ -42,13 +42,6 @@ import { ChangePassword } from 'app/services/firebase-oauth/types/legacy-user/ch
 import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-otp'
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { API_OK } from '../../services/account-api/network/api-constants'
-import {
-  INVALID_CREDENTIALS,
-  INVALID_TOKEN,
-  OTP_VALIDATION,
-  PASSWORD_VALIDATION,
-  SDK_API_UNKNOWN_SERVER_ERROR,
-} from '../../services/firebase-oauth/oauth-errors/err-codes'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
@@ -524,8 +517,6 @@ const authUserDataActions = (self) => ({
 
 })
 
-export const SDK_API_VERSION_NOT_SUPPORTED = 1001
-
 const authUtil = (self) => ({
   makeFirebaseSession: flow(function* (customToken: string) {
     Sentry.addBreadcrumb(`Trying to create firebase session`)
@@ -551,7 +542,7 @@ const authUtil = (self) => ({
     const code = 'code' in apiError ? apiError?.code : apiError?.errCode
     self.rootStore.showApiError({
       error: {
-        code: typeof code !== 'undefined' ? code : SDK_API_UNKNOWN_SERVER_ERROR,
+        code: typeof code !== 'undefined' ? code : ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
         message: apiError?.errMessage || '',
       },
       defaultError,
@@ -629,7 +620,7 @@ const authSignupInCreds = (self) => ({
               if (!data) {
                 self.rootStore.showApiError({
                   error: {
-                    code: SDK_API_UNKNOWN_SERVER_ERROR,
+                    code: ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
                   },
                   defaultError: 'signInCredsUserInfo',
                   sentryLogText: 'signInCredsUserInfo',
@@ -647,7 +638,7 @@ const authSignupInCreds = (self) => ({
               // we are returning with MFA Flow
               return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: data })
           }
-          case SDK_API_VERSION_NOT_SUPPORTED:
+          case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
           case 422089:
           case 124: {
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: err.errCode })
@@ -691,8 +682,8 @@ const authSignUpInOTP = (self) => ({
       } else {
         const apiError = response.error
         switch (apiError?.errCode) {
-          case 422123: // Otp verification exceeded
-          case 422124: // Otp expired
+          case ERROR_CODES.OTP_LIMIT_EXCEED: // Otp verification exceeded
+          case ERROR_CODES.OTP_EXPIRED: // Otp expired
           case 101: // Invalid OTP entered
           {
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
@@ -728,7 +719,7 @@ const authSignUpInOTP = (self) => ({
         } else {
           const error = apiStatus.error
           switch (error?.errCode) {
-            case SDK_API_VERSION_NOT_SUPPORTED:
+            case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
             case 124: {
               const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: error.errCode })
               self.rootStore.ToasterStore.showSnackbar({
@@ -807,9 +798,8 @@ const authSignUpInOTP = (self) => ({
             }
             return apiError
           }
-          case 422126:
-          case 422125: {
-            // DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE
+          case ERROR_CODES.ALREADY_GOT_REFER_BENEFITS:
+          case ERROR_CODES.REFER_FROM_SAME_DEVICE: {
             const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
@@ -925,7 +915,7 @@ const userPassword = (self) => ({
         return true
       } else {
         switch (result.msg?.errCode) {
-          case INVALID_CREDENTIALS: {
+          case ERROR_CODES.INVALID_CREDENTIALS: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'Invalid current password',
@@ -967,21 +957,21 @@ const userPassword = (self) => ({
           message: result.msg?.errMessage,
         })}`)
         switch (result.msg?.errCode) {
-          case 422123: {
+          case ERROR_CODES.OTP_LIMIT_EXCEED: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpVerificationExceeded',
             })
             return result.msg.errCode
           }
-          case 422124: {
+          case ERROR_CODES.OTP_EXPIRED: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpExpired',
             })
             return result.msg.errCode
           }
-          case INVALID_CREDENTIALS: {
+          case ERROR_CODES.INVALID_CREDENTIALS: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'Invalid current password',
@@ -1031,35 +1021,35 @@ const userPassword = (self) => ({
             })
             return result.msg.errCode
           }
-          case OTP_VALIDATION: {
+          case ERROR_CODES.OTP_INCORRECT: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.forgotPasswordWrongOtp',
             })
             return result.msg.errCode
           }
-          case 422123: {
+          case ERROR_CODES.OTP_LIMIT_EXCEED: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpVerificationExceeded',
             })
             return result.msg.errCode
           }
-          case 422124: {
+          case ERROR_CODES.OTP_EXPIRED: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpExpired',
             })
             return result.msg.errCode
           }
-          case INVALID_TOKEN: {
+          case ERROR_CODES.INVALID_TOKEN: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'authApi.authTokenExpired',
             })
             return result.msg.errCode
           }
-          case PASSWORD_VALIDATION: {
+          case ERROR_CODES.INVALID_PASSWORD: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.invalidNewPassword',

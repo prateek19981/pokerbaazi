@@ -1,15 +1,15 @@
-import React, { FunctionComponent as Component, memo } from 'react'
+import React, { FunctionComponent, memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomImage, LinearGradientProgress, Tooltip } from '@components'
 import { Device, convertNumberToCommasKLC, images, getSplitDateTime } from '@utils'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
 
-const SngListItemComponent: Component<SngListItemProps> = (props) => {
+const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
   const {
     winAmount,

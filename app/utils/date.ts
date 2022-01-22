@@ -11,16 +11,34 @@ const formats = {
 }
 
 export const DATE_FORMAT = {
+  // Jan 24, 2022 08:47
   'MMM_DD_YYYY_HHmm': 'MMM DD, YYYY HH:mm',
+  // 2022-01-24 08:47:24
   'YYYY_MM_DD_HH_mm_ss': 'YYYY-MM-DD HH:mm:ss',
+  // 24/01/2022
   'DD_MM_YYYY': 'DD/MM/YYYY',
+  // 24th January, 08:47
   'Do_MMMM_HH_mm': 'Do MMMM, HH:mm',
+  // Monday January 24th 2022
   'dddd_MMMM_Do_YYYY': 'dddd MMMM Do YYYY',
+  // 24 Jan, 2022
   'DD_MMM_YYYY': 'DD MMM, YYYY',
+  // 08:47:24
   'HH_mm_ss': 'HH:mm:ss',
+  // 8:47 AM
   'h_mm_A': 'h:mm A',
+  // 08:47 AM, 24 Jan'22
   'hh_mm_A_DD_MMM_YY': 'hh:mm A, DD MMM\'YY',
-  'DD_MMMM_YYYY_h_mm_A': 'DD MMMM YYYY, h:mm A'
+  // 24 January 2022, 8:47 AM
+  'DD_MMMM_YYYY_h_mm_A': 'DD MMMM YYYY, h:mm A',
+  // 24th Jan, 2022 08:47:24
+  'Do_MMM_YYYY_HH_mm_ss': 'Do MMM, YYYY HH:mm:ss',
+  // Jan 24, 2022 08:47AM
+  'MMM_D_YYYY_HH_MM_AMPM': 'MMM D, yyyy hh:mmA',
+  // 24th January
+  'Do_MMMM': 'Do MMMM',
+  // 20220124 08:47:24
+  'YYYYMMDD_hh_mm_ss': 'YYYYMMDD hh:mm:ss'
 }
 
 const getInFormat = (value, format) => {
@@ -29,9 +47,9 @@ const getInFormat = (value, format) => {
   return [v, value - v * formats[format]]
 }
 
-export const getDateDiffInMiliseconds = (firstDate, secondDate) => new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
+export const getDateDiffInMilliseconds = (firstDate, secondDate) => new Date(secondDate).valueOf() - new Date(firstDate).valueOf()
 
-export const getTimeInHMS = (time, format) => moment(time, format).format('HH:mm:ss')
+export const getTimeInHMS = (time, format) => moment(time, format).format(DATE_FORMAT.HH_mm_ss)
 
 export const getMillis = (date: string, format: string) => moment(date, format).valueOf()
 
@@ -50,7 +68,7 @@ export const getSplitDateTime = (timeInMilis) => {
 }
 
 export const getDurationFromNow = (date) => {
-  const dateValue = moment(date, 'YYYYMMDD hh:mm:ss')
+  const dateValue = moment(date, DATE_FORMAT.YYYYMMDD_hh_mm_ss)
   const duration = moment.duration(dateValue.diff(moment.now()))
   const durationInDays = dateValue.diff(moment.now(), 'days') > 0 ? `${dateValue.diff(moment.now(), 'days')}d ` : ''
   const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
@@ -84,7 +102,7 @@ export const cooldownDaysCalculator = (date = '') => {
 }
 
 export const formatSecToHMS = (timeInSeconds: number) => {
-  return moment.utc(timeInSeconds * 1000).format('HH:mm:ss')
+  return moment.utc(timeInSeconds * 1000).format(DATE_FORMAT.HH_mm_ss)
 }
 
 export const formatHMSToSec = (time) => {

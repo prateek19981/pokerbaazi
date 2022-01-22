@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useRef } from 'react'
+import React, { FunctionComponent, useRef } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { colors } from '@theme'
@@ -6,7 +6,7 @@ import { colors } from '@theme'
 import { TabsProps } from './tab.props'
 import { styles } from './tab.style'
 
-export const CustomisedTabBar: Component<TabsProps> = ({ state, tabs, onTabPress }) => {
+export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, onTabPress }) => {
   const tabRefs = useRef<Array<View>>([]).current
   const activeTabIndicatorRef = useRef<Array<View>>([]).current
   const activeTabIndex = useRef(0)

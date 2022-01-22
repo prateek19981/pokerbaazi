@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import debounce from 'lodash/debounce'
@@ -25,20 +25,17 @@ const screenId = 'Cashier.Commission'
 
 export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer((props) => {
   const store = useStores()
-  const isTransferring = useRef(null)
   const navigation = useNavigation()
+
+  const isTransferring = useRef(null)
+
   const [isLoading, setLoading] = useState(true)
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
+
   const { fetchData = true } = props?.route?.params || {}
 
-  const {
-    kycRemainingSteps,
-    personalInformation,
-  } = store.UserStore
-  const { CashierStore } = store
-  const {
-    getCashierData,
-  } = store.CashierStore
+  const { kycRemainingSteps, personalInformation } = store.UserStore
+  const { commission } = store.CashierStore
 
   const {
     postWithdrawAmount,
@@ -72,7 +69,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   useEffect(useCallback(() => {
     (async () => {
-      await store.WithDrawStore.getWithdrawLimits(screenId)
+      await store.WithDrawStore.getWithdrawLimits()
     })()
   }, []))
 
@@ -80,7 +77,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     (async () => {
       if (fetchData) {
         setLoading(true)
-        await store.UserStore.getCashierRelatedData(screenId)
+        await store.UserStore.getCashierRelatedData()
         await store.CashierStore.getCashierData(screenId, true)
       }
       setLoading(false)
@@ -88,7 +85,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }, []))
 
   const updateCashierData = () => {
-    getCashierData(screenId)
+    store.CashierStore.getCashierData(screenId)
   }
 
   const openTransferConfirmDialog = () => {
@@ -120,6 +117,77 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     await postWithdrawAmount(screenId, true, isTransferring.current)
   }, 500)
 
+  const renderPopUpForTransactionLimitExceed = () => {
+    return (
+      <View style={styles.PopUpContent}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          disabled={false}
+          style={styles.PendingStatusContainer}
+        >
+          <View style={styles.PendingTextStatusContainer}>
+            <Text style={styles.LeftTextStatus}>Pending</Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.DetailsView}>
+          <View style={styles.ArrowView}>
+            <View style={styles.TopOuterCircle}>
+              <View style={styles.TopInnerCircle} />
+            </View>
+            <View style={styles.DashLine} />
+            <View style={styles.BottomOuterCircle}>
+              <View style={styles.BottomInnerCircle} />
+            </View>
+          </View>
+          <View style={styles.PopUpRightContent}>
+            <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
+            <Text style={styles.PopUpText2}>Withdrawals more
+              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
+              instant</Text>
+            <View style={styles.PopUpProcessingView}>
+              <Text style={styles.ProcessingByText}>Processing By</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    )
+  }
+
+  const renderPopUpForDailyLimitExhaust = () => {
+    return (
+      <View style={styles.PopUpContent}>
+        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          disabled={false}
+          style={styles.PendingStatusContainer}
+        >
+          <View style={styles.PendingTextStatusContainer}>
+            <Text style={styles.LeftTextStatus}>Pending</Text>
+          </View>
+        </TouchableOpacity>
+        <View style={styles.DetailsView}>
+          <View style={styles.ArrowView}>
+            <View style={styles.TopOuterCircle}>
+              <View style={styles.TopInnerCircle} />
+            </View>
+            <View style={styles.DashLine} />
+            <View style={styles.BottomOuterCircle}>
+              <View style={styles.BottomInnerCircle} />
+            </View>
+          </View>
+          <View style={styles.PopUpRightContent}>
+            <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
+            <Text style={styles.PopUpText2}>You can withdraw up
+              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
+              every day</Text>
+            <View style={styles.PopUpProcessingView}>
+              <Text style={styles.ProcessingByText}>Processing By</Text>
+              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+    )
+  }
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
@@ -164,7 +232,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             style: { button: styles.LimitProceedKYCButton },
           },
         ],
-        renderableView: renderPopUpForTransactionLimitExceed,
+        renderCustomView: renderPopUpForTransactionLimitExceed,
       })
       return
     }
@@ -189,82 +257,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             style: { button: styles.LimitProceedKYCButton },
           },
         ],
-        renderableView: renderPopUpForDailyLimitExhaust,
+        renderCustomView: renderPopUpForDailyLimitExhaust,
       })
       return
     }
     isTransferring.current = !isWithdraw
     withdrawAmount()
-  }
-  const renderPopUpForDailyLimitExhaust = () => {
-    return (
-      <View style={styles.PopUpContent}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          disabled={false}
-          style={styles.PendingStatusContainer}
-        >
-          <View style={styles.PendingTextStatusContainer}>
-            <Text style={styles.LeftTextStatus}>Pending</Text>
-          </View>
-        </TouchableOpacity>
-        <View style={styles.DetailsView}>
-          <View style={styles.ArrowView}>
-            <View style={styles.TopOuterCircle}>
-              <View style={styles.TopInnerCircle} />
-            </View>
-            <View style={styles.DashLine} />
-            <View style={styles.BottomOuterCircle}>
-              <View style={styles.BottomInnerCircle} />
-            </View>
-          </View>
-          <View style={styles.PopUpRightContent}>
-            <Text style={styles.PopUpText1}>Daily Limit Exhausted</Text>
-            <Text style={styles.PopUpText2}>You can withdraw up
-              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
-              every day</Text>
-            <View style={styles.PopUpProcessingView}>
-              <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-    )
-  }
-  const renderPopUpForTransactionLimitExceed = () => {
-    return (
-      <View style={styles.PopUpContent}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          disabled={false}
-          style={styles.PendingStatusContainer}
-        >
-          <View style={styles.PendingTextStatusContainer}>
-            <Text style={styles.LeftTextStatus}>Pending</Text>
-          </View>
-        </TouchableOpacity>
-        <View style={styles.DetailsView}>
-          <View style={styles.ArrowView}>
-            <View style={styles.TopOuterCircle}>
-              <View style={styles.TopInnerCircle} />
-            </View>
-            <View style={styles.DashLine} />
-            <View style={styles.BottomOuterCircle}>
-              <View style={styles.BottomInnerCircle} />
-            </View>
-          </View>
-          <View style={styles.PopUpRightContent}>
-            <Text style={styles.PopUpText1}>Transaction Limit Exceeded</Text>
-            <Text style={styles.PopUpText2}>Withdrawals more
-              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
-              instant</Text>
-            <View style={styles.PopUpProcessingView}>
-              <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
-            </View>
-          </View>
-        </View>
-      </View>
-    )
   }
   const onOTPSubmit = (otp) => {
     otp && withdrawMoney(screenId, otp, true, isTransferring.current)
@@ -334,17 +332,17 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>
               <Text style={styles.CommissionBalanceLabel}>Commission Balance</Text>
-              <Text style={styles.CommissionBalanceText}>₹{convertNumberToCommasKLC(CashierStore.commission, false, true)}</Text>
+              <Text style={styles.CommissionBalanceText}>₹{convertNumberToCommasKLC(commission, false, true)}</Text>
             </View>
             <CardView style={styles.CommissionInputCard}>
               <BetterInput
                 placeholder={'Amount'}
                 descriptiveText={'You can either withdraw all with 5% tds or transfer to poker wallet'}
-                maxLength={Math.max(String(CashierStore.commission).length, 6)}
+                maxLength={Math.max(String(commission).length, 6)}
                 returnKeyType={'done'}
                 keyboardType={'number-pad'}
                 style={styles.CommissionInput}
-                placeholderStyle={styles.CommsionInputPlaceholder}
+                placeholderStyle={styles.CommissionInputPlaceholder}
                 containerStyle={styles.CommissionInputContainer}
                 value={withdrawalAmount.replace(/\s/g, '')}
                 placeholderY={22}

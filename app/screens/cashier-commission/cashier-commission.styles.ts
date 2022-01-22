@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 10
   } as TextStyle,
 
-  CommsionInputPlaceholder: {
+  CommissionInputPlaceholder: {
     fontSize: 22,
     fontFamily: fonts.regular,
     position: 'absolute',

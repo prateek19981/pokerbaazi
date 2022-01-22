@@ -111,7 +111,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
     loaderSetter(true)
 
-    await store.UserStore.getCashierRelatedData(screenId)
+    await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(screenId, true)
     store.CashierStore.getPendingBonus(false)
 

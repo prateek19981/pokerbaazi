@@ -8,6 +8,7 @@ import { Api } from '../../services/account-api/network/api'
 import { WalletTransactionTabs } from './constant'
 import { TransactionDataType } from '../wallet-transaction-old/wallet-transaction-data-store'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const TransactionData = types.model('TransactionData', {
   amount: types.number,
@@ -21,10 +22,8 @@ export const TransactionData = types.model('TransactionData', {
 })
 
 export const WalletTransactionModel = types
-  .model('WalletTransaction', {
-    selectedIndex: types.number,
-    transactions: types.optional(types.array(TransactionData), []),
-  }).extend(withRootStore)
+  .model('WalletTransaction')
+  .extend(withRootStore)
   .volatile(() => ({
     isWalletTransactionLoading: true,
     isRevertWalletTransactionLoading: false,
@@ -165,7 +164,7 @@ export const WalletTransactionModel = types
     })
 
     // revert transaction account-api-invokes call
-    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number, callback: FunctionType) {
+    const revertTransaction = flow(function* (screenId: string, transactionId: string, transactionType: string, otp: number) {
       toggleRevertStatus(true)
       const payload = {
         'txn_id': transactionId,
@@ -177,7 +176,7 @@ export const WalletTransactionModel = types
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
         yield Api.revertWalletTransaction(payload)
-        callback && callback()
+        self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         const tab = transactionType === 'commission' ? WalletTransactionTabs.commission : WalletTransactionTabs.withdrawal
         yield fetchTransactions(screenId, tab)
         self.isRevertWalletTransactionLoading = false
@@ -190,10 +189,10 @@ export const WalletTransactionModel = types
       } catch (error) {
         toggleRevertStatus(false)
         self.isRevertWalletTransactionLoading = false
-        if ([422006, 422124, 422123].includes(error.code)) {
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         }
-        if (error.code !== 422006) {
+        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
           self.rootStore.showApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
         }
       }

@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component } from 'react'
+import React, { FunctionComponent } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
@@ -11,13 +11,9 @@ export interface GameTableBlindListProps {
 
 const ITEM_HEIGHT = 40
 
-export const BlindList: Component<GameTableBlindListProps> = (props) => {
+export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
   const currentLevels = currentLevel.split('/')
-  // let currentStakeIndex = 0
-  // currentStakeIndex = stakeDetails.findIndex((item) =>
-  //   (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
-  // )
 
   const ListHeader = () => {
     return (

@@ -2,6 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const TwoFactorVerificationModel = types
   .model('TwoFactorVerification')
@@ -19,7 +20,7 @@ export const TwoFactorVerificationModel = types
     }
 
   })).actions((self) => ({
-    getTwoStepVerificationStatus: flow(function* (screenId: string) {
+    getTwoStepVerificationStatus: flow(function* () {
       try {
         const data = yield Api.getTwoStepVerificationStatus()
         self.twoStepStatus = data.status
@@ -43,7 +44,7 @@ export const TwoFactorVerificationModel = types
           error: 'accountApi.updateTwoStepVerificationStatusSuccess',
         })
       } catch (error) {
-        if ([422006, 422124, 422123].includes(error.code)) {
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.setOtpError(true)
         } else {
           callback && callback()

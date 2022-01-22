@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react
 import { observer } from 'mobx-react-lite'
 
 import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime, images } from '@utils'
+import { DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
@@ -58,15 +58,15 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }, [isLoading])
 
   const renderItem = useCallback(({ item }) => {
-    const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
+    const timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
     const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     const finalDate =
       remainsDays > 0
         ? (`${remainsDays} days ago`)
         : (remainsHours > 0
-          ? (`${remainsHours} hours ago`)
-          : (`${remainsMinutes} mins ago`)
-        )
+            ? (`${remainsHours} hours ago`)
+            : (`${remainsMinutes} mins ago`)
+          )
     return (
       <CardView style={styles.NotificationContainer}>
         <View style={styles.TopContainer}>
@@ -188,7 +188,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               removeClippedSubviews={true}
             />
           </View>
-        )}
+          )}
     </View>
   )
 })

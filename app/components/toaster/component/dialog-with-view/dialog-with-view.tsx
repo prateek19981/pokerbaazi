@@ -1,14 +1,15 @@
-import * as React from 'react'
-import { View, Text, TouchableOpacity, FlatList } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { View, Text, TouchableOpacity } from 'react-native'
+
+import { useStores } from '@models'
+import { AppHaptics } from '@utils'
+
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
-import { styles } from './dialog-with-view.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
-import { useEffect, useState } from 'react'
-import { fonts } from '@theme'
-import { useStores } from '@models'
-import { AppHaptics } from '@utils'
+
+import { styles } from './dialog-with-view.style'
 
 interface DialogWithViewMessageItem {
   label: string,
@@ -25,7 +26,7 @@ interface DialogWithViewProps {
   buttons?: any
   remove: any
   style?: any
-  renderableView: any
+  renderCustomView: any
 }
 
 const DEFAULT_BUTTON = [{ actionText: 'OKAY', action: () => {} }]
@@ -40,13 +41,10 @@ const getInfoIcon = (status) => {
 }
 
 export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (props) => {
-  const { header, message, status, note, remove, style, renderableView } = props
+  const { header, status, note, remove, renderCustomView } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
   const [isVisible, setVisible] = useState(true)
-  // const isTextMessage = typeof message === 'string'
-  // const isObjectTypeMessage = typeof message === 'object'
-  // const description = isTextMessage && message.split('\n')
 
   useEffect(() => {
     (async () => {
@@ -69,28 +67,6 @@ export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (pro
     removeDialogFromStore()
   }
 
-  const styledText = (text) => {
-    const textArr = text.split('**')
-    const updatedText = []
-    for (let i = 0; i < textArr.length; i++) {
-      if (i % 2 !== 0) {
-        updatedText.push(<Text key={i} style={[{ fontFamily: fonts.medium }, style]}>{textArr[i]}</Text>)
-      } else {
-        updatedText.push(<Text key={i}>{textArr[i]}</Text>)
-      }
-    }
-    return updatedText
-  }
-
-  const listItem = ({ item, index }) => {
-    return (
-      <View key={`${item?.label}-${index}`} style={styles.ListItemWrapper}>
-        <Text style={[styles.ListItemLabelText, item?.labelStyle]}>{item?.label}</Text>
-        <Text style={[styles.ListItemDescriptionText, item?.descriptionStyle]}>{item?.description}</Text>
-      </View>
-    )
-  }
-
   return (
     <SwipeModal
       isVisible={isVisible}
@@ -108,9 +84,7 @@ export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (pro
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
             <Text style={styles.TitleText}>{header}</Text>
-            {renderableView && (
-              renderableView()
-            )}
+            {renderCustomView && renderCustomView()}
             {!!note && <Text style={styles.NoteText}>{note}</Text>}
             <View style={styles.ButtonWrapper}>
               {buttons.map(({ actionText, action, style }, index) => {

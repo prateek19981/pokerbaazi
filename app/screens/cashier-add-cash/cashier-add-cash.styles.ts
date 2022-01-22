@@ -279,6 +279,17 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     marginHorizontal: 15,
     marginBottom: 16,
+    marginTop: 0,
+  } as ViewStyle,
+
+  LimitsCardViewWithTopMargin: {
+    paddingHorizontal: 10,
+    paddingVertical: 20,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+    marginBottom: 16,
+    marginTop: 16,
   } as ViewStyle,
 
   InternalCardView: {

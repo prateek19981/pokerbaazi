@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component } from 'react'
+import React, { FunctionComponent } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 import { styles } from './prize-list.styles'
 import { GameTablePrizeListProps } from './prize-list.props'
@@ -32,7 +32,7 @@ const EmptyList = () => {
   )
 }
 
-export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
+export const PrizeList: FunctionComponent<GameTablePrizeListProps> = (props) => {
   const { prizeList, winnerList } = props
 
   const isWinnerList = !!winnerList && !!winnerList.length

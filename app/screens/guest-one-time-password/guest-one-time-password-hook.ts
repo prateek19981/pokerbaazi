@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, MfaType } from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export function useIsMounted() {
   const isMounted = useRef(false)
@@ -127,7 +128,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
       }
     } else if (apiStatus) {
       setLoading(false)
-      const handledErrors = [101 /* Invalid OTP entered */, 422124 /* Otp expired */, 422123/* Otp verification exceeded */]
+      const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {
         // Show error message and redirect back user to parent screen
         navigation.goBack()

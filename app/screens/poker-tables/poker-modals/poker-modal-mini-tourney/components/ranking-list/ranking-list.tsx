@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo } from 'react'
+import React, { FunctionComponent, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { FlatList } from '@utils'
@@ -11,7 +11,7 @@ import { RankingListProps } from './ranking-list.props'
 
 const ITEM_HEIGHT = 40
 
-export const RankingList: Component<RankingListProps> = memo((props) => {
+export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
   const store = useStores()
   const table = store.PokerTables.activeTable

@@ -12,9 +12,9 @@ import { DIALOG_STATE } from '@constants'
 import { config } from '@config'
 
 import { WalletTransactionTabs } from '../../../../models/wallet-transaction/constant'
-import { styles } from './withdrawals.styles'
 import ArrowDown from '../../assets/status-arrow-down.svg'
 import ArrowUp from '../../assets/status-arrow-up.svg'
+import { styles } from './withdrawals.styles'
 
 const screenId = 'WithdrawalsMyTransaction'
 const ITEM_HEIGHT = 106
@@ -25,27 +25,28 @@ export interface WithdrawalsScreenProps {
 
 export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = observer(props => {
   const store = useStores()
+
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [showStatusDetails, setShowStatusDetails] = useState('')
+
   const {
     totalPages,
     withdrawalTransactions,
   } = store.WalletTransactionStore
-  const {
-    lastWithdrawTxnId,
-    toggleShowCashierRAFPopUp,
-  } = store.WithDrawStore
+
+  const { lastWithdrawTxnId } = store.WithDrawStore
+
   const { showDialog } = store.ToasterStore
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
       await store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
-      await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
+      await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal, 0)
       const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(screenId, lastWithdrawTxnId) : ''
-      paymentStatus && paymentStatus === 'success' ? toggleShowCashierRAFPopUp(true) : toggleShowCashierRAFPopUp(false)
+      store.WithDrawStore.toggleShowCashierRafModal(paymentStatus === 'success')
       setIsLoading(false)
     })()
   }, [])
@@ -53,7 +54,7 @@ export const Withdrawals: React.FunctionComponent<WithdrawalsScreenProps> = obse
   const onRefresh = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
     setIsRefreshing(true)
-    await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal)
+    await store.WalletTransactionStore.fetchTransactions(screenId, WalletTransactionTabs.withdrawal, 0)
     setIsRefreshing(false)
   }
 
