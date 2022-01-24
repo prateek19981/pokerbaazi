@@ -60,8 +60,8 @@ export const checkUpcomingTourney = (item) => {
   return tourneyTime > Date.now()
 }
 
-export const getSplitDateTime = (timeInMilis) => {
-  const [days, restMs] = getInFormat(timeInMilis, 'day')
+export const getSplitDateTime = (timeInMillis) => {
+  const [days, restMs] = getInFormat(timeInMillis, 'day')
   const [hours, resMs2] = getInFormat(restMs, 'hour')
   const [minutes] = getInFormat(resMs2, 'min')
   return [days, hours, minutes]

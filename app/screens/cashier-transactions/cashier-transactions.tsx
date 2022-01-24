@@ -6,7 +6,8 @@ import { LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
-import { CashierRafModal } from './components'
+import { CashierRafModal, TransactionList } from './components'
+
 import { styles } from './cashier-transactions.styles'
 
 const screenId = 'MyTransaction'
@@ -66,7 +67,11 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
         </View>
       )}
       <View style={styles.NavigationContainer}>
-        <CashierTransactionsTopNavigator {...props} onRevert={onRevert} />
+        <CashierTransactionsTopNavigator
+          {...props}
+          onRevert={onRevert}
+          ListComponent={TransactionList}
+        />
       </View>
       <OtpModal
         enabled={isOTPDialogOpen[screenId]}

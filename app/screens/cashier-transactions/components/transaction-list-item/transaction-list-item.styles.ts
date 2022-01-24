@@ -2,16 +2,6 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-  } as ViewStyle,
-
-  LoaderContainer: {
-    ...StyleSheet.absoluteFillObject,
-    zIndex: 9,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
 
   CardContainer: {
     paddingVertical: 12,
@@ -21,7 +11,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TextContainer: {
-    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 15,
@@ -31,10 +20,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LeftText: {
+    flex: 1,
     fontSize: 11,
     lineHeight: 16,
     fontFamily: fonts.regular,
     color: colors.palette.greyB3,
+    marginRight: 20
   } as TextStyle,
 
   RightText: {
@@ -47,7 +38,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingTop: 10,
     paddingBottom: 2,
-    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -76,30 +66,26 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
+  DataSection: {
+    flex: 2.2,
+  } as ViewStyle,
+
   DepositCodeContainer: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    height: 21,
-    width: 91,
-    marginLeft: -30,
-    marginTop: -15
+    flex: 1.4,
+    marginHorizontal: 15
   } as ViewStyle,
 
   ScissorIcon: {
-    alignSelf: 'flex-start',
-    marginTop: -8
+    position: 'absolute',
+    top: -6,
+    left: -6
   } as ViewStyle,
 
   DepositCodeButton: {
-    ...StyleSheet.absoluteFillObject,
-    height: 21,
-    width: 81,
     borderWidth: 1,
     borderStyle: 'dotted',
     borderColor: colors.palette.blue67,
     borderRadius: 2,
-    left: 7,
-    top: 6,
   } as ViewStyle,
 
   DepositCodeButtonText: {
@@ -110,9 +96,11 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  CashBalanceValue: {
-    flex: 0.5,
-    alignItems: 'flex-end',
+  AmountContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+    alignItems: 'center',
+    flexDirection: 'row'
   } as ViewStyle,
 
   BalanceText: {
@@ -122,7 +110,29 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  ActivityIndicator: {
-    marginVertical: 20,
+  RewardBalanceText: {
+    color: colors.palette.black27,
+    fontSize: 18,
+    lineHeight: 22,
+    fontFamily: fonts.medium,
+    marginLeft: 4
+  } as TextStyle,
+
+  ViewStatusButton: {
+    flexDirection: 'row',
+    marginTop: 10,
   } as ViewStyle,
+
+  ViewStatusText: {
+    color: colors.palette.blue04,
+    fontSize: 12,
+    lineHeight: 17,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  SupportMailText: {
+    color: colors.palette.blue67,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
 })
