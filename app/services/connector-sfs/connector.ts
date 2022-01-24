@@ -49,6 +49,7 @@ import resetTableData from './methods/game-table/table-reset'
 import straddle from './methods/game-table/table-set-straddle'
 import joinSimilar from './methods/game-table/lobby-join-similar-table'
 import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
+import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -556,6 +557,7 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
+      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby
     }
   }
 

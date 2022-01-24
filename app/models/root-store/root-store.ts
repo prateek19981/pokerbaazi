@@ -160,6 +160,11 @@ const rootAppStateActions = (self) => {
           self.setSfsLobbyConnected(false)
           !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
         })
+        self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
+          if (data) {
+
+          }
+        })
       }
     },
     setSfsLobbyConnected: (value) => {
