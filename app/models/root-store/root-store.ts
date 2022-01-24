@@ -162,6 +162,13 @@ const rootAppStateActions = (self) => {
         })
         self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
           if (data) {
+            const { tablesToJoin } = data
+            if (tablesToJoin.length > 0) {
+              const [newZoomLobbyServerAddress] = tablesToJoin[0].serverAddress.split(';')
+              const zoomLobbyConnector = self.env.getSfsConnector(newZoomLobbyServerAddress)
+              zoomLobbyConnector.initSFS()
+              self.setZoomLobbyConnector(zoomLobbyConnector)
+            }
 
           }
         })
