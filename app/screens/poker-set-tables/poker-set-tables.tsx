@@ -86,18 +86,24 @@ export const PokerSetTables = observer(
         }
       }
     }).current
+    console.log(store.zoomlobbyConnector, '==')
 
     useEffect(() => {
       (async () => {
-        if (store.isZoomLobbyConnected && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
-          store.zoomLobbyConnector.on('sfsConnector', handleTourneyStarting)
+        if (Object.keys(store.zoomlobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+          Object.keys(store.zoomlobbyConnector).forEach((address) => {
+            if (store.isZoomLobbyConnected[address]) {
+              store.zoomLobbyConnector[address].on('sfsConnector', handleTourneyStarting)
+            } else {
+              store.zoomLobbyConnector[address].removeListener('sfsConnector', handleTourneyStarting)
+
+            }
+          })
           store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
           store.sfsLobbyConnector.autoOpenTables()
-        } else {
-          store.zoomLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
         }
       })()
-    }, [store.isZoomLobbyConnected, store.isSfsLobbyConnected])
+    }, [store.isSfsLobbyConnected])
 
     useEffect(() => {
       (async () => {

@@ -116,8 +116,8 @@ const rootStoreVolatileProps = () => ({
   isLobbyConnected: false,
   sfsLobbyConnector: null,
   isSfsLobbyConnected: false,
-  zoomLobbyConnector: null,
-  isZoomLobbyConnected: false,
+  zoomLobbyConnector: { },
+  isZoomLobbyConnected: {},
   isNewServerFull: false
 })
 
@@ -165,20 +165,20 @@ const rootAppStateActions = (self) => {
     setSfsLobbyConnected: (value) => {
       if (self.isSfsLobbyConnected !== value) self.isSfsLobbyConnected = value
     },
-    setZoomLobbyConnector: (value) => {
-      if (self.zoomLobbyConnector !== value) {
-        self.zoomLobbyConnector = value
-        self.zoomLobbyConnector.on('login_success', () => {
-          self.setZoomLobbyConnected(true)
+    setZoomLobbyConnector: (connector, address) => {
+      if (!self.zoomLobbyConnector[address] || self.zoomLobbyConnector[address] !== connector) {
+        self.zoomLobbyConnector[address] = connector
+        self.zoomLobbyConnector[address].on('login_success', () => {
+          self.isZoomLobbyConnected[address] = true
         })
-        self.zoomLobbyConnector.on('disconnected', () => {
-          self.setZoomLobbyConnected(false)
+        self.zoomLobbyConnector[address].on('disconnected', () => {
+          self.isZoomLobbyConnected[address] = false
           // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
         })
       }
     },
     setZoomLobbyConnected: (value) => {
-      if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
+      // if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
     },
     setZoomServerFull: (value) => {
       if (self.isNewServerFull !== value) self.isNewServerFull = value

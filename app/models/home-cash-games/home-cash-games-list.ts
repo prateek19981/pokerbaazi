@@ -76,19 +76,21 @@ export const HomeCashGamesGroupsListModel = types
     },
     convertZoomList: function (list) {
       return list.map((item) => {
+        const [address] = item.serverAddress.split(';')
         return {
           ...item,
           playersCount: item.joinedUserCount,
           gameId: item.miniGameTypeId,
           listType: item.gameType,
-          id: item.roomName + '_' + item.configId
+          id: item.roomName + '_' + item.configId,
+          serverAddress: address
         }
       })
     },
-    setZoomLobbyAddress: function (address: string) {
-      const [_address] = address.split(';')
-      self.zoomLobbyServerAddress = _address
-    },
+    // setZoomLobbyAddress: function (address: string) {
+    //   const [_address] = address.split(';')
+    //   self.zoomLobbyServerAddress = _address
+    // },
   }))
   .actions((self) => ({
     fetch: flow(function* (listType: string) {
@@ -111,7 +113,7 @@ export const HomeCashGamesGroupsListModel = types
       self.isZoomFailed = false
       const { zoomDisabled } = self.rootStore.AppStaticConfigStore
 
-      if(zoomDisabled) { 
+      if (zoomDisabled) {
         self.setLoader(false)
         return
       }
@@ -119,20 +121,20 @@ export const HomeCashGamesGroupsListModel = types
         if (event === 'zoom-games') {
           self.setZoomList(self.convertZoomList(data.list))
           self.setLoader(false)
-          self.setZoomLobbyAddress(data.serverAddress)
+          // self.setZoomLobbyAddress(data.serverAddress)
         }
       }
       self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
       yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
     }),
-    joinZoomLobby: flow(function* (zoomLobbyName) {
-      const zoomLobbyConnector = self.env.getSfsConnector(self.zoomLobbyServerAddress)
-      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
+    joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+      const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
+      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       zoomLobbyConnector.initSFS()
       let resolver
       const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
       const loginListener = async(data) => {
-        await self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+        await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
         resolver(data)
       }
       const zoomLobbyListener = (type, data, event) => {
@@ -152,20 +154,20 @@ export const HomeCashGamesGroupsListModel = types
       self.setZoomLobbyName('')
       self.setBuyInModal(false)
     }),
-    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName) {
+    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {
       try {
-        const currentRoom = self.env.sfsConnector[self.zoomLobbyServerAddress].sfs.getRoomByName(zoomLobbyName)
+        const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
         if (currentRoom?._isJoined) {
-          yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
+          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
         } else {
           // Join the Zoom lobby before sending the request for game table in case of bust out
           const onRoomJoined = (roomName) => {
             if (roomName === zoomLobbyName) {
-              self.env.sfsConnector[self.zoomLobbyServerAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
+              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
             }
           }
-          self.env.sfsConnector[self.zoomLobbyServerAddress].once('room_joined', onRoomJoined)
-          yield self.env.sfsConnector[self.zoomLobbyServerAddress].joinRoomRequest(zoomLobbyName)
+          self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
+          yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
 
         }
       } catch (e) {

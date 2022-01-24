@@ -158,9 +158,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const handleJoinZoomLobby = async (item) => {
     setZoomLobbyName(item.roomName)
-    if (store.isZoomLobbyConnected) {
+    if (store.isZoomLobbyConnected[item.serverAddress]) {
       const tables = store.PokerTables.openTables
-      const joinedRooms = store.zoomLobbyConnector.sfs.getJoinedRooms()
+      const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
 
       const activeTable = joinedRooms.find((table) => {
         const values = table.getVariable('GameRoomProperties')?._value
@@ -174,7 +174,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
       if (isOpenTableIndex === -1) {
-        await store.zoomLobbyConnector.joinRoomRequest(item.roomName)
+        await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
       }
@@ -186,7 +186,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       //   })
       // }
     } else {
-      await joinZoomLobby(item.roomName, item.configId)
+      await joinZoomLobby(item.roomName, item.serverAddress)
     }
     zoomGameBuyIn.current.show(item)
     setZoomGameItem(item)
@@ -252,10 +252,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }, [])
 
-  const onPressBuyIn = useRef((buyInAmount) => {
+  const onPressBuyIn = (buyInAmount) => {
     setOpeningTable(true)
-    joinZoomGameRequest(buyInAmount)
-  }).current
+    joinZoomGameRequest(buyInAmount, zoomGameItem.roomName, zoomGameItem.serverAddress)
+  }
 
   const handleBuyInModal = () => {
     setOpeningTable(false)

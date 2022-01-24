@@ -156,7 +156,7 @@ const ZoomModalBuyInComponent = memo(
       if (onPress) {
         onPress(parseInt(buyInData.sliderContent))
       } else {
-        store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
+        // store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
         onModalHide(false)
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
