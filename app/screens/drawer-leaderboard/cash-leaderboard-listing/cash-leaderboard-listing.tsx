@@ -1,34 +1,32 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, ScreenHeader, TinyCarousel } from '@components'
+import { CustomImage, CustomTouchableOpacity, ScreenHeader, TinyCarousel, FilterButtons } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
 import { translate } from '@translate'
 
-import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './cash-leaderboard-listing.styles'
 
-export const CashLeaderboardListing = props => {
+export const CashLeaderboardListing = observer((props:any) => {
+  const { title, promotionType } = props.route.params
+
   const store = useStores()
   const navigation = useNavigation()
 
-  const [filter, setFilter] = useState('all')
-  const { cashListData, selectedCashPromotion } = store.LeaderboardStore
-  const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
+  const { filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
-  const { title, promotionType } = props.route.params
-  const banners =
-    selectedCashPromotion?.promotionType === 'lic'
-      ? store?.AppConfigStore?.licBanners
-      : store?.AppConfigStore?.cashSmashBanners
-  const trackingEventName =
-    selectedCashPromotion?.promotionType === 'lic'
-      ? translate(`trackingEventNames.cashLeaderboardLicBannerClicked`)
-      : translate(`trackingEventNames.cashLeaderboardCashSmashBannerClicked`)
+  const banners = promotionType === 'lic'
+    ? store?.AppConfigStore?.licBanners
+    : store?.AppConfigStore?.cashSmashBanners
+
+  const trackingEventName = promotionType === 'lic'
+    ? translate(`trackingEventNames.cashLeaderboardLicBannerClicked`)
+    : translate(`trackingEventNames.cashLeaderboardCashSmashBannerClicked`)
 
   useEffect(() => {
     return () => {
@@ -37,23 +35,7 @@ export const CashLeaderboardListing = props => {
     }
   }, [])
 
-  useEffect(() => {
-    if (filter === 'texas') {
-      const texasHoldem = cashListData.filter(item => {
-        return item.gameType === 'texas'
-      })
-      setLeaderboardGroup(texasHoldem)
-    } else if (filter === 'plo') {
-      const plo = cashListData.filter(item => {
-        return item.gameType === 'plo'
-      })
-      setLeaderboardGroup(plo)
-    } else {
-      setLeaderboardGroup(cashListData)
-    }
-  }, [filter])
-
-  const CompleteBoardCard = () => (
+  const CompletedBoardCard = () => (
     <View style={styles.CompleteBoardContainer}>
       <CustomImage style={styles.FlagIcon} source={images['image_leaderboard_flag']}/>
       <View style={styles.TextContainer}>
@@ -71,16 +53,16 @@ export const CashLeaderboardListing = props => {
       <ScreenHeader title={title} />
       {banners && <TinyCarousel tournamentBanners={banners} from={trackingEventName} />}
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
-        <FilterButtons setFilter={setFilter} filter={filter} />
+         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
-      {leaderboardGroup.length >= 0 && <CompleteBoardCard/>}
+      {filteredCashLeaderBoard.length >= 0 && <CompletedBoardCard/>}
       <View style={styles.FlatListContainer}>
         <LeaderboardList
-          listData={leaderboardGroup}
+          listData={filteredCashLeaderBoard}
           listType={'cash'}
           promotionType={promotionType}
         />
       </View>
     </View>
   )
-}
+})

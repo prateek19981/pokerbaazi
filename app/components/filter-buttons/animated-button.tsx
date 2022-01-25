@@ -53,9 +53,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
       onPress={() => !!onPress && onPress(index)}
     >
       <Animated.View style={styles.ButtonBackground}>
-        <Animated.View
-          style={[styles.ButtonBorder, { borderColor }]}
-        >
+        <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
           {iconPosition === 'left' && (
             <>
               <Animated.View
@@ -99,9 +97,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
             {title}
           </Animated.Text>
           {iconPosition === 'right' && (
-            <Animated.View
-              style={[styles.IconContainer, iconContainerStyle]}
-            >
+            <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <Icon name={'header-cross-filled'}
                 style={styles.TableRoundButton}
                 color={colors.palette.blue04}

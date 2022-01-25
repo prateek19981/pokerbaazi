@@ -1,16 +1,15 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-// import toLower from 'lodash/toLower'
 import { observer } from 'mobx-react-lite'
-
-import { makeStyles } from './filter-buttons.styles'
 
 import { AnimatedButton } from './animated-button'
 import { useTheme } from '@theme'
 import { trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
+
+import { makeStyles } from './filter-buttons.styles'
 
 const filters = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -36,7 +35,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const store = useStores()
 
   const activeButton = useRef(new Animated.Value(0)).current
-  const buttons = useRef(filters.map(el => new Animated.Value(0))).current
+  const buttons = useRef(filters.map(() => new Animated.Value(0))).current
+
   const getFilterPrams = (filter) => ({
     title: filter.title,
     key: filter.key,
@@ -107,42 +107,31 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      <View style={styles.ContentContainer}>
-        <ScrollView // FIXME: Why we are using ScrollView here?
-          style={styles.ScrollViewContainer}
-          contentContainerStyle={styles.FilterPanelContentContainer}
-          horizontal={true}
-          bounces={false}
-          overScrollMode={'always'}
-          showsHorizontalScrollIndicator={false}
-        >
-          <AnimatedButton
-            key={'button-Filter'}
-            animatedValue={activeButton}
-            title="Filter"
-            iconPosition="left"
-            index={-1}
-            numberOfFilters={totalFilterCount}
-            onPress={() => navigation.navigate('HomeCashGamesFilterModal')}
-          />
-          <ScrollView horizontal>
-            {filters.map((filter, index) => {
-              const animatedValue = buttons[index]
+      <AnimatedButton
+        key={'button-Filter'}
+        animatedValue={activeButton}
+        title="Filter"
+        iconPosition="left"
+        index={-1}
+        numberOfFilters={totalFilterCount}
+        onPress={() => navigation.navigate('HomeCashGamesFilterModal')}
+      />
+      <ScrollView showsHorizontalScrollIndicator={false} horizontal={true}>
+        {filters.map((filter, index) => {
+          const animatedValue = buttons[index]
 
-              return (
-                <AnimatedButton
-                  key={'button-' + index}
-                  animatedValue={animatedValue}
-                  title={filter.title}
-                  iconPosition="right"
-                  index={index}
-                  onPress={onPressButtonFilter}
-                />
-              )
-            })}
-          </ScrollView>
-        </ScrollView>
-      </View>
+          return (
+            <AnimatedButton
+              key={'button-' + index}
+              animatedValue={animatedValue}
+              title={filter.title}
+              iconPosition="right"
+              index={index}
+              onPress={onPressButtonFilter}
+            />
+          )
+        })}
+      </ScrollView>
     </View>
   )
 })
