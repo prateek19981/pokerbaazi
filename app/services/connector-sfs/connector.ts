@@ -56,6 +56,8 @@ import { config } from '@config'
 
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
+export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
+
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
@@ -605,8 +607,10 @@ export class SfsConnector extends SfSBaseConnector {
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
     console.log(`Disconnected ${reason} address - ${this.address}`)
+
+    this.emit('disconnected', reason)
+
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
-      this.emit('disconnected', reason)
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
@@ -657,7 +661,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful! for' + this.address)
-    // this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)

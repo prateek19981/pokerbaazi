@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, SFS_MANUAL_DISCONNECTION_MSG } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -53,6 +53,7 @@ import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
+import * as SFS2X from 'sfs2x-api'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -145,21 +146,27 @@ const rootAppStateActions = (self) => {
     setSfsLobbyConnector: (value) => {
       if (self.sfsLobbyConnector !== value) {
         self.sfsLobbyConnector = value
-        self.sfsLobbyConnector.on('login_success', () => {
-          self.setSfsLobbyConnected(true)
-          if (!self.isZoomLobbyConnected && self.zoomLobbyConnector) {
-            self.zoomLobbyConnector.onReconnect()
-          }
-        })
-        self.sfsLobbyConnector.on('login_failure', (data) => {
-          if (data.errorCode === 7) {
-            self.setZoomServerFull(true)
-          }
-        })
-        self.sfsLobbyConnector.on('disconnected', () => {
-          self.setSfsLobbyConnected(false)
-          !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
-        })
+        if (value) {
+          self.sfsLobbyConnector.on('login_success', () => {
+            self.setSfsLobbyConnected(true)
+            if (!self.isZoomLobbyConnected && self.zoomLobbyConnector) {
+              self.zoomLobbyConnector.onReconnect()
+            }
+          })
+          self.sfsLobbyConnector.on('login_failure', (data) => {
+            if (data.errorCode === 7) {
+              self.setZoomServerFull(true)
+            }
+          })
+          self.sfsLobbyConnector.on('disconnected', (reason) => {
+            self.setSfsLobbyConnected(false)
+            if (reason !== SFS_MANUAL_DISCONNECTION_MSG) {
+              !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
+            } else {
+              self.setSfsLobbyConnector(null)
+            }
+          })
+        }
       }
     },
     setSfsLobbyConnected: (value) => {
@@ -168,13 +175,18 @@ const rootAppStateActions = (self) => {
     setZoomLobbyConnector: (value) => {
       if (self.zoomLobbyConnector !== value) {
         self.zoomLobbyConnector = value
-        self.zoomLobbyConnector.on('login_success', () => {
-          self.setZoomLobbyConnected(true)
-        })
-        self.zoomLobbyConnector.on('disconnected', () => {
-          self.setZoomLobbyConnected(false)
-          // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
-        })
+        if (value) {
+          self.zoomLobbyConnector.on('login_success', () => {
+            self.setZoomLobbyConnected(true)
+          })
+          self.zoomLobbyConnector.on('disconnected', (reason) => {
+            self.setZoomLobbyConnected(false)
+            if (reason === SFS_MANUAL_DISCONNECTION_MSG) {
+              self.setZoomLobbyConnector(null)
+            }
+            // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
+          })
+        }
       }
     },
     setZoomLobbyConnected: (value) => {
