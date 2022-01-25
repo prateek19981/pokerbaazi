@@ -113,6 +113,30 @@ function getGameNumberOfCards(this:RoomHandler) {
 
 }
 
+function getUserData(this: RoomHandler, username) {
+  const userInRoom = this?.sfs?.userManager?.getUserByName(username)
+  const result = { avatarId: null, userId: null, level: null, device: null, location: null }
+  if (userInRoom) {
+    const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
+      ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
+      : null
+    const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
+      ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
+      : null
+    if (userThemeSettings) {
+      result.avatarId = userThemeSettings.avatarImage
+      result.userId = userThemeSettings.userId
+    }
+    if (sfsUserSpecificData) {
+      result.level = sfsUserSpecificData.level
+      result.device = sfsUserSpecificData.device
+      result.location = sfsUserSpecificData.location
+    }
+  }
+
+  return result
+}
+
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
@@ -132,16 +156,17 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       } else {
         cards = new Array(gameNumberOfCards).fill('CB')
       }
+      const userData = getUserData.call(this, user.userName)
+
       result.seats.push({
         seatId: user.seatId - 1,
-        userId: this.parseInt(user.userId),
-        avatarId: this.parseInt(user.avatarId),
+        userId: this.parseInt(userData.userId),
+        avatarId: this.parseInt(userData.avatarId),
         username: this.parseString(user.userName)?.trim() || 'Anon',
         stake: this.parseFloat(user.userChips),
-        level: this.parseString(user.tierLevelName),
-        device: this.parseString(user.deviceType),
-        // isOnFire: this.parseBool(user.isOnFire),
-        location: this.parseString(user.location),
+        level: this.parseString(userData.level),
+        device: this.parseString(userData.device),
+        location: this.parseString(userData.location),
         state,
         cards: cards,
       })
@@ -526,6 +551,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const hideActions: any = { }
     const extraTime: any = { }
     const userSeatedState: any = { }
+    const findingOpponents: any = { }
 
     const gameSpinner = getSpinnerInfo.call(this, params)
     const gamePots = getSplitPotsInfo.call(this, params)
@@ -592,8 +618,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
-    //
+
     const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
+
+    const currentUser = userSeats.seats.find(user => user.seatId === userSeatId)
+
     // const reJoinState = {
     //   isAutoSitout,
     //   fromInit: true,
@@ -678,6 +707,9 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     userSeatedState.userSeated = userSeated
     userSeatedState.timestamp = params.timestamp
+
+    findingOpponents.timestamp = params.timestamp
+
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
@@ -822,33 +854,16 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if(gameState?.isZoomGame) {
+    if (gameState?.isZoomGame) {
       this.fireAnimationEvent('table-update-theme', { tableThemeId: 'Zoom' })
       this.fireDataEvent('table-update-theme', { tableThemeId: 'Zoom' })
     }
-    // if (this.isTourney) {
-    //   if (finalTableDetails.isFinalTable) {
-    //     this.fireDataEvent('table-final-table', finalTableDetails)
-    //     this.fireAnimationEvent('table-final-table', finalTableDetails)
-    //   } else if (tableThemeInfo.tableThemeId) {
-    //     this.fireAnimationEvent('table-update-theme', tableThemeInfo)
-    //   }
-    // }
 
-    // if (isShiftingTable) { // Show shifting message on shifting table in tourneys
-    //   const tableShiftingMessage = {
-    //     gameTableMessagesDetails: {
-    //       id: 303, // Just to show up the message same as Blinds up
-    //       hideMessage: true,
-    //       time: AUTO_HIDE_MESSAGE_TIME,
-    //       headerLabel: 'Info',
-    //       message: 'You have been shifted to a new table. Good Luck!'
-    //     },
-    //     fromInit: true,
-    //     timestamp: null
-    //   }
-    //   this.fireAnimationEvent('table-tourney-message-show', tableShiftingMessage)
-    // }
+    if (currentUser && userSeats.seats.length === 1) {
+      this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+    } else {
+      this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+    }
 
   } catch (e) {
     console.log(e, 'err')

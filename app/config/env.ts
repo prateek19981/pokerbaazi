@@ -104,6 +104,7 @@ export default {
     dealAction: enableViewModals && true,
     pokerModalDeal: enableViewModals && true,
     pokerModalMeter: enableViewModals && true,
+    findingOpponents: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,

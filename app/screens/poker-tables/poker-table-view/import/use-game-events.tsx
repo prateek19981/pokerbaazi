@@ -857,6 +857,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       sharedComponents.menu.current && sharedComponents.menu.current.exitZoomTable()
     }
 
+    else if (event === 'table-show-finding-opponents') {
+      modals.findingOpponents.current && modals.findingOpponents.current.show()
+    }
+
+    else if (event === 'table-hide-finding-opponents') {
+      modals.findingOpponents.current && modals.findingOpponents.current.hide()
+    }
+
   }, [table, gameState])
 
   return {

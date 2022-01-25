@@ -47,11 +47,19 @@ function getUserData(this: RoomHandler, username) {
 // TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null, currentUserData: null }
+  const findingOpponents = { timestamp: null }
   let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
+
+  if (currentUser && params.seatResponseDataList.length === 1) {
+    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+  } else {
+    this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+  }
+
   if (!currentUser) {
     const currentUserLeft = this.userList.find((users) => users.username === this.sfs.mySelf._name)
     if (currentUserLeft) {
