@@ -128,7 +128,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const goBack = () => {
-    if (gameState.state?.isFreeRollTourney) {
+    if (gameState.state?.isZoomGame) {
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+    } else if (gameState.state?.isFreeRollTourney) {
       navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
     } else if (gameState.state?.isSng) {
       navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
@@ -580,18 +582,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>
             <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
-            {/*<HeaderAddCashButton*/}
-            {/*  showBalance*/}
-            {/*  addChipsButtonStyle={styles.AddCashButton}*/}
-            {/*  amountTextStyle={styles.AmountText}*/}
-            {/*  addCashTextStyle={styles.AddCashText}*/}
-            {/*  addIconWrapper={styles.AddIconWrapper}*/}
-            {/*  addIconSize={14}*/}
-            {/*  onPressAddCash={() => {*/}
-            {/*    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }*/}
-            {/*    navigation.navigate('CashierAddCash', params)*/}
-            {/*  }}*/}
-            {/*/>*/}
+            {/* <HeaderAddCashButton */}
+            {/*  showBalance */}
+            {/*  addChipsButtonStyle={styles.AddCashButton} */}
+            {/*  amountTextStyle={styles.AmountText} */}
+            {/*  addCashTextStyle={styles.AddCashText} */}
+            {/*  addIconWrapper={styles.AddIconWrapper} */}
+            {/*  addIconSize={14} */}
+            {/*  onPressAddCash={() => { */}
+            {/*    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } */}
+            {/*    navigation.navigate('CashierAddCash', params) */}
+            {/*  }} */}
+            {/* /> */}
           </View>
         </CustomTouchableOpacity>
       )}
