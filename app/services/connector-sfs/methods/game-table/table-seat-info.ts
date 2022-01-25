@@ -54,7 +54,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
 
-  if (currentUser && params.seatResponseDataList.length === 1) {
+  if (currentUser && currentUser.caption !== 'Sitout' && params.seatResponseDataList.length === 1) {
     this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
   } else {
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
