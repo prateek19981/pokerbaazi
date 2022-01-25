@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -15,7 +15,7 @@ import { useStores } from '@models'
 
 import { styles } from './poker-school-learning.style'
 import { translate } from '@translate'
-import { images } from '@utils'
+import { images, randomNumberGenerator } from '@utils'
 
 export interface PokerSchoolLearningProps {}
 
@@ -25,6 +25,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
   const store = useStores()
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
+  const randomNumberRef = useRef(randomNumberGenerator())
 
   const { learningCourses, learningCoursesChapterDetails } = store.PokerSchoolStore.Courses
 
@@ -51,7 +52,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
   const listEmptyComponent = () => (
     <GenericErrorLottie
       detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_results']}
+      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
       isLottie={false}
       isImage={true}
     />
