@@ -31,7 +31,7 @@ import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-ga
 import { StaticDataModel } from '../static'
 import { UserModel, UserStoreData } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
-import { LeaderboardModel, LeaderboardStoreData } from '../leaderboard'
+import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
 import { ToasterStore } from '../toaster'
@@ -99,7 +99,7 @@ const rootStoreProps = {
   MyCareerStore: types.optional(MyCareerModel, {}),
 
   WalletTransactionStore: types.optional(WalletTransactionModel, {}),
-  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
+  LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, WinnersData),

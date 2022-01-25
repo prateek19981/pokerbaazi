@@ -23,7 +23,7 @@ export const LeaderboardsTopNavigator: React.FunctionComponent<LeaderboardsTopNa
   return (
     <Tab.Navigator
       screenOptions={{
-        lazy: false,
+        lazy: true,
         tabBarIndicatorStyle: styles.IndicatorStyle,
         tabBarActiveTintColor: colors.palette.blue04,
         tabBarInactiveTintColor: colors.palette.grey9E,

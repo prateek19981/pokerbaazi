@@ -100,12 +100,16 @@ export const CompleteLeaderboardListItem: FunctionComponent<CompleteLeaderboardL
   )
 }
 
-interface CompleteLeaderboardListingProps {}
+interface CompleteLeaderboardListingProps {
+  route:any
+}
 
-export const CompleteLeaderboardListing = observer(props => {
+export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardListingProps) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { finishedLeaderboard, fetchFinishedLeaderboard } = store.LeaderboardStore
+
+  const { finishedLeaderboard } = store.LeaderboardStore
+
   const [filteredList, setFilteredList] = useState([])
   const [selectedFilters, setSelectedFilters] = useState({ recentlyFinished: true })
   const [isLoading, setLoading] = useState(false)
@@ -125,7 +129,7 @@ export const CompleteLeaderboardListing = observer(props => {
   useEffect(() => {
     (async() => {
       setLoading(true)
-      const list = await fetchFinishedLeaderboard()
+      const list = await store.LeaderboardStore.fetchFinishedLeaderboard(props?.route?.params?.promotionType)
       setFilteredList(list)
       setLoading(false)
     })()
@@ -146,7 +150,7 @@ export const CompleteLeaderboardListing = observer(props => {
 
   const onItemPress = (item) => {
     const { id, name, startDate, endDate } = item
-    store.LeaderboardStore.updateHeaderOnClick(id)
+    store.LeaderboardStore.setHeaderOnClick(id)
 
     const startTime = moment(new Date(moment(startDate)), 'HH:mm:ss').format('hh:mm A')
     const endTime = moment(new Date(moment(endDate)), 'HH:mm:ss').format('hh:mm A')
@@ -168,7 +172,7 @@ export const CompleteLeaderboardListing = observer(props => {
     return (<CompleteLeaderboardListItem {...item} onItemPress={() => { onItemPress(item) }} />)
   }, [])
 
-  const listEmptyComponent = () => (
+  const ListEmptyComponent = () => (
     <GenericErrorLottie
       detail={'No completed leaderboards available'}
       lottieSource={images['image_no_leaderboard']}
@@ -199,7 +203,7 @@ export const CompleteLeaderboardListing = observer(props => {
             data={filteredList}
             renderItem={renderItem}
             onEndReached={() => {}}
-            ListEmptyComponent={listEmptyComponent}
+            ListEmptyComponent={ListEmptyComponent}
           />
         </>
       )}

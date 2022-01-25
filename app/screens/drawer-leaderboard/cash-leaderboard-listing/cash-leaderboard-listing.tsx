@@ -1,17 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, ScreenHeader, TinyCarousel } from '@components'
+import { CustomImage, CustomTouchableOpacity, ScreenHeader, TinyCarousel } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
-import { config } from '@config'
+import { translate } from '@translate'
 
 import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './cash-leaderboard-listing.styles'
-import { translate } from '@translate'
 
 export const CashLeaderboardListing = props => {
   const store = useStores()
@@ -20,7 +19,8 @@ export const CashLeaderboardListing = props => {
   const [filter, setFilter] = useState('all')
   const { cashListData, selectedCashPromotion } = store.LeaderboardStore
   const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
-  const { title } = props.route.params
+
+  const { title, promotionType } = props.route.params
   const banners =
     selectedCashPromotion?.promotionType === 'lic'
       ? store?.AppConfigStore?.licBanners
@@ -53,16 +53,16 @@ export const CashLeaderboardListing = props => {
     }
   }, [filter])
 
-  const completeBoardCard = (
+  const CompleteBoardCard = () => (
     <View style={styles.CompleteBoardContainer}>
       <CustomImage style={styles.FlagIcon} source={images['image_leaderboard_flag']}/>
       <View style={styles.TextContainer}>
         <Text style={styles.TitleText}>Completed leaderboards</Text>
         <Text style={styles.DescriptionText}>Check your winnings across recently completed leaderboards</Text>
       </View>
-      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { navigation.navigate('CompleteLeaderboardListing') }}>
+      <CustomTouchableOpacity onPress={() => { navigation.navigate('CompleteLeaderboardListing', { promotionType }) }}>
         <Text style={styles.LinkText}>VIEW COMPLETED</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 
@@ -73,9 +73,13 @@ export const CashLeaderboardListing = props => {
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
         <FilterButtons setFilter={setFilter} filter={filter} />
       </View>
-      {leaderboardGroup.length >= 0 && completeBoardCard}
+      {leaderboardGroup.length >= 0 && <CompleteBoardCard/>}
       <View style={styles.FlatListContainer}>
-        <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+        <LeaderboardList
+          listData={leaderboardGroup}
+          listType={'cash'}
+          promotionType={promotionType}
+        />
       </View>
     </View>
   )

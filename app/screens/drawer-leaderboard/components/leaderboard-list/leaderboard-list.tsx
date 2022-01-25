@@ -121,7 +121,7 @@ const renderButtonText = item => {
   }
 }
 
-export const LeaderboardListItem = ({ item, listType }) => {
+export const LeaderboardListItem = ({ item, listType, promotionType }) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -141,20 +141,25 @@ export const LeaderboardListItem = ({ item, listType }) => {
       icon: 'image_cash',
       value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true)
     },
-    {
-      title: 'My Coins',
-      icon: 'image_coin_stack_icon',
-      value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true)
-    },
+    promotionType === 'lic'
+      ? {
+          title: 'My Score',
+          icon: 'image_coin_stack_icon',
+          value: item?.userData?.score || 'N/R'
+        } : {
+          title: 'My Coins',
+          icon: 'image_coin_stack_icon',
+          value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true)
+        },
     {
       title: 'My Rank',
       icon: 'image_rank_icon',
       value: item?.userData?.rank || 'N/R'
-    },
+    }
   ]
 
   const onPress = () => {
-    store.LeaderboardStore.updateHeaderOnClick(item.id)
+    store.LeaderboardStore.setHeaderOnClick(item.id)
     store.LeaderboardStore.updateLeaderboardTypeDetails(listType)
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
@@ -222,7 +227,7 @@ export const LeaderboardListItem = ({ item, listType }) => {
     </CardView>
   )
 }
-export const LeaderboardList = ({ listData, listType }) => {
+export const LeaderboardList = ({ listData, listType, promotionType }) => {
   const navigation = useNavigation()
 
   const listEmptyComponent = useCallback(
@@ -246,7 +251,7 @@ export const LeaderboardList = ({ listData, listType }) => {
   )
 
   const renderItem = useCallback(({ item }) => {
-    return <LeaderboardListItem item={item} listType={listType} />
+    return <LeaderboardListItem item={item} listType={listType} promotionType={promotionType} />
   }, [])
 
   return (

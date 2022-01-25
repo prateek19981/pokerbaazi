@@ -1,11 +1,13 @@
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import ApiService from '../network/api-service'
 
+import { getQueryString } from '@utils'
 import { API_PATH, API_OK } from '../network/api-constants'
 
 export class GetFinishedLeaderboard implements BaseApiHandler {
-  async invoke(): Promise<DefaultResult> {
-    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_LEADERBOARD_HISTORY_V2, {
+  async invoke(payload): Promise<DefaultResult> {
+    const queryParams = getQueryString(payload)
+    const result = await ApiService.getInstance().get(API_PATH.RETRIEVE_LEADERBOARD_HISTORY_V2 + `?${queryParams}`, {
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
@@ -17,7 +19,7 @@ export class GetFinishedLeaderboard implements BaseApiHandler {
   }
 
   transformResponse = (result) => {
-    const { list = [] } = result?.response?.data
+    const { list = [] } = result?.response?.data || {}
     const lbList = list.map((item) => ({
       id: item?.lb_id,
       gameType: item?.game_type,
