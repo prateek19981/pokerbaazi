@@ -2,6 +2,23 @@ import * as SFS2X from 'sfs2x-api'
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
+function getUserStatusInfo(this: RoomHandler, params: any) {
+  const result = {
+    seatId: null,
+    status: 'none',
+    gameHandId: null,
+    timestamp: 0,
+  }
+  const currentUserSeatId = this.userList.find(user => user.username === this.sfs.mySelf._name)
+
+  result.seatId = currentUserSeatId.seatId
+  result.status = 'none'
+  result.gameHandId = this.parseInt(this.gameHandId)
+  result.timestamp = params.timestamp
+
+  return result
+}
+
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
   try {
     const data = new SFS2X.SFSObject()
@@ -19,7 +36,9 @@ async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
 async function processSitOut(this: RoomHandler, params) {
   const reJoin = { timestamp: null }
   if (!params.sitOutMap.sitOutAll) {
+    const userStatus = getUserStatusInfo.call(this, params)
     this.fireAnimationEvent('table-rejoin-hide', reJoin)
+    this.fireAnimationEvent('table-player-status', userStatus)
   }
 }
 
