@@ -3,6 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType } from '@utils'
 import { useStores } from '@models'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export function useIsMounted() {
   const isMounted = useRef(false)
@@ -52,8 +53,7 @@ export const useRegisterHook = () => {
       }
     } else if ('errCode' in apiStatus) {
       const apiError = apiStatus
-      if (apiError?.errCode === 422126 || apiError?.errCode === 422125) {
-        // DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE
+      if ([ERROR_CODES.ALREADY_GOT_REFER_BENEFITS, ERROR_CODES.REFER_FROM_SAME_DEVICE].includes(apiError?.errCode)) {
         creds.extras['bypass_refer_check'] = true
         handleSignUpOtp({ ...creds })
       } else {

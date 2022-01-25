@@ -38,6 +38,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Loader: {
+    zIndex: 13,
+    ...StyleSheet.absoluteFillObject,
+    elevation: 5
+  } as ViewStyle,
+
+  TwoStepLoader: {
     zIndex: 1,
     ...StyleSheet.absoluteFillObject,
     elevation: 5

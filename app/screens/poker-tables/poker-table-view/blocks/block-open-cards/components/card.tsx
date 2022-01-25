@@ -13,9 +13,9 @@ const componentsCards = {
 }
 
 function Card({ type = 'flop' as CardType, ...props }: CardProps) {
-  const Component = componentsCards[type]
+  const CardComponent = componentsCards[type]
 
-  return <Component type={type} {...props}/>
+  return <CardComponent type={type} {...props}/>
 }
 
 export default memo(Card)

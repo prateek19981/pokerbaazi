@@ -58,13 +58,6 @@ interface DialogOptions {
   priority?: string
 }
 
-interface DialogWithViewMessageItem {
-  label: string,
-  description: string,
-  labelStyle?: any,
-  descriptionStyle?: any
-}
-
 interface DialogWithViewData {
   id: string,
   status: string,
@@ -73,7 +66,7 @@ interface DialogWithViewData {
   buttons?: any,
   style?: any,
   dynamicValues?: any,
-  renderableView?: any
+  renderCustomView?: any
 }
 
 interface DialogWithViewOptions {
@@ -127,7 +120,7 @@ const ToasterStore = types
       self.dialogs = self.dialogs.filter(d => d.id !== id)
     }
 
-    const addDialogWithView = (header: string, status: string, note: string, buttons, style, renderableView) => {
+    const addDialogWithView = (header: string, status: string, note: string, buttons, style, renderCustomView) => {
       const alreadyExistIndex = self.dialogsWithView.findIndex((d) => (d.header === header))
       if (alreadyExistIndex === -1) {
         const id = generateID()
@@ -138,7 +131,7 @@ const ToasterStore = types
           note,
           buttons,
           style,
-          renderableView,
+          renderCustomView,
         }]
         return id
       } else {
@@ -158,7 +151,7 @@ const ToasterStore = types
         buttons,
         style = {},
         dynamicValues = {},
-        renderableView = null,
+        renderCustomView = null,
       } = data || {}
       const { translate = true, priority = '' } = option || {}
       const stack = self.rootStore.NavigationState?.state?.routeNames
@@ -171,7 +164,7 @@ const ToasterStore = types
       }
       const headerText = updateDynamicValues(header, dynamicValues['header'])
       const noteText = updateDynamicValues(note, dynamicValues['note'])
-      addDialogWithView(headerText, status, noteText, buttons, style, renderableView)
+      addDialogWithView(headerText, status, noteText, buttons, style, renderCustomView)
     }
 
     const showSnackbar = (data: SnackbarData, option: SnackbarOptions = {}) => {

@@ -1,15 +1,17 @@
+import React, { FunctionComponent, memo } from 'react'
+import { Text, View } from 'react-native'
+
+import { CustomImage } from '@components'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, View } from 'react-native'
+
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
-import { CustomImage } from '@components'
 
-export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
+export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = memo((props) => {
 
   const {
     lateRegEndTime,

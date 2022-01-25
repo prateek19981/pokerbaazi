@@ -29,10 +29,9 @@ import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
 import { StaticDataModel } from '../static'
-import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
 import { UserModel, UserStoreData } from '../user'
-import { WalletTransactionModel, WalletTransactionStoreData } from '../wallet-transaction'
-import { LeaderboardModel, LeaderboardStoreData } from '../leaderboard'
+import { WalletTransactionModel } from '../wallet-transaction'
+import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
 import { ToasterStore } from '../toaster'
@@ -99,15 +98,13 @@ const rootStoreProps = {
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),
 
-  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
-  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
-  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
+  WalletTransactionStore: types.optional(WalletTransactionModel, {}),
+  LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, WinnersData),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
   PaymentStore: types.optional(PaymentModel, PaymentData)
-  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
 }
 
 const rootStoreVolatileProps = () => ({

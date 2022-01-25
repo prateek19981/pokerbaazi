@@ -1,28 +1,30 @@
-import * as React from 'react'
+import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { Deposits } from '../../screens/cashier-transactions/components/deposits/deposits'
-import { Withdrawals } from '../../screens/cashier-transactions/components/withdrawals/withdrawals'
-import { Rewards } from '../../screens/cashier-transactions/components/rewards/rewards'
-import { Commissions } from '../../screens/cashier-transactions/components/commissions/commissions'
-import { Tds } from '../../screens/cashier-transactions/components/tds/tds'
-import { Bonuses } from '../../screens/cashier-transactions/components/bonuses/bonuses'
-import { styles } from './cashier-transactions-navigator.styles'
+
 import { colors } from '@theme'
-import { FantasyCricket } from '../../screens/cashier-transactions/components/fantasy-cricket/fantasy-cricket'
+import { TransactionType } from '@constants'
+
+import { styles } from './cashier-transactions-navigator.styles'
 
 const Tab = createMaterialTopTabNavigator()
 
-const tabs: any[] = [
-  { name: 'Deposits', component: Deposits, },
-  { name: 'Withdrawals', component: Withdrawals },
-  { name: 'Fantasy Cricket', component: FantasyCricket },
-  { name: 'Commission', component: Commissions, },
-  { name: 'TDS', component: Tds },
-  { name: 'Bonus', component: Bonuses },
-  { name: 'Rewards', component: Rewards },
+interface TabType {
+  name: string
+  transactionType: TransactionType
+}
+
+const tabs: TabType[] = [
+  { name: 'Deposits', transactionType: 'DEPOSIT' },
+  { name: 'Withdrawals', transactionType: 'WITHDRAWALS' },
+  { name: 'Fantasy Cricket', transactionType: 'FANTASY_CRICKET' },
+  { name: 'Commission', transactionType: 'COMMISSION' },
+  { name: 'TDS', transactionType: 'TDS' },
+  { name: 'Bonus', transactionType: 'BONUS' },
+  { name: 'Rewards', transactionType: 'REWARDS' }
 ]
 
 export interface CashierTransactionsTopNavigatorProps {
+  ListComponent: FunctionComponent<any>
   onRevert: any;
   route: {
     params: {
@@ -32,7 +34,7 @@ export interface CashierTransactionsTopNavigatorProps {
 }
 
 export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTransactionsTopNavigatorProps> = (props) => {
-  const { route, onRevert } = props
+  const { route, onRevert, ListComponent } = props
   const { tab } = route?.params || {}
 
   return (
@@ -49,11 +51,17 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
         tabBarItemStyle: styles.TabBarContentContainerStyle
       }}
     >
-      {tabs.map((tab) => (
-        <Tab.Screen key={tab.name} name={tab.name}>
-          {() => ['Withdrawals', 'Commission'].includes(tab.name) ? <tab.component onRevert={onRevert}/> : <tab.component/>}
-        </Tab.Screen>
-      ))}
+      {
+        tabs.map(({ name, transactionType }) => {
+          return (
+            <Tab.Screen key={name} name={name}>
+              {
+                () => <ListComponent transactionType={transactionType} onRevert={onRevert} />
+              }
+            </Tab.Screen>
+          )
+        })
+      }
     </Tab.Navigator>
   )
 }

@@ -1014,8 +1014,8 @@ export class Api {
   /**
    * Get finished leaderboards
    */
-  static async getFinishedLeaderBoard(): Promise<Types.DefaultResult> {
-    return new GetFinishedLeaderboard().invoke()
+  static async getFinishedLeaderBoard(payload): Promise<Types.DefaultResult> {
+    return new GetFinishedLeaderboard().invoke(payload)
   }
 
   /**

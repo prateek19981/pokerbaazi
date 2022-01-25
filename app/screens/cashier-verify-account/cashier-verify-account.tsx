@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, useEffect, useState } from 'react'
+import React, { FunctionComponent, useEffect, useState } from 'react'
 import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -35,7 +35,7 @@ interface ConfirmationModalProps {
   onEditEmail: () => any
   onSubmit: () => any
 }
-export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
+export const ConfirmationModal: FunctionComponent<ConfirmationModalProps> = (props) => {
   const { email, visible, onModalClose, onEditEmail, onSubmit } = props
 
   return (

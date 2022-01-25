@@ -56,11 +56,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
+
   WithdrawalAvailableBalanceText2: {
     color: colors.palette.black933,
     fontFamily: fonts.medium,
     fontSize: 18,
   } as TextStyle,
+
   WithdrawContainer: {
     paddingHorizontal: 10,
     paddingVertical: 20,
@@ -71,6 +73,7 @@ export const styles = StyleSheet.create({
     marginBottom: 16,
     marginHorizontal: 15,
   } as ViewStyle,
+
   WithdrawLimitContainer: {
     paddingHorizontal: 10,
     justifyContent: 'center',
@@ -152,11 +155,20 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingTop: 13,
   } as ViewStyle,
+
   BalanceDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingBottom: 15,
+    padding: 0
   } as ViewStyle,
+
+  BalanceDetailsItem: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingBottom: 15,
+  } as ViewStyle,
+
   InfoIcon: {
     width: 14,
     height: 14,

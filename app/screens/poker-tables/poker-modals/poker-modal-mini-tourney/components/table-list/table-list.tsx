@@ -1,4 +1,4 @@
-import React, { FunctionComponent as Component, memo } from 'react'
+import React, { FunctionComponent, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { CustomImage, IconHighlightActiveTable } from '@components'
@@ -14,7 +14,7 @@ import { styles } from './table-list.styles'
 
 const ITEM_HEIGHT = 40
 
-export const TableList: Component<TableListProps> = memo((props) => {
+export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const store = useStores()
   const { tableList, onTablePress } = props
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds

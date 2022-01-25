@@ -1,6 +1,5 @@
-import React, { FunctionComponent as Component, memo, useEffect, useState } from 'react'
-import { InteractionManager, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
+import React, { FunctionComponent, memo, useEffect, useState } from 'react'
+import { Text, TouchableOpacity, View } from 'react-native'
 
 import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
@@ -14,142 +13,22 @@ import Lock from './assets/lock.svg'
 
 import { ModalOtpProps } from './otp-modal.props'
 import { styles } from './otp-modal.styles'
+import { OtpView } from '../otp-view/otp-view'
 
-interface OtpProps {
-  isFocused?: boolean
-  username?: string
-  password?: string
-  onOTPFilled?: (value: string) => void
-  message?: string
-  resetOTP?: boolean
-  autoFocussed?: boolean
-  isOpen?: boolean
-}
+export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
 
-export const Otp: Component<OtpProps> = memo(observer(props => {
-  const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
-  const rootStore = useStores()
-  const { listenForOtp, otp: storeOTP, setOTP } = rootStore.OtpStore
-  const autoFocus = React.useRef(null)
-  const [hasFocus, setHasFocus] = useState(false)
-  const setFocus = gotFocus => {
-    setHasFocus(gotFocus)
-  }
-  const [value, setValue] = useState(storeOTP || '')
-  const [errorMsg, setErrorMsg] = useState(message)
-
-  const changeText = value => {
-    if (/^\d*$/.test(value)) {
-      setValue(value)
-      onOTPFilled(value)
-    }
-  }
-
-  useEffect(() => {
-    if (!isFocused && !value) {
-      Keyboard.dismiss()
-    }
-  }, [value, isFocused])
-
-  useEffect(() => {
-    return () => setOTP('')
-  }, [])
-
-  useEffect(() => {
-    storeOTP && changeText(storeOTP)
-  }, [storeOTP])
-
-
-  useEffect(() => {
-    setErrorMsg(message)
-  }, [message])
-
-  useEffect(() => {
-    setValue('')
-    onOTPFilled('')
-  }, [resetOTP])
-
-  const isFocus = index => {
-    return hasFocus && index === value.length
-      ? { borderColor: colors.palette.blue04, borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: colors.palette.greyBF }
-  }
-
-  useEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        if (!autoFocussed) return
-        if (isFocused) {
-          autoFocus.current.focus()
-        } else {
-          // setValue('')
-          // Keyboard.dismiss()
-        }
-      })
-
-      return () => task.cancel()
-    }, [isFocused]),
-  )
-
-  const onFocus = () => setFocus(true)
-
-  const onBlur = () => setFocus(false)
-
-  const handleTouchStart = () => {}
-
-  return (
-    <View style={styles.NumberView}>
-      <View style={styles.HiddenTextInputContainer}>
-        <TextInput
-          style={styles.TextInput}
-          maxLength={6}
-          keyboardType="number-pad"
-          onChangeText={changeText}
-          onFocus={onFocus}
-          onBlur={onBlur}
-          textContentType="oneTimeCode"
-          caretHidden={true}
-          value={value}
-          keyboardAppearance="dark"
-          ref={autoFocus}
-          contextMenuHidden={true}
-          selectionColor={colors.palette.black0E}
-          selectTextOnFocus={false}
-          onTouchStart={handleTouchStart}
-          underlineColorAndroid={colors.palette.transparent}
-          onSubmitEditing={Keyboard.dismiss}
-          pointerEvents={autoFocussed ? 'none' : 'auto'}
-        />
-      </View>
-      <View style={styles.ContainerView}>
-        <View style={styles.TextOutput}>
-          {[1, 2, 3, 4, 5, 6].map((elem, index) => {
-            return (
-              <View key={index} style={[(autoFocussed ? styles.OutputView : styles.BoxView), isFocus(index)]}>
-                <Text style={styles.OutputText}>{value[index]}</Text>
-              </View>
-            )
-          })}
-        </View>
-      </View>
-      {errorMsg !== '' && <Text style={styles.ErrorText}>{errorMsg}</Text>}
-    </View>
-  )
-}))
-
-export const OtpModal: Component<ModalOtpProps> = memo(props => {
   const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
+
+  const store = useStores()
+
   const [timerValue, setTimerValue] = useState(25)
   const [visible, setVisible] = useState(enabled)
   const [otp, setOTP] = useState('')
   const [message, setMessage] = useState('')
   const [resetOTP, setResetOTP] = useState(false)
 
-  const rootStore = useStores()
-  const { removeListenForOTP } = rootStore.OtpStore
-
   useEffect(() => {
-    return () => removeListenForOTP();
+    return () => store.OtpStore.removeListenForOTP()
   }, [])
 
   let timerInterval
@@ -198,7 +77,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
   }
 
   const onModalClose = () => {
-    removeListenForOTP();
+    store.OtpStore.removeListenForOTP()
     setMessage('')
     onClose()
     setResetOTP(prevState => !prevState)
@@ -228,7 +107,7 @@ export const OtpModal: Component<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
           </Text>
-          <Otp isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
+          <OtpView isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>

@@ -52,9 +52,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { allPromoCards } = store.PromoCardStore
-  const { showSnackbar } = store.ToasterStore
-  const { getProfileDetails, personalInformation, updateProfileDetails, isUpdatingProfileDetails } = store.UserStore
+  const { personalInformation, isUpdatingProfileDetails } = store.UserStore
+
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
+
   const {
     couponApplied = isLastDepositFailed ? lastTransaction.appliedDepositCode : '',
     amount = isLastDepositFailed ? lastTransaction.amount : '',
@@ -73,12 +74,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     (async () => {
       setLoadingStatus(true)
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
-        await getProfileDetails(ScreenId, ['personal_info'])
+        await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
       if (!kycRemainingSteps.activeMethod) {
-        await store.UserStore.getCashierRelatedData(ScreenId)
+        await store.UserStore.getCashierRelatedData()
       }
-      await getAddCashAmountSuggestions(ScreenId)
+      await store.PaymentStore.getAddCashAmountSuggestions(ScreenId)
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
       setLoadingStatus(false)
     })()
@@ -101,7 +102,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     const fullName = name.trim().split(" ")
     const firstName = fullName.splice(0, 1)[0]
     const lastName = fullName.join(" ")
-    updateProfileDetails(ScreenId, {
+    store.UserStore.updateProfileDetails(ScreenId, {
       'first_name': firstName,
       'last_name': lastName
     })
@@ -140,7 +141,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     Keyboard.dismiss()
     store.PaymentStore.updateDepositAmount(parseInt(value))
     if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
-      showSnackbar({
+      store.ToasterStore.showSnackbar({
         id: ScreenId,
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.addCashMinimumDepositValidation',

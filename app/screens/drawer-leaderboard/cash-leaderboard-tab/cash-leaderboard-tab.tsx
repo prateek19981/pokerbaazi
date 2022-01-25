@@ -43,6 +43,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
         store.LeaderboardStore.updateCashListData(item.leaderboardGroup)
         navigation.navigate('CashLeaderboardListing', {
           title: item.promotionName,
+          promotionType: item.promotionType,
         })
       }}
     >

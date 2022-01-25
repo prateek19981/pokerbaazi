@@ -50,7 +50,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
       const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
       store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.updateHeaderOnClick(groupId)
+      store.LeaderboardStore.setHeaderOnClick(groupId)
       store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
 
       store.LeaderboardStore.updateLeaderboardTypeDetails('cash')

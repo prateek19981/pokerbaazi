@@ -3,54 +3,69 @@ import { observer } from 'mobx-react-lite'
 import { View, InteractionManager } from 'react-native'
 
 import { LoadProgress } from '@components'
-import { styles } from './tab-past-tickets.styles'
-import { FilterButtons, List } from '../'
-
 import { useStores } from '@models'
+
+import { FilterButtons, List } from '../'
+import { styles } from './tab-past-tickets.styles'
 
 const screenId = 'TabPastTickets'
 
 export interface TabPastTicketsProps {}
 
 export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  const rootStore = useStores()
-  const { getUserTickets, totalPastRecords, pastTickets, resetData, showFilters } = rootStore.UserTicketsStore
+  const store = useStores()
+  const { totalPastRecords, pastTickets, showFilters } = store.UserTicketsStore
+
   const [isLoading, setIsLoading] = useState(true)
   const [filter, setFilter] = useState('pastTickets')
 
-  const fetch = useCallback(async (tab = 'past', offset = 0, ticketType = '') => {
-    await getUserTickets(screenId, tab, offset, ticketType)
+  const fetchTickets = useCallback(async (tab = 'past', offset = 0, ticketType = '') => {
+    await store.UserTicketsStore.getUserTickets(screenId, tab, offset, ticketType)
   }, [])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await fetch('past', 0, 'pastTickets')
+        await fetchTickets('past', 0, 'pastTickets')
         setIsLoading(false)
       })()
     })
-    return () => { task.cancel(); resetData() }
+    return () => {
+      task.cancel()
+      store.UserTicketsStore.resetData()
+    }
   }, [])
 
   const showFilterData = useCallback(async (dataType) => {
     setFilter(dataType)
     setIsLoading(true)
-    await fetch('past', 0, dataType)
+    await fetchTickets('past', 0, dataType)
     setIsLoading(false)
   }, [setIsLoading, setFilter])
 
   return (
     <View style={styles.Container}>
-      { showFilters ? <View style={styles.Filters}>
-        <FilterButtons
-          filters={['Used', 'Expired']} toggleData={showFilterData}
-        />
-      </View> : null}
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={pastTickets} tabName = 'past' fetchData={fetch} totalRecords={totalPastRecords} filterType={filter}/>}
+      {
+        showFilters
+          ? (
+            <View style={styles.Filters}>
+              <FilterButtons filters={['Used', 'Expired']} toggleData={showFilterData} />
+            </View>
+            )
+          : null
+      }
+      {
+        isLoading
+          ? <LoadProgress visible={true} />
+          : <List
+              ticketsData={pastTickets}
+              tabName = 'past'
+              fetchData={fetchTickets}
+              totalRecords={totalPastRecords}
+              filterType={filter}
+          />
+      }
     </View>
   )
 })

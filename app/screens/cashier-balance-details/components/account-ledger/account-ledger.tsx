@@ -39,7 +39,7 @@ const AccountLedgerItem = (props) => {
           <Field name={'Taxable withdrawals:'} value={props.totalTaxableWithdrawals}/>
         </View>
         <View style={styles.ItemBodyFieldsContainer}>
-          <Field name={'Eligible without tax:'} value={props.withDrawableAmountWothoutTax}/>
+          <Field name={'Eligible without tax:'} value={props.withDrawableAmountWithoutTax}/>
           <Field name={'Tax exemption left:'} value={props.taxExemption}/>
           <Field name={'Total eligible without tax:'} value={props.totalEligibleAmountWithoutTax}/>
         </View>
