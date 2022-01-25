@@ -141,7 +141,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   SectionBannerImage: {
-    borderRadius: 10,
+    borderRadius: 8,
   } as ImageStyle,
 
   SectionBannersGridView: {

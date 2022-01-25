@@ -1,29 +1,19 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { Animated, FlatList, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomImage,
-  CustomScrollBar,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomImage, CustomScrollBar, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 
-import Coin from './assets/coin.svg'
-import Ticket from './assets/ticket.svg'
-
-import { styles } from './cashier-add-cash.styles'
+import { makeStyles } from './cashier-add-cash.styles'
 import { SNACKBAR_STATUS } from '@constants'
 import { translate } from '@translate'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
+import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -34,6 +24,9 @@ export interface LobbyAddCashScreenProps {
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
   const [isLoading, setLoadingStatus] = useState(false)
@@ -45,7 +38,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     isValidateDepositAmountLoading,
     minDepositForAppliedCode,
     lastTransaction,
-    getAddCashAmountSuggestions,
     amountSuggestions,
   } = store.PaymentStore
   const { bannedState, suggestedAddCashAmounts } = store.AppStaticConfigStore
@@ -67,8 +59,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [value, onChangeText] = useState(amount + '')
   const [defaultValue, pushDefaultValue] = useState('')
 
-  // const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
-  const featuredPromoCards = allPromoCards
+  const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
+  // const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFERSSS'].includes(item.couponTag))
+  // const featuredPromoCards = allPromoCards
 
   useEffect(() => {
     (async () => {
@@ -188,7 +181,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 <View style={styles.CouponView}>
                   <Text style={styles.CouponCodeText}>{appliedDepositCode}</Text>
                   <TouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
-                    <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue04} />
+                    <Icon name={'header-cross-filled'} size={14} color={colors.inverseBlackWhiteColor} />
                   </TouchableOpacity>
                 </View>
               ) : (
@@ -280,47 +273,20 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const renderWelcomeCarousel = useCallback(({ item }) => {
-    const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName, couponTag } = item || {}
-    const isExclusive = couponTag === 'MY OFFER'
     return (
-      <CardView style={[styles.CarouselCard, featuredPromoCards.length === 1 && { width: Device.screenWidth - 32 }]}>
-        <View style={styles.GameTypeBadge}>
-          <View style={styles.RibbonLower} />
-          <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
-          <Text style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</Text>
-        </View>
-        <View style={styles.ApplyButtonWrapper}>
-          <View style={styles.PromoCodeWrapper}>
-            <Text style={styles.CodeText}>{code}</Text>
-          </View>
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ApplyButton} onPress={() => {
-            store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
-          }}>
-            <Text style={styles.ApplyButtonText}>{appliedDepositCode === code ? 'Applied' : 'Apply'}</Text>
-          </TouchableOpacity>
-        </View>
-        <View style={styles.MinDepositContainer}>
-          <Text style={styles.PromoInfoTitleText}>Min Deposit: </Text>
-          <Text style={styles.PromoInfoTitleText}>{'\u20B9'}{convertNumberToCommasKLC(minDeposit, false, true)}</Text>
-        </View>
-        <View style={styles.PromoDescriptionContainer}>
-          {tournamentName ? <Ticket/> : <Coin/> }
-          <Text numberOfLines={2} style={styles.PromoDescriptionText}>{description}</Text>
-        </View>
-        <View style={styles.PromoCardBottomContainer}>
-          <View style={styles.PromoCardBottomValueContainer}>
-            <Text style={styles.PromoInfoTitleText}>Coin Criteria: </Text>
-            <Text style={styles.PromoInfoInfoText}>{'\u20B9'}{convertNumberToCommasKLC(coinCriteria, false, true)}</Text>
-          </View>
-          <View style={styles.PromoCardBottomValueContainer}>
-            <Text style={styles.PromoInfoTitleText}>Expiry: </Text>
-            <Text style={styles.PromoExpiryText}>
-              {moment(expireOn).format('MMM D, yyyy hh:mm A')}
-            </Text>
-          </View>
-        </View>
-      </CardView>
-    ) }, [appliedDepositCode])
+      <OfferListItemNew
+        code={item.code}
+        minDeposit={item.minDeposit}
+        description={item.description}
+        coinCriteria={item.coinCriteria}
+        expireOn={item.expireOn}
+        tournamentName={item.tournamentName}
+        couponTag={item.couponTag}
+        containerStyle={featuredPromoCards?.length > 1 ? {} : styles.FullWidthOffer}
+        shouldNavigateToAddCash={false}
+      />
+    )
+  }, [appliedDepositCode])
 
   if (!personalInformation.firstName || personalInformation.firstName === 'none') {
     return (
@@ -393,7 +359,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                   >
                     <View style={styles.SectionHeaderRedirectionContainer}>
                       <Text style={styles.SectionRedirectionText}>View All</Text>
-                      <SectionRedirection fill={'#000'} width={20}/>
+                      <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20}/>
                     </View>
                   </TouchableOpacity>
                 </View>
@@ -415,13 +381,15 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                       }
                     )}
                   />
-                  <CustomScrollBar
-                    indicator={indicator}
-                    visibleWidth={visibleWidth}
-                    wholeWidth={wholeWidth}
-                    containerWidth={50}
-                    indicatorWidth={15}
-                  />
+                  {featuredPromoCards?.length > 1 &&
+                    <CustomScrollBar
+                      indicator={indicator}
+                      visibleWidth={visibleWidth}
+                      wholeWidth={wholeWidth}
+                      containerWidth={50}
+                      indicatorWidth={15}
+                    />
+                  }
                 </View>
               </>
             ) : offersAndPromotionsCard()}

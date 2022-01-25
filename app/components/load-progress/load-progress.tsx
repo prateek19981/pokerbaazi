@@ -1,11 +1,13 @@
 import * as React from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { LoadProgressProps } from './load-progress.props'
-import { styles } from './load-progress.styles'
-import { colors } from '../../../app/theme'
+import { makeStyles } from './load-progress.styles'
+import { useTheme } from '../../../app/theme'
 import { CardView } from '../card-view/card-view'
 
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { visible } = props
 
   return (
@@ -15,7 +17,7 @@ export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) 
           style={styles.ActivityIndicator}
           animating={visible}
           hidesWhenStopped={true}
-          color={colors.palette.blue04}
+          color={isDark ? colors.palette.white : colors.palette.blue04}
           size="large"
         />
         <View style={styles.LoadingTextContainer}>

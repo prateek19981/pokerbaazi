@@ -3,14 +3,15 @@ import { FlatList, Text, TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
-import { styles } from './cashier-offers.styles'
+import { makeStyles } from './cashier-offers.styles'
 import { translate } from '@translate'
 import { images, trackCustomEvent } from '@utils'
-import { OfferListItem } from './components/offer-list-item/offer-list-item'
+import { OfferListItemNew } from './components/offer-list-item-new/offer-list-item-new'
 import { config } from '@config'
+import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 124
 const screenId = 'Offers'
@@ -22,13 +23,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const couponRef = useRef(null)
   const rootStore = useStores()
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [refreshing, setRefreshing] = useState(false)
   const [couponCode, setCouponCode] = useState('')
   const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
 
   const { getPromoCodes, allPromoCards } = rootStore.PromoCardStore
-  const { appliedDepositCode } = rootStore.PaymentStore
-  const { personalInformation, getProfileDetails } = rootStore.UserStore
+  const { getProfileDetails } = rootStore.UserStore
   const authDetails = rootStore.AuthStore
 
   useEffect(() => {
@@ -88,10 +91,12 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Offers'} />
+      <ScreenHeader
+        title={'Offers'}
+      />
       {/* Enter Coupon View */}
       <View style={styles.TopContainer}>
-        <View style={styles.InputContainer}>
+        <CardView style={styles.InputContainer}>
           <BetterInput
             placeholder={'Enter Coupon Code'}
             isAnimationRequired={false}
@@ -103,6 +108,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             value={couponCode}
             returnKeyType={'done'}
             onFocus={sendFirebaseEvent}
+            style={{ color: colors.inverseBlackWhiteColor }}
           />
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -111,7 +117,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
           >
             <Text style={styles.ApplyText}>APPLY</Text>
           </TouchableOpacity>
-        </View>
+        </CardView>
       </View>
       <View style={styles.TabsContainer}>
         {isPromoCodesLoading && !refreshing ? (
@@ -123,17 +129,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             data={allPromoCards}
             renderItem={({ item }) => {
               return (
-                <OfferListItem
-                  isApplied={item.isApplied}
+                <OfferListItemNew
                   code={item.code}
-                  isExpired={item.isExpired}
-                  expireOn={item.expireOn}
                   minDeposit={item.minDeposit}
-                  coinCriteria={item.coinCriteria}
-                  couponTag={item.couponTag}
                   description={item.description}
-                  appliedDepositCode={appliedDepositCode}
-                  applyForCoupon={applyForCoupon}
+                  coinCriteria={item.coinCriteria}
+                  expireOn={item.expireOn}
+                  tournamentName={item.tournamentName}
+                  couponTag={item.couponTag}
+                  shouldNavigateToAddCash={true}
                 />
               )
             }}

@@ -13,7 +13,7 @@ import { useTheme } from '@theme'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
-import { makeStyles } from './cashier-add-cash.styles'
+import { makeStyles } from './cashier-main.styles'
 
 export interface CashierMainProps {}
 
