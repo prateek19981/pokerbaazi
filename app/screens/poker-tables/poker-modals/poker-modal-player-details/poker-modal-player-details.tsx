@@ -256,7 +256,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       device: (gameAnonymous && isOpponent) ? '' : device,
       location: (gameAnonymous && isOpponent) ? '' : location,
       isAnonymous: gameAnonymous,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
+      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
+      isTourney: isTourney,
     })
     currentUserId.current = userId
     notesInputModalRef.current.setUserName(username)

@@ -36,6 +36,7 @@ interface PlayerInfoData {
   stake: string | number
   stakeInKLC: string|number
   stakeInBB: string
+  isTourney: boolean
 }
 
 interface PlayerInfoRef {
@@ -281,6 +282,13 @@ export const PlayerInfo = memo(
       // Setting user stake
       stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
       stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
+
+      tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      if (infoData.isTourney) {
+        tabBarRef.current.setNativeProps({ display: 'flex' })
+      } else {
+        tabBarRef.current.setNativeProps({ display: 'none' })
+      }
 
     }).current
 
