@@ -86,7 +86,6 @@ export const PokerSetTables = observer(
         }
       }
     }).current
-    console.log(store.zoomlobbyConnector, '==')
 
     useEffect(() => {
       (async () => {

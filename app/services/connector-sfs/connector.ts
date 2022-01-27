@@ -767,7 +767,7 @@ export class SfsConnector extends SfSBaseConnector {
     try {
       console.info('onRoomJoined called ', evtParams.room._name, this.address)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
-        this.emit('room_joined', evtParams.room._name)
+        this.emit('room_joined', { roomName: evtParams.room._name, zoomLobbyAddress: this.address })
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
           const {
             isJoinSimilarTableAllowed,

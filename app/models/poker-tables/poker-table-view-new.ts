@@ -54,6 +54,8 @@ const pokerTableInitState = () => ({
 
   connected: false,
   newGameEngine: true,
+
+  zoomLobbyAddress: null
 })
 
 const pokerTableGameState = (self) => ({
@@ -89,7 +91,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.zoomLobbyConnectedListener)
+    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener('login_success', self.zoomLobbyConnectedListener)
     self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
   }),
 
@@ -98,7 +100,6 @@ const pokerTableModelHooks = (self) => ({
     self.connector = self.env.getSfsConnector(address)
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
-    self.rootStore.zoomLobbyConnector.on('login_success', self.zoomLobbyConnectedListener)
     self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
@@ -164,7 +165,10 @@ const pokerTableModelHooks = (self) => ({
 
   roomJoinListener: (data) => {
     if (isAlive(self)) {
-      // self.setRoom(data)
+      if (data.roomName === self.roomId) {
+        self.zoomLobbyAddress = data.zoomLobbyAddress
+        self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].on('login_success', self.zoomLobbyConnectedListener)
+      }
     }
   },
 
@@ -373,7 +377,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.zoomLobbyConnector.removeListener('login_success', self.zoomLobbyConnectedListener)
+    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener('login_success', self.zoomLobbyConnectedListener)
     self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     self.c.destroy()
   }),
