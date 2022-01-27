@@ -19,9 +19,9 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
     borderRadius: 6,
-    marginBottom: 20,
     paddingVertical: 20,
     paddingHorizontal: 14,
+    justifyContent: 'center',
   } as ViewStyle,
 
   GamesChipIconStyle: {
@@ -32,18 +32,21 @@ export const styles = StyleSheet.create({
 
   TextParagraph: {
     fontSize: 14,
+    lineHeight: 20,
     color: colors.palette.black,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimary: {
-    fontSize: 15,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 15,
+    fontSize: 14,
+    lineHeight: 20,
     color: colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
