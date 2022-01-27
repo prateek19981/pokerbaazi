@@ -1,21 +1,24 @@
-import React, { FunctionComponent, memo } from 'react'
+import React, { FunctionComponent, memo, useMemo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
-import { FlatList } from '@utils'
+import { Device } from '@utils'
 import { useStores } from '@models'
 
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
+import { LayoutProvider, RecyclerView } from '@components'
 
 const ITEM_HEIGHT = 40
+const ITEM_WIDTH = Device.screenWidth * 0.8
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = useGameState(table?.roomId)
+
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
@@ -45,24 +48,28 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
+  const layoutProvider = useMemo(() => new LayoutProvider(
+    (index) => index,
+    (type, dim) => {
+      dim.width = ITEM_WIDTH
+      dim.height = ITEM_HEIGHT
+    }), [playerEntriesList])
 
   return (
-    <FlatList
-      data={playerEntriesList}
-      keyExtractor={(item, index) => item.userName + index}
-      renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
-      stickyHeaderIndices={[0]}
-      initialNumToRender={8}
-      style={styles.ListContainer}
-      getItemLayout={getItemLayout}
-      // Fix for scrollbar placement issue in FlatList - https://github.com/facebook/react-native/issues/26610
-      scrollIndicatorInsets={{ right: 1 }}
-    />
+    <>
+      <ListHeader/>
+      <RecyclerView
+        data={playerEntriesList}
+        renderItem={renderItems}
+        layoutProvider={layoutProvider}
+        ListEmptyComponent={() =>
+          <View style={styles.ListContainer}>
+            <Text style={styles.EmptyList}>No records available !</Text>
+          </View>
+        }
+        containerStyle={styles.ListContainer}
+      />
+    </>
   )
 }
 )
