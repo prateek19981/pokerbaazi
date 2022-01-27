@@ -462,10 +462,10 @@ export class SfsConnector extends SfSBaseConnector {
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
 
-  joinedTables = []
+  joinedTables = {}
   joinedRoom = {}
   autoOpenTableData = {}
-  zoomLobbyServerAddress = null
+  zoomLobbyServerAddress = []
   reconnectAttemptCount = 0
 
   static sessionId = null
@@ -560,6 +560,9 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    if (evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_details') {
+      console.log(evtParams.cmd, 'wohoo')
+    }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
@@ -665,15 +668,21 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      this.joinedTables = []
+      this.joinedTables = {}
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           serverRoomSetMap[serverAddress].forEach((tableName) => {
-            if (tableName && tableName.includes('Lobby_ZOOM_') && !this.zoomLobbyServerAddress) {
-              const [address] = serverAddress.split(';')
-              this.zoomLobbyServerAddress = address
+            const [address] = serverAddress.split(';')
+            if (tableName && tableName.includes('Lobby_ZOOM_')) {
+              if (!this.zoomLobbyServerAddress.includes(address)) {
+                this.zoomLobbyServerAddress.push(address)
+              }
             }
-            this.joinedTables.push(tableName)
+            if (!this.joinedTables[address]) {
+              this.joinedTables[address] = [tableName]
+            } else {
+              this.joinedTables[address].push(tableName)
+            }
           })
         }
       })

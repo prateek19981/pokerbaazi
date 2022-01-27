@@ -117,6 +117,7 @@ const rootStoreVolatileProps = () => ({
   sfsLobbyConnector: null,
   isSfsLobbyConnected: false,
   zoomLobbyConnector: { },
+  zoomLobbyCount: 0,
   isZoomLobbyConnected: {},
   isNewServerFull: false
 })
@@ -167,6 +168,7 @@ const rootAppStateActions = (self) => {
     },
     setZoomLobbyConnector: (connector, address) => {
       if (!self.zoomLobbyConnector[address] || self.zoomLobbyConnector[address] !== connector) {
+        self.zoomLobbyCount++
         self.zoomLobbyConnector[address] = connector
         self.zoomLobbyConnector[address].on('login_success', () => {
           self.isZoomLobbyConnected[address] = true
@@ -175,6 +177,7 @@ const rootAppStateActions = (self) => {
           self.isZoomLobbyConnected[address] = false
           // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
         })
+
       }
     },
     setZoomLobbyConnected: (value) => {

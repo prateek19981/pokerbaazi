@@ -156,10 +156,14 @@ const pokerTableMainActions = (self) => ({
     if (!self.activeTable) return null
     let resolver
     let promise = new Promise(resolve => { resolver = resolve })
-    self.rootStore.zoomLobbyConnector.on('join_similar_table', (data) => {
-      resolver(data)
-      promise = new Promise(resolve => { resolver = resolve })
+    // TODO - Check if once can be used instead of on and check promise
+    Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+      self.rootStore.zoomLobbyConnector[address].on('join_similar_table', (data) => {
+        resolver(data)
+        promise = new Promise(resolve => { resolver = resolve })
+      })
     })
+
     self.activeTable.c.joinSimilar(buyInAmount)
     const tableData = yield promise
     if (tableData.isJoinSimilartable && tableData.tableName) {

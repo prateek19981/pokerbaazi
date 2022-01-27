@@ -298,21 +298,24 @@ const authSessionActions = (self) => ({
                 try {
                   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
                   const sfsLoginData = yield sfsLoginPromise
-                  if (sfsLoginData.zoomLobbyServerAddress) {
-                    const zoomLobbyConnector = self.env.getSfsConnector(sfsLoginData.zoomLobbyServerAddress)
-                    self.rootStore.setZoomLobbyConnector(zoomLobbyConnector)
-                    if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
-                      let resolver
-                      const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-                      const loginSuccess = data => {
-                        resolver(data)
+                  if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                    sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
+                      const zoomLobbyConnector = self.env.getSfsConnector(address)
+                      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+                      if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
+                        let resolver
+                        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+                        const loginSuccess = data => {
+                          resolver(data)
+                        }
+                        zoomLobbyConnector.once('login_success', loginSuccess)
+                        zoomLobbyConnector.initSFS()
+                        await zoomLobbyLogin
+                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.joinedTables[address])
+                        zoomLobbyConnector.off('login_success', loginSuccess)
                       }
-                      zoomLobbyConnector.once('login_success', loginSuccess)
-                      zoomLobbyConnector.initSFS()
-                      yield zoomLobbyLogin
-                      zoomLobbyConnector.setZoomLobbyData(sfsLoginData.joinedTables)
-                      zoomLobbyConnector.off('login_success', loginSuccess)
-                    }
+                    })
+
                   }
                 } catch (e) {
                   sfsConnector.removeAllListeners()

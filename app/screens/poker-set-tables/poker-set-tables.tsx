@@ -90,9 +90,9 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async () => {
-        if (Object.keys(store.zoomlobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
-          Object.keys(store.zoomlobbyConnector).forEach((address) => {
-            if (store.isZoomLobbyConnected[address]) {
+        if (Object.keys(store.zoomLobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+          Object.keys(store.zoomLobbyConnector).forEach((address) => {
+            if (!store.isZoomLobbyConnected[address]) {
               store.zoomLobbyConnector[address].on('sfsConnector', handleTourneyStarting)
             } else {
               store.zoomLobbyConnector[address].removeListener('sfsConnector', handleTourneyStarting)
@@ -103,7 +103,7 @@ export const PokerSetTables = observer(
           store.sfsLobbyConnector.autoOpenTables()
         }
       })()
-    }, [store.isSfsLobbyConnected])
+    }, [store.isSfsLobbyConnected, store.zoomLobbyCount])
 
     useEffect(() => {
       (async () => {
