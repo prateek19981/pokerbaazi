@@ -127,7 +127,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {filteredFeeds.length > 0 &&
+      {filteredFeeds?.length > 0 &&
       <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={isFocused}/>}
       {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
         : onVideoError ? <View style={styles.AbsoluteLoader}>{onVideoErrorComponent()}</View> : <FlatList

@@ -65,6 +65,7 @@ export const schoolTabBarOptions: BottomTabNavigationOptions = {
   tabBarActiveTintColor: colors.palette.blue04,
   tabBarInactiveTintColor: colors.palette.gray,
   tabBarAllowFontScaling: false,
+  tabBarAdaptive: false,
   tabBarStyle: { justifyContent: 'flex-start', },
   lazy: true,
   headerShown: false,

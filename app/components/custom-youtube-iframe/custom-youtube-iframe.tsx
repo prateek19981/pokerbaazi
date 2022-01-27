@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
@@ -52,7 +52,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     }
   }, [props.videoId])
 
-  const onStateChange = async (state) => {
+  const onStateChange = useCallback(async (state) => {
     if (onVideoProgress) {
       if (state === 'playing') {
         addVideoProgressListener()
@@ -61,7 +61,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
       }
     }
     onChangeStateCustom(state)
-  }
+  }, [])
 
   return <YoutubeIframe
     webViewStyle={[styles.WebView, styles.WebViewContent]}
