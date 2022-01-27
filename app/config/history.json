@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-01-27T07:57:04.635Z",
+    "version": "2.1.85+staging-test.soft",
+    "changes": [
+      "Leaderboard crash fixed"
+    ]
+  },
+  {
     "time": "2022-01-25T10:18:38.154Z",
     "version": "2.1.84+staging-test.soft",
     "changes": [
