@@ -31,6 +31,7 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
   const store = useStores()
   const navigation = useNavigation()
   const { code, minDeposit = 0, description, coinCriteria = 0, expireOn, tournamentName, couponTag, shouldNavigateToAddCash = true, containerStyle = {} } = props || {}
+  const showTag = ['FEATURED', 'SPECIAL', 'MY OFFER'].includes(couponTag)
   const isExclusive = couponTag === 'MY OFFER'
   const { appliedDepositCode } = store.PaymentStore
 
@@ -49,11 +50,15 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
 
   return (
     <CardView style={[styles.CarouselCard, containerStyle]}>
-      <View style={styles.GameTypeBadge}>
-        <View style={styles.RibbonLower} />
-        <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
-        <Text style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</Text>
-      </View>
+      {showTag
+        ? (
+          <View style={styles.GameTypeBadge}>
+            <View style={styles.RibbonLower} />
+            <CustomImage source={images[isExclusive ? 'image_exclusive_ribbon_icon' : 'image_ribbon_upper']} style={styles.RibbonUpper}/>
+            <Text style={[styles.Ribbon, styles.FeaturedText]}>{ isExclusive ? 'EXCLUSIVE' : 'FEATURED'}</Text>
+          </View>
+          )
+        : null}
       <View style={styles.ApplyButtonWrapper}>
         <View style={styles.PromoCodeWrapper}>
           <Text style={styles.CodeText}>{code}</Text>

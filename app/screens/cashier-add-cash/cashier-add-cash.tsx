@@ -282,7 +282,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         expireOn={item.expireOn}
         tournamentName={item.tournamentName}
         couponTag={item.couponTag}
-        containerStyle={featuredPromoCards?.length > 1 ? {} : styles.FullWidthOffer}
+        containerStyle={featuredPromoCards?.length > 1 ? styles.NonFullWidthOffer : styles.FullWidthOffer}
         shouldNavigateToAddCash={false}
       />
     )

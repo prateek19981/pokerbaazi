@@ -492,5 +492,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FullWidthOffer: {
     width: Device.screenWidth - 32
+  },
+
+  NonFullWidthOffer: {
+    width: 290
   }
 })

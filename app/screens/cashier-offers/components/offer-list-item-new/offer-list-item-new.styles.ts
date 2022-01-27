@@ -96,12 +96,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MinDepositContainer: {
     flexDirection: 'row',
-    marginTop: 10,
+    marginTop: 6,
     marginBottom: 5
   } as ViewStyle,
 
   PromoInfoTitleText: {
-    color: colors.palette.greyA2,
+    color: colors.palette.grey7b,
     fontSize: 10,
     lineHeight: 12,
     fontFamily: fonts.regular,
