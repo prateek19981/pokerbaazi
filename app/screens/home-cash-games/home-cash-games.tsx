@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCarousel, ScreenHeader, HeaderAddCashButton } from '@components'
 import { translate } from '@translate'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
@@ -45,10 +45,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList, filterDetails, list } = store.HomeCashGamesGroupsStore
+  const practiceGamesList = list.filter((item) => {
+    return item.listType === GAME_LIST_TYPE.PRACTICE_GAME
+  })
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const { totalBalance } = store.CashierStore
+  const showCustomPracticeGame = totalBalance < 10 && isCashGames
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -184,10 +189,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   isLoading={isLoading}
                   isRefreshing={isRefreshing}
                   isPlaceholderVisible={isFetchingData || isLoading}
-                  list={filteredList}
+                  list={showCustomPracticeGame ? [practiceGamesList[0], ...filteredList] : filteredList}
                   onRefresh={onRefresh}
                   onItemPress={onPress}
                   showEmptyFooter = {gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
+                  gameListType={gameListType}
                 />
                 )
           }

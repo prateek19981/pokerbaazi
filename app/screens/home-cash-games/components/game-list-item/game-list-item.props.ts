@@ -15,4 +15,5 @@ export interface ListItemProps {
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean
+  gameListType?: string
 }

@@ -23,15 +23,16 @@ export interface GameListProps {
   onRefresh
   onItemPress
   showEmptyFooter: boolean
-  flatListStyle?
+  flatListStyle?,
+  gameListType?: string
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle, gameListType } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} />
+      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType}/>
     },
     [onItemPress],
   )

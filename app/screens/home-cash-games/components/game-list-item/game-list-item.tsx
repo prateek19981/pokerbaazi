@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { GameVariants } from '@constants'
+import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
@@ -11,17 +11,20 @@ import { makeStyles } from './game-list-item.styles'
 import { useTheme } from '@theme'
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
-  const { item, onPress, isPlaceholder } = props
+  const { item, onPress, isPlaceholder, gameListType } = props
   const {
     gameId = 0,
     bigBlind = 1,
     smallBlind = 1,
     playersCount = 0,
     minBuyIn = 0,
+    coinType = 1,
   } = item
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const showCustomPracticeBadge = gameListType === GAME_LIST_TYPE.CASH_GAME && coinType === 2
 
   const getContentValue = (item) => {
     if (item) {
@@ -35,49 +38,72 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     <View style={styles.Container}>
       <CardView
         isTouchable={true} shadowRatio={0.1} onPress={() => onPress(item)}
-        style={styles.CardView}
+        style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice]}
       >
-        <View style={styles.ContentContainer}>
-          {!isPlaceholder && (
-            <>
-              <View style={styles.TopContent}>
-                <View style={styles.ContentIconContainer}>
-                  <CustomImage
-                    style={styles.ContentIcon}
-                    source={images['image_cash_games_blinds_icon']}
-                  />
+        <View style={{ flexDirection: 'row' }}>
+          { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
+          <View style={styles.ContentContainer}>
+            {!isPlaceholder && (
+              <>
+                <View style={styles.TopContent}>
+                  <View style={styles.ContentIconContainer}>
+                    <CustomImage
+                      style={styles.ContentIcon}
+                      source={images['image_cash_games_blinds_icon']}
+                    />
+                  </View>
+                  <Text style={styles.ContentValue}>
+                    {getContentValue(item)}
+                  </Text>
+                  <Text style={styles.ContentText}>Blinds</Text>
                 </View>
-                <Text style={styles.ContentValue}>
-                  {getContentValue(item)}
-                </Text>
-                <Text style={styles.ContentText}>Blinds</Text>
-              </View>
-              <View style={styles.MiddleContent}>
-                <View style={styles.ContentIconContainer}>
-                  <CustomImage
-                    style={styles.ContentIcon}
-                    source={images['image_cash_games_players_icon']}
-                  />
+                <View style={styles.MiddleContent}>
+                  <View style={styles.ContentIconContainer}>
+                    <CustomImage
+                      style={styles.ContentIcon}
+                      source={images['image_cash_games_players_icon']}
+                    />
+                  </View>
+                  <Text style={styles.ContentValue}>
+                    {item && playersCount}
+                  </Text>
+                  <Text style={styles.ContentText}>Playing</Text>
                 </View>
-                <Text style={styles.ContentValue}>
-                  {item && playersCount}
-                </Text>
-                <Text style={styles.ContentText}>Playing</Text>
-              </View>
-              <View style={styles.BottomContent}>
-                <View style={styles.ContentIconContainer}>
-                  <CustomImage
-                    style={styles.ContentIcon}
-                    source={images['image_cash_games_buy_in_icon']}
-                  />
-                </View>
-                <Text
-                  style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
-                <Text style={styles.ContentText}>Min Buy-in</Text>
-              </View>
-            </>
-          )}
+                {
+                  coinType === 2
+                    ? (
+                        <View style={styles.BottomContentFree}>
+                          <View style={styles.FreeBuyinContainer}>
+                            <Text style={styles.ContentValueFree}>FREE</Text>
+                          </View>
+                          <Text style={styles.ContentTextFree}>Buy-in</Text>
+                        </View>
+                      )
+                    : (
+                        <View style={styles.BottomContent}>
+                          <View style={styles.ContentIconContainer}>
+                            <CustomImage
+                              style={styles.ContentIcon}
+                              source={images['image_cash_games_buy_in_icon']}
+                            />
+                          </View>
+                          <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
+                          <Text style={styles.ContentText}>Min Buy-in</Text>
+                        </View>
+                      )
+                }
+              </>
+            )}
+          </View>
         </View>
+        {showCustomPracticeBadge && (
+          <View style={styles.PracticeGameContainer}>
+            <View style={styles.PracticeGameBadge}>
+              <Text style={styles.PracticeGameBadgeText}>PRACTICE GAME</Text>
+            </View>
+            <Text style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</Text>
+          </View>
+        )}
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
