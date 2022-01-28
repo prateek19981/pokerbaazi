@@ -201,16 +201,22 @@ const authSessionActions = (self) => ({
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
+                self.isLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.rootStore.ToasterStore.showSnackbar({
                   status: SnackbarStatus.ERROR,
                   error: 'authApi.getGameTokenNotPresent',
                 }, { priority: ToasterPriority.HIGH })
+                self.isLoggedIn = false
+                yield self.clearUserSession()
+                yield self.reset(true, false)
+                yield signOutFirebase()
+                return { success: false }
               }
+            } else {
+              self.isLoggedIn = true
             }
-
-            self.isLoggedIn = true
 
             if (gameAuthToken) {
               const lobbyConnector = self.env.getLobbyConnector({

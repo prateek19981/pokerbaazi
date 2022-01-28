@@ -1,5 +1,29 @@
 [
   {
+    "time": "2022-01-28T02:27:29.491Z",
+    "version": "2.1.86+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2022-01-27T07:57:04.635Z",
+    "version": "2.1.85+staging-test.soft",
+    "changes": [
+      "Leaderboard crash fixed"
+    ]
+  },
+  {
+    "time": "2022-01-25T10:18:38.154Z",
+    "version": "2.1.84+staging-test.soft",
+    "changes": [
+      "LIC leaderboard changes",
+      "Leaderboard filters updated",
+      "Transactions screen refactoring",
+      "Withdrawal issue fixed"
+    ]
+  },
+  {
     "time": "2022-01-20T10:04:52.689Z",
     "version": "2.1.83+release.soft.force",
     "changes": [

@@ -34,18 +34,22 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const [isSelected, setIsSelection] = useState({})
   const randomNumberRef = useRef(randomNumberGenerator())
 
-  const { filteredCourses, courses } = store.PokerSchoolStore.Courses
+  const { courses } = store.PokerSchoolStore.Courses
+  const backdropPressed = useRef<boolean>(false)
 
   useEffect(() => {
-    if (isFocused && filteredCourses.length === 0) {
+    if (isFocused && courses.length === 0) {
       (async () => {
         setIsLoading(true)
         await store.PokerSchoolStore.Courses.fetchCoursesList()
         setIsLoading(false)
       })()
     }
-    setAppliedFilter({})
-    setIsSelection({})
+    return () => {
+      setAppliedFilter({})
+      setIsSelection({})
+      setIsVisible(false)
+    }
   }, [isFocused])
 
   const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
@@ -99,7 +103,41 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       return true
     })
 
-  const listArray = [...new Map(courses.map(item =>
+  const onHide = () => {
+    setIsVisible(false)
+    if (Object.keys(appliedFilter).length === 0 && !backdropPressed.current) {
+      setIsSelection({})
+    } else if (!backdropPressed.current) {
+      setIsSelection({ ...appliedFilter })
+    }
+  }
+
+  const onModalHide = () => {
+    backdropPressed.current = false
+    onHide()
+  }
+
+  const onBackDropPress = () => {
+    backdropPressed.current = true
+    onHide()
+  }
+
+  const onDonePress = () => {
+    setIsVisible(false)
+    setAppliedFilter({ ...isSelected })
+    const obj = {}
+    for (const [key, value] of Object.entries(isSelected)) {
+      if (key === 'language') {
+        obj[key] = value
+      }
+    }
+    trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+      obj)
+  }
+
+  const listArray = [...new Map(courses?.map(item =>
     [item[isType], item])).values()]
   return (
     <View style={styles.MainContainer}>
@@ -130,9 +168,9 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         /></>}
       <SwipeModal
         isVisible={isVisible}
-        onBackdropPress={() => setIsVisible(false)}
+        onBackdropPress={onBackDropPress}
         slideDirection={'bottom'}
-        onModalHide={() => setIsVisible(false)}
+        onModalHide={onModalHide}
         animationOffset={-500}
         showHeader={false}
         containerStyle={styles.FilterModalContainer}
@@ -142,20 +180,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
           <View style={styles.FilterHeaderContainer}>
             <Text style={styles.FilterModalHeader}>Select {isType}</Text>
             <Text style={styles.FilterDoneText}
-              onPress={() => {
-                setIsVisible(false)
-                setAppliedFilter({ ...isSelected })
-                const obj = {}
-                for (const [key, value] of Object.entries(isSelected)) {
-                  if (key === 'language') {
-                    obj[key] = value
-                  }
-                }
-                trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
-                  store.AuthStore.userNickname,
-                  store.AuthStore.userId,
-                  obj)
-              }}
+              onPress={onDonePress}
             >Done</Text>
           </View>
           {listArray.map((item, index) => {

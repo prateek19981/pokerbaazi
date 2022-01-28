@@ -30,6 +30,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     onFocus,
     focussed,
     onBlur,
+    autoCapitalize,
     ...rest
   } = props
   const isValue = !!trim(value)
@@ -183,6 +184,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         rightIcon={renderRightIcon()}
         leftIcon={renderLeftIcon()}
         placeholder={null}
+        autoCapitalize={autoCapitalize}
       />
     </View>
   )

@@ -124,7 +124,7 @@ const UserListComponent = forwardRef(
         ? config.CASH_PROMOTIONS_OFFERS
         : config.TOURNAMENT_PROMOTIONS_OFFERS)
     const data = [
-      ...(!!cashPromotionType && (leaderboardUserList.length > 0 || !!topUsers['rank1'].username) ? [{ section: 'licComponent' }] : []),
+      ...(!!cashPromotionType && (leaderboardUserList.length > 0 || !!topUsers['rank1']?.username) ? [{ section: 'licComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),

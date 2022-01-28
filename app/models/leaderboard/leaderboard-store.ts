@@ -7,9 +7,12 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { LeaderboardGameType } from './constant'
+import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 
 export const LeaderboardModel = types
-  .model('Leaderboard')
+  .model('Leaderboard', {
+    filterDetails: types.optional(LeaderboardListFilterModel, {}),
+  })
   .extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
@@ -35,6 +38,11 @@ export const LeaderboardModel = types
     updateDate: '',
     isDummyList: false,
     howItWorks: ''
+  }))
+  .views(self => ({
+    get filteredCashLeaderBoard() {
+      return self.filterDetails.filter(self.cashListData)
+    }
   }))
   .actions((self) => ({
 
@@ -154,7 +162,7 @@ export const LeaderboardModel = types
       }
 
       return []
-    }
+    },
 
   }))
   .actions(self => ({

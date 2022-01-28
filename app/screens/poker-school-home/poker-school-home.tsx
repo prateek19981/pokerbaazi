@@ -109,7 +109,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
-      store.CashierStore.getCashierData('balance-home', false, false)
     }
   }, [isFocused])
 
@@ -363,16 +362,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       </ScrollView>
     )
   }, [])
-
-  const getRightComponent = () => (
-    <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton
-        showBalance={true}
-        addChipsButtonStyle={styles.HeaderAddCashButton}
-        amountTextStyle={styles.AmountText}
-      />
-    </View>
-  )
 
   return (
     <View style={styles.Container}>

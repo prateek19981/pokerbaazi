@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { View, Text, ScrollView } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -37,6 +37,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const navigation = useNavigation()
   const rootStore = useStores()
+  const isFocused = useIsFocused()
 
   const { videoStatus, currentItem, nextItem, activeList, courseDetails, learningCoursesDetails, currentCourseId } = rootStore.PokerSchoolStore.Courses
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
@@ -91,6 +92,12 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     rootStore.PokerSchoolStore.Courses.getCurrentItemFromActiveList(videoId)
     rootStore.PokerSchoolStore.Courses.getNextItemFromActiveList(videoId)
   }
+
+  useEffect(() => {
+    if (isFocused) {
+      rootStore.PokerSchoolStore.Courses.getNextItemFromActiveList(currentItemIdRef.currentItemId)
+    }
+  }, [isFocused])
 
   useEffect(() => {
     setIsLoading(true)

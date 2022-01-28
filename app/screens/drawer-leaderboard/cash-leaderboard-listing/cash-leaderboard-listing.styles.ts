@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FilterContainer: {
-    marginLeft: 20,
     marginTop: 20,
     marginBottom: 5,
   } as ViewStyle,

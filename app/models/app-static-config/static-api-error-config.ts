@@ -151,7 +151,8 @@ export const apiErrorMessages = {
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
     'invalidEmail': 'Your given email is invalid',
     'emailIsRequired': 'Please verify your email before proceeding',
-    'yourGivenEmailIsAlreadyExistsInOurRecord': 'Your given email is already exists in our record'
+    'yourGivenEmailIsAlreadyExistsInOurRecord': 'Your given email is already exists in our record',
+    'yourGivenEmailIsInvalid': 'Your given email is not valid'
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
