@@ -170,33 +170,33 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
 }
 
-function processUserSitoutAction(this:RoomHandler, params:any) {
-  const userStatus = getUserStatusInfo.call(this, params)
-
-  if (this.parseString(params.userName) === this.sfs.mySelf._name) {
-    // change userid condition later
-    const reJoin = { isAutoSitout: false }
-    if (this.parseFloat(params.userChips) === 0) {
-      reJoin.isAutoSitout = true
-      this.fireDataEvent('table-update-auto-sitout-status', reJoin)
-      const gameState: any = { }
-      gameState.gameTableMessagesDetails = {
-        id: 299,
-        message: 'You need to add more chips to the table in order to continue.',
-        timestamp: null
-      }
-      gameState.gameHandId = this.parseInt(this.gameHandId)
-
-      // Show no balance message
-      this.fireAnimationEvent('table-common-message-show', gameState)
-      this.setBustOutShown(true)
-    }
-    this.fireAnimationEvent('table-rejoin-show', reJoin)
-  }
-
-  this.fireAnimationEvent('table-player-status', userStatus)
-
-}
+// function processUserSitoutAction(this:RoomHandler, params:any) {
+//   const userStatus = getUserStatusInfo.call(this, params)
+//
+//   if (this.parseString(params.userName) === this.sfs.mySelf._name) {
+//     // change userid condition later
+//     const reJoin = { isAutoSitout: false }
+//     if (this.parseFloat(params.userChips) === 0) {
+//       reJoin.isAutoSitout = true
+//       this.fireDataEvent('table-update-auto-sitout-status', reJoin)
+//       const gameState: any = { }
+//       gameState.gameTableMessagesDetails = {
+//         id: 299,
+//         message: 'You need to add more chips to the table in order to continue.',
+//         timestamp: null
+//       }
+//       gameState.gameHandId = this.parseInt(this.gameHandId)
+//
+//       // Show no balance message
+//       this.fireAnimationEvent('table-common-message-show', gameState)
+//       this.setBustOutShown(true)
+//     }
+//     this.fireAnimationEvent('table-rejoin-show', reJoin)
+//   }
+//
+//   this.fireAnimationEvent('table-player-status', userStatus)
+//
+// }
 
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
@@ -206,7 +206,7 @@ const ACTION_TO_PERFORM = {
   Raise: processUserRaiseAction,
   SB: processUserCallAction,
   BB: processUserCallAction,
-  Sitout: processUserSitoutAction
+  // Sitout: processUserSitoutAction
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {
