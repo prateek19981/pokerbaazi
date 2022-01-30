@@ -128,7 +128,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
     }
-  }, [currentItemIdRef.currentItemId, videoStatus])
+  }, [currentItemIdRef.currentItemId, videoStatus[currentItemIdRef.currentItemId]?.status, videoStatus[currentItemIdRef.currentItemId]?.watchedTime])
 
   const onErrorCustom = (event) => {
     setOnVideoError(true)

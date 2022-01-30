@@ -61,7 +61,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
       }
     }
     onChangeStateCustom(state)
-  }, [])
+  }, [onVideoProgress, onChangeStateCustom, addVideoProgressListener, removeVideoProgressListener])
 
   return <YoutubeIframe
     webViewStyle={[styles.WebView, styles.WebViewContent]}
