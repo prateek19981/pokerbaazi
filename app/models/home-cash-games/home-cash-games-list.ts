@@ -163,7 +163,7 @@ export const HomeCashGamesGroupsListModel = types
           yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
         } else {
           // Join the Zoom lobby before sending the request for game table in case of bust out
-          const onRoomJoined = (roomName) => {
+          const onRoomJoined = ({ roomName }) => {
             if (roomName === zoomLobbyName) {
               self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
             }

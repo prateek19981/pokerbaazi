@@ -120,6 +120,7 @@ const rootStoreVolatileProps = () => ({
   zoomLobbyCount: 0,
   isZoomLobbyConnected: {},
   isNewServerFull: false,
+  restoredZoomLobby: {}
 })
 
 const rootStoreViews = (self) => ({
@@ -172,6 +173,26 @@ const rootAppStateActions = (self) => {
               self.setSfsLobbyConnector(null)
             }
           })
+          self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
+            // Delete previous zoom lobby connectors
+            Object.keys(self.zoomLobbyConnector).forEach(address => {
+              delete self.zoomLobbyConnector[address]
+            })
+            self.zoomLobbyConnector = {}
+
+            const addressArr = data.map(restoreData => restoreData.serverAddress)
+            const newZoomLobbyAddress = [...new Set(addressArr)]
+
+            newZoomLobbyAddress.forEach((address:string) => {
+              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress === address).map(d => d.tableName)
+              const connector = self.env.getSfsConnector(address)
+              self.setZoomLobbyConnector(connector, address)
+              if (!connector.sfs?.isConnected || !connector.isConnected) {
+                connector.initSFS()
+              }
+            })
+
+          })
         }
       }
     },
@@ -185,6 +206,10 @@ const rootAppStateActions = (self) => {
         if (connector) {
           self.zoomLobbyConnector[address].on('login_success', () => {
             self.isZoomLobbyConnected[address] = true
+            if (self.restoredZoomLobby?.[address]?.length > 0) {
+              self.zoomLobbyConnector[address].setZoomLobbyData(self.restoredZoomLobby[address], true)
+              delete self.restoredZoomLobby[address]
+            }
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false

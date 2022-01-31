@@ -158,7 +158,7 @@ const pokerTableMainActions = (self) => ({
     let promise = new Promise(resolve => { resolver = resolve })
     // TODO - Check if once can be used instead of on and check promise
     Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-      self.rootStore.zoomLobbyConnector[address].on('join_similar_table', (data) => {
+      self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
         resolver(data)
         promise = new Promise(resolve => { resolver = resolve })
       })
