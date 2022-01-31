@@ -359,11 +359,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 </View>
                 <View style={styles.RowContainer}>
                   <View style={styles.ContainerItemsFlexEnd}>
-                    {isAddOnAvailable ? (
-                      <Text style={styles.TextMinion}>Re-buys</Text>
-                    ) : (
-                      <Text style={styles.TextMinion}>Re-entries</Text>
-                    )}
+                    <Text style={styles.TextMinion}>Re-entries/Rebuys</Text>
                   </View>
                   <View style={styles.CircleContainer}>
                     <View style={styles.Circle} />
