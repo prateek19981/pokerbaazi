@@ -318,7 +318,7 @@ export const UserModel = types
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.emailUpdated',
+          error: 'accountApi.enterOtpToVerify',
         })
         return true
       } catch (error) {
