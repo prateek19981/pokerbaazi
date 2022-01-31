@@ -15,7 +15,6 @@ async function processResetData(this:RoomHandler, params) {
   this.fireDataEvent('table-reset', result)
   // Removing folded users for zoom
   if (this.foldedUsers.length > 0) {
-    console.log(this.foldedUsers, 'reset folded users')
     const foldedUsers = {
       seatIds: this.foldedUsers.map((users) => users.seatId),
       userWasSeated: false,

@@ -23,6 +23,7 @@ export const HomeCashGamesGroupsListModel = types
     isZoomFailed: false,
     openBuyInModal: false,
     zoomLobbyName: null,
+    zoomLobbyAddress: null,
     zoomTableData: {},
     zoomLobbyServerAddress: '',
     openingTable: false,
@@ -62,7 +63,8 @@ export const HomeCashGamesGroupsListModel = types
     setBuyInModal: function (openModal) {
       self.openBuyInModal = openModal
     },
-    setZoomLobbyName: function (name) {
+    setZoomLobby: function (name, address) {
+      self.zoomLobbyAddress = address
       self.zoomLobbyName = name
     },
     setZoomTableData: function (data) {
@@ -87,10 +89,7 @@ export const HomeCashGamesGroupsListModel = types
         }
       })
     },
-    // setZoomLobbyAddress: function (address: string) {
-    //   const [_address] = address.split(';')
-    //   self.zoomLobbyServerAddress = _address
-    // },
+
   }))
   .actions((self) => ({
     fetch: flow(function* (listType: string) {
@@ -121,7 +120,6 @@ export const HomeCashGamesGroupsListModel = types
         if (event === 'zoom-games') {
           self.setZoomList(self.convertZoomList(data.list))
           self.setLoader(false)
-          // self.setZoomLobbyAddress(data.serverAddress)
         }
       }
       self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
@@ -154,8 +152,8 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     leaveZoomLobby: flow(function* () {
-      yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(self.zoomLobbyName)
-      self.setZoomLobbyName('')
+      yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      self.setZoomLobby('', '')
       self.setBuyInModal(false)
     }),
     joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {

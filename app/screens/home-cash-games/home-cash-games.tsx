@@ -80,7 +80,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     setOpeningTable,
     openSelectedTable,
     setOpenSelectedTable,
-    setZoomLobbyName
+    setZoomLobby
   } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
@@ -157,7 +157,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }
 
   const handleJoinZoomLobby = async (item) => {
-    setZoomLobbyName(item.roomName)
+    setZoomLobby(item.roomName, item.serverAddress)
     if (store.isZoomLobbyConnected[item.serverAddress]) {
       const tables = store.PokerTables.openTables
       const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
