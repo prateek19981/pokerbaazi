@@ -82,6 +82,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           tableId: 'random',
           minBuyIn: activeTable.roomProperties.minBuyIn,
           maxBuyIn: activeTable.roomProperties.maxBuyIn,
+          gameId: activeTable.roomProperties.miniGameTypeId
         })
     }, []),
   )
