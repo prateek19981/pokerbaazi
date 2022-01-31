@@ -49,6 +49,7 @@ import resetTableData from './methods/game-table/table-reset'
 import straddle from './methods/game-table/table-set-straddle'
 import joinSimilar from './methods/game-table/lobby-join-similar-table'
 import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
+import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -223,6 +224,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
+      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage
     }
   }
 

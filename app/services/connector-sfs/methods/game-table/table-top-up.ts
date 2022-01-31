@@ -16,13 +16,14 @@ function processTopUp(this: RoomHandler, response) {
   gameState.timestamp = null
   // Animation Events
   if (this.parseBool(response.addedChip)) {
+    const currentSeatId = this.userList.find(user => user.username === this.sfs.mySelf._name)?.seatId
     userBalanceDetails.betChipsInfo = [{
       balance: this.parseFloat(response.currentTableAmount),
-      seatId: this.parseInt(response.tableIndex),
+      seatId: this.parseInt(currentSeatId),
     }]
     userBalanceDetails.timestamp = response.timestamp
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
-    this.fireAnimationEvent('table-rejoin-hide', reJoin)
+    // this.fireAnimationEvent('table-rejoin-hide', reJoin)
 
     // User was bust out and then user topUp was successful then set the flag bustOutShown to false
     this.setBustOutShown(false)
