@@ -447,8 +447,8 @@ export const PokerSchoolCoursesModel = types
           componentId: self.userLastSeenCoursesVideo[courseId].videoId,
           componentType: SchoolItemType.VIDEO,
           progressData: {
-            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
-            watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].watchedTime
+            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
+            watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime : null
           }
         })
       })

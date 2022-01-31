@@ -1,5 +1,5 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, Text, View } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import { FlatList, InteractionManager, RefreshControl, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -52,7 +52,10 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     }
   }, [isFocused])
 
-  const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+  const onPressCourseCard = useCallback((item) => {
+    InteractionManager.runAfterInteractions(() => {
+      navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
+    }) }, [])
 
   const listEmptyComponent = () => (
     <GenericErrorLottie

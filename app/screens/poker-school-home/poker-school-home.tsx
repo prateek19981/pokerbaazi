@@ -1,5 +1,15 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import {
+  Alert,
+  BackHandler,
+  FlatList,
+  InteractionManager,
+  RefreshControl,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { config } from '@config'
@@ -15,7 +25,7 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
-  CustomImage, HeaderAddCashButton,
+  CustomImage,
 } from '@components'
 import {
   DATE_FORMAT,
@@ -137,7 +147,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
-  const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
+  const onPressHomeCourse = useCallback((course) => {
+    InteractionManager.runAfterInteractions(() => {
+      navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
+    }) }, [])
 
   const onPressFreeLesson = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList)
