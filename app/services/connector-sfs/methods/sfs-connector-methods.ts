@@ -28,6 +28,7 @@ export const GAME_HAND_HISTORY = 'game.hand_history'
 export const ZOOM_GAME_PLAYER_ACTION = 'zoomgame.player_action'
 export const ZOOM_GAME_ADVANCE_PLAYER_ACTION = 'zoomgame.player_advance_action'
 export const THROW_OBJECT = 'game.throw_object'
+export const POKER_ODDS = 'game.poker_odds'
 
 /** Auto responses from server **/
 
@@ -181,5 +182,6 @@ export const events = [
   ZOOM_JOIN_TABLE_REQUEST,
   TABLE_QUIT_REQUEST,
   JOIN_SIMILAR_TABLE,
-  ZOOM_GO_TO_MY_TABLE
+  ZOOM_GO_TO_MY_TABLE,
+  POKER_ODDS
 ]

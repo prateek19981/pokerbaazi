@@ -5,7 +5,8 @@ function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Inuse') {
     return 'none'
   } else if (user.caption === 'Sitout') {
-    return 'sitOut'
+    // Disabling sit out for now
+    // return 'sitOut'
   } else {
     return user.caption.toLowerCase()
   }
@@ -47,11 +48,19 @@ function getUserData(this: RoomHandler, username) {
 // TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null, currentUserData: null }
+  const findingOpponents = { timestamp: null }
   let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
+
+  if (currentUser && currentUser.caption !== 'Sitout' && params.seatResponseDataList.length === 1) {
+    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+  } else {
+    this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+  }
+
   if (!currentUser) {
     const currentUserLeft = this.userList.find((users) => users.username === this.sfs.mySelf._name)
     if (currentUserLeft) {
@@ -216,25 +225,27 @@ async function processSeatInfo(this: RoomHandler, params) {
     }
   }
 
-  if (currentUser && currentUser.caption === 'Sitout' && !this.bustOutShown) {
-    const reJoin = { isAutoSitout: false }
-    if (this.parseFloat(currentUser.userChips) === 0) {
-      reJoin.isAutoSitout = true
-      this.fireDataEvent('table-update-auto-sitout-status', reJoin)
-      const gameState: any = {}
-      gameState.gameTableMessagesDetails = {
-        id: 299,
-        message: 'You need to add more chips to the table in order to continue.',
-        timestamp: null,
-      }
-      gameState.gameHandId = this.parseInt(this.gameHandId)
+  // Disabling sit out
 
-      // Show no balance message
-      this.fireAnimationEvent('table-common-message-show', gameState)
-      this.setBustOutShown(true)
-    }
-    this.fireAnimationEvent('table-rejoin-show', reJoin)
-  }
+  // if (currentUser && currentUser.caption === 'Sitout' && !this.bustOutShown) {
+  //   const reJoin = { isAutoSitout: false }
+  //   if (this.parseFloat(currentUser.userChips) === 0) {
+  //     reJoin.isAutoSitout = true
+  //     this.fireDataEvent('table-update-auto-sitout-status', reJoin)
+  //     const gameState: any = {}
+  //     gameState.gameTableMessagesDetails = {
+  //       id: 299,
+  //       message: 'You need to add more chips to the table in order to continue.',
+  //       timestamp: null,
+  //     }
+  //     gameState.gameHandId = this.parseInt(this.gameHandId)
+  //
+  //     // Show no balance message
+  //     this.fireAnimationEvent('table-common-message-show', gameState)
+  //     this.setBustOutShown(true)
+  //   }
+  //   this.fireAnimationEvent('table-rejoin-show', reJoin)
+  // }
 }
 
 export default {

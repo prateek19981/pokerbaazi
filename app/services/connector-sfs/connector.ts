@@ -49,6 +49,7 @@ import resetTableData from './methods/game-table/table-reset'
 import straddle from './methods/game-table/table-set-straddle'
 import joinSimilar from './methods/game-table/lobby-join-similar-table'
 import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
+import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -56,6 +57,8 @@ import { config } from '@config'
 
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
+export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
+
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
@@ -225,6 +228,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
+      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage
     }
   }
 
@@ -564,9 +568,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_details') {
-      console.log(evtParams.cmd, 'wohoo')
-    }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
@@ -612,8 +613,10 @@ export class SfsConnector extends SfSBaseConnector {
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
     console.log(`Disconnected ${reason} address - ${this.address}`)
+
+    this.emit('disconnected', reason)
+
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
-      this.emit('disconnected', reason)
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
@@ -664,7 +667,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     console.info('Login successful! for' + this.address)
-    // this.connected = true
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
@@ -672,7 +674,6 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      console.log(serverRoomSetMap,'ser')
       this.joinedTables = {}
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {

@@ -493,9 +493,16 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-win-percentage') {
       const winPercentagesInfo = { }
-      for (const user in params.winPercentages) {
-        const userInfo = gameState.state.userSeats.find(seat => seat.userId === Number(user))
-        if (userInfo) winPercentagesInfo[userInfo.seatId] = String(params.winPercentages[user])
+      if (table?.newGameEngine) {
+        for (const seatId in params.winPercentages) {
+          const userInfo = gameState.state.userSeats.find(user => user.seatId === Number(seatId))
+          if (userInfo) winPercentagesInfo[seatId] = String(params.winPercentages[seatId])
+        }
+      } else {
+        for (const user in params.winPercentages) {
+          const userInfo = gameState.state.userSeats.find(seat => seat.userId === Number(user))
+          if (userInfo) winPercentagesInfo[userInfo.seatId] = String(params.winPercentages[user])
+        }
       }
       blocks.dealCards.current && blocks.dealCards.current.showPercentage(winPercentagesInfo, time)
     }
@@ -855,6 +862,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-zoom-exit') {
       sharedComponents.menu.current && sharedComponents.menu.current.exitZoomTable()
+    }
+
+    else if (event === 'table-show-finding-opponents') {
+      modals.findingOpponents.current && modals.findingOpponents.current.show()
+    }
+
+    else if (event === 'table-hide-finding-opponents') {
+      modals.findingOpponents.current && modals.findingOpponents.current.hide()
     }
 
   }, [table, gameState])
