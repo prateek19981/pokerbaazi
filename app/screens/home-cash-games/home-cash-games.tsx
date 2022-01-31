@@ -158,6 +158,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const handleJoinZoomLobby = async (item) => {
     setZoomLobby(item.roomName, item.serverAddress)
+    setZoomGameItem(item)
     if (store.isZoomLobbyConnected[item.serverAddress]) {
       const tables = store.PokerTables.openTables
       const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
@@ -170,26 +171,21 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       if (!store.PokerTables.canJoinTables && !activeTable) {
         return showAlert()
       }
-
       const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
       if (isOpenTableIndex === -1) {
         await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
+        if (isOpenTableIndex > -1) {
+          return
+        }
       }
-      // TODO for exit table -
-      //  else {
-      //   self.env.sfsConnector[self.zoomLobbyServerAddress].fireDataEvent('zoom-go-to-table', {
-      //     tableName: activeTable?._name,
-      //     serverAddress: self.zoomLobbyServerAddress,
-      //   })
-      // }
+
     } else {
       await joinZoomLobby(item.roomName, item.serverAddress)
     }
     zoomGameBuyIn.current.show(item)
-    setZoomGameItem(item)
   }
 
   const onPress = useRef((item) => {

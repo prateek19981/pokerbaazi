@@ -275,7 +275,7 @@ const pokerTableModelHooks = (self) => ({
       self.serverAddress = data.serverAddress
       self.initializeConnector()
       yield self.connect()
-      self.room?.setTableShifted(true)
+      self.room?.setTableShifted(false)
     } else {
       // Sometimes previousTable is same as current table
       if (data.tableName !== self.roomId) {

@@ -215,6 +215,8 @@ const rootAppStateActions = (self) => {
             self.isZoomLobbyConnected[address] = false
             if (reason === SFS_MANUAL_DISCONNECTION_MSG) {
               self.setZoomLobbyConnector(null, address)
+              delete self.zoomLobbyConnector[address]
+              delete self.isZoomLobbyConnected[address]
             }
             // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
           })
