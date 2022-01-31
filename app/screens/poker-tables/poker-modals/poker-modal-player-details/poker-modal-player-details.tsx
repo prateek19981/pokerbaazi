@@ -233,9 +233,13 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const setData = async (seatId) => {
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = currGameState.current.state
+    const table = store.PokerTables.activeTable
+    
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
+    const foldedUser = table.c.foldedUsers.findIndex((user) => user.userId === userId)
+    
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
@@ -260,10 +264,12 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       stakeInBB,
       stakeInKLC,
       isOpponent,
-      device: (gameAnonymous && isOpponent) ? '' : device,
-      location: (gameAnonymous && isOpponent) ? '' : location,
+      device: gameAnonymous && isOpponent ? '' : device,
+      location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects
+      throwingObjectsEnabled:
+        !((table.newGameEngine && foldedUser !== -1 && userSeated) || !userSeated) &&
+        config.ENABLED_BLOCKS.throwingObjects,
     })
     currentUserId.current = userId
     currentUserName.current = username
