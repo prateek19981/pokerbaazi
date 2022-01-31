@@ -21,6 +21,9 @@ async function processLobbyDetails(this:SfsConnector, params) {
     ],
     serverAddress: params.mainLobbyZoomSharedData['11']['1'][0].serverAddress
   }
+  data.list.forEach(s=>{
+    console.log(s.roomName,s.serverAddress)
+  })
   this.fireDataEvent('zoom-games', data)
 }
 

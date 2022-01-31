@@ -36,6 +36,7 @@ export const PokerSetTables = observer(
     )
 
     const handleTourneyStarting = useRef((type, event, data) => {
+      console.log(type,event,'==',data)
       if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
         showTourneyStartAlert(data.userTourneyTable)
         tourneyTables.current = null
@@ -89,12 +90,16 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async () => {
+        console.log(store.zoomLobbyCount)
         if (Object.keys(store.zoomLobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+          // console.log(store.zoomLobbyConnector,'====')
           Object.keys(store.zoomLobbyConnector).forEach((address) => {
+            console.log(store.isZoomLobbyConnected[address]._events,'test')
             if (!store.isZoomLobbyConnected[address]) {
-              store.zoomLobbyConnector[address].on('sfsConnector', handleTourneyStarting)
+              console.log('zoomLobbyConnector',store.isZoomLobbyConnected[address])
+              store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
             } else {
-              store.zoomLobbyConnector[address].removeListener('sfsConnector', handleTourneyStarting)
+              store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
 
             }
           })

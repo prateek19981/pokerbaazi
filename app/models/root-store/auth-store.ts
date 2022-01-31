@@ -298,7 +298,10 @@ const authSessionActions = (self) => ({
                 try {
                   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
                   const sfsLoginData = yield sfsLoginPromise
+                  console.log(sfsLoginData,'==1auth')
+
                   if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                    console.log(sfsLoginData,'==2auth')
                     sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
                       const zoomLobbyConnector = self.env.getSfsConnector(address)
                       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)

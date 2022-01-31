@@ -168,6 +168,7 @@ const rootAppStateActions = (self) => {
     },
     setZoomLobbyConnector: (connector, address) => {
       if (!self.zoomLobbyConnector[address] || self.zoomLobbyConnector[address] !== connector) {
+        console.log('chla kya',address)
         self.zoomLobbyCount++
         self.zoomLobbyConnector[address] = connector
         self.zoomLobbyConnector[address].on('login_success', () => {

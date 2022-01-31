@@ -96,6 +96,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     return this.emit('sfsConnector', 'data', type, params)
   }
 
+  public fireLobbyDataEvent(type, params) {
+    return this.emit('zoomLobbyConnector', 'data', type, params)
+  }
+
   public fireAnimationEvent(type, params) {
     return this.emit('sfsConnector', 'animation', type, params)
   }
@@ -668,6 +672,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      console.log(serverRoomSetMap,'ser')
       this.joinedTables = {}
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
@@ -721,7 +726,7 @@ export class SfsConnector extends SfSBaseConnector {
     })
 
     if (openTableList.length > 0) {
-      this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
+      this.fireLobbyDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
     }
 
     // Once auto open table is called, reinitializing `autoOpenTableData`
