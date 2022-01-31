@@ -130,24 +130,28 @@ export const HomeCashGamesGroupsListModel = types
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
-      zoomLobbyConnector.initSFS()
-      let resolver
-      const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-      const loginListener = async(data) => {
-        await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-        resolver(data)
-      }
-      const zoomLobbyListener = (type, data, event) => {
-        if (event === 'open-zoom-buy-in') {
-          self.setBuyInModal(true)
-        } else if (event === 'zoom-go-to-table') {
-          self.setZoomTableData(data)
+      if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
+        zoomLobbyConnector.initSFS()
+        let resolver
+        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+        const loginListener = async (data) => {
+          await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+          resolver(data)
         }
-      }
-      zoomLobbyConnector.once('login_success', loginListener)
-      zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+        const zoomLobbyListener = (type, data, event) => {
+          if (event === 'open-zoom-buy-in') {
+            self.setBuyInModal(true)
+          } else if (event === 'zoom-go-to-table') {
+            self.setZoomTableData(data)
+          }
+        }
+        zoomLobbyConnector.once('login_success', loginListener)
+        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
 
-      yield zoomLobbyLogin
+        yield zoomLobbyLogin
+      } else {
+        yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      }
     }),
     leaveZoomLobby: flow(function* () {
       yield self.env.sfsConnector[self.zoomLobbyServerAddress].leaveRoomRequest(self.zoomLobbyName)
