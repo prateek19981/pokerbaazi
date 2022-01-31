@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-01-31T10:41:09.590Z",
+    "version": "2.1.90+release.soft.force",
+    "changes": [
+      "LIC Leaderboard is live. Your bankroll is insured, play without fear! 💰💰",
+      "Error messages in email verification process fixed",
+      "Color scheme refactored to reflect transaction statuses (Success : Green; Pending: Yellow; Failed: Red)",
+      "Commission transfer issues fixed"
+    ]
+  },
+  {
     "time": "2022-01-31T09:46:58.009Z",
     "version": "2.1.89+staging-test.soft",
     "changes": [
