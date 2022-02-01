@@ -3,14 +3,14 @@ import { Easing, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
 import { config } from '@config'
 
 import { CircularProgress } from '../animated-circular-progress'
 import { CustomImage } from '../custom-image'
 
-import { styles } from './audio-player-component.style'
+import { makeStyles } from './audio-player-component.style'
 
 interface MusicPlaceholderProps {
   playerType?: 'mini' | 'large' | 'hidden'
@@ -28,6 +28,8 @@ let currentAudio = null
 export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors)
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
 

@@ -1,10 +1,10 @@
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { StyleSheet, ViewStyle, TextStyle, ImageStyle } from 'react-native'
 import { Device } from '@utils'
 
 export const SPECIAL_SERIES_TAB_BAR_HEIGHT = Device.isAndroid ? 59 : 79
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   ContainerMini: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   TitleTextMini: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     marginHorizontal: 10
   } as TextStyle,
 
