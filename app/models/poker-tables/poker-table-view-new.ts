@@ -346,7 +346,7 @@ const pokerTableModelHooks = (self) => ({
       const payload = {
         gameType: isTourney ? 'tournament' : 'cash',
         userId: userIds.join(),
-        miniGameType: self.gameType,
+        miniGameType: self.room.roomProperties.miniGameTypeId,
       }
       yield Api.getMyCareerStats(payload)
     }
