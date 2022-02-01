@@ -570,6 +570,9 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    // if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
+    //   console.log(evtParams.cmd, this.sfs.mySelf._name)
+    // }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
@@ -729,7 +732,7 @@ export class SfsConnector extends SfSBaseConnector {
     })
 
     if (openTableList.length > 0) {
-      this.fireLobbyDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
+      this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
     }
 
     // Once auto open table is called, reinitializing `autoOpenTableData`
