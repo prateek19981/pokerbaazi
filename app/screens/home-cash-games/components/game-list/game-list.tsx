@@ -7,6 +7,7 @@ import { translate } from '@translate'
 
 import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
@@ -24,7 +25,7 @@ export interface GameListProps {
   onItemPress
   showEmptyFooter: boolean
   flatListStyle?,
-  gameListType?: string
+  gameListType?: GAME_LIST_TYPE
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {

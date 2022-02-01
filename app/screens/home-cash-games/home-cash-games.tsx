@@ -71,7 +71,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const onPress = useRef((item) => {
     trackCustomEvent(
       store.AuthStore,
-      translate(`trackingEventNames.cashStakeSelected`),
+      item.coinType === COIN_TYPE.CASH
+        ? translate(`trackingEventNames.cashStakeSelected`)
+        : (
+            isCashGames
+              ? translate(`trackingEventNames.cashListingPracticeStakeSelected`)
+              : translate(`trackingEventNames.practiceStakeSelected`)
+          ),
       {
         ...item
       },
