@@ -310,6 +310,8 @@
     "chatMessageSent": "GAME_CHAT_MESSAGE_SENT",
     "activeTableBadgeClicked": "ACTIVE_TABLE_BADGE_CLICKED",
     "cashStakeSelected": "CASH_STAKE_SELECTED",
+    "practiceStakeSelected": "PRACTICE_STAKE_SELECTED",
+    "cashListingPracticeStakeSelected": "CASH_LISTING_PRACTICE_STAKE_SELECTED",
     "cashTableSelected": "CASH_TABLE_SELECTED",
     "cashFilterApplied": "CASH_FILTER_APPLIED",
     "tournamentSelected": "TOURNAMENT_SELECTED",
