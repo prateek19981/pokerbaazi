@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { GAME_LIST_TYPE, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
@@ -11,20 +11,20 @@ import { makeStyles } from './game-list-item.styles'
 import { useTheme } from '@theme'
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
-  const { item, onPress, isPlaceholder, gameListType } = props
+  const { item, onPress, isPlaceholder, gameListType = GAME_LIST_TYPE.CASH_GAME } = props
   const {
     gameId = 0,
     bigBlind = 1,
     smallBlind = 1,
     playersCount = 0,
     minBuyIn = 0,
-    coinType = 1,
+    coinType = COIN_TYPE.CASH,
   } = item
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const showCustomPracticeBadge = gameListType === GAME_LIST_TYPE.CASH_GAME && coinType === 2
+  const showCustomPracticeBadge = gameListType === GAME_LIST_TYPE.CASH_GAME && coinType === COIN_TYPE.PRACTICE
 
   const getContentValue = (item) => {
     if (item) {
@@ -70,7 +70,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                   <Text style={styles.ContentText}>Playing</Text>
                 </View>
                 {
-                  coinType === 2
+                  coinType === COIN_TYPE.PRACTICE
                     ? (
                         <View style={styles.BottomContentFree}>
                           <View style={styles.FreeBuyinContainer}>

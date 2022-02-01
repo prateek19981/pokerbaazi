@@ -1,3 +1,5 @@
+import { GAME_LIST_TYPE } from '@constants'
+
 export interface HomeCashGamesItemInterface {
   id?: number,
   gameId?: number,
@@ -15,5 +17,5 @@ export interface ListItemProps {
   isLoading?: boolean
   index?: number
   isPlaceholder: boolean
-  gameListType?: string
+  gameListType?: GAME_LIST_TYPE
 }

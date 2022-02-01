@@ -3,15 +3,23 @@ import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
 import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CustomImageBackground, GenericErrorLottie, IconHeader, TinyCarousel, ScreenHeader, HeaderAddCashButton } from '@components'
+import {
+  CustomImageBackground,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
+} from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
-import { GameList, FilterButtons } from './components'
+import { FilterButtons, GameList } from './components'
 import { makeStyles } from './home-cash-games.styles'
 
 export interface HomeCashGamesProps {
@@ -45,15 +53,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { isLoading, isFailed, filteredList, filterDetails, list } = store.HomeCashGamesGroupsStore
-  const practiceGamesList = list.filter((item) => {
-    return item.listType === GAME_LIST_TYPE.PRACTICE_GAME
-  })
+  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
   const { totalBalance } = store.CashierStore
   const showCustomPracticeGame = totalBalance < 10 && isCashGames
+  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -189,7 +195,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                   isLoading={isLoading}
                   isRefreshing={isRefreshing}
                   isPlaceholderVisible={isFetchingData || isLoading}
-                  list={showCustomPracticeGame ? [practiceGamesList[0], ...filteredList] : filteredList}
+                  list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                   onRefresh={onRefresh}
                   onItemPress={onPress}
                   showEmptyFooter = {gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
