@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, Text, ScrollView, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, RefreshControl, InteractionManager } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -64,10 +64,12 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   }, [])
 
   useEffect(() => {
-    trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-      { courseId: courseId, courseName: individualCourseDetail.name })
+    InteractionManager.runAfterInteractions(async () => {
+      await trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
+        store.AuthStore.userNickname,
+        store.AuthStore.userId,
+        { courseId: courseId, courseName: individualCourseDetail.name })
+    })
   }, [])
 
   const onTextLayout = (e) => {

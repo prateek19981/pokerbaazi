@@ -33,6 +33,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
   const randomNumberRef = useRef(randomNumberGenerator())
+  const backdropPressed = useRef<boolean>(false)
 
   const { freeLessons } = store.PokerSchoolStore.Courses
 
@@ -102,6 +103,40 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
       isImage={true}
     />
 
+  const onHide = () => {
+    setIsVisible(false)
+    if (Object.keys(appliedFilter).length === 0 && !backdropPressed.current) {
+      setIsSelection({})
+    } else if (!backdropPressed.current) {
+      setIsSelection({ ...appliedFilter })
+    }
+  }
+
+  const onModalHide = () => {
+    backdropPressed.current = false
+    onHide()
+  }
+
+  const onBackDropPress = () => {
+    backdropPressed.current = true
+    onHide()
+  }
+
+  const onDonePress = () => {
+    setIsVisible(false)
+    setAppliedFilter({ ...isSelected })
+    const obj = {}
+    for (const [key, value] of Object.entries(isSelected)) {
+      if (key === 'language') {
+        obj[key] = value
+      }
+    }
+    trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
+      store.AuthStore.userNickname,
+      store.AuthStore.userId,
+      obj)
+  }
+
   return (
       <CustomSafeAreaView style={styles.MainContainer} edges={Device.isIOS ? ['bottom'] : []}>
         <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -112,7 +147,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           barStyle={'dark-content'}
         />
         {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
-          : <>{freeLessons.length > 0 &&
+          : <>{freeLessons?.length > 0 &&
             <FilterButtons
               filterDetails={appliedFilter}
               filterAudience={appliedFilter['audience']}
@@ -134,9 +169,9 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
             /></>}
         <SwipeModal
           isVisible={isVisible}
-          onBackdropPress={() => setIsVisible(false)}
+          onBackdropPress={onBackDropPress}
           slideDirection={'bottom'}
-          onModalHide={() => setIsVisible(false)}
+          onModalHide={onModalHide}
           animationOffset={-500}
           showHeader={false}
           containerStyle={styles.FilterModalContainer}
@@ -146,21 +181,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
             <View style={styles.FilterHeaderContainer}>
               <Text style={styles.FilterModalHeader}>Select {isType}</Text>
               <Text style={styles.FilterDoneText}
-                onPress={() => {
-                  setIsVisible(false)
-                  setAppliedFilter({ ...isSelected })
-                  const obj = {}
-                  for (const [key, value] of Object.entries(isSelected)) {
-                    if (key === 'language') {
-                      obj[key] = value
-                    }
-                  }
-
-                  trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
-                    store.AuthStore.userNickname,
-                    store.AuthStore.userId,
-                    obj)
-                }}
+                onPress={onDonePress}
               >Done</Text>
             </View>
             {[...new Map(freeLessons.map(item =>

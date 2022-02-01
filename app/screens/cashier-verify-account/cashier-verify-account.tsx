@@ -210,6 +210,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                       placeholder={'Email'}
                       value={email}
                       returnKeyType={'done'}
+                      autoCapitalize={'none'}
                       keyboardType={'email-address'}
                       descriptiveText="No spam, we promise!"
                       isError={errorMsgForEmail}

@@ -1,6 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Text, View } from 'react-native'
-import Clipboard from '@react-native-community/clipboard'
 
 import { CardView, CustomButton, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
@@ -13,9 +12,9 @@ import { useStores } from '@models'
 import { TransactionStatusBreakup } from '../transaction-status-breakup/transaction-status-breakup'
 import ArrowUp from '../../assets/status-arrow-up.svg'
 import ArrowDown from '../../assets/status-arrow-down.svg'
+import RewardsStar from './assets/rewards-star.svg'
 
 import { styles } from './transaction-list-item.styles'
-import RewardsStar from './assets/rewards-star.svg'
 
 export interface TransactionListItemProps {
   transaction: any
@@ -25,19 +24,15 @@ export interface TransactionListItemProps {
 
 const DepositCode = ({ depositCode }) => {
 
-  const onCopyCodePress = useCallback(() => {
-    Clipboard.setString('transaction.depositCode')
-  }, [depositCode])
-
   if (depositCode) {
     return (
       <>
         <View style={styles.ScissorIcon}>
           <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67} />
         </View>
-        <CustomTouchableOpacity style={styles.DepositCodeButton} onPress={onCopyCodePress}>
+        <View style={styles.DepositCodeButton}>
           <Text style={styles.DepositCodeButtonText}>{depositCode}</Text>
-        </CustomTouchableOpacity>
+        </View>
       </>
     )
   } else {
@@ -68,18 +63,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   } = props
 
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
-
-  // Initiated
-  // Pending
-  // Success
-  // Approved
-  // Credited
-  // Debited
-  // Failed
-  // Rejected
-  // Reverted
-  // In-Process
-  // Semi Approved
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status)
   const isReward = transactionType === 'REWARDS'
