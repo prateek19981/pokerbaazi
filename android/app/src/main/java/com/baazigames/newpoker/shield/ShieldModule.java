@@ -2,16 +2,23 @@ package com.baazigames.newpoker.shield;
 
 import android.util.Log;
 
+import androidx.annotation.Nullable;
+
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableMap;
+import com.facebook.react.modules.core.DeviceEventManagerModule;
 import com.shield.android.Shield;
+import com.shield.android.ShieldCallback;
+import com.shield.android.ShieldException;
+
+import org.json.JSONObject;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class ShieldModule extends ReactContextBaseJavaModule {
+public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCallback<JSONObject> {
 
   private ReactApplicationContext reactContext;
 
@@ -46,6 +53,7 @@ public class ShieldModule extends ReactContextBaseJavaModule {
     try {
       if (!isShieldInitialized()) {
         Shield shield = new Shield.Builder(reactContext.getCurrentActivity(), siteID, key)
+          .registerDeviceShieldCallback(this) // register callback
           .build();
         Shield.setSingletonInstance(shield);
       }
@@ -69,6 +77,26 @@ public class ShieldModule extends ReactContextBaseJavaModule {
     } catch (IllegalStateException e) {
       Log.e("Shield sendAttributes", e.toString());
     }
+  }
+
+  @Override
+  public void onSuccess(@Nullable JSONObject jsonObject) {
+    if (jsonObject != null) {
+      reactContext
+        .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+        .emit("ShieldDeviceResultsSuccess", jsonObject.toString());
+    }
+
+  }
+
+  @Override
+  public void onFailure(@Nullable ShieldException e) {
+    if (e != null) {
+      reactContext
+        .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
+        .emit("ShieldDeviceResultsFailure", e.getLocalizedMessage());
+    }
+
   }
 
 }

@@ -124,7 +124,7 @@ const UserListComponent = forwardRef(
         ? config.CASH_PROMOTIONS_OFFERS
         : config.TOURNAMENT_PROMOTIONS_OFFERS)
     const data = [
-      ...(!!cashPromotionType && (leaderboardUserList.length > 0 || !!topUsers['rank1']?.username) ? [{ section: 'licComponent' }] : []),
+      ...(!!cashPromotionType && (leaderboardUserList.length > 0 || !!topUsers?.rank1?.username) ? [{ section: 'licComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
       ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
       ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
@@ -173,7 +173,7 @@ const UserListComponent = forwardRef(
         <View style={styles.TopWinnerView}>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank2'].username}
+              {topUsers?.['rank2']?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -183,20 +183,20 @@ const UserListComponent = forwardRef(
               }}
             >
               <LeaderboardTwo style={styles.Badge} />
-              {topUsers['rank2'].prize === '' ? (
+              {topUsers?.rank2?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={styles.PrizeText}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank2'].prize
-                    : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank2?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <View style={styles.TopWinnerPoints}>
                   <Text style={styles.Points}>
-                    {convertNumberToCommasKLC(topUsers['rank2'].points, true, false) ?? '-'}
+                    {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
                   </Text>
                   <Text style={styles.PointsText}>
                     {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
@@ -207,7 +207,7 @@ const UserListComponent = forwardRef(
           </View>
           <View style={styles.BadgeTopWinner}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank1'].username}
+              {topUsers?.rank1?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -217,20 +217,20 @@ const UserListComponent = forwardRef(
               }}
             >
               <LeaderboardOne style={styles.Badge} />
-              {topUsers['rank1'].prize === '' ? (
+              {topUsers?.rank1?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={styles.PrizeText}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank1'].prize
-                    : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank1?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank1?.prize.split(' ')[0], true, false)}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <View style={styles.TopWinnerPoints}>
                   <Text style={styles.Points}>
-                    {convertNumberToCommasKLC(topUsers['rank1'].points, true, false) ?? '-'}
+                    {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
                   </Text>
                   <Text style={styles.PointsText}>
                     {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
@@ -241,7 +241,7 @@ const UserListComponent = forwardRef(
           </View>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank3'].username}
+              {topUsers?.rank3?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -251,20 +251,20 @@ const UserListComponent = forwardRef(
               }}
             >
               <LeaderboardThree style={styles.Badge} />
-              {topUsers['rank3'].prize === '' ? (
+              {topUsers?.rank3?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={styles.PrizeText}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank3'].prize
-                    : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank3?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <View style={styles.TopWinnerPoints}>
                   <Text style={styles.Points}>
-                    {convertNumberToCommasKLC(topUsers['rank3'].points, true, false) ?? '-'}
+                    {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
                   </Text>
                   <Text style={styles.PointsText}>
                     {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}
@@ -282,7 +282,7 @@ const UserListComponent = forwardRef(
         <View style={[styles.TopWinnerView, { justifyContent: 'space-around' }]}>
           <View style={styles.LICWinnerSide}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank2'].username}
+              {topUsers?.rank2?.username}
             </Text>
             <TouchableOpacity
               style={[styles.BadgeView, { alignItems: 'center' }]}
@@ -292,24 +292,24 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage source={images['image_lic_2']} style={styles.LICImage96} />
-              {topUsers['rank2'].prize === '' ? (
+              {topUsers?.rank2?.prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.LICPrizeText, styles.LICSecondPlacePrizeText]}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank2'].prize
-                    : convertNumberToCommasKLC(topUsers['rank2'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank2?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
                 </Text>
               )}
               <Text style={styles.LICScoreText}>
-                Score - {convertNumberToCommasKLC(topUsers['rank2'].points, true, false) ?? '-'}
+                Score - {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
               </Text>
             </TouchableOpacity>
           </View>
           <View>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank1'].username}
+              {topUsers?.rank1?.username}
             </Text>
             <TouchableOpacity
               style={[styles.BadgeView, { alignItems: 'center' }]}
@@ -319,24 +319,24 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage source={images['image_lic_1']} style={styles.LICImage112} />
-              {topUsers['rank1'].prize === '' ? (
+              {topUsers?.rank1?.prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.LICPrizeText, styles.LICFirstPlacePrizeText]}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank1'].prize
-                    : convertNumberToCommasKLC(topUsers['rank1'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank1?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank1?.prize?.split(' ')[0], true, false)}
                 </Text>
               )}
               <Text style={styles.LICScoreText}>
-                Score - {convertNumberToCommasKLC(topUsers['rank1'].points, true, false) ?? '-'}
+                Score - {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
               </Text>
             </TouchableOpacity>
           </View>
           <View style={styles.LICWinnerSide}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank3'].username}
+              {topUsers?.rank3?.username}
             </Text>
             <TouchableOpacity
               style={[styles.BadgeView, { alignItems: 'center' }]}
@@ -346,18 +346,18 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage source={images['image_lic_3']} style={styles.LICImage96} />
-              {topUsers['rank3'].prize === '' ? (
+              {topUsers?.rank3?.prize === '' ? (
                 <Text style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.LICPrizeText, styles.LICThirdPlacePrizeText]}>
                   {'\u20B9'}
                   {isPodium
-                    ? topUsers['rank3'].prize
-                    : convertNumberToCommasKLC(topUsers['rank3'].prize.split(' ')[0], true, false)}
+                    ? topUsers?.rank3?.prize
+                    : convertNumberToCommasKLC(topUsers?.rank3?.prize?.split(' ')[0], true, false)}
                 </Text>
               )}
               <Text style={styles.LICScoreText}>
-                Score - {convertNumberToCommasKLC(topUsers['rank3'].points, true, false) ?? '-'}
+                Score - {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
               </Text>
             </TouchableOpacity>
           </View>
@@ -370,7 +370,7 @@ const UserListComponent = forwardRef(
         <View style={styles.PodiumContainer}>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank2'].username}
+              {topUsers?.rank2?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -380,25 +380,25 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_silver_icon']} />
-              {topUsers['rank2'].prize === '' ? (
+              {topUsers?.rank2?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.PodiumPrize, { color: colors.palette.grey58 }]}>
                   {'\u20B9'}
-                  {topUsers['rank2'].prize}
+                  {topUsers?.rank2?.prize}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <Text style={styles.PodiumPoint}>
                   {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
-                  {convertNumberToCommasKLC(topUsers['rank2'].points, true, false)}
+                  {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false)}
                 </Text>
               )}
             </TouchableOpacity>
           </View>
           <View style={styles.BadgeTopWinner}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank1'].username}
+              {topUsers?.rank1?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -408,25 +408,25 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_gold_icon']} />
-              {topUsers['rank1'].prize === '' ? (
+              {topUsers?.rank1?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.PodiumPrize, { color: colors.palette.yellowA6 }]}>
                   {'\u20B9'}
-                  {topUsers['rank1'].prize}
+                  {topUsers?.rank1?.prize}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <Text style={styles.PodiumPoint}>
                   {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
-                  {convertNumberToCommasKLC(topUsers['rank1'].points, true, false)}
+                  {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false)}
                 </Text>
               )}
             </TouchableOpacity>
           </View>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
-              {topUsers['rank3'].username}
+              {topUsers?.rank3?.username}
             </Text>
             <TouchableOpacity
               style={styles.BadgeView}
@@ -436,18 +436,18 @@ const UserListComponent = forwardRef(
               }}
             >
               <CustomImage style={styles.PodiumMedal} source={images['image_nps_bronze_icon']} />
-              {topUsers['rank3'].prize === '' ? (
+              {topUsers?.rank3?.prize === '' ? (
                 <Text style={styles.PrizeText}>{'\u20B9'} 0</Text>
               ) : (
                 <Text style={[styles.PodiumPrize, { color: colors.palette.brown99 }]}>
                   {'\u20B9'}
-                  {topUsers['rank3'].prize}
+                  {topUsers?.rank3?.prize}
                 </Text>
               )}
               {!showEmptyComponentInList && (
                 <Text style={styles.PodiumPoint}>
                   {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
-                  {convertNumberToCommasKLC(topUsers['rank3'].points, true, false)}
+                  {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false)}
                 </Text>
               )}
             </TouchableOpacity>

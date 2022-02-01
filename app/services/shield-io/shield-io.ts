@@ -1,7 +1,12 @@
-import { NativeModules } from 'react-native'
+import { NativeEventEmitter, NativeModules } from 'react-native'
 import { config } from '@config'
 import { Device } from '../../utils/device'
 import { Sentry } from '../sentry'
+
+export enum ShieldEventsName {
+  ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',
+  ShieldDeviceResultFailure = 'ShieldDeviceResultsFailure'
+}
 
 const ShieldModule = NativeModules.ShieldModule
 
@@ -24,7 +29,7 @@ export const Shield = {
     }
   },
 
-  initShield: () => {
+  initShieldModule: () => {
     try {
       if (Device.isAndroid) {
         ShieldModule.initShield(config.SHIELD_CONFIG.SITE_ID, config.SHIELD_CONFIG.SECRET_KEY)
@@ -39,6 +44,7 @@ export const Shield = {
     try {
       if (Device.isAndroid) {
         sessionId = await ShieldModule.getSessionId()
+        // console.log('shield sessionId', sessionId)
       }
       return sessionId
     } catch (err) {
@@ -56,9 +62,39 @@ export const Shield = {
           method: method.toString(),
         }
         ShieldModule.sendAttributes(screenName, data)
+        // console.log('ShieldModule Success sendShieldAttributes', data)
       }
     } catch (err) {
+      // console.log('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
+    }
+  },
+
+  addDeviceResultsListener: async (listener) => {
+    try {
+      if (Device.isAndroid) {
+        const shieldEvents = new NativeEventEmitter(ShieldModule)
+        shieldEvents.addListener(
+          ShieldEventsName.ShieldDeviceResultSuccess,
+          (data) => {
+            // console.log(ShieldEventsName.ShieldDeviceResultSuccess, data)
+            listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
+          }
+        )
+        shieldEvents.addListener(
+          ShieldEventsName.ShieldDeviceResultFailure,
+          (error) => {
+            // console.error(ShieldEventsName.ShieldDeviceResultFailure, error)
+            listener(ShieldEventsName.ShieldDeviceResultFailure, error)
+          }
+        )
+        return shieldEvents
+      }
+      return false
+    } catch (err) {
+      // console.log('ShieldModule Error addDeviceResultsListener', err)
+      Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
+      return false
     }
   }
 }
