@@ -422,6 +422,8 @@ const authSessionActions = (self) => ({
       self.isLoggedIn = false
       self.autoLogout = autoLogout
       self.isVerified = true
+      self.avatarId = 1
+      self.userNickname = ''
     }
   }),
 

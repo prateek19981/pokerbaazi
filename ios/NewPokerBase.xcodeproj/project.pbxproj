@@ -718,7 +718,7 @@
 				"${PODS_ROOT}/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase-frameworks.sh",
 				"${PODS_ROOT}/HyperSDK/HyperSDK.framework",
 				"${PODS_ROOT}/Salvator/Salvator.framework",
-				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/iphoneos/hermes.framework",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/hermes.framework/hermes",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (

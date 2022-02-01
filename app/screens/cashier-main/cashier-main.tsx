@@ -509,7 +509,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
             <CommissionBalanceSection/>
             <OtherBalanceSection/>
             <OthersSection/>
-
+            <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
             <View style={styles.PaddingBottom} />
           </ScrollView>
       }

@@ -149,11 +149,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   return (
     <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor }]}>
 
-      <View style={styles.RowContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
-        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
-      </View>
-
       <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={true} />
 
       <TextInput
@@ -164,14 +159,22 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         underlineColorAndroid={null}
       />
 
-      <TextInput
-        style={styles.FairPlayText}
-        ref={blockerFairPlayMessageRef}
-        defaultValue={translate('pokerTable.fairPlayMessage')}
-        editable={false}
-        underlineColorAndroid={null}
-        multiline={true}
-      />
+      <View style={styles.RowContainer}>
+        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
+        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+      </View>
+
+      <View style={styles.FairPlayContainer}>
+        <CustomImage style={styles.BulbImage} source={images['image_bulb']}/>
+        <TextInput
+          style={styles.FairPlayText}
+          ref={blockerFairPlayMessageRef}
+          defaultValue={translate('pokerTable.fairPlayMessage')}
+          editable={false}
+          underlineColorAndroid={null}
+          multiline={true}
+        />
+      </View>
 
       <View style={styles.BottomViewContainer}>
         <View style={styles.SecuredByContainer}>
