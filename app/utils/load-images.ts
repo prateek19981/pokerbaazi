@@ -638,6 +638,7 @@ export const images = {
   'image_offers': getSource(require('../screens/cashier-main/assets/offers/offers.png')),
   'image_coins_summary': getSource(require('../screens/cashier-main/assets/coins-summary/coins-summary.png')),
   'image_account_security': getSource(require('../screens/cashier-main/assets/account-security/account-security.png')),
+  'image_cashier_footer': getSource(require('../screens/cashier-main/assets/cashier-footer.png')),
   'image_pay_amazon': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/amazon-pay-round.png')),
   'image_pay_bhim': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/bhim-round.png')),
   'image_pay_generic_upi': getSource(require('../screens/cashier-add-cash-method/assets/payment-logos/generic-upi-round.png')),
@@ -708,6 +709,7 @@ export const images = {
   'image_satellite_step_satty': getSource(require('../screens/home-tourney-satellite-explanation/assets/step-satty.webp')),
   'image_satellite_tickets': getSource(require('../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
   'image_satellite_multi_flight': getSource(require('../screens/home-tourney-satellite-explanation/assets/multi-flight.webp')),
+  'image_bulb': getSource(require('../components/screen-blocker/assets/bulb.webp')),
   'baazi_fair_play': getSource(require('../components/screen-blocker/assets/baazi-fair-play.webp')),
   'tick_circle': getSource(require('../components/screen-blocker/assets/tick-circle.webp')),
 }

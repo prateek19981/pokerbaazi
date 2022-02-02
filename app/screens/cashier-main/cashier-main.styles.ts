@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { ImageStyle } from 'react-native-fast-image'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
@@ -333,4 +334,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     minWidth: 60,
     textAlign: 'right'
   } as TextStyle,
+
+  FooterImage: {
+    width: 222,
+    height: 47,
+    alignSelf: 'center',
+    marginVertical: 50,
+  } as ImageStyle,
 })
