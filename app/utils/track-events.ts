@@ -213,16 +213,16 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
     console.error('Tried user: ', userId, username, method, deviceParams)
   }
 }
-//
-// const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {
-//   try {
-//     await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
-//   } catch (e) {
-//     Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-//     console.error('Exception in trackEventShieldLogin', e)
-//     console.error('Tried user: ', userId, username, method, deviceParams)
-//   }
-// }
+
+const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {
+  try {
+    await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
+  } catch (e) {
+    Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    console.error('Exception in trackEventShieldLogin', e)
+    console.error('Tried user: ', userId, username, method, deviceParams)
+  }
+}
 
 const trackEventShieldRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
@@ -338,7 +338,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
   await trackEventBranchLogin(userId, username, method, user, deviceParams)
   await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  // await trackEventShieldLogin(userId, username, method, user, deviceParams)
+  await trackEventShieldLogin(userId, username, method, user, deviceParams)
   await trackEventCleverTapOnBoard(userId, username, user)
 }
 
