@@ -125,7 +125,9 @@ import {
   PokerSchoolThankYou,
   HomeTourneySatelliteExplanation,
   PokerSchoolPracticeGames,
-  AppSettings,
+  AppSettingsMain,
+  AppSettingsTheme,
+  AppSettingsGame,
   PokerSchoolLearning,
 } from '@screens'
 import * as styles from './app-navigator.styles'
@@ -217,7 +219,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       }
       <LobbyTabs.Screen name='Winners' component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
-      <LobbyTabs.Screen name='More' component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
+      <LobbyTabs.Screen name='More' component={AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
   )
 })
@@ -379,7 +381,9 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='AppSettings' component={AppSettings} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsMain' component={AppSettingsMain} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />

@@ -5,14 +5,14 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { AppTheme } from '../../models/app-static-config/app-static-config-store'
-import { makeStyles } from './app-settings.styles'
+import { AppTheme } from '../../../models/app-static-config/app-static-config-store'
+import { makeStyles } from './app-settings-theme.styles'
 import { config } from '@config'
 import { images } from '@utils'
 
-interface AppSettingsProps {}
+interface AppSettingsThemeProps {}
 
-export const AppSettings: FunctionComponent<AppSettingsProps> = observer(() => {
+export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -47,19 +47,16 @@ export const AppSettings: FunctionComponent<AppSettingsProps> = observer(() => {
     <View style={styles.Container}>
       <ScreenHeader
         containerStyle={styles.HeaderContainer}
-        title={'App Settings'}
+        title={'App Appearance'}
         titleColor={colors.headerTitleColor}
       />
-      <View style={styles.SectionHeader}>
-        <View style={styles.CashBalanceTitle}>
-          <Text style={styles.StaticText}>App Theme</Text>
-        </View>
+      <View style={styles.ThemeSection}>
+        <CardView style={styles.CardView}>
+          {renderAppTheme('Use System Appearance', AppTheme.DEFAULT)}
+          {renderAppTheme('Light Theme', AppTheme.LIGHT)}
+          {renderAppTheme('Dark Theme', AppTheme.DARK)}
+        </CardView>
       </View>
-      <CardView style={styles.CardView}>
-        {renderAppTheme('Use System Appearance', AppTheme.DEFAULT)}
-        {renderAppTheme('Light Theme', AppTheme.LIGHT)}
-        {renderAppTheme('Dark Theme', AppTheme.DARK)}
-      </CardView>
     </View>
   )
 })

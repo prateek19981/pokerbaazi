@@ -89,7 +89,7 @@ export * from './cashier-tds-certificate/cashier-tds-certificate'
 export * from './cashier-gift-card/cashier-gift-card'
 export * from './cashier-gift-card-status/cashier-gift-card-status'
 export * from './cashier-pan-verified-bonus/cashier-pan-verified-bonus'
-export * from './app-settings/app-settings'
+export * from './app-settings'
 
 export * from './poker-set-tables/poker-set-tables'
 export * from './home-private-games/home-private-games'

@@ -171,7 +171,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {!Device.isRelease && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('AppSettings')}
+            onPress={() => onPressNavigateToScreen('AppSettingsMain')}
             style={styles.Button}
           >
             <Icon name={'more-terms'} size={20} />
