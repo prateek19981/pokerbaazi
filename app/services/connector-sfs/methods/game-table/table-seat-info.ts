@@ -131,7 +131,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     this.setFoldedUsers([])
     return
   }
-
+  // console.log(this.userList, params.seatResponseDataList,'==')
   if (
     this.userList.length > 0 &&
     this.userList.length > params.seatResponseDataList.length
@@ -139,9 +139,9 @@ async function processSeatInfo(this: RoomHandler, params) {
     const leftUsers = this.userList.filter(
       ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
     )
+    // console.log(leftUsers, 'leftUsers', this.tableResetEvent)
 
-    if (currentUser &&
-      params.seatResponseDataList.length === 1) {
+    if (this.tableResetEvent) {
       const foldedUsers = {
         seatIds: leftUsers.map((users) => users.seatId),
         userWasSeated: false,
@@ -156,6 +156,7 @@ async function processSeatInfo(this: RoomHandler, params) {
       })
 
       this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
+      this.setTableResetEvent(false)
 
     } else {
       leftUsers
@@ -185,7 +186,7 @@ async function processSeatInfo(this: RoomHandler, params) {
       }
     }
 
-    if (areSeatsChanged && this.userList.length === 1) {
+    if (areSeatsChanged) {
       const currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
       if (currentUser) {
         previousUserSeatId = currentUser.seatId
