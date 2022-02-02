@@ -107,6 +107,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: SETTINGS_ITEM_PADDING,
   } as ViewStyle,
 
   SettingsIconTitleContainer: {
@@ -143,7 +144,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 1,
     backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyEB,
     marginLeft: 46,
-    marginTop: SETTINGS_ITEM_PADDING,
   } as ViewStyle,
 
   SettingsBottomBorderDisabled: {

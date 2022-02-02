@@ -11,42 +11,14 @@ import {
   ScreenHeader,
   Switch,
 } from '@components'
-import { colors, Icon, palette, useTheme } from '@theme'
+import { Icon, palette, useTheme } from '@theme'
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
-import { Device, images } from '@utils'
+import { images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
 interface AppSettingsMainProps {}
-
-const enableAppAppearance = !Device.isRelease
-
-const options = [
-  { key: 'play-app-music', showSwitch: true, disabled: false, title: "App Background Music", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
-  { key: 'app-appearance', disabled: !enableAppAppearance, title: enableAppAppearance ? "App Appearance" : "App Appearance (Coming Soon)", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
-  { key: 'game-settings', disabled: false, title: "Game Settings", iconColor: colors.palette.blueAFE, iconName: "more_game_settings_icon", navigateTo: "AppSettingsGame", navigationParams: {} },
-]
-
-const profileOption = { key: 'my-profile', title: "", iconColor: colors.palette.red4E, iconName: "", navigateTo: "DrawerMyInfo", navigationParams: {} }
-
-const moreOptions = [
-  { key: 'invite-&-earn', title: "Invite Friends, Earn Money", iconColor: colors.palette.redFE, iconName: "more_invite_friends_icon", navigateTo: "Referral", navigationParams: {} },
-  { key: 'how-to-play', title: "How To Play Poker", iconColor: colors.palette.orangeFE, iconName: "more_how_to_play_icon", navigateTo: "BrowserView", navigationParams: { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
-  { key: 'responsible-gaming', title: "Responsible Gaming", iconColor: colors.palette.blueAFE, iconName: "more_responsible_icon", navigateTo: "ResponsibleGaming", navigationParams: {} },
-  { key: 'baazi-fair-play', title: "Baazi Fair Play", iconColor: colors.palette.blueAFE, iconName: "more_app_music_icon", navigateTo: "BrowserView", navigationParams: { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false } },
-  { key: 'helpdesk', title: "Helpdesk", iconColor: colors.palette.purple57, iconName: "more_helpdesk_icon", navigateTo: "BrowserView", navigationParams: { uri: config.HELP_DESK, title: 'Helpdesk', showHeader: false } },
-  { key: 'poker-school', title: "Poker School", iconColor: colors.palette.purple57, iconName: "more_poker_school_icon", navigateTo: "BrowserView", navigationParams: { uri: Device.isIOS ? config.POKERBAAZI_SCHOOL : config.POKERBAAZI_SCHOOL_PLAY_STORE, title: 'PokerBaazi School' } },
-]
-
-const moreOptions2 = [
-  { key: 'security-&--privacy', title: "Security & Privacy Policy", iconColor: colors.palette.green35C, iconName: "more_privacy_icon", navigateTo: "BrowserView", navigationParams: { uri: config.SECURITY_PP, title: 'Security & Privacy Policy' } },
-  { key: 'rng-certification', title: "RNG Certification", iconColor: colors.palette.green35C, iconName: "more_rng_icon", navigateTo: "BrowserView", navigationParams: { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
-  { key: 'careers', title: "Careers", iconColor: colors.palette.redFE, iconName: "more_careers_icon", navigateTo: "BrowserView", navigationParams: { uri: config.JOBS, title: 'Jobs' } },
-  { key: 'about-us', title: "About Us (Baazi Games)", iconColor: colors.palette.redFE, iconName: "more_about_us_icon", navigateTo: "BrowserView", navigationParams: { uri: config.ABOUT_US, title: 'About Us (Baazi Games)' } },
-  { key: 'terms-of-use', title: "Terms of Use", iconColor: colors.palette.blueAFE, iconName: "more_terms_icon", navigateTo: "BrowserView", navigationParams: { uri: config.TERMS_OF_USE, title: 'Terms of Use' } },
-  { key: 'legality', title: "Legality", iconColor: colors.palette.blueAFE, iconName: "more_legality_icon", navigateTo: "BrowserView", navigationParams: { uri: config.LEGALITY, title: 'Legality' } },
-]
 
 export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer(() => {
   const navigation = useNavigation()
@@ -56,6 +28,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const playAppMusic = store.AppStaticConfigStore.playAppMusic
   const { avatarImage, userNickname } = store.AuthStore
+  const moreConfig = store.AppStaticConfigStore.getMoreOptions()
+
   const { personalInformation } = store.UserStore
   let helperText1 = personalInformation?.mobile
   if (personalInformation?.email) {
@@ -63,7 +37,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const handleNavigate = useRef((item) => {
-    if (item.key === 'app-appearance' && !enableAppAppearance) {
+    if (item.key === 'app-appearance' && item.disabled) {
       Alert.alert(
         'Love Dark Mode ? 😉',
         'Coming soon to your favourite poker app'
@@ -79,10 +53,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     }
   }
 
-  const renderProfileComponent = () => {
+  const RenderProfileComponent = ({ item }) => {
     return (
       <CustomTouchableOpacity
-        onPress={() => handleNavigate(profileOption)}
+        onPress={() => handleNavigate(item)}
+        key={item.key}
       >
         <CardView style={styles.ProfileContainer}>
           <View style={styles.ProfileAvatarInformationContainer}>
@@ -121,7 +96,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     }
   }
 
-  const renderItem = ({ item, index }, optionsLength = 0) => {
+  const RenderSettingsRow = ({ item, index, optionsLength }) => {
     return (
       <CustomTouchableOpacity
         style={[
@@ -143,8 +118,18 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
           </View>
           {renderRightComponent(item)}
         </View>
-        <View style={[styles.SettingsBottomBorder, (index + 1) === optionsLength && styles.SettingsBottomBorderDisabled]}></View>
+        {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}></View>}
       </CustomTouchableOpacity>
+    )
+  }
+
+  const RenderSettings = ({ optionsCategories }) => {
+    return (
+      <View style={styles.SectionContainer} key={optionsCategories.key}>
+        {optionsCategories.items.map((item, index) => (
+          <RenderSettingsRow key={item.key} item={item} index={index} optionsLength={optionsCategories.items.length} />
+        ))}
+    </View>
     )
   }
 
@@ -157,22 +142,15 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       <ScrollView
         contentContainerStyle={styles.FlatListContainer}
       >
-        {renderProfileComponent()}
-        <View style={styles.SectionContainer}>
-          {options.map((item, index) => (
-            renderItem({ item, index }, options.length)
-          ))}
-        </View>
-        <View style={styles.SectionContainer}>
-          {moreOptions.map((item, index) => (
-            renderItem({ item, index }, moreOptions.length)
-          ))}
-        </View>
-        <View style={styles.SectionContainer}>
-          {moreOptions2.map((item, index) => (
-            renderItem({ item, index }, moreOptions.length)
-          ))}
-        </View>
+        {
+          moreConfig.map((optionsCategories) => {
+            if (optionsCategories.key === 'profile-options') {
+              return <RenderProfileComponent item={optionsCategories.items[0]} key={optionsCategories.key} />
+            } else {
+              return <RenderSettings optionsCategories={optionsCategories} key={optionsCategories.key} />
+            }
+          })
+        }
         <View style={styles.PaddingBottom} />
       </ScrollView>
       <CardView style={styles.NeedHelpContainer}>

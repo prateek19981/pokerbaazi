@@ -15,6 +15,7 @@ import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
+import { moreConfig } from './static-more-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -29,7 +30,8 @@ export const AppStaticConfigData = {
   satelliteDescriptionDialog,
   kycConfig,
   homeConfigDefault,
-  loaderConfig
+  loaderConfig,
+  moreConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -64,6 +66,7 @@ export const AppStaticConfigModel = types
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
+    moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -125,5 +128,10 @@ export const AppStaticConfigModel = types
           ? (errorJson?.[message] || errorJson?.['fallbackMessage'] || '')
           : (errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || '')
       ).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
+    },
+
+    getMoreOptions: function() {
+      self.moreConfig = moreConfig
+      return self.moreConfig
     },
   }))
