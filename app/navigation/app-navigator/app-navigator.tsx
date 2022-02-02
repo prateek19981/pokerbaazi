@@ -381,7 +381,6 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='AppSettingsMain' component={AppSettingsMain} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>

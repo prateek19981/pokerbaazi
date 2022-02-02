@@ -14,7 +14,7 @@ export const moreConfig = [
     items: [
       { key: 'play-app-music', showSwitch: true, disabled: false, title: "Play Music On App Launch", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
       { key: 'game-settings', showSwitch: false, disabled: false, title: "Game Settings", iconColor: colors.palette.blueAFE, iconName: "more_game_settings_icon", navigateTo: "AppSettingsGame", navigationParams: {} },
-      { key: 'app-appearance', showSwitch: false, disabled: !Device.isRelease, title: !Device.isRelease ? "App Appearance (Coming Soon)" : "App Appearance", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
+      { key: 'app-appearance', showSwitch: false, disabled: Device.isRelease, title: Device.isRelease ? "App Appearance (Coming Soon)" : "App Appearance", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
     ]
   },
   {

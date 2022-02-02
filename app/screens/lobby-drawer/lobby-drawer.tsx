@@ -6,17 +6,21 @@ import { observer } from 'mobx-react-lite'
 import { Divider, IconAvatar, CustomImage } from '@components'
 import { useStores } from '@models'
 import { Device, getDisplayVersion, images, isHermes, trackEventCleverTap } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
+import SettingsIcon from './assets/settings-icon.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
-import { styles } from './lobby-drawer.styles'
+import { makeStyles } from './lobby-drawer.styles'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
   const { rewardsEnabled, socialMedia, darkThemeEnabled } = store.AppStaticConfigStore
@@ -69,7 +73,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}
           style={styles.Button}
         >
-          <Icon name={'lobby-drawer-my-profile'} size={20} />
+          <Icon name={'lobby-drawer-my-profile'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>My Profile</Text>
         </TouchableOpacity>
         {Device.isFull && (
@@ -81,7 +85,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             }}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-cashier'} size={20} />
+            <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Cashier</Text>
           </TouchableOpacity>
         )}
@@ -91,7 +95,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('CashierOffers')}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-promotion'} size={20} />
+            <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </TouchableOpacity>
         )}
@@ -101,7 +105,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('Rewards')}
             style={styles.Button}
           >
-            <Icon name={'footer-rewards-inactive'} size={20} />
+            <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </TouchableOpacity>
         )}
@@ -111,7 +115,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('DrawerMyCareer')}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-my-career'} size={20} />
+            <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
           </TouchableOpacity>
         )}
@@ -121,7 +125,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('CashierTransactions')}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-my-transactions'} size={20} />
+            <Icon name={'lobby-drawer-my-transactions'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Transactions</Text>
           </TouchableOpacity>
         )}
@@ -131,7 +135,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('DrawerMyTickets')}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-my-tickets'} size={20} />
+            <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Tickets</Text>
           </TouchableOpacity>
         )}
@@ -141,7 +145,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}
             style={styles.Button}
           >
-            <Icon name={'lobby-drawer-leaderboard'} size={20} />
+            <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
           </TouchableOpacity>
         )}
@@ -151,7 +155,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('DrawerHandHistory')}
             style={styles.Button}
           >
-            <HandHistoryIcon />
+            <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>Hand History</Text>
           </TouchableOpacity>
         )}
@@ -164,20 +168,18 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               showHeader: false,
             })}
             style={styles.Button}>
-            <Icon name={'fair-play'} size={20} />
+            <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
           </TouchableOpacity>
         )}
-        {!Device.isRelease && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('AppSettingsMain')}
-            style={styles.Button}
-          >
-            <Icon name={'more-terms'} size={20} />
-            <Text style={styles.MenuItemText}>{'App Settings'}</Text>
-          </TouchableOpacity>
-        )}
+        <TouchableOpacity
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          onPress={() => onPressNavigateToScreen('More')}
+          style={styles.Button}
+        >
+          <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
+          <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
+        </TouchableOpacity>
         {Device.isFree && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -189,7 +191,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             }
             style={styles.Button}
           >
-            <Icon name={'table-hands'} size={20} />
+            <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>How To Play Poker</Text>
           </TouchableOpacity>
         )}
@@ -204,7 +206,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             }
             style={styles.Button}
           >
-            <Icon name={'more-terms'} size={20} />
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Terms of Use</Text>
           </TouchableOpacity>
         )}
@@ -214,7 +216,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={store.AppStaticConfigStore.toggleRewards}
             style={styles.Button}
           >
-            <Icon name={'more-terms'} size={20} />
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>{rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
           </TouchableOpacity>
         )}
@@ -224,12 +226,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             onPress={() => onPressNavigateToScreen('FantasyGameView')}
             style={styles.Button}
           >
-            <Icon name={'more-terms'} size={20} />
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
           </TouchableOpacity>
         )}
         <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}>
-          <Icon name={'table-drawer-exit'} size={20} />
+          <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
         </TouchableOpacity>
       </ScrollView>
@@ -254,7 +256,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         disabled={Device.isSchool}
       >
         {!Device.isSchool && <View style={styles.HelpIconText}>
-          <Icon name={'lobby-drawer-help-desk'} size={20} />
+          <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.HelpText}>Helpdesk</Text>
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
         </View>}
