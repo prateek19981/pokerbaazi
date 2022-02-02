@@ -664,7 +664,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     )
 
     const updateTotalPotAmount = (newTotalPotAmount, hidePot) => {
-      if (!newTotalPotAmount) {
+      if (!Number(newTotalPotAmount)) {
         return null
       }
       setTotalPotAmount(newTotalPotAmount, hidePot)

@@ -472,7 +472,7 @@ function getHandStrengthInfo(this: RoomHandler, params: any) {
 }
 
 function getReservedSeats(this: RoomHandler, params: any) {
-  if (params.seatInfoRsponseData.seatResponseDataList) {
+  if (params.seatInfoRsponseData?.seatResponseDataList) {
     return params.seatInfoRsponseData.seatResponseDataList.filter(user => user.caption === 'Reserved').map(_user => ({
       seatId: this.parseInt(_user.seatId) - 1,
       status: 'reserved',
