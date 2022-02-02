@@ -57,11 +57,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const playAppMusic = store.AppStaticConfigStore.playAppMusic
   const { avatarImage, userNickname } = store.AuthStore
   const { personalInformation } = store.UserStore
-  let helperText1 = personalInformation.mobile
-  if (personalInformation.email) {
+  let helperText1 = personalInformation?.mobile
+  if (personalInformation?.email) {
     helperText1 += ` - ${personalInformation.email}`
   }
-  console.log('personalInformation', personalInformation)
 
   const handleNavigate = useRef((item) => {
     if (item.key === 'app-appearance' && !enableAppAppearance) {
