@@ -712,6 +712,11 @@ export const images = {
   'image_bulb': getSource(require('../components/screen-blocker/assets/bulb.webp')),
   'baazi_fair_play': getSource(require('../components/screen-blocker/assets/baazi-fair-play.webp')),
   'tick_circle': getSource(require('../components/screen-blocker/assets/tick-circle.webp')),
+
+  'more_app_appearance_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-app-appearnace-icon.webp')),
+  'more_game_settings_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-game-settings-icon.webp')),
+  'more_app_music_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-app-music-icon.webp')),
+  'more_invite_friends_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-invite-friends-icon.webp')),
 }
 
 export const initImages = () => {

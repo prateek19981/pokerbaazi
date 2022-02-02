@@ -6,7 +6,7 @@ import { CardView, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, Scre
 import { Icon, palette, useTheme } from '@theme'
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
@@ -15,15 +15,15 @@ interface AppSettingsMainProps {}
 const enableAppAppearance = !Device.isRelease
 
 const options = [
-  { key: 'play-app-music', showSwitch: true, disabled: false, title: "App Background Music", iconName: "more-responsible", navigateTo: "", navigationParams: {} },
-  { key: 'app-appearance', disabled: !enableAppAppearance, title: enableAppAppearance ? "App Appearance" : "App Appearance (Coming Soon)", iconName: "table-hands", navigateTo: "AppSettingsTheme", navigationParams: {} },
-  { key: 'game-settings', disabled: false, title: "Game Settings", iconName: "table-hands", navigateTo: "AppSettingsGame", navigationParams: {} },
+  { key: 'play-app-music', showSwitch: true, disabled: false, title: "App Background Music", iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
+  { key: 'app-appearance', disabled: !enableAppAppearance, title: enableAppAppearance ? "App Appearance" : "App Appearance (Coming Soon)", iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
+  { key: 'game-settings', disabled: false, title: "Game Settings", iconName: "more_game_settings_icon", navigateTo: "AppSettingsGame", navigationParams: {} },
 ]
 
 const profileOption = { key: 'my-profile', title: "", iconName: "", navigateTo: "DrawerMyInfo", navigationParams: {} }
 
 const moreOptions = [
-  { key: 'invite-&-earn', title: "Invite Friends, Earn Money", iconName: "more-invite", navigateTo: "Referral", navigationParams: {} },
+  { key: 'invite-&-earn', title: "Invite Friends, Earn Money", iconName: "more_invite_friends_icon", navigateTo: "Referral", navigationParams: {} },
   { key: 'how-to-play', title: "How To Play Poker", iconName: "table-hands", navigateTo: "BrowserView", navigationParams: { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' } },
   { key: 'responsible-gaming', title: "Responsible Gaming", iconName: "more-responsible", navigateTo: "ResponsibleGaming", navigationParams: {} },
   { key: 'baazi-fair-play', title: "Baazi Fair Play", iconName: "fair-play", navigateTo: "BrowserView", navigationParams: { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false } },
@@ -129,8 +129,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       >
         <View style={styles.SettingsItemContainer}>
           <View style={styles.SettingsIconTitleContainer}>
-            <View style={{ backgroundColor: colors.palette.orange, borderRadius: 6, width: 28, height: 28, justifyContent: 'center', alignItems: 'center' }}>
-              <Icon color={colors.inverseWhiteBlackColor} name={item.iconName} size={16} />
+            <View style={{ backgroundColor: colors.palette.orange, borderRadius: 6, width: 26, height: 26, justifyContent: 'center', alignItems: 'center' }}>
+              <Icon color={colors.inverseWhiteBlackColor} name={item.iconName} size={18} />
             </View>
             <Text style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{item.title}</Text>
           </View>
