@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images, trackCustomEventFB } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -41,7 +41,7 @@ const getLottieSource = (status) => {
 
 export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
   const {
     amount,
     fetchPaymentStatus,
@@ -51,7 +51,7 @@ export const CashierPaymentStatus = observer(() => {
     paymentParameters,
     lastTransaction,
     updateAppliedDepositCode
-  } = rootStore.PaymentStore
+  } = store.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
@@ -67,7 +67,7 @@ export const CashierPaymentStatus = observer(() => {
 
   useEffect(() => {
     if (paymentStatus === PAYEMTN_STATUS.SUCESS) {
-      trackCustomEventFB(translate('trackingEventNames.addCashSuccess'), rootStore.AuthStore.userNickname, rootStore.AuthStore.userId)
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
     }
   }, [paymentStatus])
 
@@ -82,9 +82,9 @@ export const CashierPaymentStatus = observer(() => {
 
   const onToPanVerfication = () => {
     if (digiLockerUrlError) {
-      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
     } else if (releaseMessage) {
-      rootStore.ToasterStore.showDialog({
+      store.ToasterStore.showDialog({
         status: DIALOG_STATE.REQUESTED,
         header: translate('accountApi.ftdHeader'),
         message: releaseMessage,
@@ -99,13 +99,13 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    const { getProfileQueryString } = rootStore.UserStore
+    const { getProfileQueryString } = store.UserStore
     const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    const { getProfileQueryString } = rootStore.UserStore
+    const { getProfileQueryString } = store.UserStore
     const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', {
       uri: `${config.CHAT_WITH_US}?${queryString}`,

@@ -28,7 +28,7 @@ import {
   deeplinkNavigate,
   Device, images,
   initBranch,
-  Storage, trackCustomEvent,
+  Storage, TRACK_EVENTS, trackCustomEvent,
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
@@ -66,7 +66,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
 
   const { avatarImage } = store.AuthStore
-  const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -84,9 +83,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [store.isLobbyConnected, isFocused])
 
   const onPress = useRef((item) => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.recentlyPlayedCashItemClicked`),
+    trackCustomEvent(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
       {
         ...item
       },
@@ -167,9 +164,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEvent(
-      authDetails,
-      translate(`trackingEventNames.homeScreenItemClicked`),
+    trackCustomEvent(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
       {
         bannerName: data.name || "",
         bannerText: data.buttonText || "",
@@ -551,7 +546,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             styles.HeaderContainer
           }
           showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={specialThemeAnthemConfig?.enabled ? { width: 100 } : { width: 200 }}
+          leftContainerStyle={ { width: specialThemeAnthemConfig?.enabled ? 100 : 200 } }
           barStyle={'light-content'}
         />
         {renderHomeScreen()}

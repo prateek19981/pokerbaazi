@@ -5,9 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { styles } from './table-hand-history-button.styles'
 import { colors, Icon } from '@theme'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-import { trackCustomEvent } from '@utils'
+import { TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
@@ -23,9 +22,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   const table = store.PokerTables.openTables[tableIndex]
 
   const handleHandHistory = useCallback(() => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameHandHistoryClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

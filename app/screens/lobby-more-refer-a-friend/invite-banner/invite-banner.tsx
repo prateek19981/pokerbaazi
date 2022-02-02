@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, Linking, Text, TouchableOpacity, View } from 'react-native'
 import { makeStyles } from './invite-banner.styles'
 import { CustomImage, CustomTouchableButton, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import Clipboard from '@react-native-community/clipboard'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -41,11 +41,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onMoreOptionShare = () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafInviteAndEarn'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-    )
+    trackEventCleverTap(TRACK_EVENTS.RAF_INVITE_AND_EARN, store.AuthStore)
     onShare(store)
   }
 
@@ -68,11 +64,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onWhatsAppShare = async () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafWhatsapp'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-    )
+    trackEventCleverTap(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
@@ -100,11 +92,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onCopyCode = async () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafCodeCopy'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-    )
+    trackEventCleverTap(TRACK_EVENTS.RAF_CODE_COPY, store.AuthStore)
     await Clipboard.setString(referralCode.referralCode)
     setIsCopy(true)
   }

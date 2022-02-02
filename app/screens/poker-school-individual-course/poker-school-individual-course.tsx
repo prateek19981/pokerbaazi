@@ -8,11 +8,10 @@ import {
   CustomSafeAreaView,
   LoadProgress,
   ScreenHeader,
-  PokerSchoolPromotionalCard,
   PokerSchoolCourseCard,
   GenericErrorLottie,
 } from '@components'
-import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -65,10 +64,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
-      await trackEventCleverTap(translate('trackingSchoolEventNames.courseClicked'),
-        store.AuthStore.userNickname,
-        store.AuthStore.userId,
-        { courseId: courseId, courseName: individualCourseDetail.name })
+      trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId: courseId, courseName: individualCourseDetail.name })
     })
   }, [])
 

@@ -3,10 +3,9 @@ import { Animated, Easing, InteractionManager, Text, TouchableOpacity } from 're
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, trackCustomEvent } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { translate } from '@translate'
 import { config } from '@config'
 
 import { styles } from './active-table-badge.style'
@@ -35,7 +34,6 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
   const translateY = useRef(new Animated.Value(0)).current
 
-  const authDetails = store.AuthStore
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
   const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
@@ -51,11 +49,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useCallback(() => {
     InteractionManager.runAfterInteractions(() => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
-      trackCustomEvent(
-        authDetails,
-        translate(`trackingEventNames.activeTableBadgeClicked`),
-        { },
-      )
+      trackCustomEvent(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
     })
   }, [])
 

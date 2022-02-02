@@ -5,8 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, trackCustomEventFB } from '@utils'
-import { translate } from '@translate'
+import { Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -247,11 +246,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setHideBlocker(true)
         let eventName
         if (Device.isFree) {
-          eventName = gameState.state.isTourney ? translate('trackingEventNames.freeTournamentJoined') : translate('trackingEventNames.freeCashGameJoined')
+          eventName = gameState.state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
         } else {
-          eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+          eventName = gameState.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
-        trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, { roomId: table.roomId })
+        trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 

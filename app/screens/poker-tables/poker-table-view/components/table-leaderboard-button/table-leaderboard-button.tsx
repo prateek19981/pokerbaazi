@@ -5,13 +5,12 @@ import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { CustomImage } from '@components'
-import { AppHaptics, images, trackCustomEvent } from '@utils'
+import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button.styles'
-import { translate } from '@translate'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -26,9 +25,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const { gameState, table } = props
 
   const handleOpenLeaderboard = useCallback(async() => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameLeaderboardShortcutClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
-import { images, trackEventCleverTap } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -41,11 +41,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     useCallback(() => {
       if (activeTab === 'ReferAndEarn') {
         timerRef.current = setTimeout(() => {
-          trackEventCleverTap(
-            translate('trackingEventNames.rafMoreOptions'),
-            store.AuthStore.userNickname,
-            store.AuthStore.userId,
-          )
+          trackEventCleverTap(TRACK_EVENTS.RAF_MORE_OPTIONS, store.AuthStore)
         }, 10000)
       }
       return () => {

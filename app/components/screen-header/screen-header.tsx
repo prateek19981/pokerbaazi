@@ -3,8 +3,7 @@ import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { Device, trackCustomEvent } from '@utils'
-import { translate } from '@translate'
+import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -35,7 +34,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   } = props
   const navigation = useNavigation()
   const store = useStores()
-  const authDetails = store.AuthStore
   const { userNickname } = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
@@ -53,11 +51,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    trackCustomEvent(
-      authDetails,
-      translate(`trackingEventNames.drawerAvatarIconClicked`),
-      { },
-    )
+    trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {

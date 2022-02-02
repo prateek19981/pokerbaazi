@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 
 import { Divider, IconAvatar, CustomImage } from '@components'
 import { useStores } from '@models'
-import { Device, getDisplayVersion, images, isHermes, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
+import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -23,7 +23,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsEnabled, socialMedia, darkThemeEnabled } = store.AppStaticConfigStore
+  const { rewardsEnabled, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -35,7 +35,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   }, [])
 
   const handleOnPress = (item) => {
-    trackEventCleverTap(`social_media_${item.key}_click`, store.AuthStore.userNickname, store.AuthStore.userId)
+    trackEventCleverTap(TRACK_EVENTS.SOCIAL_MEDIA_ITEM_CLICK.replace('_ITEM_', item.key), store.AuthStore)
     Linking.openURL(item.redirectionUrl)
   }
 

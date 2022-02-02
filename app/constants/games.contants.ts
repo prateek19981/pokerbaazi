@@ -11,6 +11,9 @@ export const GameVariants = {
 export enum GAME_LIST_TYPE {
   CASH_GAME = 'cashGame',
   PRACTICE_GAME = 'practiceGame',
+  PRIVATE_GAME = 'privateGame',
+  TOURNAMENT = 'tournament',
+  SIT_AND_GO = 'sitAndGo',
 }
 
 export enum LOBBY_TYPE {

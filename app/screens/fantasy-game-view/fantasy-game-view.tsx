@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
 
 import { CustomSafeAreaView, LottieView, ScreenHeader } from '@components'
-import { Device, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 
@@ -50,7 +50,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
   useEffect(() => {
     (async () => {
       BackHandler.addEventListener('hardwareBackPress', onHardwareBackPress)
-      trackEventCleverTap(translate('trackingEventNames.fantasyClick'), store.AuthStore.userNickname, store.AuthStore.userId)
+      trackEventCleverTap(TRACK_EVENTS.FANTASY_CLICK, store.AuthStore)
       setLoading(true)
       const success = await store.FantasyGameStore.fetchGameUrl(screenId)
       if (!success) navigation?.goBack?.()

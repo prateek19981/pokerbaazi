@@ -4,7 +4,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 
 import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { images, trackCustomEvent } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -168,14 +168,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }
 
   const applyTheme = () => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameThemeApplied`),
+    trackCustomEvent(TRACK_EVENTS.GAME_THEME_APPLIED, store.AuthStore,
       {
         tableThemeName: themeItemsList[selectedThemeIndex.current].name,
         cardFrontThemeName: cardsItemsList[selectedCardIndex.current].name,
         cardBackThemeName: cardBackItemsList[selectedCardBackIndex.current].name
-      },
+      }
     )
     store.PokerTables.setThemeSettings(
       themeItemsList[selectedThemeIndex.current].key,

@@ -12,7 +12,7 @@ import {
   IconAvatar,
   SwipeModal,
 } from '@components'
-import { Device, AppHaptics, images, trackCustomEvent } from '@utils'
+import { Device, AppHaptics, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -144,9 +144,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       cardEnabled: true,
       cardBackEnabled: true
     }
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameMenuThemeClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -199,9 +197,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTableSettingsPress = () => {
     hide()
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameMenuSettingsClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -223,9 +219,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTopUpPress = () => {
     hide()
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameMenuTopupClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_TOPUP_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -288,9 +282,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onLeaderboardPress = () => {
     hide()
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameMenuLeaderboardClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_LEADERBOARD_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

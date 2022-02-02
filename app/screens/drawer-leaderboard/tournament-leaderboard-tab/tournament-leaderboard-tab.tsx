@@ -10,7 +10,6 @@ import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './tournament-leaderboard-tab.styles'
-import { translate } from '@translate'
 
 enum screenId {
   Cash = 'cashLeaderboard',
@@ -49,7 +48,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
 
   return (
     <View style={styles.Container}>
-      {banners && <TinyCarousel tournamentBanners={banners} from={translate(`trackingEventNames.tournamentLeaderboardBannerClicked`)} />}
+      {banners && <TinyCarousel tournamentBanners={banners} from={'tournamentLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />

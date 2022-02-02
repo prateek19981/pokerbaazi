@@ -1,6 +1,6 @@
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { generateBranchObjectLink, trackCustomEventFB } from '@utils'
+import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 import Share from 'react-native-share'
 
 export const onShare = async (store: any, trackEvent = false) => {
@@ -42,7 +42,7 @@ export const onShare = async (store: any, trackEvent = false) => {
     Share.open(shareOptions)
       .then((res) => {
         if (trackEvent && res.success && res.message.toLowerCase().includes('whatsapp')) {
-          trackCustomEventFB(translate('rafWhatsapp'), store.AuthStore.userNickname, store.AuthStore.userId)
+          trackCustomEventFB(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)
         }
       })
       .catch((error) => {

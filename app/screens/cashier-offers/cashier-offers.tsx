@@ -8,7 +8,7 @@ import { useStores } from '@models'
 
 import { makeStyles } from './cashier-offers.styles'
 import { translate } from '@translate'
-import { images, trackCustomEvent } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { OfferListItemNew } from './components/offer-list-item-new/offer-list-item-new'
 import { config } from '@config'
 import { useTheme } from '@theme'
@@ -21,7 +21,7 @@ export interface LobbyOffersProps {}
 export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer(() => {
   const navigation = useNavigation()
   const couponRef = useRef(null)
-  const rootStore = useStores()
+  const store = useStores()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -30,9 +30,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   const [couponCode, setCouponCode] = useState('')
   const [isPromoCodesLoading, setIsPromoCodesLoading] = useState(true)
 
-  const { getPromoCodes, allPromoCards } = rootStore.PromoCardStore
-  const { getProfileDetails } = rootStore.UserStore
-  const authDetails = rootStore.AuthStore
+  const { getPromoCodes, allPromoCards } = store.PromoCardStore
+  const { getProfileDetails } = store.UserStore
 
   useEffect(() => {
     (async () => {
@@ -56,13 +55,10 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
     if (code) {
-      trackCustomEvent(
-        authDetails,
-        translate(`trackingEventNames.cashierOffersManualInputApplied`),
-        {
-          codeApplied: code,
-          codeMinDeposit: minDeposit
-        },
+      trackCustomEvent(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_APPLIED, store.AuthStore, {
+        codeApplied: code,
+        codeMinDeposit: minDeposit
+      },
       )
       navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
     }
@@ -82,11 +78,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   )
 
   const sendFirebaseEvent = () => {
-    trackCustomEvent(
-      authDetails,
-      translate(`trackingEventNames.cashierOffersManualInputClicked`),
-      { },
-    )
+    trackCustomEvent(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_CLICKED, store.AuthStore)
   }
 
   return (

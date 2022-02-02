@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, Header, IconHighlightActiveTable } from '@components'
-import { convertNumberToCommasKLC, Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -63,9 +63,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise, it's it will display over the game table!
     // navigation.navigate('HomeCashGames')
     if (item) {
-      trackCustomEvent(
-        store.AuthStore,
-        translate(`trackingEventNames.cashTableSelected`),
+      trackCustomEvent(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
           averageStack: item.averageStack,
           bigBlind: item.bigBlind,
@@ -159,11 +157,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         onPress={async () => {
           if (store.PokerTables.canJoinTables || isOpenTable) {
             if (Device.isFree) {
-              trackEventCleverTap(
-                translate('trackingEventNames.gameTableOpen'),
-                store.AuthStore.userNickname,
-                store.AuthStore.userId,
-              )
+              trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
             }
             navigateToTableNavigator(item)
           } else {

@@ -15,7 +15,7 @@ import {
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
@@ -70,17 +70,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onPress = useRef((item) => {
     trackCustomEvent(
-      store.AuthStore,
       item.coinType === COIN_TYPE.CASH
-        ? translate(`trackingEventNames.cashStakeSelected`)
-        : (
-            isCashGames
-              ? translate(`trackingEventNames.cashListingPracticeStakeSelected`)
-              : translate(`trackingEventNames.practiceStakeSelected`)
-          ),
-      {
-        ...item
-      },
+        ? TRACK_EVENTS.CASH_STAKE_SELECTED
+        : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
+      store.AuthStore,
+      { ...item },
     )
     navigation.navigate('HomeCashGamesItemModal', { item })
   }).current
@@ -120,11 +114,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (Device.isFree) {
-      trackEventCleverTap(
-        translate('trackingEventNames.freeGamesClick'),
-        store.AuthStore.userNickname,
-        store.AuthStore.userId,
-      )
+      trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
@@ -184,7 +174,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             <FilterButtons filterDetails={filterDetails} />
           </>
           : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={translate(`trackingEventNames.cashGamesBannerClicked`)}/>}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
           {
             isFailed

@@ -6,7 +6,7 @@ import { createNativeStackNavigator } from 'react-native-screens/native-stack'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device, images } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
@@ -463,6 +463,11 @@ const GuestStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+
+  useEffect(() => {
+    trackCustomEvent(TRACK_EVENTS.APP_OPEN, store.AuthStore)
+  }, [])
+
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (
