@@ -727,6 +727,7 @@ export const images = {
   'more_terms_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-terms-icon.webp')),
   'more_about_us_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
   'more_how_to_play_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
+  'more_fairplay_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-fairplay-icon.webp')),
 }
 
 export const initImages = () => {
