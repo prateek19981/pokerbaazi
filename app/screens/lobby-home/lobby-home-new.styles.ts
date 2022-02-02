@@ -11,7 +11,7 @@ const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
 const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableRoundButton: {
     height: 24,
     width: 24,
@@ -22,7 +22,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.headerColor,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    borderBottomWidth: isDark ? 0 : 1,
   } as ViewStyle,
 
   ImageContainer: {

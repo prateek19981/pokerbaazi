@@ -55,7 +55,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const isFocused = useIsFocused()
   const store = useStores()
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors)
+  const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
 
