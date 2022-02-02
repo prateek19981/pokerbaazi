@@ -47,49 +47,50 @@ export const TRACK_EVENTS = {
   RAF_SCREEN_OPEN: "raf_screen_open",
   REGISTRATION: "registration",
   BAAZI_FAIR_PLAY_CLICK: "baazi_fair_play_click",
-  DRAWER_AVATAR_ICON_CLICKED: "drawer_avatar_icon_clicked",
-  GAME_CHAT_TEMPLATE_ICON_CLICKED: "game_chat_template_icon_clicked",
-  GAME_CHAT_TEMPLATE_MESSAGE_SENT: "game_chat_template_message_sent",
-  GAME_CHAT_MESSAGE_SENT: "game_chat_message_sent",
-  ACTIVE_TABLE_BADGE_CLICKED: "active_table_badge_clicked",
-  CASH_STAKE_SELECTED: "cash_stake_selected",
-  PRACTICE_STAKE_SELECTED: "practice_stake_selected",
-  CASH_LISTING_PRACTICE_STAKE_SELECTED: "cash_listing_practice_stake_selected",
-  CASH_TABLE_SELECTED: "cash_table_selected",
-  CASH_FILTER_APPLIED: "cash_filter_applied",
-  TOURNAMENT_SELECTED: "tournament_selected",
-  TOURNAMENT_FILTER_APPLIED: "tournament_filter_applied",
-  TOURNAMENT_REGISTER: "tournament_register",
-  TOURNAMENT_UNREGISTER: "tournament_unregister",
-  GAME_MENU_CLICKED: "game_menu_clicked",
-  GAME_STATS_CLICKED: "game_stats_clicked",
-  GAME_JOIN_SIMILAR_CLICKED: "game_join_similar_clicked",
-  GAME_HAND_HISTORY_CLICKED: "game_hand_history_clicked",
-  GAME_CHAT_CLICKED: "game_chat_clicked",
-  GAME_TOPUP_SHORTCUT_CLICKED: "game_topup_shortcut_clicked",
-  GAME_LEADERBOARD_SHORTCUT_CLICKED: "game_leaderboard_shortcut_clicked",
-  GAME_MENU_TOPUP_CLICKED: "game_menu_topup_clicked",
-  GAME_MENU_LEADERBOARD_CLICKED: "game_menu_leaderboard_clicked",
-  GAME_MENU_THEME_SETTINGS_CLICKED: "game_menu_theme_settings_clicked",
-  GAME_MENU_SETTINGS_CLICKED: "game_menu_settings_clicked",
-  GAME_THEME_APPLIED: "game_theme_applied",
-  GAME_EMOJI_CLICKED: "game_emoji_clicked",
-  GAME_THROWABLE_CLICKED: "game_throwable_clicked",
-  CASHIER_OFFERS_MANUAL_INPUT_CLICKED: "cashier_offers_manual_input_clicked",
-  CASHIER_OFFERS_MANUAL_INPUT_APPLIED: "cashier_offers_manual_input_applied",
-  MARKETING_BANNER_CLICKED: "marketing_banner_clicked",
-  CASH_GAMES_BANNER_CLICKED: "cash_games_banner_clicked",
-  TOURNAMENTS_BANNER_CLICKED: "tournaments_banner_clicked",
-  PRACTICE_GAMES_BANNER_CLICKED: "practice_games_banner_clicked",
-  SIT_AND_GO_BANNER_CLICKED: "sit_and_go_banner_clicked",
-  PRIVATE_GAMES_BANNER_CLICKED: "private_games_banner_clicked",
-  CASH_LEADERBOARD_BANNER_CLICKED: "cash_leaderboard_banner_clicked",
-  CASH_LEADERBOARD_LIC_BANNER_CLICKED: "cash_leaderboard_lic_banner_clicked",
-  CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED: "cash_leaderboard_cash_smash_banner_clicked",
-  TOURNAMENT_LEADERBOARD_BANNER_CLICKED: "tournament_leaderboard_banner_clicked",
-  TINY_CAROUSEL_CLICKED: "tiny_carousel_clicked",
-  HOME_SCREEN_ITEM_CLICKED: "home_screen_item_clicked",
-  RECENTLY_PLAYED_CASH_ITEM_CLICKED: "recently_played_cash_item_clicked",
+
+  DRAWER_AVATAR_ICON_CLICKED: "DRAWER_AVATAR_ICON_CLICKED",
+  GAME_CHAT_TEMPLATE_ICON_CLICKED: "GAME_CHAT_TEMPLATE_ICON_CLICKED",
+  GAME_CHAT_TEMPLATE_MESSAGE_SENT: "GAME_CHAT_TEMPLATE_MESSAGE_SENT",
+  GAME_CHAT_MESSAGE_SENT: "GAME_CHAT_MESSAGE_SENT",
+  ACTIVE_TABLE_BADGE_CLICKED: "ACTIVE_TABLE_BADGE_CLICKED",
+  CASH_STAKE_SELECTED: "CASH_STAKE_SELECTED",
+  PRACTICE_STAKE_SELECTED: "PRACTICE_STAKE_SELECTED",
+  CASH_LISTING_PRACTICE_STAKE_SELECTED: "CASH_LISTING_PRACTICE_STAKE_SELECTED",
+  CASH_TABLE_SELECTED: "CASH_TABLE_SELECTED",
+  CASH_FILTER_APPLIED: "CASH_FILTER_APPLIED",
+  TOURNAMENT_SELECTED: "TOURNAMENT_SELECTED",
+  TOURNAMENT_FILTER_APPLIED: "TOURNAMENT_FILTER_APPLIED",
+  TOURNAMENT_REGISTER: "TOURNAMENT_REGISTER",
+  TOURNAMENT_UNREGISTER: "TOURNAMENT_UNREGISTER",
+  GAME_MENU_CLICKED: "GAME_MENU_CLICKED",
+  GAME_STATS_CLICKED: "GAME_STATS_CLICKED",
+  GAME_JOIN_SIMILAR_CLICKED: "GAME_JOIN_SIMILAR_CLICKED",
+  GAME_HAND_HISTORY_CLICKED: "GAME_HAND_HISTORY_CLICKED",
+  GAME_CHAT_CLICKED: "GAME_CHAT_CLICKED",
+  GAME_TOPUP_SHORTCUT_CLICKED: "GAME_TOPUP_SHORTCUT_CLICKED",
+  GAME_LEADERBOARD_SHORTCUT_CLICKED: "GAME_LEADERBOARD_SHORTCUT_CLICKED",
+  GAME_MENU_TOPUP_CLICKED: "GAME_MENU_TOPUP_CLICKED",
+  GAME_MENU_LEADERBOARD_CLICKED: "GAME_MENU_LEADERBOARD_CLICKED",
+  GAME_MENU_THEME_SETTINGS_CLICKED: "GAME_MENU_THEME_SETTINGS_CLICKED",
+  GAME_MENU_SETTINGS_CLICKED: "GAME_MENU_SETTINGS_CLICKED",
+  GAME_THEME_APPLIED: "GAME_THEME_APPLIED",
+  GAME_EMOJI_CLICKED: "GAME_EMOJI_CLICKED",
+  GAME_THROWABLE_CLICKED: "GAME_THROWABLE_CLICKED",
+  CASHIER_OFFERS_MANUAL_INPUT_CLICKED: "CASHIER_OFFERS_MANUAL_INPUT_CLICKED",
+  CASHIER_OFFERS_MANUAL_INPUT_APPLIED: "CASHIER_OFFERS_MANUAL_INPUT_APPLIED",
+  MARKETING_BANNER_CLICKED: "MARKETING_BANNER_CLICKED",
+  CASH_GAMES_BANNER_CLICKED: "CASH_GAMES_BANNER_CLICKED",
+  TOURNAMENTS_BANNER_CLICKED: "TOURNAMENTS_BANNER_CLICKED",
+  PRACTICE_GAMES_BANNER_CLICKED: "PRACTICE_GAMES_BANNER_CLICKED",
+  SIT_AND_GO_BANNER_CLICKED: "SIT_AND_GO_BANNER_CLICKED",
+  PRIVATE_GAMES_BANNER_CLICKED: "PRIVATE_GAMES_BANNER_CLICKED",
+  CASH_LEADERBOARD_BANNER_CLICKED: "CASH_LEADERBOARD_BANNER_CLICKED",
+  CASH_LEADERBOARD_LIC_BANNER_CLICKED: "CASH_LEADERBOARD_LIC_BANNER_CLICKED",
+  CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED: "CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED",
+  TOURNAMENT_LEADERBOARD_BANNER_CLICKED: "TOURNAMENT_LEADERBOARD_BANNER_CLICKED",
+  TINY_CAROUSEL_CLICKED: "TINY_CAROUSEL_CLICKED",
+  HOME_SCREEN_ITEM_CLICKED: "HOME_SCREEN_ITEM_CLICKED",
+  RECENTLY_PLAYED_CASH_ITEM_CLICKED: "RECENTLY_PLAYED_CASH_ITEM_CLICKED",
   SOCIAL_MEDIA_ITEM_CLICK: "social_media__ITEM__click",
 
   // NEW EVENTS
@@ -341,14 +342,14 @@ export const trackEventLogin = async (userId, username, user, method) => {
   await trackEventShieldLogin(userId, username, method, user, deviceParams)
   await trackEventCleverTapOnBoard(userId, username, user)
 }
-
-export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
-  const shareOptions = { messageHeader: messageHeader, messageBody: messageBody }
-  // const linkProperties = { feature: 'share', channel: 'RNApp' }
-  // const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
-  // const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
-  await branchUniversalObject.showShareSheet(shareOptions)
-}
+//
+// export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {
+//   const shareOptions = { messageHeader: messageHeader, messageBody: messageBody }
+//   // const linkProperties = { feature: 'share', channel: 'RNApp' }
+//   // const controlParams = { $desktop_url: 'http://example.com/home', $ios_url: 'http://example.com/ios' }
+//   // const { channel, completed, error } = await branchUniversalObject.showShareSheet(shareOptions, linkProperties, controlParams)
+//   await branchUniversalObject.showShareSheet(shareOptions)
+// }
 
 export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
