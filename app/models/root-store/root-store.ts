@@ -199,13 +199,17 @@ const rootAppStateActions = (self) => {
     setSfsLobbyConnected: (value) => {
       if (self.isSfsLobbyConnected !== value) self.isSfsLobbyConnected = value
     },
+    incrementZoomLobbyCount: () => {
+      self.zoomLobbyCount++
+    },
     setZoomLobbyConnector: (connector, address) => {
       if (!self.zoomLobbyConnector[address] || self.zoomLobbyConnector[address] !== connector) {
         self.zoomLobbyConnector[address] = connector
-        self.zoomLobbyCount++
+        self.incrementZoomLobbyCount()
         if (connector) {
           self.zoomLobbyConnector[address].on('login_success', () => {
             self.isZoomLobbyConnected[address] = true
+            self.incrementZoomLobbyCount()
             if (self.restoredZoomLobby?.[address]?.length > 0) {
               self.zoomLobbyConnector[address].setZoomLobbyData(self.restoredZoomLobby[address], true)
               delete self.restoredZoomLobby[address]

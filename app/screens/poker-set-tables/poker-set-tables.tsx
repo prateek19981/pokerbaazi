@@ -92,7 +92,9 @@ export const PokerSetTables = observer(
         if (Object.keys(store.zoomLobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
           Object.keys(store.zoomLobbyConnector).forEach((address) => {
             if (store.isZoomLobbyConnected[address] || store.isZoomLobbyConnected[address] === undefined) {
-              store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
+              if (store.zoomLobbyConnector[address].listeners('zoomLobbyConnector').length === 0) {
+                store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
+              }
             } else {
               store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
 
