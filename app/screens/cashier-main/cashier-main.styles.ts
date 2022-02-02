@@ -6,7 +6,6 @@ import { ImageStyle } from 'react-native-fast-image'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
   } as ViewStyle,
 
   BalanceFieldContainer: {

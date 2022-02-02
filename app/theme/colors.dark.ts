@@ -75,7 +75,7 @@ export const darkColors = {
    Custom App Colors
    */
 
-  headerColor: palette.blue1CF2,
+  headerColor: palette.black00,
   headerColorAlternate: palette.blue1CF2,
   headerTitleColor: palette.white,
   headerTitleColorAlternate: palette.white,
@@ -86,7 +86,7 @@ export const darkColors = {
 
   cardViewSectionHeaderLabelColor: palette.white,
   cardViewSectionHeaderValueColor: palette.white,
-  cardViewBackgroundColor: palette.blue1CF2,
+  cardViewBackgroundColor: palette.black00,
   cardViewPrimaryLabelColor: palette.grayF7,
   cardViewSecondaryLabelColor: palette.greyB3,
   cardViewPrimaryValueColor: palette.white,
@@ -117,7 +117,7 @@ export const darkColors = {
   filterActiveTextColor: palette.white,
   filterCrossColor: palette.white,
 
-  tabBarBackgroundColor: palette.blue1CF2,
+  tabBarBackgroundColor: palette.black00,
   tabBarActiveTextColor: palette.white,
   tabBarInactiveTextColor: palette.grey9E,
   tabBarActiveIndicatorColor: palette.white,

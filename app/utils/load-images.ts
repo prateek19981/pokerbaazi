@@ -717,6 +717,16 @@ export const images = {
   'more_game_settings_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-game-settings-icon.webp')),
   'more_app_music_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-app-music-icon.webp')),
   'more_invite_friends_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-invite-friends-icon.webp')),
+  'more_careers_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-careers-icon.webp')),
+  'more_helpdesk_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-helpdesk-icon.webp')),
+  'more_legality_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-legality-icon.webp')),
+  'more_poker_school_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-poker-school-icon.webp')),
+  'more_privacy_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-privacy-icon.webp')),
+  'more_responsible_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-responsible-icon.webp')),
+  'more_rng_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-rng-icon.webp')),
+  'more_terms_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-terms-icon.webp')),
+  'more_about_us_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
+  'more_how_to_play_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
 }
 
 export const initImages = () => {

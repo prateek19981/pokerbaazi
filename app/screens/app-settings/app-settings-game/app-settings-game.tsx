@@ -5,12 +5,9 @@ import { observer } from 'mobx-react-lite'
 import { CustomTouchableOpacity, ScreenHeader, Switch } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './app-settings-game.styles'
-import { Device } from '@utils'
 import { useStores } from '@models'
 
 interface AppSettingsGameProps {}
-
-const enableAppAppearance = !Device.isRelease
 
 export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer(() => {
   const store = useStores()

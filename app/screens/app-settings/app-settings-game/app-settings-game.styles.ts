@@ -12,7 +12,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
   } as ViewStyle,
 
   FlatListContainer: {
@@ -59,7 +58,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SettingsBottomBorder: {
     height: 1,
-    backgroundColor: isDark ? colors.palette.greyFC : colors.palette.greyEB,
+    backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyEB,
     marginTop: SETTINGS_ITEM_PADDING,
   } as ViewStyle,
 

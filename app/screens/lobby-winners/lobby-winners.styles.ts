@@ -9,7 +9,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
   } as ViewStyle,
 
   FF: {

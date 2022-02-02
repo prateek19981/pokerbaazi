@@ -548,7 +548,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           centerComponent={getCenterComponent()}
           avatarImage={avatarImage}
           containerStyle={
-            homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
+            styles.HeaderContainer
           }
           showUsername={!specialThemeAnthemConfig?.enabled}
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? { width: 100 } : { width: 200 }}

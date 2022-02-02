@@ -1,8 +1,11 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const BORDER_RADIUS = 16
-const SETTINGS_ITEM_PADDING = 12
+const SETTINGS_ITEM_PADDING = 8
+const ICON_CONTAINER_SIZE = 28
+const ICON_IMAGE_SIZE = 16
+const AVATAR_IMAGE_SIZE = 56
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -12,7 +15,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
   } as ViewStyle,
 
   FlatListContainer: {
@@ -24,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginTop: 20,
-    paddingVertical: 14,
+    paddingVertical: 20,
     paddingHorizontal: 20,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
@@ -47,8 +49,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AvatarImage: {
-    width: 56,
-    height: 56,
+    width: AVATAR_IMAGE_SIZE,
+    height: AVATAR_IMAGE_SIZE,
   },
 
   ProfileInformationContainer: {
@@ -66,7 +68,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UserNickNameHelper: {
     marginTop: 4,
-    fontSize: 12,
+    fontSize: 11,
     color: colors.cardViewSecondaryLabelColor,
     paddingRight: 20,
 
@@ -112,6 +114,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  IconContainer: {
+    backgroundColor: colors.palette.orange,
+    borderRadius: 6,
+    width: ICON_CONTAINER_SIZE,
+    height: ICON_CONTAINER_SIZE,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  IconImage: {
+    width: ICON_IMAGE_SIZE,
+    height: ICON_IMAGE_SIZE,
+  } as ImageStyle,
+
   SettingsTitleText: {
     fontSize: 14,
     fontFamily: fonts.regular,
@@ -125,7 +141,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SettingsBottomBorder: {
     height: 1,
-    backgroundColor: isDark ? colors.palette.greyFC : colors.palette.greyEB,
+    backgroundColor: isDark ? colors.palette.grey2B : colors.palette.greyEB,
     marginLeft: 46,
     marginTop: SETTINGS_ITEM_PADDING,
   } as ViewStyle,
