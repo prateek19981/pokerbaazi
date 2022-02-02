@@ -33,7 +33,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
 
-  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime } = store.AudioPlayerStore
+  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime, playOnLaunch } = store.AudioPlayerStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const isHidden = playerType === 'hidden'
@@ -128,7 +128,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   }, [stop])
 
   useEffect(() => {
-    if (isMainPlayer) {
+    if (isMainPlayer && playOnLaunch) {
       store.AudioPlayerStore.setPlaying(true)
     }
 
@@ -140,7 +140,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
         stopAudio()
       }
     }
-  }, [])
+  }, [playOnLaunch])
 
   useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 

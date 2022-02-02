@@ -3,7 +3,9 @@ import { types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AudioPlayerModel = types
-  .model({})
+  .model({
+    playOnLaunch: types.frozen<boolean>(true),
+  })
   .volatile(() => ({
     isPlaying: false,
     currentAudioPlaying: '',
@@ -67,5 +69,9 @@ export const AudioPlayerModel = types
       if (stop !== self.stop) {
         self.stop = stop
       }
+    },
+
+    setPlayOnLaunch: (value: boolean) => {
+      self.playOnLaunch = value
     },
   }))

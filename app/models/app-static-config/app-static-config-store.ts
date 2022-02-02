@@ -58,7 +58,6 @@ export const AppStaticConfigModel = types
     rewardsEnabled: types.optional(types.boolean, false),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
-    playAppMusic: types.frozen<boolean>(true),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -79,9 +78,6 @@ export const AppStaticConfigModel = types
     },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
-    },
-    setPlayAppMusic: (value: boolean) => {
-      self.playAppMusic = value
     }
   }))
   .actions((self) => ({

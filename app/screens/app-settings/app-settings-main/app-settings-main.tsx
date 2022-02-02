@@ -26,7 +26,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const playAppMusic = store.AppStaticConfigStore.playAppMusic
   const { avatarImage, userNickname } = store.AuthStore
   const moreConfig = store.AppStaticConfigStore.getMoreOptions()
 
@@ -49,7 +48,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const onToggleSwitchHandler = (value, item) => {
     if (item.key === 'play-app-music') {
-      store.AppStaticConfigStore.setPlayAppMusic(value)
+      store.AudioPlayerStore.setPlayOnLaunch(value)
     }
   }
 
@@ -85,7 +84,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       case 'play-app-music':
         return (
           <Switch
-            value={playAppMusic}
+            value={store.AudioPlayerStore.playOnLaunch}
             onValueChange={(value) => onToggleSwitchHandler(value, item)}
           />
         )
