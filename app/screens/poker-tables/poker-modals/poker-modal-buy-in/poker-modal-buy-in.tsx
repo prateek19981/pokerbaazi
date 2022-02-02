@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
 import { CircularProgress, CustomImage, RangeSlider, SwipeModal } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -470,14 +470,15 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       )
       let eventName
       if (Device.isFree) {
-        eventName = currGameState.current.state.isTourney ? translate('trackingEventNames.freeTournamentSeatTaken') : translate('trackingEventNames.freeCashGameSeatTaken')
+        eventName = currGameState.current.state.isTourney ? TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN : TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
       } else {
-        eventName = currGameState.current.state.isTourney ? translate('trackingEventNames.tournamentSeatTaken') : translate('trackingEventNames.cashGameSeatTaken')
+        eventName = currGameState.current.state.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }
-      trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, {
-        roomId: table.roomId,
-        buyIn: buyIn,
-      })
+      trackCustomEventFB(eventName, store.AuthStore,
+        {
+          roomId: table.roomId,
+          buyIn: buyIn,
+        })
     }
     resetTimer()
   }).current

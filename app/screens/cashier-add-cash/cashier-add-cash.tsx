@@ -4,14 +4,13 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomImage, CustomScrollBar, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { SNACKBAR_STATUS } from '@constants'
-import { translate } from '@translate'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
@@ -31,20 +30,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const store = useStores()
   const [isLoading, setLoadingStatus] = useState(false)
   const [name, setName] = useState('')
-  const { userNickname, userId } = store.AuthStore
 
-  const {
-    appliedDepositCode,
-    isValidateDepositAmountLoading,
-    minDepositForAppliedCode,
-    lastTransaction,
-    amountSuggestions,
-  } = store.PaymentStore
+  const { appliedDepositCode, isValidateDepositAmountLoading, minDepositForAppliedCode, lastTransaction, amountSuggestions } = store.PaymentStore
   const { bannedState, suggestedAddCashAmounts } = store.AppStaticConfigStore
-  const { kycRemainingSteps } = store.UserStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
   const { allPromoCards } = store.PromoCardStore
-  const { personalInformation, isUpdatingProfileDetails } = store.UserStore
+  const { personalInformation, isUpdatingProfileDetails, kycRemainingSteps } = store.UserStore
 
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
@@ -143,11 +134,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     } else {
       const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
       if (isValid) {
-        trackEventCleverTap(
-          translate('trackingEventNames.depositAttempt'),
-          userNickname,
-          userId,
-        )
+        trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
         navigation.navigate('CashierAddCashMethod')
       }
     }

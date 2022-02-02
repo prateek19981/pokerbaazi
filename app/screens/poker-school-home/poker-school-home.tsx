@@ -72,8 +72,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenCoursesHeader,
     homeScreenFreeLessonsHeader,
     homeScreenQuizzesHeader,
-    homeScreenBannersHeader,
-    homeScreenFeedsHeader
+    // homeScreenBannersHeader,
+    // homeScreenFeedsHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
@@ -353,9 +353,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               return (
                 <TouchableOpacity
                   activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  onPress={() => { trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore.userNickname,
-                    store.AuthStore.userId,)
-                  navigateTo(item) }}
+                  onPress={() => {
+                    trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore)
+                    navigateTo(item)
+                  }}
                   style={styles.TinyCarouselItem}
                   key={index}
                 >

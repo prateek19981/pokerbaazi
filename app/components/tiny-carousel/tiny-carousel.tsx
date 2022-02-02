@@ -3,7 +3,7 @@ import { TouchableOpacity, View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { deeplinkNavigate, Device, trackCustomEvent } from '@utils'
+import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
 
 import { Carousel, Pagination } from '../carousel'
@@ -12,7 +12,6 @@ import { CustomImage } from '../custom-image'
 
 import { styles } from './tiny-carousel.styles'
 import { useStores } from '@models'
-import { translate } from '@translate'
 
 export interface TinyCarouselProps {
   tournamentBanners?: any
@@ -27,7 +26,6 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const authDetails = store.AuthStore
 
   const {
     tournamentBanners,
@@ -49,9 +47,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
             ? <TouchableOpacity
               onPress={() => {
                 deeplinkNavigate(navigation, item, true)
-                trackCustomEvent(
-                  authDetails,
-                  translate(`trackingEventNames.marketingBannerClicked`),
+                trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: item.name || "",
                     buttonText: item.buttonText || "",

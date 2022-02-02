@@ -6,7 +6,6 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CustomTouchableOpacity, ScreenHeader, TinyCarousel, FilterButtons } from '@components'
 import { useStores } from '@models'
 import { images } from '@utils'
-import { translate } from '@translate'
 
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
@@ -23,10 +22,6 @@ export const CashLeaderboardListing = observer((props:any) => {
   const banners = promotionType === 'lic'
     ? store?.AppConfigStore?.licBanners
     : store?.AppConfigStore?.cashSmashBanners
-
-  const trackingEventName = promotionType === 'lic'
-    ? translate(`trackingEventNames.cashLeaderboardLicBannerClicked`)
-    : translate(`trackingEventNames.cashLeaderboardCashSmashBannerClicked`)
 
   useEffect(() => {
     return () => {
@@ -51,7 +46,7 @@ export const CashLeaderboardListing = observer((props:any) => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {banners && <TinyCarousel tournamentBanners={banners} from={trackingEventName} />}
+      {banners && <TinyCarousel tournamentBanners={banners} from={promotionType} />}
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>

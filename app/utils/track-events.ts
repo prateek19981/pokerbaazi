@@ -23,12 +23,112 @@ export const TRACK_EVENTS = {
   MORE_TAB_PRESS: 'more_tab_press',
   PROFILE_MENU_PRESS: 'profile_menu_press',
   KYC_BANNER_PRESS: 'kyc_banner_press',
-}
 
-export const USER_PROFILE = {
-  USER_ID: 'user_id',
-  USER_NAME: 'user_name',
-  KYC_STATUS: 'kyc_status',
+  TEMPLATE_CHAT_MESSAGE_POSTED: "template_chat_message_posted",
+  RAF_INVITE_AND_EARN: "raf_invite_and_earn",
+  RAF_INVITE_AND_EARN_USER_STAYED_10S: "raf_invite_and_earn_user_stayed_10s",
+  RAF_MORE_OPTIONS: "raf_more_options",
+  RAF_WHATSAPP: "raf_whatsapp",
+  RAF_CODE_COPY: "raf_code_copy",
+  FANTASY_CLICK: "fantasy_click",
+  CLAIM_PRACTICE_CHIPS: "claim_practice_chips",
+  DEPOSIT_ATTEMPT: "deposit_attempt",
+  FREE_GAMES_CLICK: "free_games_click",
+  GAME_TABLE_OPEN: "game_table_open",
+  ADD_CASH_SUCCESS: "add_cash_success",
+  CASH_GAME_JOINED: "cash_game_joined",
+  TOURNAMENT_JOINED: "tournament_joined",
+  FREE_CASH_GAME_JOINED: "free_cash_game_joined",
+  FREE_TOURNAMENT_JOINED: "free_tournament_joined",
+  CASH_GAME_SEAT_TAKEN: "cash_game_seat_taken",
+  TOURNAMENT_SEAT_TAKEN: "tournament_seat_taken",
+  FREE_CASH_GAME_SEAT_TAKEN: "free_cash_game_seat_taken",
+  FREE_TOURNAMENT_SEAT_TAKEN: "free_tournament_seat_taken",
+  RAF_SCREEN_OPEN: "raf_screen_open",
+  REGISTRATION: "registration",
+  BAAZI_FAIR_PLAY_CLICK: "baazi_fair_play_click",
+  DRAWER_AVATAR_ICON_CLICKED: "drawer_avatar_icon_clicked",
+  GAME_CHAT_TEMPLATE_ICON_CLICKED: "game_chat_template_icon_clicked",
+  GAME_CHAT_TEMPLATE_MESSAGE_SENT: "game_chat_template_message_sent",
+  GAME_CHAT_MESSAGE_SENT: "game_chat_message_sent",
+  ACTIVE_TABLE_BADGE_CLICKED: "active_table_badge_clicked",
+  CASH_STAKE_SELECTED: "cash_stake_selected",
+  PRACTICE_STAKE_SELECTED: "practice_stake_selected",
+  CASH_LISTING_PRACTICE_STAKE_SELECTED: "cash_listing_practice_stake_selected",
+  CASH_TABLE_SELECTED: "cash_table_selected",
+  CASH_FILTER_APPLIED: "cash_filter_applied",
+  TOURNAMENT_SELECTED: "tournament_selected",
+  TOURNAMENT_FILTER_APPLIED: "tournament_filter_applied",
+  TOURNAMENT_REGISTER: "tournament_register",
+  TOURNAMENT_UNREGISTER: "tournament_unregister",
+  GAME_MENU_CLICKED: "game_menu_clicked",
+  GAME_STATS_CLICKED: "game_stats_clicked",
+  GAME_JOIN_SIMILAR_CLICKED: "game_join_similar_clicked",
+  GAME_HAND_HISTORY_CLICKED: "game_hand_history_clicked",
+  GAME_CHAT_CLICKED: "game_chat_clicked",
+  GAME_TOPUP_SHORTCUT_CLICKED: "game_topup_shortcut_clicked",
+  GAME_LEADERBOARD_SHORTCUT_CLICKED: "game_leaderboard_shortcut_clicked",
+  GAME_MENU_TOPUP_CLICKED: "game_menu_topup_clicked",
+  GAME_MENU_LEADERBOARD_CLICKED: "game_menu_leaderboard_clicked",
+  GAME_MENU_THEME_SETTINGS_CLICKED: "game_menu_theme_settings_clicked",
+  GAME_MENU_SETTINGS_CLICKED: "game_menu_settings_clicked",
+  GAME_THEME_APPLIED: "game_theme_applied",
+  GAME_EMOJI_CLICKED: "game_emoji_clicked",
+  GAME_THROWABLE_CLICKED: "game_throwable_clicked",
+  CASHIER_OFFERS_MANUAL_INPUT_CLICKED: "cashier_offers_manual_input_clicked",
+  CASHIER_OFFERS_MANUAL_INPUT_APPLIED: "cashier_offers_manual_input_applied",
+  MARKETING_BANNER_CLICKED: "marketing_banner_clicked",
+  CASH_GAMES_BANNER_CLICKED: "cash_games_banner_clicked",
+  TOURNAMENTS_BANNER_CLICKED: "tournaments_banner_clicked",
+  PRACTICE_GAMES_BANNER_CLICKED: "practice_games_banner_clicked",
+  SIT_AND_GO_BANNER_CLICKED: "sit_and_go_banner_clicked",
+  PRIVATE_GAMES_BANNER_CLICKED: "private_games_banner_clicked",
+  CASH_LEADERBOARD_BANNER_CLICKED: "cash_leaderboard_banner_clicked",
+  CASH_LEADERBOARD_LIC_BANNER_CLICKED: "cash_leaderboard_lic_banner_clicked",
+  CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED: "cash_leaderboard_cash_smash_banner_clicked",
+  TOURNAMENT_LEADERBOARD_BANNER_CLICKED: "tournament_leaderboard_banner_clicked",
+  TINY_CAROUSEL_CLICKED: "tiny_carousel_clicked",
+  HOME_SCREEN_ITEM_CLICKED: "home_screen_item_clicked",
+  RECENTLY_PLAYED_CASH_ITEM_CLICKED: "recently_played_cash_item_clicked",
+  SOCIAL_MEDIA_ITEM_CLICK: "social_media__ITEM__click",
+
+  // NEW EVENTS
+  APP_OPEN: 'app_open',
+  SIGN_UP_BUTTON_CLICK: 'sign_up_button_click',
+  LOGIN_BUTTON_CLICK: 'login_button_click',
+  ENTER_CODE_BUTTON_CLICK: 'enter_code_button_click',
+  SIGN_UP_DETAILS_ENTERED: 'sign_up_details_entered',
+  SIGN_UP: 'sign_up',
+  // LOGIN_BUTTON_CLICK: 'login_button_click',
+  LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
+  LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
+  LOGIN: 'login',
+
+  ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
+  WITHDRAW_BUTTON_CLICK: 'withdraw_button_click',
+  DEPOSIT_CODE_APPLIED: 'deposit_code_applied',
+  DEPOSIT_NAME_ENTERED: 'deposit_name_entered',
+  PAYMENT_MODE_SELECTED: 'payment_mode_selected',
+  PROCEED_TO_PAYMENT_CLICK: 'proceed_to_payment_click',
+  ADD_CASH_SUCCESSFUL: 'add_cash_successful',
+  WITHDRAW_AMOUNT_ENTERED: 'withdraw_amount_entered',
+  WITHDRAW_POPUP_CONTINUE: 'withdraw_popup_continue',
+  WITHDRAW_POPUP_CANCEL: 'withdraw_popup_cancel',
+  WITHDRAW_POPUP_CLOSE: 'withdraw_popup_close',
+  WITHDRAW_OTP_VERIFIED: 'withdraw_otp_verified',
+  WITHDRAWAL_SUCCESSFUL: 'withdrawal_successful',
+  WITHDRAW_REVERT_SUCCESSFUL: 'withdraw_revert_successful',
+  EMAIL_ADDRESS_VERIFIED: 'email_address_verified',
+  KYC_POPUP_CLICK: 'kyc_popup_click',
+  KYC_ADDRESS_PROOF_ENTERED: 'kyc_address_proof_entered',
+  KYC_PAN_DETAILS_ENTERED: 'kyc_pan_details_entered',
+  KYC_BANK_DETAILS_ENTERED: 'kyc_bank_details_entered',
+  KYC_SUCCESSFUL: 'kyc_successful',
+  SHARE: 'share',
+
+  // POKER SCHOOL EVENTS
+  POKER_SCHOOL_LANGUAGE_CHOICE: "language_choice",
+  POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
 }
 
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
@@ -113,16 +213,16 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
     console.error('Tried user: ', userId, username, method, deviceParams)
   }
 }
-
-const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {
-  try {
-    await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
-  } catch (e) {
-    Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventShieldLogin', e)
-    console.error('Tried user: ', userId, username, method, deviceParams)
-  }
-}
+//
+// const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {
+//   try {
+//     await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
+//   } catch (e) {
+//     Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+//     console.error('Exception in trackEventShieldLogin', e)
+//     console.error('Tried user: ', userId, username, method, deviceParams)
+//   }
+// }
 
 const trackEventShieldRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
@@ -202,16 +302,27 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
 
 }
 
-// eslint-disable-next-line @typescript-eslint/explicit-module-boundary-types
-export const trackEventCleverTap = async(eventName, userName, userId, extraParams?: any) => {
+export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}) => {
   const deviceParams = await getCommonParams()
-  const timeStamp = Date.now()
-  CleverTap.recordEvent(eventName, { userName, userId, timeStamp, ...deviceParams, ...extraParams })
+  CleverTap.recordEvent(eventName,
+    {
+      userName: authDetails.userNickname || '',
+      userId: authDetails?.userId || '',
+      timeStamp: Date.now(),
+      ...deviceParams,
+      ...extraParams
+    }
+  )
 }
 
-export const trackCustomEventFB = async (eventName:string, userName:string, userId:string, params?:any) => {
+export const trackCustomEventFB = async (eventName:string, authDetails, params?:any) => {
   const deviceParams = await getCommonParams()
-  RNFbsdk.AppEventsLogger.logEvent(eventName, { userName, userId, ...deviceParams, ...params })
+  RNFbsdk.AppEventsLogger.logEvent(eventName, {
+    userName: authDetails?.userName || '',
+    userId: authDetails?.userId || '',
+    ...deviceParams,
+    ...params
+  })
 }
 
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
@@ -220,7 +331,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
   await trackEventCleverTapRegistration(userId, username, user, signUpCode)
-  await trackCustomEventFB('trackingEventNames.registration', username, userId)
+  await trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
@@ -300,20 +411,21 @@ export const loadFirebaseMessagingTokenFromAsync = async () => {
   return ""
 }
 
-const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any) => {
+const trackCustomEventFirebase = async (authDetails: any, eventName = "customEvent", eventData: any = {}) => {
   try {
-    let username = ""
-    if (authDetails?.userNickname)
-      username = authDetails?.userNickname.toString()
-    else if (authDetails?.username)
-      username = authDetails?.username.toString()
     const data = {
-      userId: authDetails?.userId?.toString(),
-      username: username,
       ...eventData,
+      username: (authDetails?.userNickname || authDetails?.username || '').toString(),
+      app_instance_id: await analytics().getAppInstanceId(),
+      user_id: (authDetails?.userId || '').toString(),
+      user_login_status: authDetails.isLoggedIn,
+      user_registration_status: authDetails.isLoggedIn,
+      hit_timestamp: Date.now().toString()
     }
+
     await analytics().setUserId(authDetails.userId.toString())
     await analytics().logEvent(eventName.toString(), data)
+
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
     console.error('Exception in trackCustomEventFirebase', e)
@@ -328,7 +440,7 @@ const trackScreenViewFirebase = (screenView: string) => {
   }).then(() => {})
 }
 
-export const trackCustomEvent = (authDetails: any, eventName: string, eventData: any) => {
+export const trackCustomEvent = (authDetails: any, eventName: string, eventData: any = {}) => {
   trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
 }
 

@@ -6,9 +6,8 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, FlatList, trackEventCleverTap } from '@utils'
+import { Device, FlatList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { translate } from '@translate'
 
 import { makeStyles } from '../lobby-more/lobby-more.styles'
 
@@ -41,7 +40,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
       Linking.openURL(item.navigationParams.uri)
     } else {
       if (item.key === 'baazi-fair-play') {
-        trackEventCleverTap(translate('trackingEventNames.baaziFairPlayClick'), store.AuthStore.userNickname, store.AuthStore.userId)
+        trackEventCleverTap(TRACK_EVENTS.BAAZI_FAIR_PLAY_CLICK, store.AuthStore)
       }
       navigation.navigate(item.navigateTo, item.navigationParams)
     }

@@ -11,7 +11,7 @@ import {
   SwipeModal,
   CheckBox, GenericErrorLottie,
 } from '@components'
-import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 
@@ -72,7 +72,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
     )
   }
 
-  const onSelection = (index, data) => {
+  const onSelection = (index) => {
     setIsSelection({ ...isSelected, ...index })
   }
 
@@ -131,10 +131,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
         obj[key] = value
       }
     }
-    trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-      obj)
+    trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
   }
 
   return (
@@ -192,7 +189,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
                 selection={isSelected[isType] === item[isType]}
                 checked={isSelected[isType] === item[isType]}
                 title={item[isType]}
-                onPress={() => onSelection({ [isType]: item[isType] }, item)}
+                onPress={() => onSelection({ [isType]: item[isType] })}
                 iconRight={true}
                 containerStyle={styles.FilterModalOptionContainer}
                 wrapperStyle={styles.FilterModalWrapper}

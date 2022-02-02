@@ -9,7 +9,6 @@ import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cash-leaderboard-tab.styles'
-import { translate } from '@translate'
 
 interface CashLeaderboardProps {}
 
@@ -91,7 +90,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
 
   return (
     <View style={styles.Container}>
-      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={translate(`trackingEventNames.cashLeaderboardBannerClicked`)} />}
+      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={'cashLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />

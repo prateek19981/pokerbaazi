@@ -17,7 +17,7 @@ import { useStores } from '@models'
 
 import { styles } from './poker-school-courses.style'
 import { translate } from '@translate'
-import { images, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolCoursesProps {}
@@ -134,10 +134,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         obj[key] = value
       }
     }
-    trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-      obj)
+    trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
   }
 
   const listArray = [...new Map(courses?.map(item =>
