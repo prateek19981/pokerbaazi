@@ -173,7 +173,7 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       if (data.roomName === self.roomId && data.configId) {
         const zoomLobbyData = joinedZoomLobby.get(data.configId)
-        if (zoomLobbyData.lobbyAddress) {
+        if (zoomLobbyData && zoomLobbyData.lobbyAddress) {
           self.zoomLobbyAddress = zoomLobbyData.lobbyAddress
           self.rootStore.zoomLobbyConnector[zoomLobbyData.lobbyAddress].on(
             'login_success',
