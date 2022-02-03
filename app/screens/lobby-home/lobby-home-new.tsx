@@ -500,8 +500,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             )
           }
           break
-        case "DAILY_WINNING":
-          return <DailyWinnings rightFooterTitle={'Earn more'} />
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
@@ -535,8 +533,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       return (<></>)
     }
   }
-
-  console.log(" ----------> ")
 
   return (
     <View

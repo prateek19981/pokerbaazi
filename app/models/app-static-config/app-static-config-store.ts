@@ -103,7 +103,6 @@ export const AppStaticConfigModel = types
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
             const sections = [...homeConfig.sections]
-            sections.push({order: 2.5, key: "DAILY_WINNING"})
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }
