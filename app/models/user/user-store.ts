@@ -41,6 +41,9 @@ export const UserModel = types
       if (supportedDocuments) {
         self.supportedDocuments = supportedDocuments
       }
+      if(dailyLbWinnings){
+        self.dailyLbWinnings = dailyLbWinnings
+      }
     },
 
     updateSelectedStateName: (state) => {

@@ -62,6 +62,8 @@ export const API_PATH = {
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
   RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
+  GET_USER_LEADERBOARD_EARNINGS: '/v2/leaderboard/user/earnings',
+  GET_LEADERBOARD_WINNING_LEDGER: '/v2/leaderboard/user/winning-ledger (offset , limit)',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALCODE_V2: '/v2/user/referral/refer',
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',

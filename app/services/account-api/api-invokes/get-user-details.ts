@@ -27,6 +27,7 @@ export class GetProfileDetails implements BaseApiHandler {
       pan_detail: panDetail,
       address_proof: addressProof,
       support_docs: supportDocs,
+      daily_lb_winnings: dailyLbWinnings = 0,
     } = response.data
     let resultantObject = {}
     if (personalInfo) {
@@ -126,6 +127,6 @@ export class GetProfileDetails implements BaseApiHandler {
       })
       resultantObject = { ...resultantObject, supportedDocuments }
     }
-    return { ...resultantObject }
+    return { ...resultantObject, dailyLbWinnings }
   }
 }

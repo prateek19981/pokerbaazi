@@ -126,6 +126,8 @@ import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-details'
 import { PostPokerSchoolLastSeenCourseComponent } from '../api-invokes/post-poker-school-last-seen-course-component'
 import { GetPokerSchoolLastSeenCourseComponent } from '../api-invokes/get-poker-school-last-seen-course-component'
+import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leaderboard-earnings-details'
+import { GetLeaderboardWinningLedger } from '../api-invokes/get_leaderboard_winning_ledger'
 
 /**
  * Manages all requests to the API.
@@ -1030,5 +1032,19 @@ export class Api {
    */
   static async updateFirebaseDeviceToken(payload): Promise<Types.DefaultResult> {
     return new PostUpdateFirebaseDeviceToken().invoke(payload)
+  }
+
+  /**
+   * getLeaderBoardEarningDetails
+   */
+  static async getLeaderBoardEarningDetails(): Promise<Types.DefaultResult> {
+    return new GetUserLeaderboardEarningsDetails().invoke()
+  }
+
+  /**
+   * getLeaderboardWinningLedger
+   */
+  static async getLeaderboardWinningLedger(payload): Promise<Types.DefaultResult> {
+    return new GetLeaderboardWinningLedger().invoke(payload)
   }
 }

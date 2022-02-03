@@ -37,7 +37,9 @@ export const LeaderboardModel = types
     updateNote: '',
     updateDate: '',
     isDummyList: false,
-    howItWorks: ''
+    howItWorks: '',
+    userEarningDetails: {},
+    leaderboardWinningLedger: {total_records: 0, list: []}
   }))
   .views(self => ({
     get filteredCashLeaderBoard() {
@@ -163,7 +165,15 @@ export const LeaderboardModel = types
 
       return []
     },
+    getUserLeaderboardEarningsDetails: flow(function* () {
+      const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
+      self.userEarningDetails = userEarningDetails
+    }),
 
+    getLeaderboardWinningLedger: flow(function* (payload) {
+      const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({offset: payload?.offset ?? 0 , limit: 10})
+      self.leaderboardWinningLedger = leaderboardWinningLedger
+    }),
   }))
   .actions(self => ({
     fetchLeaderboardUserLists: flow(function* (screenId: string, gameType: string, filter?:ObjectType, overrideParams?: any) {

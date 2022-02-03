@@ -118,7 +118,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       store.CashierStore.getPendingBonus(true)
 
       trackScreenView("Home")
-      await store.UserStore.getProfileDetails("Home", ['personal_info'])
+      await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings'])
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
