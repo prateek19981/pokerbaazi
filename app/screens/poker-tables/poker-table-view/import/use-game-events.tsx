@@ -717,12 +717,30 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         sharedComponents.topUp.current && sharedComponents.topUp.current.show(gameState)
       }
 
+      const zoomBuyIn = () => {
+        modals.commonMessage.current && modals.commonMessage.current.hide()
+        modals.zoomBuyIn.current && modals.zoomBuyIn.current.show(params.zoomBuyIn)
+      }
+
+      const zoomBuyChips = () => {
+        if (table?.newGameEngine) {
+          table?.autoExitTable()
+        }
+      }
+
       const leaveSeatAction = () => {
         modals.commonMessage.current && modals.commonMessage.current.hide()
-        table.c.leaveSeat(gameState.state?.userSeatId)
+        if (table?.newGameEngine) {
+          table?.autoExitTable()
+        } else {
+          table.c.leaveSeat(gameState.state?.userSeatId)
+        }
       }
-      params.gameTableMessagesDetails.topUpAction = topUpAction
+      params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
       params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
+      if (params.zoomBuyIn) {
+        params.gameTableMessagesDetails.zoomBuyChips = zoomBuyChips
+      }
       modals.commonMessage.current && modals.commonMessage.current.show(params.gameTableMessagesDetails)
     }
 

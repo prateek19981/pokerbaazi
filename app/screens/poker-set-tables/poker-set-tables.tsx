@@ -97,7 +97,6 @@ export const PokerSetTables = observer(
               }
             } else {
               store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
-
             }
           })
           store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)

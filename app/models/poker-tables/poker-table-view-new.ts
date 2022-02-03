@@ -201,17 +201,39 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-          // const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-          // self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-          // self.connector.joinedRoom[self.roomId] = undefined
-          // unset(self.connector.joinedRoom, self.roomId)
-          // self.roomId = `Zoom-buy-in-${tableIndex}`
-          if (self.rootStore.PokerTables.openTables.length === 1) {
-            self.eventQueueManager.emit('model', 'table-zoom-exit', {
-              timestamp: null,
-            })
+          const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+          const zoomBuyIn = {
+            smallBlind: self.room.roomProperties.smallBlind,
+            bigBlind: self.room.roomProperties.bigBlind,
+            tableId: self.id,
+            minBuyIn: self.room.roomProperties.minBuyIn,
+            maxBuyIn: self.room.roomProperties.maxBuyIn,
+            zoomLobbyName: zoomLobbyProperties.lobbyName,
+            zoomLobbyAddress: self.zoomLobbyAddress
           }
-          self.autoExitTable()
+          const gameState: any = { }
+
+          gameState.gameTableMessagesDetails = {
+            id: 299,
+            message: 'You need to add more chips to the table in order to continue.',
+            timestamp: null
+          }
+          gameState.zoomBuyIn = zoomBuyIn
+          // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
+
+          // Show no balance message
+          self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+
+          const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+          self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
+          self.connector.joinedRoom[self.roomId] = undefined
+          unset(self.connector.joinedRoom, self.roomId)
+          // useGameState is not a React hook
+          // eslint-disable-next-line react-hooks/rules-of-hooks
+          const tableGameState = useGameState(self.roomId)
+          tableGameState.resetGameState(self.roomId)
+          self.roomId = `Zoom-buy-in-${tableIndex}`
+
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,

@@ -36,10 +36,15 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     messageId.current = null
   }).current
 
-  const buyChips = useRef(() => {
+  const buyChips = useRef((zoomBuyChips) => {
     hide()
-    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-    navigation.navigate('CashierAddCash', params)
+    if (zoomBuyChips) {
+      navigation.navigate('CashierAddCash')
+      zoomBuyChips()
+    } else {
+      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+      navigation.navigate('CashierAddCash', params)
+    }
   }).current
 
   const setData = useRef((data) => {
@@ -47,7 +52,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       data = {
         buttons: [
           { label: 'Top-up', handler: data.topUpAction },
-          { label: 'Buy chips', handler: buyChips },
+          { label: 'Buy chips', handler: () => buyChips(data.zoomBuyChips) },
           { label: 'Leave seat', handler: data.leaveSeatAction }
         ],
         description: data.message,
