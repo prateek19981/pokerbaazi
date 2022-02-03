@@ -47,6 +47,11 @@ async function processPotInfo(this:RoomHandler, params) {
     this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
     this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
+
+  //show RIT message
+  if (ritMessage.runItTwice) {
+    this.fireAnimationEvent('table-rit-show', ritMessage)
+  }
 }
 
 export default {
