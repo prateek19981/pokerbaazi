@@ -479,6 +479,10 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
+  setGameId(gameId: number){
+    self.gameId = gameId
+  },
+
   setRoom: function (room) {
     self.room = room
   },
