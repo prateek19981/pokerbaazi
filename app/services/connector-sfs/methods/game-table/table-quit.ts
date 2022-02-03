@@ -12,7 +12,6 @@ async function quitTable(this:RoomHandler) {
 
 function processQuitTable(this:RoomHandler, response) {
   const findingOpponents = { timestamp: null }
-  
   this.emit('auto_quit_table', response)
   this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
 }

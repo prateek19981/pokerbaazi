@@ -54,7 +54,12 @@ async function processSeatInfo(this: RoomHandler, params) {
   // TODO - Confirm leave seat use case
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
-  if(params.seatResponseDataList.length > 1){
+
+  if (currentUser && params.seatResponseDataList.length === 1) {
+    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+  }
+
+  if (params.seatResponseDataList.length > 1) {
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
   }
 
