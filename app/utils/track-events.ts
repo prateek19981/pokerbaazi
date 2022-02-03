@@ -4,13 +4,13 @@ import { config } from '@config'
 
 import { Sentry } from '../services/sentry'
 import { CleverTap } from '../services/clevertap'
+import { Shield } from '../services/shield-io'
 
 import { deeplinkNavigate } from './deeplink-navigate'
 import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
-import { Shield } from '../services/shield-io'
 import { Device } from './device'
 
 export const TRACK_EVENTS = {
@@ -181,12 +181,12 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
     RNBranch.default.setIdentity(userId.toString())
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.CompleteRegistration)
     event.customData = {
-      'method': method.toString(),
-      'userId': userId.toString(),
-      'username': username.toString(),
-      'signUpCode': signUpCode.toString(),
-      'version': deviceParams.pack_version.toString(),
-      'buildType': deviceParams.build_version.toString()
+      'method': method?.toString() || '',
+      'userId': userId?.toString() || '',
+      'username': username?.toString() || '',
+      'signUpCode': signUpCode?.toString() || '',
+      'version': deviceParams?.pack_version?.toString() || '',
+      'buildType': deviceParams?.build_version?.toString() || ''
     }
     event.logEvent().then(() => {})
   } catch (e) {
@@ -201,11 +201,11 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
     RNBranch.default.setIdentity(userId.toString())
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Login)
     event.customData = {
-      'method': method.toString(),
-      'userId': userId.toString(),
-      'username': username.toString(),
-      'version': deviceParams.pack_version.toString(),
-      'buildType': deviceParams.build_version.toString()
+      'method': method?.toString() || '',
+      'userId': userId?.toString() || '',
+      'username': username?.toString() || '',
+      'version': deviceParams?.pack_version?.toString() || '',
+      'buildType': deviceParams?.build_version?.toString() || ''
     }
     event.logEvent().then(() => {})
   } catch (e) {
@@ -237,10 +237,8 @@ const trackEventShieldRegistration = async (userId, username, signUpCode, method
 
 const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    await analytics().setUserId(userId.toString())
-    await analytics().logSignUp({
-      method: method.toString()
-    })
+    await analytics().setUserId(userId?.toString() || '')
+    await analytics().logSignUp({ method: method?.toString() || '' })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
     console.error('Exception in trackEventFirebaseRegistration', e)
@@ -251,9 +249,7 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
 const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
   try {
     await analytics().setUserId(userId.toString())
-    await analytics().logLogin({
-      method: method.toString()
-    })
+    await analytics().logLogin({ method: method?.toString() || '' })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
     console.error('Exception in trackEventFirebaseLogin', e)
@@ -424,7 +420,7 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       hit_timestamp: Date.now().toString()
     }
 
-    await analytics().setUserId(authDetails.userId.toString())
+    await analytics().setUserId((authDetails?.userId || '').toString())
     await analytics().logEvent(eventName.toString(), data)
 
   } catch (e) {
@@ -441,7 +437,7 @@ const trackScreenViewFirebase = (screenView: string) => {
   }).then(() => {})
 }
 
-export const trackCustomEvent = (authDetails: any, eventName: string, eventData: any = {}) => {
+export const trackCustomEvent = (eventName: string, authDetails: any, eventData: any = {}) => {
   trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
 }
 

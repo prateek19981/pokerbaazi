@@ -1,4 +1,12 @@
 {
+  "welcome": {
+    "indiaBiggestPlatform": "India's Biggest Poker Platform",
+    "register": "REGISTER",
+    "invitedByFriend": "Invited by a friend?",
+    "enterCode": "Enter Code",
+    "alreadyUser": "Already a user?",
+    "login": "Login"
+  },
   "lobbyHome": {
     "addCashNudge": "Add cash and head to the felts",
     "topUpBalanceNow": "Top-up your cash balance now!",

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
 
@@ -54,6 +54,7 @@ const registrationConstraints = {
     }
   },
 }
+const screenId = 'RegisterInviteScreen'
 
 export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInviteProps> = ({ route }) => {
   const navigation = useNavigation()
@@ -64,7 +65,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForInviteCode, setErrorMsgForInviteCode] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
   const { signUpCode = '' } = route.params || {}
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
       error.username && setErrorMsgForUsername(error.username[0])
     } else {
       // Form is validated, proceed next
-      submitDetails(mobile, username.toLowerCase(), inviteCode)
+      submitSignUpDetails(mobile, username.toLowerCase(), inviteCode, screenId)
     }
   }
 
@@ -123,12 +124,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Invite'} />
-      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
-        style={styles.KeyboardView}
-      >
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView
           contentContainerStyle={styles.ContentContainer}
           keyboardShouldPersistTaps={'handled'}
@@ -198,34 +194,22 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 loading={isLoading}
               />
             </View>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={styles.TNCBtnContainer}
-              onPress={handleTNCBtn}
-            >
+            <CustomTouchableOpacity style={styles.TNCBtnContainer} onPress={handleTNCBtn}>
               <Text style={styles.TermsTextOne}>
                 By registering, I agree to PokerBaazi's{' '}
                 <Text style={styles.TermsTextTwo}>T&Cs</Text>
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </CardView>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.ContactTextContainer}
-            onPress={handleContactUsBtn}
-          >
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={handleContactUsBtn}>
             <Text style={styles.ContactTextOne}>Need Help?</Text>
             <Text style={styles.ContactTextTwo}>Contact Us</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.LoginContainer}>
-            <TouchableOpacity
-              hitSlop={styles.HitSlop}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestLoginMobileNumber')}
-            >
+            <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
               <Text style={styles.LoginTextOne}>Already a user?</Text>
               <Text style={styles.LoginTextTwo}>Login</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

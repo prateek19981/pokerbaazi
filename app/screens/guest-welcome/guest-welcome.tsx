@@ -1,11 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel } from '@components'
-import { Device, images, initBranch } from '@utils'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomSafeAreaView,
+  ScreenHeader,
+  StatusBar,
+  RNSnapCarousel,
+  CustomTouchableOpacity,
+} from '@components'
+import { Device, images, initBranch, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
+import { translate } from '@translate'
+import { useStores } from '@models'
 
 import { styles } from './guest-welcome.styles'
 
@@ -14,7 +23,7 @@ const { Carousel, Pagination } = RNSnapCarousel
 export interface LoginWelcomeScreenProps {
 }
 
-const testID = 'StartScreen'
+const screenId = 'WelcomeScreen'
 
 const carouselItems = [
   {
@@ -53,8 +62,40 @@ const finalCarouselItems = Device.isFree ? freeCarouselItems : Device.isSchool ?
 
 export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = () => {
   const navigation = useNavigation()
+  const store = useStores()
+
   const [activeSlide, setActiveSlide] = useState(0)
   const branchUnsubscribe = useRef(null)
+
+  const onLoginPress = useRef(() => {
+    navigation.navigate('GuestLoginMobileNumber')
+    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'Login',
+        clicked_item_section: screenId,
+      }
+    )
+  }).current
+
+  const onRegisterPress = useRef(() => {
+    navigation.navigate('GuestRegister')
+    trackCustomEvent(TRACK_EVENTS.SIGN_UP_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'Register',
+        clicked_item_section: screenId,
+      }
+    )
+  }).current
+
+  const onEnterCodePress = useRef(() => {
+    navigation.navigate('GuestRegisterInvite')
+    trackCustomEvent(TRACK_EVENTS.ENTER_CODE_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'Enter Code',
+        clicked_item_section: screenId,
+      }
+    )
+  }).current
 
   useEffect(() => {
     (async () => {
@@ -71,23 +112,11 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
     </View>
   , [])
 
-  const displayPagination = () => (
-    <Pagination
-      dotsLength={finalCarouselItems.length}
-      activeDotIndex={activeSlide}
-      containerStyle={styles.PaginationContainer}
-      dotStyle={styles.PaginationDotActive}
-      inactiveDotStyle={styles.PaginationDotInactive}
-      inactiveDotOpacity={0.4}
-      inactiveDotScale={0.6}
-    />
-  )
-
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <CustomSafeAreaView
-        accessibilityLabel={testID}
-        testID={testID}
+        accessibilityLabel={screenId}
+        testID={screenId}
         style={styles.Container}
         edges={Device.isIOS ? ['bottom'] : []}
       >
@@ -105,7 +134,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
                 <Icon name={'pokerbaazi-text'} size={18} color={colors.palette.white} />
               </View>
             )}
-            <Text style={styles.IndiaKhelgaText}>India's Biggest Poker Platform</Text>
+            <Text style={styles.IndiaKhelegaText}>{translate('welcome.indiaBiggestPlatform')}</Text>
           </View>
           <View style={styles.MiddleContainer}>
             <View style={styles.CarouselOuterContainer}>
@@ -124,34 +153,34 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
                 onScrollIndexChanged={ index => setActiveSlide(index) }
                 loop={false}
               />
-              { displayPagination() }
+              <Pagination
+                dotsLength={finalCarouselItems.length}
+                activeDotIndex={activeSlide}
+                containerStyle={styles.PaginationContainer}
+                dotStyle={styles.PaginationDotActive}
+                inactiveDotStyle={styles.PaginationDotInactive}
+                inactiveDotOpacity={0.4}
+                inactiveDotScale={0.6}
+              />
             </View>
           </View>
           <View style={styles.BottomContainer}>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={styles.ButtonStyle}
-              onPress={() => navigation.navigate('GuestRegister')}
-            >
-              <Text style={styles.RegisterText}>REGISTER</Text>
-            </TouchableOpacity>
+            <CustomTouchableOpacity style={styles.ButtonStyle} onPress={onRegisterPress}>
+              <Text style={styles.RegisterText}>{translate('welcome.register')}</Text>
+            </CustomTouchableOpacity>
             <View style={styles.LoginContainer}>
-              {!Device.isSchool ? <TouchableOpacity
-                hitSlop={styles.HitSlop}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={() => navigation.navigate('GuestRegisterInvite')}
-              >
-                <Text style={styles.LoginTextOne}>Invited by a friend?</Text>
-                <Text style={styles.LoginTextTwo}>Enter Code</Text>
-              </TouchableOpacity> : <View/>}
-              <TouchableOpacity
-                hitSlop={styles.HitSlop}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={() => navigation.navigate('GuestLoginMobileNumber')}
-              >
-                <Text style={styles.LoginTextOne}>Already a user?</Text>
-                <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>Login</Text>
-              </TouchableOpacity>
+              {
+                !Device.isSchool
+                  ? <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={onEnterCodePress}>
+                      <Text style={styles.LoginTextOne}>{translate('welcome.invitedByFriend')}</Text>
+                      <Text style={styles.LoginTextTwo}>{translate('welcome.enterCode')}</Text>
+                    </CustomTouchableOpacity>
+                  : <View/>
+              }
+              <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={onLoginPress}>
+                <Text style={styles.LoginTextOne}>{translate('welcome.alreadyUser')}</Text>
+                <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>{translate('welcome.login')}</Text>
+              </CustomTouchableOpacity>
             </View>
           </View>
         </View>
