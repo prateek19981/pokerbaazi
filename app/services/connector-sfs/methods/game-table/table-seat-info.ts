@@ -139,7 +139,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     this.setFoldedUsers([])
     return
   }
-  // console.log(this.userList, params.seatResponseDataList,'==')
+
   if (
     this.userList.length > 0 &&
     this.userList.length > params.seatResponseDataList.length
@@ -147,16 +147,20 @@ async function processSeatInfo(this: RoomHandler, params) {
     const leftUsers = this.userList.filter(
       ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
     )
-    // console.log(leftUsers, 'leftUsers', this.tableResetEvent)
 
     if (this.tableResetEvent) {
+      const sitOutUsers = this.userList.filter(
+        ({ username: id1 }) => params.seatResponseDataList.some(({ userName: id2, caption }) => id2 === id1 && caption === 'Sitout'),
+      )
+      // Removing reference for sit out players
+      const removeUsers = [...leftUsers, ...sitOutUsers]
       const foldedUsers = {
-        seatIds: leftUsers.map((users) => users.seatId),
+        seatIds: removeUsers.map((users) => users.seatId),
         userWasSeated: false,
         timestamp: Date.now(),
       }
       const gameState:any = {}
-      leftUsers.forEach(user => {
+      removeUsers.forEach(user => {
         gameState.seatId = this.parseInt(user.seatId)
         gameState.timestamp = params.timestamp
 
@@ -202,7 +206,8 @@ async function processSeatInfo(this: RoomHandler, params) {
     }
   }
 
-  params.seatResponseDataList.forEach((user) => {
+  // Not showing sit out players
+  params.seatResponseDataList.filter(user => user.caption !== 'Sitout').forEach((user) => {
     const state = getUserCaption.call(this, user)
     const userData = getUserData.call(this, user.userName)
     result.seats.push({
@@ -230,10 +235,12 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   if (areSeatsChanged && this.playersChanged) {
     // If seats are changed clear previous player block and place them on latest seats
+    // console.log('table-player-init-clear')
     this.fireAnimationEvent('table-player-init-clear', result)
   } else {
     if (this.userList.length === 1 && areSeatsChanged) {
       // Shift user seat if it was changed
+      // console.log('table-zoom-shift-seat')
       if (previousUserSeatId !== null) {
         result.currentUserData = _currentUser
         result.timestamp = null
@@ -242,8 +249,10 @@ async function processSeatInfo(this: RoomHandler, params) {
       }
     } else if (this.playersChanged) {
       // after scale out animation use table-player-init
+      // console.log('table-player-init')
       this.fireAnimationEvent('table-player-init', result)
     } else if (this.userList.length > 1) {
+      // console.log('table-zoom-players-show')
       if (previousUserSeatId !== null) {
         result.currentUserData = _currentUser
         result.timestamp = null

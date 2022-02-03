@@ -146,4 +146,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: "60%",
   } as ImageStyle,
 
+  RITBlock: {
+    borderTopWidth: 1,
+    borderColor: colors.palette.greyEB,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 3
+  } as ViewStyle,
+
+  RITText: {
+    fontSize: 11,
+    color: colors.palette.grayBD,
+    marginLeft: 3
+  } as TextStyle,
+
+  TestLabel: {
+    fontSize: 6,
+    position: 'absolute',
+    top: 15,
+    left: 8
+  } as TextStyle
+
 })
