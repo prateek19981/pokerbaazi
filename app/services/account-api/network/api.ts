@@ -127,7 +127,7 @@ import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-det
 import { PostPokerSchoolLastSeenCourseComponent } from '../api-invokes/post-poker-school-last-seen-course-component'
 import { GetPokerSchoolLastSeenCourseComponent } from '../api-invokes/get-poker-school-last-seen-course-component'
 import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leaderboard-earnings-details'
-import { GetLeaderboardWinningLedger } from '../api-invokes/get_leaderboard_winning_ledger'
+import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 
 /**
  * Manages all requests to the API.

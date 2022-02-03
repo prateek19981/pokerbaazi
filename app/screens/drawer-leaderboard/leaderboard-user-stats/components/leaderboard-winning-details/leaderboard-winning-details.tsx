@@ -3,13 +3,14 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { addCommasToNumber, images } from '@utils'
+import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { styles } from './leaderboard-winning-details.styles'
+import { useNavigation } from '@react-navigation/native'
 
 interface LeaderboardUserStatsProps {
 
@@ -27,11 +28,11 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
   )
 }
 
-const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress }) => {
+const LeaderboardGroupItem = ({ isActive, title, amount, imageSource }) => {
   return (
-    <CardView style={styles.LeaderboardGroupItemContainer} onPress={onPress} isTouchable={true}>
+    <CardView style={styles.LeaderboardGroupItemContainer} >
       <View style={styles.LeaderboardGroupItemTitleContainer}>
-        <CustomImage style={styles.LeaderboardGroupItemImage} source={imageSource} />
+        <CustomImage style={styles.LeaderboardGroupItemImage} source={{ uri: imageSource }} />
         <Text style={styles.LeaderboardGroupItemTitle}>{title}</Text>
       </View>
       <View style={styles.LeaderboardGroupItemAmountContainer}>
@@ -48,54 +49,69 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
 
 export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
-  const {
-    totalWinnings = 100000
-  } = {}
+  const navigation = useNavigation()
 
-  const showItemDetails = useRef((type: string) => {
+  const { userEarningDetails } = store.LeaderboardStore
+  const {
+    totalEarnings = 0,
+    currentDayEarnings = '-',
+    currentWeekEarnings = '-',
+    currentMonthEarnings = '-',
+    earningSince = '-',
+    promotionEarnings
+  } = userEarningDetails
+
+  const showItemDetails = (type: string) => {
     store.ToasterStore.showDialog({
-      status: DIALOG_STATE.SUCCESS,
-      header: 'accountApi.practiceChipsAlreadyClaimedHeader',
-      message: 'accountApi.practiceChipsClaimedMessage',
-      note: 'accountApi.practiceChipsAlreadyClaimedMessage',
+      status: DIALOG_STATE.UPDATED,
+      header: 'leaderboard.infoHeader' + type,
+      message: 'leaderboard.infoDescription' + type,
     })
+  }
+
+  const onWithdrawPress = useRef(() => {
+    navigation.navigate('CashierWithdrawFunds')
   }).current
 
   return (
-    <>
+    <View style={styles.WinningDetailsContainer}>
       <View style={styles.TotalWinningContainer}>
         <CustomImage source={images.image_leaderboard_stats_file} style={styles.FileImage}/>
         <View>
-          <Text style={styles.TotalWinningText}>₹ {addCommasToNumber(totalWinnings)}</Text>
-          <Text style={styles.TotalWinningFromText}>Winnings from Sep 2021</Text>
+          <Text style={styles.TotalWinningText}>₹ {addCommasToNumber(totalEarnings)}</Text>
+          <Text style={styles.TotalWinningFromText}>{`Winnings from ${transformDateTime(earningSince, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.MMM_YYYY)}`}</Text>
         </View>
       </View>
-      <CustomTouchableOpacity style={styles.WithdrawWinningButton}>
+      <CustomTouchableOpacity style={styles.WithdrawWinningButton} onPress={onWithdrawPress}>
         <Text style={styles.WithdrawWinningText}>Withdraw winnings now</Text>
         <Icon name={'more-arrow'} color={colors.palette.white} size={10}/>
       </CustomTouchableOpacity>
 
       <View style={styles.CurrentStatsContainer}>
-        <CurrentStatsItem title={'Today'} amount={10000} onPress={() => showItemDetails('today')}/>
-        <CurrentStatsItem title={'This Week'} amount={10000} onPress={() => showItemDetails('week')}/>
-        <CurrentStatsItem title={'This Month'} amount={10000} onPress={() => showItemDetails('month')}/>
+        <CurrentStatsItem title={'Today'} amount={currentDayEarnings} onPress={() => showItemDetails('Day')}/>
+        <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
+        <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
 
-      <LeaderboardGroupItem
-        title={'Cash Smash'}
-        amount={10000}
-        isActive={true}
-        imageSource={images.image_leaderboard_stats_lic}
-        onPress={() => showItemDetails('today')}
-      />
-
-      <LeaderboardGroupItem
-        title={'LIC'}
-        amount={10000000}
-        isActive={true}
-        imageSource={images.image_leaderboard_stats_lic}
-        onPress={() => showItemDetails('today')}
-      />
-    </>
+      {
+        promotionEarnings?.cashSmash ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.cashSmash.label || 'Cash Smash'}
+            amount={promotionEarnings.cashSmash.earnings || '0'}
+            isActive={promotionEarnings.cashSmash.isActive}
+            imageSource={promotionEarnings.cashSmash.imageUrl }
+          />
+        ) : null
+      }
+      {
+        promotionEarnings?.lic ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.lic.label || 'LIC'}
+            amount={promotionEarnings.lic.earnings || '0' }
+            isActive={promotionEarnings.lic.isActive}
+            imageSource={promotionEarnings.lic.imageUrl}
+          />
+        ) : null}
+    </View>
   )
 })

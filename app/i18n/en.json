@@ -749,5 +749,14 @@
     "satelliteTourneyDescription": "Players pay a buy-in fee & compete against each other to qualify for a series or tournament main event / events.",
     "multiFlightTourney": "Multi-Flight Tournaments:",
     "multiFlightTourneyDescription": "Tournaments with multiple rounds. Each \nflight (or phase) will be played up to a certain point of the day & the remaining players will qualify for the final phase of the tournament."
+  },
+
+  "leaderboard": {
+    "infoHeaderDay": "Today means",
+    "infoDescriptionDay": "Total winnings for current day",
+    "infoHeaderWeek": "This week means",
+    "infoDescriptionWeek": "Total winnings from Monday to Sunday for current week",
+    "infoHeaderMonth": "This month means",
+    "infoDescriptionMonth": "Total winnings for current month"
   }
 }

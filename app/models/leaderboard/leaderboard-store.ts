@@ -39,7 +39,8 @@ export const LeaderboardModel = types
     isDummyList: false,
     howItWorks: '',
     userEarningDetails: {},
-    leaderboardWinningLedger: {total_records: 0, list: []}
+    winningLedger: { totalRecords: 0, list: [] },
+    ledgerItemsOffset: 0
   }))
   .views(self => ({
     get filteredCashLeaderBoard() {
@@ -167,12 +168,22 @@ export const LeaderboardModel = types
     },
     getUserLeaderboardEarningsDetails: flow(function* () {
       const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
-      self.userEarningDetails = userEarningDetails
+      self.userEarningDetails = userEarningDetails?.data
     }),
 
-    getLeaderboardWinningLedger: flow(function* (payload) {
-      const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({offset: payload?.offset ?? 0 , limit: 10})
-      self.leaderboardWinningLedger = leaderboardWinningLedger
+    getLeaderboardWinningLedger: flow(function* (offset:number) {
+      if (offset) {
+        self.ledgerItemsOffset += offset
+      } else {
+        self.ledgerItemsOffset = 0
+      }
+      const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({ offset: self.ledgerItemsOffset, limit: 20 })
+      const { list = [], totalRecords = 0 } : any = leaderboardWinningLedger?.data || { }
+      if (offset) {
+        self.winningLedger = { list: [...self.winningLedger.list, ...list], totalRecords }
+      } else {
+        self.winningLedger = { list, totalRecords }
+      }
     }),
   }))
   .actions(self => ({

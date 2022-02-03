@@ -17,6 +17,8 @@ export const DATE_FORMAT = {
   'YYYY_MM_DD_HH_mm_ss': 'YYYY-MM-DD HH:mm:ss',
   // 24/01/2022
   'DD_MM_YYYY': 'DD/MM/YYYY',
+  // 24-01-2022
+  'DD_MM_YYYY_DASH': 'DD-MM-YYYY',
   // 24th January, 08:47
   'Do_MMMM_HH_mm': 'Do MMMM, HH:mm',
   // Monday January 24th 2022
@@ -29,6 +31,8 @@ export const DATE_FORMAT = {
   'h_mm_A': 'h:mm A',
   // 08:47 AM, 24 Jan'22
   'hh_mm_A_DD_MMM_YY': 'hh:mm A, DD MMM\'YY',
+  // 08:47 AM, 24 Jan'22
+  'hA': 'ha',
   // 24 January 2022, 8:47 AM
   'DD_MMMM_YYYY_h_mm_A': 'DD MMMM YYYY, h:mm A',
   // 24th Jan, 2022 08:47:24
@@ -38,7 +42,10 @@ export const DATE_FORMAT = {
   // 24th January
   'Do_MMMM': 'Do MMMM',
   // 20220124 08:47:24
-  'YYYYMMDD_hh_mm_ss': 'YYYYMMDD hh:mm:ss'
+  'YYYYMMDD_hh_mm_ss': 'YYYYMMDD hh:mm:ss',
+
+  // 20220124 08:47:24
+  'MMM_YYYY': 'MMM YYYY'
 }
 
 const getInFormat = (value, format) => {
@@ -121,5 +128,25 @@ export const formatStringToHHMMSS = (timeStamp) => {
     return `${'00:' + timeString.join(':')}`
   } else {
     return timeString.join(':')
+  }
+}
+
+export const formatDateRange = (startDateTime, endDateTime) => {
+
+  endDateTime = endDateTime.replace('23:59:59', '00:00:00')
+
+  const startTime = startDateTime?.split(' ')[1]
+  const endTime = endDateTime?.split(' ')[1]
+
+  if (startTime === endTime) {
+
+    return `${transformDateTime(startDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MM_YYYY_DASH)}`
+
+  } else {
+
+    return `${transformDateTime(startDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MM_YYYY_DASH)}` +
+     ` (${transformDateTime(startDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hA)}` +
+     ` to ${transformDateTime(endDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hA)})`
+
   }
 }

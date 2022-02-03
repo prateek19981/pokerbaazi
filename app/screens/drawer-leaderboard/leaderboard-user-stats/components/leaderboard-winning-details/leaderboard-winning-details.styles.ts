@@ -2,7 +2,9 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-
+  WinningDetailsContainer: {
+    marginBottom: 35
+  },
   TotalWinningContainer: {
     flexDirection: 'row',
     justifyContent: 'center',

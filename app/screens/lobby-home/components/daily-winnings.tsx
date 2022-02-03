@@ -1,12 +1,14 @@
-import React from 'react'
-import { View, Text, ImageBackground, Image, TouchableOpacity, Animated } from 'react-native'
-import {  useTheme } from '@theme'
-import { makeStyles } from '../lobby-home-new.styles'
+import React, { useRef } from 'react'
+import { View, Text, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
-import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
-import { winningStyle } from './leaderboard-widget.styles'
 
+import { CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC } from '@utils'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+
+import { winningStyle } from './leaderboard-widget.styles'
+import { makeStyles } from '../lobby-home-new.styles'
 
 type Props = {
   rightFooterTitle: string
@@ -15,39 +17,24 @@ type Props = {
 const DailyWinnings = (props: Props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const animatedButtonScale = new Animated.Value(1)
   const navigation = useNavigation()
   const store = useStores()
 
-  const onPressIn = () => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 0.95,
-      useNativeDriver: true,
-      duration: 150,
-    }).start()
-  }
+  const onContainerPress = useRef(() => {
+    if (store.UserStore.dailyLbWinnings) {
+      navigation.navigate('LeaderboardUserStats')
+    } else {
+      navigation.navigate('Leaderboards')
+    }
+  }).current
 
-  const onPressOut = () => {
-    Animated.timing(animatedButtonScale, {
-      toValue: 1,
-      useNativeDriver: true,
-      duration: 100,
-    }).start()
+  const onWithdrawNowPress = () => {
+    navigation.navigate('CashierWithdrawFunds')
   }
-  const animatedScaleStyle = {
-    transform: [{ scale: animatedButtonScale }]
-  }
-
-  const handleButtonClick = () => navigation.navigate('Leaderboards')
 
   const NoWinningView = () => (
-    <TouchableOpacity
-      onPress={handleButtonClick}
-      onPressIn={onPressIn}
-      onPressOut={onPressOut}
-      activeOpacity={1}
-    >
-      <Animated.View style={animatedScaleStyle}>
+    <CustomTouchableOpacity onPress={onContainerPress} activeOpacity={1}>
+      <View>
         <ImageBackground
           source={ require('../assets/leaderboard-revamp/leaderboard-homepage-bg.png')}
           style={winningStyle.imageBgStyle}
@@ -56,26 +43,20 @@ const DailyWinnings = (props: Props) => {
           <View style={winningStyle.imageBgContentContainer}>
             <Image source={require('../assets/leaderboard-revamp/no-winnings.png')} style={winningStyle.noWinningHeaderIcon} />
             <View style={winningStyle.noWinningTitleContainer}>
-              <Text style={winningStyle.titleText}>
-                No winnings yet!
-              </Text>
-              <Text style={winningStyle.noWinningSubTitleText}>
-                Play and earn to check your daily winnings
-              </Text>
+              <Text style={winningStyle.titleText}>No winnings yet!</Text>
+              <Text style={winningStyle.noWinningSubTitleText}>Play and earn to check your daily winnings</Text>
             </View>
           </View>
         </ImageBackground>
         <View style={winningStyle.tileFooter}>
-          <Text style={winningStyle.noWinningPlayEarnText}>
-            Play and earn
-          </Text>
+          <Text style={winningStyle.noWinningPlayEarnText}>Play and earn</Text>
         </View>
-      </Animated.View>
-    </TouchableOpacity>
+      </View>
+    </CustomTouchableOpacity>
   )
 
   const WinningView = () => (
-      <View>
+      <CustomTouchableOpacity onPress={onContainerPress}>
         <ImageBackground
           source={ require('../assets/leaderboard-revamp/leaderboard-homepage-bg.png')}
           style={winningStyle.imageBgStyle}
@@ -100,8 +81,8 @@ const DailyWinnings = (props: Props) => {
           </View>
         </ImageBackground>
         <View style={winningStyle.tileFooter}>
-          <TouchableOpacity
-            onPress={handleButtonClick}
+          <CustomTouchableOpacity
+            onPress={onWithdrawNowPress}
             style={[winningStyle.winningFooterButtonContainer, {
               borderRightWidth: 1,
               borderColor: colors.palette.blue04,
@@ -109,23 +90,20 @@ const DailyWinnings = (props: Props) => {
             <Text style={winningStyle.noWinningPlayEarnText}>
               Withdraw now
             </Text>
-          </TouchableOpacity>
-          <TouchableOpacity onPress={handleButtonClick} style={winningStyle.winningFooterButtonContainer}>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity onPress={onContainerPress} style={winningStyle.winningFooterButtonContainer}>
             <Text style={winningStyle.noWinningPlayEarnText}>
               {props.rightFooterTitle}
             </Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
-      </View>
+      </CustomTouchableOpacity>
   )
 
-  return(
+  return (
     <View style={[winningStyle.container, styles.SectionBannerShadow]}>
       {
-        store.UserStore.dailyLbWinnings ?
-          <WinningView />
-          :
-          <NoWinningView />
+        store.UserStore.dailyLbWinnings ? <WinningView /> : <NoWinningView />
       }
     </View>
   )

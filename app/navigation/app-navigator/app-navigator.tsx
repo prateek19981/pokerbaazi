@@ -97,6 +97,7 @@ import {
   GuestActivateLegacyUser,
   Leaderboards,
   LeaderboardInfo,
+  LeaderboardUserStats,
   SpecialSeries,
   PokerSetTables,
   SpecialSeriesLeaderboardDetails,
@@ -344,6 +345,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='Leaderboards' component={Leaderboards} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardInfo' component={LeaderboardInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='LeaderboardUserStats' component={LeaderboardUserStats} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserModal' component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>

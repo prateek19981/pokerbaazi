@@ -1,13 +1,15 @@
-import React, { FunctionComponent } from 'react'
-import { FlatList, Text, View } from 'react-native'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
 
 import { styles } from './leaderboard-user-stats.styles'
+import { useStores } from '@models'
+import { colors } from '@theme'
 
 interface LeaderboardUserStatsProps {}
 
@@ -37,14 +39,9 @@ const LeaderHeader = () => {
   )
 }
 
-const LeaderItem = ({ data }) => {
-  const {
-    isCash = false,
-    prize = 0,
-    rank = 0,
-    leaderboardName,
-    leaderboardDateTime = '17-01-2022 (9am to 12pm)'
-  } = data
+const LedgerItem = ({ data }) => {
+  const { isCash, prize, rank, name, dateTime, gameType } = data
+
   return (
     <View style={styles.LedgerItemContainer}>
       <View style={styles.LedgerItemContentContainer}>
@@ -54,14 +51,14 @@ const LeaderItem = ({ data }) => {
             style={styles.LedgerItemImage}
           />
           <View>
-            <Text style={styles.LeaderboardName}>{leaderboardName}</Text>
-            <Text style={styles.LeaderboardDateTime}>{leaderboardDateTime}</Text>
+            <Text style={styles.LeaderboardName}>{name}</Text>
+            <Text style={styles.LeaderboardDateTime}>{dateTime}</Text>
             <View style={styles.TagContainer}>
             {
               isCash ? (
-                <Text style={styles.CashLeaderboardTag}>Cash Smash</Text>
+                <Text style={styles.CashLeaderboardTag}>{gameType}</Text>
               ) : (
-                <Text style={styles.LicLeaderboardTag}>Loss Insurance</Text>
+                <Text style={styles.LicLeaderboardTag}>{gameType}</Text>
               )
             }
             </View>
@@ -80,13 +77,34 @@ const LeaderItem = ({ data }) => {
 }
 
 export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
+  const store = useStores()
 
-  const list = [
-    { type: 'details' },
-    { type: 'leader-header' },
-    { type: '', prize: 1000000, rank: 20, leaderboardName: 'Texas (Micro - 1/2, 2/5, 5/10)', isCash: true },
-    { type: '', prize: 1000000, rank: 10, leaderboardName: 'Texas (Micro - 1/2, 2/5, 5/10)', isCash: false },
-  ]
+  const { list = [], totalRecords = 0 } = store.LeaderboardStore.winningLedger
+  const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoading, setLoading] = useState(true)
+
+  const data = [{ type: 'details' }]
+  if (list?.length) {
+    data.push({ type: 'leader-header' }, ...list)
+  }
+  const getLeaderboardWinningDetails = useRef(async () => {
+    setLoading(true)
+    await store.LeaderboardStore.getLeaderboardWinningLedger(0)
+    await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
+    setLoading(false)
+  }).current
+
+  const loadMoreLeaderboardWinningDetails = () => {
+    if (list.length < totalRecords) {
+      store.LeaderboardStore.getLeaderboardWinningLedger(1)
+    }
+  }
+
+  const onRefresh = useRef(async () => {
+    setRefreshing(true)
+    await getLeaderboardWinningDetails()
+    setRefreshing(false)
+  }).current
 
   const renderItem = ({ item }) => {
     if (item.type === 'details') {
@@ -94,18 +112,29 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
     } else if (item.type === 'leader-header') {
       return (<LeaderHeader/>)
     } else {
-      return (<LeaderItem data={item}/>)
+      return (<LedgerItem data={item}/>)
     }
   }
+
+  useEffect(() => {
+    getLeaderboardWinningDetails()
+  }, [])
 
   return (
     <CustomImageBackground style={styles.Container} source={images.image_leaderboard_stats_background}>
       <ScreenHeader title={'My leaderboard winnings'}/>
       <FlatList
+        keyExtractor={(_, index) => `ledger-item-${index}`}
         stickyHeaderIndices={[1]}
-        data={list}
+        data={data}
+        refreshing={isRefreshing}
+        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white}/>}
         renderItem={renderItem}
+        onEndReached={loadMoreLeaderboardWinningDetails}
+        onRefresh={onRefresh}
+        ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
+      {isLoading ? <View style={styles.LoaderContainer}><LoadProgress /></View> : null}
     </CustomImageBackground>
   )
 })

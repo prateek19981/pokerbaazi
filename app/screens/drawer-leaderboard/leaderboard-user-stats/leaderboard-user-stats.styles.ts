@@ -8,6 +8,13 @@ export const styles = StyleSheet.create({
     width: '100%'
   } as ViewStyle,
 
+  LoaderContainer: StyleSheet.absoluteFill as ViewStyle,
+
+  ListFooter: {
+    height: 100,
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
   LedgerHeaderContainer: {
     backgroundColor: colors.palette.white,
     paddingVertical: 10,
@@ -15,7 +22,6 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 25,
     paddingHorizontal: 20,
-    marginTop: 35
   } as ViewStyle,
 
   LedgerHeaderTitleContainer: {
@@ -101,13 +107,13 @@ export const styles = StyleSheet.create({
 
   PrizeText: {
     fontSize: 14,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     color: colors.palette.black
   } as TextStyle,
 
   RankText: {
     fontSize: 14,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     color: colors.palette.black
   } as TextStyle,
 
@@ -126,7 +132,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TagContainer: {
-    borderRadius: 3,
+    borderRadius: 4,
     overflow: 'hidden',
     marginEnd: 40,
     marginTop: 5
@@ -136,14 +142,16 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     backgroundColor: colors.palette.greenA1,
     textAlign: 'center',
-    color: colors.palette.white
+    color: colors.palette.white,
+    paddingVertical: 2
   } as TextStyle,
 
   LicLeaderboardTag: {
     fontSize: 10,
     backgroundColor: colors.palette.blueA1FF,
     textAlign: 'center',
-    color: colors.palette.white
+    color: colors.palette.white,
+    paddingVertical: 2
   } as TextStyle,
 
 })
