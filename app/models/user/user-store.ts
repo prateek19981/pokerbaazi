@@ -24,7 +24,7 @@ export const UserModel = types
      * Updates the model based on the data received in account-api-invokes response
      */
     updateUserDetail: (data) => {
-      const { personalInformation, addressProof, panCard, account, supportedDocuments } = data
+      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings } = data
 
       if (personalInformation) {
         self.personalInformation = personalInformation

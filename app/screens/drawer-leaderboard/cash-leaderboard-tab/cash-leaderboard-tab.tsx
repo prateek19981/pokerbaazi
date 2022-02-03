@@ -9,6 +9,7 @@ import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cash-leaderboard-tab.styles'
+import DailyWinnings from '../../lobby-home/components/daily-winnings'
 
 interface CashLeaderboardProps {}
 
@@ -74,20 +75,6 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     </CardView>
   )
 
-  const totalWinningCard = (
-    <View style={styles.CompleteBoardContainer}>
-      <View style={styles.TextContainer}>
-        <Text style={styles.TitleText}>Your Daily Winnings</Text>
-        <Text style={styles.DescriptionText}>Leaderboards with withdrawable prizes</Text>
-        <Text style={styles.DescriptionText}>Keep playing, keep winning!</Text>
-      </View>
-      <View style={styles.AmountWrapper}>
-        <CustomImage style={styles.CashIcon} source={images['image_cash']}/>
-        <Text style={styles.LinkText}>{addCommasToNumber(totalPromotionWinnings || 0)}</Text>
-      </View>
-    </View>
-  )
-
   return (
     <View style={styles.Container}>
       {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={'cashLeaderboard'} />}
@@ -96,7 +83,9 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
           <LoadProgress visible={true} />
         ) : (
           <>
-            {totalWinningCard}
+            <View style={styles.DailyWinningWidgetContainer}>
+              <DailyWinnings rightFooterTitle={'View winnings'} />
+            </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
           </>
         )}

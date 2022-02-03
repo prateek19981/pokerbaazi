@@ -127,6 +127,10 @@ export const styles = StyleSheet.create({
     paddingBottom: 12
   } as ViewStyle,
 
+  DailyWinningWidgetContainer: {
+    marginTop: 15
+  } as ViewStyle,
+
   CashIcon: {
     height: 17,
     width: 17,

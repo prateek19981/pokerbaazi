@@ -40,6 +40,7 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
+import DailyWinnings from './components/daily-winnings'
 
 const recentlyPlayedCache = {}
 
@@ -73,6 +74,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const branchUnsubscribe = useRef(null)
+
+  console.log(" homeConfig =====> ", homeConfig?.sections)
 
   useEffect(() => {
     (async () => {
@@ -403,6 +406,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const renderSectionBody = (section) => {
+    console.log(" section .key  ")
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
@@ -496,6 +500,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             )
           }
           break
+        case "DAILY_WINNING":
+          return <DailyWinnings rightFooterTitle={'Earn more'} />
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
@@ -529,6 +535,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       return (<></>)
     }
   }
+
+  console.log(" ----------> ")
 
   return (
     <View
