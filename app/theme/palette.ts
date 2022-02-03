@@ -21,6 +21,7 @@ export const palette = {
   pinkE9: '#e91e63',
   purpleA9: '#DB1FA9',
   purple57: '#5756D5',
+  purpleE4: '#E4DBFF',
   greyDivider: '#144354',
   grey7b: '#7b7b7b',
   lightblue: '#208ef7',
