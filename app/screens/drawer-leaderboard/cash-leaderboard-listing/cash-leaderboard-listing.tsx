@@ -10,6 +10,7 @@ import { images } from '@utils'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './cash-leaderboard-listing.styles'
+import RecentWinnings from './recent-winnings/recents-winnings'
 
 export const CashLeaderboardListing = observer((props:any) => {
   const { title, promotionType } = props.route.params
@@ -50,7 +51,8 @@ export const CashLeaderboardListing = observer((props:any) => {
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
-      {filteredCashLeaderBoard.length >= 0 && <CompletedBoardCard/>}
+      {/*{filteredCashLeaderBoard.length >= 0 && <CompletedBoardCard/>}*/}
+      <RecentWinnings  />
       <View style={styles.FlatListContainer}>
         <LeaderboardList
           listData={filteredCashLeaderBoard}
