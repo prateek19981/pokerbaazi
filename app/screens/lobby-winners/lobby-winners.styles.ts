@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InnerCard: {
     width: 90,
     margin: 6,
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.palette.black0E : colors.cardViewBackgroundColor,
     shadowColor: colors.shadowColor,
     paddingTop: 4
   } as ViewStyle,

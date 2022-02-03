@@ -27,7 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalContainer: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
@@ -173,7 +173,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MainContainer: {
     flex: 1,
     paddingHorizontal: 20,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   UserOtherInfoMain: {
@@ -222,7 +222,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RecentActivityCardContainer: {
     marginVertical: 7,
-    shadowColor: colors.shadowColor,
+    // shadowColor: colors.shadowColor,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
