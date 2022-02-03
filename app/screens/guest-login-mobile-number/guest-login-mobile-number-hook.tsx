@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { countryCode, FlowType, getMessage, MfaType } from '@utils'
+import { countryCode, FlowType, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -9,7 +9,7 @@ export const useLoginMobile = () => {
   const rootStore = useStores()
   const { signInSendOtp } = rootStore.AuthStore
 
-  const submitDetails = async (phone) => {
+  const submitLoginDetails = async (phone) => {
     setLoading(true)
     try {
       const apiStatus = await signInSendOtp(phone, countryCode)
@@ -40,5 +40,5 @@ export const useLoginMobile = () => {
     }
   }
 
-  return { isLoading, submitDetails }
+  return { isLoading, submitLoginDetails }
 }

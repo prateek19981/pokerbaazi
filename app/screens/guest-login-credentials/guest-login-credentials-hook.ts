@@ -9,7 +9,7 @@ export const useLoginCredentials = () => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const submitDetails = async (emailUsername: string, password: string) => {
+  const submitLoginDetails = async (emailUsername: string, password: string) => {
     setLoading(true)
     let keyType: 'email' | 'username'
     if (isEmail(emailUsername)) {
@@ -75,5 +75,5 @@ export const useLoginCredentials = () => {
     }
   }
 
-  return { isLoading, submitDetails }
+  return { isLoading, submitLoginDetails }
 }

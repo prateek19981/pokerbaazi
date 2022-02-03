@@ -1,0 +1,83 @@
+diff --git a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
+index b9d757e..82191aa 100644
+--- a/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
++++ b/node_modules/react-native/Libraries/Animated/nodes/AnimatedValue.js
+@@ -86,11 +86,22 @@ class AnimatedValue extends AnimatedWithChildren {
+   }
+
+   __detach() {
+-    if (this.__isNative) {
+-      NativeAnimatedAPI.getValue(this.__getNativeTag(), value => {
+-        this._value = value;
+-      });
+-    }
++
++    // IMPORTANT!
++    // This code was introduced in ReactNative 0.64-rc? and is trying
++    // to keep Animated.Value in-sync with the native part value after
++    // detaching. This operation is asynchronous and takes at least
++    // 170ms, which is a problem given single game table has over
++    // 1200 animated values. Commenting this out, ASSUMING OTHER LIBS
++    // WILL NOT BREAK. Breaking is only possible when Animated.Value
++    // will be reattached and it's value is expected to persist.
++
++    // if (this.__isNative) {
++    //   NativeAnimatedAPI.getValue(this.__getNativeTag(), value => {
++    //     this._value = value;
++    //   });
++    // }
++
+     this.stopAnimation();
+     super.__detach();
+   }
+diff --git a/node_modules/react-native/scripts/react-native-xcode.sh b/node_modules/react-native/scripts/react-native-xcode.sh
+index 09b6c40..9723c4d 100755
+--- a/node_modules/react-native/scripts/react-native-xcode.sh
++++ b/node_modules/react-native/scripts/react-native-xcode.sh
+@@ -166,6 +166,7 @@ else
+   if [[ $EMIT_SOURCEMAP == true ]]; then
+     EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -output-source-map"
+   fi
++  EXTRA_COMPILER_ARGS="$EXTRA_COMPILER_ARGS -w"
+   "$HERMES_CLI_PATH" -emit-binary $EXTRA_COMPILER_ARGS -out "$DEST/main.jsbundle" "$BUNDLE_FILE"
+   if [[ $EMIT_SOURCEMAP == true ]]; then
+     HBC_SOURCEMAP_FILE="$BUNDLE_FILE.map"
+diff --git a/node_modules/react-native/scripts/react_native_pods.rb b/node_modules/react-native/scripts/react_native_pods.rb
+index db9a34a..18be343 100644
+--- a/node_modules/react-native/scripts/react_native_pods.rb
++++ b/node_modules/react-native/scripts/react_native_pods.rb
+@@ -165,7 +165,7 @@ def use_react_native_codegen!(spec, options={})
+   return if ENV['DISABLE_CODEGEN'] == '1'
+
+   # The path to react-native (e.g. react_native_path)
+-  prefix = options[:path] ||= File.join(__dir__, "..")
++  prefix = options[:path] ||= "../../node_modules/react-native"
+
+   # The path to JavaScript files
+   srcs_dir = options[:srcs_dir] ||= File.join(prefix, "Libraries")
+@@ -208,12 +208,12 @@ def use_react_native_codegen!(spec, options={})
+     :name => 'Generate Specs',
+     :input_files => [srcs_dir],
+     :output_files => ["$(DERIVED_FILE_DIR)/codegen-#{codegen_modules_library_name}.log"].concat(generated_files),
+-    :script => "set -o pipefail\n\nbash -l -c '#{env_vars} CODEGEN_MODULES_LIBRARY_NAME=#{codegen_modules_library_name} #{File.join(__dir__, "generate-specs.sh")}' 2>&1 | tee \"${SCRIPT_OUTPUT_FILE_0}\"",
++    :script => "set -o pipefail\n\nbash -l -c '#{env_vars} CODEGEN_MODULES_LIBRARY_NAME=#{codegen_modules_library_name} ../../node_modules/react-native/scripts/generate-specs.sh' 2>&1 | tee \"${SCRIPT_OUTPUT_FILE_0}\"",
+     :execution_position => :before_compile,
+     :show_env_vars_in_log => true
+   }
+
+-  spec.prepare_command = "#{mkdir_command} && touch #{generated_files.reduce() { |str, file| str + " " + file }}"
++  spec.prepare_command = "cd ../.. && #{mkdir_command} && touch #{generated_files.reduce() { |str, file| str + " " + file }}"
+ end
+
+ # Local method for the Xcode 12.5 fix
+diff --git a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
+index cacafb8..80f3b37 100644
+--- a/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
++++ b/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec
+@@ -125,5 +125,5 @@ Pod::Spec.new do |spec|
+
+   # Folly has issues when compiled with iOS 10 set as deployment target
+   # See https://github.com/facebook/folly/issues/1470 for details
+-  spec.platforms = { :ios => "9.0", :tvos => "9.0" }
++  spec.platforms = { :ios => "10.0", :tvos => "10.0" }
+ end

@@ -54,7 +54,7 @@ export const Otp = (props) => {
   }, [])
 
   useEffect(() => {
-    props.otp && changeText(props.otp);
+    props.otp && changeText(props.otp)
   }, [props.otp])
 
   const isFocus = (index) => {
@@ -149,7 +149,7 @@ export const Otp = (props) => {
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
   const rootStore = useStores()
-  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore;
+  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore
   const [timerValue, setTimerValue] = useState(25)
   const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
   const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
@@ -175,7 +175,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }, [timerValue])
 
   useEffect(() => {
-    return () => removeListenForOTP();
+    return () => removeListenForOTP()
   }, [])
 
   const onResendOtpPress = () => {

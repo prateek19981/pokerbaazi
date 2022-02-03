@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { Device, validate } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -36,6 +36,8 @@ export interface LoginCredentialsProps {
   navigation: any
 }
 
+const screenId = 'LoginCredentialsScreen'
+
 export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
 
   const store = useStores()
@@ -45,7 +47,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-  const { isLoading, submitDetails } = useLoginCredentials()
+  const { isLoading, submitLoginDetails } = useLoginCredentials()
 
   useEffect(() => {
     (async () => {
@@ -68,7 +70,13 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       }
     } else {
       addListenForOTP()
-      submitDetails(emailUsername, password)
+      submitLoginDetails(emailUsername, password)
+      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'SUBMIT',
+          clicked_item_section: screenId,
+        }
+      )
     }
   }
 
@@ -85,16 +93,9 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Login'}/>
-      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
-            {/* {(!Device.isRelease || !Device.isIOS) && */}
-            {/* <View> */}
-            {/*  <GuestLoginProvider /> */}
-            {/*  <Text style={styles.OptionDivider}>or</Text> */}
-            {/* </View> */}
-            {/* } */}
             <BetterInput
               placeholder={'Username or Email'}
               keyboardType={'email-address'}
