@@ -1,17 +1,16 @@
-import React, { FunctionComponent, memo, useMemo } from 'react'
+import React, { FunctionComponent, memo } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
-import { Device } from '@utils'
+import { FlatList } from '@utils'
 import { useStores } from '@models'
 
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 
 import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
-import { LayoutProvider, RecyclerView } from '@components'
 
-const ITEM_HEIGHT = 40
-const ITEM_WIDTH = Device.screenWidth * 0.8
+// const ITEM_HEIGHT = 40
+// const ITEM_WIDTH = Device.screenWidth * 0.8
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
@@ -48,26 +47,39 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
     )
   }
 
-  const layoutProvider = useMemo(() => new LayoutProvider(
-    (index) => index,
-    (type, dim) => {
-      dim.width = ITEM_WIDTH
-      dim.height = ITEM_HEIGHT
-    }), [playerEntriesList])
+  // const layoutProvider = useMemo(() => new LayoutProvider(
+  //   (index) => index,
+  //   (type, dim) => {
+  //     dim.width = ITEM_WIDTH
+  //     dim.height = ITEM_HEIGHT
+  //   }), [playerEntriesList])
 
   return (
     <>
       <ListHeader/>
-      <RecyclerView
+      {/* <RecyclerView */}
+      {/*  data={playerEntriesList} */}
+      {/*  renderItem={renderItems} */}
+      {/*  layoutProvider={layoutProvider} */}
+      {/*  ListEmptyComponent={() => */}
+      {/*    <View style={styles.ListContainer}> */}
+      {/*      <Text style={styles.EmptyList}>No records available !</Text> */}
+      {/*    </View> */}
+      {/*  } */}
+      {/*  containerStyle={styles.ListContainer} */}
+      {/* /> */}
+
+      <FlatList
         data={playerEntriesList}
         renderItem={renderItems}
-        layoutProvider={layoutProvider}
-        ListEmptyComponent={() =>
+        keyExtractor={item => String(item.rank || item.label)}
+        ListEmptyComponent={() => (
           <View style={styles.ListContainer}>
             <Text style={styles.EmptyList}>No records available !</Text>
           </View>
-        }
-        containerStyle={styles.ListContainer}
+        )}
+        style={styles.ListContainer}
+        ListFooterComponent={<View style={styles.ListFooter}/>}
       />
     </>
   )

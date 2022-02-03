@@ -62,6 +62,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black2F
   } as ViewStyle,
 
+  ListFooter: {
+    height: 100,
+    backgroundColor: colors.palette.black2F
+  } as ViewStyle,
+
   RankLabel: {
     flex: 0.2,
     fontSize: 12,
