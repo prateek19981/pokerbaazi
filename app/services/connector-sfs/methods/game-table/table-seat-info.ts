@@ -128,24 +128,48 @@ async function processSeatInfo(this: RoomHandler, params) {
     this.setFoldedUsers([])
     return
   }
-
-  if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
+  // console.log(this.userList, params.seatResponseDataList,'==')
+  if (
+    this.userList.length > 0 &&
+    this.userList.length > params.seatResponseDataList.length
+  ) {
     const leftUsers = this.userList.filter(
       ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
     )
+    // console.log(leftUsers, 'leftUsers', this.tableResetEvent)
 
-    leftUsers
-      .filter((user) => user.state !== 'fold')
-      .forEach((user) => {
-        user.state = 'fold'
-        this.foldedUsers.push(user)
-        const foldDetails = { seatId: null, timestamp: 0 }
+    if (this.tableResetEvent) {
+      const foldedUsers = {
+        seatIds: leftUsers.map((users) => users.seatId),
+        userWasSeated: false,
+        timestamp: Date.now(),
+      }
+      const gameState:any = {}
+      leftUsers.forEach(user => {
+        gameState.seatId = this.parseInt(user.seatId)
+        gameState.timestamp = params.timestamp
 
-        foldDetails.seatId = user.seatId
-        foldDetails.timestamp = params.timestamp
-
-        this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
+        this.fireDataEvent('table-free-seat', gameState)
       })
+
+      this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
+      this.setTableResetEvent(false)
+
+    } else {
+      leftUsers
+        .filter((user) => user.state !== 'fold')
+        .forEach((user) => {
+          user.state = 'fold'
+          this.foldedUsers.push(user)
+          const foldDetails = { seatId: null, timestamp: 0 }
+
+          foldDetails.seatId = user.seatId
+          foldDetails.timestamp = params.timestamp
+
+          this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
+        })
+    }
+
   }
 
   // When seats are changed after game.all_data event
@@ -159,7 +183,7 @@ async function processSeatInfo(this: RoomHandler, params) {
       }
     }
 
-    if (areSeatsChanged && this.userList.length === 1) {
+    if (areSeatsChanged) {
       const currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
       if (currentUser) {
         previousUserSeatId = currentUser.seatId

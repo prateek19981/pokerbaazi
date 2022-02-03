@@ -322,7 +322,7 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
   const updateModalUI = useRef((data) => {
     const { minBuyIn, maxBuyIn } = data
     const roundedMinBuyIn = Math.ceil(minBuyIn)
-    const roundedMaxBuyIn = Math.floor(maxBuyIn)
+    let roundedMaxBuyIn = Math.floor(maxBuyIn)
 
     if (store.CashierStore.totalBalance || store.CashierStore.totalBalance === 0) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(store.CashierStore.totalBalance)
@@ -331,6 +331,10 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
       zoomGameBuyIn.current && zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
+    }
+
+    if (store.CashierStore.totalBalance < maxBuyIn) {
+      roundedMaxBuyIn = Math.floor(store.CashierStore.totalBalance)
     }
 
     zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
