@@ -48,6 +48,7 @@ async function processPotInfo(this:RoomHandler, params) {
     this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
 
+  //show RIT message
   if (ritMessage.runItTwice) {
     this.fireAnimationEvent('table-rit-show', ritMessage)
   }
