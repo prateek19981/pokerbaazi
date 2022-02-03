@@ -16,6 +16,7 @@ import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
+import { leaderboardConfig } from './static-leaderboard-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -31,7 +32,8 @@ export const AppStaticConfigData = {
   kycConfig,
   homeConfigDefault,
   loaderConfig,
-  moreConfig
+  moreConfig,
+  leaderboardConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -66,6 +68,7 @@ export const AppStaticConfigModel = types
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
+    leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig)
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -86,7 +89,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -99,10 +102,16 @@ export const AppStaticConfigModel = types
           if (satelliteDescriptionConfig) {
             self.satelliteDescriptionDialog = satelliteDescriptionConfig
           }
+          if(leaderboardConfig) {
+            self.leaderboardConfig = leaderboardConfig
+          }
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
             const sections = [...homeConfig.sections]
+            if(AppStaticConfigData.leaderboardConfig.showBannerOnHome){
+              sections.push({order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key})
+            }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }

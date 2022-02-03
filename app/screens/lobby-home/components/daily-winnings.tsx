@@ -40,7 +40,7 @@ const DailyWinnings = (props: Props) => {
 
   const handleButtonClick = () => navigation.navigate('Leaderboards')
 
-  const renderNoWinningView = () => (
+  const NoWinningView = () => (
     <TouchableOpacity
       onPress={handleButtonClick}
       onPressIn={onPressIn}
@@ -74,7 +74,7 @@ const DailyWinnings = (props: Props) => {
     </TouchableOpacity>
   )
 
-  const renderWinningView = () => (
+  const WinningView = () => (
       <View>
         <ImageBackground
           source={ require('../assets/leaderboard-revamp/leaderboard-homepage-bg.png')}
@@ -123,9 +123,9 @@ const DailyWinnings = (props: Props) => {
     <View style={[winningStyle.container, styles.SectionBannerShadow]}>
       {
         store.UserStore.dailyLbWinnings ?
-          renderWinningView()
+          <WinningView />
           :
-          renderNoWinningView()
+          <NoWinningView />
       }
     </View>
   )

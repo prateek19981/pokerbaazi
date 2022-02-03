@@ -75,8 +75,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const branchUnsubscribe = useRef(null)
 
-  console.log(" homeConfig =====> ", homeConfig?.sections)
-
   useEffect(() => {
     (async () => {
       if (isFocused && store.isLobbyConnected) {
@@ -406,7 +404,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const renderSectionBody = (section) => {
-    console.log(" section .key  ")
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
@@ -500,6 +497,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             )
           }
           break
+        case "DAILY_WINNING":
+          return <DailyWinnings rightFooterTitle={'Earn more'} />
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
@@ -533,6 +532,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       return (<></>)
     }
   }
+
 
   return (
     <View
