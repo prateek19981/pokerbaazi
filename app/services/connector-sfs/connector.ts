@@ -160,6 +160,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected bustOutShown = false
   protected foldedUsers: Array<UserList> = []
   protected tableResetEvent = false
+  protected findingOpponentTimeout = null
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -230,7 +231,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_RESET]: resetTableData,
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
-      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage
+      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
     }
   }
 
@@ -289,6 +290,17 @@ export class RoomHandler extends SfSBaseConnector {
   setTableResetEvent(reset: boolean) {
     if (this.tableResetEvent !== reset) {
       this.tableResetEvent = reset
+    }
+  }
+
+  setFindingOpponentTimeout(timeout: any) {
+    this.findingOpponentTimeout = timeout
+  }
+
+  clearFindingOpponentTimeout() {
+    if(this.findingOpponentTimeout){
+      clearTimeout(this.findingOpponentTimeout)
+      this.setFindingOpponentTimeout(null)
     }
   }
 

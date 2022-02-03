@@ -863,6 +863,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
     } else {
       this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+      this.clearFindingOpponentTimeout()
     }
 
   } catch (e) {
