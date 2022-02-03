@@ -379,7 +379,7 @@ const pokerTableModelHooks = (self) => ({
     self.setInitialized(false)
     self.connectStatus = -1
     self.destroyConnector()
-    if (self.rootStore.isZoomLobbyConnected) {
+    if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
       self.initializeConnector()
       yield self.connect()
     }
@@ -479,7 +479,7 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
-  setGameId(gameId: number){
+  setGameId(gameId: number) {
     self.gameId = gameId
   },
 
