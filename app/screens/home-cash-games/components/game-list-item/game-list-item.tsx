@@ -40,7 +40,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {isZoomGame && (
           <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
         )}
-        {isZoomGame && (Device.isDebug || Device.isStaging) ? <Text style={{ fontSize: 6, position: 'absolute', top: 15, left: 8 }}>{item.roomName} - For Testing</Text> : null}
+        {isZoomGame && (Device.isDebug || Device.isStaging) ? <Text style={styles.TestLabel}>{item.roomName} - For Testing</Text> : null}
         <View style={styles.ContentContainer}>
           {!isPlaceholder && (
             <>
@@ -82,6 +82,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
             </>
           )}
         </View>
+        {item.isRit && isZoomGame &&
+          <View style={styles.RITBlock}>
+            <CustomImage source={images['rit-icon']} height={10} width={27}/>
+            <Text style={styles.RITText}>Run It Twice</Text>
+          </View>
+        }
       </CardView>
       {!isPlaceholder && (
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>

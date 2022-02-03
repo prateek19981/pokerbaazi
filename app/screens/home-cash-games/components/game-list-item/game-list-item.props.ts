@@ -1,4 +1,5 @@
 export interface HomeCashGamesItemInterface {
+  isRit?: boolean
   id?: number,
   listType?: string,
   gameId?: number,
