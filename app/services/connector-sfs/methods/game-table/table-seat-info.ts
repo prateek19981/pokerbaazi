@@ -1,3 +1,4 @@
+import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 
@@ -56,11 +57,16 @@ async function processSeatInfo(this: RoomHandler, params) {
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
 
   if (currentUser && params.seatResponseDataList.length === 1) {
-    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+    this.setFindingOpponentTimeout(
+      setTimeout(() => {
+        this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+      }, DURATION_BLOCKS.OPEN_CARDS_RESET_END),
+    )
   }
 
   if (params.seatResponseDataList.length > 1) {
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+    this.clearFindingOpponentTimeout()
   }
 
   if (!currentUser) {
