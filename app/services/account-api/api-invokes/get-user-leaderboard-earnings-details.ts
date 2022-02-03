@@ -11,7 +11,7 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
    */
   async invoke(): Promise<any> {
     const result = await ApiService.getInstance().get(`${API_PATH.GET_USER_LEADERBOARD_EARNINGS}`, {
-      baseURL: config.ACCOUNT_MOCK_API
+      baseURL: config.ACCOUNT_API
     })
 
     const { data } = result
