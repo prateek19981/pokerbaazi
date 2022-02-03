@@ -37,7 +37,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           source={findingOpponents}
           style={styles.FindingLottie}
         />
-        <Text style={styles.Heading}>Finding Opponents</Text>
+        <Text style={styles.Heading}>Gathering Players</Text>
         <Text style={styles.SubHeading}>Be Patient</Text>
         <TextInput
           ref={waitingTextRef}

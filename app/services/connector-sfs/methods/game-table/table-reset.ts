@@ -11,6 +11,8 @@ async function processResetData(this:RoomHandler, params) {
   result.turnSeatId = null
   result.timestamp = params.timestamp
 
+  this.setTableResetEvent(true)
+
   // Data event
   this.fireDataEvent('table-reset', result)
   // Removing folded users for zoom

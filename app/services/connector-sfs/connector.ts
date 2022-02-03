@@ -159,6 +159,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected isTableShifted = false
   protected bustOutShown = false
   protected foldedUsers: Array<UserList> = []
+  protected tableResetEvent = false
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -285,8 +286,14 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
+  setTableResetEvent(reset: boolean) {
+    if (this.tableResetEvent !== reset) {
+      this.tableResetEvent = reset
+    }
+  }
+
   handleExtensionResponse(evtParams: any) {
-    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf.name)
+    console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf.name)
     this.setGameHandId(evtParams)
 
     try {
@@ -570,9 +577,9 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    // if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
-    //   console.log(evtParams.cmd, this.sfs.mySelf._name)
-    // }
+    if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
+      console.log(evtParams.cmd, this.sfs.mySelf._name)
+    }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
