@@ -291,6 +291,7 @@ export const palette = {
   green800: '#00B800',
   greenE5: '#e5f7e5',
   green35C: '#35C759',
+  greenA1: '#15A112',
 
   blue: '#0175E3',
   blue112: '#11242E',
@@ -357,6 +358,7 @@ export const palette = {
   blue28: '#28428D',
   blue136: 'rgba(45, 67, 136,0.5)',
   blueAFE: '#007AFE',
+  blueA1FF: '#43A1FF',
 
   red: '#FF0000',
   red45: '#DD4545',

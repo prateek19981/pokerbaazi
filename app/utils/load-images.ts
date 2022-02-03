@@ -59,6 +59,17 @@ export const images = {
   'image_leaderboard_flag': getSource(require('../screens/drawer-leaderboard/assets/leaderboard_flag/leaderboard_flag.png')),
   'image_coin_stack_icon': getSource(require('../screens/drawer-leaderboard/assets/coins/coins.png')),
   'image_rank_icon': getSource(require('../screens/drawer-leaderboard/assets/rank/rank.png')),
+
+  'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
+  'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),
+  'image_leaderboard_stats_file': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/file.png')),
+  'image_leaderboard_stats_ledger': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/ledger.png')),
+  'image_leaderboard_stats_lic': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/lic.png')),
+  'image_leaderboard_stats_money': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/money.png')),
+  'image_leaderboard_stats_rank': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/rank.png')),
+  'image_leaderboard_stats_trophy': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/trophy.png')),
+  'image_leaderboard_stats_active_badge': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/active-badge.png')),
+
   'image_cash_games_buy_in_icon': getSource(require('../screens/drawer-my-tickets/assets/cash-games-buy-in-icon.png')),
   'image_guest_auto_logout': getSource(require('../screens/guest-auto-logout/assets/guest-auto-logout.png')),
   'image_welcome_background': getSource(require('../screens/guest-welcome/assets/guest-welcome-background.png')),
