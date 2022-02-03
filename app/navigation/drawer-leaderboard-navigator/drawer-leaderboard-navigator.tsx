@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { colors } from '@theme'
@@ -18,7 +18,7 @@ const tabs: any = [
 export interface LeaderboardsTopNavigatorProps {
 }
 
-export const LeaderboardsTopNavigator: React.FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
+export const LeaderboardsTopNavigator: FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
 
   return (
     <Tab.Navigator

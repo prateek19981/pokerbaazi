@@ -1,8 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
@@ -76,6 +77,19 @@ const LedgerItem = ({ data }) => {
   )
 }
 
+const EmptyListItem = () => {
+  const navigation = useNavigation()
+  return (
+    <GenericErrorLottie
+      containerStyle={styles.EmptyViewContainer}
+      isLottie={true}
+      lottieSource={require('./assets/empty-list.json')}
+      detail={'No leaderboard winnings. \nPlay, earn and check out your daily winnings.'}
+      actionText={'All Cash Promotions'}
+      onPress={() => navigation.navigate('Leaderboards')}
+    />
+  )
+}
 export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
 
@@ -86,7 +100,10 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
   const data = [{ type: 'details' }]
   if (list?.length) {
     data.push({ type: 'leader-header' }, ...list)
+  } else {
+    data.push({ type: 'empty-list' })
   }
+
   const getLeaderboardWinningDetails = useRef(async () => {
     setLoading(true)
     await store.LeaderboardStore.getLeaderboardWinningLedger(0)
@@ -111,6 +128,8 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
       return (<LeaderboardDetails/>)
     } else if (item.type === 'leader-header') {
       return (<LeaderHeader/>)
+    } else if (item.type === 'empty-list') {
+      return (<EmptyListItem/>)
     } else {
       return (<LedgerItem data={item}/>)
     }

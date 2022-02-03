@@ -9,9 +9,9 @@ export class GetLeaderboard implements BaseApiHandler {
    * Function to invoke GET API to fetch step progress
    * @param params
    */
-  async invoke(params: any[]): Promise<APIResult> {
+  async invoke(params: any): Promise<APIResult> {
     const queryString = getQueryString(params)
-    const apiPath = params?.[0]?.value === 'cash' ? API_PATH.RETRIEVE_LEADERBOARD_V2 : API_PATH.RETRIEVE_LEADERBOARD
+    const apiPath = params.leaderboard_type === 'cash' ? API_PATH.RETRIEVE_LEADERBOARD_V2 : API_PATH.RETRIEVE_LEADERBOARD
     const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {
       transformResponse: this.transformResponse,
     })
@@ -91,6 +91,7 @@ export class GetLeaderboard implements BaseApiHandler {
           promotionIcon: item.promotion_icons['3x'],
           promotionUrls: item.promotion_urls.app,
           leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group),
+          recentWinnings: Object.keys(item.recent_winnings).length ? item.recent_winnings : null
         }
       })
       return { leaderboardList, totalPromotionWinnings }

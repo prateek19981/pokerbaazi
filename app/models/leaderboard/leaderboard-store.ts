@@ -95,9 +95,7 @@ export const LeaderboardModel = types
     },
 
     fetchLeaderboardData: flow(function* (screenId: string, gameType: LeaderboardGameType) {
-      const params = [
-        { key: 'leaderboard_type', value: gameType },
-      ]
+      const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
         const { msg } = yield Api.getLeaderboard(params)

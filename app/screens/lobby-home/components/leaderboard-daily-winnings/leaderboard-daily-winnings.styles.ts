@@ -1,25 +1,28 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
-
-export const winningStyle= StyleSheet.create({
-  noWinningHeaderIcon: {
+export const styles = StyleSheet.create({
+  NoWinningHeaderIcon: {
     width: 48,
     height: 48
   },
-  imageBgContentContainer: {
+
+  ImageBgContentContainer: {
     flexDirection: 'row',
     padding: 12,
     width: '100%'
   },
-  imageBgImageStyle: {
+
+  ImageBgImageStyle: {
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8,
   },
-  imageBgStyle: {
+
+  ImageBgStyle: {
     height: 72,
   },
-  tileFooter: {
+
+  TileFooter: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
     height: 32,
@@ -28,37 +31,43 @@ export const winningStyle= StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   },
-  noWinningPlayEarnText: {
+
+  NoWinningPlayEarnText: {
     color: colors.palette.blue04,
     fontSize: 14,
     fontWeight: '400',
     lineHeight: 16.8
   },
-  container: {
+
+  Container: {
     height: 104,
     marginHorizontal: 20,
     marginBottom: 16,
     justifyContent: 'center',
     alignItems: 'center'
   },
-  winningFooterButtonContainer: {
+
+  WinningFooterButtonContainer: {
     width: '50%',
     justifyContent: 'center',
     alignItems: 'center',
     height: '100%'
-  },
-  dailyEarningsText: {
+  } as ViewStyle,
+
+  DailyEarningsText: {
     color: colors.palette.blue04,
     fontSize: 14,
     lineHeight: 24,
     fontWeight: '500',
     marginLeft: 3.5
   },
-  dailyEarningsIcon:{
+
+  DailyEarningsIcon: {
     width: 27,
     height: 19.5
   },
-  dailyEarningsContainer:{
+
+  DailyEarningsContainer: {
     flexDirection: 'row',
     width: 80,
     height: 26,
@@ -68,39 +77,64 @@ export const winningStyle= StyleSheet.create({
     borderRadius: 4,
     backgroundColor: colors.palette.blueDCF
   },
-  winningSubTitleText: {
+
+  WinningSubTitleText: {
     fontSize: 10,
     fontWeight: '400',
     lineHeight: 12,
     color: colors.palette.white,
     marginTop: 8,
   },
-  titleText: {
+
+  TitleText: {
     fontSize: 16,
     fontWeight: '500',
     lineHeight: 19.2,
     color: colors.palette.white
   },
-  winningTitleContainer: {
+
+  WinningTitleContainer: {
     marginLeft: 12,
     marginRight: 22,
     marginVertical: 2,
     width: 150,
   },
-  winningHeaderIcon: {
+
+  WinningHeaderIcon: {
     width: 56,
     height: 54
   },
-  noWinningSubTitleText: {
+
+  NoWinningSubTitleText: {
     fontSize: 12,
     fontWeight: '400',
     lineHeight: 16,
     color: colors.palette.white,
     marginTop: 8
   },
-  noWinningTitleContainer: {
+
+  NoWinningTitleContainer: {
     marginLeft: 12,
     marginRight: 28,
     marginVertical: 2
-  }
+  },
+
+  SectionBannerShadow: {
+    borderRadius: 20,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  } as ViewStyle,
+
+  Divider: {
+    height: '100%',
+    borderRightWidth: 1,
+    borderColor: colors.palette.blue04,
+  } as ViewStyle
+
 })

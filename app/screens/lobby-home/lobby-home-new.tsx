@@ -12,6 +12,8 @@ import {
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { ImageStyle } from 'react-native-fast-image'
+
 import SectionRedirection from './assets/section-redirection.svg'
 import {
   AudioPlayerComponent,
@@ -20,15 +22,19 @@ import {
   IconHeader,
   Nudge,
   ScreenHeader,
-  CustomImageBackground, CustomScrollBar,
+  CustomImageBackground,
+  CustomScrollBar,
 } from '@components'
 import {
   AppHaptics,
   CustomSvg,
   deeplinkNavigate,
-  Device, images,
+  Device,
+  images,
   initBranch,
-  Storage, TRACK_EVENTS, trackCustomEvent,
+  Storage,
+  TRACK_EVENTS,
+  trackCustomEvent,
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
@@ -39,8 +45,7 @@ import { config } from '@config'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
-import { ImageStyle } from 'react-native-fast-image'
-import DailyWinnings from './components/daily-winnings'
+import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 const recentlyPlayedCache = {}
 
@@ -484,13 +489,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }
 
-  const renderSection = (section) => {
+  const renderSection = (section, index) => {
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
           if (recentlyPlayedCashGames.length) {
             return (
-              <View key={section.key} style={styles.SectionContainer}>
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
               </View>
@@ -498,11 +503,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           }
           break
         case "DAILY_WINNING":
-          return <DailyWinnings rightFooterTitle={'Earn more'} />
+          return <LeaderboardDailyWinnings key={`section-${section.key}-${index}`}/>
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
-              <View key={section.key} style={styles.SectionContainer}>
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
               </View>
@@ -532,7 +537,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       return (<></>)
     }
   }
-
 
   return (
     <View

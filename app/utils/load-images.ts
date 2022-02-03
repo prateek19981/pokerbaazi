@@ -436,7 +436,12 @@ export const images = {
   'image_open_face': getSource(require('../screens/lobby-home/components/main-card/assets/open-face/open-face.png')),
   'image_sit_and_go': getSource(require('../screens/lobby-home/components/main-card/assets/sit-and-go/sit-and-go.png')),
   'image_tournaments': getSource(require('../screens/lobby-home/components/main-card/assets/tournaments/tournaments.png')),
+  'image_leaderboard_daily_winnings_banner': getSource(require('../screens/lobby-home/components/leaderboard-daily-winnings/assets/banner-icon.png')),
+  'image_leaderboard_daily_winnings_no_winning': getSource(require('../screens/lobby-home/components/leaderboard-daily-winnings/assets/no-winnings.png')),
+  'image_leaderboard_daily_winnings_background': getSource(require('../screens/lobby-home/components/leaderboard-daily-winnings/assets/leaderboard-homepage-bg.png')),
+
   'image_nps': getSource(require('../screens/lobby-home/components/main-card/assets/nps/nps.png')),
+
   'image_dealer_button': getSource(require('../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
   'image_tourney_cup': getSource(require('../screens/lobby-winners/assets/tourney-icon/tourney-icon.png')),
 
@@ -575,6 +580,11 @@ export const images = {
   'image_lic_2': getSource(require('../screens/drawer-leaderboard/assets/lic_2.png')),
   'image_lic_3': getSource(require('../screens/drawer-leaderboard/assets/lic_3.png')),
   'image_question_circle': getSource(require('../screens/drawer-leaderboard/assets/question-circle.png')),
+  'image_recent_winning_bg': getSource(require('../screens/drawer-leaderboard/assets/recent-winning-bg.png')),
+  'image_no_winning': getSource(require('../screens/drawer-leaderboard/assets/no-winning.png')),
+  'image_winnings': getSource(require('../screens/drawer-leaderboard/assets/winnings.png')),
+  'image_leaderboard_money': getSource(require('../screens/drawer-leaderboard/assets/money.png')),
+  'image_leaderboard_rank': getSource(require('../screens/drawer-leaderboard/assets/rank.png')),
 
   'image_diamond_reward_icon': getSource(require('../screens/lobby-rewards/assets/diamond.png')),
   'image_ellipse_reward_icon': getSource(require('../screens/lobby-rewards/assets/ellipse-bg-image.png')),

@@ -154,4 +154,11 @@ export const styles = StyleSheet.create({
     paddingVertical: 2
   } as TextStyle,
 
+  EmptyViewContainer: {
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    height: 250,
+  } as ViewStyle,
+
 })

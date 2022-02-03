@@ -9,7 +9,9 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cash-leaderboard-tab.styles'
-import DailyWinnings from '../../lobby-home/components/daily-winnings'
+import {
+  LeaderboardDailyWinnings
+} from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 interface CashLeaderboardProps {}
 
@@ -84,7 +86,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
         ) : (
           <>
             <View style={styles.DailyWinningWidgetContainer}>
-              <DailyWinnings rightFooterTitle={'View winnings'}/>
+              <LeaderboardDailyWinnings rightActionTitle={'View winnings'} rightActionNavigateTo={'LeaderboardUserStats'}/>
             </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
           </>

@@ -56,6 +56,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.medium,
     color: colors.palette.white,
+    textAlign: 'center'
   } as TextStyle,
 
   CurrentStatsTitleContainer: {
