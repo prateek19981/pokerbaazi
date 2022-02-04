@@ -25,6 +25,8 @@ export const DATE_FORMAT = {
   'dddd_MMMM_Do_YYYY': 'dddd MMMM Do YYYY',
   // 24 Jan, 2022
   'DD_MMM_YYYY': 'DD MMM, YYYY',
+  // 2022-01-24
+  'YYYY_MM_DD': 'YYYY-MM-DD',
   // 08:47:24
   'HH_mm_ss': 'HH:mm:ss',
   // 8:47 AM

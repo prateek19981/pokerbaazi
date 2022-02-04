@@ -1,20 +1,27 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 import { get } from 'lodash'
 
-import { CustomPicker, LoadProgress, ScreenHeader, SwipeModal, RNDateTimePickerModal } from '@components'
+import {
+  CustomPicker,
+  LoadProgress,
+  ScreenHeader,
+  SwipeModal,
+  RNDateTimePickerModal,
+  CustomTouchableOpacity,
+} from '@components'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
+import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
 import { UserRank } from './components/user-rank/user-rank'
 import { styles } from './leaderboard-info.styles'
+import { DIALOG_STATE } from '@constants'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -80,6 +87,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   } = store.LeaderboardStore
 
   const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+  const minimumDate = new Date(`${leaderboardTypeDetails?.startDate}`)
+  const maximumDate = new Date(`${leaderboardTypeDetails?.endDate}`) > new Date() ? new Date() : new Date(`${leaderboardTypeDetails?.endDate}`)
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
@@ -91,7 +100,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const initialFilter = () => {
     const { endDate, filterType, intervals, updatedLbDate } = leaderboardTypeDetails
-    const today = gameType === 'tournament' && updatedLbDate ? moment(updatedLbDate).format('YYYY-MM-DD') : moment().format('YYYY-MM-DD')
+    const today = (gameType === 'tournament' && updatedLbDate)
+      ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
+      : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
     let date = moment(today).isAfter(endDate) ? endDate : today
     const currentTime = moment().format('HH')
 
@@ -127,7 +138,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           if (+currentTime >= +hour) {
             time = startTime
           } else if (+hour > +endHour && isLeaderboardActive) {
-            // In case of mid night leaderboard with 10pm to 4am
+            // In case of midnight leaderboard with 10pm to 4am
             // sending date according to 10pm
             date = moment()
               .subtract(1, 'day')
@@ -225,7 +236,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const getRightComponent = () => (
-    howItWorks ? <TouchableOpacity
+    howItWorks ? <CustomTouchableOpacity
       onPress={() => {
         navigation.navigate('SpecialSeriesLeaderboardDetails', {
           name: leaderboardTypeDetails?.name,
@@ -233,10 +244,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           title: 'How it Works?'
         })
       }}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
     >
       <Icon name="header-question" color={colors.palette.white} size={24} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
       : null
   )
 
@@ -292,7 +302,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     setShow(false)
   }
 
-  const handleConfirm = date => {
+  const onDateConfirm = date => {
     hideDatePicker()
     const dateSliced = date.toISOString()?.slice(0, 10) || ''
     setDate(dateSliced)
@@ -304,10 +314,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const dateFormat = () => {
-    const filterType = leaderboardTypeDetails?.filterType
     let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
     if (desc) return desc
-    switch (filterType) {
+    switch (leaderboardTypeDetails?.filterType) {
       case 'custom':
         return (
           leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name ||
@@ -328,6 +337,57 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const lastUpdate = () => {
     return moment(updateDate).format('hh:mm A | DD-MM-YYYY')
+  }
+
+  const onPreviousPress = () => {
+    let dateAvailable = false
+    if (leaderboardTypeDetails?.filterType === 'date') {
+      const newFilterDate = new Date(lastFilter.date)
+      newFilterDate.setDate(newFilterDate.getDate() - 1)
+      if (newFilterDate >= minimumDate) {
+        onDateConfirm(newFilterDate)
+      } else {
+        dateAvailable = false
+      }
+    } else if (leaderboardTypeDetails?.filterType === 'date_time') {
+
+    } if (leaderboardTypeDetails?.filterType === 'custom') {
+
+    }
+
+    if (!dateAvailable) {
+      store.ToasterStore.showDialog({
+        id: screenId,
+        status: DIALOG_STATE.UPDATED,
+        header: "Not Available",
+        message: "Previous leaderboard data not available",
+      }, { translate: false })
+    }
+  }
+
+  const onNextPress = () => {
+    let dateAvailable = false
+    if (leaderboardTypeDetails?.filterType === 'date') {
+      const newFilterDate = new Date(lastFilter.date)
+      newFilterDate.setDate(newFilterDate.getDate() + 1)
+      if (newFilterDate <= maximumDate) {
+        onDateConfirm(newFilterDate)
+      } else {
+        dateAvailable = false
+      }
+    } else if (leaderboardTypeDetails?.filterType === 'date_time') {
+
+    } if (leaderboardTypeDetails?.filterType === 'custom') {
+
+    }
+    if (!dateAvailable) {
+      store.ToasterStore.showDialog({
+        id: screenId,
+        status: DIALOG_STATE.UPDATED,
+        header: "Not Available",
+        message: "Next leaderboard data not available",
+      }, { translate: false })
+    }
   }
 
   const filterHeaderText = filterText()
@@ -351,11 +411,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               ]}
             >
               <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</Text>
-              <TouchableOpacity
-                style={styles.LeaderboardUpdateView}
-                onPress={openInfoModal}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              >
+              <CustomTouchableOpacity style={styles.LeaderboardUpdateView} onPress={openInfoModal}>
                 <Text style={styles.LeaderboardUpdateText}>
                   {updateNote ||
                     (gameType !== 'cash'
@@ -363,11 +419,25 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       : 'Rankings will be updated within 20 minutes')}
                 </Text>
                 <Icon name="info-icon-big" color={colors.palette.black5F} size={10} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
               {!!filterHeaderText && (
-                <TouchableOpacity onPress={filterTypeDate} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
-                  <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
-                </TouchableOpacity>
+                <View style={styles.FilterContainer}>
+                  <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onPreviousPress}>
+                    <View style={styles.PreviousIconContainer}>
+                      <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
+                    </View>
+                    <Text style={styles.SelectLeaderboard}>PREVIOUS</Text>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity onPress={filterTypeDate}>
+                    <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
+                  </CustomTouchableOpacity>
+                    <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onNextPress}>
+                      <Text style={styles.SelectLeaderboard}>NEXT</Text>
+                      <View style={styles.NextIconContainer}>
+                        <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
+                      </View>
+                    </CustomTouchableOpacity>
+                </View>
               )}
             </View>
           )}
@@ -382,7 +452,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               startingIn={startingIn}
             />
             {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 onPress={() => {
                   if (currentUser.rank) {
                     scrollToIndex(parseInt(currentUser.rank) - 4)
@@ -392,7 +462,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   }
                 }}
                 style={styles.floatView}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               >
                 <UserRank
                   rank={currentUser.rank}
@@ -401,7 +470,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   points={currentUser.points}
                   prize={currentUser.prize}
                 />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             ) : null}
           </View>
 
@@ -417,13 +486,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             type={datePickerType} // custom property to check picker type date| datetime|time
             headerTextIOS={'Select a date for Leaderboard'}
             display={Device.isIOS ? 'inline' : 'default'}
-            minimumDate={new Date(`${leaderboardTypeDetails?.startDate}`)}
-            maximumDate={
-              new Date(`${leaderboardTypeDetails?.endDate}`) > new Date()
-                ? new Date()
-                : new Date(`${leaderboardTypeDetails?.endDate}`)
-            }
-            onConfirm={handleConfirm}
+            minimumDate={minimumDate}
+            maximumDate={maximumDate}
+            onConfirm={onDateConfirm}
             onCancel={hideDatePicker}
           />
           {show && Device.isIOS && (
@@ -454,6 +519,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               isVisible={show}
               selectedValue={selectedTime}
               onValueChange={(value, itemIndex) => {
+                console.log(value, itemIndex)
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
                 selectionDone(itemIndex, null, value)
@@ -487,9 +553,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   {dateFormat() && <Field label={'Showing Leaderboard'} value={dateFormat()} />}
 
                   <View style={styles.ModalFD}>
-                    <TouchableOpacity style={styles.ButtonContainer} onPress={onModalHide}>
+                    <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onModalHide}>
                       <Text style={styles.OkText}>OKAY</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   </View>
                 </View>
               </View>

@@ -43,7 +43,6 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.medium,
     color: colors.palette.blue04,
-    marginTop: 13
   } as TextStyle,
 
   ListHeaderContainer: {
@@ -180,6 +179,36 @@ export const styles = StyleSheet.create({
 
   PickerItemStyle: {
     fontSize: 16
-  }
+  },
+
+  FilterContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 13
+  } as ViewStyle,
+
+  FilterButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PreviousIconContainer: {
+    padding: 3,
+    backgroundColor: colors.palette.blue67,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '180deg' }],
+    marginHorizontal: 5
+  } as ViewStyle,
+
+  NextIconContainer: {
+    padding: 3,
+    backgroundColor: colors.palette.blue67,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 5
+  } as ViewStyle
 
 })
