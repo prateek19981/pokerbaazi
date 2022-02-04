@@ -112,7 +112,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
   }).current
 
   const loadMoreLeaderboardWinningDetails = () => {
-    if (list.length < totalRecords) {
+    if (totalRecords && (list.length < totalRecords)) {
       store.LeaderboardStore.getLeaderboardWinningLedger(1)
     }
   }
