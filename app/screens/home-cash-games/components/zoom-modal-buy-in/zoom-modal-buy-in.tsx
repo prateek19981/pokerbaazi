@@ -333,7 +333,7 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
     }
 
-    if (store.CashierStore.totalBalance < maxBuyIn) {
+    if (store.CashierStore.totalBalance < maxBuyIn && store.CashierStore.totalBalance > minBuyIn) {
       roundedMaxBuyIn = Math.floor(store.CashierStore.totalBalance)
     }
 
