@@ -107,7 +107,7 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
           </Text>
-          <OtpView isFocused={visible} onOTPFilled = {otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
+          <OtpView isFocused={visible} onOTPFilled={otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>

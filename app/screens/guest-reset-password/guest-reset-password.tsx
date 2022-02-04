@@ -2,7 +2,7 @@ import React, { useEffect, useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, Otp, ProgressBar, ScreenHeader } from '@components'
+import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -122,7 +122,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
   const [passwordValid, setPasswordValid] = useState(false)
-  const [passwordSrength, setPasswordStrength] = useState({ status: PasswordStrengthType.WEAK, progressValue: 0 })
+  const [passwordStrength, setPasswordStrength] = useState({ status: PasswordStrengthType.WEAK, progressValue: 0 })
   useEffect(() => {
     const buttonStatus = []
     const copyList = [...passwordState]
@@ -243,15 +243,15 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
-              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordSrength.status) }}>
-                {passwordSrength.status}
+              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
+                {passwordStrength.status}
               </Text>
               <ProgressBar style={styles.PasswordStrengthProgress}
                 width={Device.windowWidth * 0.65}
-                progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordSrength.status) }}
-                progress={passwordSrength.progressValue} />
+                progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
+                progress={passwordStrength.progressValue} />
             </View>
-            <View style={styles.ContainerPasswordStrengh}>
+            <View style={styles.ContainerPasswordStrength}>
               {passwordState.map(item => {
                 return (
                   <View key={item.header}>
@@ -274,11 +274,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               })}
             </View>
             <View style={styles.OtpContainer}>
-              <Otp
-                onOTPFilled={onOtpChange}
-                labelStyle={styles.labelStyle}
-                autoFocussed={false}
-                label='Enter OTP sent to ***ty@gmail.com and 9******902' />
+              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
               <View style={styles.MiddleContainer}>
                 <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
                 {timerValue > 0 ? (

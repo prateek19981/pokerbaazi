@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
     flex: 2,
   } as TextStyle,
 
-  ContainerPasswordStrengh: {
+  ContainerPasswordStrength: {
     flexDirection: 'row',
     marginHorizontal: 10,
     marginTop: 10,

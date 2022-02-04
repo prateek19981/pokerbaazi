@@ -3,12 +3,13 @@ import { InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, Otp } from '@components'
+import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, OtpView } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
+import { translate } from '@translate'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -19,9 +20,8 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
-import { styles } from './drawer-my-info.styles'
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
-import { translate } from '@translate'
+import { styles } from './drawer-my-info.styles'
 
 const GENDERS = [
   {
@@ -202,7 +202,7 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
       </View>
       <View style={styles.OTPContainer}>
         <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Mobile</Text>
-        <Otp isFocused={visible}
+        <OtpView isFocused={visible}
           onOTPFilled={otpReceived}
           message={message}
           resetOTP={false}
@@ -213,7 +213,7 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
             <View>
               <View style={styles.OtpPartition} />
               <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
-              <Otp isFocused={visible}
+              <OtpView isFocused={visible}
                 onOTPFilled={emailOtpReceived}
                 message={message}
                 resetOTP={false}

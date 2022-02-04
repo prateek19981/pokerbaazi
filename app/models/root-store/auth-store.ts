@@ -918,7 +918,7 @@ const userPassword = (self) => ({
       if (result.msg.status === API_OK) {
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.resetPasswordSuccess',
+          error: 'authApi.resetPasswordSuccess',
         })
         return true
       } else {
@@ -956,7 +956,7 @@ const userPassword = (self) => ({
         Sentry.addBreadcrumb(`Forgot password request success`)
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.resetPasswordSuccess',
+          error: 'authApi.resetPasswordSuccess',
         })
         return true
       } else {
