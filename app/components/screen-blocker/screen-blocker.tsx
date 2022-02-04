@@ -149,6 +149,11 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   return (
     <Animated.View ref={blockerContainerRef} style={[styles.Container, { backgroundColor }]}>
 
+      <View style={styles.RowContainer}>
+        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
+        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
+      </View>
+
       <ActivityIndicator ref={loaderRef} color={colors.palette.white} size={'large'} animating={true} />
 
       <TextInput
@@ -158,11 +163,6 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         editable={false}
         underlineColorAndroid={null}
       />
-
-      <View style={styles.RowContainer}>
-        <CustomImage style={styles.PokerBaaziImage} source={images['image_pokerbaazi_logo']}/>
-        <Icon name={'pokerbaazi-text'} color={colors.palette.white} size={25}/>
-      </View>
 
       <View style={styles.FairPlayContainer}>
         <CustomImage style={styles.BulbImage} source={images['image_bulb']}/>
