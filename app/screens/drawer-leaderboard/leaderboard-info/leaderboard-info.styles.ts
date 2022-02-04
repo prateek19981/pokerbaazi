@@ -45,6 +45,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.blue04,
   } as TextStyle,
 
+  SelectLeaderboardNext: {
+    textAlign: 'right',
+    fontSize: 12,
+    width: 60,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+  } as TextStyle,
+
+  SelectLeaderboardPrevious: {
+    textAlign: 'left',
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue04,
+    width: 60,
+  } as TextStyle,
+
   ListHeaderContainer: {
     flex: 1,
     marginBottom: 15

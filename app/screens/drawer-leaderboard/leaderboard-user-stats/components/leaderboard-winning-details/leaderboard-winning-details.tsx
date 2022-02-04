@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useRef } from 'react'
-import { Text, View } from 'react-native'
+import React, { FunctionComponent, useEffect, useRef } from 'react'
+import { Text, View, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors, Icon } from '@theme'
 
@@ -12,9 +12,7 @@ import { DIALOG_STATE } from '@constants'
 import { styles } from './leaderboard-winning-details.styles'
 import { useNavigation } from '@react-navigation/native'
 
-interface LeaderboardUserStatsProps {
-
-}
+interface LeaderboardUserStatsProps {}
 
 const CurrentStatsItem = ({ title, amount, onPress }) => {
   return (
@@ -29,6 +27,32 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
 }
 
 const LeaderboardGroupItem = ({ isActive, title, amount, imageSource }) => {
+
+  const shineAnim = useRef(new Animated.Value(0)).current
+
+  const startShineAnim = () => {
+    Animated.loop(
+      Animated.sequence([
+        Animated.timing(shineAnim, {
+          duration: 1000,
+          toValue: 86,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }),
+        Animated.timing(shineAnim, {
+          duration: 1000,
+          toValue: -150,
+          useNativeDriver: true,
+          easing: Easing.ease,
+        }),
+      ]),
+    ).start()
+  }
+
+  useEffect(() => {
+    isActive && startShineAnim()
+  }, [])
+
   return (
     <CardView style={styles.LeaderboardGroupItemContainer} >
       <View style={styles.LeaderboardGroupItemTitleContainer}>
@@ -42,7 +66,15 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource }) => {
         </View>
         <Text style={styles.LeaderboardGroupItemAmountLabel}>Total Winnings</Text>
       </View>
-      {isActive ? <CustomImage source={images.image_leaderboard_stats_active_badge} style={styles.ActiveBadge}/> : null}
+      {
+        isActive
+          ? (
+            <View style={styles.ActiveBadgeContainer}>
+              <CustomImage source={images.image_leaderboard_stats_active_badge} style={styles.ActiveBadge}/>
+              <Animated.View style={[styles.ActiveBadgeShimmer, { transform: [{ translateX: shineAnim }, { rotate: '30deg' }] }]}/>
+            </View>
+            ) : null
+      }
     </CardView>
   )
 }
@@ -76,17 +108,22 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   return (
     <View style={styles.WinningDetailsContainer}>
       <View style={styles.TotalWinningContainer}>
-        <CustomImage source={images.image_leaderboard_stats_file} style={styles.FileImage}/>
+        <View style={styles.LottieContainer} >
+          <LottieView style={styles.FileImage} source={require('../../assets/wallet-lottie.json')} autoPlay loop />
+        </View>
         <View>
           <Text style={styles.TotalWinningText}>₹ {addCommasToNumber(totalEarnings)}</Text>
-          <Text style={styles.TotalWinningFromText}>{`Winnings from ${transformDateTime(earningSince, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.MMM_YYYY)}`}</Text>
+          <Text style={styles.TotalWinningFromText}>{totalEarnings ? `Winnings from ${transformDateTime(earningSince, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.MMM_YYYY)}` : ''}</Text>
         </View>
       </View>
-      <CustomTouchableOpacity style={styles.WithdrawWinningButton} onPress={onWithdrawPress}>
-        <Text style={styles.WithdrawWinningText}>Withdraw winnings now</Text>
-        <Icon name={'more-arrow'} color={colors.palette.white} size={10}/>
-      </CustomTouchableOpacity>
-
+      {
+        totalEarnings ? (
+          <CustomTouchableOpacity style={styles.WithdrawWinningButton} onPress={onWithdrawPress}>
+            <Text style={styles.WithdrawWinningText}>Withdraw winnings now</Text>
+            <Icon name={'more-arrow'} color={colors.palette.white} size={10}/>
+          </CustomTouchableOpacity>
+        ) : null
+      }
       <View style={styles.CurrentStatsContainer}>
         <CurrentStatsItem title={'Today'} amount={currentDayEarnings} onPress={() => showItemDetails('Day')}/>
         <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
