@@ -2,10 +2,9 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CardView, GenericErrorLottie, LoadProgress, Filter, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
@@ -20,121 +19,6 @@ import { styles } from './tournaments.styles'
 const screenId = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
-const arrow = <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
-
-export const TournamentHandHistory = observer(() => {
-  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
-  const isFocused = useIsFocused()
-  const rootStore = useStores()
-  const navigation = useNavigation()
-  const {
-    setGameType,
-    getTableHistory,
-    tournamentGameTableHistoryList,
-    setSelectedInternalRef,
-    isTableHistoryLoading,
-    totalRecords,
-    increaseOffset,
-    resetOffset,
-    gameType,
-    isTableHistoryAppending,
-    selectedFilter,
-    setFilter
-  } = rootStore.GamingHistoryStore
-
-  useEffect(() => {
-    const task = InteractionManager.runAfterInteractions(() => {
-      (async () => {
-        await setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.TOURNAMENT)
-      })()
-    })
-    return () => {
-      resetOffset(GAME_TYPES.TOURNAMENT)
-      task.cancel()
-    }
-  }, [])
-
-  useEffect(() => {
-    if (isFocused) {
-      setGameType(GAME_TYPES.TOURNAMENT)
-    }
-  }, [isFocused])
-
-  useEffect(() => {
-    if (isPullToRefresh) {
-      setIsPullToRefresh(isTableHistoryLoading[GAME_TYPES.TOURNAMENT])
-    }
-  }, [isTableHistoryLoading[GAME_TYPES.TOURNAMENT]])
-
-  const renderItem = useCallback(({ item }) => {
-    return <TournamentListItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
-  }, [])
-
-  const onEndReached = () => {
-    if (gameType === GAME_TYPES.TOURNAMENT && totalRecords[GAME_TYPES.TOURNAMENT] > tournamentGameTableHistoryList.length) {
-      increaseOffset(GAME_TYPES.TOURNAMENT)
-      getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
-    }
-    return false
-  }
-
-  const onPullToRefresh = () => {
-    setIsPullToRefresh(true)
-    resetOffset(GAME_TYPES.TOURNAMENT)
-    getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
-  }
-
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
-  const listEmptyComponent = () => (
-    <GenericErrorLottie
-      detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
-      actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
-      onPress={() => { navigation.navigate('Home') }}
-      lottieSource={images['image_no_results']}
-      isLottie={false}
-      isImage={true}
-    />
-  )
-
-  return (
-    <View style={styles.FullFlex}>
-      {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <>
-          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => setFilter(screenId, value?.name || '')}/>
-          <FlatList
-            contentContainerStyle={styles.FlatListContainer}
-            data={tournamentGameTableHistoryList}
-            renderItem={renderItem}
-            keyExtractor={(item, index) => `${index}`}
-            refreshing={isPullToRefresh}
-            onRefresh={onPullToRefresh}
-            onEndReached={onEndReached}
-            onEndReachedThreshold={0.1}
-            getItemLayout={getItemLayout}
-            ListEmptyComponent={listEmptyComponent}
-            ListFooterComponent={
-              isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
-                ? (
-                  <ActivityIndicator
-                    style={styles.ActivityIndicator}
-                    hidesWhenStopped={true}
-                    color={colors.palette.blue04}
-                    size="large"
-                  />)
-                : null
-            }
-          />
-        </>
-      )}
-    </View>
-  )
-})
-
 const TournamentListItem = (props) => {
   const navigation = useNavigation()
   const { rank, buyIn, internalRef, startGameTime, tournamentName, winLoss, setSelectedInternalRef } = props
@@ -145,17 +29,13 @@ const TournamentListItem = (props) => {
     navigation.navigate('DrawerHandHistorySession')
   }
 
-  const formatDate = (date) => {
-    return moment(date).format("DD MMMM YYYY, h:mm A")
-  }
-
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
       <View style={styles.ItemHeader}>
-        <Text style={styles.HeaderLeftText}>{tournamentName}</Text>
+        <Text numberOfLines={1} style={styles.HeaderLeftText}>{tournamentName.repeat(20)}</Text>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
+          <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
         </View>
       </View>
       <View style={styles.ItemBody}>
@@ -177,8 +57,116 @@ const TournamentListItem = (props) => {
           <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{rank}</Text>
           <Text style={styles.CardInfoDescText}>Rank</Text>
         </View>
-        {arrow}
+        <Icon size={18} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
       </View>
     </CardView>
   )
 }
+
+export const TournamentHandHistory = observer(() => {
+  const [isPullToRefresh, setIsPullToRefresh] = useState(false)
+  const isFocused = useIsFocused()
+  const store = useStores()
+  const navigation = useNavigation()
+  const {
+    tournamentGameTableHistoryList,
+    isTableHistoryLoading,
+    totalRecords,
+    gameType,
+    isTableHistoryAppending,
+    selectedFilter,
+  } = store.GamingHistoryStore
+
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      (async () => {
+        await store.GamingHistoryStore.setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.TOURNAMENT)
+      })()
+    })
+    return () => {
+      store.GamingHistoryStore.resetOffset(GAME_TYPES.TOURNAMENT)
+      task.cancel()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (isFocused) {
+      store.GamingHistoryStore.setGameType(GAME_TYPES.TOURNAMENT)
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    if (isPullToRefresh) {
+      setIsPullToRefresh(isTableHistoryLoading[GAME_TYPES.TOURNAMENT])
+    }
+  }, [isTableHistoryLoading[GAME_TYPES.TOURNAMENT]])
+
+  const renderItem = useCallback(({ item }) => {
+    return <TournamentListItem {...item} setSelectedInternalRef={store.GamingHistoryStore.setSelectedInternalRef}/>
+  }, [])
+
+  const onEndReached = () => {
+    if (gameType === GAME_TYPES.TOURNAMENT && totalRecords[GAME_TYPES.TOURNAMENT] > tournamentGameTableHistoryList.length) {
+      store.GamingHistoryStore.increaseOffset(GAME_TYPES.TOURNAMENT)
+      store.GamingHistoryStore.getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
+    }
+    return false
+  }
+
+  const onPullToRefresh = () => {
+    setIsPullToRefresh(true)
+    store.GamingHistoryStore.resetOffset(GAME_TYPES.TOURNAMENT)
+    store.GamingHistoryStore.getTableHistory(screenId, GAME_TYPES.TOURNAMENT)
+  }
+
+  const getItemLayout = (data, index) => {
+    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+  }
+
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+      actionText={translate(`emptyStateMessages.noHandHistoryDrawerActionText`)}
+      onPress={() => { navigation.navigate('Home') }}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
+  return (
+    <View style={styles.FullFlex}>
+
+      <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.TOURNAMENT]?.value} onChange={(value) => store.GamingHistoryStore.setFilter(screenId, value?.name || '')} />
+      {(isTableHistoryLoading[GAME_TYPES.TOURNAMENT] && !isPullToRefresh) ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <>
+          <FlatList
+            contentContainerStyle={styles.FlatListContainer}
+            data={tournamentGameTableHistoryList}
+            renderItem={renderItem}
+            keyExtractor={(item, index) => `${index}`}
+            refreshing={isPullToRefresh}
+            onRefresh={onPullToRefresh}
+            onEndReached={onEndReached}
+            onEndReachedThreshold={0.5}
+            getItemLayout={getItemLayout}
+            ListEmptyComponent={listEmptyComponent}
+            ListFooterComponent={
+              isTableHistoryAppending[GAME_TYPES.TOURNAMENT]
+                ? (
+                  <ActivityIndicator
+                    style={styles.ActivityIndicator}
+                    hidesWhenStopped={true}
+                    color={colors.palette.blue04}
+                    size="large"
+                  />)
+                : null
+            }
+          />
+        </>
+      )}
+    </View>
+  )
+})

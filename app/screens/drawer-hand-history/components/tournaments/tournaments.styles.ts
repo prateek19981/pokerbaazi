@@ -32,11 +32,10 @@ export const styles = StyleSheet.create({
 
   ItemHeader: {
     flexDirection: 'row',
-    minHeight: 35,
     paddingLeft: 11,
     paddingRight: 8,
+    paddingVertical: 10,
     justifyContent: 'space-between',
-    alignItems: 'center',
     borderBottomWidth: 1,
     borderColor: colors.palette.greyBEB
   } as ViewStyle,
@@ -51,6 +50,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.black00,
+    flex: 1
   } as TextStyle,
 
   HeaderRightText: {

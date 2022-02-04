@@ -118,7 +118,8 @@ export const GamingHistoryModel = types
           { key: 'game_type', value: game },
           { key: 'from_date', value: fromDate },
           { key: 'to_date', value: toDate },
-          { key: 'offset', value: self.offsets[game] }
+          { key: 'offset', value: self.offsets[game] },
+          { key: 'limit', value: 20 }
         ]
         const data = yield Api.getTableHistory(payload)
         const { msg } = data
