@@ -54,10 +54,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const RenderProfileComponent = ({ item }) => {
     return (
-      <CustomTouchableOpacity
-        onPress={() => handleNavigate(item)}
-        key={item.key}
-      >
+      <CustomTouchableOpacity onPress={() => handleNavigate(item)} key={item.key}>
         <CardView style={styles.ProfileContainer}>
           <View style={styles.ProfileAvatarInformationContainer}>
             <View style={styles.ProfileAvatarContainer}>
@@ -117,7 +114,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
           </View>
           {renderRightComponent(item)}
         </View>
-        {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}></View>}
+        {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}/>}
       </CustomTouchableOpacity>
     )
   }
@@ -135,12 +132,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        avatarImage={store.AuthStore.avatarImage} containerStyle={styles.HeaderContainer}
+        avatarImage={store.AuthStore.avatarImage}
+        containerStyle={styles.HeaderContainer}
         rightComponent={<HeaderAddCashButton/>}
       />
-      <ScrollView
-        contentContainerStyle={styles.FlatListContainer}
-      >
+      <ScrollView contentContainerStyle={styles.FlatListContainer}>
         {
           moreConfig.map((optionsCategories) => {
             if (optionsCategories.key === 'profile-options') {

@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 export const BORDER_RADIUS = 16
 const SETTINGS_ITEM_PADDING = 8
@@ -18,7 +18,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContainer: {
-    marginHorizontal: 16,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   ProfileContainer: {
@@ -181,6 +181,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   PaddingBottom: {
-    height: 100,
+    height: 200,
   } as ViewStyle,
 })
