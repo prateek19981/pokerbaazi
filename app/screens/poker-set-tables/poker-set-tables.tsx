@@ -73,7 +73,7 @@ export const PokerSetTables = observer(
                 },
               ],
               disableAnimation: true,
-            },
+            }
           })
         }
         setOpeningTable(false)
