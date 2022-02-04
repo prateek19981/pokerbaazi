@@ -42,9 +42,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InnerCard: {
     width: 90,
     margin: 6,
-    backgroundColor: isDark ? colors.palette.black0E : colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: colors.shadowColor,
-    paddingTop: 4
+    paddingTop: 4,
+    borderColor: isDark ? colors.palette.grey1D : '',
+    borderWidth: isDark ? 1 : 0,
   } as ViewStyle,
 
   TourneyAmount: {
@@ -107,7 +109,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.grey68,
+    color: isDark ? colors.palette.white : colors.palette.grey68,
   } as TextStyle,
 
   Avatar: {

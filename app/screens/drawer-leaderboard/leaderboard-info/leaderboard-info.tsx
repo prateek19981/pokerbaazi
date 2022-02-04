@@ -219,7 +219,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         msgTitle = 'SELECT DIFFERENT LEADERBOARD'
         break
       case 'date_time':
-        msgTitle = 'SELECT DIFFERENT DATE AND TIME'
+        msgTitle = 'SELECT DIFFERENT DATE'
         break
       case 'date':
         msgTitle = 'SELECT DIFFERENT DATE'
@@ -341,18 +341,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onPreviousPress = () => {
     let dateAvailable = false
-    if (leaderboardTypeDetails?.filterType === 'date') {
+    if (['date', 'date_time'].includes(leaderboardTypeDetails?.filterType)) {
       const newFilterDate = new Date(lastFilter.date)
       newFilterDate.setDate(newFilterDate.getDate() - 1)
       if (newFilterDate >= minimumDate) {
+        dateAvailable = true
         onDateConfirm(newFilterDate)
-      } else {
-        dateAvailable = false
       }
-    } else if (leaderboardTypeDetails?.filterType === 'date_time') {
-
-    } if (leaderboardTypeDetails?.filterType === 'custom') {
-
     }
 
     if (!dateAvailable) {
@@ -367,19 +362,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onNextPress = () => {
     let dateAvailable = false
-    if (leaderboardTypeDetails?.filterType === 'date') {
+    if (['date', 'date_time'].includes(leaderboardTypeDetails?.filterType)) {
       const newFilterDate = new Date(lastFilter.date)
       newFilterDate.setDate(newFilterDate.getDate() + 1)
       if (newFilterDate <= maximumDate) {
+        dateAvailable = true
         onDateConfirm(newFilterDate)
-      } else {
-        dateAvailable = false
       }
-    } else if (leaderboardTypeDetails?.filterType === 'date_time') {
-
-    } if (leaderboardTypeDetails?.filterType === 'custom') {
-
     }
+
     if (!dateAvailable) {
       store.ToasterStore.showDialog({
         id: screenId,
@@ -426,13 +417,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     <View style={styles.PreviousIconContainer}>
                       <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
                     </View>
-                    <Text style={styles.SelectLeaderboard}>PREVIOUS</Text>
+                    <Text style={styles.SelectLeaderboardPrevious}>PREVIOUS</Text>
                   </CustomTouchableOpacity>
                   <CustomTouchableOpacity onPress={filterTypeDate}>
                     <Text style={styles.SelectLeaderboard}>{filterHeaderText}</Text>
                   </CustomTouchableOpacity>
                     <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onNextPress}>
-                      <Text style={styles.SelectLeaderboard}>NEXT</Text>
+                      <Text style={styles.SelectLeaderboardNext}>NEXT</Text>
                       <View style={styles.NextIconContainer}>
                         <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
                       </View>
@@ -519,7 +510,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               isVisible={show}
               selectedValue={selectedTime}
               onValueChange={(value, itemIndex) => {
-                console.log(value, itemIndex)
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
                 selectionDone(itemIndex, null, value)

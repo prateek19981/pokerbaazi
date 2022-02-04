@@ -1,8 +1,8 @@
 import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { Details, Entries, Prize, Tables } from '../../screens/home-tourney-details/components'
-import { styles } from './home-tourney-details-navigator.styles'
-import { colors } from '@theme'
+import { makeStyles } from './home-tourney-details-navigator.styles'
+import { useTheme } from '@theme'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import { TourneyType } from '@constants'
@@ -27,6 +27,9 @@ export interface HomeTourneyDetailsTopNavigatorProps {
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
   const { tourney } = props.route?.params || {}
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const renderIcon = source => <CustomImage source={source} style={styles.LargeIcon} />
 
   return (
@@ -37,11 +40,11 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
         tabBarStyle: styles.TabBarStyle,
         tabBarIndicatorStyle: styles.IndicatorStyle,
         tabBarShowIcon: true,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey71,
+        tabBarActiveTintColor: colors.tabBarActiveTextColor,
+        tabBarInactiveTintColor: colors.tabBarInactiveTextColor,
         tabBarLabelStyle: styles.LabelStyle,
         tabBarIconStyle: styles.NavigatorIconStyle,
-        tabBarPressColor: colors.palette.transparent
+        tabBarPressColor: colors.palette.transparent,
       }}
     >
       {tabs.map(({ icon, name, component: Screen }) => (

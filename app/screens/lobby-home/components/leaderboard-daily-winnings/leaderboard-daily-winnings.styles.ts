@@ -40,11 +40,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    height: 104,
-    marginHorizontal: 20,
-    marginBottom: 16,
-    justifyContent: 'center',
-    alignItems: 'center'
+    marginHorizontal: 16
   },
 
   WinningFooterButtonContainer: {
@@ -69,12 +65,10 @@ export const styles = StyleSheet.create({
 
   DailyEarningsContainer: {
     flexDirection: 'row',
-    width: 80,
-    height: 26,
-    justifyContent: 'center',
     alignItems: 'center',
-    marginVertical: 13,
+    marginVertical: 12,
     borderRadius: 4,
+    paddingHorizontal: 8,
     backgroundColor: colors.palette.blueDCF
   },
 
@@ -94,10 +88,9 @@ export const styles = StyleSheet.create({
   },
 
   WinningTitleContainer: {
-    marginLeft: 12,
-    marginRight: 22,
-    marginVertical: 2,
-    width: 150,
+    flex: 1,
+    marginHorizontal: 12,
+    marginVertical: 2
   },
 
   WinningHeaderIcon: {
@@ -118,18 +111,6 @@ export const styles = StyleSheet.create({
     marginRight: 28,
     marginVertical: 2
   },
-
-  SectionBannerShadow: {
-    borderRadius: 20,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 8,
-    elevation: 4,
-  } as ViewStyle,
 
   Divider: {
     height: '100%',

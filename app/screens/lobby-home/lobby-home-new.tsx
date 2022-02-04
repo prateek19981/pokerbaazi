@@ -286,9 +286,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             scrollEventThrottle={16}
             onScroll={showCustomScrollbar && Animated.event(
               [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-              {
-                useNativeDriver: true
-              }
+              { useNativeDriver: true }
             )}
           />
           { showCustomScrollbar && (
@@ -503,7 +501,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           }
           break
         case "DAILY_WINNING":
-          return <LeaderboardDailyWinnings key={`section-${section.key}-${index}`}/>
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <LeaderboardDailyWinnings type={'home'}/>
+            </View>
+          )
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (

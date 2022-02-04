@@ -100,7 +100,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
   const data = [{ type: 'details' }]
   if (list?.length) {
     data.push({ type: 'leader-header' }, ...list)
-  } else {
+  } else if (!isLoading) {
     data.push({ type: 'empty-list' })
   }
 

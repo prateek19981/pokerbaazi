@@ -62,7 +62,6 @@ export const images = {
 
   'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
   'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),
-  'image_leaderboard_stats_file': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/file.png')),
   'image_leaderboard_stats_ledger': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/ledger.png')),
   'image_leaderboard_stats_lic': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/lic.png')),
   'image_leaderboard_stats_money': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/money.png')),

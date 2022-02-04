@@ -12,9 +12,17 @@ export const styles = StyleSheet.create({
     marginTop: 30
   } as ViewStyle,
 
-  FileImage: {
+  LottieContainer: {
     height: 83,
-    width: 83
+    width: 83,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    padding: 10
+  } as ViewStyle,
+
+  FileImage: {
+    height: 50,
+    width: 50
   } as ViewStyle,
 
   TotalWinningText: {
@@ -26,7 +34,8 @@ export const styles = StyleSheet.create({
   TotalWinningFromText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.white
+    color: colors.palette.white,
+    minWidth: 170,
   } as TextStyle,
 
   WithdrawWinningButton: {
@@ -88,12 +97,27 @@ export const styles = StyleSheet.create({
     paddingVertical: 20,
   } as ViewStyle,
 
-  ActiveBadge: {
+  ActiveBadgeContainer: {
     position: 'absolute',
+    overflow: 'hidden',
     width: 76,
     height: 16,
     left: -5,
     top: 5
+  } as ViewStyle,
+
+  ActiveBadge: {
+    width: 76,
+    height: 16,
+  } as ImageStyle,
+
+  ActiveBadgeShimmer: {
+    position: 'absolute',
+    width: 20,
+    height: 32,
+    opacity: 0.3,
+    top: -8,
+    backgroundColor: colors.palette.greenE5,
   } as ImageStyle,
 
   LeaderboardGroupItemTitleContainer: {

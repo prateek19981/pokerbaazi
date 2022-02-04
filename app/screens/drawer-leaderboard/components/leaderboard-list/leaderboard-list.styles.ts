@@ -19,6 +19,21 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  MotivationTextContainer: {
+    position: 'absolute',
+    right: 0,
+    paddingHorizontal: 5,
+    borderBottomLeftRadius: 5,
+    borderTopRightRadius: 5,
+    backgroundColor: colors.palette.lightblue10
+  } as TextStyle,
+
+  MotivationText: {
+    color: colors.palette.lightblue,
+    fontFamily: fonts.medium,
+    fontSize: 11,
+  } as TextStyle,
+
   CardNameText: {
     fontFamily: fonts.medium,
     fontSize: 14,
