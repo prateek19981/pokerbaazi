@@ -38,7 +38,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     commonModalRef?.current && commonModalRef.current.hide()
     messageId.current = null
     const activeTable = store.PokerTables.activeTable
-    if (activeTable?.newGameEngine) {
+    if (activeTable?.newGameEngine && activeTable?.currentUserBustOut) {
       activeTable?.autoExitTable()
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
     }

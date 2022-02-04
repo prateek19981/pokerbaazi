@@ -56,6 +56,7 @@ const pokerTableInitState = () => ({
   newGameEngine: true,
 
   zoomLobbyAddress: null,
+  currentUserBustOut: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -223,7 +224,7 @@ const pokerTableModelHooks = (self) => ({
 
           // Show no balance message
           self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
-
+          self.currentUserBustOut = true
           const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
           self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
           self.connector.joinedRoom[self.roomId] = undefined
@@ -285,6 +286,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   changeToNewTable: flow(function* (data) {
+    self.currentUserBustOut = false
     if (data.serverAddress !== self.serverAddress) {
       self.setReplacingTable(true)
       const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === data.tableName)
