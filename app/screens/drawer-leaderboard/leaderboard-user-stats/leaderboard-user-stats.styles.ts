@@ -11,6 +11,7 @@ export const styles = StyleSheet.create({
   LoaderContainer: StyleSheet.absoluteFill as ViewStyle,
 
   ListFooter: {
+    top: -1,
     height: 100,
     backgroundColor: colors.palette.white,
   } as ViewStyle,
@@ -22,6 +23,7 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 25,
     paddingHorizontal: 20,
+    bottom: -1
   } as ViewStyle,
 
   LedgerHeaderTitleContainer: {
@@ -158,7 +160,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    height: 250,
+    // height: 250,
   } as ViewStyle,
 
 })
