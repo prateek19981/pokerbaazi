@@ -398,9 +398,18 @@ export const PokerSchoolCoursesModel = types
 
     getNextItemFromActiveList(currentItemId) {
       const currentItemIndex = self.activeList.findIndex(item => item.id === currentItemId)
-      self.nextItem = (currentItemIndex + 1 < self.activeList.length)
-        ? self.activeList[currentItemIndex + 1].chapterNumber
-          ? self.activeList[currentItemIndex + 2] : self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
+      if (currentItemIndex + 1 < self.activeList.length) {
+        if (self.activeList[currentItemIndex + 1].chapterNumber) {
+          self.nextItem = self.activeList[currentItemIndex + 2]
+        } else {
+          self.nextItem = self.activeList[currentItemIndex + 1]
+        }
+      } else {
+        self.nextItem = self.activeList.find(item => (item?.type === SchoolItemType.VIDEO && self.videoStatus[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) || (item?.type === SchoolItemType.QUIZ && self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED)) ?? self.activeList[currentItemIndex]
+      }
+      // self.nextItem = (currentItemIndex + 1 < self.activeList.length)
+      //   ? self.activeList[currentItemIndex + 1].chapterNumber
+      //     ? self.activeList[currentItemIndex + 2] : self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
     },
 
     getCurrentItemFromActiveList(currentItemId) {
