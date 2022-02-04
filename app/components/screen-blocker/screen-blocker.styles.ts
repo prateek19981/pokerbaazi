@@ -119,5 +119,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
+    textAlign: 'center'
   } as TextStyle,
 })
