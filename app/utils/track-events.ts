@@ -47,6 +47,7 @@ export const TRACK_EVENTS = {
   RAF_SCREEN_OPEN: "raf_screen_open",
   REGISTRATION: "registration",
   BAAZI_FAIR_PLAY_CLICK: "baazi_fair_play_click",
+  HOW_PLAY_POKER_CLICKED: "how_play_poker_clicked",
 
   DRAWER_AVATAR_ICON_CLICKED: "DRAWER_AVATAR_ICON_CLICKED",
   GAME_CHAT_TEMPLATE_ICON_CLICKED: "GAME_CHAT_TEMPLATE_ICON_CLICKED",
@@ -100,7 +101,6 @@ export const TRACK_EVENTS = {
   ENTER_CODE_BUTTON_CLICK: 'enter_code_button_click',
   SIGN_UP_DETAILS_ENTERED: 'sign_up_details_entered',
   SIGN_UP: 'sign_up',
-  // LOGIN_BUTTON_CLICK: 'login_button_click',
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',

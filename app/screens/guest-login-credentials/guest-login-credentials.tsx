@@ -71,7 +71,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'SUBMIT',
           clicked_item_section: screenId,

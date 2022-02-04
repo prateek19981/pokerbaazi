@@ -5,12 +5,13 @@ import ProgressWebView from 'react-native-progress-webview'
 import tinycolor from 'tinycolor2'
 
 import { ScreenHeader, StatusBar } from '@components'
-import { Device, deeplinkNavigate } from '@utils'
+import { Device, deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { colors } from '@theme'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 
 import { styles } from './browser-view.styles'
+import { config } from '@config'
 
 interface BrowserViewProps {
   route?: any
@@ -44,6 +45,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     //   'Non-serializable values were found in the navigation state'
     // ])
 
+    if (uri === config.HOW_TO_PLAY_POKER) {
+      trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
+    }
     return () => {
       store.AudioPlayerStore.setForcePause(false)
     }
