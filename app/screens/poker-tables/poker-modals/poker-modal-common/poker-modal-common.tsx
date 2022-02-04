@@ -8,6 +8,8 @@ import { config } from '@config'
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { useStores } from '@models'
+import { GAME_LIST_TYPE } from '@constants'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -30,10 +32,16 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
+  const store = useStores()
 
   const hide = useRef(() => {
     commonModalRef?.current && commonModalRef.current.hide()
     messageId.current = null
+    const activeTable = store.PokerTables.activeTable
+    if (activeTable?.newGameEngine) {
+      activeTable?.autoExitTable()
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+    }
   }).current
 
   const buyChips = useRef((zoomBuyChips) => {
