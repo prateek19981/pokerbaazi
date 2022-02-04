@@ -72,7 +72,7 @@ export const PokerSetTables = observer(
                   lobbyId: 11,
                 },
               ],
-              disableAnimation: true,
+              disableAnimation: true
             },
           })
         }
