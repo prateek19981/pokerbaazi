@@ -27,6 +27,7 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents
 } from '../../poker-modals'
+import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 
 interface Blocks {
   show: (...args) => void
@@ -77,6 +78,10 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     modals?.advanceAction?.current && modals.advanceAction.current.hide()
   }).current
 
+  const onCloseZoomModal = useRef(() => {
+    table?.autoExitTable()
+  }).current
+
   const cachedModals = useMemo(() => (
     <>
       {config.ENABLED_MODALS.userActionMain && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
@@ -85,6 +90,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {config.ENABLED_MODALS.findingOpponents && isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
+      {config.ENABLED_MODALS.zoomModalBuyIn && isZoom && <ZoomModalBuyIn ref={modals.zoomBuyIn} onPress={null} handleBuyInModal={onCloseZoomModal}/>}
 
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}

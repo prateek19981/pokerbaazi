@@ -45,6 +45,7 @@ const ZoomModalBuyInComponent = memo(
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
     const zoomLobbyName = useRef(null)
+    const zoomLobbyAddress = useRef(null)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -76,6 +77,10 @@ const ZoomModalBuyInComponent = memo(
 
     const setZoomLobbyName = useRef((value) => {
       zoomLobbyName.current = value
+    }).current
+
+    const setZoomLobbyAddress = useRef((value) => {
+      zoomLobbyAddress.current = value
     }).current
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
@@ -156,7 +161,7 @@ const ZoomModalBuyInComponent = memo(
       if (onPress) {
         onPress(parseInt(buyInData.sliderContent))
       } else {
-        // store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current)
+        store.HomeCashGamesGroupsStore.joinZoomGameRequest(parseInt(buyInData.sliderContent), zoomLobbyName.current, zoomLobbyAddress.current)
         onModalHide(false)
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -186,7 +191,8 @@ const ZoomModalBuyInComponent = memo(
       setTopUpMessageRef,
       setErrorFalseRef,
       setErrorTrueRef,
-      setZoomLobbyName
+      setZoomLobbyName,
+      setZoomLobbyAddress
     }))
 
     return (
@@ -346,6 +352,11 @@ export const ZoomModalBuyIn = observer((props:ZoomModalBuyInProps, ref) => {
     if (data.zoomLobbyName) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.zoomLobbyName)
     }
+
+    if (data.zoomLobbyAddress) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.zoomLobbyAddress)
+    }
+
   }).current
 
   const show = async (data) => {

@@ -13,7 +13,10 @@ async function quitTable(this:RoomHandler) {
 function processQuitTable(this:RoomHandler, response) {
   const findingOpponents = { timestamp: null }
   this.emit('auto_quit_table', response)
-  this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+  // Show finding opponents only for table shuffling and fold
+  if (response.code === 2 && response.code === 3) {
+    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
+  }
 }
 
 export default {
