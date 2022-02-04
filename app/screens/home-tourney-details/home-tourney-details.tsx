@@ -3,19 +3,28 @@ import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-n
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CardView, GenericErrorLottie, IconHeader, ScreenHeader, LoadProgress, CustomImage, CustomTouchableButton } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomTouchableButton,
+  GenericErrorLottie,
+  IconHeader,
+  LoadProgress,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants, TourneyType } from '@constants'
+import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
 import { config } from '@config'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
-import { styles } from './home-tourney-details.styles'
+import { makeStyles } from './home-tourney-details.styles'
 
 const customProps = {
   dropDownHeight: 112,
@@ -31,6 +40,8 @@ export interface CashGamesModalProps {
 }
 
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { tourney } = props.route.params
   const navigation = useNavigation()
   const store = useStores()

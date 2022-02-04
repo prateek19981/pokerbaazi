@@ -1,12 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   TimeContentContainer: {
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TimeTitle: {
-    color: colors.palette.grey4F,
+    color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey4F,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,
@@ -99,18 +99,19 @@ export const styles = StyleSheet.create({
 
   TextMinion: {
     fontSize: 10,
-    color: colors.palette.grey9D,
+    color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextParagraph: {
     fontSize: 13,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   Container: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
@@ -134,7 +135,7 @@ export const styles = StyleSheet.create({
 
   FirstCardContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
@@ -142,7 +143,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SecondCardContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
@@ -151,14 +152,14 @@ export const styles = StyleSheet.create({
   TextHeadline: {
     fontSize: 16,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextTicketHeadline: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: colors.palette.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -200,7 +201,7 @@ export const styles = StyleSheet.create({
 
   LinkText: {
     fontSize: 12,
-    color: colors.palette.grey50,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey50,
     fontFamily: fonts.regular,
   } as TextStyle,
 

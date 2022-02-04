@@ -7,11 +7,11 @@ import { CardView, CustomImage, LinearGradientProgress, Nudge, Tooltip } from '@
 import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMilliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { TourneyType } from '@constants'
 import { config } from '@config'
 
-import { styles } from './details.styles'
+import { makeStyles } from './details.styles'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -40,6 +40,8 @@ const getTimeHeading = (status) => {
 export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const [isMount, setMount] = useState(false)
 
   const {

@@ -6,11 +6,14 @@ import { CustomImage } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './how-it-works.styles'
+import { makeStyles } from './how-it-works.styles'
 import { HowItWorksProps } from './how-it-works.props'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
 const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { setActiveTab } = props
 
