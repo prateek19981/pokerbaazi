@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   NoWinningHeaderIcon: {
@@ -35,8 +35,8 @@ export const styles = StyleSheet.create({
   NoWinningPlayEarnText: {
     color: colors.palette.blue04,
     fontSize: 14,
-    fontWeight: '400',
-    lineHeight: 16.8
+    fontFamily: fonts.regular,
+    marginEnd: 5
   },
 
   Container: {
@@ -48,10 +48,10 @@ export const styles = StyleSheet.create({
   },
 
   WinningFooterButtonContainer: {
-    width: '50%',
+    flexDirection: 'row',
+    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    height: '100%'
   } as ViewStyle,
 
   DailyEarningsText: {

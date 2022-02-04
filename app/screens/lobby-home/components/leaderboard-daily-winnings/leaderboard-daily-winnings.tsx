@@ -6,6 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
+import { colors, Icon } from '@theme'
 
 import { styles } from './leaderboard-daily-winnings.styles'
 
@@ -67,6 +68,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
         </ImageBackground>
         <View style={styles.TileFooter}>
           <Text style={styles.NoWinningPlayEarnText}>Play and earn</Text>
+          <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
         </View>
       </View>
     </CustomTouchableOpacity>
@@ -102,12 +104,14 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
             <Text style={styles.NoWinningPlayEarnText}>
               {leftActionTitle}
             </Text>
+            <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
           </CustomTouchableOpacity>
           <View style={styles.Divider}/>
           <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
             <Text style={styles.NoWinningPlayEarnText}>
               {rightActionTitle}
             </Text>
+            <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
           </CustomTouchableOpacity>
         </View>
       </CustomTouchableOpacity>

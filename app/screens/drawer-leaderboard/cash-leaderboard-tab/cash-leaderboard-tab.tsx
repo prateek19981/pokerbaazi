@@ -86,7 +86,11 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
         ) : (
           <>
             <View style={styles.DailyWinningWidgetContainer}>
-              <LeaderboardDailyWinnings rightActionTitle={'View winnings'} rightActionNavigateTo={'LeaderboardUserStats'}/>
+              <LeaderboardDailyWinnings
+                rightActionTitle={'View winnings'}
+                rightActionNavigateTo={'LeaderboardUserStats'}
+                containerNavigateTo={'LeaderboardUserStats'}
+              />
             </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
           </>
