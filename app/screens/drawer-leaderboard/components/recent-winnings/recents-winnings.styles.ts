@@ -195,7 +195,7 @@ export const styles = StyleSheet.create({
 
   MyWinningContainer: {
     flexDirection: 'row',
-    marginTop: 10
+    marginTop: 8
   }as ViewStyle,
 
   WinningItemContainer: {

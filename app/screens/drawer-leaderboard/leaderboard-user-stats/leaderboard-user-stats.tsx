@@ -112,7 +112,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
   }).current
 
   const loadMoreLeaderboardWinningDetails = () => {
-    if (totalRecords && (list.length < totalRecords)) {
+    if (totalRecords && (list?.length < totalRecords)) {
       store.LeaderboardStore.getLeaderboardWinningLedger(1)
     }
   }
@@ -123,17 +123,17 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
     setRefreshing(false)
   }).current
 
-  const renderItem = ({ item }) => {
+  const renderItem = useRef(({ item }) => {
     if (item.type === 'details') {
-      return (<LeaderboardDetails/>)
+      return (<LeaderboardDetails />)
     } else if (item.type === 'leader-header') {
       return (<LeaderHeader/>)
     } else if (item.type === 'empty-list') {
-      return (<EmptyListItem/>)
+      return (<EmptyListItem />)
     } else {
       return (<LedgerItem data={item}/>)
     }
-  }
+  }).current
 
   useEffect(() => {
     getLeaderboardWinningDetails()
@@ -145,6 +145,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
       <FlatList
         keyExtractor={(_, index) => `ledger-item-${index}`}
         stickyHeaderIndices={[1]}
+        removeClippedSubviews={false}
         data={data}
         refreshing={isRefreshing}
         refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white}/>}
