@@ -27,7 +27,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
 
   const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
-  const isButtonDisabled = defaultOption.value === selectedOption.value
+  const isButtonDisabled = defaultOption?.value === selectedOption?.value
 
   const [show, setShow] = useState(false)
 
@@ -47,7 +47,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
       )}
       <CardView style={styles.CardView}>
         <PickerText
-          text={selectedOption.label || DEFAULT_OPTION.label}
+          text={selectedOption?.label || DEFAULT_OPTION.label}
           style={{
             pickerView: styles.InputAndroidContainer,
             pickerText: styles.InputAndroidPicker
@@ -68,7 +68,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
           done={'Done'}
           prompt={'Select'}
           isVisible={show}
-          selectedValue={selectedOption.value}
+          selectedValue={selectedOption?.value}
           onValueChange={(value, itemIndex) => {
             onValueChange(value, itemIndex)
             Device.isAndroid && setShow(false)
@@ -77,7 +77,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
           showPickerText={true}
           onPress={() => {
             setShow(false) }}
-          text={selectedOption.label || DEFAULT_OPTION.label}
+          text={selectedOption?.label || DEFAULT_OPTION.label}
         />
       </>
     </>

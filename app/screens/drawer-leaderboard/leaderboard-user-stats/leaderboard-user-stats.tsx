@@ -51,7 +51,7 @@ const LedgerItem = ({ data }) => {
             source={isCash ? images.image_leaderboard_stats_coin : images.image_leaderboard_stats_lic}
             style={styles.LedgerItemImage}
           />
-          <View>
+          <View style={styles.LeaderboardNameContainer}>
             <Text style={styles.LeaderboardName}>{name}</Text>
             <Text style={styles.LeaderboardDateTime}>{dateTime}</Text>
             <View style={styles.TagContainer}>

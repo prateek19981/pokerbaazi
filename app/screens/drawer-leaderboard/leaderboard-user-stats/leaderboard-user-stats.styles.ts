@@ -119,6 +119,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.black
   } as TextStyle,
 
+  LeaderboardNameContainer: {
+    width: '100%'
+  } as ViewStyle,
+
   LeaderboardName: {
     fontSize: 12,
     fontFamily: fonts.medium,
@@ -136,8 +140,8 @@ export const styles = StyleSheet.create({
   TagContainer: {
     borderRadius: 4,
     overflow: 'hidden',
-    marginEnd: 40,
-    marginTop: 5
+    marginTop: 5,
+    width: '60%'
   },
 
   CashLeaderboardTag: {
@@ -145,7 +149,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greenA1,
     textAlign: 'center',
     color: colors.palette.white,
-    paddingVertical: 2
+    paddingVertical: 2,
+    paddingHorizontal: 10
   } as TextStyle,
 
   LicLeaderboardTag: {
@@ -153,7 +158,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blueA1FF,
     textAlign: 'center',
     color: colors.palette.white,
-    paddingVertical: 2
+    paddingVertical: 2,
+    paddingHorizontal: 10
   } as TextStyle,
 
   EmptyViewContainer: {
