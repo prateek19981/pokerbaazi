@@ -17,7 +17,7 @@ export const UserModel = types
   .model('UserDetailsStore', {})
   .extend(withEnvironment)
   .extend(withRootStore)
-  .volatile(() => userInitialData)
+  .volatile(() => ({ ...userInitialData }))
   .actions(self => ({
     /**
      *
@@ -41,7 +41,7 @@ export const UserModel = types
       if (supportedDocuments) {
         self.supportedDocuments = supportedDocuments
       }
-      if(dailyLbWinnings){
+      if (dailyLbWinnings) {
         self.dailyLbWinnings = dailyLbWinnings
       }
     },
@@ -127,6 +127,12 @@ export const UserModel = types
     resetData: () => {
       self.isLoadingProfileDetails = true
     },
+
+    clearUserData: () => {
+      Object.keys(userInitialData).forEach(key => {
+        self[key] = userInitialData[key]
+      })
+    }
   }))
   .actions(self => ({
     getCashierRelatedData: flow(function* () {

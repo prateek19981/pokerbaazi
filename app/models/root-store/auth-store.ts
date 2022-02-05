@@ -371,6 +371,7 @@ const authSessionActions = (self) => ({
     self.rootStore.MyRewardStore.clearStatusBenefitData()
     self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
+    self.rootStore.UserStore.clearUserData()
   }),
 
   onLoginError: flow(function* () {
