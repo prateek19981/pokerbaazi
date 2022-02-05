@@ -1,5 +1,18 @@
 [
   {
+    "time": "2022-02-05T07:05:03.901Z",
+    "version": "2.1.99+release.hard.force",
+    "changes": [
+      "Cash Smash 11 is here 💰 💰",
+      "Enjoy an all-new Cash Leaderboard experience 😍",
+      "Check out a new look 'More' section ✅",
+      "Easy does it! Add cash right from the Cash Table menu 🤑",
+      "Tournament Ranking scroll glitch is now fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.99.apk"
+  },
+  {
     "time": "2022-02-05T04:25:57.730Z",
     "version": "2.1.98+staging-test.hard",
     "changes": [
