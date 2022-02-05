@@ -28,7 +28,7 @@ let currentAudio = null
 export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
@@ -140,7 +140,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
         stopAudio()
       }
     }
-  }, [playOnLaunch])
+  }, [])
 
   useImperativeHandle(ref, () => ({ loadAudio, play: playAudio, pause: pauseAudio, stop: stopAudio }))
 

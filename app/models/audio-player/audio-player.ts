@@ -4,7 +4,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AudioPlayerModel = types
   .model({
-    playOnLaunch: types.frozen<boolean>(true),
+    playOnLaunch: types.optional(types.boolean, true),
   })
   .volatile(() => ({
     isPlaying: false,

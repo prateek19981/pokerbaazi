@@ -57,6 +57,7 @@ export async function initStore() {
         CashierStore: snapshot.CashierStore,
         ReferralStore: { showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection },
         AppStaticConfigStore: snapshot.AppStaticConfigStore,
+        AudioPlayerStore: snapshot.AudioPlayerStore,
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })
