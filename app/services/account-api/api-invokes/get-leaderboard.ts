@@ -91,7 +91,7 @@ export class GetLeaderboard implements BaseApiHandler {
           promotionIcon: item.promotion_icons['3x'],
           promotionUrls: item.promotion_urls.app,
           leaderboardGroup: this.formatLeaderGroupData(item.leaderboard_group),
-          recentWinnings: Object.keys(item.recent_winnings).length ? item.recent_winnings : null
+          recentWinnings: item.recent_winnings?.start_date ? item.recent_winnings : null
         }
       })
       return { leaderboardList, totalPromotionWinnings }

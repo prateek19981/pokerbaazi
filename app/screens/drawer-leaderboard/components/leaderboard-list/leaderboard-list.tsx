@@ -14,8 +14,6 @@ import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { LeaderboardGameType } from '../../../../models/leaderboard/constant'
 import { styles } from './leaderboard-list.styles'
 
-const ITEM_HEIGHT = 274
-
 const gameTypeBadge = {
   texas: {
     backgroundColor: colors.palette.blue04,
@@ -44,22 +42,7 @@ enum BUTTON_TEXT {
   STARTING_SOON = 'Starting soon'
 }
 
-const getItemLayout = (data, index) => {
-  return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-}
-
-const keyExtractor = item => item.id
-
-const comparator = (item1, item2) => {
-  if (item1?.isActive !== item2?.isActive) {
-    return item1.isActive ? -1 : 1
-  } else if (item1.isActive) {
-    if (!item2.userData?.rank) return -1
-    if (!item1.userData?.rank) return 1
-    return item2.userData?.rank - item1.userData?.rank
-  }
-  return 0
-}
+const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
 const renderButtonText = item => {
   const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
@@ -187,9 +170,14 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
       isTouchable={true}
       onPress={onPress}
     >
-      <View style={styles.MotivationTextContainer}>
-        <Text style={styles.MotivationText} numberOfLines={1}>{item.userData?.motivation_text}</Text>
-      </View>
+      {
+      item.userData?.motivation_text
+        ? (
+          <View style={styles.MotivationTextContainer}>
+            <Text style={styles.MotivationText} numberOfLines={1}>{item.userData?.motivation_text}</Text>
+          </View>
+          ) : null
+      }
       <Text style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>{item.name}</Text>
 
       <Text style={styles.Description} numberOfLines={2}>{item.description}</Text>
@@ -268,11 +256,9 @@ export const LeaderboardList = ({ listData, listType, promotionType }) => {
   return (
     <FlatList
       contentContainerStyle={styles.PB}
-      data={[...listData].sort(comparator)}
-      getItemLayout={getItemLayout}
+      data={listData}
       renderItem={renderItem}
       keyExtractor={keyExtractor}
-      onEndReachedThreshold={0.7}
       ListEmptyComponent={listEmptyComponent}
     />
   )

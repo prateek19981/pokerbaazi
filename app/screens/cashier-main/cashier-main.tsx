@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, CustomImage, ScreenHeader } from '@components'
+import { CardView, LoadProgress, CustomImage, ScreenHeader, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
-import { config } from '@config'
 import { useTheme } from '@theme'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
@@ -188,12 +187,10 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const onWithdrawPress = (isCommission = false) => {
-    if (!kycRemainingStep) {
-      if (isCommission) {
-        navigation.navigate('CashierCommission', { fetchData: false })
-      } else {
-        navigation.navigate('CashierWithdrawFunds', { fetchData: false })
-      }
+    if (isCommission) {
+      navigation.navigate('CashierCommission', { fetchData: false })
+    } else if (!kycRemainingStep) {
+      navigation.navigate('CashierWithdrawFunds', { fetchData: false })
     } else {
       openDialog(
         'accountApi.kycPendingHeader',
@@ -266,9 +263,9 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const RightHeaderComponent = () => (
-    <TouchableOpacity disabled={isLoading || isRefreshing} onPress={onAddCashPress} style={styles.RightComponent}>
+    <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={onAddCashPress} style={styles.RightComponent}>
       <Text style={styles.RightComponentText}>{translate('cashier.addCash')}</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const CashBalanceSection = () => {
@@ -280,16 +277,16 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
             <View style={styles.CardViewContent}>
 
               <View style={styles.FieldTextContainer}>
-                <TouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
+                <CustomTouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
                   <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</Text>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
                 {
                   !!kycRemainingStep &&
-                    <TouchableOpacity onPress={onNavigation} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.VerifyButton}>
+                    <CustomTouchableOpacity onPress={onNavigation} style={styles.VerifyButton}>
                       <Text style={styles.VerifyNowText}>{translate('cashier.verify')}</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                 }
               </View>
 
@@ -303,11 +300,11 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
           <View style={styles.SecondColumnCustom}>
             <View style={styles.CardViewContent}>
 
-              <TouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
+              <CustomTouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
                 <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
                 <Text numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</Text>
                 <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
 
               <Text style={styles.AmountText}>
                 {`\u20B9${convertNumberToCommasKLC(bonus, false, true)}`}
@@ -317,21 +314,13 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
           </View>
           <View style={styles.TableTopButtons}>
 
-            <TouchableOpacity
-              onPress={onAddCashPress}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={[styles.Button, styles.LeftButton]}
-            >
+            <CustomTouchableOpacity onPress={onAddCashPress} style={[styles.Button, styles.LeftButton]}>
               <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
 
-            <TouchableOpacity
-              onPress={() => onWithdrawPress(false)}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={[styles.Button, styles.RightButton]}
-            >
+            <CustomTouchableOpacity onPress={() => onWithdrawPress(false)} style={[styles.Button, styles.RightButton]}>
               <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
 
           </View>
 
@@ -348,28 +337,23 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const CommissionBalanceSection = () => {
-    return !commission || commission <= 0
-      ? null
-      : (
+
+    return (commission && commission > 0) ? (
       <>
         <CardView style={styles.CardViewCommission}>
           <View style={styles.CardViewContentContainer}>
             <View style={styles.CardViewContent}>
               <View style={styles.FieldTextContainer}>
-                <TouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
+                <CustomTouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
                   <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
                   <Text numberOfLines={1} style={styles.FieldLabel}>
                     {translate('cashier.commissionBalance')}
                   </Text>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() => onWithdrawPress(true)}
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.VerifyButton}
-                >
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={() => onWithdrawPress(true)} style={styles.VerifyButton}>
                   <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <View>
                 <Text style={styles.AmountText}>
@@ -378,21 +362,9 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
               </View>
             </View>
           </View>
-          {/* <View style={[styles.TableTopButtons, styles.CommissionBalanceButtons]}> */}
-          {/*  <TouchableOpacity */}
-          {/*    onPress={() => navigation.navigate('CashierTransferFunds')} */}
-          {/*    style={[styles.Button, styles.LeftButton]} */}
-          {/*  > */}
-          {/*    <Text style={styles.ButtonText}>TRANSFER</Text> */}
-          {/*  </TouchableOpacity> */}
-          {/*  <TouchableOpacity onPress={() => navigation.navigate('CashierWithdrawFunds')} */}
-          {/*    style={[styles.Button, styles.RightButton]}> */}
-          {/*    <Text style={styles.ButtonText}>WITHDRAW</Text> */}
-          {/*  </TouchableOpacity> */}
-          {/* </View> */}
         </CardView>
       </>
-        )
+    ) : null
   }
 
   const OtherBalanceSection = () => {

@@ -102,7 +102,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }
 
   const onWithdrawPress = useRef(() => {
-    navigation.navigate('CashierWithdrawFunds')
+    navigation.navigate('CashierCommission')
   }).current
 
   return (
@@ -117,7 +117,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         </View>
       </View>
       {
-        totalEarnings ? (
+        !totalEarnings ? (
           <CustomTouchableOpacity style={styles.WithdrawWinningButton} onPress={onWithdrawPress}>
             <Text style={styles.WithdrawWinningText}>Withdraw winnings now</Text>
             <Icon name={'more-arrow'} color={colors.palette.white} size={10}/>

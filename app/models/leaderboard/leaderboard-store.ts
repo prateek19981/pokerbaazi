@@ -165,22 +165,30 @@ export const LeaderboardModel = types
       return []
     },
     getUserLeaderboardEarningsDetails: flow(function* () {
-      const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
-      self.userEarningDetails = userEarningDetails?.data
+      try {
+        const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
+        self.userEarningDetails = userEarningDetails?.data
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
+      }
     }),
 
     getLeaderboardWinningLedger: flow(function* (offset:number) {
-      if (offset) {
-        self.ledgerItemsOffset += offset
-      } else {
-        self.ledgerItemsOffset = 0
-      }
-      const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({ offset: self.ledgerItemsOffset, limit: 20 })
-      const { list = [], totalRecords = 0 } : any = leaderboardWinningLedger?.data || { }
-      if (offset) {
-        self.winningLedger = { list: [...self.winningLedger.list, ...list], totalRecords }
-      } else {
-        self.winningLedger = { list, totalRecords }
+      try {
+        if (offset) {
+          self.ledgerItemsOffset += offset
+        } else {
+          self.ledgerItemsOffset = 0
+        }
+        const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({ offset: self.ledgerItemsOffset, limit: 20 })
+        const { list = [], totalRecords = 0 } : any = leaderboardWinningLedger?.data || { }
+        if (offset) {
+          self.winningLedger = { list: [...self.winningLedger.list, ...list], totalRecords }
+        } else {
+          self.winningLedger = { list, totalRecords }
+        }
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
       }
     }),
   }))

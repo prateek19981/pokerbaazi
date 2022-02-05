@@ -21,6 +21,17 @@ const STAKE_TYPE = {
   HIGH: 'high',
 }
 
+const sortComparator = (item1, item2) => {
+  if (item1?.isActive !== item2?.isActive) {
+    return item1.isActive ? -1 : 1
+  } else if (item1.isActive) {
+    if (!item2.userData?.rank) return -1
+    if (!item1.userData?.rank) return 1
+    return item2.userData?.rank - item1.userData?.rank
+  }
+  return 0
+}
+
 export const LeaderboardListFilterModel = types
   .model('CashGamesGroupFilter')
   .volatile(() => ({
@@ -71,7 +82,7 @@ export const LeaderboardListFilterModel = types
         if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
         return isAllowed
-      })
+      }).sort(sortComparator)
     }
   }))
   .actions(self => ({
@@ -86,5 +97,4 @@ export const LeaderboardListFilterModel = types
 
       self.filterData = updatedFilterData
     }
-
   }))

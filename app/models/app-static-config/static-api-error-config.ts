@@ -316,6 +316,7 @@ export const apiErrorMessages = {
     'getWalletTransactionFailed': 'Unable to fetch data. Please try again or contact support',
     'revertWalletTransactionFailed': 'There is no pending withdrawal with this reference no',
     'getLeaderboardFailed': 'Unable to fetch leaderboards',
+    'getLeaderboardWinnings': 'Unable to fetch leaderboard winnings',
     'getReferralCodeFailed': 'Unable to fetch data',
     'getReferralTransactionFailed': 'Unable to fetch data',
     'getReferralListFailed': 'Unable to fetch data',

@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -88,6 +88,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     setRefreshing(false)
   }).current
 
+  const onBackButtonPress = async () => {
+    // navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
+    // navigation.navigate('LobbyNavigator')
+    navigation.goBack()
+  }
+
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
@@ -162,14 +168,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               rightComponent={getRightComponent()}
               title={customProps.title}
               showTitleDropDown
-              onBackButtonPress={() => {
-                navigation.dispatch((state) => (
-                  CommonActions.reset({
-                    ...state,
-                    history: []
-                  })))
-                navigation.navigate('LobbyNavigator')
-              }}
+              onBackButtonPress={onBackButtonPress}
             />
             <FilterButtons filterDetails={filterDetails} />
           </>
