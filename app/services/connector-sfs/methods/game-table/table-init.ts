@@ -69,13 +69,28 @@ function getFormattedCards(this: RoomHandler, cards: any) {
   return result
 }
 
+function getRitCards(this:RoomHandler, cards) {
+  const ritCardsArr = Object.values(cards).flat()
+  let result = getFormattedCards.call(this, ritCardsArr)
+  if (Object.keys(cards).length === 1 && cards['RIVER']) {
+    // For turn
+    result = [null, null, null, null, ...result]
+  } else if (
+    (Object.keys(cards).length === 1 && cards['TURN']) ||
+    (Object.keys(cards).length === 2 && cards['TURN'] && cards['RIVER'])
+  ) {
+    // For turn and river
+    result = [null, null, null, ...result]
+  }
+  return result
+}
+
 function getOpenCardsInfo(this: RoomHandler, params: any) {
   const cards = []
 
   if (params.gameInitResponseData) {
-    const ritCardsArr = Object.values(params.gameInitResponseData.dealerCardsRit).flat()
     const nonRitCardsArr = Object.values(params.gameInitResponseData.dealerCards).flat()
-    const ritCards = getFormattedCards.call(this, ritCardsArr)
+    const ritCards = getRitCards.call(this, params.gameInitResponseData.dealerCardsRit)
     const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
 
     if (nonRitCards) {

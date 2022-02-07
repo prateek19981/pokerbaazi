@@ -19,7 +19,7 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
 async function processPotInfo(this:RoomHandler, params) {
   const totalPot: any = { }
   const collectChips: any = { }
-  const ritMessage: any = { }
+  // const ritMessage: any = { }
   const gamePots = getSplitPotsInfo.call(this, params)
   const advanceAction: any = {}
 
@@ -30,8 +30,8 @@ async function processPotInfo(this:RoomHandler, params) {
 
   totalPot.timestamp = params.timestamp
 
-  ritMessage.runItTwice = this.parseBool(this.roomProperties.isRit)
-  ritMessage.timestamp = params.timestamp
+  // ritMessage.runItTwice = this.parseBool(this.roomProperties.isRit)
+  // ritMessage.timestamp = params.timestamp
 
   collectChips.timestamp = params.timestamp
 
@@ -48,10 +48,10 @@ async function processPotInfo(this:RoomHandler, params) {
     this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
 
-  //show RIT message
-  if (ritMessage.runItTwice) {
-    this.fireAnimationEvent('table-rit-show', ritMessage)
-  }
+  // show RIT message
+  // if (ritMessage.runItTwice) {
+  //   this.fireAnimationEvent('table-rit-show', ritMessage)
+  // }
 }
 
 export default {

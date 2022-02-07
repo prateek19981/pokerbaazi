@@ -37,6 +37,7 @@ async function processResetData(this:RoomHandler, params) {
     this.setUserList(remainingUsers)
     this.setFoldedUsers([])
   }
+  this.setGameStarted(false)
   this.setPlayersChanged(false)
   // Animation events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
