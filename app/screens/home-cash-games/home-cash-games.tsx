@@ -18,6 +18,7 @@ import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { v4 as uuid } from 'uuid';
 
 import { GameList, FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
@@ -127,7 +128,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               serverAddress: openSelectedTable.serverAddress,
               newGameEngine: true,
               gameId: openSelectedTable.gameId,
-              id: openSelectedTable.id.replaceAll(' ', '-'),
+              id: openSelectedTable.id.replaceAll(' ', '-') + uuid(),
               lobbyId: openSelectedTable.lobbyId,
             },
           ],

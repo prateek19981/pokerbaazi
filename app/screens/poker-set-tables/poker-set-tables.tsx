@@ -5,6 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { RootNavigation } from '@utils'
 import { translate } from '@translate'
+import { v4 as uuid } from 'uuid';
 
 import { MAX_OPEN_TABLES } from '@constants'
 
@@ -67,12 +68,12 @@ export const PokerSetTables = observer(
                   serverAddress: data.serverAddress,
                   newGameEngine: true,
                   gameId: 1,
-                  id: data.tableName.replaceAll(' ', '-'),
+                  id: data.tableName.replaceAll(' ', '-') + uuid(),
                   lobbyId: 11,
                 },
               ],
               disableAnimation: true,
-            },
+            }
           })
         }
         setOpeningTable(false)
