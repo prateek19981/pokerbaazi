@@ -51,6 +51,7 @@ import joinSimilar from './methods/game-table/lobby-join-similar-table'
 import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
 import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
 import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
+import tableDealerChat from './methods/game-table/table-dealer-chat'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -161,6 +162,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected foldedUsers: Array<UserList> = []
   protected tableResetEvent = false
   protected findingOpponentTimeout = null
+  protected gameStarted = false
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -232,6 +234,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
       [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
+      [CONSTANTS.DEALER_CHAT]: tableDealerChat
     }
   }
 
@@ -293,12 +296,18 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
+  setGameStarted(start:boolean) {
+    if (this.gameStarted !== start) {
+      this.gameStarted = start
+    }
+  }
+
   setFindingOpponentTimeout(timeout: any) {
     this.findingOpponentTimeout = timeout
   }
 
   clearFindingOpponentTimeout() {
-    if(this.findingOpponentTimeout){
+    if (this.findingOpponentTimeout) {
       clearTimeout(this.findingOpponentTimeout)
       this.setFindingOpponentTimeout(null)
     }
@@ -590,7 +599,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
-      console.log(evtParams.cmd, this.sfs.mySelf._name)
+      // console.log(evtParams.cmd, this.sfs.mySelf._name, JSON.parse(evtParams.params.getUtfString('data')) || {})
     }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
@@ -750,9 +759,7 @@ export class SfsConnector extends SfSBaseConnector {
       }
     })
 
-    if (openTableList.length > 0) {
-      this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
-    }
+    this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
 
     // Once auto open table is called, reinitializing `autoOpenTableData`
     // to prevent opening of table again and initializing issue

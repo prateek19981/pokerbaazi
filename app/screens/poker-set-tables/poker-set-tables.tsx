@@ -90,21 +90,31 @@ export const PokerSetTables = observer(
 
     useEffect(() => {
       (async () => {
-        if (Object.keys(store.zoomLobbyConnector).length > 0 && store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
-          Object.keys(store.zoomLobbyConnector).forEach((address) => {
-            if (store.isZoomLobbyConnected[address] || store.isZoomLobbyConnected[address] === undefined) {
-              if (store.zoomLobbyConnector[address].listeners('zoomLobbyConnector').length === 0) {
-                store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
+        if (store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+          if (Object.keys(store.zoomLobbyConnector).length > 0) {
+            Object.keys(store.zoomLobbyConnector).forEach((address) => {
+              if (store.isZoomLobbyConnected[address] || store.isZoomLobbyConnected[address] === undefined) {
+                if (store.zoomLobbyConnector[address].listeners('zoomLobbyConnector').length === 0) {
+                  store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
+                }
+              } else {
+                store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
               }
-            } else {
-              store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
-            }
-          })
+            })
+          }
           store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
           store.sfsLobbyConnector.autoOpenTables()
+        } else {
+          store.sfsLobbyConnector && store.sfsLobbyConnector.removeListener('connector', handleTourneyStarting)
+          if (Object.keys(store.zoomLobbyConnector).length > 0) {
+            Object.keys(store.zoomLobbyConnector).forEach((address) => {
+              store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
+            })
+          }
         }
+
       })()
-    }, [store.isSfsLobbyConnected, store.zoomLobbyCount])
+    }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected, store.zoomLobbyCount])
 
     useEffect(() => {
       (async () => {
