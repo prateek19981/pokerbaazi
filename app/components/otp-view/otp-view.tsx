@@ -3,11 +3,14 @@ import { InteractionManager, Keyboard, Text, TextInput, View } from 'react-nativ
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
-import { styles } from './otp-view.styles'
+import { makeStyles } from './otp-view.styles'
 
 const Otp: FunctionComponent<OtpViewProps> = observer(props => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const store = useStores()

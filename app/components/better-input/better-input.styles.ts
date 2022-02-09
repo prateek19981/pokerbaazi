@@ -1,9 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
 const inputHeight = 25
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     margin: 10,
     marginTop: 15,
@@ -24,7 +23,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     height: inputHeight,
     paddingHorizontal: 0,
-    color: colors.palette.grey36,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
   } as TextStyle,
 
   InputContainer: {
@@ -35,7 +34,7 @@ export const styles = StyleSheet.create({
   PhoneCode: {
     fontSize: 14,
     paddingHorizontal: 0,
-    color: colors.palette.grey36,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
   } as TextStyle,
 
   PlaceholderContainer: {
@@ -45,12 +44,12 @@ export const styles = StyleSheet.create({
   InActiveTitleStyle: {
     position: 'absolute',
     left: 0,
-    color: colors.palette.grey36,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey36,
     fontSize: 14,
   } as TextStyle,
 
   ActiveTitleStyle: {
-    color: colors.palette.blue4A,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue4A,
     position: 'absolute',
     left: 0,
     fontSize: 14,

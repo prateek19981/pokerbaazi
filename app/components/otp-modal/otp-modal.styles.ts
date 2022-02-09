@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts, palette } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SwipeContentStyle: {
     paddingTop: 40,
   },
@@ -10,7 +10,9 @@ export const styles = StyleSheet.create({
     flex: 0.9
   } as ViewStyle,
 
-  Container: {} as ViewStyle,
+  Container: {
+
+  } as ViewStyle,
 
   ContainerLock: {
     alignItems: 'center',
@@ -32,7 +34,7 @@ export const styles = StyleSheet.create({
   AlertInfoContainer: {
     paddingTop: 50,
     marginTop: 33,
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
     marginHorizontal: 16,
     borderRadius: 16
   } as ViewStyle,
@@ -46,13 +48,13 @@ export const styles = StyleSheet.create({
   OTPText: {
     fontFamily: fonts.medium,
     fontSize: 18,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     alignSelf: 'center',
   },
   EmailMobileText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     alignSelf: 'center',
     marginTop: 3,
     textAlign: 'center',
@@ -92,7 +94,7 @@ export const styles = StyleSheet.create({
   ResendOtpText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.blueD4 : colors.palette.blue04,
   } as TextStyle,
 
   ContainerSubmitButton: {

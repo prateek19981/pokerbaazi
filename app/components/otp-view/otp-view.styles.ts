@@ -1,13 +1,13 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // OTP Component Styling
   NumberView: {
     flexDirection: 'column',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginTop: 20
+    marginTop: 20,
   } as ViewStyle,
 
   HiddenTextInputContainer: {
@@ -46,8 +46,8 @@ export const styles = StyleSheet.create({
   OutputView: {
     height: 32,
     width: 36,
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.greyBF,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
     borderBottomWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
@@ -55,14 +55,14 @@ export const styles = StyleSheet.create({
   BoxView: {
     height: 32,
     width: 36,
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.greyBF,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    borderColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
     borderWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
 
   OutputText: {
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontSize: 20,
     textAlign: 'center',
   } as TextStyle,

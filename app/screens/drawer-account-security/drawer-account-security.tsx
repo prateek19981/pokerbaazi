@@ -3,9 +3,9 @@ import { observer } from 'mobx-react-lite'
 import { Switch, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { CardView, LoadProgress, OtpModal, ScreenHeader, CustomImage } from '@components'
-import { styles } from './drawer-account-security.styles'
+import { makeStyles } from './drawer-account-security.styles'
 import TwoFAIcon from './assets/two-fa.svg'
 
 import { images } from '@utils'
@@ -26,6 +26,9 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { personalInformation } = store.UserStore
   const { isOTPDialogOpen } = store.OtpStore

@@ -57,8 +57,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderBlind: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.greyA7,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    borderBottomColor: isDark ? colors.headerColor : colors.palette.greyA7,
   } as ViewStyle,
   TitleText: {
     fontSize: 16,
@@ -73,7 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Row: {
     flexDirection: 'row',
-    borderBottomColor: colors.palette.greyE6,
+    borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyE6,
     borderBottomWidth: 1,
   } as ViewStyle,
 
@@ -85,10 +85,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Minion: {
-    fontSize: 10, color: colors.palette.grey71, fontFamily: fonts.regular,
+    fontSize: 10,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey71,
+    fontFamily: fonts.regular,
   },
 
-  Paragraph: { fontSize: 14, fontFamily: fonts.regular },
+  Paragraph: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00
+  },
 
   Empty: {
     alignItems: 'center',

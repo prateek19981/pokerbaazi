@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AccountSecurityView: {
     marginHorizontal: 20,
     marginTop: 20,
@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
@@ -28,6 +28,7 @@ export const styles = StyleSheet.create({
     marginTop: 7,
     marginHorizontal: 20,
     paddingHorizontal: 17,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   GenderButtonContainer: {
@@ -130,7 +131,7 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -144,7 +145,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'right',
     lineHeight: 17,
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67,
   } as TextStyle,
 
   GreyText: {
@@ -167,7 +168,7 @@ export const styles = StyleSheet.create({
     marginTop: 14,
     marginLeft: 20,
     fontSize: 14,
-    color: colors.palette.black131,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black131,
     fontFamily: fonts.regular,
     marginBottom: 7,
   } as TextStyle,
@@ -183,7 +184,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     marginLeft: 5,
     marginRight: 2,
-    color: colors.palette.blackA64,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blackA64,
   } as TextStyle,
 
   AvatarImage: {
@@ -196,7 +197,7 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black161,
+    color: isDark ? colors.palette.whiteA0 : colors.palette.black161,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -213,7 +214,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     paddingRight: 5,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     flex: 1,
   } as TextStyle,
 
@@ -222,7 +223,7 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     paddingRight: 5,
     textAlign: 'left',
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     flex: 1,
   } as TextStyle,
 
@@ -248,7 +249,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CompleteNow: {
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 12,
     fontFamily: fonts.medium,
     textAlign: 'center',

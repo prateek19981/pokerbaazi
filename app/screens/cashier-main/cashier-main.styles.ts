@@ -164,13 +164,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CancelKYCButton: {
-    backgroundColor: colors.palette.white,
-    borderWidth: 2,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    borderWidth: isDark ? 0 : 2,
     borderColor: colors.palette.blue67
   } as ViewStyle,
 
   CancelKYCText: {
-    color: colors.palette.blue67
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67
   } as TextStyle,
 
   Absolute: {

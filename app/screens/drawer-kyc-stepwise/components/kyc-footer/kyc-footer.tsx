@@ -1,13 +1,17 @@
 import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './kyc-footer.styles'
+import { makeStyles } from './kyc-footer.styles'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 interface KycFooterProps {}
 
 export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
 

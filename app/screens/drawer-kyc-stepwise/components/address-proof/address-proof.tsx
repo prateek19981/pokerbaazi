@@ -35,7 +35,8 @@ import { ImagePicker } from '../image-picker/image-picker'
 
 import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
 
-import { styles } from './address-proof.styles'
+import { makeStyles } from './address-proof.styles'
+import { useTheme } from '@theme'
 
 interface AddressProofProps {
   isSelectedKycType?: boolean
@@ -47,6 +48,9 @@ const DEFAULT_STATE_OPTION = { label: 'Select state', value: '' }
 const screenId = 'KycAddressProof'
 
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { isSelectedKycType = false, releaseDocument = '' } = props || {}
   const navigation = useNavigation()
   const store = useStores()

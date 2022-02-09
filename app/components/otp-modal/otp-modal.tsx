@@ -3,7 +3,7 @@ import { Text, TouchableOpacity, View } from 'react-native'
 
 import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
@@ -12,10 +12,13 @@ import { Button } from '../rn-elements/rn-elements'
 import Lock from './assets/lock.svg'
 
 import { ModalOtpProps } from './otp-modal.props'
-import { styles } from './otp-modal.styles'
+import { makeStyles } from './otp-modal.styles'
 import { OtpView } from '../otp-view/otp-view'
 
 export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
 

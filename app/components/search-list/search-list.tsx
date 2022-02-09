@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react'
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import debounce from 'lodash/debounce'
-import { styles } from './search-list.style'
+import { makeStyles } from './search-list.style'
 import { Button } from '../rn-elements'
 
 const ITEM_HEIGHT = 56
@@ -19,6 +19,9 @@ interface SearchListProps {
 }
 
 export const SearchList: React.FunctionComponent<SearchListProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { list, onProceed, searchPlaceholder } = props
   const [searchText, setSearchText] = useState('')
   const [searchedList, setSearchedList] = useState(list || [])
@@ -28,13 +31,13 @@ export const SearchList: React.FunctionComponent<SearchListProps> = (props) => {
     const { label } = item
     return (
       <TouchableOpacity style={styles.LabelContainer} onPress={() => { setSelectedItem(item) }}>
-        <Text>{label}</Text>
+        <Text style={styles.LabelContainerText}>{label}</Text>
         {label === selectedItem?.label && (
           <Icon name={'tick-icon'} size={25} color={colors.palette.green00} />
         )}
       </TouchableOpacity>
     )
-  }, [selectedItem])
+  }, [selectedItem, isDark])
 
   const getItemLayout = useCallback((data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }

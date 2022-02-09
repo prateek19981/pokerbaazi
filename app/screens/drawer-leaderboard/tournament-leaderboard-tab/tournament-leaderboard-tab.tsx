@@ -9,7 +9,8 @@ import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
-import { styles } from './tournament-leaderboard-tab.styles'
+import { makeStyles } from './tournament-leaderboard-tab.styles'
+import { useTheme } from '@theme'
 
 enum screenId {
   Cash = 'cashLeaderboard',
@@ -25,6 +26,9 @@ export interface TournamentLeaderboardProps {
 
 export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderboardProps> = observer(props => {
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const screenName = props.route.name
 

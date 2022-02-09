@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   CardContainer: {
@@ -14,7 +15,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingHorizontal: 16,
     borderRadius: 8,
     marginHorizontal: 16,
@@ -23,6 +24,7 @@ export const styles = StyleSheet.create({
 
   PasswordCard: {
     marginBottom: 14,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   ContentsPassword: {
@@ -31,7 +33,7 @@ export const styles = StyleSheet.create({
 
   TextPassword: {
     marginLeft: 11,
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
     fontSize: 14,
     fontFamily: fonts.regular,
     alignSelf: 'center',

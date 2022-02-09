@@ -7,7 +7,7 @@ import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, B
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { translate } from '@translate'
 
@@ -21,7 +21,7 @@ import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
-import { styles } from './drawer-my-info.styles'
+import { makeStyles } from './drawer-my-info.styles'
 
 const GENDERS = [
   {
@@ -82,13 +82,16 @@ const Field = memo((props: FieldProps) => {
     }
     // setErrorMsgForMobile('')
   }).current
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   return (
     <View style={[styles.PersonalInfoContainers, lowSpace && styles.AddressSpace]}>
       <View style={styles.FieldLabelContainer}>
         <Text style={styles.Label}>{label}</Text>
         {showEditOption && (<TouchableOpacity style={styles.EditButtonContainer} onPress={onEdit}>
             <Text style={styles.LabelEditText}>Edit</Text>
-            <EditIcon />
+            <EditIcon fill={'#FFFFFF'}/>
           </TouchableOpacity>
         )}
       </View>
@@ -138,6 +141,9 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
   const [otp, setOTP] = useState('')
   const [emailOtp, setEmailOTP] = useState('')
   const [message, setMessage] = useState('')
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
     if (resetTimer) setTimerValue(25)
@@ -244,6 +250,8 @@ export interface DrawerMyInfoProps {
 }
 
 export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
 

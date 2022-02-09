@@ -8,16 +8,20 @@ import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './cash-leaderboard-tab.styles'
+import { makeStyles } from './cash-leaderboard-tab.styles'
 import {
   LeaderboardDailyWinnings
 } from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
+import { useTheme } from '@theme'
 
 interface CashLeaderboardProps {}
 
 export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const [isLoading, setIsLoading] = useState(true)
 
@@ -86,7 +90,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
         ) : (
           <>
             <View style={styles.DailyWinningWidgetContainer}>
-            <LeaderboardDailyWinnings type={'leaderboard'}/>
+              <LeaderboardDailyWinnings type={'leaderboard'}/>
             </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
           </>

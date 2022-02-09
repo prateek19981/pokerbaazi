@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'reac
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
@@ -11,7 +11,7 @@ import { PASSWORD_REGEX } from '@constants'
 import { PasswordProgress } from './components/password-progress'
 import { useUpdatePassword } from './drawer-change-password-hook'
 
-import { styles } from './drawer-change-password.styles'
+import { makeStyles } from './drawer-change-password.styles'
 
 const CODE_LENGTH = { min: 1, max: 16 }
 const REQUIRED_MESSAGE = 'Field is required'
@@ -86,6 +86,8 @@ export interface DrawerChangePasswordProps {}
 
 export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordProps> = observer(() => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { isLoading, submitDetails } = useUpdatePassword()
   const { userNickname } = store.AuthStore
   const { personalInformation } = store.UserStore
@@ -228,6 +230,14 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
     setPasswordStrength(value)
   }
 
+  const getButtonColor = (isValid) => {
+    if (isValid) {
+      return isDark ? colors.palette.grey21 : colors.palette.greyBF
+    } else {
+      return colors.palette.blue04
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Change Password'} />
@@ -296,7 +306,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
                 type='solid'
                 raised={true}
                 disabled={isLoading}
-                buttonStyle={[styles.ChangeButton, { backgroundColor: isFormValid() ? colors.palette.greyBF : colors.palette.blue04 }]}
+                buttonStyle={[styles.ChangeButton, { backgroundColor: getButtonColor(isFormValid()) }]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 loading={isLoading}

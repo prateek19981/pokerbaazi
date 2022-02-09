@@ -3,9 +3,9 @@ import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } fr
 import { Input } from '../rn-elements/rn-elements'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { BetterInputProps } from './better-input.props'
-import { styles } from './better-input.styles'
+import { makeStyles } from './better-input.styles'
 
 export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props, ref) => {
   const {
@@ -33,6 +33,10 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     autoCapitalize,
     ...rest
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const isValue = !!trim(value)
   const amountRef = useRef(null)
   const [isFocused, setFocused] = useState(!!autoFocus)

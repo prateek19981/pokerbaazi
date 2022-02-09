@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { View, Text, TouchableOpacity, FlatList } from 'react-native'
 import { SwipeModal } from '../../../swipe-modal/swipe-modal'
-import { styles } from './dialog.style'
+import { makeStyles } from './dialog.style'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 import { useEffect, useState } from 'react'
-import { fonts } from '@theme'
+import { fonts, useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
@@ -23,7 +23,7 @@ interface DialogProps {
   status: string
   note?: string
   buttons?: any
-  remove: Function,
+  remove: FunctionType,
   style?: any
 }
 
@@ -39,6 +39,10 @@ const getInfoIcon = (status) => {
 }
 
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { header, message, status, note, remove, style } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
