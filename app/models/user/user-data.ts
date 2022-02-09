@@ -84,6 +84,7 @@ export const userInitialData = {
   totalCoins: '',
   supportedDocuments: [],
   dailyLbWinnings: 0,
+  lifetimeLbWinnings: 0,
   isLoadingProfileDetails: true,
   isLoadingKYCDetails: false,
   isUpdatingProfileDetails: false,
@@ -171,6 +172,7 @@ export const UserStoreData = {
   },
   supportedDocuments: [],
   dailyLbWinnings: 0,
+  lifetimeLbWinnings: 0,
   kycRemainingSteps: {
     kycRemainingStep: 0,
     status: '',

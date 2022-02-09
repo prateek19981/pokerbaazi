@@ -49,8 +49,7 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     color: colors.palette.grey70,
     marginLeft: 8,
-    marginTop: 4,
-    width: 283
+    marginTop: 4
   } as TextStyle,
 
   ValueText: {
@@ -210,4 +209,21 @@ export const styles = StyleSheet.create({
     width: 16,
     marginRight: 4
   } as ImageStyle,
+
+  CountDown: {
+    color: colors.error,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
+  StopWatchContainer: {
+    flexDirection: 'row',
+    marginHorizontal: 8
+  } as ViewStyle,
+
+  DescriptionContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle
 })

@@ -224,3 +224,18 @@ export const parseBool = (value): boolean => {
   }
   return value
 }
+
+export const countdown = (date, time): string => {
+  const endTime = date + "T" + time + "Z"
+  const d = new Date().toISOString()
+  const currentTime = d
+  const total = Date.parse(endTime) - Date.parse(currentTime)
+  const seconds = Math.floor((total / 1000) % 60)
+  const minutes = Math.floor((total / 1000 / 60) % 60)
+  if (minutes === 0) return seconds + "s"
+  const hours = Math.floor((total / (1000 * 60 * 60)) % 24)
+  if (hours === 0) return minutes + "m"
+  const days = Math.floor(total / (1000 * 60 * 60 * 24))
+  if (days === 0) return hours + "h"
+  return days + "d"
+}

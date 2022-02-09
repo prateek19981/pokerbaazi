@@ -108,7 +108,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
 
   const { type = 'home' } = props
 
-  const { dailyLbWinnings } = store.UserStore
+  const { dailyLbWinnings, lifetimeLbWinnings } = store.UserStore
 
   const config = buttonsConfig[type][dailyLbWinnings ? 'winButtons' : 'notWinButtons']
 
@@ -145,7 +145,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
           style={styles.ImageBgStyle}
           imageStyle={styles.ImageBgImageStyle}
         >
-          {dailyLbWinnings ? <WinningView /> : <NoWinningView />}
+          {lifetimeLbWinnings ? <WinningView /> : <NoWinningView />}
         </ImageBackground>
       <BannerFooter config={config}/>
     </CardView>
