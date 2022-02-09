@@ -1,16 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef } from 'react'
-import { Animated, Easing, InteractionManager, Text, TouchableOpacity } from 'react-native'
+import { Animated, Easing, InteractionManager, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AppHaptics, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './active-table-badge.style'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 interface ActiveTableBadgeProps {}
 
@@ -79,7 +80,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   return useMemo(() => {
     return isVisible ? (
-      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
         <Text style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</Text>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
         <Animated.View style={[

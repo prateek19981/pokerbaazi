@@ -1,13 +1,12 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Text, TextInput, View } from 'react-native'
 
-import { CustomImageBackground, SwipeModal } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
 import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
-import { config } from '@config'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
 
@@ -23,8 +22,8 @@ export const PokerModalWinner = memo(
     const ticketDetailsContainerRef = useRef<View>(null)
     const footerRef = useRef<View>(null)
 
-    const shareButtonRef = useRef<TouchableOpacity>(null)
-    const downloadRef = useRef<TouchableOpacity>(null)
+    const shareButtonRef = useRef<any>(null)
+    const downloadRef = useRef<any>(null)
 
     const winningAmountRef = useRef<TextInput>(null)
     const bountyAmountRef = useRef<TextInput>(null)
@@ -221,16 +220,16 @@ export const PokerModalWinner = memo(
 
         {/* Footer */}
         <View style={styles.FooterContainer} ref={footerRef}>
-          <TouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <CustomTouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} >
             <Text style={styles.ShareButtonText}>SHARE</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.IconsContainer}>
-            <TouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+            <CustomTouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer}>
               <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />
-            </TouchableOpacity>
-            <TouchableOpacity onPress={hide} style={styles.IconContainer} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity onPress={hide} style={styles.IconContainer}>
               <Icon name={'header-cross'} size={IconWidth} color={colors.palette.green4E} />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
 

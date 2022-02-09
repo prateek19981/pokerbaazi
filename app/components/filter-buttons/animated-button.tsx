@@ -1,11 +1,11 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text, TouchableOpacity } from 'react-native'
+import { Animated, Text } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import LobbyFilterIcon from '../../../screens/home-cash-games/components/filter-buttons/assets/lobby-filter-icon.svg'
 import { styles } from './filter-button.styles'
+import { CustomTouchableOpacity } from '@components'
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -46,10 +46,9 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   }
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       key={'button-' + index}
       style={styles.ButtonContainer}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
       onPress={() => !!onPress && onPress(index)}
     >
       <Animated.View style={styles.ButtonBackground}>
@@ -60,12 +59,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                 style={{
                   opacity: animatedValue,
                   transform: [
-                    {
-                      scale: animatedValue.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, 1],
-                      }),
-                    },
+                    { scale: animatedValue },
                   ],
                 }}
               >
@@ -73,17 +67,9 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
               </Animated.View>
               <Animated.View
                 style={{
-                  opacity: animatedValue.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [1, 0],
-                  }),
+                  opacity: Animated.subtract(1, animatedValue),
                   transform: [
-                    {
-                      scale: animatedValue.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 0],
-                      }),
-                    },
+                    { scale: Animated.subtract(1, animatedValue) },
                   ],
                 }}
               >
@@ -91,9 +77,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
               </Animated.View>
             </>
           )}
-          <Animated.Text
-            style={[styles.TableButtonTitle, { color: titleColor }]}
-          >
+          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
             {title}
           </Animated.Text>
           {iconPosition === 'right' && (
@@ -106,6 +90,6 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           )}
         </Animated.View>
       </Animated.View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

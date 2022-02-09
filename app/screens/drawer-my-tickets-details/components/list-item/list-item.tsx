@@ -1,11 +1,9 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity, View } from 'react-native'
-import moment from 'moment'
+import { Animated, Easing, Text, View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
 import { Icon } from '@theme'
-import { config } from '@config'
 
 import { ListItemComponentProps } from './list-item.props'
 import { styles } from './list-item.styles'
@@ -51,8 +49,8 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
       { opacity: animatedValue },
     ]}>
       <View style={styles.AnimatedDetailsBox}>
-        <Text style={styles.TicketText}>{moment(tournamentDate).format('MMM D, YYYY')}</Text>
-        <Text style={styles.TicketText}>{moment(tournamentDate).format('h:mm A')}</Text>
+        <Text style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.MMM_D_YYYY)}</Text>
+        <Text style={styles.TicketText}>{formatDate(tournamentDate, DATE_FORMAT.h_mm_A)}</Text>
         <Text style={styles.ContentText}>Start Date | Time</Text>
       </View>
       <View style={styles.AnimatedDetailsBox}>
@@ -71,10 +69,8 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
   ), [item, tournamentDate, buyIn, animatedValue])
 
   return (
-    <CardView
-      style={styles.CardView}
-    >
-      <TouchableOpacity onPress={toggleArrow} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container}>
+    <CardView style={styles.CardView}>
+      <CustomTouchableOpacity onPress={toggleArrow} style={styles.Container}>
         <View style={styles.ContentContainer}>
           <View style={styles.TopContent}>
             <Text style={styles.ContentValue} numberOfLines={1} ellipsizeMode='tail'>{item.source}</Text>
@@ -88,7 +84,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
           </View>
           <AnimatedArrow />
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
       <AnimatedBox/>
     </CardView>
   )

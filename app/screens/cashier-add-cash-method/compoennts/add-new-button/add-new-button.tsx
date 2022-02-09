@@ -1,7 +1,7 @@
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './add-new-button.styles'
 import AddCardIcon from '../../assets/add-card.svg'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import React from 'react'
 import { colors, Icon } from '@theme'
@@ -16,9 +16,9 @@ interface AddNewButtonProps {
 export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) => {
   const { onPress = () => {}, title = '', subTitle = '', iconList = [] } = props
   return (
-    <TouchableOpacity onPress={onPress} style={styles.AddNewCardContainer}>
+    <CustomTouchableOpacity onPress={onPress} style={styles.AddNewCardContainer}>
       <View style={styles.AddNewCardWrapper}>
-        <View style={styles.AddCradIconConatiner}>
+        <View style={styles.AddCardIconContainer}>
           <AddCardIcon height={12} width={12} />
         </View>
         <View style={styles.Flex}>
@@ -36,6 +36,6 @@ export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) 
         </View>
       </View>
       <Icon size={24} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

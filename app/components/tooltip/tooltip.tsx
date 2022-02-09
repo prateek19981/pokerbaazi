@@ -1,11 +1,14 @@
 import React, { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { FlexStyle, I18nManager, Modal, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
-import { TooltipProps } from './tooltip.props'
+import { FlexStyle, I18nManager, Modal, StyleSheet, View, ViewStyle } from 'react-native'
+
 import { Device } from '@utils'
-import { makeStyles } from './tooltip.style'
+
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
-import { useTheme } from '@theme'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view/custom-safe-area-view'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { TooltipProps } from './tooltip.props'
+import { makeStyles } from './tooltip.style'
 
 export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
   forwardRef((props: TooltipProps, ref) => {
@@ -77,9 +80,9 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     ) => {
       if (toggleOnPressDefault) {
         return (
-          <TouchableOpacity {...{ [toggleActionDefault]: toggleTooltip }} delayLongPress={250} activeOpacity={1}>
+          <CustomTouchableOpacity {...{ [toggleActionDefault]: toggleTooltip }} delayLongPress={250} activeOpacity={1}>
             {children}
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )
       }
       return children
@@ -127,12 +130,11 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       if (elementHeight > 0 || elementWidth > 0) {
         return (
           <View
-            style={{
-              position: 'absolute',
+            style={[styles.PointerContainer, {
               top: pastMiddleLine ? yOffset - 13 : yOffset + elementHeight - 2,
               [I18nManager.isRTL ? 'right' : 'left']:
                 xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5,
-            }}
+            }]}
           >
             <Triangle style={{ borderBottomColor: pointerColor || backgroundColor }} isDown={pastMiddleLine} />
           </View>
@@ -158,13 +160,13 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
 
     const renderTouchableHighlightedButton = () => {
       return (
-        <TouchableOpacity
+        <CustomTouchableOpacity
           testID="tooltipTouchableHighlightedButton"
           onPress={toggleTooltip}
           style={getTooltipHighlightedButtonStyle()}
         >
           {props.children}
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )
     }
 
@@ -205,25 +207,25 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     const renderStaticModalContent = () => {
       return (
         <Fragment>
-          <TouchableOpacity
-            style={[styles.container, { backgroundColor: withOverlay ? overlayColor : colors.palette.transparent }]}
+          <CustomTouchableOpacity
+            style={[styles.Container, { backgroundColor: withOverlay ? overlayColor : colors.palette.transparent }]}
             onPress={toggleTooltip}
             activeOpacity={1}
           />
-          <View style={styles.closeOnlyOnBackdropPressViewWrapper}>{renderContent(true)}</View>
+          <View style={styles.CloseOnlyOnBackdropPressViewWrapper}>{renderContent(true)}</View>
         </Fragment>
       )
     }
 
     const renderTogglingModalContent = () => {
       return (
-        <TouchableOpacity
-          style={[styles.container, { backgroundColor: withOverlay ? overlayColor : colors.palette.transparent }]}
+        <CustomTouchableOpacity
+          style={[styles.Container, { backgroundColor: withOverlay ? overlayColor : colors.palette.transparent }]}
           onPress={toggleTooltip}
           activeOpacity={1}
         >
           {renderContent(true)}
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )
     }
 

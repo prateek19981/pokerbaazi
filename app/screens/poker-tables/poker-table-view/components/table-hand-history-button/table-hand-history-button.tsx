@@ -1,12 +1,14 @@
 import React, { useCallback } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './table-hand-history-button.styles'
-import { colors, Icon } from '@theme'
-import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
+import { CustomTouchableOpacity } from '@components'
 import { TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
+
+import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
+
+import { styles } from './table-hand-history-button.styles'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
@@ -38,9 +40,9 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   }, [])
 
   return (
-    <TouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
+    <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
       <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
 })

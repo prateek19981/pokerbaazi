@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { SwipeModal } from '@components'
+import { CustomTouchableOpacity, SwipeModal } from '@components'
 
 import { styles } from '../../cashier-transactions.styles'
 import InviteIcon from '../../assets/invite.svg'
@@ -40,9 +40,9 @@ export const CashierRafModal: React.FunctionComponent<CashierRafModalProps> = (p
             <Text style={styles.ModalText2}>Earn up to 1 LAC{'\n'}withdrawable cash{'\n'}per friend!</Text>
           </View>
         </View>
-        <TouchableOpacity style={styles.InviteButton} onPress={() => navigation.navigate('Referral')}>
+        <CustomTouchableOpacity style={styles.InviteButton} onPress={() => navigation.navigate('Referral')}>
           <Text style={styles.InviteText}>INVITE NOW</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     </SwipeModal>
   )

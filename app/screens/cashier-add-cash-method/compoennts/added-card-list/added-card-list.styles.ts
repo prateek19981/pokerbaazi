@@ -1,4 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
@@ -62,7 +63,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between'
   } as ViewStyle,
 
-  CardNumberCntainer: {
+  CardNumberContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,

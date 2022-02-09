@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { config } from '@config'
 import { FlowType, MfaType } from '@utils'
@@ -123,10 +123,10 @@ export const Otp = (props) => {
         />
       </View>
       {flag && (
-        <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
+        <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
           <View style={styles.ContextText}/>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
       <View style={[styles.EnterTextView, labelStyle]}>
         <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
@@ -210,15 +210,15 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
                   </View>
                 </>
               ) : (
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                <CustomTouchableOpacity onPress={onResendOtpPress}>
                   <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )}
             </View>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.BottomContainerView} onPress={goToContactUs}>
+            <CustomTouchableOpacity style={styles.BottomContainerView} onPress={goToContactUs}>
               <Text style={styles.NeedHelpText}>Need Help?</Text>
               <Text style={styles.ContactUsText}>Contact us</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </ScrollView>
         )
         }

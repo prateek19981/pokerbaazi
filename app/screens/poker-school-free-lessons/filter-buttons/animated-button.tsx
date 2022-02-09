@@ -1,10 +1,11 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text, TouchableOpacity } from 'react-native'
+import { Animated, Text } from 'react-native'
 
+import { CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
+
 import { styles } from './filter-buttons.styles'
 
 export interface AnimatedButtonProps {
@@ -55,12 +56,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   }
 
   return (
-    <TouchableOpacity
-      key={'button-' + index}
-      style={styles.ButtonContainer}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-      onPress={() => !!onPress && onPress(index)}
-    >
+    <CustomTouchableOpacity key={'button-' + index} style={styles.ButtonContainer} onPress={() => onPress?.(index)}>
       <Animated.View style={styles.ButtonBackground}>
         <Animated.View
           style={[styles.ButtonBorder, { borderColor }]}
@@ -137,6 +133,6 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           )}
         </Animated.View>
       </Animated.View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

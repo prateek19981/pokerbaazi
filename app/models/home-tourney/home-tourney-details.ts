@@ -170,7 +170,7 @@ export const HomeTourneyDetailsModel = types
         return null
       }),
 
-      joinMyTable: flow(function*(tourneyId: string, gameType: number, userName: string) {
+      joinMyTable: flow(function*(tourneyId: string, gameType: number|string, userName: string) {
         const tableInfo = yield self.env.tourneyConnector.reJoinTable(tourneyId, gameType, userName)
         if (tableInfo.success) {
           const { id, roomId, serverId, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}

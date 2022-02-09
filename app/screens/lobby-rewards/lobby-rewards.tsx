@@ -1,13 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, ScrollView, RefreshControl } from 'react-native'
+import { Text, View, ScrollView, RefreshControl, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader } from '@components'
+import { CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import {
-  AllTiers, Faqs,
+  AllTiers,
+  Faqs,
   History,
   HowItWorksModal,
   LobbyRewardsHeader,
@@ -29,7 +29,7 @@ interface LobbyRewardsProps {
       tab?: string
     }
   }
-  containerStyle: {}
+  containerStyle: ViewStyle
 }
 
 const screenId = 'LobbyRewards'
@@ -162,16 +162,10 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
     conditions: { name: 'Terms & Conditions', component: <TermsConditions /> },
     faq: { name: 'FAQ\'s', component: <Faqs /> }
   }
-
-  const renderTabsComp = ({ item, index }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }} key={`rewards-tabs-${index}`}>
-    {tabs[item].component}
-  </View>
-
-  function renderTabComponents() {
-    return Object.keys(tabs).map((item, index) =>
-    { return renderTabsComp({ item, index }) }
-    )
-  }
+  //
+  // const renderTabsComp = ({ item, index }) => <View style={{ display: item === activeTab ? 'flex' : 'none' }} key={`rewards-tabs-${index}`}>
+  //   {tabs[item].component}
+  // </View>
 
   const handleActivatePowerUp = async() => {
     await setModalSubmitButtonLoader(true)
@@ -185,9 +179,9 @@ export const LobbyRewards: React.FunctionComponent<LobbyRewardsProps> = observer
         title={'My Rewards'}
         avatarImage={authDetails.isLoggedIn && authDetails.avatarImage}
         rightComponent={
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => howItWorksModalHandler(true)}>
+          <CustomTouchableOpacity onPress={() => howItWorksModalHandler(true)}>
             <Text style={styles.RightComponentText}>How it works?</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       {/* /> */}

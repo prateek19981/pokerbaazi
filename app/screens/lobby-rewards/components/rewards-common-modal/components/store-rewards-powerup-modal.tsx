@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
-import { Button, CustomImage, SwipeModal } from '@components'
+import { Button, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { images } from '@utils'
 
 import { styles } from './store-reward-modal-ui/store-reward-modal-ui.styles'
@@ -34,9 +34,9 @@ export const StoreRewardPowerUpModalUI: React.FunctionComponent<StoreRewardModal
     return (
       <View style={styles.Container}>
         <View style={styles.CrossIconContainer}>
-          <TouchableOpacity activeOpacity={0.6} onPress={closeModal}>
+          <CustomTouchableOpacity onPress={closeModal}>
             <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
         <View style={styles.InfoContainer}>
           <View style={styles.InfoHeader}>

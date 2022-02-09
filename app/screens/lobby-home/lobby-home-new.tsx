@@ -1,51 +1,22 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  BackHandler,
-  TouchableOpacity,
-  View,
-  NativeModules,
-  ScrollView,
-  Text,
-  FlatList,
-  Animated, RefreshControl,
-} from 'react-native'
+import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
-import SectionRedirection from './assets/section-redirection.svg'
-import {
-  AudioPlayerComponent,
-  CustomImage,
-  HeaderAddCashButton,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-  CustomImageBackground,
-  CustomScrollBar,
-} from '@components'
-import {
-  AppHaptics,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  images,
-  initBranch,
-  Storage,
-  TRACK_EVENTS,
-  trackCustomEvent,
-  trackScreenView,
-} from '@utils'
+import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
-import { config } from '@config'
-import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
+
+import SectionRedirection from './assets/section-redirection.svg'
+import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
+
+import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 
 const recentlyPlayedCache = {}
 
@@ -187,13 +158,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButton} amountTextStyle={styles.AmountText} />
-      <TouchableOpacity onPress={() => navigateToNotifications()}>
+      <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon='header-notification' color={isDark ? colors.palette.white : colors.palette.black} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
         <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
           <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
         </CustomSvg.Svg>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 
@@ -234,7 +205,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginRightFinal = screenMargin
     }
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         activeOpacity={1}
         onPress={() => navigateTo(item, section.key)}
         onPressIn={onPressIn}
@@ -254,7 +225,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           />
         </Animated.View>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [])
 
@@ -453,10 +424,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             }
           </View>
           {section.sectionRedirection?.redirectionAvailable &&
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
-            >
+            <CustomTouchableOpacity onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}>
               <View
                 style={[
                   styles.SectionHeaderRedirectionContainer,
@@ -478,9 +446,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                     {section.sectionRedirection?.redirectionText}
                   </Text>
                 }
-                <SectionRedirection fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'} width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
+                <SectionRedirection
+                  fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
+                  width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
               </View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           }
         </View>
       </>
@@ -552,11 +522,9 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           rightComponent={getRightComponent()}
           centerComponent={getCenterComponent()}
           avatarImage={avatarImage}
-          containerStyle={
-            styles.HeaderContainer
-          }
+          containerStyle={styles.HeaderContainer}
           showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={ { width: specialThemeAnthemConfig?.enabled ? 100 : 200 } }
+          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
           barStyle={'light-content'}
         />
         {renderHomeScreen()}

@@ -1,15 +1,16 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-import { makeStyles } from './offer-list-item-new.styles'
-import moment from 'moment'
-import { CardView, CustomImage } from '@components'
+import { Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { config } from '@config'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { useStores } from '@models'
+
 import Ticket from '../../../cashier-add-cash/assets/ticket.svg'
 import Coin from '../../../cashier-add-cash/assets/coin.svg'
-import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+
+import { makeStyles } from './offer-list-item-new.styles'
 
 interface OfferListItemNewProps {
   code: string
@@ -63,7 +64,7 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
         <View style={styles.PromoCodeWrapper}>
           <Text style={styles.CodeText}>{code}</Text>
         </View>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={[styles.ApplyButton, appliedDepositCode === code && styles.AppliedButton]} onPress={() => {
+        <CustomTouchableOpacity style={[styles.ApplyButton, appliedDepositCode === code && styles.AppliedButton]} onPress={() => {
           appliedDepositCode === code
             ? removeCoupon()
             : applyForCoupon({ code, minDeposit })
@@ -73,7 +74,7 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
             ? <Icon name={'header-cross-filled'} size={14} color={colors.palette.white} />
             : null
           }
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <View style={styles.MinDepositContainer}>
         <Text style={styles.PromoInfoTitleText}>Min Deposit: </Text>
@@ -91,7 +92,7 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
         <View style={styles.PromoCardBottomValueContainer}>
           <Text style={styles.PromoInfoTitleText}>Expiry: </Text>
           <Text style={styles.PromoExpiryText}>
-            {moment(expireOn).format('MMM D, yyyy hh:mm A')}
+            {formatDate(expireOn, DATE_FORMAT.MMM_D_yyyy_hh_mm_A)}
           </Text>
         </View>
       </View>

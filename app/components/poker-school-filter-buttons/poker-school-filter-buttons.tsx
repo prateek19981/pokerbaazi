@@ -1,7 +1,9 @@
 import React, { memo, useEffect, useState } from 'react'
-import { Animated, TouchableOpacity, View, ScrollView } from 'react-native'
+import { Animated, View, ScrollView } from 'react-native'
 
 import { colors } from '@theme'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolFilterButtonsProps } from './poker-school-filter-buttons.props'
 import { styles } from './poker-school-filter-buttons.styles'
@@ -62,10 +64,9 @@ export const PokerSchoolFilterButtons: React.FunctionComponent<PokerSchoolFilter
           })
 
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={'button-' + index}
               style={styles.ButtonContainer}
-              activeOpacity={0.75}
               onPress={() => handleFilterButtonPress(index)}
             >
               <Animated.View style={styles.ButtonBackground}>
@@ -73,7 +74,7 @@ export const PokerSchoolFilterButtons: React.FunctionComponent<PokerSchoolFilter
                   <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</Animated.Text>
                 </Animated.View>
               </Animated.View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </ScrollView>

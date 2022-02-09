@@ -85,7 +85,7 @@ export const WithdrawModel = types
     },
 
     /** account-api-invokes call for withdraw money */
-    withdrawMoney: flow(function* (screenId: string, otp, isCommission = false, isTransfer = false) {
+    withdrawMoney: flow(function* (screenId: string, otp:string, isCommission = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
         'type': isCommission ? 'commission' : 'cash',
@@ -188,5 +188,3 @@ export const WithdrawModel = types
     })
 
   }))
-
-export type WithDrawStoreType = typeof WithdrawModel.Type;

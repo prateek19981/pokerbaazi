@@ -52,8 +52,8 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(signInConstraints, { mobile })
-    if (error && error.mobile) {
-      error.mobile && setErrorMsgForMobile(error.mobile[0])
+    if (error?.mobile) {
+      setErrorMsgForMobile(error.mobile[0])
     } else {
       addListenForOTP()
       submitLoginDetails(mobile)

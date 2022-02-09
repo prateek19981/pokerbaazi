@@ -1,9 +1,11 @@
-import * as React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
-import { SwipeModal } from '@components'
-import { styles } from './modal.styles'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { View, Text } from 'react-native'
+
+import { CustomTouchableOpacity, SwipeModal } from '@components'
+
 import IncreaseLimitIcon from '../../assets/decrease-limit-popup.svg'
-import { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+
+import { styles } from './modal.styles'
 
 const DEFAULT_STR = {
   title: 'Increase Deposit Limits',
@@ -49,9 +51,9 @@ export const Modal = memo(forwardRef((props: ModalProps, ref) => {
             <Text style={styles.TitleText}>{textObj.current.title}</Text>
             <Text style={styles.InfoText}>{textObj.current.info}</Text>
             {textObj.current.note && <Text style={styles.NoteText}>{textObj.current.note}</Text>}
-            <TouchableOpacity onPress={onSubmit.current} style={styles.ButtonContainer}>
+            <CustomTouchableOpacity onPress={onSubmit.current} style={styles.ButtonContainer}>
               <Text style={styles.ButtonText}>{textObj.current.button}</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>

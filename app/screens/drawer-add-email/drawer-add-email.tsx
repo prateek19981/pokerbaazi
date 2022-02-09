@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
 import { Device, validate } from '@utils'
 
@@ -36,10 +35,8 @@ export const DrawerAddEmail: React.FunctionComponent<DrawerAddEmailProps> = obse
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(emailConstraints, { email })
-    if (!isEmpty(error)) {
-      if (error.email) {
-        setErrorMsgForEmail(error.email[0])
-      }
+    if (error?.email) {
+      setErrorMsgForEmail(error.email[0])
     } else {
       setIsLoading(true)
       const status = await updateEmail(SCREEN_ID, email)

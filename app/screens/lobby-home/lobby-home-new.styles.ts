@@ -4,12 +4,12 @@ import { Device } from '@utils'
 
 export const HOME_BANNERS_MARGIN_H = 16
 
-const viewportWidth = Device.screenWidth
+// const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
 
-const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
+// const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
-const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
+// const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableRoundButton: {
@@ -24,6 +24,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     backgroundColor: isDark ? colors.headerColor : colors.palette.white,
     borderBottomWidth: isDark ? 0 : 1,
+  } as ViewStyle,
+
+  LeftContainerSmall: {
+    width: 100
+  } as ViewStyle,
+
+  LeftContainerLarge: {
+    width: 200
   } as ViewStyle,
 
   ImageContainer: {
@@ -188,7 +196,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemTitle: {
     fontSize: 10,
     color: colors.palette.grey4F4F,
-    fontFamily: "FiraSans-Regular",
+    fontFamily: fonts.regular,
     marginTop: 12
   },
 

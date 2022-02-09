@@ -1,7 +1,11 @@
-import { Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './filter.style'
-import { colors, Icon } from '@theme'
 import React from 'react'
+import { Text, View } from 'react-native'
+
+import { colors, Icon } from '@theme'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { styles } from './filter.style'
 
 interface FilterProps {
   selectedFilter: string
@@ -18,7 +22,7 @@ export const Filter = (props: FilterProps) => {
       {filterList.map((filter, index) => {
         const isSelected = selectedFilter === filter[filterKey]
         return (
-          <TouchableOpacity
+          <CustomTouchableOpacity
             key={filter.name}
             onPress={() => onChange(filter)}
             style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
@@ -29,7 +33,7 @@ export const Filter = (props: FilterProps) => {
                 <Icon name={'tick-icon'} size={14} color={colors.palette.blue67} />
               </View>
             )}
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )
       })}
     </View>

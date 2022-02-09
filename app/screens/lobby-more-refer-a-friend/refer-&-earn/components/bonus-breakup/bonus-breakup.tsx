@@ -1,8 +1,8 @@
 import React, { Fragment } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
@@ -42,9 +42,9 @@ const BonusBreakup: React.FunctionComponent<BonusBreakupProps> = observer(props 
             <CustomImage source={images['image_money']} style={styles.MoneyImage} />
             <Text style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(item.bonusEarned)}</Text>
           </View>
-          <TouchableOpacity onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}>
+          <CustomTouchableOpacity onPress={item.coinType === 'RCB' ? onPressRCBIcon : onPressCommissionIcon}>
             <Text style={styles.BonusEarnedLink}>{item.coinType}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
         {index < referralCode.bonusBreakup?.length - 1 && <Text style={styles.JourneySectionAmount}>+</Text>}
       </Fragment>

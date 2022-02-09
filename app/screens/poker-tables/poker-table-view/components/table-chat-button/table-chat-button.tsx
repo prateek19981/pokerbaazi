@@ -1,5 +1,4 @@
 import React, { useRef } from 'react'
-import { TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
@@ -8,6 +7,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 import { styles } from './table-chat-button.styles'
 import { TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
+import { CustomTouchableOpacity } from '@components'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
@@ -39,9 +39,9 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = (props)
   }).current
 
   return (
-    <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
+    <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
       <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
 }

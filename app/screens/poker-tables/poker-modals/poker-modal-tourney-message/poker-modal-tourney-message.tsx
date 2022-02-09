@@ -1,11 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View } from 'react-native'
+import { TextInput, View } from 'react-native'
 
-import { CustomImage, SwipeModal, Timer } from '@components'
+import { CustomImage, CustomTouchableOpacity, SwipeModal, Timer } from '@components'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
@@ -192,7 +191,7 @@ export const PokerModalTourneyMessage = memo(
             backdropColor={colors.transparent}
           >
             <View pointerEvents={'none'} ref={messageBlockRef}>
-              <TouchableOpacity style={styles.Container} onPress={onPressHandStarting} activeOpacity={config.BUTTON_ACTIVE_OPACITY} >
+              <CustomTouchableOpacity style={styles.Container} onPress={onPressHandStarting} >
                 <View ref={messageContainerRef} style={styles.MessageContainer}>
                   <CustomImage
                     ref={(ref) => { imageRef.current = ref }}
@@ -231,7 +230,7 @@ export const PokerModalTourneyMessage = memo(
                     />
                   </View>
                 </View>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </SwipeModal>
         </View>

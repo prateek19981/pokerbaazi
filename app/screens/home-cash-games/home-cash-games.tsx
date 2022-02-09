@@ -1,17 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Text, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomImageBackground,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  TinyCarousel,
-  Tooltip,
-} from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -130,10 +122,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity key={`key-${index}`} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
+        <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ))}
     </View>
   )

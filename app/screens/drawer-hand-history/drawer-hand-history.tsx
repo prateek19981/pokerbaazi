@@ -1,8 +1,8 @@
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader } from '@components'
+import { CustomTouchableOpacity, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
@@ -32,9 +32,9 @@ export const DrawerHandHistory: React.FunctionComponent<HandHistoryProps> = obse
       <ScreenHeader
         title={'Hand History'}
         rightComponent={
-          <TouchableOpacity onPress={openDialog}>
+          <CustomTouchableOpacity onPress={openDialog}>
             <Icon name={'info-icon-big'} color={colors.palette.white} size={18} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       <DrawerHandHistoryTopNavigator/>

@@ -1,15 +1,15 @@
-import * as React from 'react'
-import { useEffect, useState } from 'react'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './cashier-gift-card.styles'
-import { Device, images } from '@utils'
-import { BetterInput, CardView, CustomImage, CustomSafeAreaView, ScreenHeader } from '@components'
-
+import React, { useEffect, useState } from 'react'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+
+import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { Device, images } from '@utils'
+import { useStores } from '@models'
 import { colors } from '@theme'
 import { BonusType } from '@constants'
+
+import { styles } from './cashier-gift-card.styles'
 
 const screenId = 'CashierGiftCard'
 
@@ -55,11 +55,11 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
     }
   }, [redeemedGiftCard, redeemCardErrorMsg])
   const verifyCard = () => (
-    <TouchableOpacity disabled={isCodeVerified} onPress={() => verifyGiftCardCode(cardNo)}>
+    <CustomTouchableOpacity disabled={isCodeVerified} onPress={() => verifyGiftCardCode(cardNo)}>
       <Text style={[styles.VerifyText, isCodeVerified && styles.VerifiedText]}>
         {isCodeVerified ? 'VERIFIED' : 'VERIFY'}
       </Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
@@ -83,13 +83,13 @@ export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> 
         <CustomImage source={images['image_gift_card']} style={styles.GiftCardImg} />
       </View>
       <View style={styles.Footer}>
-        <TouchableOpacity
+        <CustomTouchableOpacity
           disabled={!isCodeVerified || isLoading}
           style={[styles.RedeemButton, isCodeVerified && styles.RedeemButtonSuccess]}
           onPress={() => redeemGiftCard(screenId, cardNo)}
         >
           {isLoading ? <ActivityIndicator color={colors.palette.white} /> : <Text style={styles.RedeemText}>REDEEM</Text>}
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     </CustomSafeAreaView>
   )

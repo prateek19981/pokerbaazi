@@ -1,14 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, RefreshControl, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, RefreshControl, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { images } from '@utils'
 import moment from 'moment'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import { styles } from './transaction-raf.styles'
 import { TransactionsProps } from './transaction-raf.props'
@@ -113,9 +112,9 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     return (
       <View style={styles.CoinTypeButton}>
         <Text style={styles.RightText}>{title} </Text>
-        <TouchableOpacity onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+        <CustomTouchableOpacity onPress={onPress}>
           <Icon name="info-icon-big" color={colors.palette.blue67} size={10} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     )
   }
@@ -139,7 +138,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
               </Text>
               {item.coinType === 'RCB'
                 ? renderButton('RCB', onPressRCBIcon)
-                : renderButton('Commision Balance', onPressCommissionIcon)}
+                : renderButton('Commission Balance', onPressCommissionIcon)}
             </View>
           </View>
         </CardView>

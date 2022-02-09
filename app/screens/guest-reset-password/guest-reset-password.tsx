@@ -1,12 +1,11 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView } from '@components'
+import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
@@ -159,7 +158,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       password: formState.inputValues.newPassword,
       confirmPassword: formState.inputValues.confirmPassword,
     })
-    if (errors && errors.confirmPassword) {
+    if (errors?.confirmPassword) {
       dispatch({
         type: FORM_INPUT_UPDATE,
         value: formState.inputValues['confirmPassword'],
@@ -285,9 +284,9 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                     </View>
                   </>
                 ) : (
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                  <CustomTouchableOpacity onPress={onResendOtpPress}>
                     <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )}
               </View>
             </View>

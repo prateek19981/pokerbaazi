@@ -1,10 +1,9 @@
 import React, { useRef } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { useStores } from '@models'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { useStores } from '@models'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -44,9 +43,9 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   if (!gameState.state?.isTourney && table?.userSeated) {
     return (
-      <TouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp}>
+      <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp}>
         <CustomImage source={images['image_top_up']} style={styles.TopUpIcon} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

@@ -1,24 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, InteractionManager, Text, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableButton,
-  GenericErrorLottie,
-  IconHeader,
-  LoadProgress,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CardView, CustomImage, CustomTouchableButton, CustomTouchableOpacity, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
-import { config } from '@config'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
@@ -198,8 +188,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       <CardView style={styles.Footer}>
         <View style={styles.FooterContentContainer}>
           <View style={styles.RowView}>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            <CustomTouchableOpacity
               style={styles.SatellitesButton}
               disabled={!satelliteTourneyCount}
               onPress={() => navigation.navigate('TourneySatelliteListing')}
@@ -210,7 +199,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
             {buttonDetails && (
               <View>
                 <CustomTouchableButton

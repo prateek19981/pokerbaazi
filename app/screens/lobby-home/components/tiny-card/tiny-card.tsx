@@ -1,11 +1,10 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomGradient } from '@components'
+import { CustomImage, CustomGradient, CustomTouchableOpacity } from '@components'
 import { deeplinkNavigate, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './tiny-card.styles'
@@ -36,7 +35,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
             )
           }
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.TinyCarouselItem}
               key={`lottie-${index}`}
               onPress={() => {
@@ -49,12 +48,12 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
                   }
                 )
               }}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+            >
               <View key={index} style={styles.LottieView}>
                 <CustomImage style={styles.TinyCarouselImage} source={{ uri: tinyCarouselItem.imageUri }} />
                 <Text style={styles.LottieLabel}>{tinyCarouselItem.name}</Text>
               </View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </View>

@@ -118,13 +118,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     padding: 20,
   } as ViewStyle,
 
-  IconStyleContainer: {
-    marginRight: 5,
-  } as ViewStyle,
-
   IconStyle: {
     width: 16,
     height: 16,
+    marginRight: 5,
   } as ImageStyle,
 
   PrizeTicketIcon: {
@@ -221,23 +218,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
-  InfoIconContainer: {
-    marginLeft: 4,
-  } as ViewStyle,
-
   InfoIcon: {
     width: 12,
     height: 12,
+    marginLeft: 4,
   },
 
   ToolTipContainer: {
-    display: 'none',
-    position: 'relative',
-    top: 28,
-    left: -5,
+    position: 'absolute',
+    top: 70,
+    left: 45,
+  },
+
+  ToolTipContentContainer: {
     width: 130,
     borderRadius: 5,
-    justifyContent: 'flex-end',
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -268,24 +263,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ToolTipArrow: {
-    display: 'none',
-    position: 'relative',
-    top: 21,
+    position: 'absolute',
+    top: -6,
     left: 9,
-    borderLeftWidth: 7,
-    borderRightWidth: 7,
-    borderBottomWidth: 7,
+    height: 12,
+    width: 12,
+    backgroundColor: colors.palette.white,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: -2,
+      height: 2,
     },
-    shadowOpacity: 0.10,
-    shadowRadius: 1.84,
-    // elevation: 4.5,
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4,
+    transform: [{ rotate: '45deg' }],
   },
 
   DealBadgeContainer: {

@@ -1,11 +1,10 @@
 import { colors, Icon } from '@theme'
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
-
-import { config } from '@config'
+import { Text, View } from 'react-native'
 
 import { CheckboxButtonGlowProps } from './checkbox-button-glow.props'
 import { styles } from './checkbox-button-glow.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
   const { title = "Button", containerStyle, titleStyle, isChecked = true, onPress, } = props
@@ -36,12 +35,12 @@ const CheckButton = forwardRef((props: CheckboxButtonGlowProps, ref) => {
   useImperativeHandle(ref, () => ({ toggleCheck }))
 
   return (
-    <TouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+    <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onPress}>
       <View ref={checkContainerRef} style={[styles.CheckedButtonCommon, isChecked ? styles.CheckedButton : styles.UncheckedButton]}>
         <Icon ref={checkIconRef} name={'tick'} size={16} color={isChecked ? colors.palette.blue2F : colors.palette.grey57} />
         <Text style={[styles.ButtonLabel, titleStyle]} ellipsizeMode={'tail'}>{title}</Text>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })
 

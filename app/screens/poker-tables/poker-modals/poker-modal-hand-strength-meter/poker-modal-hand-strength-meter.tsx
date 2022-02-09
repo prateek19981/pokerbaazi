@@ -1,10 +1,9 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
 
 import { Device, images } from '@utils'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { config } from '@config'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
@@ -50,8 +49,8 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     const modalContainerRef = useRef<View>(null)
     const selectionRef = useRef<View>(null)
-    const barContainerRef = useRef<TouchableOpacity>(null)
-    const overlayRef = useRef<TouchableOpacity>(null)
+    const barContainerRef = useRef<any>(null)
+    const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
 
@@ -130,7 +129,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     return (
       <>
-        <TouchableOpacity ref={barContainerRef} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container} onPress={toggleRankModal}>
+        <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={toggleRankModal}>
           {
             handStrengthDetails.map((handStrength, index) =>
               <View
@@ -140,14 +139,14 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
               />
             )
           }
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <CustomImage
           ref={modalContainerRef}
           source={images['image_hand_strength_meter']}
           style={styles.ModalContainer}
         />
         <Animated.View ref={selectionRef} style={[styles.Selection, { transform: [{ translateY }] }]}/>
-        <TouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
+        <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
       </>
     )
   })

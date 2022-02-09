@@ -1,12 +1,13 @@
 import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Text, TextInput, View } from 'react-native'
 
-import { IconCard, LottieView, CustomImage, AnimatedFastImage } from '@components'
+import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
 
 import loader from './assets/table-tab-loader.json'
+
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
 
@@ -269,7 +270,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 focusable={false}
                 underlineColorAndroid={null}
               />
-              <TouchableOpacity onPress={() => { onTabPress && onTabPress(index) }} style={styles.Touchable}/>
+              <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
             </View>
 
             <Animated.View style={[
@@ -300,7 +301,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           },
         ]}
       >
-        <TouchableOpacity
+        <CustomTouchableOpacity
           activeOpacity={1}
           style={styles.Button}
           onPress={onJoinSimilarPress}>
@@ -328,7 +329,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
               <LottieView ref={loaderRef} source={loader} loop={true} style={styles.LoaderBlockStyle}/>
             </View>
           </Animated.View>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </Animated.View>
 
     </View>

@@ -45,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: colors.shadowColor,
     paddingTop: 4,
-    borderColor: isDark ? colors.palette.grey1D : '',
+    borderColor: isDark ? colors.palette.grey1D : colors.palette.transparent,
     borderWidth: isDark ? 1 : 0,
   } as ViewStyle,
 

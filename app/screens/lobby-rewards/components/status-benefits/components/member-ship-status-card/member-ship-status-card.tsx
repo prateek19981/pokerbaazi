@@ -1,12 +1,12 @@
 import React from 'react'
-import { ImageBackground, Linking, Text, TouchableOpacity, View } from 'react-native'
+import { ImageBackground, Linking, Text, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 import moment from 'moment'
 
 import { generateBranchObjectLink, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 
 import Facebook from '../../assets/facebook.svg'
 import Twitter from '../../assets/twitter.svg'
@@ -158,15 +158,15 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
             </View>
             <View style={styles.SocialIconContainer}>
               <View style={styles.SocialIcons}>
-                <TouchableOpacity onPress={onFacebookShare}>
+                <CustomTouchableOpacity onPress={onFacebookShare}>
                   <Facebook/>
-                </TouchableOpacity>
-                <TouchableOpacity style={styles.MH5} onPress={onWhatsAppShare}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.MH5} onPress={onWhatsAppShare}>
                   <Whatsapp/>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={onTwitterShare}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={onTwitterShare}>
                   <Twitter/>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <View style={styles.InvertedDiamondIconRotate}>
                 <CustomImage

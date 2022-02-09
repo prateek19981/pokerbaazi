@@ -1,10 +1,13 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { colors, Icon } from '@theme'
+
+import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
 import { PokerSchoolHomeCourseCardProps } from './poker-school-home-course-card.props'
 import { styles } from './poker-school-home-course-card.style'
-import { CustomImage } from '../custom-image'
 
 export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeCourseCardProps> = memo((props: PokerSchoolHomeCourseCardProps) => {
   const {
@@ -12,7 +15,6 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
     proficiency,
     videoCount,
     quizCount,
-    language,
     onPress,
     thumbnailSource,
   } = props
@@ -20,7 +22,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
   const quizCountText = <Text style={styles.QuizCount}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
 
   return (
-    <TouchableOpacity style={styles.Container} onPress={onPress} activeOpacity={0.6}>
+    <CustomTouchableOpacity style={styles.Container} onPress={onPress} >
       <View style={styles.InnerContainer}>
         <View style={styles.ProficiencyContainer}>
           <Text style={styles.ProficiencyTag}>{proficiency}</Text>
@@ -44,6 +46,6 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
       </View>
       <View style={styles.BottomLineOne} />
       <View style={styles.BottomLineTwo} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

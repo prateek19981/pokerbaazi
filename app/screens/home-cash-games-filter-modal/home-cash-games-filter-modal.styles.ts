@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -83,6 +84,12 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.palette.blue04,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   BackDropContainer: {

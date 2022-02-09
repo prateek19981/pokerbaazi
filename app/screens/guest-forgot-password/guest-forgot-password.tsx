@@ -1,14 +1,12 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './guest-forgot-password.styles'
-import { config } from '@config'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -40,10 +38,8 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
     Keyboard.dismiss()
     setIsLoading(true)
     const error = validate(usernamePasswordConstraints, { emailUsername })
-    if (!isEmpty(error)) {
-      if (error.emailUsername) {
-        setErrorMsgForEmailUsername(error.emailUsername[0])
-      }
+    if (error?.emailUsername) {
+      setErrorMsgForEmailUsername(error.emailUsername[0])
     } else {
       const otpSent = await requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
@@ -61,8 +57,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Enter Email or Username'} />
-      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
+      <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
             <BetterInput
@@ -92,14 +87,10 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
             </View>
           </CardView>
           <View style={styles.RegisterContainer}>
-            <TouchableOpacity
-              hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestRegister')}
-            >
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestRegister')}>
               <Text style={styles.NotMemberText}>Not a member?</Text>
               <Text style={styles.RegisterText}>Register</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

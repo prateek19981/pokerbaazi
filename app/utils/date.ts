@@ -45,9 +45,18 @@ export const DATE_FORMAT = {
   'Do_MMMM': 'Do MMMM',
   // 20220124 08:47:24
   'YYYYMMDD_hh_mm_ss': 'YYYYMMDD hh:mm:ss',
-
   // 20220124 08:47:24
-  'MMM_YYYY': 'MMM YYYY'
+  'MMM_YYYY': 'MMM YYYY',
+
+  'DD_MM_YYYY_hh_mm_A': 'DD-MM-YYYY hh:mm A',
+
+  'MMM_D_YYYY_h_mm_A': 'MMM D, YYYY | h:mm A',
+
+  'MMM_D_YYYY': 'MMM D, YYYY',
+
+  'MMM_D_yyyy_hh_mm_A': 'MMM D, yyyy hh:mm A',
+
+  'lll': 'lll'
 }
 
 const getInFormat = (value, format) => {
@@ -60,7 +69,7 @@ export const getDateDiffInMilliseconds = (firstDate, secondDate) => new Date(sec
 
 export const getTimeInHMS = (time, format) => moment(time, format).format(DATE_FORMAT.HH_mm_ss)
 
-export const getMillis = (date: string, format: string) => moment(date, format).valueOf()
+export const getMillis = (date: string, format: string = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => moment(date, format).valueOf()
 
 export const getFormattedDate = (timeInMillis, dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).format(dateFormat)
 
@@ -76,8 +85,8 @@ export const getSplitDateTime = (timeInMillis) => {
   return [days, hours, minutes]
 }
 
-export const getDurationFromNow = (date) => {
-  const dateValue = moment(date, DATE_FORMAT.YYYYMMDD_hh_mm_ss)
+export const getDurationFromNow = (date, dateFormat = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => {
+  const dateValue = moment(date, dateFormat)
   const duration = moment.duration(dateValue.diff(moment.now()))
   const durationInDays = dateValue.diff(moment.now(), 'days') > 0 ? `${dateValue.diff(moment.now(), 'days')}d ` : ''
   const durationInHours = duration.hours() > 0 ? `${duration.hours()}hrs ` : ''
@@ -151,4 +160,30 @@ export const formatDateRange = (startDateTime, endDateTime) => {
      ` to ${transformDateTime(endDateTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hA)})`
 
   }
+}
+
+export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => {
+  const timeInMillis = getMillis(date, format)
+  const millisRemaining = timeInMillis - Date.now()
+
+  if (millisRemaining > 0) {
+    const secondsRemaining = Math.floor(millisRemaining / 1000)
+    if (secondsRemaining < 60) {
+      return `${secondsRemaining} secs`
+    }
+    const minutesRemaining = Math.floor(secondsRemaining / 60)
+    if (minutesRemaining < 60) {
+      return `${minutesRemaining} mins`
+    }
+
+    const hoursRemaining = Math.floor(minutesRemaining / 60)
+    if (hoursRemaining < 24) {
+      return `${hoursRemaining} hrs`
+    }
+
+    const daysRemaining = Math.floor(hoursRemaining / 24)
+    return `${daysRemaining} days`
+
+  }
+  return ''
 }

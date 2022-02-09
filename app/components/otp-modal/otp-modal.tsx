@@ -1,26 +1,25 @@
 import React, { FunctionComponent, memo, useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { config } from '@config'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { Button } from '../rn-elements/rn-elements'
-
+import { OtpView } from '../otp-view/otp-view'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import Lock from './assets/lock.svg'
 
 import { ModalOtpProps } from './otp-modal.props'
 import { makeStyles } from './otp-modal.styles'
-import { OtpView } from '../otp-view/otp-view'
 
 export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { enabled, phoneNo = '99XXXXXX18', email = 'raxxxxxx@gmail.com', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
+  const { enabled, phoneNo = '', email = '', onOTPSubmit, onResend, isIncorrectOtp, onClose = () => {}, isLoading = false } = props
 
   const store = useStores()
 
@@ -95,7 +94,6 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
       enableSwipe={true}
       onModalHide={() => setTimerValue(25)}
       animationDuration={150}
-      // onBackdropPress={onModalClose}
       onModalClosing={onModalClose}
       avoidKeyboard={true}
       keyboardVerticalOffset={64}
@@ -118,9 +116,9 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
                 <Text style={styles.TimerText}> {timerValue} Seconds.</Text>
               </View>
             ) : (
-              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendAction}>
+              <CustomTouchableOpacity onPress={onResendAction}>
                 <Text style={styles.ResendOtpText}>RESEND OTP</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )}
           </View>
           <View style={styles.ContainerSubmitButton}>

@@ -1,13 +1,14 @@
-import * as React from 'react'
-import { FunctionComponent } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { makeStyles } from './home-tourney-blinds-modal.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import React, { FunctionComponent } from 'react'
+import { FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+
+import { convertNumberToCommasKLC, Device } from '@utils'
+import { CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
+import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { CustomSafeAreaView, Header } from '@components'
+
+import { makeStyles } from './home-tourney-blinds-modal.styles'
 
 export interface MainTourneyBlindsModalProps {
   route: any
@@ -22,9 +23,9 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const styles = makeStyles(colors, isDark)
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.H55} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.H55} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white}/>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (
@@ -34,7 +35,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   )
 
   const renderTableItem = ({ item }) => (
-    <View style={[styles.Row, { height: 50 }]}>
+    <View style={styles.TableItemContainer}>
       <View style={styles.Column}>
         <Text style={styles.Paragraph}> {item.level}</Text>
       </View>
@@ -63,9 +64,8 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
       <View style={styles.Column}>
         <Text style={styles.Minion}> Ante</Text>
       </View>
-      <View style={[styles.Column, { flexDirection: 'row' }]}>
+      <View style={styles.Column}>
         <Text style={styles.Minion}> Blinds Up</Text>
-        {/* <ArrowAboveIcon /> */}
       </View>
     </View>
   )
@@ -74,11 +74,7 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
       <Header
         leftComponent={getLeftComponent()}
         centerComponent={getCenterComponent()}
-        containerStyle={{
-          backgroundColor: colors.headerColor,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       <View style={styles.ModalContainer}>
 

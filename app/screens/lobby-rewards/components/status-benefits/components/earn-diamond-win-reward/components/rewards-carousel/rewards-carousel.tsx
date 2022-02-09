@@ -1,13 +1,12 @@
 import React, { memo, useCallback, useRef } from 'react'
-import { View, ViewStyle, TouchableOpacity, Text, ImageBackground } from 'react-native'
+import { View, ViewStyle, Text, ImageBackground } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 
-import { CardView, Carousel, Pagination, CustomImage } from '@components'
+import { CardView, Carousel, Pagination, CustomImage, CustomTouchableOpacity } from '@components'
 import { images, Device, CaptureShot, RNShare } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { Sentry } from '@services'
-import { config } from '@config'
 
 import TopArrow from '../../../../assets/top-arrow.svg'
 
@@ -58,9 +57,9 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
           source={{ uri: item.backgroundImage3x }}
           style={styles.CardViewGradient}
         >
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TopArrow} onPress={() => onShare(item)}>
+          <CustomTouchableOpacity style={styles.TopArrow} onPress={() => onShare(item)}>
             <TopArrow />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.ProductImageContainer}>
             <CustomImage resizeMode={'contain'} source={{ uri: item.image3x }} style={styles.ProductImage}/>
           </View>

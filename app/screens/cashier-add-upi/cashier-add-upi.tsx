@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device, images, payOptionImageName } from '@utils'
 import { useStores } from '@models'
 import { Juspay } from '@services'
@@ -74,9 +74,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
             </View>
             <Text style={styles.UpiAppName}>{appName}</Text>
           </View>
-          <TouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
+          <CustomTouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
             <Text style={styles.QuickPayButtonText}>Pay</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     )
@@ -107,9 +107,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
             autoFocus={true}
             onChangeText={handleUpiTextChange}
           />
-          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <Text style={styles.ButtonText}>PROCEED</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
         <View style={styles.UpiList}>
           {availableApps && availableApps.map((item) => {

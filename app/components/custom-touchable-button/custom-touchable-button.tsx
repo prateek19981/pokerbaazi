@@ -1,7 +1,7 @@
-import { config } from '@config'
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { styles } from './custom-touchable-button.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 interface CustomTouchableButtonProps {
   children: React.ReactNode
@@ -14,14 +14,9 @@ export const CustomTouchableButton: React.FC<CustomTouchableButtonProps> = props
   const { children, viewStyle, onPress, disabled } = props
   return (
     <View style={viewStyle ? [viewStyle, styles.ButtonContainer] : [styles.ButtonContainer]}>
-      <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        style={styles.TriggerButton}
-        onPress={onPress}
-        disabled={disabled}
-      >
+      <CustomTouchableOpacity style={styles.TriggerButton} onPress={onPress} disabled={disabled}>
         {children}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 }

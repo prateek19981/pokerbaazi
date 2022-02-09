@@ -1,14 +1,15 @@
 import React, { useCallback } from 'react'
-import { observer } from 'mobx-react-lite'
+import { FlatList, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { ScreenHeader } from '@components'
-import { styles } from './cashier-upi-list.styles'
 import { convertNumberToCommasKLC } from '@utils'
-import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { colors, Icon } from '@theme'
 
-const ScreenId = 'Cashier.UPIsList'
+import { styles } from './cashier-upi-list.styles'
+
 const ITEM_HEIGHT = 56
 interface CashierUPIsListProps {
   route?: any
@@ -24,17 +25,15 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
   } = rootStore.PaymentStore
   const { upiStore } = paymentMethods
 
-  const onItemPress = (item, index) => {
-    navigation.navigate('CashierAddUpi', { onDeposit })
-  }
+  const onItemPress = () => { navigation.navigate('CashierAddUpi', { onDeposit }) }
 
   const renderItem = useCallback(({ item, index }) => {
-    const { code, name } = item
+    const { name } = item
     return (
-      <TouchableOpacity style={styles.BankNameContainer} onPress={() => onItemPress(item, index)}>
+      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onItemPress(item, index)}>
         <Text>{name}</Text>
         <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [])
 
@@ -55,9 +54,9 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
       </View>
       <View style={styles.SearchBoxContainer}>
         <TextInput value={upiStore.searchedText} style={styles.SearchInput} placeholder={'Search for UPI'} onChangeText={onChangeText} />
-        <TouchableOpacity onPress={upiStore.clearUpiSearch}>
+        <CustomTouchableOpacity onPress={upiStore.clearUpiSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <FlatList
         data={upiStore.searchedUpiList()}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
@@ -10,6 +10,7 @@ import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 
 import { styles } from './dialog-with-view.style'
+import { CustomTouchableOpacity } from '@components'
 
 interface DialogWithViewMessageItem {
   label: string,
@@ -90,9 +91,9 @@ export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (pro
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
-                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                  <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
                     <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )
               })}
             </View>

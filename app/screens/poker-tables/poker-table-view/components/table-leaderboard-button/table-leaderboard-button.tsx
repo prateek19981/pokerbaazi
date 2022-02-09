@@ -1,10 +1,9 @@
 import React, { useCallback } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -73,9 +72,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   if (!gameState.state?.isTourney && table) {
     return (
-      <TouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
+      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
         <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

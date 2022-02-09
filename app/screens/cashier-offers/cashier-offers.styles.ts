@@ -31,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
-  InputContainer: {
+  InputCardContainer: {
     flexDirection: 'row',
     backgroundColor: colors.cardViewBackgroundColor,
     padding: 0,
@@ -41,6 +41,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 100,
     justifyContent: 'center'
+  } as ViewStyle,
+
+  InputContainer: {
+    flex: 1,
+    borderBottom: 0
+  } as ViewStyle,
+
+  Input: {
+    color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   InitialLayout: {

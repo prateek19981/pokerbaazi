@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, Device, images } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
@@ -119,12 +119,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [netBankingStore.lastUpdatedTimeStamp])
 
-  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
-      cb && await cb(clientAuthToken, orderId)
+      await cb?.(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -263,9 +263,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <ScreenHeader title={'Add Cash'} />
         <View style={styles.SdkInitiateFailedContainer}>
           <Text>Failed to initiate payment. Please retry</Text>
-          <TouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} >
             <Text style={styles.ButtonText}>RETRY</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     )
@@ -305,9 +305,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.RecommendedImageContainer}>
               <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
             </View>
-            <TouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
+            <CustomTouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
               <Text style={styles.QuickPayButtonText}>Pay</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </>

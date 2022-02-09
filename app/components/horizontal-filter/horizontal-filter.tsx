@@ -1,7 +1,8 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
-import { styles } from './horizontal-filter.styles'
 import { AnimatedButton } from '../../screens/home-sit-and-go/components/filter-buttons/animated-button'
+
+import { styles } from './horizontal-filter.styles'
 
 interface FilterItem {
   title: string,

@@ -91,7 +91,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
   const { isLoading, submitDetails } = useUpdatePassword()
   const { userNickname } = store.AuthStore
   const { personalInformation } = store.UserStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
+  const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
   const [formState, dispatch] = useReducer(formReducer, {
     inputValues: {
@@ -111,7 +111,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
 
   const otpRequest = () => {
     const payload = { 'send_for': 'change-pwd' }
-    !sendingOTP && requestOtp(screenId, payload)
+    !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
   }
 
   const onOTPSubmit = (otp) => {
@@ -152,7 +152,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
       confirmPassword: formState.inputValues.confirmPassword,
     })
 
-    if (errors && errors.confirmPassword) {
+    if (errors?.confirmPassword) {
       dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.confirmPassword, errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
       return
     }
@@ -166,7 +166,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           password: formState.inputValues.newPassword,
           confirmPassword: text,
         })
-        if (errors && errors.confirmPassword) {
+        if (errors?.confirmPassword) {
           dispatch({
             type: FORM_INPUT_UPDATE,
             value: text,
@@ -183,7 +183,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           password: formState.inputValues.newPassword,
           confirmPassword: text,
         })
-        if (errors && errors.confirmPassword) {
+        if (errors?.confirmPassword) {
           dispatch({
             type: FORM_INPUT_UPDATE,
             value: formState.inputValues.confirmPassword,
@@ -253,7 +253,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'Current Password'}
               value={formState.inputValues.currentPassword}
               maxLength={CODE_LENGTH.max}
@@ -267,7 +267,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
               editable={!isLoading}
             />
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'New Password'}
               value={formState.inputValues.newPassword}
               maxLength={CODE_LENGTH.max}
@@ -284,7 +284,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
             />
             {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'Confirm New Password'}
               value={formState.inputValues.confirmPassword}
               maxLength={CODE_LENGTH.max}
@@ -321,7 +321,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
           email={personalInformation.email}
           onOTPSubmit={onOTPSubmit}
           onResend={otpRequest}
-          onClose={() => { toggleOTPDialog(screenId, false) }}
+          onClose={() => { store.OtpStore.toggleOTPDialog(screenId, false) }}
           isIncorrectOtp={otpError}
           isLoading={isLoading}
         />

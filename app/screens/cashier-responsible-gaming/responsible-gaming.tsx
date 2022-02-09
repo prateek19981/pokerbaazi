@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader } from '@components'
+import { CustomTouchableOpacity, ScreenHeader } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
@@ -39,9 +39,9 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
       <ScreenHeader
         title={'Responsible Gaming'}
         rightComponent={
-          <TouchableOpacity onPress={openResponsibleGamingModal}>
+          <CustomTouchableOpacity onPress={openResponsibleGamingModal}>
             <Icon name={'info-icon-big'} color={colors.palette.white} size={18} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       <ResponsibleGamingTopNavigator/>

@@ -1,14 +1,13 @@
 import React, { memo, useState } from 'react'
-import {
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Text, View } from 'react-native'
+
+import { colors, Icon } from '@theme'
+
+import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolLessonCardProps } from './poker-school-lesson-card.props'
 import { styles } from './poker-school-lesson-card.style'
-import { CustomImage } from '../custom-image'
-import { colors, Icon } from '@theme'
 
 export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCardProps> = memo((props) => {
   const {
@@ -23,7 +22,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
 
   const [showMoreButton, setShowMoreButton] = useState(false)
   const [numLines, setNumLines] = useState(undefined)
-  const [textShown, setTextShown] = useState(false)
+  const textShown = false
 
   const onTextLayout = (e) => {
     if (e.nativeEvent.lines.length > 2 && !textShown) {
@@ -33,7 +32,7 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
   }
 
   return (
-    <TouchableOpacity onPress={onPress}>
+    <CustomTouchableOpacity onPress={onPress}>
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.ImageContainer}>
           <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'} />
@@ -59,6 +58,6 @@ export const PokerSchoolLessonCard: React.FunctionComponent<PokerSchoolLessonCar
           <Text style={showMoreButton ? styles.Duration : styles.DurationWithoutViewMore}>{duration}</Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

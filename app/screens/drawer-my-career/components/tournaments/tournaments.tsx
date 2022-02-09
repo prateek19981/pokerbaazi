@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react'
-import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Filter, LoadProgress, CustomImage } from '@components'
+import { CardView, Filter, LoadProgress, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -25,6 +25,16 @@ const filters = [
 ]
 const gameType = 'tournament'
 const miniGameType = ['0', '1', '2', '17', '20']
+
+const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
+  return (
+    <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
+      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+      <Text numberOfLines={1} style={textStyle}>{text}</Text>
+      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+    </CustomTouchableOpacity>
+  )
+}
 
 export const Tournaments = observer(() => {
   const store = useStores()
@@ -265,13 +275,3 @@ export const Tournaments = observer(() => {
     </View>
   )
 })
-
-const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
-  return (
-    <TouchableOpacity onPress={onPress} style={styles.CenteredRow}>
-      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
-      <Text numberOfLines={1} style={textStyle}>{text}</Text>
-      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
-    </TouchableOpacity>
-  )
-}
