@@ -125,7 +125,7 @@ const schoolRootStoreActions = (self) => ({
   },
 
   postUserSchoolProgressLastSeenData: flow(function* () {
-    yield self.postUserSchoolBulkProgress()
+    // yield self.postUserSchoolBulkProgress()
     yield self.postUserLastSeenCoursesVideoBulkData()
   }),
 

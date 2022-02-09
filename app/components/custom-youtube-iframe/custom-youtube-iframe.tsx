@@ -64,7 +64,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     }
   }, [props.videoId])
 
-  const onStateChange = useCallback(async (state) => {
+  const onStateChange = async (state) => {
     if (onVideoProgress) {
       if (state === 'playing') {
         if (!intervalRef.interval) {
@@ -75,7 +75,7 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
       }
     }
     onChangeStateCustom(state)
-  }, [onVideoProgress, onChangeStateCustom, addVideoProgressListener, removeVideoProgressListener])
+  }
 
   return <YoutubeIframe
     webViewStyle={[styles.WebView, styles.WebViewContent]}

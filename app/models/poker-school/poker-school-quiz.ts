@@ -16,7 +16,6 @@ const initialState = {
     [AnswerType.SKIPPED]: 0,
   },
   questionnaireData: [],
-  isQuizSubmitted: false,
   freeQuizzes: [],
   quizStatus: {},
   quizProgress: 0
@@ -39,7 +38,6 @@ export const PokerSchoolQuizModel = types
       [AnswerType.SKIPPED]: 0,
     },
     questionnaireData: [],
-    isQuizSubmitted: false,
     freeQuizzes: [],
     quizStatus: {},
     quizProgress: 0
@@ -104,7 +102,7 @@ export const PokerSchoolQuizModel = types
     },
 
     getSchoolQuizzesStatus() {
-      self.userQuizzesResponses = { ...self.userQuizzesResponses, ...self.rootStore.PokerSchoolStore.appQuizProgress }
+      self.userQuizzesResponses = { ...self.rootStore.PokerSchoolStore.appQuizProgress, ...self.userQuizzesResponses }
     },
 
     clearQuizzesData() {
@@ -172,16 +170,18 @@ export const PokerSchoolQuizModel = types
 
     postUserSchoolQuizProgress: flow(function* (screenId: string, payload: any) {
       try {
-        self.isQuizSubmitted = true
         yield Api.postUserSchoolProgress(payload)
         self.userQuizzesResponses[payload.bulkData[0].componentId] = {
-          status: SchoolQuizVideoFinalStatus.COMPLETED,
+          status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.userQuizzesResponses[payload.bulkData[0].componentId].status,
           userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }
-        self.isQuizSubmitted = false
       } catch (error) {
-        self.isQuizSubmitted = false
+        self.userQuizzesResponses[payload.bulkData[0].componentId] = {
+          status: self.userQuizzesResponses[payload.bulkData[0].componentId].status,
+          userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
+        }
+        self.userQuizzesResponses = { ...self.userQuizzesResponses }
         self.rootStore.showApiError({
           error,
           defaultError: 'postUserSchoolQuizProgressFailed',

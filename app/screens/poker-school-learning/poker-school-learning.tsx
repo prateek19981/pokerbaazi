@@ -27,7 +27,8 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
   const [refreshing, setRefreshing] = useState(false)
   const randomNumberRef = useRef(randomNumberGenerator())
 
-  const { learningCourses, learningCoursesChapterDetails } = store.PokerSchoolStore.Courses
+  // Do not remove videoStatus variable, it it being used to update progress here
+  const { learningCourses, learningCoursesChapterDetails, videoStatus } = store.PokerSchoolStore.Courses
 
   useEffect(() => {
     if (isFocused && learningCourses?.length === 0) {
