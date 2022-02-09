@@ -9,7 +9,8 @@ import { useStores } from '@models'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
-import { styles } from './guest-login-mobile-number.styles'
+import { makeStyles } from './guest-login-mobile-number.styles'
+import { useTheme } from '@theme'
 
 const MAX_LENGTH = 10
 
@@ -31,6 +32,9 @@ const signInConstraints = {
 const screenId = 'LoginMobileNumberScreen'
 
 export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const authDetails = store.AuthStore
   const { addListenForOTP } = store.OtpStore

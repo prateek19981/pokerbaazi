@@ -10,7 +10,8 @@ import { config } from '@config'
 
 import { useLoginCredentials } from './guest-login-credentials-hook'
 
-import { styles } from './guest-login-credentials.styles'
+import { makeStyles } from './guest-login-credentials.styles'
+import { useTheme } from '@theme'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -39,6 +40,8 @@ export interface LoginCredentialsProps {
 const screenId = 'LoginCredentialsScreen'
 
 export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const authDetails = store.AuthStore

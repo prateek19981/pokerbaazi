@@ -9,7 +9,8 @@ import { config } from '@config'
 import WalletIcon from './assets/wallet-icon.svg'
 import { useRegisterHook } from '../guest-register/guest-register-hook'
 
-import { styles } from './guest-register-invite.styles'
+import { makeStyles } from './guest-register-invite.styles'
+import { useTheme } from '@theme'
 
 export interface GuestRegisterInviteProps {
   route?: any
@@ -57,6 +58,9 @@ const registrationConstraints = {
 const screenId = 'RegisterInviteScreen'
 
 export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInviteProps> = ({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
 
   const [inviteCode, setInviteCode] = useState('')

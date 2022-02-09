@@ -18,7 +18,8 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { useRegisterHook } from './guest-register-hook'
-import { styles } from './guest-register.styles'
+import { makeStyles } from './guest-register.styles'
+import { useTheme } from '@theme'
 
 export interface GuestRegisterProps {}
 
@@ -52,6 +53,9 @@ const registrationConstraints = {
 const screenId = 'RegisterScreen'
 
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
 
