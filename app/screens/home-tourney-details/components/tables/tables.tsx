@@ -10,7 +10,8 @@ import { GameVariants, TourneyType } from '@constants'
 
 import TableNumberIcon from '../../assets/icon/table-number-icon.svg'
 
-import { styles } from './tables.styles'
+import { makeStyles } from './tables.styles'
+import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 59
 
@@ -21,6 +22,9 @@ export interface TablesScreenProps {
 
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { tourney, navigation } = props
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
@@ -73,7 +77,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     return (
       <View style={styles.ItemContainer}>
         <CardView isTouchable={!isEmptyTable}
-          style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.6 : 1 }]}
+          style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.4 : 1 }]}
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>

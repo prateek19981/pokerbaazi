@@ -8,9 +8,10 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { AppHaptics, images } from '@utils'
 
-import { styles } from './home-tourney-registered.style'
+import { makeStyles } from './home-tourney-registered.style'
 import { LOBBY_TYPE } from '@constants'
 import { SngListItem } from '../home-sit-and-go/components/sng-list-item/sng-list-item'
+import { useTheme } from '@theme'
 
 export interface TourneyRegisteredProps {
   navigation: any
@@ -32,6 +33,9 @@ export const HomeTourneyRegistered: React.FunctionComponent<TourneyRegisteredPro
   const store = useStores()
   const isSng = lobbyType === LOBBY_TYPE.SNG
   const { isRegisteredTourneyLoading, registeredTourneyList } = store.HomeTourneysListStore
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isMount, setMount] = useState(false)

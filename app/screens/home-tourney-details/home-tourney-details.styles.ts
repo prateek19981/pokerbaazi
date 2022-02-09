@@ -36,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   TourneyDetailText: {
-    color: colors.palette.grey4F,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey4F,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -67,8 +67,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DropDownContainer: {
-    backgroundColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,

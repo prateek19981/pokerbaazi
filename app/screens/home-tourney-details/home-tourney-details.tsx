@@ -248,7 +248,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     <Tooltip
       skipAndroidStatusBar={true}
       containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.palette.white}
+      backgroundColor={colors.screenBackgroundColorHigh}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       height={customProps.dropDownHeight}

@@ -2,14 +2,10 @@ import React, { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useR
 import { FlexStyle, I18nManager, Modal, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native'
 import { TooltipProps } from './tooltip.props'
 import { Device } from '@utils'
-import { styles } from './tooltip.style'
+import { makeStyles } from './tooltip.style'
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { CustomSafeAreaAssets } from '../custom-safe-area-view/custom-safe-area-view'
-
-const Triangle = ({ style, isDown }) => (
-  <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />
-)
 
 export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
   forwardRef((props: TooltipProps, ref) => {
@@ -19,6 +15,9 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     const [elementWidth, setElementWidth] = useState(0)
     const [elementHeight, setElementHeight] = useState(0)
     const insets = CustomSafeAreaAssets.useSafeAreaInsets()
+
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
 
     const {
       withOverlay = true,
@@ -37,6 +36,11 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       pointerColor,
       containerStyle = {},
     } = props
+
+    const Triangle = ({ style, isDown }) => (
+      <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />
+    )
+
     const renderedElement = useRef(null)
 
     const getElementPosition = (e, check = false) => {

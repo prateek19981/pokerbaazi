@@ -7,10 +7,10 @@ import { CustomImage, CardView, RecyclerView, LayoutProvider } from '@components
 import { convertNumberToCommasKLC, images, CustomSvg, Device } from '@utils'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
 import { ITEM_WIDTH } from '../prize/prize.styles'
-import { styles } from './entries.styles'
+import { makeStyles } from './entries.styles'
 
 const ITEM_HEIGHT = 59
 const LIST_ITEM_HEIGHT = 70
@@ -22,6 +22,9 @@ export interface EntriesScreenProps {
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { playerEntriesList } = store.HomeTourneysDetails
   const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)

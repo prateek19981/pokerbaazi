@@ -1,10 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   FlatListContentContainer: {
@@ -17,7 +18,7 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     paddingVertical: 20,
     paddingHorizontal: 14,
@@ -33,21 +34,21 @@ export const styles = StyleSheet.create({
   TextParagraph: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimary: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryBlack: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 

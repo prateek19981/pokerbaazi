@@ -4,9 +4,9 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { CustomImage, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
-import { styles } from './modal-screen.styles'
+import { makeStyles } from './modal-screen.styles'
 import { translate } from '@translate'
 import { CustomTouchableOpacity } from '../../../../components/custom-touchable-opacity'
 import { TourneyType } from '@constants'
@@ -33,6 +33,9 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
   } = props
   const store = useStores()
   const modalRef = useRef(null)
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const authDetails = store.AuthStore
   const { userBalance = 0, userPromoBalance = 0 } = authDetails

@@ -2,11 +2,11 @@ import React from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 
 import { CustomImage } from '../custom-image'
 
-import { styles } from './nudge.style'
+import { makeStyles } from './nudge.style'
 
 interface NudgeProps {
   icon?: string,
@@ -19,6 +19,9 @@ interface NudgeProps {
 
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
   const { title, description, actionText, onAction, onClose, icon } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   return (
     <View style={styles.NudgeContainer}>

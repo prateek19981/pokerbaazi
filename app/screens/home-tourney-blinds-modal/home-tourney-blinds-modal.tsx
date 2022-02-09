@@ -1,12 +1,12 @@
 import * as React from 'react'
 import { FunctionComponent } from 'react'
 import { FlatList, Text, TouchableOpacity, View } from 'react-native'
-import { styles } from './home-tourney-blinds-modal.styles'
+import { makeStyles } from './home-tourney-blinds-modal.styles'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { CustomSafeAreaView, Header } from '@components'
 
 export interface MainTourneyBlindsModalProps {
@@ -17,6 +17,9 @@ export const HomeTourneyBlindsModal: FunctionComponent<MainTourneyBlindsModalPro
   const store = useStores()
   const stakeDetails = store.HomeTourneysDetails.stakeDetails || []
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getLeftComponent = () => (
     <TouchableOpacity style={styles.H55} onPress={() => navigation.goBack()}>

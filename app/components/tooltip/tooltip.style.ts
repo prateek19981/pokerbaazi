@@ -1,9 +1,9 @@
 import { StyleSheet } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   down: {
     transform: [{ rotate: '180deg' }],
+    backgroundColor: colors.screenBackgroundColorLow,
   },
   triangle: {
     width: 0,
