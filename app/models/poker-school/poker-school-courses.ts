@@ -178,7 +178,7 @@ export const PokerSchoolCoursesModel = types
   }))
   .actions(self => ({
     getSchoolVideosStatus: () => {
-      self.videoStatus = { ...self.videoStatus, ...self.rootStore.PokerSchoolStore.appVideoProgress }
+      self.videoStatus = { ...self.rootStore.PokerSchoolStore.appVideoProgress, ...self.videoStatus }
     },
 
     getVideoStatus: (videoId) => {
@@ -205,14 +205,16 @@ export const PokerSchoolCoursesModel = types
     getUserWatchedDuration: (videoId) => {
       const videoObj = self.activeList.find(listObj => listObj?.id === videoId)
       if (self.videoStatus[videoId]?.watchedTime) {
-        if (formatHMSToSec(self.videoStatus[videoId].watchedTime) < formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) - 20) {
-          return formatHMSToSec(self.videoStatus[videoId]?.watchedTime)
-        } else if (self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
-          return formatHMSToSec(self.videoStatus[videoId]?.watchedTime) - 20
+        if (self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+          if (formatHMSToSec(self.videoStatus[videoId].watchedTime) < formatHMSToSec(formatStringToHHMMSS(videoObj.duration)) - 20) {
+            return formatHMSToSec(self.videoStatus[videoId]?.watchedTime)
+          } else {
+            return formatHMSToSec(self.videoStatus[videoId]?.watchedTime) - 20
+          }
         }
+        return formatHMSToSec(self.videoStatus[videoId]?.watchedTime)
       }
       return 0
-      // return self.videoStatus[videoId]?.watchedTime ? self.videoStatus[videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? formatHMSToSec(self.videoStatus[videoId]?.watchedTime) - 20 : formatHMSToSec(self.videoStatus[videoId]?.watchedTime) : 0
     },
 
     fetchCoursesList: flow(function* () {
@@ -244,8 +246,10 @@ export const PokerSchoolCoursesModel = types
       let completedCourseDuration = 0
       self.learningCoursesChapterDetails[courseId].forEach(chapterObj => {
         if (self.videoStatus[chapterObj.id] && chapterObj.type === SchoolItemType.VIDEO) {
-          if (self.videoStatus[chapterObj.id].status === SchoolQuizVideoFinalStatus.COMPLETED) {
+          if (self.videoStatus[chapterObj.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
             completedCourseDuration = completedCourseDuration + formatHMSToSec(formatStringToHHMMSS(chapterObj.duration))
+          } else if (self.videoStatus[chapterObj.id]?.watchedTime) {
+            completedCourseDuration = completedCourseDuration + formatHMSToSec(self.videoStatus[chapterObj.id]?.watchedTime)
           }
         }
       })
@@ -380,12 +384,17 @@ export const PokerSchoolCoursesModel = types
         self.isVideoCompleted = true
         yield Api.postUserSchoolProgress(payload)
         self.videoStatus[payload.bulkData[0].componentId] = {
-          status: SchoolQuizVideoFinalStatus.COMPLETED,
+          status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.videoStatus[payload.bulkData[0].componentId].status,
           watchedTime: self.videoStatus[payload.bulkData[0].componentId].watchedTime,
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
       } catch (error) {
+        self.videoStatus[payload.bulkData[0].componentId] = {
+          status: self.videoStatus[payload.bulkData[0].componentId].status,
+          watchedTime: self.videoStatus[payload.bulkData[0].componentId].watchedTime,
+        }
+        self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
         self.rootStore.showApiError({ error, defaultError: 'postUserSchoolVideoProgressFailed', sentryLogText: 'postUserSchoolVideoProgress' })
       }

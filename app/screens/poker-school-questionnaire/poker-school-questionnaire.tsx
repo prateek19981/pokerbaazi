@@ -34,10 +34,11 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const enabledSolution = props.route.params?.enabledSolution
   const goBackRoute = props.route.params?.goBackRoute
   const [isLoading, setIsLoading] = useState(true)
+  const [isQuizSubmitted, setIsQuizSubmitted] = useState(false)
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
   const randomNumberRef = useRef(randomNumberGenerator())
 
-  const { questionnaire, totalQuestions, userQuizzesResponses, isQuizSubmitted } = store.PokerSchoolStore.Quiz
+  const { questionnaire, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { quizType } = store.PokerSchoolStore.Courses
 
   const isShowSolution = userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED && enabledSolution
@@ -82,26 +83,34 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     }
   }, [currentQuestionIndex])
 
+  const sendQuizProgressRequest = async (userAnswers, currentQuizStatus) => {
+    if (userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED) return
+    const payload = {
+      bulkData: [{
+        'componentId': quizId,
+        'componentType': SchoolItemType.QUIZ,
+        'progressData': {
+          'status': currentQuizStatus,
+        },
+        'userAnswers': userAnswers,
+      }]
+    }
+    await store.PokerSchoolStore.Quiz.postUserSchoolQuizProgress(screenId, payload)
+  }
+
   const nextQuestionHandler = useCallback(async () => {
     if (totalQuestions === currentQuestionIndex + 1) {
       if (isShowSolution) {
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       } else {
-        const payload = {
-          bulkData: [{
-            'componentId': quizId,
-            'componentType': SchoolItemType.QUIZ,
-            'progressData': {
-              'status': SchoolQuizVideoFinalStatus.COMPLETED,
-            },
-            'userAnswers': userQuizzesResponses[quizId].userAnswers,
-          }]
-        }
-        await store.PokerSchoolStore.Quiz.postUserSchoolQuizProgress(screenId, payload)
-        await store.PokerSchoolStore.fetchUserProgress()
+        setIsQuizSubmitted(true)
+        await sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, SchoolQuizVideoFinalStatus.COMPLETED)
+        // await store.PokerSchoolStore.fetchUserProgress()
+        setIsQuizSubmitted(false)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }
     } else {
+      sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, userQuizzesResponses[quizId].status)
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
   }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])

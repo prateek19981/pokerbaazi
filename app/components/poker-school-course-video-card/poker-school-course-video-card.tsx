@@ -8,7 +8,7 @@ import { CircularProgress } from '../animated-circular-progress'
 import { StatusType } from '@constants'
 
 export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCourseVideoCardProps> = memo((props: PokerSchoolCourseVideoCardProps) => {
-  const { lessonTitle, onPress, containerStyle, lessonNumber, duration, videoProgress, videoStatus} = props
+  const { lessonTitle, onPress, containerStyle, lessonNumber, duration, videoProgress, videoStatus } = props
 
   const renderTickIcon = () => videoStatus ? colors.palette.blue06 : colors.palette.transparent
 

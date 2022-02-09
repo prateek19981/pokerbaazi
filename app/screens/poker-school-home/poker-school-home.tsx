@@ -83,7 +83,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   useEffect(() => {
     if (store.isAppMinimized) {
       (async () => {
-        await store.PokerSchoolStore.postUserSchoolBulkProgress()
+        // await store.PokerSchoolStore.postUserSchoolBulkProgress()
         await store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
       })()
     }
@@ -92,7 +92,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        store.PokerSchoolStore.postUserSchoolBulkProgress()
+        // store.PokerSchoolStore.postUserSchoolBulkProgress()
         store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
         BackHandler.exitApp()
         return true
@@ -124,7 +124,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.fetchUserProgress()
     await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
     setRefreshing(false)
   }
