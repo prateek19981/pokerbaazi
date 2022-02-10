@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     // height: 60,
     // borderTopLeftRadius: 10,
     // borderTopRightRadius: 10,

@@ -9,6 +9,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { TooltipProps } from './tooltip.props'
 import { makeStyles } from './tooltip.style'
+import { useTheme } from '@theme'
 
 export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
   forwardRef((props: TooltipProps, ref) => {
@@ -41,7 +42,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     } = props
 
     const Triangle = ({ style, isDown }) => (
-      <View style={StyleSheet.flatten([styles.triangle, style, isDown ? styles.down : {}])} />
+      <View style={StyleSheet.flatten([styles.Triangle, style, isDown ? styles.Down : {}])} />
     )
 
     const renderedElement = useRef(null)
