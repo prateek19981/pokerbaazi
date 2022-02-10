@@ -211,7 +211,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CountDown: {
-    color: colors.error,
+    color: colors.palette.redA80,
     fontFamily: fonts.medium,
     fontSize: 12,
   } as TextStyle,

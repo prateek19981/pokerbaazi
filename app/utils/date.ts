@@ -169,20 +169,20 @@ export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
   if (millisRemaining > 0) {
     const secondsRemaining = Math.floor(millisRemaining / 1000)
     if (secondsRemaining < 60) {
-      return `${secondsRemaining} secs`
+      return `${secondsRemaining}s`
     }
     const minutesRemaining = Math.floor(secondsRemaining / 60)
     if (minutesRemaining < 60) {
-      return `${minutesRemaining} mins`
+      return `${minutesRemaining}m`
     }
 
     const hoursRemaining = Math.floor(minutesRemaining / 60)
     if (hoursRemaining < 24) {
-      return `${hoursRemaining} hrs`
+      return `${hoursRemaining}h`
     }
 
     const daysRemaining = Math.floor(hoursRemaining / 24)
-    return `${daysRemaining} days`
+    return `${daysRemaining}d`
 
   }
   return ''
