@@ -12,7 +12,8 @@ import { Juspay } from '@services'
 
 import { AddedCardList, AddNewButton, PayOption } from './compoennts'
 
-import { styles } from './cashier-add-cash-method.styles'
+import { makeStyles } from './cashier-add-cash-method.styles'
+import { useTheme } from '@theme'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
@@ -30,6 +31,9 @@ const getBlockedOptions = (list) => {
 }
 
 export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const rootStore = useStores()
   const juspay = Juspay.getInstance()

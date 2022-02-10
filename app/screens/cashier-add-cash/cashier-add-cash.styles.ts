@@ -194,12 +194,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     borderRadius: 2,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     marginRight: 25
   },
 
   completeKYCText: {
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 12,
     fontFamily: fonts.regular,
   },

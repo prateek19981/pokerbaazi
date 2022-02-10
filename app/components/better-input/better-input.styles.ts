@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ActiveTitleStyle: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue4A,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     position: 'absolute',
     left: 0,
     fontSize: 14,

@@ -117,7 +117,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     inputRange: [0, 1],
     outputRange: [1, 0],
   })
-  const color = isFocused ? colors.palette.blue04 : colors.palette.greyBF
+  const color = isFocused
+    ? isDark ? colors.palette.whiteEA : colors.palette.blue04
+    : isDark ? colors.palette.whiteEA : colors.palette.greyBF
   const renderRightIcon = () => {
     if (secureTextEntry) {
       return (
