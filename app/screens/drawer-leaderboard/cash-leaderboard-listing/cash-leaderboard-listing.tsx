@@ -1,19 +1,22 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader, TinyCarousel, FilterButtons } from '@components'
+import { ScreenHeader, TinyCarousel, FilterButtons, LoadProgress } from '@components'
 import { useStores } from '@models'
 
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
 import { styles } from './cash-leaderboard-listing.styles'
+import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 
 export const CashLeaderboardListing = observer((props:any) => {
   const { title, promotionType } = props.route.params
 
   const store = useStores()
+
+  const [isLoading, setLoading] = useState(true)
 
   const { filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
@@ -22,6 +25,17 @@ export const CashLeaderboardListing = observer((props:any) => {
     : store?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
+    (async () => {
+      if (!filteredCashLeaderBoard.length) {
+        setLoading(true)
+        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
+        const promotion = store.LeaderboardStore.cashData.find(promotion => promotion.promotionType === promotionType)
+        store.LeaderboardStore.updateCashPromotion(promotion)
+        store.LeaderboardStore.updateCashListData(promotion.leaderboardGroup)
+      }
+      setLoading(false)
+    })()
+
     return () => {
       store.LeaderboardStore.updateCashListData([])
       store.LeaderboardStore.updateCashPromotion(null)
@@ -37,11 +51,15 @@ export const CashLeaderboardListing = observer((props:any) => {
       </View>
       <RecentWinnings />
       <View style={styles.FlatListContainer}>
-        <LeaderboardList
-          listData={filteredCashLeaderBoard}
-          listType={'cash'}
-          promotionType={promotionType}
-        />
+        {isLoading
+          ? <LoadProgress/>
+          : (
+            < LeaderboardList
+              listData={filteredCashLeaderBoard}
+              listType={'cash'}
+              promotionType={promotionType}
+              />
+            )}
       </View>
     </View>
   )

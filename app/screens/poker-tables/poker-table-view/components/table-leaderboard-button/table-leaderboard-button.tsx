@@ -10,6 +10,7 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button.styles'
+import { LeaderboardGameType } from '../../../../../models/leaderboard/constant'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -42,7 +43,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
     if (data.leaderboardId) {
       const { leaderboardId, groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
+      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
 
       const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
       store.LeaderboardStore.updateCashPromotion(cashPromotion)
