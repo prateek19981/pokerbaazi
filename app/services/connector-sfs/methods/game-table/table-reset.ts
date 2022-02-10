@@ -11,6 +11,9 @@ async function processResetData(this:RoomHandler, params) {
   result.turnSeatId = null
   result.timestamp = params.timestamp
 
+  const handId = { timestamp: null, message: '' }
+  this.fireAnimationEvent('table-zoom-update-hand-id', handId)
+
   this.setTableResetEvent(true)
 
   // Data event

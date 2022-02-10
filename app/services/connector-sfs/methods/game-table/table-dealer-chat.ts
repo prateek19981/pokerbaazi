@@ -4,6 +4,9 @@ import { RoomHandler } from '../../connector'
 function processDealerChat(this:RoomHandler, response) {
   if (response.dealerMessage && response.dealerMessage.includes('New Hand')) {
     const findingOpponents = { timestamp: null }
+    const handId = { timestamp: null, message: '' }
+    handId.message = response.dealerMessage.trim()
+    this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
     const result = { seats: [], timestamp: 0, userSeatId: null, currentUserData: null, previousUserSeatId: null }
     result.seats = this.userList
