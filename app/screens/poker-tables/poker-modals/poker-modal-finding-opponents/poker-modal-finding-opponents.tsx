@@ -1,15 +1,17 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TextInput, View, Text } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import { Text, TextInput, View } from 'react-native'
 import { styles } from './poker-modal-finding-opponents.style'
 import { LottieView } from '@components'
 import findingOpponents from './finding-opponent-lottie.json'
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
+import { Device } from '@utils'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
   forwardRef((props, ref) => {
     const containerRef = useRef<View>(null)
     const waitingTextRef = useRef<TextInput>(null)
     const waitingTimer = useRef(null)
+    const handIdRef = useRef(null)
 
     const show = useRef(() => {
       containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
@@ -27,9 +29,14 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
       waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 0 })
     }).current
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+    const updateHandId = useRef((text:string) => {
+      handIdRef.current && handIdRef.current.setNativeProps({ text })
+    }).current
+
+    useImperativeHandle(ref, () => ({ show, hide, updateHandId }))
 
     return (
+      <>
       <View ref={containerRef} style={styles.Container}>
         <LottieView
           autoPlay={true}
@@ -47,6 +54,13 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           defaultValue={'It may take few more minutes'}
         />
       </View>
+        {(Device.isDebug || Device.isStaging) && <TextInput
+          ref={handIdRef}
+          editable={false}
+          style={styles.HandIdTextStyle}
+          underlineColorAndroid={null}
+        />}
+      </>
     )
   }),
   () => true,

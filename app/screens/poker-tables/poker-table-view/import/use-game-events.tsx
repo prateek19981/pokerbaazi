@@ -876,7 +876,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     }
 
     else if (event === 'table-update-game-id') {
-      table.newGameEngine && table.setGameId(params.gameId)
+      table?.newGameEngine && table?.setGameId(params.gameId)
       sharedComponents.tabs.current && sharedComponents.tabs.current.updateGameId(currentTableIndex.current, params.gameId)
     }
 
@@ -890,6 +890,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
     else if (event === 'table-hide-finding-opponents') {
       modals.findingOpponents.current && modals.findingOpponents.current.hide()
+    }
+
+    else if (event === 'table-zoom-update-hand-id') {
+      modals.findingOpponents.current && modals.findingOpponents.current.updateHandId(params.message)
     }
 
   }, [table, gameState])

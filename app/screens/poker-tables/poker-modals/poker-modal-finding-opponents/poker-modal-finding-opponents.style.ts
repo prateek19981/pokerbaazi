@@ -42,5 +42,11 @@ export const styles = StyleSheet.create({
     lineHeight: 16 * Device.tableScale,
     color: colors.palette.greyCC,
     opacity: 0
+  },
+  HandIdTextStyle: {
+    textAlign: 'center',
+    fontSize: 10 * Device.tableScale,
+    lineHeight: 16 * Device.tableScale,
+    color: colors.palette.white,
   }
 })
