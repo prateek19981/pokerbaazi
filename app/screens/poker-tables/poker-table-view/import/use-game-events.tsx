@@ -129,7 +129,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     // console.log(`Event-${event}`, params)
 
     if (event === 'table-init') {
-      // Setting player rotation accordingly to the current position of user in 'table-seat-info' for zoom
+      // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
+
       if (gameState.state?.isZoomGame && params.isTableShifted) {
         return
       }
@@ -175,7 +176,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
         blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
       }
-      blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+      !params.isGameStarted && blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
       blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
       blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)

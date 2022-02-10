@@ -160,7 +160,11 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
   const gameNumberOfCards = getGameNumberOfCards.call(this)
 
   if (params.seatInfoRsponseData) {
-    params.seatInfoRsponseData.seatResponseDataList.forEach((user) => {
+    let userList = params.seatInfoRsponseData.seatResponseDataList
+    if (!params.gameInitResponseData) {
+      userList = userList.filter(user => user.userName === this.sfs.mySelf?._name)
+    }
+    userList.forEach((user) => {
       const state =
         flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
           ? 'none'
@@ -168,6 +172,9 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       let cards = []
       if (user.userName === this.sfs.mySelf?._name) {
         cards = getFormattedCards.call(this, currentUserCards)
+        if (!this.isTableShifted) {
+          this.previousUserSeatId = user.seatId - 1
+        }
       } else {
         cards = new Array(gameNumberOfCards).fill('CB')
       }
@@ -409,7 +416,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
   const isTableShifted = this.isTableShifted
 
-  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === this.sfs.mySelf._name)
+  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === this.sfs.mySelf._name) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
@@ -729,7 +736,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
-    this.fireAnimationEvent('table-init', gameState)
+    this.fireAnimationEvent('table-init', { isGameStarted: this.gameStarted, ...gameState })
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
     // Update table tabs game id

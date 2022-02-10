@@ -3,7 +3,31 @@ import { RoomHandler } from '../../connector'
 
 function processDealerChat(this:RoomHandler, response) {
   if (response.dealerMessage && response.dealerMessage.includes('New Hand')) {
+    const findingOpponents = { timestamp: null }
+
+    const result = { seats: [], timestamp: 0, userSeatId: null, currentUserData: null, previousUserSeatId: null }
+    result.seats = this.userList
+    result.timestamp = response.timestamp
+
+    const _currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
+    result.userSeatId = _currentUser?.seatId ?? -1
+
+    this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+    this.clearFindingOpponentTimeout()
+
     this.setGameStarted(true)
+    if (_currentUser?.seatId >= 0 && this.previousUserSeatId !== _currentUser?.seatId) {
+      result.currentUserData = _currentUser
+      result.timestamp = null
+      result.previousUserSeatId = this.previousUserSeatId
+      this.fireAnimationEvent('table-zoom-shift-seats', result)
+      this.previousUserSeatId = _currentUser.seatId
+    }
+    result.timestamp = response.timestamp
+    result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
+
+    this.fireAnimationEvent('table-zoom-players-show', result)
+    this.setPlayersChanged(true)
   }
 }
 

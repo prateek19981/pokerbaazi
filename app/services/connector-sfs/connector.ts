@@ -60,6 +60,7 @@ import { config } from '@config'
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
+export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
 
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
@@ -163,6 +164,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected tableResetEvent = false
   protected findingOpponentTimeout = null
   protected gameStarted = false
+  protected previousUserSeatId = null
 
   makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
@@ -845,7 +847,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
-      console.log(e, 'err')
+      console.log(e, 'onRoomJoined err')
     }
   }
 

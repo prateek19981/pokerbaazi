@@ -5,9 +5,10 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { RootNavigation } from '@utils'
 import { translate } from '@translate'
-import { v4 as uuid } from 'uuid';
+import { v4 as uuid } from 'uuid'
 
 import { MAX_OPEN_TABLES } from '@constants'
+import { Sentry } from '@services'
 
 export const PokerSetTables = observer(
   () => {
@@ -80,9 +81,11 @@ export const PokerSetTables = observer(
       }
       else if (event === 'join-zoom-game') {
         if (!data.isSuccess) {
+          const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
           Alert.alert(
-            "You have already joined this zoom lobby. Table will be opened soon."
+            message
           )
+          Sentry.log(`Cannot Join Table : ${message}`)
           setOpeningTable(false)
         }
       }

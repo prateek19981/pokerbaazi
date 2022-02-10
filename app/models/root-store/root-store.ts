@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry, SFS_MANUAL_DISCONNECTION_MSG } from '@services'
+import { Sentry, SFS_MANUAL_DISCONNECTION_MSG, SFS_USER_KICK_MSG } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -167,7 +167,7 @@ const rootAppStateActions = (self) => {
           })
           self.sfsLobbyConnector.on('disconnected', (reason) => {
             self.setSfsLobbyConnected(false)
-            if (reason !== SFS_MANUAL_DISCONNECTION_MSG) {
+            if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
               !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
             } else {
               self.setSfsLobbyConnector(null)
@@ -217,7 +217,7 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
-            if (reason === SFS_MANUAL_DISCONNECTION_MSG) {
+            if (reason === SFS_MANUAL_DISCONNECTION_MSG || reason === SFS_USER_KICK_MSG) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]
               delete self.isZoomLobbyConnected[address]
