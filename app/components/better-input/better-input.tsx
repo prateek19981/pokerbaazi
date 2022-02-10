@@ -47,7 +47,9 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
 
-  const color = isFocused ? colors.palette.blue04 : colors.palette.greyBF
+  const color = isFocused
+    ? isDark ? colors.palette.whiteEA : colors.palette.blue04
+    : isDark ? colors.palette.whiteEA : colors.palette.greyBF
   const placeholderOpacity = (isFocused || isValue) ? 0 : 1
 
   const animatedConfig = {
