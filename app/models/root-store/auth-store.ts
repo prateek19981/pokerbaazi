@@ -472,9 +472,9 @@ const authSessionActions = (self) => ({
     // Logout from firebase
     yield signOutFirebase()
     yield self.env.lobbyConnector.logout()
-    // Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
-    //   connector.logout()
-    // })
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.logout()
+    })
 
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
@@ -496,7 +496,13 @@ const authSessionActions = (self) => ({
     yield self.reset(true, true)
     yield signOutFirebase()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.disconnect()
+    })
     delete self.env.lobbyConnector
+    Object.keys(self.env.sfsConnector).forEach((port) => {
+      delete self.env.sfsConnector[port]
+    })
 
     return true
 

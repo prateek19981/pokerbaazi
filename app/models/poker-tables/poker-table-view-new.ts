@@ -202,6 +202,14 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
+          const currentUserName = self.room.sfs.mySelf._name
+          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            seatIds: self.room.userList
+              .filter((users) => users.username !== currentUserName)
+              .map((users) => users.seatId),
+            userWasSeated: false,
+            timestamp: Date.now(),
+          })
           const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
           const zoomBuyIn = {
             smallBlind: self.room.roomProperties.smallBlind,
@@ -288,18 +296,18 @@ const pokerTableModelHooks = (self) => ({
   changeToNewTable: flow(function* (data) {
     self.currentUserBustOut = false
     if (data.serverAddress !== self.serverAddress) {
-      self.setReplacingTable(true)
-      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === data.tableName)
-      if (exitTableIndex >= 0) {
-        const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-        yield self.rootStore.PokerTables.exitTable(exitTable, false)
-      }
+      const prevSeatId = self.room.previousUserSeatId
       self.destroyConnector()
       self.roomId = data.tableName
       self.serverAddress = data.serverAddress
       self.initializeConnector()
-      yield self.connect()
-      self.room?.setTableShifted(false)
+      self.room?.setTableShifted(true)
+      self.room.previousUserSeatId = prevSeatId
+      if (self.connector.connected && self.connector.sfs.isConnected) {
+        yield self.connector.joinRoomRequest(self.roomId)
+      } else {
+        yield self.connect()
+      }
     } else {
       // Sometimes previousTable is same as current table
       if (data.tableName !== self.roomId) {

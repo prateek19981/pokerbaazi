@@ -50,7 +50,6 @@ function getUserData(this: RoomHandler, username) {
 async function processSeatInfo(this: RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null, currentUserData: null }
   const findingOpponents = { timestamp: null }
-  let areSeatsChanged = false
 
   // TODO - Confirm leave seat use case
 
@@ -62,11 +61,6 @@ async function processSeatInfo(this: RoomHandler, params) {
         this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
       }, DURATION_BLOCKS.OPEN_CARDS_RESET_END),
     )
-  }
-
-  if (params.seatResponseDataList.length > 1) {
-    this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
-    this.clearFindingOpponentTimeout()
   }
 
   if (!currentUser) {
@@ -187,25 +181,6 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   }
 
-  // When seats are changed after game.all_data event
-  let previousUserSeatId = null
-  if (this.userList.length > 0) {
-    for (let i = 0; i < this.userList.length; i++) {
-      const user = params.seatResponseDataList.find((user) => user.userName === this.userList[i].username)
-      if (user && user.seatId - 1 !== this.userList[i].seatId) {
-        areSeatsChanged = true
-        break
-      }
-    }
-
-    if (areSeatsChanged) {
-      const currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
-      if (currentUser) {
-        previousUserSeatId = currentUser.seatId
-      }
-    }
-  }
-
   // Not showing sit out players
   params.seatResponseDataList.filter(user => user.caption !== 'Sitout').forEach((user) => {
     const state = getUserCaption.call(this, user)
@@ -230,40 +205,16 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   this.setUserList(result.seats)
 
+  if (!this.gameStarted) {
+    return
+  }
+
   const _currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
   result.userSeatId = _currentUser?.seatId ?? -1
 
-  if (areSeatsChanged && this.playersChanged) {
-    // If seats are changed clear previous player block and place them on latest seats
-    // console.log('table-player-init-clear')
-    this.fireAnimationEvent('table-player-init-clear', result)
-  } else {
-    if (this.userList.length === 1 && areSeatsChanged) {
-      // Shift user seat if it was changed
-      // console.log('table-zoom-shift-seat')
-      if (previousUserSeatId !== null) {
-        result.currentUserData = _currentUser
-        result.timestamp = null
-        result.previousUserSeatId = previousUserSeatId
-        this.fireAnimationEvent('table-zoom-shift-seats', result)
-      }
-    } else if (this.playersChanged) {
-      // after scale out animation use table-player-init
-      // console.log('table-player-init')
-      this.fireAnimationEvent('table-player-init', result)
-    } else if (this.userList.length > 1) {
-      // console.log('table-zoom-players-show')
-      if (previousUserSeatId !== null) {
-        result.currentUserData = _currentUser
-        result.timestamp = null
-        result.previousUserSeatId = previousUserSeatId
-        this.fireAnimationEvent('table-zoom-shift-seats', result)
-      }
-      result.timestamp = params.timestamp
-      result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
-      this.fireAnimationEvent('table-zoom-players-show', result)
-      this.setPlayersChanged(true)
-    }
+  if (this.playersChanged) {
+    // after scale out animation use table-player-init
+    this.fireAnimationEvent('table-player-init', result)
   }
 
   // Disabling sit out

@@ -58,7 +58,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       !!onOpen && onOpen()
       blockerMessageRef.current.setNativeProps({ text: message })
       blockerContainerRef.current && blockerContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      loaderRef.current.setNativeProps({ animating: true })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
 
       if (!timeoutRef.current && timeout && onTimeout) {
         timeoutRef.current = setTimeout(onTimeout, timeout)
@@ -104,7 +104,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
       clearTimeout(timeoutRef.current)
       timeoutRef.current = null
       if (!visibilityState.current) {
-        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+        loaderRef.current && loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         resolve(true)
       } else if (duration > 0) {
 
@@ -116,7 +116,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
 
           visibilityState.current = false
           blockerContainerRef.current && blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-          loaderRef.current.setNativeProps({ animating: false })
+          loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
           hideButton()
           resolve(true)
 
@@ -127,7 +127,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         opacity.setValue(0)
         visibilityState.current = false
         blockerContainerRef.current && blockerContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-        loaderRef.current.setNativeProps({ animating: false })
+        loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
         hideButton()
         resolve(true)
 

@@ -113,7 +113,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
     const isCurrentUserTurn = this.parseBool(response.userTurnOptions)
     const userTurnOptions = isCurrentUserTurn ? getTurnInfo.call(this, response) : null
 
-    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTimer'
+    gameSpinner.isExtraTimer = isCurrentUserTurn && gameSpinner.spinnerInfo.timerName === 'extraTime'
 
     gameState.turnSeatId = this.parseInt(seatId)
     gameState.timestamp = null
