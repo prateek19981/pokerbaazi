@@ -7,10 +7,10 @@ import { useStores } from '@models'
 import { TransactionType } from '@constants'
 import { translate } from '@translate'
 import { images } from '@utils'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 
 import { TransactionListItem } from '../transaction-list-item/transaction-list-item'
-import { styles } from './transaction-list.styles'
+import { makeStyles } from './transaction-list.styles'
 
 export interface TransactionListProps{
   transactionType: TransactionType
@@ -24,6 +24,8 @@ const getItemLayout = (data, index) => {
 }
 
 export const TransactionList: React.FunctionComponent<TransactionListProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const { lastWithdrawTxnId } = store.WithDrawStore

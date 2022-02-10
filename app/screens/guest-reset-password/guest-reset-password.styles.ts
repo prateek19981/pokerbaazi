@@ -1,14 +1,16 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   KeyboardView: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
-    flexGrow: 1
+    flexGrow: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Form: {
@@ -81,6 +83,13 @@ export const styles = StyleSheet.create({
     paddingTop: 9,
     paddingBottom: 8,
     backgroundColor: colors.palette.blue04,
+    borderRadius: 5
+  } as ViewStyle,
+
+  ChangeButtonDisabled: {
+    paddingTop: 9,
+    paddingBottom: 8,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     borderRadius: 5
   } as ViewStyle,
 

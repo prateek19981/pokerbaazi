@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardContainer: {
     paddingVertical: 12,
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 15,
-    borderBottomColor: colors.palette.greyF0,
+    borderBottomColor: isDark ? colors.palette.black27 : colors.palette.greyF0,
     borderBottomWidth: 1,
     paddingBottom: 8,
   } as ViewStyle,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   RightText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
   } as TextStyle,
 
   CardContent: {
@@ -104,14 +104,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BalanceText: {
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontSize: 16,
     lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   RewardBalanceText: {
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontSize: 18,
     lineHeight: 22,
     fontFamily: fonts.medium,

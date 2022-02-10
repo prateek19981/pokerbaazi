@@ -151,6 +151,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  NextButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   NextText: {
     color: colors.palette.white,
     fontSize: 16,

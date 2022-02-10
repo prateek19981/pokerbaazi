@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { FlowType, MfaType } from '@utils'
 import { useStores } from '@models'
@@ -12,7 +12,7 @@ import { useStores } from '@models'
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
-import { styles } from './guest-one-time-password.styles'
+import { makeStyles } from './guest-one-time-password.styles'
 
 export interface LoginOneTimePasswordScreenProps {
   route: {
@@ -27,6 +27,8 @@ export interface LoginOneTimePasswordScreenProps {
 }
 
 export const Otp = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -148,6 +150,8 @@ export const Otp = (props) => {
 }
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
   const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore
   const [timerValue, setTimerValue] = useState(25)
@@ -195,7 +199,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         ) : (
           <ScrollView contentContainerStyle={styles.ContentContainer}>
             <View style={styles.OtpNumberView}>
-              <Text>{`OTP sent to ${phoneNo}`}</Text>
+              <Text style={styles.OtpNumberViewText}>{`OTP sent to ${phoneNo}`}</Text>
             </View>
             <CardView style={styles.OtpContainer}>
               <Otp onSubmit={submit} otp={otp} setOTP={setOTP} />

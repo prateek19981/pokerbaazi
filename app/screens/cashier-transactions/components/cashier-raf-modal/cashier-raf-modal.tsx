@@ -4,8 +4,9 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomTouchableOpacity, SwipeModal } from '@components'
 
-import { styles } from '../../cashier-transactions.styles'
+import { makeStyles } from '../../cashier-transactions.styles'
 import InviteIcon from '../../assets/invite.svg'
+import { useTheme } from '@theme'
 
 export interface CashierRafModalProps {
   visible: boolean
@@ -13,6 +14,9 @@ export interface CashierRafModalProps {
 }
 
 export const CashierRafModal: React.FunctionComponent<CashierRafModalProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { visible, onClose } = props
   const navigation = useNavigation()
 

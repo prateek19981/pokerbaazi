@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
 
-import { styles } from './guest-reset-password.styles'
+import { makeStyles } from './guest-reset-password.styles'
 
 const CODE_LENGTH = { min: 8, max: 16 }
 
@@ -82,6 +82,8 @@ export interface GuestResetPasswordProps {
 }
 
 export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
 
@@ -207,6 +209,14 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
     }
   }
 
+  const getPasswordStatusColor = (flag) => {
+    if (flag) {
+      return isDark ? colors.palette.green22 : colors.palette.blue04
+    } else {
+      return isDark ? colors.palette.greyA2 : colors.palette.greyA2
+    }
+  }
+
   return (
     <>
       <ScreenHeader title={'Reset Password'} />
@@ -257,14 +267,14 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                     <Text
                       style={[
                         styles.ContentPasswordHeader,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        { color: getPasswordStatusColor(item.flag) },
                       ]}>
                       {item.symbol}
                     </Text>
                     <Text
                       style={[
                         styles.ContentPasswordSymbol,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        { color: getPasswordStatusColor(item.flag) },
                       ]}>
                       {item.header}
                     </Text>
@@ -298,6 +308,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 disabled={isFormValid() || isLoading || isLoadingOtp}
                 loading={isLoading || isLoadingOtp}
                 buttonStyle={[styles.ChangeButton]}
+                disabledStyle={[styles.ChangeButtonDisabled]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 containerStyle={styles.ButtonRadius}

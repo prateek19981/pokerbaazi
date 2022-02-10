@@ -133,6 +133,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 raised={true}
                 disabled={!emailUsername || !password || isLoading}
                 buttonStyle={styles.NextButtonContainer}
+                disabledStyle={styles.NextButtonContainerDisabled}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}

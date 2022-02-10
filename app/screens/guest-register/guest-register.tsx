@@ -212,6 +212,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
                 raised={true}
                 disabled={!mobile || !username || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
+                disabledStyle={styles.RegistrationButtonContainerDisabled}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}
                 loading={isLoading}

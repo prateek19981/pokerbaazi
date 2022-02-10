@@ -6,7 +6,8 @@ import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, Custom
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './guest-forgot-password.styles'
+import { makeStyles } from './guest-forgot-password.styles'
+import { useTheme } from '@theme'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -27,6 +28,8 @@ const SCREEN_ID = 'GuestForgotPassword'
 const NO_SPACES_REGEX = /^\S*$/
 
 export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
   const { requestOtp } = rootStore.OtpStore
@@ -80,6 +83,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
                 raised={true}
                 disabled={!emailUsername || isLoading}
                 buttonStyle={styles.NextButtonContainer}
+                disabledStyle={styles.NextButtonContainerDisabled}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}

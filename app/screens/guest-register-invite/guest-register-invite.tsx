@@ -193,6 +193,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
                 raised={true}
                 disabled={!mobile || !username || !inviteCode || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
+                disabledStyle={styles.RegistrationButtonContainerDisabled}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}
                 loading={isLoading}

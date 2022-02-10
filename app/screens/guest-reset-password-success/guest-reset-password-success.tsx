@@ -3,12 +3,14 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader, Button } from '@components'
-import { styles } from './guest-reset-password-success.styles'
-import { colors, Icon } from '@theme'
+import { Button, ScreenHeader } from '@components'
+import { makeStyles } from './guest-reset-password-success.styles'
+import { Icon, useTheme } from '@theme'
 
 export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() => {
   const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   return (
     <>

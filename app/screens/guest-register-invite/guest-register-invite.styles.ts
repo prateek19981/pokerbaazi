@@ -69,6 +69,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  RegistrationButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   RegisterButtonText: {
     fontSize: 16,
     fontFamily: fonts.regular,

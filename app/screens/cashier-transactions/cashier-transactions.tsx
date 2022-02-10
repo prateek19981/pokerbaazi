@@ -8,7 +8,8 @@ import { useStores } from '@models'
 import { CashierTransactionsTopNavigator } from '../../navigation/cashier-transactions-navigator'
 import { CashierRafModal, TransactionList } from './components'
 
-import { styles } from './cashier-transactions.styles'
+import { makeStyles } from './cashier-transactions.styles'
+import { useTheme } from '@theme'
 
 const screenId = 'MyTransaction'
 
@@ -21,6 +22,8 @@ export interface CashierTransactionsProps {
 }
 
 export const CashierTransactions: React.FunctionComponent<CashierTransactionsProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
 

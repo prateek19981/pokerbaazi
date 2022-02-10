@@ -139,6 +139,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  NextButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as TextStyle,
+
   NextText: {
     color: colors.palette.white,
     fontSize: 16,
@@ -166,7 +174,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right',

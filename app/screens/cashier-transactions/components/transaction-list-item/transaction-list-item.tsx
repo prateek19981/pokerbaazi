@@ -4,7 +4,7 @@ import { Text, View } from 'react-native'
 import { CardView, CustomButton, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -14,7 +14,7 @@ import ArrowUp from '../../assets/status-arrow-up.svg'
 import ArrowDown from '../../assets/status-arrow-down.svg'
 import RewardsStar from './assets/rewards-star.svg'
 
-import { styles } from './transaction-list-item.styles'
+import { makeStyles } from './transaction-list-item.styles'
 
 export interface TransactionListItemProps {
   transaction: any
@@ -23,6 +23,8 @@ export interface TransactionListItemProps {
 }
 
 const DepositCode = ({ depositCode }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   if (depositCode) {
     return (
@@ -41,6 +43,8 @@ const DepositCode = ({ depositCode }) => {
 }
 
 const DropDownArrow = ({ isVisible, isStatusDetailVisible, onPress }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   if (isVisible) {
     return (
       <CustomTouchableOpacity style={styles.ViewStatusButton} onPress={onPress}>
@@ -54,6 +58,8 @@ const DropDownArrow = ({ isVisible, isStatusDetailVisible, onPress }) => {
 }
 
 export const TransactionListItem = (props: TransactionListItemProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const {

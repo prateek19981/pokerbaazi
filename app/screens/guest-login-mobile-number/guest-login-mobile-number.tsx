@@ -113,6 +113,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
                 onPress={onSubmit}
                 disabled={!mobile || isLoading}
                 loading={isLoading}
+                disabledStyle={styles.NextButtonContainerDisabled}
               />
             </View>
           </CardView>
