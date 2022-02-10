@@ -38,6 +38,11 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
   const handleNavigate = useRef((item) => {
     if (item.key === 'poker-school') {
       Linking.openURL(item.navigationParams.uri)
+    } else if (item.key === 'helpdesk') {
+      const { getProfileQueryString } = store.UserStore
+      const queryString = getProfileQueryString()
+      const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
+      navigation.navigate(item.navigateTo, newNavigationParams)
     } else {
       if (item.key === 'baazi-fair-play') {
         trackEventCleverTap(TRACK_EVENTS.BAAZI_FAIR_PLAY_CLICK, store.AuthStore)

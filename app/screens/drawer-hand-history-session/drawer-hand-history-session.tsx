@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage } from '@components'
+import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -62,6 +62,7 @@ const HandItem = (props) => {
 
 export const DrawerHandHistorySession = observer(() => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
@@ -96,7 +97,17 @@ export const DrawerHandHistorySession = observer(() => {
       <ScreenHeader title={'Hand History Session'}/>
       {isHandHistoryLoading ? (
         <LoadProgress visible={true}/>
-      ) : (
+      ) : !startDateTime ? (
+          <GenericErrorLottie
+            detail={'Oops! We are facing some issues while fetching the data. Please try again later'}
+            actionText={'Go Back'}
+            onPress={() => { navigation.goBack() }}
+            lottieSource={images['image_no_results']}
+            isLottie={false}
+            isImage={true}
+          />
+      )
+        : (
         <>
           <View style={styles.HeaderContainer}>
             <View style={styles.ItemHeader}>
@@ -177,7 +188,7 @@ export const DrawerHandHistorySession = observer(() => {
             }
           />
         </>
-      )}
+          )}
     </View>
   )
 })

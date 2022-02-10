@@ -99,19 +99,26 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const goBack = () => {
-    if (gameState.state?.isFreeRollTourney) {
-      navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
-    } else if (gameState.state?.isSng) {
-      navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
-    } else if (gameState.state?.isTourney) {
-      navigation.navigate('HomeTourney', { from: 'PokerTable' })
-    } else if (gameState.state?.isPrivateTable) {
-      navigation.navigate('HomePrivateGames')
-    } else if (gameState.state?.isPracticeGame) {
-      navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
-    } else {
-      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+    const navigationParams: any = {
+      from: 'PokerTable',
+      disableAnimation: true
     }
+    let screen = "HomeCashGames"
+    if (gameState.state?.isFreeRollTourney) {
+      screen = 'HomePracticeGames'
+    } else if (gameState.state?.isSng) {
+      screen = 'HomeSitAndGo'
+    } else if (gameState.state?.isTourney) {
+      screen = 'HomeTourney'
+    } else if (gameState.state?.isPrivateTable) {
+      screen = 'HomePrivateGames'
+    } else if (gameState.state?.isPracticeGame) {
+      screen = 'HomePracticeGames'
+      navigationParams.tab = 'TAB2'
+    } else {
+      navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
+    }
+    navigation.navigate('HomeNavigator', { screen, params: navigationParams })
   }
 
   useEffect(() => (

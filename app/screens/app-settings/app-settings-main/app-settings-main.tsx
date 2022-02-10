@@ -41,6 +41,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         'Love Dark Mode ? 😉',
         'Coming soon to your favourite poker app'
       )
+    } else if (item.key === 'helpdesk') {
+      const { getProfileQueryString } = store.UserStore
+      const queryString = getProfileQueryString()
+      const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
+      navigation.navigate(item.navigateTo, newNavigationParams)
     } else {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }

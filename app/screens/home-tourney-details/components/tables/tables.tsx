@@ -45,6 +45,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }],
+        disableAnimation: true
       }
     })
   }
@@ -73,11 +74,12 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
+    const opacity = isEmptyTable ? 0.4 : 1
 
     return (
       <View style={styles.ItemContainer}>
         <CardView isTouchable={!isEmptyTable}
-          style={[styles.ItemContentContainer, { opacity: isEmptyTable ? 0.4 : 1 }]}
+          style={[styles.ItemContentContainer, { opacity }]}
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
