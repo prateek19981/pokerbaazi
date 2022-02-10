@@ -1,18 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Animated, FlatList, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, FlatList, Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, CustomScrollBar, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomImage, CustomScrollBar, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { config } from '@config'
-
-import { makeStyles } from './cashier-add-cash.styles'
 import { SNACKBAR_STATUS } from '@constants'
+
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
+
+import { makeStyles } from './cashier-add-cash.styles'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -167,14 +167,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               appliedDepositCode ? (
                 <View style={styles.CouponView}>
                   <Text style={styles.CouponCodeText}>{appliedDepositCode}</Text>
-                  <TouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
+                  <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
                     <Icon name={'header-cross-filled'} size={14} color={colors.inverseBlackWhiteColor} />
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 </View>
               ) : (
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigateTo('CashierOffers')}>
+                <CustomTouchableOpacity onPress={() => navigateTo('CashierOffers')}>
                   <Text style={styles.CouponCodeApplyText}>Apply Offer</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )
             }
             contextMenuHidden={true}
@@ -186,27 +186,22 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         <View style={styles.AddDefaultMoneyContainer}>
           {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => {
             return (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 key={index}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 onPress={() => pushDefaultValue(String(item.amount || item))}
                 style={styles.AddDefaultMoneyView}
               >
                 <Text style={styles.AddDefaultMoneyText}>
                   {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
                 </Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )
           })}
         </View>
 
-        <TouchableOpacity
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          style={styles.AddCashButton}
-          onPress={onAddCash}
-        >
+        <CustomTouchableOpacity style={styles.AddCashButton} onPress={onAddCash}>
           <Text style={styles.AddCashText}>ADD CASH</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
 
         <Text style={styles.DescriptiveText}>
           To play In PokerBaazi, you need to be 18 years or above, and not a resident of
@@ -295,9 +290,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               autoFocus={true}
               onChangeText={handleNameTextChange}
             />
-            <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+            <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
               <Text style={styles.ButtonText}>PROCEED</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </CardView>
         </ScrollView>
       </View>
@@ -340,15 +335,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                   <View style={styles.SectionHeaderTextContainer}>
                       <Text style={styles.SectionMainTitle}>Featured Offers</Text>
                   </View>
-                  <TouchableOpacity
-                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                    onPress={() => navigateTo('CashierOffers')}
-                  >
+                  <CustomTouchableOpacity onPress={() => navigateTo('CashierOffers')}>
                     <View style={styles.SectionHeaderRedirectionContainer}>
                       <Text style={styles.SectionRedirectionText}>View All</Text>
                       <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20}/>
                     </View>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 </View>
                 <View style={styles.FeaturedCarouselContainer}>
                   <AnimatedFlatList
@@ -394,13 +386,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
                 <View style={styles.Row}>
                   {kycRemainingSteps.kycRemainingStep ? (
-                    <TouchableOpacity
-                      onPress={() => navigation.navigate('DrawerKycWrapper')}
-                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                      style={styles.completeKYCButton}
-                    >
+                    <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerKycWrapper')} style={styles.completeKYCButton}>
                       <Text style={styles.completeKYCText}>COMPLETE KYC</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   ) : null}
                   <Text
                     style={[

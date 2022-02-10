@@ -13,6 +13,7 @@ import {
   LeaderboardDailyWinnings
 } from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 import { useTheme } from '@theme'
+import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 
 interface CashLeaderboardProps {}
 
@@ -32,7 +33,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
+        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
         setIsLoading(false)
       })()
     })

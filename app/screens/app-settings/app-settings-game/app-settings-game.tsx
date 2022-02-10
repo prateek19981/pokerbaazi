@@ -4,8 +4,9 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, ScreenHeader, Switch } from '@components'
 import { useTheme } from '@theme'
-import { makeStyles } from './app-settings-game.styles'
 import { useStores } from '@models'
+
+import { makeStyles } from './app-settings-game.styles'
 
 interface AppSettingsGameProps {}
 
@@ -38,7 +39,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
             onValueChange={(value) => onToggleSwitchHandler(value, item)}
           />
         </View>
-        <View style={[styles.SettingsBottomBorder, (index + 1) === settingOptions.length && styles.SettingsBottomBorderDisabled]}></View>
+        <View style={[styles.SettingsBottomBorder, (index + 1) === settingOptions.length && styles.SettingsBottomBorderDisabled]}/>
       </CustomTouchableOpacity>
     )
   }

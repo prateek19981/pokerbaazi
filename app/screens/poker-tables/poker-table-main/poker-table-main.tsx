@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
+import { Alert, BackHandler, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenBlocker, StatusBar } from '@components'
+import { CustomTouchableOpacity, ScreenBlocker, StatusBar } from '@components'
 import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -303,15 +303,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true}/>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+      <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
 
       {
         store.PokerTables.openTables.length
-          ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+          ? <CustomTouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
             <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           : null
       }
       { canRenderModals && sharedComponents.modals }

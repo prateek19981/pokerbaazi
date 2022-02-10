@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Text, View } from 'react-native'
 import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, HeaderAddCashButton } from '@components'
+import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
@@ -133,8 +133,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity key={`key-${index}`}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+        <CustomTouchableOpacity key={`key-${index}`}
           style={styles.DropDownItem}
           onPress={() => {
             navigateTo &&
@@ -144,7 +143,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
         >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ))}
     </View>
   )

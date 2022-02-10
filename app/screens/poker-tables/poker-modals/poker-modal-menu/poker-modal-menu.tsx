@@ -1,17 +1,9 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
-import {
-  CustomImage,
-  CustomImageRef,
-  CustomTouchableOpacity,
-  Divider,
-  HeaderAddCashButton,
-  IconAvatar,
-  SwipeModal,
-} from '@components'
+import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, IconAvatar, SwipeModal } from '@components'
 import { Device, AppHaptics, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -47,7 +39,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{view: TouchableOpacity, image: CustomImageRef}>>([1, 2, 3].map(() => ({
+  const tourneyOptionRef = useRef<Array<{view: View, image: CustomImageRef}>>([1, 2, 3].map(() => ({
     view: null,
     image: null,
   }))).current

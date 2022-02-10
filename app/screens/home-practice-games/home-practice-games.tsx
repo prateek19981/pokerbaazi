@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton } from '@components'
+import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
@@ -80,15 +80,14 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {finalDropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity
+        <CustomTouchableOpacity
           key={`key-${index}`}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.DropDownItem}
           onPress={() => { navigateTo && navigation.navigate(navigateTo, navigationParams); tooltipRef.current.toggleTooltip() } }
         >
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ))}
     </View>
   )

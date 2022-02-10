@@ -1,14 +1,14 @@
 import React, { FunctionComponent } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
+import { images } from '@utils'
+
 import { AppTheme } from '../../../models/app-static-config/app-static-config-store'
 import { makeStyles } from './app-settings-theme.styles'
-import { config } from '@config'
-import { images } from '@utils'
 
 interface AppSettingsThemeProps {}
 
@@ -25,11 +25,7 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
 
   const renderAppTheme = (text, appTheme: AppTheme) => {
     return (
-      <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        style={styles.AppThemeItemContainer}
-        onPress={() => onPressAppThemeChange(appTheme)}
-      >
+      <CustomTouchableOpacity style={styles.AppThemeItemContainer} onPress={() => onPressAppThemeChange(appTheme)}>
         <Text style={styles.AppThemeItemContainerText}>{text}</Text>
         <CustomImage
           style={
@@ -39,7 +35,7 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
           }
           source={images['image_checkbox']}
         />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

@@ -1,21 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, Keyboard, ScrollView, Text, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import debounce from 'lodash/debounce'
 
-import { BetterInput, CardView, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, Device } from '@utils'
+import { BetterInput, CardView, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
+import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
+import { colors } from '@theme'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog/tds-dialog'
-import { styles } from './cashier-commission.styles'
-import { DIALOG_STATE } from '@constants'
 import TDSIcon from './assets/tds-icon.svg'
-import { colors } from '@theme'
 import SliderDragArrow from '../cashier-withdraw-funds/assets/slider-drag-arrow.svg'
-import moment from 'moment'
+
+import { styles } from './cashier-commission.styles'
 
 export interface CashierCommissionProps {
   route?: any
@@ -38,40 +37,26 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const { commission } = store.CashierStore
 
   const {
-    postWithdrawAmount,
-    updateAmountToWithDraw,
-    withdrawMoney,
     withdrawDone,
-    toggleWithdrawDoneStatus,
     isPostWithdrawAmountLoading,
     isWithdrawAmountLoading,
     isTDSDialogOpen,
-    toggleTDSDialog,
     tdsStore,
-    toggleTransferSuccessModal,
     isAmountTransferred,
-    toggleTransferConfirmDialog,
     isTransferConfirmDialogOpen,
     perTransactionAmountLimitCommission,
     dailyTransactionAmountLimitCommission,
     dailyTransactionAmountLimitUsedCommission,
     withdrawProcessedBy,
   } = store.WithDrawStore
-  const { showDialog, showDialogWithView } = store.ToasterStore
-  const { isOTPDialogOpen, requestOtp, sendingOTP, toggleOTPDialog, otpError } = store.OtpStore
 
-  const {
-    taxableAmount = 0,
-    nonTaxableAmount = 0,
-    tds = 0,
-    fee = 0,
-  } = tdsStore
+  const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
-  useEffect(useCallback(() => {
-    (async () => {
-      await store.WithDrawStore.getWithdrawLimits()
-    })()
-  }, []))
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0 } = tdsStore
+
+  useEffect(() => {
+    store.WithDrawStore.getWithdrawLimits()
+  }, [])
 
   useFocusEffect(useCallback(() => {
     (async () => {
@@ -89,8 +74,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const openTransferConfirmDialog = () => {
-    toggleTransferConfirmDialog(false)
-    showDialog({
+    store.WithDrawStore.toggleTransferConfirmDialog(false)
+    store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.commissionTransferConfirmHeader',
@@ -99,9 +84,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       buttons: [
         {
           actionText: 'OKAY',
-          action: () => {
-            withdrawMoney(screenId, '', true, isTransferring.current)
-          },
+          action: () => store.WithDrawStore.withdrawMoney(screenId, '', true, isTransferring.current),
         },
         {
           actionText: 'CANCEL',
@@ -112,22 +95,19 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     })
   }
 
-  const withdrawAmount = debounce(async () => {
-    await updateAmountToWithDraw(withdrawalAmount)
-    await postWithdrawAmount(screenId, true, isTransferring.current)
-  }, 500)
+  const withdrawAmount = async () => {
+    await store.WithDrawStore.updateAmountToWithDraw(withdrawalAmount)
+    await store.WithDrawStore.postWithdrawAmount(screenId, true, isTransferring.current)
+  }
 
   const renderPopUpForTransactionLimitExceed = () => {
     return (
       <View style={styles.PopUpContent}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          disabled={false}
-          style={styles.PendingStatusContainer}
-        >
+        <CustomTouchableOpacity style={styles.PendingStatusContainer}>
           <View style={styles.PendingTextStatusContainer}>
             <Text style={styles.LeftTextStatus}>Pending</Text>
           </View>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <View style={styles.DetailsView}>
           <View style={styles.ArrowView}>
             <View style={styles.TopOuterCircle}>
@@ -145,7 +125,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               instant</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
+              <Text style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll) }</Text>
             </View>
           </View>
         </View>
@@ -156,14 +136,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const renderPopUpForDailyLimitExhaust = () => {
     return (
       <View style={styles.PopUpContent}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          disabled={false}
-          style={styles.PendingStatusContainer}
-        >
+        <CustomTouchableOpacity style={styles.PendingStatusContainer}>
           <View style={styles.PendingTextStatusContainer}>
             <Text style={styles.LeftTextStatus}>Pending</Text>
           </View>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <View style={styles.DetailsView}>
           <View style={styles.ArrowView}>
             <View style={styles.TopOuterCircle}>
@@ -181,7 +158,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               every day</Text>
             <View style={styles.PopUpProcessingView}>
               <Text style={styles.ProcessingByText}>Processing By</Text>
-              <Text style={styles.ProcessingTimeText}>{moment(withdrawProcessedBy, 'DD-MM-YYYY hh:mm A').format('lll')}</Text>
+              <Text style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll)}</Text>
             </View>
           </View>
         </View>
@@ -191,7 +168,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
-      showDialog({
+      store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
         header: 'accountApi.kycPendingHeader',
@@ -212,7 +189,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       return
     }
     if (isWithdraw && withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimitCommission) {
-      showDialogWithView({
+      store.ToasterStore.showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
@@ -237,7 +214,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       return
     }
     if (isWithdraw && withdrawalAmount && dailyTransactionAmountLimitUsedCommission + Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
-      showDialogWithView({
+      store.ToasterStore.showDialogWithView({
         id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
@@ -265,12 +242,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     withdrawAmount()
   }
   const onOTPSubmit = (otp) => {
-    otp && withdrawMoney(screenId, otp, true, isTransferring.current)
+    otp && store.WithDrawStore.withdrawMoney(screenId, otp, true, isTransferring.current)
   }
 
   const otpRequest = () => {
     const payload = { 'send_for': 'withdraw' }
-    !sendingOTP && requestOtp(screenId, payload)
+    !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
   }
 
   useEffect(() => {
@@ -284,7 +261,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       setWithdrawalAmount('')
       updateCashierData()
       navigation.navigate('CashierTransactions', { screen: 'Commission' })
-      toggleWithdrawDoneStatus(false)
+      store.WithDrawStore.toggleWithdrawDoneStatus(false)
     })
     return () => { task.cancel() }
   }
@@ -294,8 +271,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       // on success of transfer
       updateCashierData()
       setWithdrawalAmount('')
-      toggleTransferSuccessModal(false, true)
-      showDialog({
+      store.WithDrawStore.toggleTransferSuccessModal(false, true)
+      store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.NONE,
         header: 'accountApi.transferAmountSuccessHeader',
@@ -311,7 +288,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }, [withdrawDone])
 
   const onTdsProceed = () => {
-    toggleTDSDialog(false)
+    store.WithDrawStore.toggleTDSDialog(false)
     otpRequest()
   }
 
@@ -357,20 +334,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 }}
               />
               <View style={styles.CommissionButtonContainer}>
-                <TouchableOpacity
-                  onPress={async () => await onTransaction()}
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.TransferButton}
-                >
+                <CustomTouchableOpacity style={styles.TransferButton} onPress={async () => await onTransaction()}>
                   <Text style={styles.ButtonText}>TRANSFER</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={async () => await onTransaction(true)}
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.WithdrawButton}
-                >
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={styles.WithdrawButton} onPress={async () => await onTransaction(true)}>
                   <Text style={styles.ButtonText}>WITHDRAW</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </CardView>
             <CardView style={styles.WithdrawLimitContainer}>
@@ -432,12 +401,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => { toggleOTPDialog(screenId, false) }}
+        onClose={() => store.OtpStore.toggleOTPDialog(screenId, false)}
         isIncorrectOtp={otpError}
       />
       <TdsDialog
         show={isTDSDialogOpen}
-        onClose={() => { toggleTDSDialog(false) }}
+        onClose={() => store.WithDrawStore.toggleTDSDialog(false) }
         header={'TDS Alert!'}
         data={[
           { info: 'Total Withdrawal', value: addCommasToNumber(+withdrawalAmount) },

@@ -1,9 +1,9 @@
 import React, { useCallback, useRef } from 'react'
-import { ScrollView, Text, View, TouchableOpacity, Animated } from 'react-native'
+import { ScrollView, Text, View, Animated } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, StatusBar, CustomImage } from '@components'
+import { CardView, StatusBar, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
@@ -125,13 +125,13 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
         {
           Device.isDebug &&
-          <TouchableOpacity style={styles.Button} onPress={toggleEventQueue} activeOpacity={0.2}>
+          <CustomTouchableOpacity style={styles.Button} onPress={toggleEventQueue}>
             <Text style={styles.ButtonText}>{`${store.PokerTables.isEventQueueEnabled ? 'Disable' : 'Enable'} event queue`}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
-        <TouchableOpacity style={styles.Button} onPress={resetAsyncStorage} activeOpacity={0.2}>
+        <CustomTouchableOpacity style={styles.Button} onPress={resetAsyncStorage} >
           <Text style={styles.ButtonText}>Clear AsyncStorage</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
 
         <Animated.View style={[styles.ClearStoreAlert, alertStyle]} >
           <CustomImage style={styles.ClearStoreAlertIcon} source={images['image_ready']} />

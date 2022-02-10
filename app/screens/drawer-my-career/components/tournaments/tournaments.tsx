@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
-import { ScrollView, Text, View, TouchableOpacity } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, Filter, LoadProgress, CustomImage } from '@components'
 import { colors, Icon, useTheme } from '@theme'
+import { CardView, CustomImage, CustomTouchableOpacity, Filter, LoadProgress } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { DIALOG_STATE } from '@constants'
@@ -30,11 +30,11 @@ const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   return (
-    <TouchableOpacity onPress={onPress} style={styles.CenteredRow}>
+    <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
       {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
       <Text numberOfLines={1} style={textStyle}>{text}</Text>
       {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }
 

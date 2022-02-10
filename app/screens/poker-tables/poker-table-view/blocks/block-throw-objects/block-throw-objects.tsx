@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, TouchableOpacity } from 'react-native'
+import { Animated, Easing } from 'react-native'
 
-import { LottieView } from '@components'
+import { CustomTouchableOpacity, LottieView } from '@components'
 
 import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -9,7 +9,7 @@ import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const ThrowObject = memo(
   forwardRef((props: ThrowObjectProps, ref: any) => {

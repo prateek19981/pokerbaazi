@@ -1,11 +1,12 @@
 import React, { FunctionComponent } from 'react'
-import { Text, TouchableOpacity } from 'react-native'
+import { Text } from 'react-native'
 
-import { config } from '@config'
+import { useTheme } from '@theme'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { CustomButtonProps } from './custom-button.props'
 import { makeStyles } from './custom-button.style'
-import { useTheme } from '@theme'
 
 export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
 
@@ -15,12 +16,12 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
     ...restProps
   } = props
 
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   return (
-    <TouchableOpacity style={[styles.CustomButtonContainer, style]} activeOpacity={config.BUTTON_ACTIVE_OPACITY} {...restProps}>
+    <CustomTouchableOpacity style={[styles.CustomButtonContainer, style]} {...restProps}>
       <Text style={styles.CustomButtonLabel}>{label}</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

@@ -1,12 +1,12 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { Alert, Animated, BackHandler, InteractionManager, TouchableOpacity, View, NativeModules } from 'react-native'
+import { Alert, Animated, BackHandler, InteractionManager, View, NativeModules } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   AudioPlayerComponent,
   CardView,
-  Carousel,
+  Carousel, CustomTouchableOpacity,
   HeaderAddCashButton,
   IconHeader,
   Nudge,
@@ -216,13 +216,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       <HeaderAddCashButton showBalance/>
       {
         Device.isFull &&
-         <TouchableOpacity onPress={() => navigateToNotifications()}>
+         <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
            <IconHeader icon='header-notification' color={colors.palette.white} size={24} style={styles.TableRoundButton} />
            {isNewNotificationsAvailable &&
             <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
               <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
             </CustomSvg.Svg>}
-         </TouchableOpacity>
+         </CustomTouchableOpacity>
       }
     </View>
   )

@@ -1,18 +1,17 @@
 import React, { useEffect, useState, useRef } from 'react'
-import { TouchableOpacity, View, Text, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
+import { View, Text, RefreshControl, FlatList, Animated, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { zip } from 'react-native-zip-archive'
 import * as RNFileSystem from 'react-native-fs'
 import { useNavigation } from '@react-navigation/core'
 
-import { Button, CardView, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
+import { Button, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, PdfViewer, ScreenHeader, Tooltip } from '@components'
 import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
-import { config } from '@config'
 
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
 import { styles } from './cashier-tds-cetificate.style'
@@ -186,7 +185,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   const renderItem = ({ item, index }) => {
     return (
       <CardView style={styles.CertificateView}>
-        <TouchableOpacity style={styles.CertificateWrapper} onPress={() => showPreview(item.quarter, item.tdsUri)}>
+        <CustomTouchableOpacity style={styles.CertificateWrapper} onPress={() => showPreview(item.quarter, item.tdsUri)}>
           <View style={styles.CertificateContentInfo} >
             <View style={styles.Certificate}>
               <PdfViewer resource={item.tdsUri} style={styles.PdfView} onLoad={() => onPdfLoad(index)} onError={onPdfLoadError}/>
@@ -201,10 +200,10 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
               <Text style={styles.CertificateDate}>{yearlyQuarters[item.quarter - 1].to}</Text>
             </View>
           </View>
-        </TouchableOpacity>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.DownloadButton} onPress={() => saveCertificate(item)}>
           <Text style={styles.DownloadText} >{translate(`tdsCertificate.download`)}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </CardView>
     )
   }
@@ -243,11 +242,9 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
   const renderPopover = () => {
     return <>
       {sessions.map((session) => (
-        <TouchableOpacity key={session}
-          style={styles.ChangeSessionButton}
-          onPress={() => onFinancialYearChange(session)}>
+        <CustomTouchableOpacity key={session} style={styles.ChangeSessionButton} onPress={() => onFinancialYearChange(session)}>
           <Text>{session}</Text>
-        </TouchableOpacity>))
+        </CustomTouchableOpacity>))
       }
     </>
   }
@@ -267,9 +264,9 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           height={customProps.dropDownHeight}
           width={customProps.dropDownWidth}
         >
-          <TouchableOpacity onPress={tooltipToggle} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <CustomTouchableOpacity onPress={tooltipToggle} >
             <Text style={styles.SelectLeaderboard}>{translate(`tdsCertificate.selectDifferentYear`)}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
 
         </Tooltip>
       </View>

@@ -1,6 +1,6 @@
 import React from 'react'
-import { View, Text, TouchableOpacity, Linking } from 'react-native'
-import { CardView } from '@components'
+import { View, Text, Linking } from 'react-native'
+import { CardView, CustomTouchableOpacity } from '@components'
 import { styles } from './style'
 
 export const BannedUser = () => {
@@ -11,13 +11,13 @@ export const BannedUser = () => {
           uh-oh! You are unfortunately not eligible for this reward promotion.
         </Text>
         <Text style={styles.NormalText}>
-          Incase of any further queries, write to us at
+          In case of any further queries, write to us at
         </Text>
-        <TouchableOpacity onPress={() => Linking.openURL('mailto:support@example.com')}>
+        <CustomTouchableOpacity onPress={() => Linking.openURL('mailto:support@example.com')}>
           <Text style={styles.SupportEmailText}>
             abc@gmail.com
           </Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </CardView>
     </View>
   )

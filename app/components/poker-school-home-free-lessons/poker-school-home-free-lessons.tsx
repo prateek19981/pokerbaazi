@@ -1,26 +1,19 @@
 import React, { memo } from 'react'
-import {
-  Text, TouchableOpacity,
-  View,
-} from 'react-native'
+import { Text, View } from 'react-native'
+
+import { colors, Icon } from '@theme'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomImage } from '../custom-image'
 
 import { PokerSchoolHomeFreeLessonsProps } from './poker-school-home-free-lessons.props'
 import { styles } from './poker-school-home-free-lessons.styles'
-import { CustomImage } from '../custom-image'
-import { colors, Icon } from '@theme'
 
 export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHomeFreeLessonsProps> = memo((props: PokerSchoolHomeFreeLessonsProps) => {
-  const {
-    thumbnailSource,
-    lesson = () => null,
-    gameType,
-    audience,
-    duration,
-    title,
-  } = props
+  const { thumbnailSource, lesson, gameType, audience, duration, title } = props
 
   return (
-    <TouchableOpacity style={styles.Container} onPress={lesson} activeOpacity={0.6}>
+    <CustomTouchableOpacity style={styles.Container} onPress={lesson}>
       <View style={styles.ImageContainer}>
         <CustomImage source={{ uri: thumbnailSource }} style={styles.Thumbnail} resizeMode={'cover'} />
         <Icon name='play'
@@ -38,6 +31,6 @@ export const PokerSchoolHomeFreeLessons: React.FunctionComponent<PokerSchoolHome
       </View>
       <Text numberOfLines={2}
         style={styles.Title}>{title}</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

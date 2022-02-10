@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 
 import { styles } from './recents-winnings.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 export const RecentWinnings = observer(() => {
   const navigation = useNavigation()
@@ -17,16 +18,20 @@ export const RecentWinnings = observer(() => {
 
   const handleButtonClick = () => navigation.navigate('CompleteLeaderboardListing')
 
+  const onNoWinningsPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+
   const NoWinningView = () => (
-    <ImageBackground source={images.image_recent_winning_bg} style={styles.ImageBgStyle}>
-      <View style={styles.ImageBgContentContainer}>
-        <Image source={images.image_no_winning} style={styles.NoWinningHeaderIcon} />
-        <View style={styles.NoWinningTitleContainer}>
-          <Text style={styles.NoWinningSubTitleText}>No winnings yet,</Text>
-          <Text style={styles.NoWinningSubTitleText}>Keep playing, keep winning!</Text>
+    <CustomTouchableOpacity onPress={onNoWinningsPress}>
+      <ImageBackground source={images.image_recent_winning_bg} style={styles.ImageBgStyle}>
+        <View style={styles.ImageBgContentContainer}>
+          <Image source={images.image_no_winning} style={styles.NoWinningHeaderIcon} />
+          <View style={styles.NoWinningTitleContainer}>
+            <Text style={styles.NoWinningSubTitleText}>No winnings yet,</Text>
+            <Text style={styles.NoWinningSubTitleText}>Keep playing, keep winning!</Text>
+          </View>
         </View>
-      </View>
-    </ImageBackground>
+      </ImageBackground>
+    </CustomTouchableOpacity>
   )
 
   const WinningView = () => (

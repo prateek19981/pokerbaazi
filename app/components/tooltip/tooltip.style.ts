@@ -1,11 +1,12 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  down: {
+  Down: {
     transform: [{ rotate: '180deg' }],
     backgroundColor: colors.screenBackgroundColorLow,
-  },
-  triangle: {
+  } as ViewStyle,
+
+  Triangle: {
     width: 0,
     height: 0,
     backgroundColor: colors.palette.transparent,
@@ -16,11 +17,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-  },
-  container: {
+  } as ViewStyle,
+
+  Container: {
     flex: 1,
-  },
-  closeOnlyOnBackdropPressViewWrapper: {
+  } as ViewStyle,
+
+  CloseOnlyOnBackdropPressViewWrapper: {
     position: 'absolute',
-  },
+  } as ViewStyle,
+
+  PointerContainer: {
+    position: 'absolute',
+  } as ViewStyle
+
 })

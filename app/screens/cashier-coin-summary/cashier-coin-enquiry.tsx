@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal } from '@components'
+import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import moment from 'moment'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import DateRangeIcon from './assets/date-range-icon.svg'
 import CoinsAccumulated from './assets/coins-accumulated.svg'
@@ -66,24 +65,16 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
           <View style={styles.DateSectionContainer}>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(startDate).format('MMM DD YYYY')}</Text>
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.IconContainer}
-                onPress={() => setStartDatePickerVisibility(true)}
-              >
+              <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setStartDatePickerVisibility(true)}>
                 <DateRangeIcon height={24} width={24} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
             <Text style={styles.DateSeparator}> - </Text>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.IconContainer}
-                onPress={() => setEndDatePickerVisibility(true)}
-              >
+              <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setEndDatePickerVisibility(true)}>
                 <DateRangeIcon height={24} width={24} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </View>
 
@@ -125,7 +116,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         isVisible={isStartDatePickerVisible}
         mode='date'
         headerTextIOS={'Select Start Date'}
-        display={Platform.OS === 'ios' ? 'inline' : 'default'}
+        display={Device.isIOS ? 'inline' : 'default'}
         maximumDate={new Date()}
         onConfirm={handleStartDateConfirm}
         onCancel={hideStartDatePicker}
@@ -139,7 +130,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         isVisible={isEndDatePickerVisible}
         mode='date'
         headerTextIOS={'Select End Date'}
-        display={Platform.OS === 'ios' ? 'inline' : 'default'}
+        display={Device.isIOS ? 'inline' : 'default'}
         maximumDate={new Date()}
         onConfirm={handleEndDateConfirm}
         onCancel={hideEndDatePicker}

@@ -1,21 +1,11 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
+import { BetterInput, Button, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CustomPicker,
-  LoadProgress,
-  PickerText,
-  RNDateTimePickerModal,
-  CustomImage
-} from '@components'
-import { Device, validate, images } from '@utils'
+import { Device, validate, images, formatDate, DATE_FORMAT } from '@utils'
 import { config } from '@config'
 
 import {
@@ -110,7 +100,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }, [formState.inputValues.documentType, show])
 
   const onDobChange = (date) => {
-    date = moment(date).format('DD-MM-YYYY')
+    date = formatDate(date, DATE_FORMAT.DD_MM_YYYY_DASH)
     dispatch({ value: date, input: 'dob', errorMsg: '' })
     setDatePickerVisibility(false)
   }
@@ -419,7 +409,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 <Animated.View style={[styles.OverFlowHidden, {
                   height: Animated.multiply(isDobRequired, 80)
                 }]}>
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
+                  <CustomTouchableOpacity style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
                     <DateRangeIcon height={18} width={18} />
                     <View style={styles.DobTextContainer}>
                       {formState.inputValues.dob ? (
@@ -428,7 +418,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                         <Text style={styles.Placeholder}>DOB</Text>
                       )}
                     </View>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                   {formState.inputValidities.dob ? (
                     <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
                   ) : (

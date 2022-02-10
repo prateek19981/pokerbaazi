@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
-import { Text, View, TouchableOpacity } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
@@ -36,9 +36,9 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               <View style={styles.ContentWrapper} >
                 {isShareableContent &&
                   <View style={styles.TimerWrapper} >
-                    <TouchableOpacity activeOpacity={0.5} onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
+                    <CustomTouchableOpacity onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
                       <CustomImage source={images['image_red_delete']} style={styles.DeleteIcon} />
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   </View>}
                 <View style={styles.Content} >
                   <View style={styles.TopContent}>
@@ -81,10 +81,10 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
               </View>
               {
                 isShareableContent &&
-                <TouchableOpacity activeOpacity={0.5} onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
+                <CustomTouchableOpacity onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
                   <Text style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</Text>
                   <CustomImage source={images['image_share']} style={styles.shareIcon} />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               }
             </View>
           </>

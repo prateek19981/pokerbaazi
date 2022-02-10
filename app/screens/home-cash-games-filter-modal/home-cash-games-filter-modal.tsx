@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
-import { Animated, Easing, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import cloneDeep from 'lodash/cloneDeep'
@@ -10,7 +10,7 @@ import { useStores } from '@models'
 import { MENU_ITEM_HEIGHT, styles } from './home-cash-games-filter-modal.styles'
 import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
 import { Device } from '@utils'
-import { CustomSafeAreaView, CheckBox, Header } from '@components'
+import { CustomSafeAreaView, CheckBox, Header, CustomTouchableOpacity } from '@components'
 
 const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -72,7 +72,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
 
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
-      let newForm: {}
+      let newForm: ObjectType
 
       switch (filterName) {
         case 'sortBy':
@@ -128,7 +128,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           const isSelected = form[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={title}
               activeOpacity={1}
               style={styles.SelectionContainer}
@@ -143,7 +143,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                 title={title}
                 textStyle={textStyle}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </View>
@@ -157,7 +157,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           const isSelected = form[key]
           const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={index}
               activeOpacity={1}
               style={styles.SelectionContainer}
@@ -172,7 +172,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                 title={title}
                 textStyle={textStyle}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </View>
@@ -206,15 +206,15 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
   }
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getRightComponent = () => (
-    <TouchableOpacity style={styles.ItemRightHeaderContainer} onPress={onClear}>
+    <CustomTouchableOpacity style={styles.ItemRightHeaderContainer} onPress={onClear}>
       <Text style={styles.ClearAllButton}>Clear All</Text>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (
@@ -236,11 +236,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
           leftComponent={getLeftComponent()}
           centerComponent={getCenterComponent()}
           rightComponent={getRightComponent()}
-          containerStyle={{
-            backgroundColor: colors.palette.blue04,
-            paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-            height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-          }}
+          containerStyle={styles.HeaderContainer}
         />
 
         <View style={styles.FilterCategory}>
@@ -266,7 +262,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
               const numSelectedFilters = getNumSelectedFilters(options)
 
               return (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   key={index}
                   onPress={() => {
                     setCurrentSection(index)
@@ -296,7 +292,7 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
                     {index === 0 && form.sortBy}
                     {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
                   </Animated.Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )
             })}
           </Animated.View>
@@ -304,9 +300,9 @@ export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModa
         </View>
         <View style={styles.ModalButtonContainer}>
           <View style={styles.ApplyButton}>
-            <TouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
+            <CustomTouchableOpacity style={styles.ApplyChangesButtonContainer} onPress={onSubmit}>
               <Text style={styles.ApplyFilter}>Apply</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>

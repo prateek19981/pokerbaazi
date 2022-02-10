@@ -1,17 +1,17 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
+import { useTheme } from '@theme'
+
+import { OfferListItemNew } from './components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-offers.styles'
-import { translate } from '@translate'
-import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
-import { OfferListItemNew } from './components/offer-list-item-new/offer-list-item-new'
-import { config } from '@config'
-import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 124
 const screenId = 'Offers'
@@ -83,32 +83,27 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={'Offers'}
-      />
+      <ScreenHeader title={'Offers'} />
+
       {/* Enter Coupon View */}
       <View style={styles.TopContainer}>
-        <CardView style={styles.InputContainer}>
+        <CardView style={styles.InputCardContainer}>
           <BetterInput
             placeholder={'Enter Coupon Code'}
             isAnimationRequired={false}
             autoFocus={false}
-            containerStyle={{ flex: 1, borderBottom: 0 }}
+            containerStyle={styles.InputContainer}
             isUnderline={false}
             onChangeText={text => onChangeHandler(text)}
             ref={couponRef}
             value={couponCode}
             returnKeyType={'done'}
             onFocus={sendFirebaseEvent}
-            style={{ color: colors.inverseBlackWhiteColor }}
+            style={styles.Input }
           />
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.ForgotPasswordView}
-            onPress={() => applyForCoupon({ code: couponCode })}
-          >
+          <CustomTouchableOpacity style={styles.ForgotPasswordView} onPress={() => applyForCoupon({ code: couponCode })}>
             <Text style={styles.ApplyText}>APPLY</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
       </View>
       <View style={styles.TabsContainer}>

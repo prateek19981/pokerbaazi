@@ -1,8 +1,9 @@
 import React, { FunctionComponent } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
+import { CustomTouchableOpacity } from '@components'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -36,7 +37,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     }
 
     return (
-      <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.SubContainer}>
         <Text style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</Text>
         <Text style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)}
@@ -44,7 +45,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
         </Text>
         <Text style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
         <Text style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

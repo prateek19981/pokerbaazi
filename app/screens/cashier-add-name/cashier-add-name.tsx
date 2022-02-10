@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 
@@ -67,9 +67,9 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
             autoFocus={true}
             onChangeText={handleNameTextChange}
           />
-          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <Text style={styles.ButtonText}>PROCEED</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
       </ScrollView>
     </CustomSafeAreaView>

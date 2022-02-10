@@ -1,14 +1,13 @@
 import React, { useEffect, useRef, useState, FunctionComponent, memo, useCallback } from 'react'
-import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { config } from '@config'
 import { Sentry } from '@services'
 
 import {
@@ -196,9 +195,9 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
 
       const renderNudgeIcon = (stages, name) => {
         return !isExpended ? (
-          <TouchableOpacity style={styles.NudgeButtonContainer} onPress={() => onPressNudge(stages, name)}>
+          <CustomTouchableOpacity style={styles.NudgeButtonContainer} onPress={() => onPressNudge(stages, name)}>
             <CustomImage source={images['image_refer_nudge_icon']} style={styles.ShareButton} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         ) : (
           <View style={styles.ShareButton} />
         )
@@ -271,11 +270,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       const ListItem = memo(() => {
         return (
           <CardView style={styles.CardView}>
-            <TouchableOpacity
-              style={styles.ContentContainer}
-              onPress={toggleArrow}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            >
+            <CustomTouchableOpacity style={styles.ContentContainer} onPress={toggleArrow}>
               <>
                 <View style={styles.TopContent}>
                   <Text style={styles.ContentValue}>{item.referralName}</Text>
@@ -294,7 +289,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
                 {renderNudgeIcon(item.stages, item.referralName)}
                 <AnimatedArrow shouldRotate={isExpended} />
               </>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
             <AnimatedBox shouldShow={isExpended} />
           </CardView>
         )

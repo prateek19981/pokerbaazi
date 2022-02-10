@@ -18,7 +18,7 @@ export const styles = StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
-  AddCradIconConatiner: {
+  AddCardIconContainer: {
     height: 18,
     width: 26,
     borderRadius: 2,

@@ -1,21 +1,22 @@
-import * as React from 'react'
-import { useCallback } from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback } from 'react'
+import { ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, Header, IconAvatar, LoadProgress } from '../../components'
+import { observer } from 'mobx-react-lite'
+import moment from 'moment'
+
+import { CustomImage, CardView, Header, IconAvatar, LoadProgress, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { observer } from 'mobx-react-lite'
-import { styles } from './drawer-leaderboard-user-model.styles'
+
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
 import Prize from './assets/prize-icon.svg'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
-import moment from 'moment'
-import { CustomImage } from '@components'
+
+import { styles } from './drawer-leaderboard-user-model.styles'
 
 export interface DrawerLeaderboardUserProps {
   route: {
@@ -40,10 +41,11 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
   if (props.route.params?.currentUser) dataName = currentUser
 
   const navigation = useNavigation()
+
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (

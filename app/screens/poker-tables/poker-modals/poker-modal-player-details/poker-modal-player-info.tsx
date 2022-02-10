@@ -1,11 +1,10 @@
 import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 import { translate } from '@translate'
 
 import { styles } from './poker-modal-player-details.styles'
@@ -187,10 +186,10 @@ export const PlayerInfo = memo(
     })).current
 
     const infoField = useRef((fieldName) => (
-      <TouchableOpacity style={styles.RowAlignedText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { onInfoIconPress(fieldName) }}>
+      <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
         <Text style={styles.CategoryText}>{fieldName}</Text>
         <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )).current
 
     const StatsRow = useRef(() => {
@@ -331,15 +330,15 @@ export const PlayerInfo = memo(
 
     const ShowDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
           <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
           <Text style={styles.OrangeProgressBarText}>WTSD</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
           <Text style={styles.BlueProgressBarText}>WSD</Text>
           <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <View style={styles.ShowDownProgressContainer}>
           <TextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
           <TextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
@@ -354,12 +353,12 @@ export const PlayerInfo = memo(
             {
               tabs.map((tab, index) => {
                 return (
-                  <TouchableOpacity onPress={() => onTabChange(index)} key={tab} style={styles.TabLabelContainer}>
+                  <CustomTouchableOpacity onPress={() => onTabChange(index)} key={tab} style={styles.TabLabelContainer}>
                     <View style={styles.TabLabelContainer}>
                       <Text style={styles.TabLabelText}>{tab}</Text>
                     </View>
                     <View ref={tabRef[index]} style={styles.ActiveTabIndicator} />
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )
               })
             }
@@ -424,7 +423,7 @@ export const PlayerInfo = memo(
     const OpponentDetails = useRef(() => (
         <View style={styles.NotesContainer}>
           <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
-            <TouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
+            <CustomTouchableOpacity onPress={editPlayerNotes} activeOpacity={1}>
               <TextInput
                 pointerEvents={'none'}
                 editable={false}
@@ -436,7 +435,7 @@ export const PlayerInfo = memo(
                 multiline={true}
                 textAlignVertical={'top'}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </ScrollView>
           <ColorTags/>
           <Text style={styles.StaticText}>{translate('pokerTable.colorTagPlayer')}</Text>
@@ -445,9 +444,9 @@ export const PlayerInfo = memo(
 
     const renderItem = useRef(({ item }) => {
       return (
-      <TouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={styles.LottieIcon} source={item.image} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
       )
     }).current
 
@@ -487,9 +486,9 @@ export const PlayerInfo = memo(
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0)} style={styles.PlayerIconStyle} />
               <CustomImage style={styles.SunFlareImage} source={images['image_sun_flare']} />
-              <TouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+              <CustomTouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo}>
                 <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar}/>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>

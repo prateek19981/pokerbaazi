@@ -1,9 +1,9 @@
 import React, { useCallback, FunctionComponent } from 'react'
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Divider, IconAvatar, CustomImage } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -41,19 +41,15 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const renderSocialMediaIcons = () => {
     return socialMedia.map(item => (
-      <TouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
+      <CustomTouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
         <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     ))
   }
 
   return (
     <View style={styles.Container}>
-      <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        style={styles.UserInfoContainer}
-        onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}
-      >
+      <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
         <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
         <View style={styles.UserDetails}>
           <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
@@ -63,22 +59,17 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         <View style={styles.ProfileArrow}>
           <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white} />
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
 
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <TouchableOpacity
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}
-          style={styles.Button}
-        >
+        <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
           <Icon name={'lobby-drawer-my-profile'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>My Profile</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
             onPress={() => {
               navigation.dispatch(DrawerActions.closeDrawer())
               navigation.navigate('Cashier')
@@ -87,153 +78,111 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           >
             <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Cashier</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('CashierOffers')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
             <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && rewardsEnabled && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('Rewards')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
             <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('DrawerMyCareer')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('CashierTransactions')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
             <Icon name={'lobby-drawer-my-transactions'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Transactions</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('DrawerMyTickets')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
             <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Tickets</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}>
             <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('DrawerHandHistory')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
             <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>Hand History</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
+            style={styles.Button}
             onPress={() => navigation.navigate('BrowserView', {
               uri: config.BAAZI_FAIR_PLAY,
               title: 'Baazi Fair Play',
               showHeader: false,
             })}
-            style={styles.Button}>
+          >
             <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
-        <TouchableOpacity
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          onPress={() => onPressNavigateToScreen('More')}
-          style={styles.Button}
-        >
+        <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
           <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
           <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         {Device.isFree && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
+            style={styles.Button}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
                 uri: config.HOW_TO_PLAY_POKER,
                 title: 'How To Play Poker',
               })
             }
-            style={styles.Button}
           >
             <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>How To Play Poker</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {Device.isFree && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
+            style={styles.Button}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
                 uri: config.TERMS_OF_USE_FREE,
                 title: 'Terms of Use',
               })
             }
-            style={styles.Button}
           >
             <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Terms of Use</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {!Device.isRelease && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={store.AppStaticConfigStore.toggleRewards}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
             <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>{rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
         {!Device.isRelease && (
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => onPressNavigateToScreen('FantasyGameView')}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('FantasyGameView')}>
             <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogout} style={styles.Button}>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </ScrollView>
       {socialMedia?.length ? (
         <>
@@ -241,12 +190,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
         </>
       ) : null}
-      <TouchableOpacity
+      <CustomTouchableOpacity
         style={styles.HelpContainer}
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         onPress={() => {
-          const { getProfileQueryString } = store.UserStore
-          const queryString = getProfileQueryString()
+          const queryString = store.UserStore.getProfileQueryString()
           navigation.navigate('BrowserView', {
             uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
@@ -283,7 +230,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             </View>
           }
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 })

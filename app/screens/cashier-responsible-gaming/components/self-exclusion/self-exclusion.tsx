@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Text, TouchableOpacity } from 'react-native'
+import { Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
-import { CardView, CustomPicker, DatePicker, PickerText } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { Device } from '@utils'
@@ -109,9 +109,9 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
-        <TouchableOpacity onPress={onSubmit} style={styles.Button}>
+        <CustomTouchableOpacity onPress={onSubmit} style={styles.Button}>
           <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <Text style={styles.FooterText}>
         By clicking self exclude, I confirm my self-exclusion and agree to
           <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>

@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, countdown, images } from '@utils'
+import { convertNumberToCommasKLC, getCountDownTime, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -186,8 +186,8 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
       {
         text === BUTTON_TEXT.ACTIVE && (
         <View style={styles.StopWatchContainer}>
-          <Icon name={'stopwatch'} color={colors.error} />
-          <Text style={styles.CountDown}>Ends in {countdown(item.endDate, item.endTime)}</Text>
+          <Icon name={'stopwatch'} color={colors.palette.redA80} size={15}/>
+          <Text style={styles.CountDown}>Ends in {getCountDownTime(`${item.endDate} ${item.endTime}`)}</Text>
         </View>
         )
       }

@@ -1,13 +1,13 @@
 import * as React from 'react'
 import { useCallback, useEffect } from 'react'
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, Header, IconAvatar, LoadProgress } from '../../components'
+import { CardView, CustomTouchableOpacity, Header, IconAvatar, LoadProgress } from '../../components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { makeStyles } from './lobby-winners-model.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
@@ -49,9 +49,9 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
   }, [])
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = () => (

@@ -1,9 +1,8 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
-import { config } from '@config'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { styles } from './poker-modal-deal-action.styles'
@@ -34,7 +33,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     return (
       <View ref={containerRef} style={styles.Container}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ButtonDeal} onPress={handleDealModal}>
+        <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
           <CustomImage
             style={styles.ButtonDealGlowImage}
             source={images['image_table_switch_active']}
@@ -48,7 +47,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
             resizeMode={'contain'}
           />
           <Text style={styles.DealText}>DEAL</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     )
   }))

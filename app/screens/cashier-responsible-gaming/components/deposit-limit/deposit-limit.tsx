@@ -1,9 +1,9 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, LoadProgress } from '@components'
+import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -363,14 +363,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
             <View style={styles.Container}>
               <View style={styles.UpperInnerContainer}>
-                <TouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
+                <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
                   <Icon name={'arrow-up'} color={colors.palette.green22} />
                   <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
                   <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
                   <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <ScrollView contentContainerStyle={styles.ScrollView}>
                 {depositLimitFields.map((item, index) => {
@@ -379,9 +379,9 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               </ScrollView>
               {(isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
-                  <TouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
+                  <CustomTouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
                     <Text style={styles.ButtonText}>SAVE</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                   <Text style={styles.FooterText}>
                     By clicking save, I confirm my self-exclusion and agree to
                     <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>

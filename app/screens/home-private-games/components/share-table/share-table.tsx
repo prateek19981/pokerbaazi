@@ -32,7 +32,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const inviteCodeRef = useRef(null)
-  const { params = {} } = props?.route
+  const { params = {} } = props?.route || {}
   const { item = {}, created = false } = params
   const privateTableShareTitle = translate(`accountApi.privateTableShareTitle`)
   const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATE_TABLE_CODE__', item.inviteCode)
@@ -116,7 +116,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomTouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
+          <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
             <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
           </CustomTouchableOpacity>
         </View>

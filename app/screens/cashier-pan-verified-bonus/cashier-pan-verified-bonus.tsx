@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, LottieView, ScreenHeader } from '@components'
+import { CustomTouchableOpacity, LoadProgress, LottieView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import bonusLottie from './assets/bonus-chest.json'
@@ -51,9 +51,9 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
           </View>
 
           <View style={styles.ButtonWrapper}>
-            <TouchableOpacity onPress={onPlayNowPress} style={styles.LobbyButton}>
+            <CustomTouchableOpacity onPress={onPlayNowPress} style={styles.LobbyButton}>
               <Text style={styles.LobbyButtonText}>PLAY NOW</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       )}

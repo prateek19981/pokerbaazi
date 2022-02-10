@@ -1,9 +1,13 @@
 import React, { useCallback, useState } from 'react'
-import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { colors, Icon, useTheme } from '@theme'
+import { FlatList, Text, TextInput, View } from 'react-native'
 import debounce from 'lodash/debounce'
-import { makeStyles } from './search-list.style'
+
+import { Icon, useTheme } from '@theme'
+
 import { Button } from '../rn-elements'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { makeStyles } from './search-list.style'
 
 const ITEM_HEIGHT = 56
 
@@ -30,12 +34,12 @@ export const SearchList: React.FunctionComponent<SearchListProps> = (props) => {
   const renderItem = useCallback(({ item }) => {
     const { label } = item
     return (
-      <TouchableOpacity style={styles.LabelContainer} onPress={() => { setSelectedItem(item) }}>
+      <CustomTouchableOpacity style={styles.LabelContainer} onPress={() => { setSelectedItem(item) }}>
         <Text style={styles.LabelContainerText}>{label}</Text>
         {label === selectedItem?.label && (
           <Icon name={'tick-icon'} size={25} color={colors.palette.green00} />
         )}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [selectedItem, isDark])
 
@@ -59,9 +63,9 @@ export const SearchList: React.FunctionComponent<SearchListProps> = (props) => {
     <View style={styles.Container}>
       <View style={styles.SearchBoxContainer}>
         <TextInput value={searchText} style={styles.SearchInput} placeholder={searchPlaceholder} onChangeText={onChangeText} />
-        <TouchableOpacity onPress={() => { onChangeText('') }}>
+        <CustomTouchableOpacity onPress={() => { onChangeText('') }}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <FlatList
         data={searchedList}

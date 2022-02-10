@@ -1,5 +1,5 @@
 import React from 'react'
-import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { makeStyles } from './header-add-cash-button.style'
 import { Device, convertNumberToCommasKLC, images } from '@utils'
 import { Icon, useTheme } from '@theme'
@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
 import { IconHeader } from '../icon-header'
 import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const screenId = 'HeaderAddCashButton'
 
@@ -57,7 +58,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
 
   if (Device.isFull) {
     return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
+      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
         {isBalanceInitiallyFetched ? (
           totalBalance > 10
             ? <Text style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</Text>
@@ -70,11 +71,11 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
         <View style={[styles.AddIconWrapper, addIconWrapper]}>
           <Icon name={'addition'} color={colors.palette.white} size={addIconSize}/>
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   } else {
     return (
-      <TouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
+      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
         {isBalanceInitiallyFetched ? (
           <Text style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</Text>
@@ -86,7 +87,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
         <View style={styles.AddIconWrapper}>
           <Icon name={'addition'} color={colors.palette.white} size={12}/>
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

@@ -1,13 +1,11 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import debounce from 'lodash/debounce'
+import { Text, TextInput, View } from 'react-native'
 
-import { CircularProgress, SwipeModal } from '@components'
+import { CircularProgress, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { styles } from './poker-modal-rebuy.styles'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -109,7 +107,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
     }
   }
 
-  const reBuy = debounce(async (isDoubleReBuy: boolean) => {
+  const reBuy = async (isDoubleReBuy: boolean) => {
     if (isAutoRebuy.current) {
 
       if (isDoubleReBuy) {
@@ -124,7 +122,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
     isAutoRebuy.current = false
     hide()
-  }, 500)
+  }
 
   useEffect(() => {
     return () => {
@@ -206,20 +204,14 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
         <View style={styles.ReBuyButtonContainer}>
           <View style={styles.TopUpButtonContainer}>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={styles.TopUpButton}
-              onPress={() => reBuy(false) }>
+            <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(false) }>
               <Text style={styles.TopUpButtonText}>Rebuy</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View ref={doubleRebuyButtonRef} style={styles.TopUpButtonContainer}>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              style={styles.TopUpButton}
-              onPress={() => reBuy(true) }>
+            <CustomTouchableOpacity style={styles.TopUpButton} onPress={() => reBuy(true) }>
               <Text style={styles.TopUpButtonText}>Double Rebuy</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
 

@@ -1,7 +1,8 @@
 import React, { FunctionComponent, memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { FlatList } from 'react-native-gesture-handler'
 
+import { CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
@@ -38,12 +39,12 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       (indexOfReentry > 0 && item.userName.substring(0, indexOfReentry).toLowerCase() === store.AuthStore.userNickname.toLowerCase())
     )
     return (
-      <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
+      <CustomTouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</Text>
         <Text style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</Text>
         <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

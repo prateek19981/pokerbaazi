@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View, BackHandler } from 'react-native'
+import { Text, View, BackHandler } from 'react-native'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 
@@ -8,6 +8,7 @@ import { styles } from './app-block.styles'
 import OrangeInfoIcon from '../toaster/assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../toaster/assets/success-info-icon.svg'
 import BlueInfoIcon from '../toaster/assets/blue-info-icon.svg'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const getInfoIcon = (status) => {
   switch (status) {
@@ -58,18 +59,15 @@ export const AppBlockModal = memo(forwardRef((props: AppBlockModalProps, ref) =>
             <Text style={styles.InfoText}>Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.</Text>
             <Text style={styles.NoteText}>Note: Rooted/Jailbroken devices are prohibited</Text>
             <View style={styles.ButtonWrapper}>
-              <TouchableOpacity
-                onPress={ () => onExit()}
-                style={styles.ButtonContainer}
-              >
+              <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainer}>
                 <Text style={styles.ButtonText}>{'Contact Us'}</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
-                onPress={ () => onExit()}
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity
+                onPress={onExit}
                 style={styles.ButtonContainerSecondary}
               >
                 <Text style={styles.ButtonText}>{'Exit'}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </View>
         </View>

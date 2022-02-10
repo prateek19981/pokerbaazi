@@ -415,8 +415,8 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       username: (authDetails?.userNickname || authDetails?.username || '').toString(),
       app_instance_id: await analytics().getAppInstanceId(),
       user_id: (authDetails?.userId || '').toString(),
-      user_login_status: authDetails.isLoggedIn,
-      user_registration_status: authDetails.isLoggedIn,
+      user_login_status: !!authDetails.isLoggedIn,
+      user_registration_status: !!authDetails.isLoggedIn,
       hit_timestamp: Date.now().toString()
     }
 

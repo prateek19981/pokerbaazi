@@ -1,8 +1,9 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { colors } from '@theme'
-import { config } from '@config'
+
+import { CustomTouchableOpacity } from '@components'
 
 import { TabsProps } from './tab.props'
 import { styles } from './tab.style'
@@ -38,12 +39,7 @@ export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, on
           }
 
           return (
-            <TouchableOpacity
-              key={route.name}
-              onPress={() => { onPress(index) }}
-              style={styles.TabBar}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            >
+            <CustomTouchableOpacity key={route.name} onPress={() => { onPress(index) }} style={styles.TabBar}>
               <View style={styles.TabLabelContainer}>
                 <Text style={styles.TabLabelText}>
                   {label}
@@ -51,15 +47,9 @@ export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, on
               </View>
               <View
                 ref={ref => { activeTabIndicatorRef[index] = ref }}
-                style={[styles.ActiveTabIndicator,
-                  {
-                    backgroundColor:
-                      index === activeTabIndex.current
-                        ? colors.palette.blueE7
-                        : colors.palette.black1C
-                  }]}
+                style={[styles.ActiveTabIndicator, { backgroundColor: index === activeTabIndex.current ? colors.palette.blueE7 : colors.palette.black1C }]}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </View>

@@ -34,6 +34,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
+  InputContainer: {
+    marginTop: 30
+  } as ViewStyle,
+
   mv14: {
     marginVertical: 14
   } as ViewStyle,

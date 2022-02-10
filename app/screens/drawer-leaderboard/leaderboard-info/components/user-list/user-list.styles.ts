@@ -160,6 +160,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  LicTextCaption: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+    marginRight: 2
+  } as TextStyle,
+
   Points: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
@@ -190,6 +198,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 5,
   } as ViewStyle,
 
+  LicTopWinnerView: {
+    flexDirection: 'row',
+    paddingBottom: 20,
+    marginHorizontal: 5,
+    justifyContent: 'space-around'
+  } as ViewStyle,
+
   WinnerName: {
     fontSize: 14,
     textAlign: 'center',
@@ -206,6 +221,11 @@ export const styles = StyleSheet.create({
 
   BadgeView: {
     marginTop: 6,
+  } as ViewStyle,
+
+  LicBadgeView: {
+    marginTop: 6,
+    alignItems: 'center'
   } as ViewStyle,
 
   Badge: {

@@ -5,12 +5,12 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { colors, Icon } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { styles } from './leaderboard-winning-details.styles'
-import { useNavigation } from '@react-navigation/native'
 
 interface LeaderboardUserStatsProps {}
 
@@ -26,8 +26,8 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
   )
 }
 
-const LeaderboardGroupItem = ({ isActive, title, amount, imageSource }) => {
-
+const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, promotionType }) => {
+  const navigation = useNavigation()
   const shineAnim = useRef(new Animated.Value(0)).current
 
   const startShineAnim = () => {
@@ -49,12 +49,19 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource }) => {
     ).start()
   }
 
+  const onPress = () => {
+    navigation.navigate('CashLeaderboardListing', {
+      title: title,
+      promotionType: promotionType,
+    })
+  }
+
   useEffect(() => {
     isActive && startShineAnim()
   }, [])
 
   return (
-    <CardView style={styles.LeaderboardGroupItemContainer} >
+    <CardView style={styles.LeaderboardGroupItemContainer} isTouchable={isActive} onPress={onPress}>
       <View style={styles.LeaderboardGroupItemTitleContainer}>
         <CustomImage style={styles.LeaderboardGroupItemImage} source={{ uri: imageSource }} />
         <Text style={styles.LeaderboardGroupItemTitle}>{title}</Text>
@@ -137,6 +144,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashSmash.earnings || '0'}
             isActive={promotionEarnings.cashSmash.isActive}
             imageSource={promotionEarnings.cashSmash.imageUrl }
+            promotionType={'cash'}
           />
         ) : null
       }
@@ -147,6 +155,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.lic.earnings || '0' }
             isActive={promotionEarnings.lic.isActive}
             imageSource={promotionEarnings.lic.imageUrl}
+            promotionType={'lic'}
           />
         ) : null}
     </View>

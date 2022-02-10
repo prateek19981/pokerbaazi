@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -113,11 +113,9 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }
   const getRightComponent = () => (
     <>
-      <TouchableOpacity style={styles.Header} onPress={() => {
-        clearAllNotifications()
-      }}>
+      <CustomTouchableOpacity style={styles.Header} onPress={clearAllNotifications}>
         <ClearNotificationIcon />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </>
   )
 

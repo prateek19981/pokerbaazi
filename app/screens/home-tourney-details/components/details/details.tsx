@@ -1,15 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, LinearGradientProgress, Nudge, Tooltip } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, LinearGradientProgress, Nudge, Tooltip } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getMillis, images, getDateDiffInMilliseconds, getSplitDateTime, getTimeInHMS, Device } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { TourneyType } from '@constants'
-import { config } from '@config'
 
 import { makeStyles } from './details.styles'
 
@@ -81,10 +80,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   } = store.HomeTourneysDetails
 
   const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
+  const [isBuyInToolTipVisible, setBuyInToolTipVisible] = useState(false)
 
-  const tooltipRef = useRef(null)
-  const upArrowRef = useRef(null)
-  const isToolTipOpen = useRef(false)
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   if (isTourneyFinished) {
@@ -115,22 +112,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     return () => task.cancel()
   }, [])
 
-  const closeTooltip = () => {
-    if (isToolTipOpen.current) {
-      isToolTipOpen.current = false
-      upArrowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      tooltipRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    }
-  }
-
-  const onPressBreakUpInfo = () => {
-    if (!isToolTipOpen.current) {
-      isToolTipOpen.current = true
-      upArrowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      tooltipRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    } else {
-      closeTooltip()
-    }
+  const toggleBuyInToolTip = () => {
+    setBuyInToolTipVisible(!isBuyInToolTipVisible)
   }
 
   const onTourneyPress = useRef(tourney => {
@@ -146,10 +129,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     })
   }).current
 
-  const renderBreakIn = () => (
-    <>
-      <View ref={tooltipRef} style={styles.ToolTipContainer}>
-        <View style={styles.ToolTipContent}>
+  const BuyInBreakup = () => isBuyInToolTipVisible ? (
+    <CustomTouchableOpacity style={styles.ToolTipContainer}>
+      <View style={styles.ToolTipArrow} />
+      <View style={styles.ToolTipContentContainer}>
+         <View style={styles.ToolTipContent}>
           {buyInDetails.map(({ value, type }, index) => {
             const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
             return (
@@ -159,10 +143,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               </View>
             ) })}
         </View>
-      </View>
-      <View ref={upArrowRef} style={styles.ToolTipArrow} />
-    </>
-  )
+       </View>
+    </CustomTouchableOpacity>
+  ) : null
 
   let timeTitle = ''
   if (lateRegAvailable) {
@@ -282,17 +265,18 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   return (
     <View style={styles.Container}>
-      <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={closeTooltip}>
+      <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={toggleBuyInToolTip}>
         {!isLoading && isMount && (
           <ScrollView>
             <View style={styles.ContentContainer}>
               {renderTime()}
               <CardView style={styles.FirstCardContainer}>
-                <TouchableOpacity style={styles.ContainerItemsFlexStart} onPress={onPressBreakUpInfo} activeOpacity={config.BUTTON_ACTIVE_OPACITY} disabled={isEntryTicket}>
+                <CustomTouchableOpacity
+                  style={styles.ContainerItemsFlexStart}
+                  onPress={toggleBuyInToolTip}
+                  disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
-                    <View style={styles.IconStyleContainer}>
                     <CustomImage source={images[isEntryTicket ? 'image_ticket_icon' : 'image_money']} style={styles.IconStyle} />
-                    </View>
                     <Text style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                       {
                         isEntryTicket
@@ -306,14 +290,13 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                     {
                       !isEntryTicket &&
                       <View>
-                        {renderBreakIn()}
-                        <View style={styles.InfoIconContainer}>
-                          <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                        </View>
+                        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                       </View>
                     }
                   </View>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
+                <BuyInBreakup/>
+
                 <View style={styles.ContainerItemsCenter}>
                   <View style={styles.RowContainerCentered}>
                     <CustomImage source={images['image_goblet']} style={styles.IconStyle} />
@@ -384,24 +367,23 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 </View>
               </CardView>
               {parentTourneyDetails.map(tourney => (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   key={tourney.tourneyId}
                   onPress={() => onTourneyPress(tourney)}
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                   style={styles.FirstBottomButton}
                 >
                   <View style={styles.FirstBottomButtonContentContainer}>
                     <Text style={styles.LinkText}>Satellite to {tourney.tourneyName}</Text>
                     <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
                   </View>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               ))}
-              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
+              <CustomTouchableOpacity onPress={() => navigation.navigate('HomeTourneyBlindsModal')}>
                 <View style={styles.SecondBottomButtonContentContainer}>
                   <Text style={styles.LinkText}> Blind Structure </Text>
                   <Icon name={'healp'} size={19} color={colors.palette.lightblue} />
                 </View>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </ScrollView>
         )}

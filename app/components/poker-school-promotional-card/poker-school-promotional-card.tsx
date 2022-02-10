@@ -1,8 +1,10 @@
 import React from 'react'
-import { ImageBackground, View, TouchableOpacity } from 'react-native'
+import { ImageBackground, View } from 'react-native'
 
-import { styles } from './poker-school-promotional-card.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
 import { PokerSchoolPromotionalCardProps } from './poker-school-promotional-card.props'
+import { styles } from './poker-school-promotional-card.styles'
 
 export const PokerSchoolPromotionalCard: React.FunctionComponent<PokerSchoolPromotionalCardProps> = React.memo(props => {
 
@@ -10,12 +12,16 @@ export const PokerSchoolPromotionalCard: React.FunctionComponent<PokerSchoolProm
 
   return <View style={[styles.Container, containerStyle]}>
     {data.map((card) => {
-      return <TouchableOpacity key={card.bannerId} activeOpacity={0.6} onPress={onPress} disabled={true} style={styles.Card}><ImageBackground
-        resizeMode={'stretch'}
-        source={{ uri: card.image }}
-        imageStyle={styles.ImageDesign}
-        style={styles.BackgroundImage}
-      /></TouchableOpacity>
+      return (
+        <CustomTouchableOpacity key={card.bannerId} onPress={onPress} disabled={true} style={styles.Card}>
+          <ImageBackground
+            resizeMode={'stretch'}
+            source={{ uri: card.image }}
+            imageStyle={styles.ImageDesign}
+            style={styles.BackgroundImage}
+          />
+        </CustomTouchableOpacity>
+      )
     })}
   </View>
 })

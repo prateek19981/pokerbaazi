@@ -1,8 +1,8 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text, TouchableOpacity } from 'react-native'
+import { Animated, Text } from 'react-native'
 
+import { CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
-import { config } from '@config'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
@@ -50,12 +50,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   }
 
   return (
-    <TouchableOpacity
-      key={'button-' + index}
-      style={styles.ButtonContainer}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-      onPress={() => !!onPress && onPress(index)}
-    >
+    <CustomTouchableOpacity key={'button-' + index} style={styles.ButtonContainer} onPress={() => onPress?.(index)}>
       <Animated.View style={styles.ButtonBackground}>
         <Animated.View
           style={[styles.ButtonBorder, { borderColor }]}
@@ -65,55 +60,26 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
               <Animated.View
                 style={[
                   styles.NumberOfFiltersContainer,
-                  {
-                    opacity: animatedValue,
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, 1],
-                        }),
-                      },
-                    ],
-                  },
+                  { opacity: animatedValue, transform: [{ scale: animatedValue }] },
                 ]}
               >
-                <Text style={styles.NumberOfFiltersText}>
-                  {numberOfFilters}
-                </Text>
+                <Text style={styles.NumberOfFiltersText}>{numberOfFilters}</Text>
               </Animated.View>
               <Animated.View
                 style={[
                   styles.FilterOverlayIconContainer,
                   {
-                    opacity: animatedValue.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 0],
-                    }),
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [1, 0],
-                        }),
-                      },
+                    opacity: Animated.subtract(1, animatedValue),
+                    transform: [{ scale: Animated.subtract(1, animatedValue) },
                     ],
                   },
                 ]}
               >
-                <LobbyFilterIcon
-                  height={10}
-                  width={10}
-                  style={styles.FilterOverlayIcon}
-                />
+                <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon} />
               </Animated.View>
             </>
           )}
-          <Animated.Text
-            style={[styles.TableButtonTitle, { color: titleColor }]}
-          >
-            {displayTitle}
-          </Animated.Text>
+          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{displayTitle}</Animated.Text>
           {iconPosition === 'right' && (
             <Animated.View
               style={[styles.IconContainer, iconContainerStyle]}
@@ -126,6 +92,6 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           )}
         </Animated.View>
       </Animated.View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

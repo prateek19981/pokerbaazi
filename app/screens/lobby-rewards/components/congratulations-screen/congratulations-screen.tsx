@@ -1,13 +1,12 @@
 import React from 'react'
-import { Linking, Text, TouchableOpacity, View } from 'react-native'
+import { Linking, Text, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
+import { Button, CustomImage, CustomTouchableOpacity, ProgressBar } from '@components'
 import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
-import { Button, CustomImage, ProgressBar } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import Facebook from '../status-benefits/assets/facebook.svg'
 import Whatsapp from '../status-benefits/assets/whatsapp.svg'
@@ -108,9 +107,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
           progress={60} />
       </View>
       <View style={styles.CrossIconContainer}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => {}}>
-          <Icon name={'header-cross'} size={22} color={colors.palette.gray62} />
-        </TouchableOpacity>
+        <Icon name={'header-cross'} size={22} color={colors.palette.gray62} />
       </View>
       <View style={styles.CongratulationsImageContainer}>
         <CustomImage source={images['image_congratulations_reward_image']} style={styles.CongratulationsImage} />
@@ -129,15 +126,15 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
           </View>
           <View style={styles.SocialIconContainer}>
             <View style={styles.SocialIcons}>
-              <TouchableOpacity onPress={onFacebookShare}>
+              <CustomTouchableOpacity onPress={onFacebookShare}>
                 <Facebook width={33} height={33}/>
-              </TouchableOpacity>
-              <TouchableOpacity style={styles.MH5} onPress={onWhatsAppShare}>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.MH5} onPress={onWhatsAppShare}>
                 <Whatsapp width={33} height={33}/>
-              </TouchableOpacity>
-              <TouchableOpacity onPress={onTwitterShare}>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={onTwitterShare}>
                 <Twitter width={33} height={33}/>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </View>
         </View>

@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useCallback } from 'react'
-import { FlatList, ImageBackground, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, ImageBackground, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, GenericErrorLottie } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -175,12 +175,10 @@ const UserListComponent = forwardRef(
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.['rank2']?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
             >
               <LeaderboardTwo style={styles.Badge} />
               {topUsers?.rank2?.prize === '' ? (
@@ -203,13 +201,13 @@ const UserListComponent = forwardRef(
                   </Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.BadgeTopWinner}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank1?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
               onPress={() => {
@@ -237,13 +235,13 @@ const UserListComponent = forwardRef(
                   </Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank3?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
               onPress={() => {
@@ -271,7 +269,7 @@ const UserListComponent = forwardRef(
                   </Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>
@@ -279,17 +277,15 @@ const UserListComponent = forwardRef(
 
     const winnersLic = () => (
       <View style={styles.WinnerTopContainer}>
-        <View style={[styles.TopWinnerView, { justifyContent: 'space-around' }]}>
+        <View style={styles.LicTopWinnerView}>
           <View style={styles.LICWinnerSide}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank2?.username}
             </Text>
-            <TouchableOpacity
-              style={[styles.BadgeView, { alignItems: 'center' }]}
+            <CustomTouchableOpacity
+              style={styles.LicBadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank2', gameType }) }}
             >
               <CustomImage source={images['image_lic_2']} style={styles.LICImage96} />
               {topUsers?.rank2?.prize === '' ? (
@@ -305,18 +301,16 @@ const UserListComponent = forwardRef(
               <Text style={styles.LICScoreText}>
                 Score - {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank1?.username}
             </Text>
-            <TouchableOpacity
-              style={[styles.BadgeView, { alignItems: 'center' }]}
+            <CustomTouchableOpacity
+              style={styles.LicBadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank1', gameType }) }}
             >
               <CustomImage source={images['image_lic_1']} style={styles.LICImage112} />
               {topUsers?.rank1?.prize === '' ? (
@@ -332,18 +326,16 @@ const UserListComponent = forwardRef(
               <Text style={styles.LICScoreText}>
                 Score - {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.LICWinnerSide}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank3?.username}
             </Text>
-            <TouchableOpacity
-              style={[styles.BadgeView, { alignItems: 'center' }]}
+            <CustomTouchableOpacity
+              style={styles.LicBadgeView}
               activeOpacity={0.9}
-              onPress={() => {
-                navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType })
-              }}
+              onPress={() => { navigation.navigate('LeaderboardUserModal', { rankName: 'rank3', gameType }) }}
             >
               <CustomImage source={images['image_lic_3']} style={styles.LICImage96} />
               {topUsers?.rank3?.prize === '' ? (
@@ -359,7 +351,7 @@ const UserListComponent = forwardRef(
               <Text style={styles.LICScoreText}>
                 Score - {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
               </Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>
@@ -372,7 +364,7 @@ const UserListComponent = forwardRef(
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank2?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
               onPress={() => {
@@ -394,13 +386,13 @@ const UserListComponent = forwardRef(
                   {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false)}
                 </Text>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.BadgeTopWinner}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank1?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
               onPress={() => {
@@ -422,13 +414,13 @@ const UserListComponent = forwardRef(
                   {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false)}
                 </Text>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.BadgeInnerView}>
             <Text style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
               {topUsers?.rank3?.username}
             </Text>
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.BadgeView}
               activeOpacity={0.9}
               onPress={() => {
@@ -450,7 +442,7 @@ const UserListComponent = forwardRef(
                   {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false)}
                 </Text>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </ImageBackground>
@@ -467,9 +459,9 @@ const UserListComponent = forwardRef(
         <View style={[styles.RankContainer, styles.ML20]}>
           {cashPromotionType === 'lic' ? (
             <View style={styles.ScoreBlock}>
-              <Text style={[styles.TextCaption, { marginRight: 2 }]}>Score</Text>
+              <Text style={styles.LicTextCaption}>Score</Text>
               {howItWorks && (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   onPress={() => {
                     navigation.navigate('SpecialSeriesLeaderboardDetails', {
                       name: leaderboardTypeDetails?.name,
@@ -480,7 +472,7 @@ const UserListComponent = forwardRef(
                   hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
                 >
                   <CustomImage source={images['image_question_circle']} style={styles.QuestionImage} />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )}
             </View>
           ) : (
@@ -502,7 +494,7 @@ const UserListComponent = forwardRef(
       </View>
     )
     const licComponent = () => (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         style={styles.LICContainer}
         onPress={() => {
           navigation.navigate('BrowserView', {
@@ -526,7 +518,7 @@ const UserListComponent = forwardRef(
           )}
         </View>
         <Icon name={'ios-arrow-forward'} size={18} color={colors.palette.grey989} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
 
     const renderItem = useCallback(({ item, index }) => {

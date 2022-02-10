@@ -1,9 +1,12 @@
 import * as React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
-import { styles } from './cashier-gift-card-status.styles'
-import { CustomSafeAreaView, GenericErrorLottie, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
+
+import { CustomSafeAreaView, CustomTouchableOpacity, GenericErrorLottie, ScreenHeader } from '@components'
+import { Device } from '@utils'
+
+import { styles } from './cashier-gift-card-status.styles'
+
 enum Title {
   success = 'Success',
   failed = 'Failed to Redeem',
@@ -47,9 +50,9 @@ export const CashierGiftCardStatus: React.FunctionComponent<CashierGiftCardStatu
           <Text style={styles.SubText}>
             {msg}
           </Text>
-          <TouchableOpacity style={styles.Button} onPress={() => navigation.navigate(redirectTo)}>
+          <CustomTouchableOpacity style={styles.Button} onPress={() => navigation.navigate(redirectTo)}>
             <Text style={styles.ButtonText}>{ButtonText[status]}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     </CustomSafeAreaView>

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, Alert, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,8 +7,9 @@ import {
   ScreenHeader,
   PokerSchoolLessonCard,
   PokerSchoolQuizCard,
-  PokerSchoolPromotionalCard,
+  // PokerSchoolPromotionalCard,
   LoadProgress,
+  CustomTouchableOpacity,
 } from '@components'
 import { colors, Icon } from '@theme'
 
@@ -41,7 +42,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   const goBackRoute = route.params?.goBackRoute
   const videoId = route.params?.videoId
 
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
+  // const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const [isLoading, setIsLoading] = useState(true)
@@ -112,9 +113,9 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
         <View style={styles.StarContainer} pointerEvents={ratingSubmitting ? 'none' : 'box-none'}>
           {Object.keys(userRating).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
+            <CustomTouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
               {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           ))}
         </View>
         {nextItem !== null && (

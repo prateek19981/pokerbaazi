@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, Text, TouchableOpacity } from 'react-native'
+import { Animated, Easing, Text } from 'react-native'
 
-import { config } from '@config'
+import { CustomTouchableOpacity } from '@components'
 
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
@@ -69,9 +69,9 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     }
 
     return (
-      <TouchableOpacity ref={containerRef} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Container} onPress={onReJoinPress}>
+      <CustomTouchableOpacity ref={containerRef} style={styles.Container} onPress={onReJoinPress}>
         <Text style={styles.ReJoinButtonText}>{isAutoSitout ? 'Join Back' : 'Join Now'}</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }),
 )

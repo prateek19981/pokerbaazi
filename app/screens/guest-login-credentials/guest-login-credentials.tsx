@@ -1,12 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
 import { Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { useLoginCredentials } from './guest-login-credentials-hook'
 
@@ -64,7 +62,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })
-    if (!isEmpty(error)) {
+    if (Object.keys(error).length) {
       if (error.emailUsername) {
         setErrorMsgForEmailUsername(error.emailUsername[0])
       }
@@ -141,30 +139,18 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
               />
             </View>
           </CardView>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.LoginWithPhoneNumber}
-            onPress={() => navigation.navigate('GuestLoginMobileNumber')}
-          >
+          <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
             <Text style={styles.LoginText}>Login using phone number</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.ContactTextContainer}
-            onPress={() => navigation.navigate('GuestForgotPassword')}
-          >
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
             <Text style={styles.ContactTextOne}>Forgot Password?</Text>
             <Text style={styles.ContactTextTwo}>Reset</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
-            <TouchableOpacity
-              hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestRegister')}
-            >
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestRegister')}>
               <Text style={styles.NotMemberText}>Not a member?</Text>
               <Text style={styles.RegisterText}>Register</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

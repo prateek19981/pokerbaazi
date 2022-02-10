@@ -1,9 +1,9 @@
 import React, { useCallback, useMemo, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView, RecyclerView, LayoutProvider } from '@components'
+import { CustomImage, CardView, RecyclerView, LayoutProvider, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images, CustomSvg, Device } from '@utils'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
@@ -70,7 +70,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   }).current
 
   const renderFooter = useCallback(() => (
-    <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
+    <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser)}>
       <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
         <CustomSvg.Defs>
           <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -94,7 +94,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   ), [currentUser])
 
   const layoutProvider = useMemo(() => new LayoutProvider(

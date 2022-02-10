@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useEffect } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, OverlapCardHolder, ScreenHeader } from '@components'
+import { CustomImage, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -29,9 +29,9 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
       <ScreenHeader
         title={`Hand ID: ${handId}`}
         leftComponent={
-          <TouchableOpacity onPress={() => navigation.goBack()}>
+          <CustomTouchableOpacity onPress={() => navigation.goBack()}>
             <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       <View style={styles.ItemContainer}>

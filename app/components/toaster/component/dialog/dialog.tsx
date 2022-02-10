@@ -1,14 +1,18 @@
-import * as React from 'react'
-import { View, Text, TouchableOpacity, FlatList } from 'react-native'
-import { SwipeModal } from '../../../swipe-modal/swipe-modal'
-import { makeStyles } from './dialog.style'
-import BlueInfoIcon from '../../assets/blue-info-icon.svg'
-import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
-import SuccessInfoIcon from '../../assets/success-info-icon.svg'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import { View, Text, FlatList } from 'react-native'
+
 import { fonts, useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+
+import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { SwipeModal } from '../../../swipe-modal'
+
+import BlueInfoIcon from '../../assets/blue-info-icon.svg'
+import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
+import SuccessInfoIcon from '../../assets/success-info-icon.svg'
+
+import { makeStyles } from './dialog.style'
 
 interface DialogMessageItem {
   label: string,
@@ -127,9 +131,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
-                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                  <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
                     <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )
               })}
             </View>

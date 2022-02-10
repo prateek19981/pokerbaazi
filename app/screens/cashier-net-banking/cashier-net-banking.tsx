@@ -1,8 +1,8 @@
 import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { FlatList, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 
-import { LoadProgress, ScreenHeader } from '@components'
+import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -47,7 +47,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const renderItem = useCallback(({ item }) => {
     const { label, transactionSuccessRate } = item
     return (
-      <TouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
+      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
           <Text>{label}</Text>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
@@ -58,7 +58,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
             <Text numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</Text>
           </View>
         )}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [])
 
@@ -84,9 +84,9 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       </View>
       <View style={styles.SearchBoxContainer}>
         <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} onChangeText={onChangeText} />
-        <TouchableOpacity onPress={netBankingStore.clearBankSearch}>
+        <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <FlatList
         data={netBankingStore.searchedBankList()}

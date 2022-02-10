@@ -10,6 +10,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 0,
   } as ViewStyle,
 
+  HeaderContainer: {
+    backgroundColor: colors.headerColor,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60
+  } as ViewStyle,
+
   ModalContainer: {
     height: '100%',
     backgroundColor: colors.screenBackgroundColorLow,
@@ -75,6 +81,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyE6,
     borderBottomWidth: 1,
+  } as ViewStyle,
+
+  TableItemContainer: {
+    flexDirection: 'row',
+    borderBottomColor: colors.palette.greyE6,
+    borderBottomWidth: 1,
+    height: 50
   } as ViewStyle,
 
   Column: {
