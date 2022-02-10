@@ -140,7 +140,7 @@ async function getGameHandHistory(this: TableConnector) {
         sessionId: session.SESSION_ID,
       },
     )
-
+    console.log(JSON.stringify(response))
     return processGameHandHistoryDetails.call(this, response)
   } catch {
     return { success: false }

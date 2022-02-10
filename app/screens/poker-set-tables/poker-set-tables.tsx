@@ -16,7 +16,7 @@ export const PokerSetTables = observer(() => {
     table => {
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
-        RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+        RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
 
       } else {
         if (table.isSng) {
@@ -40,7 +40,7 @@ export const PokerSetTables = observer(() => {
       showTourneyStartAlert(data.userTourneyTable)
       tourneyTables.current = null
     } else if (event === 'current-playing-table') {
-      RootNavigation.navigate('PokerTableMain', { openTableIds: data })
+      RootNavigation.navigate('PokerTableMain', { openTableIds: data, disableAnimation: true })
     }
   }).current
 

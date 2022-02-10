@@ -6,12 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { initFonts, initIcons, initTheme } from '@theme'
 
-import {
-  AudioPlayerComponent,
-  CustomSafeAreaAssets, CustomThemeProvider,
-  ScreenshotShareModal,
-  Toaster,
-} from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -69,7 +64,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  const onShieldDeviceResults = useRef(async (eventName, data) => {
+  const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
     if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
       // console.log('onShieldDeviceResults data', data)
       // if (await Shield.restrictAppAccess(data)) {
