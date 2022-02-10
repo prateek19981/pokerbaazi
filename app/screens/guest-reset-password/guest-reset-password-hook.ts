@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { getSignInParams } from '@utils'
+import { Device, getSignInParams } from '@utils'
 
 export const useResetPassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -19,7 +19,7 @@ export const useResetPassword = () => {
     })
     setLoading(false)
     if (typeof apiStatus === 'boolean') {
-      navigation.navigate('GuestResetPasswordSuccess')
+      navigation.navigate(Device.isSchool ? 'PokerSchoolGuestResetPasswordSuccess' : 'GuestResetPasswordSuccess')
     }
   }
 

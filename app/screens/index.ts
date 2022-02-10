@@ -111,6 +111,21 @@ export * from './poker-tables'
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS
 //* ***************************************************************************************
+
+export * from './poker-school-guest-auto-logout/poker-school-guest-auto-logout'
+// export * from './guest-register-invite/guest-register-invite'
+export * from './poker-school-guest-one-time-password/poker-school-guest-one-time-password'
+export * from './poker-school-guest-login-credentials/poker-school-guest-login-credentials'
+export * from './poker-school-guest-login-mobile-number/poker-school-guest-login-mobile-number'
+export * from './poker-school-guest-register/poker-school-guest-register'
+export * from './poker-school-guest-reset-password/poker-school-guest-reset-password'
+export * from './poker-school-guest-reset-password-success/poker-school-guest-reset-password-success'
+// export * from './guest-verify-mobile/guest-verify-mobile'
+export * from './poker-school-guest-welcome/poker-school-guest-welcome'
+export * from './poker-school-guest-forgot-password/poker-school-guest-forgot-password'
+export * from './poker-school-guest-activate-legacy-user/poker-school-guest-activate-legacy-user'
+export * from './poker-school-guest-password-expired/poker-school-guest-password-expired'
+
 export * from './poker-school-chapter/poker-school-chapter'
 export * from './poker-school-courses/poker-school-courses'
 export * from './poker-school-feeds/poker-school-feeds'

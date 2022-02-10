@@ -130,6 +130,17 @@ import {
   AppSettingsTheme,
   AppSettingsGame,
   PokerSchoolLearning,
+  PokerSchoolGuestWelcome,
+  PokerSchoolGuestLoginCredentials,
+  PokerSchoolGuestLoginMobileNumber,
+  PokerSchoolGuestOneTimePassword,
+  PokerSchoolGuestRegister,
+  PokerSchoolGuestForgotPassword,
+  PokerSchoolGuestResetPassword,
+  PokerSchoolGuestResetPasswordSuccess,
+  PokerSchoolGuestPasswordExpired,
+  PokerSchoolGuestActivateLegacyUser,
+  PokerSchoolGuestAutoLogout
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -463,6 +474,31 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
+const GuestSchoolStackNavigator = observer((props) => {
+
+  const store = useStores()
+  return (
+    <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AuthStore.autoLogout && (
+        <GuestStack.Screen name='PokerSchoolGuestAutoLogout' component={PokerSchoolGuestAutoLogout} options={styles.mainScreenConfig}/>
+      )}
+      <GuestStack.Screen name='PokerSchoolGuestWelcome' component={PokerSchoolGuestWelcome} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestLoginCredentials' component={PokerSchoolGuestLoginCredentials} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestLoginMobileNumber' component={PokerSchoolGuestLoginMobileNumber} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestOneTimePassword' component={PokerSchoolGuestOneTimePassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestRegister' component={PokerSchoolGuestRegister} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='GuestRegisterInvite' component={GuestRegisterInvite} options={styles.mainScreenConfig}/> */}
+      <GuestStack.Screen name='PokerSchoolGuestResetPassword' component={PokerSchoolGuestResetPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestResetPasswordSuccess' component={PokerSchoolGuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='GuestVerifyMobile' component={GuestVerifyMobile} options={styles.mainScreenConfig}/> */}
+      <GuestStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestForgotPassword' component={PokerSchoolGuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestActivateLegacyUser' component={PokerSchoolGuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestPasswordExpired' component={PokerSchoolGuestPasswordExpired} options={styles.mainScreenConfig}/>
+    </GuestStack.Navigator>
+  )
+})
+
 const MainStackNavigator = observer((props) => {
   const store = useStores()
 
@@ -473,7 +509,7 @@ const MainStackNavigator = observer((props) => {
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (
-        <MainStack.Screen name='GuestStack' component={GuestStackNavigator} options={styles.fadeScreenConfig}/>
+        <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
       ) : (
         <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
       )}
