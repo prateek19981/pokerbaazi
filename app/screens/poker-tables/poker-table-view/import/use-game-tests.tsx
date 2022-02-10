@@ -97,7 +97,7 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     // testTableThemes()
     // testTabCards()
     // throwObjects()
-    joinSimilar()
+    // joinSimilar()
   }, [])
 
   const renderButtons = useCallback(() => {
