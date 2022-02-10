@@ -1,7 +1,8 @@
 export const GAME_TYPES = {
   'CASH': 'cash',
   'TOURNAMENT': 'tournament',
-  'OFC': 'ofc'
+  'OFC': 'ofc',
+  'ZOOM': 'zoompoker'
 }
 
 export enum FILTER_TYPE {

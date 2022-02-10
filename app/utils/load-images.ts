@@ -712,6 +712,7 @@ export const images = {
   'baazi_fair_play': getSource(require('../components/screen-blocker/assets/baazi-fair-play.webp')),
   'image_zoom_list': getSource(require('../screens/home-cash-games/assets/zoom-card-icon.png')),
   'tick_circle': getSource(require('../components/screen-blocker/assets/tick-circle.webp')),
+  'image_zoom_play': getSource(require('../screens/drawer-hand-history/assets/zoom-play/zoom-play.png'))
 }
 
 export const initImages = () => {
