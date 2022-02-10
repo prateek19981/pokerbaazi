@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import { View, Text, FlatList } from 'react-native'
 
-import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { fonts, useTheme } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+
+import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { SwipeModal } from '../../../swipe-modal'
 
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'

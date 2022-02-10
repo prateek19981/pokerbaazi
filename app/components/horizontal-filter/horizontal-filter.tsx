@@ -1,6 +1,7 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, InteractionManager, ScrollView, View } from 'react-native'
-import { AnimatedButton } from '../../screens/home-sit-and-go/components/filter-buttons/animated-button'
+
+import { AnimatedButton } from '../filter-buttons/animated-button'
 
 import { styles } from './horizontal-filter.styles'
 
@@ -84,7 +85,6 @@ export const HorizontalFilter: FunctionComponent<FilterButtonsProps> = (props) =
                   key={'button-' + index}
                   animatedValue={animatedValue}
                   title={title}
-                  displayTitle={name}
                   iconPosition="right"
                   index={index}
                   onPress={onPressButtonFilter}

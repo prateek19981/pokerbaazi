@@ -4,13 +4,13 @@ import { View, Text } from 'react-native'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
-import { SwipeModal } from '../../../swipe-modal/swipe-modal'
+import { SwipeModal } from '../../../swipe-modal'
+import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 
 import { styles } from './dialog-with-view.style'
-import { CustomTouchableOpacity } from '@components'
 
 interface DialogWithViewMessageItem {
   label: string,

@@ -3,9 +3,10 @@ import { Animated, Text } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
-import LobbyFilterIcon from '../../../screens/home-cash-games/components/filter-buttons/assets/lobby-filter-icon.svg'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { styles } from './filter-button.styles'
-import { CustomTouchableOpacity } from '@components'
 
 export interface AnimatedButtonProps {
   animatedValue: any
