@@ -410,9 +410,9 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isTableShifted = this.isTableShifted
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === this.sfs.mySelf._name)
-  const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
-  const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
-  const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+  const userSeatId = currentUser?.[0] ? currentUser?.[0].seatId - 1 : -1
+  const userSeated = !!currentUser?.[0] && !(currentUser?.[0]?.caption === 'Reserved')
+  const userInGame = !!currentUser?.[0] && !(currentUser?.[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
 
   return {
     availableExtraTime: this.parseInt(this.roomProperties.extraTime),

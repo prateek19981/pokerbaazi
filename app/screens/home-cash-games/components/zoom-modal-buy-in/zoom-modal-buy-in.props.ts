@@ -5,4 +5,6 @@ export interface ZoomModalBuyInComponentProps {
   onModalHide: (handleModal?:boolean) => void
   onPress: (buyInAMount) => void
   isLoading: boolean
+  buyInData: any
+  handleBuyInData: any
 }
