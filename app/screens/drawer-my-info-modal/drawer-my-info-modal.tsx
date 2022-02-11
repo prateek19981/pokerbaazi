@@ -3,11 +3,11 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { colors, Icon } from '@theme'
+import { Button, CardView, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { styles } from './drawer-my-info-modal.styles'
+import { makeStyles } from './drawer-my-info-modal.styles'
 
 const screenId = 'MyProfileModal'
 
@@ -16,6 +16,9 @@ export interface DrawerMyInfoModalProps {
 }
 
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const store = useStores()
@@ -61,7 +64,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
         />
       </CardView>
     )
-  }, [currentSelectedIcon])
+  }, [currentSelectedIcon, isDark])
 
   const selectedIconHandler = (icon) => {
     setCurrentSelectedIcon(icon)

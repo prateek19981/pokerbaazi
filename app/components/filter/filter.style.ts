@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexDirection: 'row',
     backgroundColor: colors.palette.white,
@@ -96,11 +96,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SelectedFilter: {
-    borderColor: colors.palette.blue67
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04
   } as ViewStyle,
 
   SelectedFilterText: {
-    color: colors.palette.blue67
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   } as TextStyle,
 
   RemoveFilter: {

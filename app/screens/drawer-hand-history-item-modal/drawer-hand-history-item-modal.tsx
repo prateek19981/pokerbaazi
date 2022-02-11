@@ -5,16 +5,18 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
-import { styles } from './drawer-hand-history-item-modal.styles'
+import { makeStyles } from './drawer-hand-history-item-modal.styles'
 
 interface DrawerHandHistoryItemModalProps {}
 
 export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItemModalProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
   const { selectedHandIndex, handsHistory } = store.GamingHistoryStore
@@ -38,7 +40,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
         <View style={styles.ItemHeader}>
           <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
           <View style={styles.TimeContainer}>
-            <Icon size={14} name={'watch'} color={colors.palette.black00} />
+            <Icon size={14} name={'watch'} color={colors.inverseBlackWhiteColor} />
             <Text style={styles.ItemRightText}>{startDateTime}</Text>
           </View>
         </View>

@@ -3,9 +3,9 @@ import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'rea
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, CustomImage, GenericErrorLottie, Filter } from '@components'
+import { CardView, CustomImage, Filter, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
@@ -15,13 +15,16 @@ import DownArrow from '../../assets/down-arrow.svg'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
-import { styles } from './cash-game.styles'
+import { makeStyles } from './cash-game.styles'
 
 const ITEM_HEIGHT = 113
 
 const screenId = 'HandHistory.CashGame'
 
 const CashGameItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
@@ -75,6 +78,9 @@ const CashGameItem = (props) => {
 }
 
 export const CashGameHandHistory = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const store = useStores()

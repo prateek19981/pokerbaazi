@@ -3,23 +3,26 @@ import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'rea
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, GenericErrorLottie, LoadProgress, Filter, CustomImage } from '@components'
+import { CardView, CustomImage, Filter, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 
-import { styles } from './tournaments.styles'
+import { makeStyles } from './tournaments.styles'
 
 const screenId = 'HandHistory.Tournament'
 const ITEM_HEIGHT = 127
 
 const TournamentListItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const { rank, buyIn, internalRef, startGameTime, tournamentName, winLoss, setSelectedInternalRef } = props
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
@@ -64,6 +67,9 @@ const TournamentListItem = (props) => {
 }
 
 export const TournamentHandHistory = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const store = useStores()
@@ -87,7 +93,7 @@ export const TournamentHandHistory = observer(() => {
       store.GamingHistoryStore.resetOffset(GAME_TYPES.TOURNAMENT)
       task.cancel()
     }
-  }, [])
+  }, [isDark])
 
   useEffect(() => {
     if (isFocused) {

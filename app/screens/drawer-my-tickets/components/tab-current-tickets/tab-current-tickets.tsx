@@ -6,13 +6,16 @@ import { LoadProgress } from '@components'
 import { useStores } from '@models'
 
 import { List } from '../'
-import { styles } from './tab-current-tickets.styles'
+import { makeStyles } from './tab-current-tickets.styles'
+import { useTheme } from '@theme'
 
 const screenId = 'TabCurrentTickets'
 
 export interface TabCurrentTicketsProps {}
 
 export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const { tournaments, totalCurrentRecords } = store.UserTicketsStore

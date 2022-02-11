@@ -9,9 +9,13 @@ import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
 
 import { ListItemProps } from './list-item.props'
-import { styles } from './list-item.styles'
+import { makeStyles } from './list-item.styles'
+import { useTheme } from '@theme'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { item, tabName } = props
   const navigation = useNavigation()
 

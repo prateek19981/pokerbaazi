@@ -7,7 +7,8 @@ import { AppHaptics } from '@utils'
 
 import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
 
-import { styles } from './tds-dialog.style'
+import { makeStyles } from './tds-dialog.style'
+import { useTheme } from '@theme'
 
 interface DialogProps {
   header: string
@@ -19,6 +20,9 @@ interface DialogProps {
 }
 
 export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { header, note, show = false, onClose = () => {}, data = [], buttons = [] } = props
   const store = useStores()
   const [isVisible, setVisible] = useState(show)

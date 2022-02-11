@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Flex: {
     flex: 1,
   },
@@ -19,12 +19,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   RupeePrefixStaticText: {
     lineHeight: 30,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 22,
   } as TextStyle,
 
@@ -52,13 +52,13 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
   } as ViewStyle,
   WithdrawalAvailableBalanceText1: {
-    color: colors.palette.black933,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
 
   WithdrawalAvailableBalanceText2: {
-    color: colors.palette.black933,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
     fontFamily: fonts.medium,
     fontSize: 18,
   } as TextStyle,
@@ -100,7 +100,7 @@ export const styles = StyleSheet.create({
     marginRight: -15 / 2,
   } as ViewStyle,
   WithdrawInput: {
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
   } as TextStyle,
@@ -138,7 +138,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   WithdrawalButton: {
     marginTop: 10,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     borderRadius: 5,
     paddingVertical: 16,
     marginHorizontal: 8,
@@ -183,14 +183,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TotalCashText: {
-    color: colors.palette.grey61,
+    color: colors.cardViewPrimaryLabelColor,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 14,
     marginRight: 10,
   } as TextStyle,
   TotalCashBalanceText: {
-    color: colors.palette.black933,
+    color: colors.cardViewPrimaryLabelColor,
     fontFamily: fonts.regular,
     fontSize: 14,
   } as TextStyle,
@@ -212,7 +212,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 15,
   } as ViewStyle,
   OtherGreyStaticText: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
@@ -300,12 +300,12 @@ export const styles = StyleSheet.create({
   WithdrawLimitHeadingText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.black54,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black54,
   },
   WithdrawLimitText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black54,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black54,
   },
 
   PopUpContent: {

@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ProgressBox: {
     borderRadius: 2,
     backgroundColor: colors.palette.transparent,
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   LimitText: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    color: colors.palette.black54,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black54,
     alignSelf: 'center',
     paddingTop: 15,
   },

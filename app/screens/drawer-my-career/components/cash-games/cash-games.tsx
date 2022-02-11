@@ -26,6 +26,7 @@ const miniGameType = ['0', '1', '2', '17', '20']
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
       {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
@@ -147,7 +148,7 @@ export const CashGames = observer(() => {
             <CardView style={styles.CircularProgressContainer}>
               <CircleProgress
                 VPIPProgressColor={colors.palette.red06}
-                PFRProgressColor={colors.palette.blue67}
+                PFRProgressColor={isDark ? colors.palette.blue : colors.palette.blue67}
                 vpip={vpip}
                 pfr={pfr}
               >

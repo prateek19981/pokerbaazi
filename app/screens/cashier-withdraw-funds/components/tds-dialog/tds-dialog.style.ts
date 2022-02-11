@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts, palette } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainer: {
   } as ViewStyle,
 
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
 
   AlertInfoContainer: {
     marginTop: 38,
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
     marginHorizontal: 16,
     borderRadius: 16
   } as ViewStyle,
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
 
   TitleText: {
     fontFamily: fonts.medium,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 18,
     lineHeight: 24,
     textAlign: 'center'
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
 
   InfoText: {
     fontFamily: fonts.regular,
-    color: colors.palette.grey71,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey71,
     fontSize: 15,
     lineHeight: 19,
     marginTop: 14
@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
 
   InfoValueText: {
     fontFamily: fonts.regular,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontSize: 15,
     lineHeight: 19,
     marginTop: 2

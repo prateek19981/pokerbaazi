@@ -6,13 +6,17 @@ import { LoadProgress } from '@components'
 import { useStores } from '@models'
 
 import { FilterButtons, List } from '../'
-import { styles } from './tab-past-tickets.styles'
+import { makeStyles } from './tab-past-tickets.styles'
+import { useTheme } from '@theme'
 
 const screenId = 'TabPastTickets'
 
 export interface TabPastTicketsProps {}
 
 export const TabPastTickets: React.FunctionComponent<TabPastTicketsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { totalPastRecords, pastTickets, showFilters } = store.UserTicketsStore
 

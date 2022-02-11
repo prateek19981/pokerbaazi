@@ -57,7 +57,9 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <LeaderboardList listData={tournamentData} listType={LeaderboardGameType[screenName]} />
+          <LeaderboardList listData={tournamentData}
+            listType={LeaderboardGameType[screenName]}
+            promotionType={undefined} />
         )}
       </View>
     </View>

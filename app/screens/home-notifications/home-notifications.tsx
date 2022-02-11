@@ -4,14 +4,14 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import NotificationIcon from './assets/notification-icon.svg'
 
-import { styles } from './home-notifications.styles'
+import { makeStyles } from './home-notifications.styles'
 
 export interface UserNotificationsProps { }
 
@@ -19,6 +19,9 @@ const ITEM_HEIGHT = 113
 
 const screenId = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { getNotifications, notifications, isLoading, clearNotifications, markNotificationRead, totalNotifications } = store.UserNotificationsStore
   const { showDialog } = store.ToasterStore
@@ -85,7 +88,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
         </View>
       </CardView>
     )
-  }, [])
+  }, [isDark])
 
   const clearAllNotifications = () => {
     if (notifications.length > 0) {

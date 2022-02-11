@@ -4,11 +4,12 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 
 import Chip from '../../assets/chip.svg'
 
-import { styles } from './detail.styles'
+import { makeStyles } from './detail.styles'
+import { convertNumberToCommasKLC } from '@utils'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -21,45 +22,10 @@ const actionThemeColor = (action) => {
   }
 }
 
-export const Detail = observer(() => {
-  const rootStore = useStores()
-  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
-  const { flop, preFlop, river, turn } = handHistoryDetail
-
-  return (
-    <ScrollView>
-      {isHandHistoryDetailLoading ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <>
-          {preFlop.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} />}
-          {flop.usersAction && <DetailItem type={'FLOP'} {...flop} />}
-          {turn.usersAction && <DetailItem type={'TURN'} {...turn} />}
-          {river.usersAction && <DetailItem type={'RIVER'} {...river} />}
-        </>
-      )}
-    </ScrollView>
-  )
-})
-
-const DetailItem = (props) => {
-  const { type, tableCards, usersAction } = props
-  return (
-    <CardView style={styles.CardContainer}>
-      <View style={styles.ItemHeaderContainer}>
-        <Text style={styles.ItemHaederText}>{type}</Text>
-        <OverlapCardHolder cards={[tableCards || []]}/>
-      </View>
-      <View style={styles.ItemBodyContainer}>
-        {(usersAction || []).map((item, index) => {
-          return <DetailRow key={index} {...item}/>
-        })}
-      </View>
-    </CardView>
-  )
-}
-
 const DetailRow = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { action, bet, position, username } = props
   const backgroundColor = actionThemeColor(action)
   return (
@@ -74,7 +40,51 @@ const DetailRow = (props) => {
         <Text style={[styles.UserActionText, { backgroundColor }]}>{action}</Text>
       </View>
       <Chip height={12} width={12}/>
-      <Text style={styles.ChipText}>{bet}</Text>
+      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)}</Text>
     </View>
   )
 }
+
+const DetailItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { type, tableCards, usersAction } = props
+  return (
+    <CardView style={styles.CardContainer}>
+      <View style={styles.ItemHeaderContainer}>
+        <Text style={styles.ItemHeaderText}>{type}</Text>
+        <OverlapCardHolder cards={[tableCards || []]}/>
+      </View>
+      <View style={styles.ItemBodyContainer}>
+        {(usersAction || []).map((item, index) => {
+          return <DetailRow key={index} {...item}/>
+        })}
+      </View>
+    </CardView>
+  )
+}
+
+export const Detail = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const rootStore = useStores()
+  const { handHistoryDetail, isHandHistoryDetailLoading } = rootStore.GamingHistoryStore
+  const { flop, preFlop, river, turn } = handHistoryDetail
+
+  return (
+    <ScrollView style={styles.FullFlex}>
+      {isHandHistoryDetailLoading ? (
+        <LoadProgress visible={true}/>
+      ) : (
+        <>
+          {preFlop.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} />}
+          {flop.usersAction && <DetailItem type={'FLOP'} {...flop} />}
+          {turn.usersAction && <DetailItem type={'TURN'} {...turn} />}
+          {river.usersAction && <DetailItem type={'RIVER'} {...river} />}
+        </>
+      )}
+    </ScrollView>
+  )
+})

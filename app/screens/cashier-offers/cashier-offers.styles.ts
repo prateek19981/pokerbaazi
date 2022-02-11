@@ -6,10 +6,6 @@ const width = Device.screenWidth
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
-  BackgroundImage: {
-    ...StyleSheet.absoluteFillObject,
-  },
-
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
@@ -45,7 +41,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   InputContainer: {
     flex: 1,
-    borderBottom: 0
   } as ViewStyle,
 
   Input: {

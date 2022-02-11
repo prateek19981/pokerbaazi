@@ -1,11 +1,11 @@
 import React from 'react'
 import { Text, View } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { styles } from './filter.style'
+import { makeStyles } from './filter.style'
 
 interface FilterProps {
   selectedFilter: string
@@ -16,6 +16,9 @@ interface FilterProps {
 }
 
 export const Filter = (props: FilterProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { onChange, selectedFilter, filterList, filterKey = 'name' } = props
   return (
     <View style={styles.FilterContainer}>
@@ -30,7 +33,7 @@ export const Filter = (props: FilterProps) => {
             <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
             {isSelected && (
               <View style={styles.RemoveFilter}>
-                <Icon name={'tick-icon'} size={14} color={colors.palette.blue67} />
+                <Icon name={'tick-icon'} size={14} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
               </View>
             )}
           </CustomTouchableOpacity>

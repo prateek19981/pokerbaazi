@@ -4,9 +4,18 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import debounce from 'lodash/debounce'
 
-import { BetterInput, CardView, CustomButton, LoadProgress, OtpModal, ScreenHeader, LinearProgress, CustomTouchableOpacity } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomButton,
+  CustomTouchableOpacity,
+  LinearProgress,
+  LoadProgress,
+  OtpModal,
+  ScreenHeader,
+} from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -21,11 +30,14 @@ import SliderDragArrow from './assets/slider-drag-arrow.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
-import { styles } from './cashier-withdraw-funds.styles'
+import { makeStyles } from './cashier-withdraw-funds.styles'
 
 const screenId = 'Withdraw.main'
 
 export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
   const { fetchData = true } = props?.route?.params || {}
