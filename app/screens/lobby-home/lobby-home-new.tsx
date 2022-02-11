@@ -221,7 +221,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             resizeMode={'cover'}
             style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
             source={{ uri: item.imageUri }}
-            placeholder={images['image_placeholder']}
+            placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
         </Animated.View>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
