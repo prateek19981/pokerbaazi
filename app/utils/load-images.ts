@@ -748,6 +748,16 @@ export const images = {
   'more_about_us_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
   'more_how_to_play_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
   'more_fairplay_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-fairplay-icon.webp')),
+
+  'image_pokerschool_logo': getSource(require('../screens/poker-school-guest-welcome/assets/pokerbaazi-logo.png')),
+  'welcome_carousel_pokerschool_banner_1': getSource(require('../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-1.png')),
+  'welcome_carousel_pokerschool_banner_2': getSource(require('../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-2.png')),
+  'welcome_carousel_pokerschool_banner_3': getSource(require('../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-3.png')),
+  'poker-school-logo-register': getSource(require('../screens/poker-school-guest-register/assets/poker-school-logo-register.png')),
+  'poker-school-logo': getSource(require('../screens/poker-school-guest-login-mobile-number/assets/poker-school-logo.png')),
+  'poker-school-coin-card': getSource(require('../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.png')),
+  'poker-school-heart-image': getSource(require('../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),
+  'poker-school-otp-image': getSource(require('../screens/poker-school-guest-one-time-password/assets/poker-school-otp-image.png')),
 }
 
 export const initImages = () => {

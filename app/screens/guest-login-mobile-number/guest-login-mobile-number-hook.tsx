@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { countryCode, FlowType, MfaType } from '@utils'
+import { countryCode, Device, FlowType, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -16,13 +16,13 @@ export const useLoginMobile = () => {
       setLoading(false)
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-          navigation.navigate('GuestOneTimePassword', {
+          navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
             flowType: FlowType.SignInOtp,
             mfaType: MfaType.CustomMfa,
             phoneNo: phone,
           })
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          navigation.navigate('GuestOneTimePassword', {
+          navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
             flowType: FlowType.SignInOtp,
             mfaType: MfaType.FirebaseMfa,
             phoneNo: phone,
@@ -30,7 +30,7 @@ export const useLoginMobile = () => {
         }
       } else if (apiStatus && 'errCode' in apiStatus) {
         if (apiStatus.errCode === 124) {
-          navigation.navigate('GuestLoginCredentials')
+          navigation.navigate(Device.isSchool ? 'PokerSchoolGuestLoginCredentials' : 'GuestLoginCredentials')
         }
       } else {
         setLoading(false)

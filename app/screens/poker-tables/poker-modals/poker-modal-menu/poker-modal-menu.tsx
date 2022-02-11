@@ -101,7 +101,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const goBack = () => {
     const navigationParams: any = {
       from: 'PokerTable',
-      disableAnimation: true
     }
     let screen = "HomeCashGames"
     if (gameState.state?.isFreeRollTourney) {
@@ -118,7 +117,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     } else {
       navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
     }
-    navigation.navigate('HomeNavigator', { screen, params: navigationParams })
+    navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
   }
 
   useEffect(() => (

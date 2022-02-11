@@ -107,7 +107,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PromotionIcon: {
     width: 104,
     height: 96,
-    marginLeft: 16,
+    marginLeft: 5,
   },
 
   Row: { flexDirection: 'row' },
