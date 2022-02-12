@@ -2,8 +2,8 @@ import React, { useEffect, useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView } from '@components'
-import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
+import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomImage } from '@components'
+import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -25,7 +25,7 @@ const passwordConstraints = {
     },
     format: {
       pattern: PASSWORD_REGEX,
-      message: 'Only letters, numbers and !@#$* special symbols are allowed'
+      message: 'Only letters, numbers and !@#$* special symbols are allowed',
     },
   },
   confirmPassword: {
@@ -213,98 +213,117 @@ export const PokerSchoolGuestResetPassword: React.FunctionComponent<PokerSchoolG
       <ScreenHeader title={'Reset Password'} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.KeyboardView}>
-        <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'New Password'}
-              value={formState.inputValues.newPassword}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'next'}
-              secureTextEntry={true}
-              isError={formState.inputValidities.newPassword}
-              errorText={formState.inputValidities.newPassword}
-              onChangeText={textChangeHandler.bind(null, 'newPassword')}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-            />
-            <View style={styles.MT16}>
+        style={styles.KeyboardContainer}>
+        <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
+          <View style={styles.ScreenContainer}>
+            <View style={styles.PokerSchoolLogoTextContainer}>
+              <CustomImage style={styles.PokerSchoolLogo} source={images['poker-school-logo']} />
+              <View style={styles.PokerSchoolTextContainer}>
+                <Text style={styles.PokerSchoolText}>Poker School:</Text>
+                <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
+              </View>
+            </View>
+            <Text style={styles.WelcomeText}>Welcome back, Let’s get back to learning</Text>
+            <View style={styles.Form}>
               <BetterInput
-                placeholder={'Confirm New Password'}
-                value={formState.inputValues.confirmPassword}
+                placeholder={'New Password'}
+                value={formState.inputValues.newPassword}
                 maxLength={CODE_LENGTH.max}
-                returnKeyType={'done'}
+                returnKeyType={'next'}
                 secureTextEntry={true}
-                isError={formState.inputValidities.confirmPassword}
-                errorText={formState.inputValidities.confirmPassword}
-                onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
+                isError={formState.inputValidities.newPassword}
+                errorText={formState.inputValidities.newPassword}
+                onChangeText={textChangeHandler.bind(null, 'newPassword')}
                 onSubmitEditing={() => {}}
                 rightIcon={false}
               />
-            </View>
-            <View style={styles.PasswordStrengthMeter}>
-              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
-                {passwordStrength.status}
-              </Text>
-              <ProgressBar style={styles.PasswordStrengthProgress}
-                width={Device.windowWidth * 0.65}
-                progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
-                progress={passwordStrength.progressValue} />
-            </View>
-            <View style={styles.ContainerPasswordStrength}>
-              {passwordState.map(item => {
-                return (
-                  <View key={item.header}>
-                    <Text
-                      style={[
-                        styles.ContentPasswordHeader,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                      ]}>
-                      {item.symbol}
-                    </Text>
-                    <Text
-                      style={[
-                        styles.ContentPasswordSymbol,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
-                      ]}>
-                      {item.header}
-                    </Text>
-                  </View>
-                )
-              })}
-            </View>
-            <View style={styles.OtpContainer}>
-              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
-              <View style={styles.MiddleContainer}>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
-                {timerValue > 0 ? (
-                  <>
-                    <Text style={styles.NoOtpText}>Request for a new one in </Text>
-                    <View style={styles.TimerView}>
-                      <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+              <View style={styles.MT16}>
+                <BetterInput
+                  placeholder={'Confirm New Password'}
+                  value={formState.inputValues.confirmPassword}
+                  maxLength={CODE_LENGTH.max}
+                  returnKeyType={'done'}
+                  secureTextEntry={true}
+                  isError={formState.inputValidities.confirmPassword}
+                  errorText={formState.inputValidities.confirmPassword}
+                  onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
+                  onSubmitEditing={() => {}}
+                  rightIcon={false}
+                />
+              </View>
+              <View style={styles.PasswordStrengthMeter}>
+                <Text style={{
+                  ...styles.PasswordStrengthStatus,
+                  color: getPasswordStatusStyle(passwordStrength.status),
+                }}>
+                  {passwordStrength.status}
+                </Text>
+                <ProgressBar style={styles.PasswordStrengthProgress}
+                  width={Device.windowWidth * 0.65}
+                  progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
+                  progress={passwordStrength.progressValue} />
+              </View>
+              <View style={styles.ContainerPasswordStrength}>
+                {passwordState.map(item => {
+                  return (
+                    <View key={item.header}>
+                      <Text
+                        style={[
+                          styles.ContentPasswordHeader,
+                          { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        ]}>
+                        {item.symbol}
+                      </Text>
+                      <Text
+                        style={[
+                          styles.ContentPasswordSymbol,
+                          { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        ]}>
+                        {item.header}
+                      </Text>
                     </View>
-                  </>
-                ) : (
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
-                    <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                  </TouchableOpacity>
-                )}
+                  )
+                })}
+              </View>
+              <View style={styles.OtpContainer}>
+                <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
+                <View style={styles.MiddleContainer}>
+                  <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
+                  {timerValue > 0 ? (
+                    <>
+                      <Text style={styles.NoOtpText}>Request for a new one in </Text>
+                      <View style={styles.TimerView}>
+                        <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                      </View>
+                    </>
+                  ) : (
+                    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                      <Text style={styles.ResendOtpText}>Resend OTP</Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
+              </View>
+              <View style={styles.ChangeButtonContainer}>
+                <Button
+                  title='RESET PASSWORD'
+                  type='solid'
+                  raised={true}
+                  disabled={isFormValid() || isLoading || isLoadingOtp}
+                  loading={isLoading || isLoadingOtp}
+                  buttonStyle={[styles.ChangeButton]}
+                  titleStyle={styles.ChangeButtonText}
+                  onPress={onSubmit}
+                  containerStyle={styles.ButtonRadius}
+                />
               </View>
             </View>
-            <View style={styles.ChangeButtonContainer}>
-              <Button
-                title='RESET PASSWORD'
-                type='solid'
-                raised={true}
-                disabled={isFormValid() || isLoading || isLoadingOtp}
-                loading={isLoading || isLoadingOtp}
-                buttonStyle={[styles.ChangeButton]}
-                titleStyle={styles.ChangeButtonText}
-                onPress={onSubmit}
-                containerStyle={styles.ButtonRadius}
-              />
-            </View>
-          </CardView>
+          </View>
+          <CustomImage resizeMode={'contain'}
+            style={styles.TopLeftBGImage}
+            source={images['poker-school-heart-image']} />
+          <CustomImage resizeMode={'contain'}
+            style={styles.BottomRightBGImage}
+            source={images['poker-school-coin-card']} />
         </ScrollView>
       </KeyboardAvoidingView>
     </>

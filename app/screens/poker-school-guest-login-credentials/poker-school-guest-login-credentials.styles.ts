@@ -80,13 +80,13 @@ export const styles = StyleSheet.create({
   SubmitButton: {
     borderRadius: 10,
     height: 50,
-    backgroundColor: colors.palette.grayE3,
+    backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   SubmitText: {
-    color: colors.palette.grey999,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
     fontWeight: '400',
     fontSize: 16,

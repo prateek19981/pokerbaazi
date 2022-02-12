@@ -1,9 +1,9 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 
-import { BetterInput, CardView, ScreenHeader, Button } from '@components'
+import { BetterInput, ScreenHeader, Button, CustomImage } from '@components'
 import { colors } from '@theme'
-import { validate } from '@utils'
+import { images, validate } from '@utils'
 
 import { PasswordProgress } from './components/password-progress'
 import { useUpdateExpiredPassword } from '../guest-password-expired/guest-password-expired-hook'
@@ -204,75 +204,91 @@ export const PokerSchoolGuestPasswordExpired: React.FunctionComponent<PokerSchoo
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Change Password'} />
+      <ScreenHeader title={'Password expired'} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.Container}
+        style={styles.KeyboardContainer}
       >
-        <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              containerStyle={{ marginTop: 30 }}
-              placeholder={'Current Password'}
-              value={formState.inputValues.currentPassword}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'next'}
-              secureTextEntry={true}
-              isError={formState.inputValidities.currentPassword}
-              errorText={formState.inputValidities.currentPassword}
-              onChangeText={textChangeHandler.bind(null, 'currentPassword')}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-              editable={!isLoading}
-            />
-            <BetterInput
-              containerStyle={{ marginTop: 30 }}
-              placeholder={'New Password'}
-              value={formState.inputValues.newPassword}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'next'}
-              secureTextEntry={true}
-              isError={formState.inputValidities.newPassword}
-              errorText={formState.inputValidities.newPassword}
-              onChangeText={textChangeHandler.bind(null, 'newPassword')}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-              editable={!isLoading}
-              onFocus={onFocusHandler.bind(null, 'newPassword')}
-              onBlur={onBlurHandler}
-            />
-            {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
-            <BetterInput
-              containerStyle={{ marginTop: 30 }}
-              placeholder={'Confirm New Password'}
-              value={formState.inputValues.confirmPassword}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'done'}
-              secureTextEntry={true}
-              isError={formState.inputValidities.confirmPassword}
-              errorText={formState.inputValidities.confirmPassword}
-              onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-              editable={!isLoading}
-              onFocus={onFocusHandler.bind(null, 'confirmPassword')}
-              onBlur={onBlurHandler}
-            />
-            {showPasswordStrength === 'confirmPassword' ? <PasswordProgress text={formState.inputValues.confirmPassword}/> : null}
-            <View style={styles.ChangeButtonContainer}>
-              <Button
-                title='CHANGE PASSWORD'
-                type='solid'
-                raised={true}
-                disabled={isLoading}
-                buttonStyle={[styles.ChangeButton, { backgroundColor: isFormValid() ? colors.palette.greyBF : colors.palette.blue04 }]}
-                titleStyle={styles.ChangeButtonText}
-                onPress={onSubmit}
-                loading={isLoading}
-                containerStyle={styles.ButtonRadius}
-              />
+        <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
+          <View style={styles.ScreenContainer}>
+            <View style={styles.PokerSchoolLogoTextContainer}>
+              <CustomImage style={styles.PokerSchoolLogo} source={images['poker-school-logo']} />
+              <View style={styles.PokerSchoolTextContainer}>
+                <Text style={styles.PokerSchoolText}>Poker School:</Text>
+                <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
+              </View>
             </View>
-          </CardView>
+            <Text style={styles.WelcomeText}>Your password is expired. Please reset below</Text>
+            <View style={styles.Form}>
+              <BetterInput
+                containerStyle={styles.MT30}
+                placeholder={'Current Password'}
+                value={formState.inputValues.currentPassword}
+                maxLength={CODE_LENGTH.max}
+                returnKeyType={'next'}
+                secureTextEntry={true}
+                isError={formState.inputValidities.currentPassword}
+                errorText={formState.inputValidities.currentPassword}
+                onChangeText={textChangeHandler.bind(null, 'currentPassword')}
+                onSubmitEditing={() => {}}
+                rightIcon={false}
+                editable={!isLoading}
+              />
+              <BetterInput
+                containerStyle={styles.MT30}
+                placeholder={'New Password'}
+                value={formState.inputValues.newPassword}
+                maxLength={CODE_LENGTH.max}
+                returnKeyType={'next'}
+                secureTextEntry={true}
+                isError={formState.inputValidities.newPassword}
+                errorText={formState.inputValidities.newPassword}
+                onChangeText={textChangeHandler.bind(null, 'newPassword')}
+                onSubmitEditing={() => {}}
+                rightIcon={false}
+                editable={!isLoading}
+                onFocus={onFocusHandler.bind(null, 'newPassword')}
+                onBlur={onBlurHandler}
+              />
+              {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
+              <BetterInput
+                containerStyle={styles.MT30}
+                placeholder={'Confirm New Password'}
+                value={formState.inputValues.confirmPassword}
+                maxLength={CODE_LENGTH.max}
+                returnKeyType={'done'}
+                secureTextEntry={true}
+                isError={formState.inputValidities.confirmPassword}
+                errorText={formState.inputValidities.confirmPassword}
+                onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
+                onSubmitEditing={() => {}}
+                rightIcon={false}
+                editable={!isLoading}
+                onFocus={onFocusHandler.bind(null, 'confirmPassword')}
+                onBlur={onBlurHandler}
+              />
+              {showPasswordStrength === 'confirmPassword' ? <PasswordProgress text={formState.inputValues.confirmPassword}/> : null}
+              <View style={styles.ChangeButtonContainer}>
+                <Button
+                  title='SAVE PASSWORD'
+                  type='solid'
+                  raised={true}
+                  disabled={isLoading}
+                  buttonStyle={[styles.ChangeButton, { backgroundColor: isFormValid() ? colors.palette.greyBF : colors.palette.blue04 }]}
+                  titleStyle={styles.ChangeButtonText}
+                  onPress={onSubmit}
+                  loading={isLoading}
+                  containerStyle={styles.ButtonRadius}
+                />
+              </View>
+            </View>
+          </View>
+          <CustomImage resizeMode={'contain'}
+            style={styles.TopLeftBGImage}
+            source={images['poker-school-heart-image']} />
+          <CustomImage resizeMode={'contain'}
+            style={styles.BottomRightBGImage}
+            source={images['poker-school-coin-card']} />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

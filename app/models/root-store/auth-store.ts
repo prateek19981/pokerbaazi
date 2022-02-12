@@ -927,7 +927,7 @@ const userPassword = (self) => ({
           case ERROR_CODES.INVALID_CREDENTIALS: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
-              error: 'Invalid current password',
+              error: 'accountApi.changePasswordInvalidCurrentPassword',
             })
             Sentry.log(`${'updatePassword'}: ${JSON.stringify({
               code: result.msg?.code,
@@ -983,7 +983,7 @@ const userPassword = (self) => ({
           case ERROR_CODES.INVALID_CREDENTIALS: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
-              error: 'Invalid current password',
+              error: 'accountApi.changePasswordInvalidCurrentPassword',
             })
             return result.msg.errCode
           }

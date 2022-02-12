@@ -79,7 +79,7 @@ export const styles = StyleSheet.create({
   RegistrationButton: {
     borderRadius: 10,
     height: 50,
-    backgroundColor: colors.palette.grayE3,
+    backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -89,7 +89,7 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     textAlign: 'center',
     fontFamily: fonts.regular,
-    color: colors.palette.grey999,
+    color: colors.palette.white,
   } as TextStyle,
 
   TNCNavigation: {
