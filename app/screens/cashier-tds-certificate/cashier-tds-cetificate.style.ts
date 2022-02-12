@@ -1,10 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const ITEM_MARGIN = (Device.screenWidth - (136 * 2)) / 3
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardInfoSection: {
     paddingVertical: 16,
     alignContent: 'center',
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     marginTop: 13
   } as TextStyle,
 
@@ -69,7 +69,8 @@ export const styles = StyleSheet.create({
 
   CertificateNoText: {
     fontSize: 14,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   },
 
   CertificateDate: {
@@ -88,7 +89,7 @@ export const styles = StyleSheet.create({
     height: 32,
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
-    borderColor: colors.palette.blue67,
+    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
     justifyContent: 'center',
     alignItems: 'center',
     borderWidth: 1
@@ -97,7 +98,7 @@ export const styles = StyleSheet.create({
   DownloadText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    color: colors.inverseWhiteBlackColor
   },
 
   ListContainer: {
@@ -115,7 +116,7 @@ export const styles = StyleSheet.create({
 
   BottomButtonWrapper: {
     height: 115,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     flexDirection: 'column',
     justifyContent: 'center',
     alignItems: 'center',
@@ -162,10 +163,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  ChangeSessionText: {
+    color: colors.inverseBlackWhiteColor
+  } as ViewStyle,
+
   // ----------- DropDown
   DropDownContainer: {
-    backgroundColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -192,6 +197,7 @@ export const styles = StyleSheet.create({
   },
 
   Flex: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   }
 })

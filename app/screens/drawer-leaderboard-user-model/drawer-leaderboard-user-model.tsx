@@ -6,7 +6,7 @@ import moment from 'moment'
 
 import { CustomImage, CardView, Header, IconAvatar, LoadProgress, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
@@ -16,7 +16,7 @@ import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
 
-import { styles } from './drawer-leaderboard-user-model.styles'
+import { makeStyles } from './drawer-leaderboard-user-model.styles'
 
 export interface DrawerLeaderboardUserProps {
   route: {
@@ -30,6 +30,9 @@ export interface DrawerLeaderboardUserProps {
 }
 
 export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUserProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { leaderboardUserList, selectedLeaderboardListIndex, topUsers, isLoading, leaderboardTypeDetails, currentUser, isPodium, selectedCashPromotion } = store.LeaderboardStore
   const cashPromotionType = selectedCashPromotion?.promotionType ?? ''

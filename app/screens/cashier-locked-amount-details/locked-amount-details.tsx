@@ -1,12 +1,15 @@
 import * as React from 'react'
 import { useCallback, useEffect } from 'react'
 import { FlatList, Text, View } from 'react-native'
-import { CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
-import { styles } from './locked-amount-details.styles'
+import { CardView, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { makeStyles } from './locked-amount-details.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import moment from 'moment'
+import { useTheme } from '@theme'
+import { translate } from '@translate'
+import { useNavigation } from '@react-navigation/native'
 
 const screenId = 'Cashier.LockedAmount'
 
@@ -15,6 +18,10 @@ const ITEM_HEIGHT = 221
 export interface LockedAmountDetailProps {}
 
 export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const navigation = useNavigation()
   const rootStore = useStores()
   const { getLockedAmountDetails, deposit, totalCashBal, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
 
@@ -76,6 +83,17 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
 
+  const listEmptyComponent = () => (
+    <GenericErrorLottie
+      detail={translate(`emptyStateMessages.noDataFound`)}
+      actionText={translate(`emptyStateMessages.actionTextGoBack`)}
+      onPress={() => { navigation.goBack() }}
+      lottieSource={images['image_no_results']}
+      isLottie={false}
+      isImage={true}
+    />
+  )
+
   return (
     <CustomSafeAreaView style={styles.SafeAreaContainer} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Locked Amount Details'} showBackButton={true} />
@@ -85,19 +103,14 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
         ) : (
           <>
             {data.length !== 0 && (<Text style={styles.HeaderText}>Last 10 Deposits</Text>)}
-            {data.length === 0 ? (
-              <View style={[styles.FullFlex, styles.NoDataBox]}>
-                <Text style={styles.NoDataText}>No Data Available</Text>
-              </View>
-            ) : (
-              <FlatList
-                keyExtractor={(item, index) => (`${item['transId']}${index}`)}
-                data={data}
-                renderItem={renderItem}
-                onEndReached={() => {}}
-                getItemLayout={getItemLayout}
-              />
-            )}
+            <FlatList
+              keyExtractor={(item, index) => (`${item['transId']}${index}`)}
+              data={data}
+              renderItem={renderItem}
+              onEndReached={() => {}}
+              getItemLayout={getItemLayout}
+              ListEmptyComponent={listEmptyComponent}
+            />
           </>
         )}
       </>

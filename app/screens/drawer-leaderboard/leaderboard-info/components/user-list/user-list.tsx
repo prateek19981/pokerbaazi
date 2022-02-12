@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
@@ -14,7 +14,7 @@ import LeaderboardThree from '../../../assets/winner-three-icon.svg'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
-import { styles } from './user-list.styles'
+import { makeStyles } from './user-list.styles'
 
 const badgesIndexImages = {
   3: images['image_leaderboard_badge_one'],
@@ -23,6 +23,9 @@ const badgesIndexImages = {
 }
 const badgesIndex = [3, 4, 5]
 const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmptyComponentInList }: ListItemProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { currentUser, setSelectedLeaderboardListIndex, isPodium, selectedCashPromotion } = store.LeaderboardStore
   const currentUserName = store.AuthStore?.userNickname
@@ -101,6 +104,9 @@ const UserListComponent = forwardRef(
     { floatView, setFloatView, gameType, isActive, leaderBoardFinished, startingIn }: UserListProps,
     ref: Ref<FlatList>,
   ) => {
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
+
     const navigation = useNavigation()
     const store = useStores()
     const {

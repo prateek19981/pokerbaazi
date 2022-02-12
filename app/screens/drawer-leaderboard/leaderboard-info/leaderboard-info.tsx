@@ -7,20 +7,20 @@ import { get } from 'lodash'
 
 import {
   CustomPicker,
+  CustomTouchableOpacity,
   LoadProgress,
+  RNDateTimePickerModal,
   ScreenHeader,
   SwipeModal,
-  RNDateTimePickerModal,
-  CustomTouchableOpacity,
 } from '@components'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useStores } from '@models'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
 import { UserRank } from './components/user-rank/user-rank'
-import { styles } from './leaderboard-info.styles'
+import { makeStyles } from './leaderboard-info.styles'
 import { DIALOG_STATE } from '@constants'
 
 const MAX_SCROLL_ITEMS = 20
@@ -31,6 +31,9 @@ interface FieldProps {
 }
 
 const Field = memo((props: FieldProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { label = '', value = '' } = props
   return (
     <View style={styles.infoTextView}>
@@ -60,6 +63,9 @@ export interface LeaderboardInfoProps {
 const screenId = 'leaderboards'
 
 export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
   const [floatView, setFloatView] = useState(true)
@@ -398,7 +404,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             <View
               style={[
                 styles.LeaderboardInfoSection,
-                { backgroundColor: isPodium ? colors.palette.white : colors.palette.greyF2 },
+                { backgroundColor: isPodium ? (isDark ? colors.headerColor : colors.palette.white) : (isDark ? colors.headerColor : colors.palette.greyF2) },
               ]}
             >
               <Text style={styles.LeaderboardInfoText}>Leaderboard for {dateFormat()}</Text>
@@ -409,13 +415,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                       ? 'Rankings will be updated at 7 AM daily'
                       : 'Rankings will be updated within 20 minutes')}
                 </Text>
-                <Icon name="info-icon-big" color={colors.palette.black5F} size={10} />
+                <Icon name="info-icon-big" color={isDark ? colors.palette.greyB3 : colors.palette.black5F} size={10} />
               </CustomTouchableOpacity>
               {!!filterHeaderText && (
                 <View style={styles.FilterContainer}>
                   <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onPreviousPress}>
                     <View style={styles.PreviousIconContainer}>
-                      <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
+                      <Icon name={'more-arrow'} size={5} color={isDark ? colors.palette.black00 : colors.palette.white} />
                     </View>
                     <Text style={styles.SelectLeaderboardPrevious}>PREVIOUS</Text>
                   </CustomTouchableOpacity>
@@ -425,7 +431,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                     <CustomTouchableOpacity style={styles.FilterButtonContainer} onPress={onNextPress}>
                       <Text style={styles.SelectLeaderboardNext}>NEXT</Text>
                       <View style={styles.NextIconContainer}>
-                        <Icon name={'more-arrow'} size={5} color={colors.palette.white} />
+                        <Icon name={'more-arrow'} size={5} color={isDark ? colors.palette.black00 : colors.palette.white} />
                       </View>
                     </CustomTouchableOpacity>
                 </View>

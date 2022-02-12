@@ -9,12 +9,12 @@ import { Button, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgr
 import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Sentry } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
-import { styles } from './cashier-tds-cetificate.style'
+import { makeStyles } from './cashier-tds-cetificate.style'
 
 const screenId = 'CashierTdsCertificate'
 
@@ -27,6 +27,9 @@ const customProps = {
 }
 
 export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
 
@@ -243,7 +246,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
     return <>
       {sessions.map((session) => (
         <CustomTouchableOpacity key={session} style={styles.ChangeSessionButton} onPress={() => onFinancialYearChange(session)}>
-          <Text>{session}</Text>
+          <Text style={styles.ChangeSessionText}>{session}</Text>
         </CustomTouchableOpacity>))
       }
     </>
@@ -258,7 +261,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           skipAndroidStatusBar={true}
           ref={tooltipRef}
           containerStyle={styles.DropDownContainer}
-          backgroundColor={colors.palette.white}
+          backgroundColor={isDark ? colors.palette.black00 : colors.palette.white}
           overlayColor={colors.palette.transparent}
           popover={renderPopover()}
           height={customProps.dropDownHeight}

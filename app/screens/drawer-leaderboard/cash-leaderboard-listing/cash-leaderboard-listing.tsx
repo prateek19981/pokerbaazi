@@ -8,10 +8,14 @@ import { useStores } from '@models'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
-import { styles } from './cash-leaderboard-listing.styles'
+import { makeStyles } from './cash-leaderboard-listing.styles'
 import { LeaderboardGameType } from '../../../models/leaderboard/constant'
+import { useTheme } from '@theme'
 
 export const CashLeaderboardListing = observer((props:any) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { title, promotionType } = props.route.params
 
   const store = useStores()
@@ -54,11 +58,11 @@ export const CashLeaderboardListing = observer((props:any) => {
         {isLoading
           ? <LoadProgress/>
           : (
-            < LeaderboardList
+            <LeaderboardList
               listData={filteredCashLeaderBoard}
               listType={'cash'}
               promotionType={promotionType}
-              />
+            />
             )}
       </View>
     </View>

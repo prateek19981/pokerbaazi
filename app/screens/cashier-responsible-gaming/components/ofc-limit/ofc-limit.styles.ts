@@ -1,7 +1,12 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  Container: {
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
   CardView: {
     paddingHorizontal: 14,
     paddingTop: 10,
@@ -37,7 +42,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Button: {
-    backgroundColor: colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
@@ -91,7 +96,7 @@ export const styles = StyleSheet.create({
   InputAndroidPicker: {
     fontFamily: fonts.regular,
     fontSize: 16,
-    color: colors.palette.darkGrey,
+    color: isDark ? colors.palette.whiteEA : colors.palette.darkGrey,
     marginBottom: 0,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB

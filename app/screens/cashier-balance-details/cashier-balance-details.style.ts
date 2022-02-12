@@ -1,7 +1,8 @@
 import { StyleSheet } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Flex: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   },
 })

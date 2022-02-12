@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     paddingTop: 25,
     paddingHorizontal: 0,
@@ -40,6 +40,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     textAlign: 'left',
     marginLeft: 8,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   Description: {
@@ -47,7 +48,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     textAlign: 'left',
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey70,
     marginLeft: 8,
     marginTop: 4
   } as TextStyle,
@@ -57,6 +58,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 20,
     textAlign: 'left',
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   PrizeText: {
@@ -184,19 +186,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 15,
-    backgroundColor: colors.palette.grayF7
+    backgroundColor: isDark ? colors.palette.black18 : colors.palette.grayF7
   } as ViewStyle,
 
   StatDescriptionText: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    color: colors.palette.grey79,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey79,
   } as TextStyle,
 
   StatText: {
     fontFamily: fonts.regular,
     fontSize: 18,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   StatDataWrapper: {
@@ -211,7 +213,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   CountDown: {
-    color: colors.palette.redA80,
+    color: isDark ? colors.palette.redF9 : colors.palette.redA80,
     fontFamily: fonts.medium,
     fontSize: 12,
   } as TextStyle,

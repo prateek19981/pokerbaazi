@@ -8,13 +8,16 @@ import { convertNumberToCommasKLC, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
 
-import { styles } from './leaderboard-user-stats.styles'
+import { makeStyles } from './leaderboard-user-stats.styles'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 
 interface LeaderboardUserStatsProps {}
 
 const LeaderHeader = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   return (
     <View style={styles.LedgerHeaderContainer}>
       <View style={styles.LedgerHeaderTitleContainer}>
@@ -41,6 +44,9 @@ const LeaderHeader = () => {
 }
 
 const LedgerItem = ({ data }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { isCash, prize, rank, name, dateTime, gameType } = data
 
   return (
@@ -78,6 +84,9 @@ const LedgerItem = ({ data }) => {
 }
 
 const EmptyListItem = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   return (
     <GenericErrorLottie
@@ -91,6 +100,9 @@ const EmptyListItem = () => {
   )
 }
 export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
 
   const { list = [], totalRecords = 0 } = store.LeaderboardStore.winningLedger

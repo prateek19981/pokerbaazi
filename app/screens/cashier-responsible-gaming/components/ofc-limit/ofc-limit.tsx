@@ -4,10 +4,10 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomPicker, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
 
-import { styles } from './ofc-limit.styles'
+import { makeStyles } from './ofc-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.OfcLimit'
@@ -15,6 +15,9 @@ const screenId = 'ResponsibleGaming.OfcLimit'
 interface OFCLimitProps {}
 
 export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
 
   const { kycRemainingSteps } = store.UserStore
@@ -39,7 +42,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
   const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId) }
 
   return (
-    <>
+    <View style={styles.Container}>
       {isLoading && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true} />
@@ -80,6 +83,6 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
           text={selectedOption?.label || DEFAULT_OPTION.label}
         />
       </>
-    </>
+    </View>
   )
 })

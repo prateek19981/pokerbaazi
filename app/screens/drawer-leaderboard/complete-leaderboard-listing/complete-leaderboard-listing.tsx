@@ -2,8 +2,8 @@ import React, { FunctionComponent, useCallback, useEffect, useState } from 'reac
 import { observer } from 'mobx-react-lite'
 import { FlatList, Text, View } from 'react-native'
 import { CardView, CustomImage, GenericErrorLottie, HorizontalFilter, LoadProgress, ScreenHeader } from '@components'
-import { styles } from './complete-leaderboard-listing.styles'
-import { colors } from '@theme'
+import { makeStyles } from './complete-leaderboard-listing.styles'
+import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -52,6 +52,8 @@ interface CompleteLeaderboardListItemProps {
 }
 
 export const CompleteLeaderboardListItem: FunctionComponent<CompleteLeaderboardListItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { gameType, coins, name, rank = 'N/R', winnings = 0, desc, onItemPress } = props
 
   const stats = [
@@ -105,6 +107,9 @@ interface CompleteLeaderboardListingProps {
 }
 
 export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardListingProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
 

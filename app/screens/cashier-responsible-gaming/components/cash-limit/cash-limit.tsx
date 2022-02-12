@@ -4,10 +4,10 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomPicker, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
 
-import { styles } from './cash-limit.styles'
+import { makeStyles } from './cash-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.CashLimit'
@@ -15,6 +15,9 @@ const screenId = 'ResponsibleGaming.CashLimit'
 interface CashLimitProps {}
 
 export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
 
   const { kycRemainingSteps } = store.UserStore
@@ -42,7 +45,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   const isButtonDisabled = defaultOption.value === selectedOption.value
 
   return (
-    <>
+    <View style={styles.Container}>
       {isLoading && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true} />
@@ -83,6 +86,6 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           text={selectedOption.label || DEFAULT_OPTION.label}
         />
       </>
-    </>
+    </View>
   )
 })

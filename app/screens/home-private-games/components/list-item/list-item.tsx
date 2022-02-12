@@ -8,9 +8,13 @@ import { GameVariants } from '@constants'
 
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { ListItemProps } from './list-item.props'
-import { styles } from './list-item.style'
+import { makeStyles } from './list-item.style'
+import { useTheme } from '@theme'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { item, onPress, isTouchable = false, isPlaceholder, sharePrivateTable, modalShow, isShareableContent = true } = props
   const { id = 0, gameId = 0, bigBlind = 1, smallBlind = 1, playersCount = 0, minBuyIn = 0 } = item
 

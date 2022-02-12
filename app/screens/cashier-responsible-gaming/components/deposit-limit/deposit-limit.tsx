@@ -6,10 +6,10 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
 
-import { styles } from './deposit-limit.styles'
+import { makeStyles } from './deposit-limit.styles'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -83,6 +83,9 @@ const fieldErrors = {
 }
 
 const ResponsibleGamingInput = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { editText, value, onChangeText, maxLength, amount } = props
   if (editText) {
     return (
@@ -113,6 +116,9 @@ interface ListItemProps {
 }
 
 const ListItem = memo((props: ListItemProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { title = '', fields = [] } = props || {}
   return (
     <View style={styles.CardWrapper}>
@@ -143,6 +149,9 @@ const ListItem = memo((props: ListItemProps) => {
 })
 
 export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
   const {
@@ -355,7 +364,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   ]
 
   return (
-    <>
+    <View style={styles.ScreenContainer}>
       { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
         <LoadProgress visible={true}/>
       ) : (
@@ -393,6 +402,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           </KeyboardAvoidingView>
         </View>
       )}
-    </>
+    </View>
   )
 })

@@ -1,14 +1,14 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Text } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
 import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
 
-import { styles } from './self-exclusion.styles'
+import { makeStyles } from './self-exclusion.styles'
 
 const CUSTOM = 'c'
 
@@ -20,6 +20,9 @@ const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
 interface SelfExclusionProps {}
 
 export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [date, setDate] = useState(new Date())
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
@@ -91,7 +94,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
   return (
-    <>
+    <View style={styles.Container}>
       <CardView style={styles.CardView}>
         <PickerText
           text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
@@ -137,6 +140,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           text={selectedOption.label}
         />
       </>
-    </>
+    </View>
   )
 })

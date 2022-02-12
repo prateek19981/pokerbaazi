@@ -3,18 +3,21 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
-import { styles } from './responsible-gaming.styles'
+import { makeStyles } from './responsible-gaming.styles'
 
 const screenId = 'ResponsibleGaming'
 
 export interface ResponsibleGamingProps {}
 
 export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore

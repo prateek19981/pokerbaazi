@@ -38,7 +38,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 10,
     justifyContent: 'space-between',
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyBEB
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
 
   TimeContainer: {

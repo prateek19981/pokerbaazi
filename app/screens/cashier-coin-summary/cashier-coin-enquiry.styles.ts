@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flexGrow: 1
+    flexGrow: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   InnerContainer: {
@@ -20,7 +21,7 @@ export const styles = StyleSheet.create({
   DateContainer: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'space-around',
@@ -40,7 +41,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     textAlign: 'center',
     lineHeight: 25,
-    color: colors.palette.black5F,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black5F,
     marginTop: 5,
   } as TextStyle,
 
@@ -49,7 +50,7 @@ export const styles = StyleSheet.create({
     fontSize: 40,
     textAlign: 'center',
     lineHeight: 48,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginTop: 13,
   } as TextStyle,
 
@@ -101,7 +102,7 @@ export const styles = StyleSheet.create({
   SubText: {
     fontSize: 10,
     textAlign: 'center',
-    color: colors.palette.grey8B,
+    color: isDark ? colors.palette.greyB3 : colors.palette.grey8B,
     lineHeight: 15
   } as TextStyle,
 

@@ -7,12 +7,12 @@ import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, getCountDownTime, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { LeaderboardGameType } from '../../../../models/leaderboard/constant'
-import { styles } from './leaderboard-list.styles'
+import { makeStyles } from './leaderboard-list.styles'
 
 const gameTypeBadge = {
   texas: {
@@ -23,14 +23,6 @@ const gameTypeBadge = {
   },
 }
 
-const gameTypeStrip = {
-  texas: {
-    backgroundColor: colors.palette.blueF4,
-  },
-  plo: {
-    backgroundColor: colors.palette.redFFF,
-  },
-}
 enum GAME_VARIANT {
   texas = `HOLD'EM`,
   plo = 'PLO',
@@ -44,7 +36,7 @@ enum BUTTON_TEXT {
 
 const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
-const renderButtonText = item => {
+const renderButtonText = (item, isDark) => {
   const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
   const currentDate = moment(new Date()).utc(true)
   const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
@@ -107,16 +99,19 @@ const renderButtonText = item => {
       }
     }
     return {
-      buttonStyle: { backgroundColor: 'none', borderWidth: 1 },
-      textStyle: { color: colors.palette.black },
+      buttonStyle: { backgroundColor: 'none', borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
+      textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
       text: alreadyStarted ? time : `Starts in ${time}`,
-      arrowStyle: { borderColor: colors.palette.black },
+      arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       isAfterStartTime
     }
   }
 }
 
 export const LeaderboardListItem = ({ item, listType, promotionType }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
 
@@ -128,7 +123,16 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
     isIntervalActive = false,
     finished = false,
     isAfterStartTime
-  } = renderButtonText(item)
+  } = renderButtonText(item, isDark)
+
+  const gameTypeStrip = {
+    texas: {
+      backgroundColor: isDark ? colors.palette.blueFF40 : colors.palette.blueF4,
+    },
+    plo: {
+      backgroundColor: isDark ? colors.palette.red52 : colors.palette.redFFF,
+    },
+  }
 
   const stats = [
     {
@@ -237,6 +241,8 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
   )
 }
 export const LeaderboardList = ({ listData, listType, promotionType }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
 
   const listEmptyComponent = useCallback(

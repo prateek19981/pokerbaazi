@@ -6,7 +6,8 @@ import { CardView } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './account-ledger.styles'
+import { makeStyles } from './account-ledger.styles'
+import { useTheme } from '@theme'
 
 const ITEM_HEIGHT = 149
 
@@ -16,6 +17,8 @@ interface FieldProps {
 }
 
 const Field = (props: FieldProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { name = '', value = 0 } = props
   return (
     <View style={styles.FieldContainer}>
@@ -26,6 +29,8 @@ const Field = (props: FieldProps) => {
 }
 
 const AccountLedgerItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   return (
     <CardView style={styles.Container}>
       <View style={styles.ItemHeader}>
@@ -49,6 +54,8 @@ const AccountLedgerItem = (props) => {
 }
 
 export const AccountLedger: FunctionComponent = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
   const { withdrawableDeposit } = rootStore.LockedAmountStore
 

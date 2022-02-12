@@ -3,18 +3,26 @@ import { InteractionManager, Keyboard, ScrollView, Text, View } from 'react-nati
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomTouchableOpacity,
+  LinearProgress,
+  LoadProgress,
+  OtpModal,
+  ScreenHeader,
+} from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
 import { TdsDialog } from '../cashier-withdraw-funds/components/tds-dialog/tds-dialog'
 import TDSIcon from './assets/tds-icon.svg'
 import SliderDragArrow from '../cashier-withdraw-funds/assets/slider-drag-arrow.svg'
 
-import { styles } from './cashier-commission.styles'
+import { makeStyles } from './cashier-commission.styles'
 
 export interface CashierCommissionProps {
   route?: any
@@ -23,6 +31,9 @@ export interface CashierCommissionProps {
 const screenId = 'Cashier.Commission'
 
 export const CashierCommission: React.FunctionComponent<CashierCommissionProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
 

@@ -11,13 +11,17 @@ import { translate } from '@translate'
 import DateRangeIcon from './assets/date-range-icon.svg'
 import CoinsAccumulated from './assets/coins-accumulated.svg'
 
-import { styles } from './cashier-coin-enquiry.styles'
+import { makeStyles } from './cashier-coin-enquiry.styles'
+import { useTheme } from '@theme'
 
 export interface CashierCoinEnquiryProps {}
 
 const screenId = 'Cashier.CoinEnquiry'
 
 export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const [startDate, setStartDate] = useState(moment().subtract(30, 'day').format('YYYY-MM-DD'))
   const [endDate, setEndDate] = useState(moment().format('YYYY-MM-DD'))
@@ -66,14 +70,14 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(startDate).format('MMM DD YYYY')}</Text>
               <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setStartDatePickerVisibility(true)}>
-                <DateRangeIcon height={24} width={24} />
+                <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
               </CustomTouchableOpacity>
             </View>
             <Text style={styles.DateSeparator}> - </Text>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
               <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setEndDatePickerVisibility(true)}>
-                <DateRangeIcon height={24} width={24} />
+                <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
               </CustomTouchableOpacity>
             </View>
           </View>

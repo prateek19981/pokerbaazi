@@ -31,7 +31,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   JoinButton: {
     height: 50,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -79,6 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Title: {
     fontSize: 14,
     fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CheckedIconContainer: {
@@ -112,7 +113,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ActiveCheckIconWrapper: {
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
   },
 
   OptionsWrapper: {
@@ -128,7 +129,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ActiveOptionText: {
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   },
 
   OptionView: {
@@ -144,13 +145,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SliderValueText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   } as TextStyle,
 
   SliderCurrentValue: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   } as TextStyle,
 
   ContentView: {
@@ -160,7 +161,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RnPicker: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     marginLeft: 5,
     includeFontPadding: false,
     padding: 0,

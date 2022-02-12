@@ -398,6 +398,7 @@ export const palette = {
   red25: '#F42525',
   red49: '#d53649',
   redFE: '#FE3D2F',
+  red52: 'rgba(52,0,0,0.61)',
 
   yellow60: '#EFBD60',
   yellow42: '#EF9F42',

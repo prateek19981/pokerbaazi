@@ -3,18 +3,28 @@ import { ActivityIndicator, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomImage,
+  CustomSafeAreaView,
+  CustomTouchableOpacity,
+  ScreenHeader,
+} from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { BonusType } from '@constants'
 
-import { styles } from './cashier-gift-card.styles'
+import { makeStyles } from './cashier-gift-card.styles'
 
 const screenId = 'CashierGiftCard'
 
 interface CashierGiftCardInterface {}
 export const CashierGiftCard: React.FunctionComponent<CashierGiftCardInterface> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const {
     isLoading,
