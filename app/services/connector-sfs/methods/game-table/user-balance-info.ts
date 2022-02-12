@@ -1,6 +1,14 @@
 import { USER_BALANCE_INFO } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 
+async function processUserBalanceInfo(this: SfsConnector, response) {
+  const result: any = { success: true, balance: 0, maxBuyIn: 0, minBuyIn: 0 }
+  result.balance = response.balance
+  result.maxBuyIn = response.maxBuyIn
+  result.minBuyIn = response.minBuyIn
+  return result
+}
+
 async function getUserBalanceInfo(this: SfsConnector) {
   try {
     const response: any = await this.emitAsync(
@@ -19,12 +27,6 @@ async function getUserBalanceInfo(this: SfsConnector) {
     console.error(err)
     return { success: false }
   }
-}
-
-async function processUserBalanceInfo(this: SfsConnector, response) {
-  const result: any = { success: true, balance: 0 }
-  result.balance = response.balance
-  return result
 }
 
 export default {

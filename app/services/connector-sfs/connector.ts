@@ -502,7 +502,7 @@ export class SfsConnector extends SfSBaseConnector {
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
   getUserBalanceInfo = userBalanceInfo.requestMethod
-  
+
   joinedTables = {}
   joinedRoom = {}
   autoOpenTableData = {}
@@ -600,11 +600,16 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby
+      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [CONSTANTS.USER_BALANCE_INFO]: userBalanceInfo
     }
   }
 
   handleExtensionResponse(evtParams: any) {
+    if (evtParams.cmd === CONSTANTS.LOBBY_REQUEST_STATUS) {
+      return
+    }
+
     if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
       // console.log(evtParams.cmd, this.sfs.mySelf._name, JSON.parse(evtParams.params.getUtfString('data')) || {})
     }
@@ -624,10 +629,12 @@ export class SfsConnector extends SfSBaseConnector {
         if (this._pendingResponses[eventName]) {
           this.emit(eventName, parsedResult)
         }
-        else if(handlerMethod && handlerMethod.responseHandlers) {
-          for (const handler of handlerMethod.responseHandlers) {
-            if (eventName === handler.triggerAction) {
-              handler.processMethod && handler.processMethod.call(this, parsedResult)
+        else {
+          if (handlerMethod && handlerMethod.responseHandlers) {
+            for (const handler of handlerMethod.responseHandlers) {
+              if (eventName === handler.triggerAction) {
+                handler.processMethod && handler.processMethod.call(this, parsedResult)
+              }
             }
           }
         }

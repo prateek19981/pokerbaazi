@@ -18,7 +18,7 @@ import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
-import { v4 as uuid } from 'uuid';
+import { v4 as uuid } from 'uuid'
 
 import { GameList, FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
@@ -185,13 +185,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
     } else {
       await joinZoomLobby(item.roomName, item.serverAddress)
-      const response = await store.zoomLobbyConnector[item.serverAddress].getUserBalanceInfo()
-      if(response.success){
-        // store.CashierStore.setTotalBalance(response.balance)
-        store.CashierStore.setTotalBalance(100)
-      }
     }
-    zoomGameBuyIn.current.show(item)
+    const response = await store.zoomLobbyConnector[item.serverAddress].getUserBalanceInfo()
+    if (response.success) {
+      zoomGameBuyIn.current.show({ ...item, ...response })
+    }
   }
 
   const onPress = useRef((item) => {

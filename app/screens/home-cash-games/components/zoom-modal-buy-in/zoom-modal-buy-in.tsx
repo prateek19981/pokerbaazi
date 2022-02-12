@@ -325,7 +325,6 @@ interface ZoomModalBuyInProps {
 }
 export const ZoomModalBuyIn = observer(
   (props: ZoomModalBuyInProps, ref) => {
-    const store = useStores()
     const zoomGameBuyIn = useRef(null)
 
     const [data, setData] = useState({
@@ -344,23 +343,27 @@ export const ZoomModalBuyIn = observer(
       reserveTimer: 0,
     })
 
-    const updateModalUI = useRef((data) => {
-      const { minBuyIn, maxBuyIn } = data
-      const roundedMinBuyIn = Math.ceil(minBuyIn)
-      let roundedMaxBuyIn = Math.floor(maxBuyIn)
+    const handleBuyIndata = useCallback((data) => {
+      setBuyInState((prevState) => ({
+        ...prevState,
+        ...data,
+      }))
+    }, [])
 
-      if (store.CashierStore.totalBalance || store.CashierStore.totalBalance === 0) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(store.CashierStore.totalBalance)
+    const updateModalUI = useRef((data) => {
+      const { minBuyIn, maxBuyIn, balance } = data
+      const roundedMinBuyIn = Math.ceil(minBuyIn)
+      const roundedMaxBuyIn = Math.floor(maxBuyIn)
+
+      if (balance || balance === 0) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
       }
-      if (store.CashierStore.totalBalance < minBuyIn) {
+
+      if (balance < minBuyIn) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
-      }
-
-      if (store.CashierStore.totalBalance < maxBuyIn && store.CashierStore.totalBalance > minBuyIn) {
-        roundedMaxBuyIn = Math.floor(store.CashierStore.totalBalance)
       }
 
       zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
@@ -404,13 +407,6 @@ export const ZoomModalBuyIn = observer(
     }
 
     useImperativeHandle(ref, () => ({ show, hide }))
-
-    const handleBuyIndata = useCallback((data) => {
-      setBuyInState((prevState) => ({
-        ...prevState,
-        ...data,
-      }))
-    }, [])
 
     return (
       <ZoomModalBuyInComponent
