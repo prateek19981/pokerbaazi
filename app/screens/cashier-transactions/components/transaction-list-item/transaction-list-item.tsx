@@ -30,7 +30,7 @@ const DepositCode = ({ depositCode }) => {
     return (
       <>
         <View style={styles.ScissorIcon}>
-          <Icon size={14} name={'scissor-icon'} color={colors.palette.blue67} />
+          <Icon size={14} name={'scissor-icon'} color={isDark ? colors.palette.whiteEA : colors.palette.blue67} />
         </View>
         <View style={styles.DepositCodeButton}>
           <Text style={styles.DepositCodeButtonText}>{depositCode}</Text>

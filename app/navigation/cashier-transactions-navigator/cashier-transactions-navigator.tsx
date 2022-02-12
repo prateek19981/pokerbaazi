@@ -1,10 +1,9 @@
 import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { TransactionType } from '@constants'
-
-import { styles } from './cashier-transactions-navigator.styles'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -34,22 +33,15 @@ export interface CashierTransactionsTopNavigatorProps {
 }
 
 export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTransactionsTopNavigatorProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3.5)
+
   const { route, onRevert, ListComponent } = props
   const { tab } = route?.params || {}
 
   return (
     <Tab.Navigator initialRouteName={tab}
-      screenOptions={{
-        lazy: true,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey9E,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressColor: colors.palette.transparent,
-        tabBarBounces: true,
-        tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle
-      }}
+      screenOptions={topTabBarScreenOptions}
     >
       {
         tabs.map(({ name, transactionType }) => {

@@ -84,14 +84,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DepositCodeButton: {
     borderWidth: 1,
     borderStyle: 'dotted',
-    borderColor: colors.palette.blue67,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
     borderRadius: 2,
   } as ViewStyle,
 
   DepositCodeButtonText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
     padding: 3,
     textAlign: 'center'
   } as TextStyle,
