@@ -1,0 +1,32 @@
+import { USER_BALANCE_INFO } from '../sfs-connector-methods'
+import { SfsConnector } from '../../connector'
+
+async function getUserBalanceInfo(this: SfsConnector) {
+  try {
+    const response: any = await this.emitAsync(
+      USER_BALANCE_INFO,
+      null,
+      [
+        {
+          triggerAction: USER_BALANCE_INFO,
+          processMethod: processUserBalanceInfo,
+        },
+      ],
+      10000,
+    )
+    return response[USER_BALANCE_INFO]
+  } catch (err) {
+    console.error(err)
+    return { success: false }
+  }
+}
+
+async function processUserBalanceInfo(this: SfsConnector, response) {
+  const result: any = { success: true, balance: 0 }
+  result.balance = response.balance
+  return result
+}
+
+export default {
+  requestMethod: getUserBalanceInfo,
+}

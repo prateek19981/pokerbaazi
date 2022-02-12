@@ -194,7 +194,7 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  quitTableListener: (data) => {
+  quitTableListener: async (data) => {
     if (isAlive(self)) {
       // Code = 1 -> QUIT_TABLE_DUE_TO_BUST_OUT
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
@@ -202,6 +202,10 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
+          const response = await self.getUserBalanceInfo()
+          if(response.success){
+            self.rootStore.CashierStore.setTotalBalance(response.balance)
+          }
           const currentUserName = self.room.sfs.mySelf._name
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
@@ -382,6 +386,10 @@ const pokerTableModelHooks = (self) => ({
       }
       yield Api.getMyCareerStats(payload)
     }
+  }),
+
+  getUserBalanceInfo: flow(function* () {
+    yield self.connector.getUserBalanceInfo()
   }),
 
   replaceTable: flow(function* (roomId: number) {

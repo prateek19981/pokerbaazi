@@ -56,6 +56,10 @@ export const CashierModel = types
       self.signUpBonusAmount = amount
     },
 
+    setTotalBalance: (amount: number) =>{
+      self.totalBalance = amount
+    },
+
     setRedeemBonusModal: (value: boolean, bonusType: string, releaseDocument?: string, aadharDigilockerUrl?: string) => {
       self.showRedeemBonusModal = value
       self.releaseDocument = releaseDocument
