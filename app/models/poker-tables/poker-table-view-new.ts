@@ -203,7 +203,7 @@ const pokerTableModelHooks = (self) => ({
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
           const response = await self.getUserBalanceInfo()
-          if(response.success){
+          if (response.success) {
             self.rootStore.CashierStore.setTotalBalance(response.balance)
           }
           const currentUserName = self.room.sfs.mySelf._name
@@ -389,7 +389,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   getUserBalanceInfo: flow(function* () {
-    yield self.connector.getUserBalanceInfo()
+    return yield self.room.getUserBalanceInfo()
   }),
 
   replaceTable: flow(function* (roomId: number) {

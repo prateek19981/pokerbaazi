@@ -57,6 +57,7 @@ import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
 import { config } from '@config'
+import tableGameBalance from './methods/game-table/table-game-balance'
 
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -197,6 +198,7 @@ export class RoomHandler extends SfSBaseConnector {
   throwObject = throwObject.requestMethod
   setStraddle = straddle.requestMethod
   joinSimilar = joinSimilar.requestMethod
+  getUserBalanceInfo = tableGameBalance.requestMethod
 
   processExtensionResponse() {
     return {
@@ -237,7 +239,8 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
       [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
-      [CONSTANTS.DEALER_CHAT]: tableDealerChat
+      [CONSTANTS.DEALER_CHAT]: tableDealerChat,
+      [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance
     }
   }
 
