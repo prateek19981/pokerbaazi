@@ -56,7 +56,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
           </View>
           <View style={styles.TicketRemainingContainer}><Text style={styles.TicketRemaining}>{item.tickets && item.tickets.length} available</Text></View></>)}
       </View>
-      {tabName !== 'upcoming' && <View style={styles.TicketStatusContainer}>
+      {tabName === 'upcoming' && <View style={styles.TicketStatusContainer}>
         <Text style={styles.TicketStatusText}>Expires in {getDurationFromNow(item.expireOn)}</Text>
       </View>}
     </CardView>

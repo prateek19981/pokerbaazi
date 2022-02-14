@@ -40,7 +40,7 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
     if (code) {
       store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
       if (shouldNavigateToAddCash) {
-        navigation.navigate('CashierAddCash')
+        navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
       }
     }
   }
