@@ -160,11 +160,11 @@ const rootAppStateActions = (self) => {
               }
             })
           })
-          self.sfsLobbyConnector.on('login_failure', (data) => {
-            if (data.errorCode === 7) {
-              self.setZoomServerFull(true)
-            }
-          })
+          // self.sfsLobbyConnector.on('login_failure', (data) => {
+          //   if (data.errorCode === 7) {
+          //     self.setZoomServerFull(true)
+          //   }
+          // })
           self.sfsLobbyConnector.on('disconnected', (reason) => {
             self.setSfsLobbyConnected(false)
             if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {

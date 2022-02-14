@@ -85,20 +85,16 @@ const pokerTableModelHooks = (self) => ({
     console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
     self.connector.removeListener('connected', self.connectedListener)
     self.connector.removeListener('disconnected', self.disconnectedListener)
-    self.connector.removeListener('connection_failed', self.connectionFailedListener)
     self.connector.removeListener('login_success', self.loginSuccessListener)
-    self.connector.removeListener('login_failure', self.loginFailureListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
+    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+    self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
     self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
       'login_success',
       self.zoomLobbyConnectedListener,
     )
-    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
-    self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
-
   }),
 
   initializeConnector: flow(function* () {
@@ -110,12 +106,9 @@ const pokerTableModelHooks = (self) => ({
     self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
-    self.connector.on('connection_failed', self.connectionFailedListener)
     self.connector.on('login_success', self.loginSuccessListener)
-    self.connector.on('login_failure', self.loginFailureListener)
     self.connector.on('room_joined', self.roomJoinListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
-    // self.connector.on('reconnected', self.reconnectedListener)
     self.room.on('auto_quit_table', self.quitTableListener)
   }),
 
@@ -144,7 +137,7 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       self.setInitialized(false)
-      self.connector._removeAllListeners()
+      self.connector.removeAllSfsListeners()
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
@@ -154,19 +147,9 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  connectionFailedListener: () => {
-    if (isAlive(self)) {
-    }
-  },
-
   loginSuccessListener: () => {
     if (isAlive(self)) {
       self.initialize()
-    }
-  },
-
-  loginFailureListener: () => {
-    if (isAlive(self)) {
     }
   },
 
@@ -347,7 +330,7 @@ const pokerTableModelHooks = (self) => ({
     if (!self.connector.isLoginInProgress) {
       // Checking if table availability after reconnection
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
-        if (self.rootStore.sfsLobbyConnector.joinedTables.includes(self.roomId)) {
+        if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)
             self.setReplacingTable(false)
@@ -436,12 +419,9 @@ const pokerTableModelHooks = (self) => ({
   destroyConnector: flow(function* () {
     self.connector.removeListener('connected', self.connectedListener)
     self.connector.removeListener('disconnected', self.disconnectedListener)
-    self.connector.removeListener('connection_failed', self.connectionFailedListener)
     self.connector.removeListener('login_success', self.loginSuccessListener)
-    self.connector.removeListener('login_failure', self.loginFailureListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    // self.connector.removeListener('reconnected', self.reconnectedListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
     self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
       'login_success',

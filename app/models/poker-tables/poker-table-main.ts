@@ -5,6 +5,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
+import { v4 as uuid } from 'uuid'
 import { config } from '@config'
 
 interface PokerTableSettingOptions {
@@ -155,24 +156,26 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     let resolver
-    let promise = new Promise(resolve => { resolver = resolve })
+    const promise = new Promise(resolve => { resolver = resolve })
     // TODO - Check if once can be used instead of on and check promise
     Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
       self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
         resolver(data)
-        promise = new Promise(resolve => { resolver = resolve })
       })
     })
 
     self.activeTable.c.joinSimilar(buyInAmount)
     const tableData = yield promise
+    Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+      self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+    })
     if (tableData.isJoinSimilartable && tableData.tableName) {
       const tableInfo = {
         roomId: tableData.tableName,
         serverAddress: tableData.serverAddress,
         newGameEngine: true,
         gameId: self.activeTable.c.roomProperties.miniGameTypeId,
-        id: tableData.tableName.replaceAll(' ', '-'),
+        id: tableData.tableName.replaceAll(' ', '-') + uuid(),
         lobbyId: 11
       }
 
