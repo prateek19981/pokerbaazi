@@ -685,7 +685,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (SfsConnector.sessionId) {
+      if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
         this.loginRequest(
           SfsConnector.username,
           SfsConnector.password,
