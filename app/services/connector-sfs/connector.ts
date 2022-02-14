@@ -840,7 +840,6 @@ export class SfsConnector extends SfSBaseConnector {
             lobbyName: evtParams.room._name,
             lobbyAddress: this.address
           })
-          this.fireDataEvent('open-zoom-buy-in', {})
         } else {
           this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
         }

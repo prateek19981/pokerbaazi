@@ -1,26 +1,26 @@
-import React, { FunctionComponent, useEffect, useRef, useState, useCallback } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useNavigation, useFocusEffect } from '@react-navigation/native'
+import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  Tooltip,
   CustomImageBackground,
   GenericErrorLottie,
-  IconHeader,
-  TinyCarousel,
-  ScreenHeader,
   HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
 } from '@components'
 import { translate } from '@translate'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
-import { v4 as uuid } from 'uuid';
+import { v4 as uuid } from 'uuid'
 
-import { GameList, FilterButtons } from './components'
+import { FilterButtons, GameList } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 
@@ -71,7 +71,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     zoomGameList,
     fetchZoomList,
     joinZoomLobby,
-    openBuyInModal,
     setBuyInModal,
     leaveZoomLobby,
     joinZoomGameRequest,
@@ -106,17 +105,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
-      setBuyInModal(false)
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
       setZoomTableData({})
       setOpeningTable(false)
     }
   }, [zoomTableData])
-  useEffect(() => {
-    if (openBuyInModal && zoomGameItem) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.show(zoomGameItem)
-    }
-  }, [openBuyInModal])
+
   useEffect(() => {
     if (Object.keys(openSelectedTable).length) {
       navigation.navigate('SwitchTabs', {
