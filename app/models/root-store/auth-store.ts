@@ -333,7 +333,7 @@ const authSessionActions = (self) => ({
                   }
                 } catch (e) {
                   Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${e}`)
-                  sfsConnector.removeAllSfsListeners()
+                  // sfsConnector.removeAllSfsListeners()
                 }
                 sfsConnector.off('login_success', loginSuccess)
                 sfsConnector.off('disconnected', disconnected)
