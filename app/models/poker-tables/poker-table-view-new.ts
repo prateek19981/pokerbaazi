@@ -281,6 +281,9 @@ const pokerTableModelHooks = (self) => ({
     if (data.serverAddress !== self.serverAddress) {
       const prevSeatId = self.room.previousUserSeatId
       self.destroyConnector()
+      const gameState = useGameState(self.roomId)
+      gameState.resetGameState(self.roomId)
+      useGameState(data.tableName)
       self.roomId = data.tableName
       self.serverAddress = data.serverAddress
       self.initializeConnector()
@@ -296,6 +299,7 @@ const pokerTableModelHooks = (self) => ({
       if (data.tableName !== self.roomId) {
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
+        useGameState(data.tableName)
         self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
         self.connector.joinedRoom[self.roomId] = undefined
         unset(self.connector.joinedRoom, self.roomId)

@@ -565,7 +565,6 @@ function getJoinSimilarData(this:RoomHandler) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   try {
-    console.log(params, 'aparams')
     const gameState: any = { }
     const dealerState: any = { }
     const showUserCards: any = { }

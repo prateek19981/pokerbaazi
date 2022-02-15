@@ -347,7 +347,8 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     }
 
     const setTotalPotAmount = (amount, hidePot) => {
-      if (hidePot) {
+      const noAmount = amount === '0' || amount === '0BB'
+      if (hidePot || noAmount) {
         totalPotAmountRef.current && totalPotAmountRef.current.setNativeProps({ opacity: 0 })
       } else {
         totalPotAmountRef.current &&
@@ -664,7 +665,7 @@ export const BlockMoveChips: React.FunctionComponent<MoveChipsProps> = memo(
     )
 
     const updateTotalPotAmount = (newTotalPotAmount, hidePot) => {
-      if (!Number(newTotalPotAmount)) {
+      if (!newTotalPotAmount) {
         return null
       }
       setTotalPotAmount(newTotalPotAmount, hidePot)
