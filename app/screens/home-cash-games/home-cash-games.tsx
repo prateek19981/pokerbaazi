@@ -49,8 +49,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
-  const { totalBalance } = store.CashierStore
-  const showCustomPracticeGame = totalBalance < 10 && isCashGames
+
+  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
