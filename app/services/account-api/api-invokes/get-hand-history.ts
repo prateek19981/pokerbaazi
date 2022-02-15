@@ -25,7 +25,7 @@ export class GetHandHistory implements BaseApiHandler {
         table_cards: tableCards,
         table_rit: tableRit,
         table_rit_cards: tableRitCards,
-        win_loss: winLoss
+        win_loss: winLoss,
       } = hand
       return {
         handId,
@@ -34,7 +34,7 @@ export class GetHandHistory implements BaseApiHandler {
         winLoss,
         playerCards: modifyCardsValue(playerCards),
         tableCards: modifyCardsValue(tableCards),
-        tableRitCards: modifyCardsValue(tableRitCards)
+        tableRitCards: modifyCardsValue(tableRitCards),
       }
     })
     const {
@@ -45,8 +45,9 @@ export class GetHandHistory implements BaseApiHandler {
       start_datetime: startDateTime,
       tournament_name: tournamentName,
       win_loss: winLoss,
+      tour_type_id: tourTypeId,
       rank
     } = tournamentDetail
-    return { totalRecords, blinds, buyIn, gameType, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank }
+    return { totalRecords, blinds, buyIn, gameType, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, tourTypeId }
   }
 }

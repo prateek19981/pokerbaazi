@@ -889,7 +889,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
   } catch (e) {
-    console.log(e, 'err')
+    Sentry.error(`Error in table init for smartfox - ${e}`)
   }
 
 }

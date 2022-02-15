@@ -321,7 +321,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf.name)
+    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf?.name)
     this.setGameHandId(evtParams)
 
     try {
@@ -487,6 +487,13 @@ export class RoomHandler extends SfSBaseConnector {
     return this.showCardsRequest(showCardData)
   }
 }
+interface JoinedRooms {
+  [name: string] : RoomHandler
+}
+
+interface UserTablesData {
+  [name: string] : Array<string>
+}
 
 export class SfsConnector extends SfSBaseConnector {
   private readonly address: string
@@ -507,10 +514,11 @@ export class SfsConnector extends SfSBaseConnector {
   joinZoomGameRequest = joinZoomGame.requestMethod
   getUserBalanceInfo = userBalanceInfo.requestMethod
 
-  joinedTables = {}
-  joinedRoom = {}
-  autoOpenTableData = {}
-  zoomLobbyServerAddress = []
+  userTablesWithAddress : UserTablesData = {}
+  userJoinedTables:Array<string> = []
+  joinedRoom : JoinedRooms = {}
+  autoOpenTableData : UserTablesData = {}
+  zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
 
   protected _pendingResponses = {}
@@ -646,7 +654,7 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  _removeAllListeners() {
+  removeAllSfsListeners() {
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
@@ -686,7 +694,7 @@ export class SfsConnector extends SfSBaseConnector {
         SfsConnector.setSessionId(null)
       }
       this.removeAllListeners()
-      this._removeAllListeners()
+      this.removeAllSfsListeners()
     }
   }
 
@@ -695,7 +703,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (SfsConnector.sessionId) {
+      if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
         this.loginRequest(
           SfsConnector.username,
           SfsConnector.password,
@@ -728,7 +736,8 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      this.joinedTables = {}
+      this.userTablesWithAddress = {}
+      this.userJoinedTables = []
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           serverRoomSetMap[serverAddress].forEach((tableName) => {
@@ -737,11 +746,14 @@ export class SfsConnector extends SfSBaseConnector {
               if (!this.zoomLobbyServerAddress.includes(address)) {
                 this.zoomLobbyServerAddress.push(address)
               }
-            }
-            if (!this.joinedTables[address]) {
-              this.joinedTables[address] = [tableName]
             } else {
-              this.joinedTables[address].push(tableName)
+              this.userJoinedTables.push(tableName)
+            }
+
+            if (!this.userTablesWithAddress[address]) {
+              this.userTablesWithAddress[address] = [tableName]
+            } else {
+              this.userTablesWithAddress[address].push(tableName)
             }
           })
         }
@@ -935,7 +947,6 @@ export class SfsConnector extends SfSBaseConnector {
             lobbyName: evtParams.room._name,
             lobbyAddress: this.address
           })
-          this.fireDataEvent('open-zoom-buy-in', {})
         } else {
           this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
         }
@@ -948,7 +959,7 @@ export class SfsConnector extends SfSBaseConnector {
           this.emit('login_success', {
             ...evtParams,
             zoomLobbyServerAddress: this.zoomLobbyServerAddress,
-            joinedTables: this.joinedTables,
+            userTablesWithAddress: this.userTablesWithAddress,
           })
         }, 100)
       }
@@ -973,7 +984,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onReconnect() {
     console.log('Reconnecting')
-    this._removeAllListeners()
+    this.removeAllSfsListeners()
     // when reconnecting we want to get the latest session id from main lobby
     if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
       SfsConnector.setSessionId(null)

@@ -254,19 +254,33 @@ const authSessionActions = (self) => ({
               lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
 
               if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+                sfsConnector.removeAllListeners('login_failure')
                 let resolver, rejector
                 const sfsLoginPromise = new Promise((resolve, reject) => { resolver = resolve; rejector = reject })
                 const loginSuccess = data => {
                   resolver(data)
                 }
                 sfsConnector.once('login_success', loginSuccess)
-                const loginFailure = data => {
+                const loginFailure = async data => {
                   self.rootStore.ToasterStore.showSnackbar({
                     status: SnackbarStatus.ERROR,
                     error: data.errorMessage,
                   }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   if (data.errorCode === 7) {
                     self.rootStore.setZoomServerFull(true)
+                  } else if (data.errorCode === 3) {
+                    // Wrong password due to session expiry
+                    await self.clearUserSession()
+                    sfsConnector && sfsConnector.disconnect()
+                    if (autoLogin) {
+                      // Auto login on 'Invalid Session' error and 'Transport Error'
+                      self.reset()
+                      self.check()
+
+                    } else {
+                      self.reset(true, false)
+                      await signOutFirebase()
+                    }
                   }
                   rejector(data)
                 }
@@ -291,7 +305,7 @@ const authSessionActions = (self) => ({
                   }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   rejector(data)
                 }
-                sfsConnector.once('login_failure', loginFailure)
+                sfsConnector.on('login_failure', loginFailure)
                 sfsConnector.once('disconnected', disconnected)
                 sfsConnector.once('connection_failed', connectionFailed)
                 sfsConnector.once('room_join_error', lobbyRoomFailed)
@@ -311,17 +325,17 @@ const authSessionActions = (self) => ({
                         zoomLobbyConnector.once('login_success', loginSuccess)
                         zoomLobbyConnector.initSFS()
                         await zoomLobbyLogin
-                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.joinedTables[address])
+                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
                         zoomLobbyConnector.off('login_success', loginSuccess)
                       }
                     })
 
                   }
                 } catch (e) {
-                  sfsConnector.removeAllListeners()
+                  Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${e}`)
+                  // sfsConnector.removeAllSfsListeners()
                 }
                 sfsConnector.off('login_success', loginSuccess)
-                sfsConnector.off('login_failure', loginFailure)
                 sfsConnector.off('disconnected', disconnected)
                 sfsConnector.off('connection_failed', connectionFailed)
                 sfsConnector.off('room_join_error', lobbyRoomFailed)

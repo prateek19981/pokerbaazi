@@ -21,7 +21,6 @@ export const HomeCashGamesGroupsListModel = types
     isFailed: false,
     isZoomLoading: true,
     isZoomFailed: false,
-    openBuyInModal: false,
     zoomLobbyName: null,
     zoomLobbyAddress: null,
     zoomTableData: {},
@@ -60,9 +59,7 @@ export const HomeCashGamesGroupsListModel = types
     setLoader: function (loading) {
       self.isZoomLoading = loading
     },
-    setBuyInModal: function (openModal) {
-      self.openBuyInModal = openModal
-    },
+
     setZoomLobby: function (name, address) {
       self.zoomLobbyAddress = address
       self.zoomLobbyName = name
@@ -137,9 +134,7 @@ export const HomeCashGamesGroupsListModel = types
           resolver(data)
         }
         const zoomLobbyListener = (type, data, event) => {
-          if (event === 'open-zoom-buy-in') {
-            self.setBuyInModal(true)
-          } else if (event === 'zoom-go-to-table') {
+          if (event === 'zoom-go-to-table') {
             self.setZoomTableData(data)
           }
         }
@@ -154,7 +149,6 @@ export const HomeCashGamesGroupsListModel = types
     leaveZoomLobby: flow(function* () {
       yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
       self.setZoomLobby('', '')
-      self.setBuyInModal(false)
     }),
     joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {
       try {

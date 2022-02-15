@@ -6,6 +6,8 @@ import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { v4 as uuid } from 'uuid'
+import { config } from '@config'
+
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
@@ -154,17 +156,19 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     let resolver
-    let promise = new Promise(resolve => { resolver = resolve })
+    const promise = new Promise(resolve => { resolver = resolve })
     // TODO - Check if once can be used instead of on and check promise
     Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
       self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
         resolver(data)
-        promise = new Promise(resolve => { resolver = resolve })
       })
     })
 
     self.activeTable.c.joinSimilar(buyInAmount)
     const tableData = yield promise
+    Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+      self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+    })
     if (tableData.isJoinSimilartable && tableData.tableName) {
       const tableInfo = {
         roomId: tableData.tableName,
