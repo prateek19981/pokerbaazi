@@ -34,7 +34,6 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
     if (isFocused && learningCourses?.length === 0) {
       (async () => {
         setIsLoading(true)
-        await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
         await store.PokerSchoolStore.Courses.fetchSchoolLearningList()
         setIsLoading(false)
       })()

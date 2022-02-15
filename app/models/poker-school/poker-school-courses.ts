@@ -175,6 +175,32 @@ export const PokerSchoolCoursesModel = types
         return self.starRating
       }
     }),
+
+    postUserLastSeenCoursesVideoBulkData: flow(function* () {
+      try {
+        self.userLastSeenCoursesVideoData = []
+        Object.keys(self.userLastSeenCoursesVideo).forEach((courseId: string) => {
+          self.userLastSeenCoursesVideoData.push({
+            componentId: self.userLastSeenCoursesVideo[courseId].videoId,
+            componentType: SchoolItemType.VIDEO,
+            progressData: {
+              status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
+              watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime : null
+            }
+          })
+        })
+
+        const payload = {
+          LastSeenData: [
+            ...self.userLastSeenCoursesVideoData
+          ]
+        }
+        if (payload.LastSeenData.length) yield Api.postLastSeenCourseComponent(payload)
+      } catch (error) {
+        self.rootStore.showApiError({ error, defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed', sentryLogText: 'postUserLastSeenCoursesVideoBulkData' })
+      }
+    }),
+
   }))
   .actions(self => ({
     getSchoolVideosStatus: () => {
@@ -449,27 +475,15 @@ export const PokerSchoolCoursesModel = types
     }),
 
     setUserLastSeenCoursesVideo: (courseId, videoId) => {
+      if (self.userLastSeenCoursesVideo[courseId]?.videoId === videoId) return
       self.userLastSeenCoursesVideo[courseId] = {
         videoId: videoId
       }
+      self.postUserLastSeenCoursesVideoBulkData()
     },
 
     getSchoolLastSeenCoursesVideo() {
       self.userLastSeenCoursesVideo = { ...self.userLastSeenCoursesVideo, ...self.rootStore.PokerSchoolStore.appLastSeenCoursesComponent }
-    },
-
-    postUserLastSeenCoursesVideo: () => {
-      self.userLastSeenCoursesVideoData = []
-      Object.keys(self.userLastSeenCoursesVideo).forEach((courseId: string) => {
-        self.userLastSeenCoursesVideoData.push({
-          componentId: self.userLastSeenCoursesVideo[courseId].videoId,
-          componentType: SchoolItemType.VIDEO,
-          progressData: {
-            status: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.status === SchoolQuizVideoFinalStatus.COMPLETED ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
-            watchedTime: self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime ? self.videoStatus[self.userLastSeenCoursesVideo[courseId].videoId]?.watchedTime : null
-          }
-        })
-      })
     },
 
     clearVideosData() {

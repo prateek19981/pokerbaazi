@@ -122,7 +122,7 @@ export const styles = StyleSheet.create({
   ContactUsText: {
     paddingLeft: 2,
     fontSize: 12,
-    color: colors.palette.blue01,
+    color: colors.palette.blue28,
     lineHeight: 24
   } as TextStyle,
 
@@ -141,9 +141,11 @@ export const styles = StyleSheet.create({
   } as Insets,
 
   NotMemberText: {
-    fontSize: 13,
-    color: colors.palette.grey57,
+    fontWeight: '400',
+    fontSize: 15,
+    color: colors.palette.grey41,
     marginRight: 18,
+    lineHeight: 18
   } as TextStyle,
 
   RegisterText: {
@@ -153,6 +155,7 @@ export const styles = StyleSheet.create({
     marginRight: 18,
     lineHeight: 22,
     textAlign: 'center',
+    fontFamily: fonts.bold
   } as TextStyle,
 
   TopLeftBGImage: {

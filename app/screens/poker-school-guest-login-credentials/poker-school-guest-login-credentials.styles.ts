@@ -100,9 +100,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PhoneNumberText: {
-    color: colors.palette.blue01,
+    color: colors.palette.blue28,
     fontSize: 14,
-    lineHeight: 14,
+    lineHeight: 24,
   } as TextStyle,
 
   ForgotPasswordNavigation: {
@@ -120,7 +120,7 @@ export const styles = StyleSheet.create({
   ResetText: {
     paddingLeft: 2,
     fontSize: 12,
-    color: colors.palette.blue01,
+    color: colors.palette.blue28,
   } as TextStyle,
 
   RegisterNavigation: {
@@ -138,17 +138,17 @@ export const styles = StyleSheet.create({
   } as Insets,
 
   NotMemberText: {
-    fontSize: 13,
-    color: colors.palette.grey57,
+    fontSize: 15,
+    color: colors.palette.grey41,
     marginRight: 18,
   } as TextStyle,
 
   RegisterText: {
-    fontWeight: '600',
+    fontFamily: fonts.bold,
     fontSize: 14,
-    color: colors.palette.black27,
+    color: colors.palette.grey61,
     marginRight: 18,
-    lineHeight: 20,
+    lineHeight: 22,
     textAlign: 'center',
   } as TextStyle,
 

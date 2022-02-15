@@ -80,7 +80,9 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }, [textShown])
 
   useEffect(() => {
-    currentCourseId && rootStore.PokerSchoolStore.Courses.setUserLastSeenCoursesVideo(currentCourseId, currentItemIdRef.currentItemId)
+    if (currentCourseId) {
+      rootStore.PokerSchoolStore.Courses.setUserLastSeenCoursesVideo(currentCourseId, currentItemIdRef.currentItemId)
+    }
 
     return () => {
       setShowMoreButton(false)

@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.redC2,
+    color: colors.palette.blue2D,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 24,
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
   ResendOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue01,
+    color: colors.palette.blue2D,
     lineHeight: 24,
   } as TextStyle,
 
@@ -86,7 +86,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue01,
+    color: colors.palette.blue2D,
   } as TextStyle,
 
   TopLeftBGImage: {

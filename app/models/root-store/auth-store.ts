@@ -386,7 +386,6 @@ const authSessionActions = (self) => ({
     yield self.reset(true, false)
 
     if (Device.isSchool) {
-      yield self.rootStore.PokerSchoolStore.postUserSchoolProgressLastSeenData()
       yield self.clearUserSchoolSessionData()
     }
     ApiService.getInstance().updateAuthToken('')

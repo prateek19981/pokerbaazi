@@ -64,34 +64,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
-    if (store.isAppMinimized) {
-      (async () => {
-        // await store.PokerSchoolStore.postUserSchoolBulkProgress()
-        await store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
-      })()
-    }
-  }, [store.isAppMinimized])
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        // store.PokerSchoolStore.postUserSchoolBulkProgress()
-        store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
-        BackHandler.exitApp()
-        return true
-      }
-
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
-
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-    }, [])
-  )
-
-  useEffect(() => {
     (async () => {
       setIsLoading(true)
       await store.PokerSchoolStore.fetchUserProgress()
+      await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
       await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
       setIsLoading(false)
     })()
