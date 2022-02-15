@@ -5,8 +5,7 @@ import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
-import { config } from '@config'
-
+import { v4 as uuid } from 'uuid'
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
@@ -172,7 +171,7 @@ const pokerTableMainActions = (self) => ({
         serverAddress: tableData.serverAddress,
         newGameEngine: true,
         gameId: self.activeTable.c.roomProperties.miniGameTypeId,
-        id: tableData.tableName.replaceAll(' ', '-'),
+        id: tableData.tableName.replaceAll(' ', '-') + uuid(),
         lobbyId: 11
       }
 

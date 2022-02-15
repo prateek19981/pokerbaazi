@@ -185,10 +185,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
     } else {
       await joinZoomLobby(item.roomName, item.serverAddress)
-    }
-    const response = await store.zoomLobbyConnector[item.serverAddress].getUserBalanceInfo()
-    if (response.success) {
-      zoomGameBuyIn.current.show({ ...item, ...response })
+      const response = await store.zoomLobbyConnector[item.serverAddress].getUserBalanceInfo()
+      if (response.success) {
+        zoomGameBuyIn.current.show({ ...item, ...response })
+      }
     }
   }
 

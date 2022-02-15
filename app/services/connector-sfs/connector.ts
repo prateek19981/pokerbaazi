@@ -53,11 +53,12 @@ import tableGetWinningPercentage from './methods/game-table/table-get-winning-pe
 import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
+import tableGameBalance from './methods/game-table/table-game-balance'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
 import { config } from '@config'
-import tableGameBalance from './methods/game-table/table-game-balance'
+import { v4 as uuid } from 'uuid'
 
 export const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -771,7 +772,7 @@ export class SfsConnector extends SfSBaseConnector {
               serverAddress: serverAddress,
               newGameEngine: true,
               gameId: 1,
-              id: tableName.replaceAll(' ', '-'),
+              id: tableName.replaceAll(' ', '-') + uuid(),
               lobbyId: 11,
             })
           }

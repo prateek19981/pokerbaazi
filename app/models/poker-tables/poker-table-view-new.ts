@@ -203,9 +203,6 @@ const pokerTableModelHooks = (self) => ({
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
           const response = await self.getUserBalanceInfo()
-          if (response.success) {
-            self.rootStore.CashierStore.setTotalBalance(response.balance)
-          }
           const currentUserName = self.room.sfs.mySelf._name
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
@@ -215,14 +212,20 @@ const pokerTableModelHooks = (self) => ({
             timestamp: Date.now(),
           })
           const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-          const zoomBuyIn = {
+          let zoomBuyIn = {
             smallBlind: self.room.roomProperties.smallBlind,
             bigBlind: self.room.roomProperties.bigBlind,
             tableId: self.id,
-            minBuyIn: self.room.roomProperties.minBuyIn,
             maxBuyIn: self.room.roomProperties.maxBuyIn,
+            minBuyIn: self.room.roomProperties.minBuyIn,
             zoomLobbyName: zoomLobbyProperties.lobbyName,
             zoomLobbyAddress: self.zoomLobbyAddress
+          }
+          if (response.success) {
+            zoomBuyIn = {
+              ...zoomBuyIn,
+              ...response,
+            }
           }
           const gameState: any = { }
 
@@ -246,7 +249,6 @@ const pokerTableModelHooks = (self) => ({
           const tableGameState = useGameState(self.roomId)
           tableGameState.resetGameState(self.roomId)
           self.roomId = `Zoom-buy-in-${tableIndex}`
-
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
