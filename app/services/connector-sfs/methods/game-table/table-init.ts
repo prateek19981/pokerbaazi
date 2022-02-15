@@ -508,13 +508,13 @@ function getShowCardsInfo(this: RoomHandler, params: any) {
   const result = { userCards: [], timestamp: 0 }
 
   if (params.showCardsResponseData) {
-    const userCardsInfo = params.showCardsResponseData.userCardListMap
-    const seatIdArr = Object.keys(userCardsInfo)
-    seatIdArr.forEach((_seatId) => {
-      const cards = getFormattedCards.call(this, userCardsInfo[_seatId])
-      const seatId = this.parseInt(_seatId) - 1
-      result.userCards.push({ cards, seatId })
-    })
+    const userCardsInfo = params.showCardsResponseData.showCardsList
+    // const seatIdArr = Object.keys(userCardsInfo)
+    // seatIdArr.forEach((_seatId) => {
+    //   const cards = getFormattedCards.call(this, userCardsInfo[_seatId])
+    //   const seatId = this.parseInt(_seatId) - 1
+    //   result.userCards.push({ cards, seatId })
+    // })
   }
 
   result.timestamp = params.timestamp
@@ -565,6 +565,7 @@ function getJoinSimilarData(this:RoomHandler) {
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
   try {
+    console.log(params, 'aparams')
     const gameState: any = { }
     const dealerState: any = { }
     const showUserCards: any = { }
