@@ -268,7 +268,7 @@ const authSessionActions = (self) => ({
                   }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   if (data.errorCode === 7) {
                     self.rootStore.setZoomServerFull(true)
-                  } else if (data.errorCode === 3) {
+                  } else if (data.errorCode === 3 || data.errorCode === 21) {
                     // Wrong password due to session expiry
                     await self.clearUserSession()
                     sfsConnector && sfsConnector.disconnect()
