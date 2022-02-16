@@ -155,13 +155,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     [navigation],
   )
 
-  const onGoBackToLobby = () => {
-    hide()
-    InteractionManager.runAfterInteractions(() => {
-      goBack()
-    })
-  }
-
   const onThemeSettingsPress = () => {
     hide()
     const themeConfig = {
@@ -278,6 +271,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       }
     }
   }, 500)
+
+  const onGoBackToLobby = () => {
+    if (typeof store.PokerTables.activeTable.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
+      exitTableHandler()
+    } else {
+      hide()
+      InteractionManager.runAfterInteractions(() => {
+        goBack()
+      })
+    }
+  }
 
   const onExitTablePress = async () => {
     const userSeated = gameState?.state?.userSeated
