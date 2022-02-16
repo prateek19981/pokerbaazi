@@ -66,6 +66,7 @@ const PokerModalTopupComponent = memo(
     const promoBalanceText = useRef<TextInput>(null)
     const promoBalanceTextErrorCase = useRef<TextInput>(null)
     const balanceTextRef = useRef<TextInput>(null)
+    const balanceContainerRef = useRef<View>(null)
 
     const topUpData = useRef<TopupDataRef>({
       minBuyIn: 0,
@@ -82,7 +83,12 @@ const PokerModalTopupComponent = memo(
     }).current
 
     const setBalance = useRef(balance => {
-      balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      if (balance) {
+        balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'flex' })
+        balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      } else {
+        balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'none' })
+      }
     }).current
 
     const setTopUpInput = useRef(value => {
@@ -263,7 +269,7 @@ const PokerModalTopupComponent = memo(
               </Text>
             </View>
           </View>
-          <View style={styles.AddCashBalanceContainer}>
+          <View style={styles.AddCashBalanceContainer} ref={balanceContainerRef}>
             <View style={styles.BalanceContainer}>
               <Text style={styles.Balance}>Balance : </Text>
               <TextInput

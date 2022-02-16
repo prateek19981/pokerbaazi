@@ -176,6 +176,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
         blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
       }
+      console.log(`Is game start event occured already - ${params.isGameStarted}`)
       !params.isGameStarted && blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
       blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
       blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
@@ -730,10 +731,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       }
 
       const leaveSeatAction = () => {
-        modals.commonMessage.current && modals.commonMessage.current.hide()
         if (table?.newGameEngine) {
-          table?.autoExitTable()
+          modals.commonMessage.current && modals.commonMessage.current.hideModalAndLeave()
         } else {
+          modals.commonMessage.current && modals.commonMessage.current.hide()
           table.c.leaveSeat(gameState.state?.userSeatId)
         }
       }
