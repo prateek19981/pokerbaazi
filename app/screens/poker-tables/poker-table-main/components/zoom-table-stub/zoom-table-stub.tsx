@@ -18,7 +18,6 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   const store = useStores()
   const navigation = useNavigation()
   const zoomGameBuyIn = useRef(null)
-  const blocker = route?.params?.blocker
   const [isTableLoading, setTableLoading] = useState(false)
 
   const handleTableLoading = () => {
@@ -51,12 +50,10 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
       ])
       store.PokerTables.setJoinSimilarInProgress(false)
     } else {
-      if (blocker?.current) {
-        await blocker.current.show(200, 'Joining a table...', 'cash')
-      }
-      store.PokerTables.setJoinSimilarInProgress(false)
+      store.PokerTables.activeTable.setIsJoiningSimilarTable(true)
       store.PokerTables.setActiveTable(table)
       navigation.navigate(table.id, { disableAnimation: true })
+      store.PokerTables.setJoinSimilarInProgress(false)
     }
     setTimeout(() => navigation.dispatch(popAction), 100)
   }).current

@@ -74,6 +74,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
+
+  /** @param isJoiningSimilarTable: {types.boolean} */
+  isJoiningSimilarTable: false
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -505,6 +508,10 @@ const pokerTableSetActions = (self) => ({
 
   setUserBustOut(isBustOut:boolean) {
     if (isBustOut !== self.currentUserBustOut) self.currentUserBustOut = isBustOut
+  },
+
+  setIsJoiningSimilarTable(value: boolean) {
+    if (value !== self.isJoiningSimilarTable) self.isJoiningSimilarTable = value
   }
 })
 
