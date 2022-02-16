@@ -222,7 +222,7 @@ const pokerTableModelHooks = (self) => ({
 
           // Show no balance message
           self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
-          self.currentUserBustOut = true
+          self.setUserBustOut(true)
           const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
           self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
           self.connector.joinedRoom[self.roomId] = undefined
@@ -283,10 +283,13 @@ const pokerTableModelHooks = (self) => ({
   },
 
   changeToNewTable: flow(function* (data) {
-    self.currentUserBustOut = false
+    self.setUserBustOut(false)
     if (data.serverAddress !== self.serverAddress) {
       const prevSeatId = self.room.previousUserSeatId
       self.destroyConnector()
+      const gameState = useGameState(self.roomId)
+      gameState.resetGameState(self.roomId)
+      useGameState(data.tableName)
       self.roomId = data.tableName
       self.serverAddress = data.serverAddress
       self.initializeConnector()
@@ -302,6 +305,7 @@ const pokerTableModelHooks = (self) => ({
       if (data.tableName !== self.roomId) {
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
+        useGameState(data.tableName)
         self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
         self.connector.joinedRoom[self.roomId] = undefined
         unset(self.connector.joinedRoom, self.roomId)
@@ -508,6 +512,10 @@ const pokerTableSetActions = (self) => ({
   setRoom: function (room) {
     self.room = room
   },
+
+  setUserBustOut(isBustOut:boolean) {
+    if (isBustOut !== self.currentUserBustOut) self.currentUserBustOut = isBustOut
+  }
 })
 
 const pokerTableEventActions = (self) => ({

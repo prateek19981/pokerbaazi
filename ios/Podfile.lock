@@ -439,8 +439,6 @@ PODS:
     - React
   - react-native-image-picker (4.6.0):
     - React-Core
-  - react-native-netinfo (6.0.0):
-    - React-Core
   - react-native-pager-view (5.1.10):
     - React-Core
   - react-native-safe-area-context (3.1.4):
@@ -656,7 +654,6 @@ DEPENDENCIES:
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
   - react-native-geolocation-service (from `../node_modules/react-native-geolocation-service`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
-  - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-view-shot (from `../node_modules/react-native-view-shot`)
@@ -820,8 +817,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-geolocation-service"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
-  react-native-netinfo:
-    :path: "../node_modules/@react-native-community/netinfo"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
   react-native-safe-area-context:
@@ -989,7 +984,6 @@ SPEC CHECKSUMS:
   react-native-fbsdk-next: 641adea0e1fbc0aa384ad059aa98c8b649b34f21
   react-native-geolocation-service: c0efb872258ed9240f1003a70fca9e9757e5c785
   react-native-image-picker: 8c83c5c7d137e866bcb9a2db93f1e1ca866fddbf
-  react-native-netinfo: e849fc21ca2f4128a5726c801a82fc6f4a6db50d
   react-native-pager-view: 967d50ce0f1b72e434a2d9f3b739ddbf7d5bbf83
   react-native-safe-area-context: eb91fe1fb3f7b87d9c30a7f0808407d8569d539d
   react-native-view-shot: 4475fde003fe8a210053d1f98fb9e06c1d834e1c

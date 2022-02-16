@@ -268,7 +268,7 @@ const authSessionActions = (self) => ({
                   }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
                   if (data.errorCode === 7) {
                     self.rootStore.setZoomServerFull(true)
-                  } else if (data.errorCode === 3) {
+                  } else if (data.errorCode === 3 || data.errorCode === 21) {
                     // Wrong password due to session expiry
                     await self.clearUserSession()
                     sfsConnector && sfsConnector.disconnect()
@@ -332,7 +332,7 @@ const authSessionActions = (self) => ({
 
                   }
                 } catch (e) {
-                  Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${e}`)
+                  Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
                   // sfsConnector.removeAllSfsListeners()
                 }
                 sfsConnector.off('login_success', loginSuccess)

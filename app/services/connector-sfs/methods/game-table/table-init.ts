@@ -161,6 +161,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
+    console.log(`GameInitResponse data`, params.gameInitResponseData)
+    console.log(`Init user list`, params.seatInfoRsponseData.seatResponseDataList)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === this.sfs.mySelf?._name)
     }
@@ -173,6 +175,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       if (user.userName === this.sfs.mySelf?._name) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
+          console.log('Previous user seat id set')
           this.previousUserSeatId = user.seatId - 1
         }
       } else {
@@ -508,13 +511,13 @@ function getShowCardsInfo(this: RoomHandler, params: any) {
   const result = { userCards: [], timestamp: 0 }
 
   if (params.showCardsResponseData) {
-    const userCardsInfo = params.showCardsResponseData.userCardListMap
-    const seatIdArr = Object.keys(userCardsInfo)
-    seatIdArr.forEach((_seatId) => {
-      const cards = getFormattedCards.call(this, userCardsInfo[_seatId])
-      const seatId = this.parseInt(_seatId) - 1
-      result.userCards.push({ cards, seatId })
-    })
+    const userCardsInfo = params.showCardsResponseData.showCardsList
+    // const seatIdArr = Object.keys(userCardsInfo)
+    // seatIdArr.forEach((_seatId) => {
+    //   const cards = getFormattedCards.call(this, userCardsInfo[_seatId])
+    //   const seatId = this.parseInt(_seatId) - 1
+    //   result.userCards.push({ cards, seatId })
+    // })
   }
 
   result.timestamp = params.timestamp

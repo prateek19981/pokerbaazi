@@ -8,6 +8,9 @@ function processDealerChat(this:RoomHandler, response) {
     handId.message = response.dealerMessage.trim()
     this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
+    console.log(`Start Game`)
+    console.log(this.userList)
+
     const result = { seats: [], timestamp: 0, userSeatId: null, currentUserData: null, previousUserSeatId: null }
     result.seats = this.userList
     result.timestamp = response.timestamp
@@ -19,6 +22,7 @@ function processDealerChat(this:RoomHandler, response) {
     this.clearFindingOpponentTimeout()
 
     this.setGameStarted(true)
+    console.log('game started')
     if (_currentUser?.seatId >= 0 && this.previousUserSeatId !== _currentUser?.seatId) {
       result.currentUserData = _currentUser
       result.timestamp = null
