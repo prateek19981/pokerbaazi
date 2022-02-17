@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
 
@@ -18,7 +18,7 @@ interface CashierWalletsListProps {}
 export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
   const rootStore = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = rootStore.PaymentStore
   const { walletStore } = paymentMethods
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
@@ -28,6 +28,11 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: '',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
@@ -38,6 +43,13 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod('wallet')
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: 'Search for Wallet',
+        selected_amount: amount,
+        payment_method: 'wallet'
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       return await juspay.wallet(orderId, clientAuthToken, wallet.code)

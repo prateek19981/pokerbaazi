@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
-import { validate } from '@utils'
+import { trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
 import { useStores } from '@models'
 
 import MobileLogo from './assets/mobile-logo.svg'
@@ -138,6 +138,11 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     } else {
       // API Call
       Keyboard.dismiss()
+      trackCustomEvent(TRACK_EVENTS.EMAIL_ADDRESS_VERIFIED, store.AuthStore,
+        {
+          clicked_item_text: 'VERIFY'
+        }
+      )
       setConfirmDialogVisible(true)
     }
   }

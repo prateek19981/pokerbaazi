@@ -1,9 +1,9 @@
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB } from '@utils'
+import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent } from '@utils'
 import Share from 'react-native-share'
 
-export const onShare = async (store: any, trackEvent = false) => {
+export const onShare = async (store: any, trackEvent = false, text, section) => {
   const { referralCode, shareTextInHindi } = store.ReferralStore
 
   const referShareTitle = translate(`inviteAndEarn.referShareTitle`)
@@ -23,6 +23,12 @@ export const onShare = async (store: any, trackEvent = false) => {
     redirection_url: 'GuestRegisterInvite',
     sign_up_code: referralCode.referralCode,
   }
+  trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+    {
+      clicked_item_text: text,
+      clicked_item_section: section
+    }
+  )
   try {
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,

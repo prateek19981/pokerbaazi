@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cashier-add-name.styles'
@@ -24,6 +24,10 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
 
   const onSubmit = async () => {
+    trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
+      clicked_item_text: 'PROCEED'
+    },
+    )
     Keyboard.dismiss()
     const fullName = name.trim().split(" ")
     const firstName = fullName.splice(0, 1)[0]

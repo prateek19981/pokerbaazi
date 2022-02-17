@@ -14,7 +14,7 @@ import {
   OtpModal,
   ScreenHeader,
 } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, trackCustomEvent, TRACK_EVENTS, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -54,6 +54,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     dailyTransactionAmountLimitUsed,
     withdrawLimits,
     withdrawProcessedBy,
+    lastWithdrawTxnId
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -199,6 +200,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdraw = async () => {
     Keyboard.dismiss()
     if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
+      trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'WITHDRAW',
+          selected_amount: withdrawalAmount
+        }
+      )
       store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
@@ -208,11 +215,22 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         buttons: [
           {
             actionText: 'PROCEED',
-            action: () => { navigation.navigate('DrawerKycWrapper') },
+            action: () => {
+              trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+                {
+                  clicked_item_text: 'PROCEED'
+                }
+              )
+              navigation.navigate('DrawerKycWrapper')
+            },
           },
           {
             actionText: 'CANCEL',
-            action: () => {},
+            action: () => { trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              {
+                clicked_item_text: 'CANCEL'
+              }
+            ) },
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
         ],
@@ -228,7 +246,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         buttons: [
           {
             actionText: 'CANCEL',
-            action: () => {},
+            action: () => { },
             style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
           },
           {
@@ -250,7 +268,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         buttons: [
           {
             actionText: 'CANCEL',
-            action: () => {},
+            action: () => { },
             style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
           },
           {
@@ -304,6 +322,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [withdrawDone])
 
   const onOTPSubmit = (otp) => {
+    trackCustomEvent(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore,
+      {
+        clicked_item_text: 'SUBMIT',
+        selected_amount: withdrawalAmount
+      }
+    )
     otp && store.WithDrawStore.withdrawMoney(screenId, otp, false, false)
   }
 

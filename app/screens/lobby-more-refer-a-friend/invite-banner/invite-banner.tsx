@@ -5,7 +5,7 @@ import Share from 'react-native-share'
 import Clipboard from '@react-native-community/clipboard'
 
 import { CustomImage, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -44,7 +44,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
 
   const onMoreOptionShare = () => {
     trackEventCleverTap(TRACK_EVENTS.RAF_INVITE_AND_EARN, store.AuthStore)
-    onShare(store)
+    onShare(store, false, translate('inviteAndEarn.inviteBanner.moreOptionsButton'), "Invite Banner")
   }
 
   const shareOnAndroidDevice = shareOptions => {
@@ -66,6 +66,12 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onWhatsAppShare = async () => {
+    trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+      {
+        clicked_item_text: '',
+        clicked_item_section: "Invite Banner"
+      }
+    )
     trackEventCleverTap(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,

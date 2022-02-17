@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import moment from 'moment'
 
 import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -93,6 +93,12 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       const title =
         typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
       const referrerName = store.AuthStore.userNickname
+      trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+        {
+          clicked_item_text: "Nudge",
+          clicked_item_section: "Friends Invited"
+        }
+      )
 
       await Share.share({
         message: FRIENDS_INVITED_NUDGE_MESSAGE[title]

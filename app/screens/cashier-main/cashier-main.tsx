@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, LoadProgress, CustomImage, ScreenHeader, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -183,10 +183,21 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }, [])
 
   const onNavigation = () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'PROCEED'
+      }
+    )
     navigation.navigate('DrawerKycWrapper')
   }
 
-  const onWithdrawPress = (isCommission = false) => {
+  const onWithdrawPress = (isCommission = false, text, section) => {
+    trackCustomEvent(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: text,
+        clicked_item_section: section
+      }
+    )
     if (isCommission) {
       navigation.navigate('CashierCommission', { fetchData: false })
     } else if (!kycRemainingStep) {
@@ -204,7 +215,13 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
           },
           {
             actionText: 'CANCEL',
-            action: () => {},
+            action: () => {
+              trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+                {
+                  clicked_item_text: 'CANCEL'
+                }
+              )
+            },
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
         ],
@@ -216,7 +233,13 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
     store.CashierStore.claimPracticeChips(screenId)
   }
 
-  const onAddCashPress = () => {
+  const onAddCashPress = (text, section) => {
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: text,
+        clicked_item_section: section
+      }
+    )
     navigation.navigate('CashierAddCash')
   }
 
@@ -263,7 +286,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const RightHeaderComponent = () => (
-    <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={onAddCashPress} style={styles.RightComponent}>
+    <CustomTouchableOpacity disabled={isLoading || isRefreshing} onPress={() => onAddCashPress(translate('cashier.addCash'), "header")} style={styles.RightComponent}>
       <Text style={styles.RightComponentText}>{translate('cashier.addCash')}</Text>
     </CustomTouchableOpacity>
   )
@@ -314,11 +337,11 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
           </View>
           <View style={styles.TableTopButtons}>
 
-            <CustomTouchableOpacity onPress={onAddCashPress} style={[styles.Button, styles.LeftButton]}>
+            <CustomTouchableOpacity onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
               <Text style={styles.ButtonText}>{translate('cashier.addCash')}</Text>
             </CustomTouchableOpacity>
 
-            <CustomTouchableOpacity onPress={() => onWithdrawPress(false)} style={[styles.Button, styles.RightButton]}>
+            <CustomTouchableOpacity onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
               <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
             </CustomTouchableOpacity>
 
@@ -351,7 +374,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
                   </Text>
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={() => onWithdrawPress(true)} style={styles.VerifyButton}>
+                <CustomTouchableOpacity onPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")} style={styles.VerifyButton}>
                   <Text style={styles.VerifyNowText}>{translate('cashier.withdraw')}</Text>
                 </CustomTouchableOpacity>
               </View>

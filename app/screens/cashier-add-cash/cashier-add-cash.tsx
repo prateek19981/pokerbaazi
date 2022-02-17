@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomImage, CustomScrollBar, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
@@ -82,6 +82,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }
 
   const onSubmit = async () => {
+    trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
+      clicked_item_text: 'PROCEED'
+    },
+    )
     Keyboard.dismiss()
     const fullName = name.trim().split(" ")
     const firstName = fullName.splice(0, 1)[0]

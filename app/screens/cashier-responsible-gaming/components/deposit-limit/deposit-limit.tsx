@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon, useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
@@ -227,6 +227,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onNavigation = () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'PROCEED'
+      }
+    )
     navigation.navigate('DrawerKycWrapper')
   }
 
@@ -244,7 +249,13 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           actionText: 'CANCEL',
-          action: () => {},
+          action: () => {
+            trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              {
+                clicked_item_text: 'CANCEL'
+              }
+            )
+          },
           style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
         },
       ]

@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import Ticket from '../../../cashier-add-cash/assets/ticket.svg'
@@ -37,6 +37,12 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
   const { appliedDepositCode } = store.PaymentStore
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
+    trackCustomEvent(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore,
+      {
+        clicked_item_text: 'Apply',
+        deposit_code: code
+      }
+    )
     if (code) {
       store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
       if (shouldNavigateToAddCash) {

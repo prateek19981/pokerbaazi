@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite'
 import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
@@ -20,7 +20,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption, appliedDepositCode } = rootStore.PaymentStore
   const { netBankingStore } = paymentMethods
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
@@ -28,6 +28,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: '',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
@@ -38,6 +43,13 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
     updateSelectedPaymentMethod('netbanking')
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: bank.label,
+        selected_amount: amount,
+        payment_method: 'netbanking'
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       return await juspay.netBanking(orderId, clientAuthToken, bank.value)

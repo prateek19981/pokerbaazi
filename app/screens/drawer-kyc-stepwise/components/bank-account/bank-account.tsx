@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, CustomImage } from '@components'
-import { images, validate } from '@utils'
+import { images, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
@@ -80,7 +80,14 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
   }
 
+  const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
+
   const onSuccess = () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_SUCCESSFUL, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     openDialog(
       'Update Bank Success',
       'All your pending withdrawal requests will be credited to your previous bank account unless reverted',
@@ -106,6 +113,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       bank_name: bankName,
     }
     setIsLoading(true)
+    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
       if (kycResponse.message) {
@@ -139,6 +151,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
+    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
       if (kycResponse.message) {
@@ -163,6 +180,16 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
         releaseDocument === BonusReleaseDocType.BANK
       )
     ) {
+      trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: buttonText
+        }
+      )
+      trackCustomEvent(TRACK_EVENTS.KYC_SUCCESSFUL, store.AuthStore,
+        {
+          clicked_item_text: buttonText
+        }
+      )
       navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }
     setIsLoading(false)
@@ -198,8 +225,6 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
     return flag
   }
-
-  const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
 
   return (
     <View style={styles.Container}>

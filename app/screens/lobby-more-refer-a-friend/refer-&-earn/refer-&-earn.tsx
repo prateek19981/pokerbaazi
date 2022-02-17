@@ -99,7 +99,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   const renderInviteNowButton = () => {
     return (
-      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true)}>
+      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true, translate('inviteAndEarn.referAndEarn.inviteNow'), "Refer & Earn")}>
         <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
       </CustomTouchableButton>
     )

@@ -4,7 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, images } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, Device, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -59,7 +59,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateTransactionId,
     updateSelectedNetBankingOption,
     updateSelectedWallet,
-    deleteCard
+    deleteCard,
+    appliedDepositCode
   } = rootStore.PaymentStore
   const { showSnackbar } = rootStore.ToasterStore
 
@@ -126,6 +127,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: '',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
       await cb?.(clientAuthToken, orderId)
@@ -136,6 +142,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption(bank)
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: '',
+        selected_amount: amount,
+        payment_method: PaymentMethods.NETBANKING
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.netBanking(orderId, clientAuthToken, bank.code)
     })
@@ -144,6 +157,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: '',
+        selected_amount: amount,
+        payment_method: PaymentMethods.WALLET
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.wallet(orderId, clientAuthToken, wallet.code)
     })
@@ -151,6 +171,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onSavedCardPay = async (card) => {
     updateSelectedPaymentMethod(PaymentMethods.CARD)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: '',
+        selected_amount: amount,
+        payment_method: PaymentMethods.CARD
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.savedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
     })
@@ -190,12 +217,26 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod(PaymentMethods.UPI)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: '',
+        selected_amount: amount,
+        payment_method: PaymentMethods.UPI
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
   const onPaytmAllInOne = async () => {
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: '',
+        selected_amount: amount,
+        payment_method: 'PayTM'
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       const { status } = await juspay.isAppReady()
       if (status) {

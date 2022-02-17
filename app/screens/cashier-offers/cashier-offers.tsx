@@ -55,6 +55,11 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
     if (code) {
+      trackCustomEvent(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore, {
+        clicked_item_text: 'Apply',
+        deposit_code: code
+      },
+      )
       trackCustomEvent(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_APPLIED, store.AuthStore, {
         codeApplied: code,
         codeMinDeposit: minDeposit

@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { Device, validate, images, formatDate, DATE_FORMAT } from '@utils'
+import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
 
 import {
@@ -68,6 +68,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const isAadhaarSelected = formState.inputValues.documentType === 'aadhaar'
   const isDlSelected = formState.inputValues.documentType === 'dl'
   const isManualKycMethod = activeMethod !== 'invoid-stepwise'
+  const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
 
   useEffect(() => {
     if (releaseDocument) {
@@ -190,6 +191,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const onSuccess = async () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof'])
     const kyc = await store.UserStore.getKycRemainingSteps()
     const status = kyc?.docDetails?.address?.documentStatus
@@ -211,6 +217,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onSubmit = async () => {
     Keyboard.dismiss()
+    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
 
     if (!isAadhaarSelected || isManualKycMethod) {
       if (!hasValidValues()) return null
@@ -294,8 +305,6 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const pickerText = addressDocuments.filter((item) => item?.value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
   const selectedState = (states.filter((state) => state?.value === formState.inputValues.stateName)[0])?.label || DEFAULT_STATE_OPTION.label
-
-  const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
 
   const getImageSupportedNote = () => {
     const validFormats = [...uploadDocConstraints.validFormats]

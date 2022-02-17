@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { Juspay } from '@services'
 
@@ -42,7 +42,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const { amount, selectedPaymentMode } = store.PaymentStore
+  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
@@ -50,6 +50,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
+      clicked_item_text: '',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspay) {
       await cb?.(clientAuthToken, orderId)
