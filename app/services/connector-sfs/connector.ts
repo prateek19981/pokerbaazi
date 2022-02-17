@@ -609,8 +609,9 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy') {
-      // console.log(evtParams.cmd, this.sfs.mySelf._name, JSON.parse(evtParams.params.getUtfString('data')) || {})
+    if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
+      console.log(`Backend - Event name - ${evtParams.cmd} Address - ${this.address} params - `, JSON.stringify(JSON.parse(evtParams.params.getUtfString('data')) || {})
+      )
     }
     if (
       evtParams.cmd === 'zoomlobby.join_table' &&
