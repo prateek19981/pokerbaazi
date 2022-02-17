@@ -260,7 +260,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-          // store.PokerTables.setJoinSimilarInProgress(false)
         }
         return true
       }
