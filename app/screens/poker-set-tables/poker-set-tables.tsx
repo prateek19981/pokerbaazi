@@ -82,9 +82,11 @@ export const PokerSetTables = observer(
       else if (event === 'join-zoom-game') {
         if (!data.isSuccess) {
           const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
-          Alert.alert(
-            message
-          )
+          if (!store.PokerTables.isFocused) {
+            Alert.alert(
+              message,
+            )
+          }
           Sentry.log(`Cannot Join Table : ${message}`)
           setOpeningTable(false)
         }

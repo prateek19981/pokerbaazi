@@ -344,6 +344,14 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
+  get isJoiningSimilarTable() {
+    let result = false
+    self.openTables.forEach((table: any) => {
+      result = result || table.isJoiningSimilarTable
+    })
+    return result
+  },
+
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
   get hasOpenTables() { return self.openTables.length > 0 },

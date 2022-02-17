@@ -109,7 +109,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         if (gameState.state?.isJoinSimilarTableAllowed && gameState?.state.maxTablesPerUser > currentConfigIdArr.length) {
           store.PokerTables.setJoinSimilarInProgress(true)
           navigation.navigate('ZoomTableStub', {
-            blocker: blockerRef,
             ...response
           })
 
@@ -264,6 +263,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+          // store.PokerTables.setJoinSimilarInProgress(false)
         }
         return true
       }
@@ -299,13 +299,25 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
           blockerRef.current && blockerRef.current.show(0, 'Initializing...')
 
+        } else if (store.PokerTables.isJoiningSimilarTable) {
+
+          blockerRef.current.show(200, 'Joining a table...', 'cash')
+
         }
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         console.log(Date.now(), 'PokerTableMain - UNBLOCK')
         blockerRef?.current && blockerRef.current.hide(200)
       }
-    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable, store.PokerTables.openTables.length])
+    }, [
+      store.PokerTables.isReady,
+      store.PokerTables.isReconnecting,
+      store.PokerTables.isCannotConnect,
+      store.PokerTables.blocksReady,
+      store.PokerTables.isReplacingTable,
+      store.PokerTables.openTables.length,
+      store.PokerTables.isJoiningSimilarTable,
+    ]),
   )
 
   const renderTable = useRef((tableIndex: number) => {
