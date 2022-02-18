@@ -1,12 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, TextInput, TouchableOpacity, View } from 'react-native'
-import debounce from 'lodash/debounce'
+import { Text, TextInput, View } from 'react-native'
 
-import { SwipeModal } from '@components'
+import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { config } from '@config'
 
 import { styles } from './poker-modal-addon.styles'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -33,10 +31,10 @@ export const PokerModalAddon = memo(
       addOnModalRef?.current && addOnModalRef.current.hide()
     }
 
-    const addOn = debounce(async () => {
+    const addOn = async () => {
       await table.c.addOnChips()
       hide()
-    }, 500)
+    }
 
     const show = (data) => {
       if (data.isAddOnAllowed) {
@@ -89,9 +87,9 @@ export const PokerModalAddon = memo(
             />
           </View>
 
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.AddOnButton} onPress={addOn}>
+          <CustomTouchableOpacity style={styles.AddOnButton} onPress={addOn}>
             <Text style={styles.AddOnButtonText}>Add on</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
 
         </View>
 

@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   CardContainer: {
@@ -49,7 +50,7 @@ export const styles = StyleSheet.create({
   HeaderText: {
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
     marginLeft: 17,
   } as TextStyle,
@@ -65,7 +66,7 @@ export const styles = StyleSheet.create({
   AmountText: {
     fontSize: 16,
     lineHeight: 23,
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     marginRight: 4,
   } as TextStyle,

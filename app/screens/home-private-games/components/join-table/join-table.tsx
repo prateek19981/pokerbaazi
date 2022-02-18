@@ -70,6 +70,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }],
+        disableAnimation: true
       }
     })
   }

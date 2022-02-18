@@ -1,18 +1,19 @@
-import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import React, { useCallback, useMemo, useRef } from 'react'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CardView } from '@components'
-import { convertNumberToCommasKLC, images, CustomSvg } from '@utils'
+import { CustomImage, CardView, RecyclerView, LayoutProvider, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC, images, CustomSvg, Device } from '@utils'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
 import { ITEM_WIDTH } from '../prize/prize.styles'
-import { styles } from './entries.styles'
+import { makeStyles } from './entries.styles'
 
 const ITEM_HEIGHT = 59
+const LIST_ITEM_HEIGHT = 70
 
 export interface EntriesScreenProps {
   tourney: TourneyType
@@ -21,6 +22,9 @@ export interface EntriesScreenProps {
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { playerEntriesList } = store.HomeTourneysDetails
   const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)
@@ -50,7 +54,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
     )
   }).current
 
-  const renderHeader = useRef(() => {
+  const RenderHeader = useRef(() => {
     return (
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderContentContainer}>
@@ -66,7 +70,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   }).current
 
   const renderFooter = useCallback(() => (
-    <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
+    <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser)}>
       <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
         <CustomSvg.Defs>
           <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -90,26 +94,29 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
           </Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   ), [currentUser])
 
-  const getItemLayout = useRef((_, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
-  const keyExtractor = useRef((item, index) => item.userName + index).current
+  const layoutProvider = useMemo(() => new LayoutProvider(
+    (index) => index,
+    (type, dim) => {
+      dim.width = Device.screenWidth
+      dim.height = LIST_ITEM_HEIGHT
+    }), [playerEntriesList])
 
   return (
     <View style={styles.Container}>
-      <FlatList
+      <RenderHeader/>
+      <RecyclerView
         data={playerEntriesList}
-        getItemLayout={getItemLayout}
-        ListHeaderComponent={renderHeader}
         renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        contentContainerStyle={styles.FlatListContentContainer}
-        ListEmptyComponent={
+        layoutProvider={layoutProvider}
+        ListEmptyComponent={() =>
           <View style={styles.EmptyList}>
             <Text style={styles.TextPrimaryBlack}>No participants yet</Text>
           </View>
         }
+        containerStyle={styles.FlatListContentContainer}
       />
       {currentUser && renderFooter()}
     </View>

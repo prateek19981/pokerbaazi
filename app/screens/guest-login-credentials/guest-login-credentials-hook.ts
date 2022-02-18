@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, FlowType, getSignInParams, isEmail, MfaType } from '@utils'
+import { addLoginEvent, Device, FlowType, getSignInParams, isEmail, MfaType } from '@utils'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
@@ -9,7 +9,7 @@ export const useLoginCredentials = () => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const submitDetails = async (emailUsername: string, password: string) => {
+  const submitLoginDetails = async (emailUsername: string, password: string) => {
     setLoading(true)
     let keyType: 'email' | 'username'
     if (isEmail(emailUsername)) {
@@ -39,7 +39,7 @@ export const useLoginCredentials = () => {
       } else {
         if (apiStatus && typeof apiStatus === 'object') {
           if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-            navigation.navigate('GuestOneTimePassword', {
+            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
               creds,
               apiStatus,
               phoneNo: apiStatus.userInfo?.phno?.number,
@@ -47,7 +47,7 @@ export const useLoginCredentials = () => {
               mfaType: MfaType.CustomMfa,
             })
           } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-            navigation.navigate('GuestOneTimePassword', {
+            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
               creds,
               apiStatus,
               phoneNo: apiStatus.userInfo?.phno?.number,
@@ -62,9 +62,9 @@ export const useLoginCredentials = () => {
                 userKey: creds.userKey,
                 pass: creds.pass,
               }
-              navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+              navigation.navigate(Device.isSchool ? 'PokerSchoolGuestActivateLegacyUser' : 'GuestActivateLegacyUser', { activateCreds })
             } else if (apiStatus.errCode === 422089) {
-              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
+              navigation.navigate(Device.isSchool ? 'PokerSchoolGuestPasswordExpired' : 'GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
             }
           }
         }
@@ -75,5 +75,5 @@ export const useLoginCredentials = () => {
     }
   }
 
-  return { isLoading, submitDetails }
+  return { isLoading, submitLoginDetails }
 }

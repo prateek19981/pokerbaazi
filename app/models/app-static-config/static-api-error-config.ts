@@ -151,7 +151,8 @@ export const apiErrorMessages = {
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
     'invalidEmail': 'Your given email is invalid',
     'emailIsRequired': 'Please verify your email before proceeding',
-    'yourGivenEmailIsAlreadyExistsInOurRecord': 'Your given email is already exists in our record'
+    'yourGivenEmailIsAlreadyExistsInOurRecord': 'This Email ID already exists',
+    'yourGivenEmailIsInvalid': 'Your given email is not valid'
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
@@ -315,6 +316,7 @@ export const apiErrorMessages = {
     'getWalletTransactionFailed': 'Unable to fetch data. Please try again or contact support',
     'revertWalletTransactionFailed': 'There is no pending withdrawal with this reference no',
     'getLeaderboardFailed': 'Unable to fetch leaderboards',
+    'getLeaderboardWinnings': 'Unable to fetch leaderboard winnings',
     'getReferralCodeFailed': 'Unable to fetch data',
     'getReferralTransactionFailed': 'Unable to fetch data',
     'getReferralListFailed': 'Unable to fetch data',

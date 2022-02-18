@@ -1,15 +1,16 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScreenContainer: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Container: {
     marginHorizontal: 15,
-    marginTop: 14
+    marginTop: 14,
   } as ViewStyle,
 
   ItemHeader: {
@@ -27,7 +28,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC
+    color: colors.cardViewPrimaryLabelColor
   } as TextStyle,
 
   HeaderRightText: {
@@ -58,7 +59,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     maxWidth: Device.horizontalScale(120),
     textAlign: 'right'
   } as TextStyle,
@@ -67,7 +68,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.cardViewPrimaryLabelColor,
     textAlign: 'right',
     width: Device.horizontalScale(50)
   } as TextStyle,

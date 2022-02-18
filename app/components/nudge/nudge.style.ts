@@ -1,13 +1,13 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
     height: 56,
     position: 'absolute',
     bottom: 2,
     width: '100%',
-    backgroundColor: colors.palette.white
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white
   } as ViewStyle,
 
   NudgeWrapper: {
@@ -34,26 +34,26 @@ export const styles = StyleSheet.create({
   RetryButtonText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.blue67
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67
   } as TextStyle,
 
   PaymentNudgeTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.greyD4D,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
     marginBottom: 2
   } as TextStyle,
 
   PaymentNudgeDesc: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey
   } as TextStyle,
 
   CloseIcon: {
     height: 20,
     width: 20,
-    backgroundColor: colors.palette.white,
+    // backgroundColor: colors.palette.white,
     marginRight: 8,
     justifyContent: 'center',
     alignItems: 'center',

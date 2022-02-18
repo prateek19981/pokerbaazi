@@ -1,82 +1,70 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { CustomImage, ScreenHeader, TinyCarousel } from '@components'
+import { ScreenHeader, TinyCarousel, FilterButtons, LoadProgress } from '@components'
 import { useStores } from '@models'
-import { images } from '@utils'
-import { config } from '@config'
 
-import { FilterButtons } from '../components/filter-buttons/filter-buttons'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
+import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
-import { styles } from './cash-leaderboard-listing.styles'
-import { translate } from '@translate'
+import { makeStyles } from './cash-leaderboard-listing.styles'
+import { LeaderboardGameType } from '../../../models/leaderboard/constant'
+import { useTheme } from '@theme'
 
-export const CashLeaderboardListing = props => {
+export const CashLeaderboardListing = observer((props:any) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { title, promotionType } = props.route.params
+
   const store = useStores()
-  const navigation = useNavigation()
 
-  const [filter, setFilter] = useState('all')
-  const { cashListData, selectedCashPromotion } = store.LeaderboardStore
-  const [leaderboardGroup, setLeaderboardGroup] = useState(cashListData)
-  const { title } = props.route.params
-  const banners =
-    selectedCashPromotion?.promotionType === 'lic'
-      ? store?.AppConfigStore?.licBanners
-      : store?.AppConfigStore?.cashSmashBanners
-  const trackingEventName =
-    selectedCashPromotion?.promotionType === 'lic'
-      ? translate(`trackingEventNames.cashLeaderboardLicBannerClicked`)
-      : translate(`trackingEventNames.cashLeaderboardCashSmashBannerClicked`)
+  const [isLoading, setLoading] = useState(true)
+
+  const { filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+
+  const banners = promotionType === 'lic'
+    ? store?.AppConfigStore?.licBanners
+    : store?.AppConfigStore?.cashSmashBanners
 
   useEffect(() => {
+    (async () => {
+      if (!filteredCashLeaderBoard.length) {
+        setLoading(true)
+        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
+        const promotion = store.LeaderboardStore.cashData.find(promotion => promotion.promotionType === promotionType)
+        store.LeaderboardStore.updateCashPromotion(promotion)
+        store.LeaderboardStore.updateCashListData(promotion.leaderboardGroup)
+      }
+      setLoading(false)
+    })()
+
     return () => {
       store.LeaderboardStore.updateCashListData([])
       store.LeaderboardStore.updateCashPromotion(null)
     }
   }, [])
 
-  useEffect(() => {
-    if (filter === 'texas') {
-      const texasHoldem = cashListData.filter(item => {
-        return item.gameType === 'texas'
-      })
-      setLeaderboardGroup(texasHoldem)
-    } else if (filter === 'plo') {
-      const plo = cashListData.filter(item => {
-        return item.gameType === 'plo'
-      })
-      setLeaderboardGroup(plo)
-    } else {
-      setLeaderboardGroup(cashListData)
-    }
-  }, [filter])
-
-  const completeBoardCard = (
-    <View style={styles.CompleteBoardContainer}>
-      <CustomImage style={styles.FlagIcon} source={images['image_leaderboard_flag']}/>
-      <View style={styles.TextContainer}>
-        <Text style={styles.TitleText}>Completed leaderboards</Text>
-        <Text style={styles.DescriptionText}>Check your winnings across recently completed leaderboards</Text>
-      </View>
-      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={() => { navigation.navigate('CompleteLeaderboardListing') }}>
-        <Text style={styles.LinkText}>VIEW COMPLETED</Text>
-      </TouchableOpacity>
-    </View>
-  )
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {banners && <TinyCarousel tournamentBanners={banners} from={trackingEventName} />}
+      {banners && <TinyCarousel tournamentBanners={banners} from={promotionType} />}
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
-        <FilterButtons setFilter={setFilter} filter={filter} />
+         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
-      {leaderboardGroup.length >= 0 && completeBoardCard}
+      <RecentWinnings />
       <View style={styles.FlatListContainer}>
-        <LeaderboardList listData={leaderboardGroup} listType={'cash'} />
+        {isLoading
+          ? <LoadProgress/>
+          : (
+            <LeaderboardList
+              listData={filteredCashLeaderBoard}
+              listType={'cash'}
+              promotionType={promotionType}
+            />
+            )}
       </View>
     </View>
   )
-}
+})

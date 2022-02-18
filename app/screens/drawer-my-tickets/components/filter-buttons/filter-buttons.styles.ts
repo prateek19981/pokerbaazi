@@ -1,11 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
-import { Device } from '@utils'
 
-const viewportWidth = Device.screenWidth
-const viewportHeight = Device.screenHeight
-
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Row: {
     flexDirection: 'row',
   } as ViewStyle,

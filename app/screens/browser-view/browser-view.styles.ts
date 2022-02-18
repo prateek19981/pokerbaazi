@@ -1,7 +1,16 @@
 import { StyleSheet } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow
   },
+
+  BrowserView: {
+    // ...StyleSheet.absoluteFillObject,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.screenBackgroundColorLow,
+    height: '100%'
+  }
 })

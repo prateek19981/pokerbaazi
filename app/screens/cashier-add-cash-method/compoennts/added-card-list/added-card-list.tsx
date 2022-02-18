@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react'
+import { Animated, Easing, Text, TextInput, View } from 'react-native'
+
+import { CustomImage, CustomTouchableOpacity, ScrollableItem } from '@components'
 import { getCardType, images } from '@utils'
-import { Animated, Easing, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { styles } from './added-card-list.styles'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
+
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
-import { CustomImage, ScrollableItem } from '@components'
-import { config } from '@config'
+
+import { styles } from './added-card-list.styles'
 
 const cardTypeImage = (type) => {
   switch (type) {
@@ -58,9 +60,9 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
           <View style={styles.CVVTextContainer}>
             <TextInput autoFocus underlineColorAndroid={colors.palette.transparent} secureTextEntry={true} maxLength={4} keyboardType={'number-pad'} value={cvv} placeholder={'CVV'} style={styles.CVVText} onChangeText={setCvv}/>
           </View>
-          <TouchableOpacity onPressIn={onPay} style={styles.PayButton}>
+          <CustomTouchableOpacity style={styles.PayButton} onPressIn={onPay}>
             <Text style={styles.PayButtonText}>PAY</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </>
       )}
     </Animated.View>
@@ -96,19 +98,15 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
           <ScrollableItem
             key={`card-${index}`}
             optionElement={
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                onPress={() => { onDeleteCard(card) }}
-                style={styles.DeleteButton}
-              >
+              <CustomTouchableOpacity style={styles.DeleteButton} onPress={() => { onDeleteCard(card) }}>
                 <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             }
             onTouch={() => { onTouch(card.cardNo) }}
           >
             <View style={styles.AddedCardContainer}>
               <View style={styles.AddedCardInfoContainer}>
-                <View style={styles.CardNumberCntainer}>
+                <View style={styles.CardNumberContainer}>
                   <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
                   <Text style={styles.CardNumberText}>{card.cardNo}</Text>
                 </View>

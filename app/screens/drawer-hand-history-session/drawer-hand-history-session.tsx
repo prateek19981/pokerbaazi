@@ -3,9 +3,9 @@ import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, OverlapCardHolder, ScreenHeader, CustomImage } from '@components'
+import { CardView, CustomImage, GenericErrorLottie, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { GameVariants } from '@constants'
 
@@ -13,13 +13,16 @@ import UpArrow from './assets/up-arrow.svg'
 import DownArrow from './assets/down-arrow.svg'
 import Presets from '../home-cash-games/components/game-list-item/game-list-item.presets'
 
-import { styles } from './drawer-hand-history-session.styles'
+import { makeStyles } from './drawer-hand-history-session.styles'
 
 const ITEM_HEIGHT = 127
 
 const OFFSET_KEY = 'session'
 
 const HandItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, setSelectedHandIndex, index } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
@@ -61,7 +64,11 @@ const HandItem = (props) => {
 }
 
 export const DrawerHandHistorySession = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
+  const navigation = useNavigation()
 
   const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
@@ -96,7 +103,17 @@ export const DrawerHandHistorySession = observer(() => {
       <ScreenHeader title={'Hand History Session'}/>
       {isHandHistoryLoading ? (
         <LoadProgress visible={true}/>
-      ) : (
+      ) : !startDateTime ? (
+          <GenericErrorLottie
+            detail={'Oops! We are facing some issues while fetching the data. Please try again later'}
+            actionText={'Go Back'}
+            onPress={() => { navigation.goBack() }}
+            lottieSource={images['image_no_results']}
+            isLottie={false}
+            isImage={true}
+          />
+      )
+        : (
         <>
           <View style={styles.HeaderContainer}>
             <View style={styles.ItemHeader}>
@@ -177,7 +194,7 @@ export const DrawerHandHistorySession = observer(() => {
             }
           />
         </>
-      )}
+          )}
     </View>
   )
 })

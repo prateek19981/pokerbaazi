@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TouchableOpacity, View, Animated, TouchableWithoutFeedback } from 'react-native'
+import { View, Animated } from 'react-native'
 
-import { RangeSlider, Button, Input } from '@components'
+import { RangeSlider, Button, Input, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -186,7 +186,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
-        <TouchableWithoutFeedback onPress={onCloseModal}>
+        <CustomTouchableOpacity onPress={onCloseModal} activeOpacity={1}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
@@ -209,7 +209,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 })
                 }
               </View>
-              <TouchableWithoutFeedback>
+              <CustomTouchableOpacity activeOpacity={1}>
                 <View style={styles.RaiseContainer}>
                   <View style={styles.SliderTextContainer}>
                     <Input
@@ -245,7 +245,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                     />
                   </View>
                 </View>
-              </TouchableWithoutFeedback>
+              </CustomTouchableOpacity>
               <Button
                 title="Raise"
                 containerStyle={styles.ButtonRaiseContainer}
@@ -257,7 +257,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             <View style={styles.SliderButtonContainer}>
               <Button
                 activeOpacity={1}
-                TouchableComponent={TouchableOpacity}
+                TouchableComponent={CustomTouchableOpacity}
                 title="+"
                 containerStyle={styles.AddButtonContainer}
                 buttonStyle={styles.SliderButton}
@@ -267,7 +267,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               <View style={styles.DividerContainer} />
               <Button
                 activeOpacity={1}
-                TouchableComponent={TouchableOpacity}
+                TouchableComponent={CustomTouchableOpacity}
                 title="-"
                 containerStyle={styles.SubtractButtonContainer}
                 buttonStyle={styles.SliderButton}
@@ -276,7 +276,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               />
             </View>
           </View>
-        </TouchableWithoutFeedback>
+        </CustomTouchableOpacity>
       </Animated.View>
     )
   })

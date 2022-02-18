@@ -104,30 +104,11 @@ const schoolRootStoreActions = (self) => ({
     }
   }),
 
-  postUserLastSeenCoursesVideoBulkData: flow(function* () {
-    try {
-      self.Courses.postUserLastSeenCoursesVideo()
-      const payload = {
-        LastSeenData: [
-          ...self.Courses.userLastSeenCoursesVideoData
-        ]
-      }
-      if (payload.LastSeenData.length) yield Api.postLastSeenCourseComponent(payload)
-    } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed', sentryLogText: 'postUserLastSeenCoursesVideoBulkData' })
-    }
-  }),
-
   clearUserProgressData: () => {
     Object.keys(initialState).forEach(key => {
       self[key] = initialState[key]
     })
   },
-
-  postUserSchoolProgressLastSeenData: flow(function* () {
-    yield self.postUserSchoolBulkProgress()
-    yield self.postUserLastSeenCoursesVideoBulkData()
-  }),
 
   clearUserSchoolData: () => {
     self.Quiz.clearQuizzesData()

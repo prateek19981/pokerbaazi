@@ -1,26 +1,26 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   },
 
   LeaderboardInfoSection: {
     paddingVertical: 16,
     alignContent: 'center',
     borderBottomWidth: 0.5,
-    borderColor: colors.palette.grey
+    borderColor: isDark ? colors.palette.transparent : colors.palette.grey
   } as ViewStyle,
 
   LeaderboardInfoText: {
     textAlign: 'center',
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.grey70
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
   } as TextStyle,
 
   LeaderboardUpdateView: {
@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black5F,
+    color: isDark ? colors.palette.greyB3 : colors.palette.black5F,
     marginRight: 6,
   } as TextStyle,
 
@@ -42,8 +42,23 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
-    marginTop: 13
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+  } as TextStyle,
+
+  SelectLeaderboardNext: {
+    textAlign: 'right',
+    fontSize: 12,
+    width: 60,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+  } as TextStyle,
+
+  SelectLeaderboardPrevious: {
+    textAlign: 'left',
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    width: 60,
   } as TextStyle,
 
   ListHeaderContainer: {
@@ -180,6 +195,36 @@ export const styles = StyleSheet.create({
 
   PickerItemStyle: {
     fontSize: 16
-  }
+  },
+
+  FilterContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 13
+  } as ViewStyle,
+
+  FilterButtonContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PreviousIconContainer: {
+    padding: 3,
+    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    transform: [{ rotate: '180deg' }],
+    marginHorizontal: 5
+  } as ViewStyle,
+
+  NextIconContainer: {
+    padding: 3,
+    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 5
+  } as ViewStyle
 
 })

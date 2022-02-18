@@ -6,7 +6,8 @@ import { useNavigation } from '@react-navigation/native'
 import { ScreenHeader, TourneyListItem } from '@components'
 import { useStores } from '@models'
 
-import { styles } from './home-tourneys.styles'
+import { makeStyles } from './home-tourneys.styles'
+import { useTheme } from '@theme'
 
 export interface TourneySatellitesListingProps {
   navigation: any
@@ -21,6 +22,9 @@ const ITEM_HEIGHT = 102
 export const TourneySatelliteListing: React.FunctionComponent<TourneySatellitesListingProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { satelliteTourneyList } = store.HomeTourneysDetails
 

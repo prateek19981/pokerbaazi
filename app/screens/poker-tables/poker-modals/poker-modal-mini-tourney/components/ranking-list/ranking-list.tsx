@@ -1,7 +1,8 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, memo } from 'react'
+import { Text, View } from 'react-native'
+import { FlatList } from 'react-native-gesture-handler'
 
-import { FlatList } from '@utils'
+import { CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
@@ -10,12 +11,14 @@ import { styles } from './ranking-list.styles'
 import { RankingListProps } from './ranking-list.props'
 
 const ITEM_HEIGHT = 40
+// const ITEM_WIDTH = Device.screenWidth * 0.8
 
-export const RankingList: Component<RankingListProps> = memo((props) => {
+export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
   const { isBounty, playerEntriesList } = props
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = useGameState(table?.roomId)
+
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
@@ -36,12 +39,12 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
       (indexOfReentry > 0 && item.userName.substring(0, indexOfReentry).toLowerCase() === store.AuthStore.userNickname.toLowerCase())
     )
     return (
-      <TouchableOpacity style={styles.SubContainer} activeOpacity={1}>
+      <CustomTouchableOpacity style={styles.SubContainer} activeOpacity={1}>
         <Text style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</Text>
         <Text style={[styles.UsernameLabel, isHighlight && styles.HighlightText]}>{item.userName || '-'}</Text>
         <Text style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{store.PokerTables.getFormattedBalance(item.walletAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney) || '-'}</Text>
         {isBounty && <Text style={styles.BountyLabel}>{item.bountyAmount}</Text>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -50,19 +53,43 @@ export const RankingList: Component<RankingListProps> = memo((props) => {
   }
 
   return (
-    <FlatList
-      data={playerEntriesList}
-      keyExtractor={(item, index) => item.userName + index}
-      renderItem={renderItems}
-      ListHeaderComponent={() => <ListHeader />}
-      ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
-      stickyHeaderIndices={[0]}
-      initialNumToRender={8}
-      style={styles.ListContainer}
-      getItemLayout={getItemLayout}
-      // Fix for scrollbar placement issue in FlatList - https://github.com/facebook/react-native/issues/26610
-      scrollIndicatorInsets={{ right: 1 }}
-    />
+    <>
+      <ListHeader/>
+      <FlatList
+        data={playerEntriesList}
+        keyExtractor={(item, index) => item.userName + index}
+        renderItem={renderItems}
+        ListEmptyComponent={() => <Text style={styles.EmptyList}>No records available !</Text>}
+        initialNumToRender={8}
+        style={styles.ListContainer}
+        getItemLayout={getItemLayout}
+        showsVerticalScrollIndicator={false}
+        ListFooterComponent={<View style={styles.ListFooter}/>}
+      />
+    </>
   )
-}
-)
+
+  // const layoutProvider = useMemo(() => new LayoutProvider(
+  //   (index) => index,
+  //   (type, dim) => {
+  //     dim.width = ITEM_WIDTH
+  //     dim.height = ITEM_HEIGHT
+  //   }), [playerEntriesList])
+
+  // return (
+  //   <>
+  //     <ListHeader/>
+  //      <RecyclerView
+  //       data={playerEntriesList}
+  //       renderItem={renderItems}
+  //       layoutProvider={layoutProvider}
+  //       ListEmptyComponent={() =>
+  //         <View style={styles.ListContainer}>
+  //           <Text style={styles.EmptyList}>No records available !</Text>
+  //         </View>
+  //       }
+  //       containerStyle={styles.ListContainer}
+  //      />
+  //   </>
+  // )
+})

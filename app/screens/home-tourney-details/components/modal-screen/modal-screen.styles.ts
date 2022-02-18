@@ -1,9 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
     height: 250,
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     display: 'flex',
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
@@ -52,13 +52,13 @@ export const styles = StyleSheet.create({
 
   TitleText: {
     fontSize: 16,
-    color: colors.palette.black24,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black24,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   ContentContainer: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     paddingBottom: 30,
   } as ViewStyle,
 
@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   AmountText: {
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontFamily: fonts.regular,
     fontSize: 16,
     lineHeight: 20,

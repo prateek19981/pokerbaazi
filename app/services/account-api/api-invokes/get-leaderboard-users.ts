@@ -32,7 +32,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
-    const { data = {} } = result?.response
+    const { data = {} } = result?.response || {}
     const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, prize_list: prizeList, how_it_works: howItWorks } = data
     let currentUserData = {}
     if (currentUser) {

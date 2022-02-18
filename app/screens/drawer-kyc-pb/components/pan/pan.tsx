@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react'
 import { InteractionManager, Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import isEmpty from 'lodash/isEmpty'
-
 import { BetterInput, CardView, LoadProgress, Button } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -59,10 +57,8 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(panNumberConstraints, { panNumber })
-    if (!isEmpty(error)) {
-      if (error.panNumber) {
-        setErrorMsgForPan(error.panNumber[0])
-      }
+    if (error?.panNumber) {
+      setErrorMsgForPan(error.panNumber[0])
       return
     }
 
@@ -107,7 +103,6 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
           editable={!isLoading}
           onSubmitEditing={() => Keyboard.dismiss()}
           keyboardType={Platform.OS === 'ios' ? 'default' : 'visible-password'}
-          // autoFocus={true}
         />
       </View>
       <View style={styles.VerifyButtonContainer}>

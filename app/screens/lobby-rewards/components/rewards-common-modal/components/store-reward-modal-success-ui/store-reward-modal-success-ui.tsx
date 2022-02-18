@@ -1,10 +1,9 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { Button, CustomImage } from '@components'
+import { Button, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
-import { config } from '@config'
 
 import { styles } from './store-reward-modal-success-ui.styles'
 
@@ -24,9 +23,9 @@ export const StoreRewardModalSuccessUI: React.FunctionComponent<StoreRewardModal
   return (
     <View style={styles.Container}>
       <View style={styles.CrossIconContainer}>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={closeModal}>
+        <CustomTouchableOpacity onPress={closeModal}>
           <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <View style={styles.SuccessImageContainer}>
         <CustomImage resizeMode={'contain'} source={images['image_success_reward']} style={styles.SuccessImage} />

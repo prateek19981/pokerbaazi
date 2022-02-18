@@ -1,7 +1,6 @@
 import * as React from 'react'
-import { View, Text } from 'react-native'
 import { FunctionComponent } from 'react'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { FreerollsTourneyList, Tabs } from '../../screens/home-practice-games/components'
 import { makeStyles } from './home-practice-games-navigator.styles'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
@@ -10,7 +9,6 @@ import { GAME_LIST_TYPE } from '@constants'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { TinyCarousel } from '@components'
-import { translate } from '@translate'
 
 export interface HomePracticeGamesTopNavigatorProps {
   route: {
@@ -41,7 +39,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
     const practiceGamesFreeBanners = store?.AppConfigStore?.freerRollList
     return (
       <>
-        {practiceGamesFreeBanners && <TinyCarousel tournamentBanners={practiceGamesFreeBanners} from={translate(`trackingEventNames.practiceGamesBannerClicked`)} />}
+        {practiceGamesFreeBanners && <TinyCarousel tournamentBanners={practiceGamesFreeBanners} from={GAME_LIST_TYPE.PRACTICE_GAME} />}
         <FreerollsGamesList showBanners={false} route={{ params: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } }}/>
       </>
     )

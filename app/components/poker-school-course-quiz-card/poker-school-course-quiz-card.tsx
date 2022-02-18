@@ -1,14 +1,16 @@
-import React, { memo, useEffect, useRef } from 'react'
-import { Easing, Text, TouchableOpacity, View } from 'react-native'
+import React, { memo, } from 'react'
+import { Text, View } from 'react-native'
+
+import { images } from '@utils'
+import { colors, Icon } from '@theme'
 
 import { CustomImage } from '../custom-image'
-import { images } from '@utils'
+import { StatusType } from '@constants'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CircularProgress } from '../animated-circular-progress'
 
 import { PokerSchoolCourseQuizCardProps } from './poker-school-course-quiz-card.props'
 import { styles } from './poker-school-course-quiz-card.style'
-import { colors, Icon } from '@theme'
-import { CircularProgress } from '../animated-circular-progress'
-import { StatusType } from '@constants'
 
 export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCourseQuizCardProps> = memo((props: PokerSchoolCourseQuizCardProps) => {
   const { title, question, onPress, containerStyle, quizProgress, quizStatus } = props
@@ -16,7 +18,7 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
   const renderTickIcon = () => quizStatus === StatusType.COMPLETED ? colors.palette.blue06 : colors.palette.transparent
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.6}>
+    <CustomTouchableOpacity onPress={onPress} >
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.InnerContainer}>
           <View style={styles.ProgressContainer}>
@@ -42,6 +44,6 @@ export const PokerSchoolCourseQuizCard: React.FunctionComponent<PokerSchoolCours
           </View>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

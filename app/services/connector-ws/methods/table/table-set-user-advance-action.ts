@@ -5,7 +5,7 @@ async function setUserAdvanceAction(this: TableConnector, checkKey, betAmount) {
   const session = lobbyConnector.getSession()
 
   try {
-    const response: any = await this.emitAsync('AdvancedCheckUpdateAction', {
+    await this.emitAsync('AdvancedCheckUpdateAction', {
       roomId: this.roomId,
       gameType: this.gameType,
       checkKey: checkKey,

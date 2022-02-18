@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1
   } as ViewStyle,
@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 17,
     marginBottom: 17,
     marginTop: 10,
-    minHeight: 150
+    minHeight: 150,
   } as ViewStyle,
 
   AddressProofContainer: {
@@ -62,7 +62,8 @@ export const styles = StyleSheet.create({
   PickerPlaceholderText: {
     fontSize: 12,
     textAlign: 'left',
-    lineHeight: 17
+    lineHeight: 17,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   PickerPlaceholderView: {
@@ -121,7 +122,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 16,
     marginBottom: 16,
-    marginTop: 20
+    marginTop: 20,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   Divider: {

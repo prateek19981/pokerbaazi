@@ -2,13 +2,15 @@ import React, { memo, useEffect } from 'react'
 import { Text, View } from 'react-native'
 
 import { ProgressBar } from '@components'
-import { Device, PasswordStrengthType, PasswordValidationRules, getPasswordStrength } from '@utils'
-import { colors } from '@theme'
+import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules } from '@utils'
+import { useTheme } from '@theme'
 
 import { PasswordProgressProps } from './password-progress.props'
-import { styles } from './password-progress.styles'
+import { makeStyles } from './password-progress.styles'
 
 export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = memo(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const getPasswordStatusStyle = (status) => {
     switch (status) {
@@ -20,6 +22,14 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
         return colors.palette.greenA7
       default:
         return colors.palette.red
+    }
+  }
+
+  const getPasswordStatusColor = (flag) => {
+    if (flag) {
+      return isDark ? colors.palette.green22 : colors.palette.blue04
+    } else {
+      return isDark ? colors.palette.greyA2 : colors.palette.greyA2
     }
   }
 
@@ -63,7 +73,7 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
               <Text
                 style={[
                   styles.ContentPasswordHeader,
-                  { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                  { color: getPasswordStatusColor(item.flag) },
                 ]}
               >
                 {item.symbol}
@@ -71,7 +81,7 @@ export const PasswordProgress: React.FunctionComponent<PasswordProgressProps> = 
               <Text
                 style={[
                   styles.ContentPasswordSymbol,
-                  { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                  { color: getPasswordStatusColor(item.flag) },
                 ]}
               >
                 {item.header}

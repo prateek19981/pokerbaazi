@@ -1,10 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardWrapper: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginTop: 13,
     marginHorizontal: 20,
@@ -140,6 +139,14 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  NextButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as TextStyle,
+
   NextText: {
     color: colors.palette.white,
     fontSize: 16,
@@ -147,7 +154,7 @@ export const styles = StyleSheet.create({
 
   NotMemberText: {
     fontSize: 13,
-    color: colors.palette.grey57,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey57,
     marginRight: 18,
   } as TextStyle,
 
@@ -167,7 +174,7 @@ export const styles = StyleSheet.create({
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right',
@@ -202,7 +209,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.palette.greyFA,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
   } as ViewStyle,
 

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 
-import { SwipeModal } from '@components'
+import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
 import TdsInfoIcon from '../../assets/info-icon-tds-alert.svg'
 
-import { styles } from './tds-dialog.style'
+import { makeStyles } from './tds-dialog.style'
+import { useTheme } from '@theme'
 
 interface DialogProps {
   header: string
@@ -19,6 +20,9 @@ interface DialogProps {
 }
 
 export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { header, note, show = false, onClose = () => {}, data = [], buttons = [] } = props
   const store = useStores()
   const [isVisible, setVisible] = useState(show)
@@ -79,9 +83,9 @@ export const TdsDialog: React.FunctionComponent<DialogProps> = (props) => {
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
-                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                  <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
                     <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )
               })}
             </View>

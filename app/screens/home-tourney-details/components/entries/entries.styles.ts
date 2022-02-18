@@ -1,10 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   FlatListContentContainer: {
@@ -17,11 +18,11 @@ export const styles = StyleSheet.create({
 
   CardContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
-    marginBottom: 20,
     paddingVertical: 20,
     paddingHorizontal: 14,
+    justifyContent: 'center',
   } as ViewStyle,
 
   GamesChipIconStyle: {
@@ -32,19 +33,22 @@ export const styles = StyleSheet.create({
 
   TextParagraph: {
     fontSize: 14,
-    color: colors.palette.black,
+    lineHeight: 20,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimary: {
-    fontSize: 15,
-    color: colors.palette.black27,
+    fontSize: 14,
+    lineHeight: 20,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 15,
-    color: colors.palette.black27,
+    fontSize: 14,
+    lineHeight: 20,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
 

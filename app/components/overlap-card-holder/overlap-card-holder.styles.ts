@@ -1,13 +1,13 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   cardIcon: {
     width: 24,
     height: 37,
     borderRadius: 3,
     borderWidth: 1,
-    borderColor: colors.palette.greyEDE
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyEDE
   } as ViewStyle,
 
   AbsolutePosition: {
@@ -23,6 +23,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 15,
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle
 })

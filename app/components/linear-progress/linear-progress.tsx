@@ -1,7 +1,8 @@
 import React from 'react'
 import { Image, View, Text } from 'react-native'
-import { styles } from './linear-progress.styles'
+import { makeStyles } from './linear-progress.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { useTheme } from '@theme'
 
 interface LinearProgressProps {
   width: number
@@ -12,6 +13,9 @@ interface LinearProgressProps {
 }
 
 export const LinearProgress: React.FunctionComponent<LinearProgressProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { progress, width, startColor, endColor, limit } = props
   return (
     <View style={[styles.ProgressBox, { width }]}>

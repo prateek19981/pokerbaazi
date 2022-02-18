@@ -1,9 +1,11 @@
 import React from 'react'
-import { FlatList, Text, TouchableOpacity } from 'react-native'
-import { makeStyles } from './lobby-more-refer-a-friend-navigator.styles'
-import { CardView } from '@components'
+import { FlatList, Text } from 'react-native'
+
+import { CardView, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
+
+import { makeStyles } from './lobby-more-refer-a-friend-navigator.styles'
 
 export interface ReferralTopNavigatorProps {
   setActiveTab: (tab) => void
@@ -44,12 +46,12 @@ export const ReferralTopNavigator: React.FunctionComponent<ReferralTopNavigatorP
 
   const renderTab = ({ item }) => {
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         onPress={() => handleOnPress(item)}
         style={[styles.TabBarContentContainerStyle, activeTab === item ? styles.ActiveTabContainerStyle : {}]}
       >
         <Text style={[styles.LabelStyle, activeTab === item ? styles.ActiveLabelStyle : {}]}>{tabs[item].name}</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

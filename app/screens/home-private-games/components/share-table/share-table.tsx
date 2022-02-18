@@ -3,7 +3,7 @@ import { View, Text, Share, Clipboard, TextInput } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { LottieView, Header, CustomTouchableOpacity } from '@components'
+import { LottieView, Header, CustomTouchableOpacity, CardView } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -32,7 +32,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const inviteCodeRef = useRef(null)
-  const { params = {} } = props?.route
+  const { params = {} } = props?.route || {}
   const { item = {}, created = false } = params
   const privateTableShareTitle = translate(`accountApi.privateTableShareTitle`)
   const privateTableShareMessage = translate(`accountApi.privateTableShareMessage`).replace('__PRIVATE_TABLE_CODE__', item.inviteCode)
@@ -101,7 +101,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           />
         </View>
 
-        <View style={styles.InviteCodeWrapper} >
+        <CardView style={styles.InviteCodeWrapper} >
           <Text style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</Text>
           <View style={styles.InviteCodeView} >
             <Text style={styles.InviteCodeText}>{item.inviteCode}</Text>
@@ -116,10 +116,10 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomTouchableOpacity onPress={onShare} activeOpacity={0.5} style={styles.JoinButton} >
+          <CustomTouchableOpacity onPress={onShare} style={styles.JoinButton} >
             <Text style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</Text>
           </CustomTouchableOpacity>
-        </View>
+        </CardView>
       </ScrollView>
     </View>
   )

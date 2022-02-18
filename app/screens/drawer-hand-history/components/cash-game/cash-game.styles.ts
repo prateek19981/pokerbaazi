@@ -1,9 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ActivityIndicator: {
@@ -38,7 +39,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyBEB
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
 
   HeaderIconView: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' } as ViewStyle,
@@ -64,7 +65,7 @@ export const styles = StyleSheet.create({
   HeaderRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.greyB3,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyB3,
     marginLeft: 4
   } as TextStyle,
 
@@ -90,7 +91,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
     lineHeight: 23,
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardInfoDescText: {

@@ -1,5 +1,5 @@
 import React, { memo } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 import { colors, Icon } from '@theme'
 import { images } from '@utils'
 import { CustomImage } from '../custom-image'
@@ -8,12 +8,13 @@ import { styles } from './poker-school-bottom-tile.styles'
 import { PokerSchoolBottomTileProps } from './poker-school-bottom-tile.props'
 import { translate } from '@translate'
 import { SchoolItemType } from '@constants'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTileProps> = memo(props => {
 
   const { onPress, item } = props
 
-  return <TouchableOpacity style={styles.Container} activeOpacity={0.6} onPress={onPress}>
+  return <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
     <View style={[styles.ThumbnailContainer, item.type === SchoolItemType.QUIZ && styles.QuizThumbnailPL]}>
       {item.type === SchoolItemType.QUIZ ? <View style={styles.Thumbnail}>
         <CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'contain'} />
@@ -33,5 +34,5 @@ export const PokerSchoolBottomTile: React.FunctionComponent<PokerSchoolBottomTil
       </View>
       {item.chapterTitle ? <Text style={styles.ChapterTitle}>{item.chapterTitle}</Text> : null}
     </View>
-  </TouchableOpacity>
+  </CustomTouchableOpacity>
 })

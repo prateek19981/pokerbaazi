@@ -1,18 +1,10 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import debounce from 'lodash/debounce'
 
-import {
-  CustomImage,
-  CustomImageRef,
-  CustomTouchableOpacity,
-  Divider,
-  HeaderAddCashButton,
-  IconAvatar,
-  SwipeModal,
-} from '@components'
-import { Device, AppHaptics, images, trackCustomEvent } from '@utils'
+import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, IconAvatar, SwipeModal } from '@components'
+import { Device, AppHaptics, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -47,12 +39,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{ view: TouchableOpacity; image: CustomImageRef }>>(
-    [1, 2, 3].map(() => ({
-      view: null,
-      image: null,
-    })),
-  ).current
+  const tourneyOptionRef = useRef<Array<{view: View, image: CustomImageRef}>>([1, 2, 3].map(() => ({
+    view: null,
+    image: null,
+  }))).current
 
   const setAutoReBuy = async (value: number, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
@@ -128,21 +118,25 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const goBack = () => {
-    if (gameState.state?.isZoomGame) {
-      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-    } else if (gameState.state?.isFreeRollTourney) {
-      navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
-    } else if (gameState.state?.isSng) {
-      navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
-    } else if (gameState.state?.isTourney) {
-      navigation.navigate('HomeTourney', { from: 'PokerTable' })
-    } else if (gameState.state?.isPrivateTable) {
-      navigation.navigate('HomePrivateGames')
-    } else if (gameState.state?.isPracticeGame) {
-      navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
-    } else {
-      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+    const navigationParams: any = {
+      from: 'PokerTable',
     }
+    let screen = "HomeCashGames"
+    if (gameState.state?.isFreeRollTourney) {
+      screen = 'HomePracticeGames'
+    } else if (gameState.state?.isSng) {
+      screen = 'HomeSitAndGo'
+    } else if (gameState.state?.isTourney) {
+      screen = 'HomeTourney'
+    } else if (gameState.state?.isPrivateTable) {
+      screen = 'HomePrivateGames'
+    } else if (gameState.state?.isPracticeGame) {
+      screen = 'HomePracticeGames'
+      navigationParams.tab = 'TAB2'
+    } else {
+      navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
+    }
+    navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
   }
 
   useEffect(
@@ -162,16 +156,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       cardEnabled: true,
       cardBackEnabled: true,
     }
-    trackCustomEvent(store.AuthStore, translate(`trackingEventNames.gameMenuThemeClicked`), {
-      miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
-    })
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (themeRef?.current) {
         themeRef.current.show(themeConfig)
@@ -215,16 +211,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTableSettingsPress = () => {
     hide()
-    trackCustomEvent(store.AuthStore, translate(`trackingEventNames.gameMenuSettingsClicked`), {
-      miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
-    })
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (settingsRef?.current) {
         settingsRef.current.show()
@@ -234,16 +232,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTopUpPress = () => {
     hide()
-    trackCustomEvent(store.AuthStore, translate(`trackingEventNames.gameMenuTopupClicked`), {
-      miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
-    })
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_TOPUP_CLICKED, store.AuthStore,
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     requestAnimationFrame(() => {
       if (topUpRef?.current) {
         topUpRef.current.show(gameState)
@@ -273,7 +273,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }, 500)
 
   const onGoBackToLobby = () => {
-    if (typeof store.PokerTables.activeTable.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
+    if (typeof store.PokerTables.activeTable?.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
       exitTableHandler()
     } else {
       hide()
@@ -309,16 +309,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onLeaderboardPress = () => {
     hide()
-    trackCustomEvent(store.AuthStore, translate(`trackingEventNames.gameMenuLeaderboardClicked`), {
-      miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
-    })
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_LEADERBOARD_CLICKED, store.AuthStore,
+      {
+        miniGameTypeId: table?.gameId,
+        bigBlind: gameState.state?.gameBigBlind,
+        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
+        isFreeRollTourney: gameState.state?.isFreeRollTourney,
+        isPracticeGame: gameState.state?.isPracticeGame,
+        isPrivateTable: gameState.state?.isPrivateTable,
+        isSng: gameState.state?.isSng,
+        isTournament: gameState.state?.isTourney
+      },
+    )
     navigation.navigate('Leaderboards', {
       screen: 'Cash',
       goBackRouteParams: { openTableIds: null },
@@ -585,19 +587,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
           <Text style={styles.CashierText}>Cashier</Text>
           <View style={styles.ProfileArrow}>
-            <Icon name={'lobby-drawer-arrow'} color={colors.palette.white} size={16} />
-            {/* <HeaderAddCashButton */}
-            {/*  showBalance */}
-            {/*  addChipsButtonStyle={styles.AddCashButton} */}
-            {/*  amountTextStyle={styles.AmountText} */}
-            {/*  addCashTextStyle={styles.AddCashText} */}
-            {/*  addIconWrapper={styles.AddIconWrapper} */}
-            {/*  addIconSize={14} */}
-            {/*  onPressAddCash={() => { */}
-            {/*    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } */}
-            {/*    navigation.navigate('CashierAddCash', params) */}
-            {/*  }} */}
-            {/* /> */}
+            <HeaderAddCashButton
+              showBalance
+              addChipsButtonStyle={styles.AddCashButton}
+              amountTextStyle={styles.AmountText}
+              addCashTextStyle={styles.AddCashText}
+              addIconWrapper={styles.AddIconWrapper}
+              addIconSize={14}
+              onPressAddCash={() => {
+                const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+                navigation.navigate('CashierAddCash', params)
+              }}
+            />
           </View>
         </CustomTouchableOpacity>
       )}
@@ -646,7 +647,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }
 
   const show = useRef((currGameState) => {
-    // store.CashierStore.getCashierData('poker-modal-menu', false, false)
+    store.CashierStore.getCashierData('poker-modal-menu', false, false)
     setGameState(currGameState)
     if (gameMenuModalRef?.current) {
       gameMenuModalRef.current.show()

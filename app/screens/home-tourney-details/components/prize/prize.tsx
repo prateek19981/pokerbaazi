@@ -1,15 +1,15 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Tooltip } from '@components'
-import { colors, Icon } from '@theme'
-import { useStores } from '@models'
+import { CardView, CustomImage, CustomTouchableOpacity, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images, fixedToDecimal, CustomSvg } from '@utils'
+import { Icon, useTheme } from '@theme'
+import { useStores } from '@models'
 import { TourneyType } from '@constants'
 
-import { ITEM_HEIGHT, ITEM_WIDTH, styles } from './prize.styles'
+import { ITEM_HEIGHT, ITEM_WIDTH, makeStyles } from './prize.styles'
 
 const ITEMS_HEIGHT = 59
 
@@ -21,7 +21,10 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { prizeList, prizeAmount, parentTourneyDetails = [] } = store.HomeTourneysDetails
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { prizeList, prizeAmount } = store.HomeTourneysDetails
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef(item => {
@@ -69,23 +72,23 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
           {item.isPrizeTicket
             ? (
-              <View style={styles.ThirdItemRowContent}>
-                <Icon name={'my-tickets'} size={16} color={colors.palette.black} style={styles.MoneyIconStyle} />
-                <Text style={styles.TextPrimaryBlack}>Ticket</Text>
-              </View>
-            )
+                <View style={styles.ThirdItemRowContent}>
+                  <Icon name={'my-tickets'} size={16} color={colors.palette.black} style={styles.MoneyIconStyle} />
+                  <Text style={styles.TextPrimaryBlack}>Ticket</Text>
+                </View>
+              )
             : (
-              <View style={styles.ThirdItemRowContent}>
-                <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
-                <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
-                  +item.amount,
-                  true,
-                  false,
-                  true,
-                )}`}</Text>
-                <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 2, false)}%)`}</Text>
-              </View>
-            )
+                <View style={styles.ThirdItemRowContent}>
+                  <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
+                  <Text style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
+                    +item.amount,
+                    true,
+                    false,
+                    true,
+                  )}`}</Text>
+                  <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 2, false)}%)`}</Text>
+                </View>
+              )
           }
         </CardView>
       </View>
@@ -131,7 +134,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
   const renderListFooter = () => {
     return (
-      <TouchableOpacity style={styles.ListFooterContainer} activeOpacity={0.8} onPress={() => onItemPress(currentUser)}>
+      <CustomTouchableOpacity style={styles.ListFooterContainer} onPress={() => onItemPress(currentUser)}>
         <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
           <CustomSvg.Defs>
             <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
@@ -158,7 +161,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 <Icon name={'my-tickets'} size={16} color={colors.palette.white} style={styles.MoneyIconStyle} />
                 <Text style={styles.LinearGradientText}>Ticket</Text>
               </View>
-            )
+              )
             : (
               <View style={styles.ThirdItemRowContent}>
                 <CustomImage source={images['image_money']} style={styles.MoneyIconStyle} />
@@ -170,10 +173,10 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 )}`}</Text>
                 <Text style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 2, false)}%)`}</Text>
               </View>
-            )
+              )
           }
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
@@ -8,6 +8,7 @@ import { Device, formatSecToHMS } from '@utils'
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
 import { styles } from './custom-youtube-iframe.styles'
 import { LogBox } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 
 export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
 
@@ -15,6 +16,8 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   const playerRef = useRef(null)
   const intervalRef = useRef({ interval: null }).current
   const seekToRef = useRef(true)
+
+  const isFocused = useIsFocused()
 
   const onError = (syntheticEvent) => {
     onErrorCustom(syntheticEvent)
@@ -36,8 +39,17 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }
 
   const removeVideoProgressListener = () => {
-    intervalRef.interval && clearInterval(intervalRef.interval)
+    if (intervalRef.interval) {
+      clearInterval(intervalRef.interval)
+      intervalRef.interval = null
+    }
   }
+
+  useEffect(() => {
+    if (!isFocused) {
+      intervalRef.interval && removeVideoProgressListener()
+    }
+  }, [isFocused])
 
   useEffect(() => {
     LogBox.ignoreLogs([
@@ -48,16 +60,18 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
 
     if (props.videoId) {
       seekToRef.current = true
-      removeVideoProgressListener()
+      intervalRef.interval && removeVideoProgressListener()
     }
   }, [props.videoId])
 
   const onStateChange = async (state) => {
     if (onVideoProgress) {
       if (state === 'playing') {
-        addVideoProgressListener()
+        if (!intervalRef.interval) {
+          addVideoProgressListener()
+        }
       } else {
-        removeVideoProgressListener()
+        intervalRef.interval && removeVideoProgressListener()
       }
     }
     onChangeStateCustom(state)

@@ -1,13 +1,13 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
 
-import { styles } from './cash-limit.styles'
+import { makeStyles } from './cash-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.CashLimit'
@@ -15,6 +15,9 @@ const screenId = 'ResponsibleGaming.CashLimit'
 interface CashLimitProps {}
 
 export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
 
   const { kycRemainingSteps } = store.UserStore
@@ -42,7 +45,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   const isButtonDisabled = defaultOption.value === selectedOption.value
 
   return (
-    <>
+    <View style={styles.Container}>
       {isLoading && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true} />
@@ -54,9 +57,9 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           pickerText: styles.InputAndroidPicker
         }} onPress={() => setShow(true)}/>
         <View style={styles.CView}>
-          <TouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
+          <CustomTouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
             <Text style={styles.ButtonText}>SET LIMIT</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <Text style={styles.FooterText}>
     By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
             <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
@@ -83,6 +86,6 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           text={selectedOption.label || DEFAULT_OPTION.label}
         />
       </>
-    </>
+    </View>
   )
 })

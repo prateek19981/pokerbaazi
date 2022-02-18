@@ -1,14 +1,13 @@
 import React, { useCallback } from 'react'
-import { FlatList, Text, View, TouchableOpacity } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Button, Tooltip, TinyCarousel } from '@components'
+import { CardView, CustomImage, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Button, Tooltip, TinyCarousel, CustomTouchableOpacity } from '@components'
 import { Device, images, deeplinkNavigate } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import { styles } from './offers.style'
 
@@ -26,7 +25,6 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
   const navigation = useNavigation()
   const { tabsInfo, isLoading } = store.PokerSpecialSeriesStore
   const offers = tabsInfo?.offers
-  const { personalInformation } = store.UserStore
 
   const MAIN_BANNER_WIDTH_ASPECT_RATIO = offers?.mainBanner?.width / offers?.mainBanner?.height
   const MAIN_BANNER_WIDTH = Device.screenWidth
@@ -139,16 +137,13 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
       ) : (
         <>
           {offers?.mainBanner?.uri && (
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, true)}
-            >
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, true)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
                 source={{ uri: offers.mainBanner?.uri }}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )}
           {offers.banners && <TinyCarousel tournamentBanners={offers.banners} />}
           <FlatList

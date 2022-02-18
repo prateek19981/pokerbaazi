@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     paddingTop: 25,
     paddingHorizontal: 0,
@@ -19,12 +19,28 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  MotivationTextContainer: {
+    position: 'absolute',
+    right: 0,
+    paddingHorizontal: 5,
+    borderBottomLeftRadius: 5,
+    borderTopRightRadius: 5,
+    backgroundColor: colors.palette.lightblue10
+  } as TextStyle,
+
+  MotivationText: {
+    color: colors.palette.lightblue,
+    fontFamily: fonts.medium,
+    fontSize: 11,
+  } as TextStyle,
+
   CardNameText: {
     fontFamily: fonts.medium,
     fontSize: 14,
     lineHeight: 20,
     textAlign: 'left',
     marginLeft: 8,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   Description: {
@@ -32,10 +48,9 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     textAlign: 'left',
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey70,
     marginLeft: 8,
-    marginTop: 4,
-    width: 283
+    marginTop: 4
   } as TextStyle,
 
   ValueText: {
@@ -43,6 +58,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 20,
     textAlign: 'left',
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   PrizeText: {
@@ -170,19 +186,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 15,
-    backgroundColor: colors.palette.grayF7
+    backgroundColor: isDark ? colors.palette.black18 : colors.palette.grayF7
   } as ViewStyle,
 
   StatDescriptionText: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    color: colors.palette.grey79,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey79,
   } as TextStyle,
 
   StatText: {
     fontFamily: fonts.regular,
     fontSize: 18,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   StatDataWrapper: {
@@ -195,4 +211,21 @@ export const styles = StyleSheet.create({
     width: 16,
     marginRight: 4
   } as ImageStyle,
+
+  CountDown: {
+    color: isDark ? colors.palette.redF9 : colors.palette.redA80,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
+  StopWatchContainer: {
+    flexDirection: 'row',
+    marginHorizontal: 8
+  } as ViewStyle,
+
+  DescriptionContainer: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle
 })

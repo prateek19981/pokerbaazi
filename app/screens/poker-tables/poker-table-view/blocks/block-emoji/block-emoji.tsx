@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing, TouchableOpacity } from 'react-native'
-import { LottieView } from '@components'
+import { Animated, Easing } from 'react-native'
+import { CustomTouchableOpacity, LottieView } from '@components'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
@@ -8,7 +8,7 @@ import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal
 import { styles } from './block-emoji.styles'
 import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {

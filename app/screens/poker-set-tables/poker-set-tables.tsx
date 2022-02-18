@@ -19,13 +19,17 @@ export const PokerSetTables = observer(
     const { setOpeningTable } = store.HomeCashGamesGroupsStore
 
     const showTourneyStartAlert = useCallback(
-      (table) => {
+      table => {
         if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-          // open game table right away
-          RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+        // open game table right away
+          RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
+
         } else {
           if (table.isSng) {
-            Alert.alert(translate(`sitAndGo.sitAndGoStarting`), translate(`sitAndGo.couldNotStartSitAndGo`))
+            Alert.alert(
+              translate(`sitAndGo.sitAndGoStarting`),
+              translate(`sitAndGo.couldNotStartSitAndGo`),
+            )
           } else {
             Alert.alert(
               translate(`tableTourneyMessages.tournamentStarting`),
@@ -49,7 +53,7 @@ export const PokerSetTables = observer(
           (receivedOpenTable.current.currentGameEngine || store.isNewServerFull) &&
           openTableList.current.length > 0
         ) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })
+          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current, disableAnimation: true })
           openTableList.current = []
         }
       } else if (event === 'zoom-go-to-table') {

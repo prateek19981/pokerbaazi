@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainer: {
     flexDirection: 'row',
     marginHorizontal: 15,
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
   TicketDate: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     lineHeight: 15
   } as TextStyle,
 
@@ -38,14 +38,14 @@ export const styles = StyleSheet.create({
   TicketTournament: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     lineHeight: 19
   } as TextStyle,
 
   TicketType: {
     fontSize: 11,
     fontFamily: fonts.regular,
-    color: colors.palette.gray52,
+    color: isDark ? colors.palette.whiteEA : colors.palette.gray52,
     paddingBottom: 6,
     lineHeight: 16
   } as TextStyle,
@@ -57,7 +57,7 @@ export const styles = StyleSheet.create({
   TicketWorth: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.gray52,
+    color: colors.cardViewPrimaryLabelColor,
     lineHeight: 19
   } as TextStyle,
 
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   TicketValue: {
     fontSize: 13,
     fontFamily: fonts.medium,
-    color: colors.palette.black2D
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   CardContent2: {

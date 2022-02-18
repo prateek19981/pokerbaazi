@@ -1,9 +1,8 @@
 import React from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { View, Text } from 'react-native'
 
-import { SwipeModal } from '@components'
+import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import { styles } from './how-it-works-modal.styles'
 
@@ -33,9 +32,9 @@ export const HowItWorksModal: React.FunctionComponent<HowItWorksModalProps> = (p
     >
       <View style={styles.Container}>
         <View style={styles.CrossIconContainer}>
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onModalClose}>
+          <CustomTouchableOpacity onPress={onModalClose}>
             <Icon name={'header-cross'} size={30} color={colors.palette.greyC9} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
         <View style={styles.ModalContentContainer}>
           <Text>To Be Finalized yet.....</Text>

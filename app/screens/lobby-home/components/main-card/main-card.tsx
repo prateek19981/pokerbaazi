@@ -1,10 +1,9 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, formatDecimal, images } from '@utils'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import assets from './assets'
 import ToolTipOfc from './assets/icons/tool-tip-ofc.svg'
@@ -104,20 +103,16 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
             </View>
           </CardView>
         )}
-        <TouchableOpacity
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+        <CustomTouchableOpacity
           disabled={!enabled}
           onPress={() => setInfo()}
           style={[styles.ToolTipIconContainer, (!showImage && styles.ToolTipIconContainerCorrection)]}
           hitSlop={styles.HitSlop}
         >
           {getToolTipIcon(preset, showImage)}
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         {showImage && (
-          <View style={[
-            styles.ImageContainer,
-            (preset === 'freerolls' && !customProps.free && styles.ImageContainerBackground),
-          ]}>
+          <View style={[styles.ImageContainer, (preset === 'freerolls' && !customProps.free && styles.ImageContainerBackground)]}>
             <CustomImage style={styles.ScreenMainImage} fadeDuration={0} source={customProps.imageUri ? { uri: customProps.imageUri } : getImageSource(customProps.imageSrc)} />
           </View>
         )}
@@ -164,11 +159,9 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
         <View style={styles.ButtonContainer} pointerEvents={!enabled ? 'none' : null}>
           {customProps.showEyeButton && (
             <View style={styles.EyeButton}>
-              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
-                <View style={styles.IconContainer}>
-                  <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white} />
-                </View>
-              </TouchableOpacity>
+              <View style={styles.IconContainer}>
+                <Icon name={'eye-blink-icon'} size={16} color={colors.palette.white} />
+              </View>
             </View>
           )}
           <View
@@ -177,7 +170,6 @@ export const MainCard: React.FunctionComponent<MainCardProps> = forwardRef(
               {
                 backgroundColor: customProps.buttonBackgroundColor,
                 borderColor: customProps.buttonBorderColor,
-                zIndex: 100,
               },
             ]}
           >

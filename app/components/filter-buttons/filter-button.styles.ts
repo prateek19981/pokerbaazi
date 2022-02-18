@@ -1,13 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
-  Header: {
-    marginBottom: 4,
-  },
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
-  Row: {
-    flexDirection: 'row',
+  ScrollViewContainer: {
+    width: '100%',
   } as ViewStyle,
 
   ButtonContainer: {
@@ -20,11 +17,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
-  ButtonBackgroundChecked: {
-    borderColor: colors.palette.blue04,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
   ButtonBorder: {
     borderWidth: 1,
     borderRadius: 6.35,
@@ -32,10 +24,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 7,
-  } as ViewStyle,
-
-  ButtonBorderChecked: {
-    borderColor: colors.palette.blue04,
   } as ViewStyle,
 
   TableButtonTitle: {
@@ -47,9 +35,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 7.5
   } as TextStyle,
 
-  ButtonTitleChecked: {
-    color: colors.palette.blue04,
-  } as TextStyle,
+  // Animated button styles
 
   IconContainer: {
     width: 16,
@@ -58,22 +44,5 @@ export const styles = StyleSheet.create({
   TableRoundButton: {
     marginLeft: 0,
   },
-  Container: {
-    paddingBottom: 10,
-    zIndex: 1,
-  } as ViewStyle,
 
-  ContentContainer: {
-    backgroundColor: colors.palette.white,
-    alignItems: 'center',
-    width: '100%',
-  } as ViewStyle,
-
-  ScrollViewContainer: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  spacing: {
-    width: 25
-  }
 })

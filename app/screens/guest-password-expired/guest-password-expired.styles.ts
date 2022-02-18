@@ -21,6 +21,10 @@ export const styles = StyleSheet.create({
     marginTop: 24
   } as ViewStyle,
 
+  InputContainer: {
+    marginTop: 30
+  } as ViewStyle,
+
   mv14: {
     marginVertical: 14
   } as ViewStyle,

@@ -1,7 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
@@ -14,7 +13,7 @@ export const styles = StyleSheet.create({
   },
 
   AnimatedParentView: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     height: 123,
     width: 114,
     borderRadius: 8,
@@ -36,7 +35,7 @@ export const styles = StyleSheet.create({
 
   LoadingText: {
     fontSize: 14,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.white : colors.palette.blue04,
     marginBottom: 15,
   },
 })

@@ -1,5 +1,88 @@
 [
   {
+    "time": "2022-02-14T06:28:59.807Z",
+    "version": "2.1.103+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.103.apk"
+  },
+  {
+    "time": "2022-02-14T05:09:16.152Z",
+    "version": "2.1.102+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2022-02-05T09:01:29.352Z",
+    "version": "2.1.101+release.hard.force",
+    "changes": [
+      "Cash Smash 11 is here 💰💰",
+      "A detailed and a ramped up Cash Leaderboard experience 😍",
+      "Fresh design and theme music control in a new 'More & Settings' page ⚙️",
+      "Conveniently view and add balance from the game table menu 🧾",
+      "View the remaining players of the tournament now accessible from the stats option in the Game Table 🎰",
+      "Refreshed deposit offers experience 🏦",
+      "Optimized and flicker free opponent and self popups on the table ✔",
+      "Smooth and optimized scrolling experience through larger participants lists of bigger tournaments in the lobby"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.101.apk"
+  },
+  {
+    "time": "2022-02-05T08:16:58.930Z",
+    "version": "2.1.100+staging-test.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.100.apk"
+  },
+  {
+    "time": "2022-02-02T19:52:07.480Z",
+    "version": "2.1.92+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.92.apk"
+  },
+  {
+    "time": "2022-02-02T03:23:30.402Z",
+    "version": "2.1.91+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.91.apk"
+  },
+  {
+    "time": "2022-01-31T10:41:09.590Z",
+    "version": "2.1.90+release.soft.force",
+    "changes": [
+      "LIC Leaderboard is live. Your bankroll is insured, play without fear! 💰💰",
+      "Error messages in email verification process fixed",
+      "Color scheme refactored to reflect transaction statuses (Success : Green; Pending: Yellow; Failed: Red)",
+      "Commission transfer issues fixed"
+    ]
+  },
+  {
+    "time": "2022-01-31T09:46:58.009Z",
+    "version": "2.1.89+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
+    "time": "2022-01-31T04:23:13.471Z",
+    "version": "2.1.87+staging-prod.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2022-01-20T10:04:52.689Z",
     "version": "2.1.83+release.soft.force",
     "changes": [
@@ -7,23 +90,6 @@
       "Our Rs. 10 Mein 10 Lakhpati Tournament is back.🤑 Get ready to win 1 LAC every Sunday! 💸",
       "If APT is your destination then we have you covered, series and satty schedule for APT Jan 2022 is now live!🏆",
       "Practice gratitude at the tables with our new 'Thanks' emoji. 😇"
-    ]
-  },
-  {
-    "time": "2022-01-20T09:15:32.650Z",
-    "version": "2.1.82+staging-prod.soft",
-    "changes": [
-      "Introducing new Table Themes for upcoming tournaments.🤩",
-      "Our Rs. 10 Mein 10 Lakhpati Tournament is back.🤑 Get ready to win 1 LAC every Sunday! 💸",
-      "Fixed the loader for better readability.🤓",
-      "Practice gratitude at the tables with our new 'Thanks' emoji. 😇"
-    ]
-  },
-  {
-    "time": "2022-01-20T08:40:40.535Z",
-    "version": "2.1.81+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
@@ -66,15 +132,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.59.apk"
-  },
-  {
-    "time": "2021-12-31T04:57:43.919Z",
-    "version": "2.1.57+staging-test.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.57.apk"
   },
   {
     "time": "2021-12-17T09:46:40.380Z",
@@ -167,177 +224,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.0.apk"
-  },
-  {
-    "time": "2021-10-25T09:37:10.401Z",
-    "version": "2.0.568+release.soft.force",
-    "changes": [
-      "Thank you for making EndBoss a great success, Congratulations to all the winners!!",
-      "Grinders Tournament series is back with a total prize pool of above 50LC",
-      "Improvements:",
-      "A new and better interface to view your cash game session stats",
-      "Optimized hand timer animation for better performance"
-    ]
-  },
-  {
-    "time": "2021-10-12T14:47:57.028Z",
-    "version": "2.0.550+release.hard.force",
-    "changes": [
-      "India's biggest standalone tournament is back! Make your move to become the EndBoss and win from a guaranteed prize pool of 5CR Check out the theme on the app and start your journey",
-      "Your questions will be answered! Help is just a click away with our brand new FAQ page - redesigned to fix any issue you face in an instant!",
-      "Bugs that caused some users to face issues in uploading their PAN card and auto-fill OTP in the app have now been fixed",
-      "We've made the experience smoother and faster by improving upon the system's already world-class performance!"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.550.apk"
-  },
-  {
-    "time": "2021-09-16T15:11:22.066Z",
-    "version": "2.0.521+release.hard.force",
-    "changes": [
-      "Something fun is coming this T20 season with big rewards, stay tuned!",
-      "Bug Fixes and Improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.521.apk"
-  },
-  {
-    "time": "2021-09-15T02:29:52.194Z",
-    "version": "2.0.514+release.soft.force",
-    "changes": [
-      "Introducing the all new PokerBaazi referral program! Unlimited Invites. Unlimited!",
-      "Earn upto 1 Lac per friend",
-      "The party never stops on PokerBaazi!",
-      "We're turning 7 years old and have a massive surprise planned for you!",
-      "Fixed an issue where opening or closing a table would cause inconsistencies",
-      "Performance improvement while swiping between multiple tables"
-    ]
-  },
-  {
-    "time": "2021-08-31T15:55:41.257Z",
-    "version": "2.0.493+release.hard",
-    "changes": [
-      "Enjoy an improved river card animation",
-      "Minor bug fixes and performance improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.493.apk"
-  },
-  {
-    "time": "2021-08-27T09:18:03.902Z",
-    "version": "2.0.489+release.soft.force",
-    "changes": [
-      "A smoother, faster KYC process is now live! Get verified instantly on completing the KYC process and gain access to benefits such as instant withdrawal",
-      "Now redeem your Gift Cards easily on cashier tab"
-    ]
-  },
-  {
-    "time": "2021-08-24T15:39:24.068Z",
-    "version": "2.0.481+release.hard.force",
-    "changes": [
-      "You're not playing with 👻! We've fixed the bugs that were causing in-game graphics to disappear during gameplay.",
-      "Now,  withdraw your commission balance winnings from promotions such as Cash Smash and LIC instantly into your bank account! 🏎️",
-      "The 🐶 didn't eat your player notes! Bugs related to missing player notes after being saved have been resolved.",
-      "A smoother, faster KYC process is now live! Get verified instantly on completing the KYC process and gain access to benefits such as instant withdrawal. ✔️"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.481.apk"
-  },
-  {
-    "time": "2021-08-09T15:41:04.993Z",
-    "version": "2.0.451+release.hard.force",
-    "changes": [
-      "Thank you for making Asian Poker Tournament a great success.\n",
-      "Performance improvements:",
-      "Updates for payment processes to make it more robust and secure.",
-      "App navigation fixes\n",
-      "Don't miss our one of a kind leaderboard LIC where you can win even if you lose"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.451.apk"
-  },
-  {
-    "time": "2021-08-04T04:22:19.247Z",
-    "version": "2.0.447+release.soft.force",
-    "changes": [
-      "UI fixes for lobby and game table menus"
-    ]
-  },
-  {
-    "time": "2021-07-30T17:20:44.818Z",
-    "version": "2.0.439+release.hard.force",
-    "changes": [
-      "Fixed a bug, where your session would get timed-out while opening the app",
-      "Fixed inconsistencies with game sounds",
-      "We rolled out sleeves up and worked through the night to make sure your weekend gameplay at the felts goes off without a hitch 💯",
-      "Snatching victory from the jaws of defeat 🦈. A true Baazigar always knows how to have the last laugh at the felts. Stay tuned for the biggest monsoon promotion ever"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.439.apk"
-  },
-  {
-    "time": "2021-07-27T10:22:38.900Z",
-    "version": "2.0.429+release.hard.force",
-    "changes": [
-      "We've cleaned up the 🐞 that were hiding in the lobby! Enjoy a faster, smoother lobby experience with the new update 💯",
-      "Easier than dealing with a 🏦! Issues related to deposits and withdrawal commision balance are now fixed ✔️",
-      "No more confusion with the Flop cards🔊!",
-      "🃏 deck changes reflect immediately thanks to our new deck UI.",
-      "Play the way you want to! Custom poker break options are back live ✔️",
-      "Sort through the games according to your preference! Bugs 🐞 related to sorting orders for Sit & Go and Cash table games are now fixed 💯",
-      "Registrations from a unique device ID are restricted to 2 accounts ✌️",
-      "Keep a track of your 💰! Be alerted 🚨 to failed and pending transactions in the app."
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.429.apk"
-  },
-  {
-    "time": "2021-07-18T01:51:53.380Z",
-    "version": "2.0.420+release.soft.force",
-    "changes": [
-      "Fixed an issue where on some phones, you couldn’t apply bonus codes"
-    ]
-  },
-  {
-    "time": "2021-07-16T09:39:10.058Z",
-    "version": "2.0.418+release.hard.force",
-    "changes": [
-      "Whether you're in a 🚕, 🚝 or sneaking a quick 🍱 break - enjoy your favourite game in a brand new format - Introducing Sit & Go! Faster Games. Quicker Rewards. ⏱️",
-      "In-game 💬 is now better than ever! Share voice notes, tag your peers, swipe 👉 to reply or use one of our hilarious auto-reply texts with the new and improved chat experience.",
-      "You're special to us, and we remember what you like! Filter preferences are now stored in the cash, tournament and Sit & Go lobbies. 💯",
-      "We called the exterminator and got rid of all those pesky 🦗! Experience smoother performance and crisp loading ⌛",
-      "We've got your back 👊 Check out the new and improved payment interface which connects you to our support team in a 💨 in case of any issues.",
-      "Your 👀 are completely fine! A new and improved user interface allows you to easily see the tickets you have won and start preparing for your ✌️ lap!",
-      "The modern day user is a multi-tasker! We've fixed the 🦗 that caused performance issues on certain phones while using multiple apps."
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.418.apk"
-  },
-  {
-    "time": "2021-07-03T10:37:55.328Z",
-    "version": "2.0.400+release.soft.force",
-    "changes": [
-      "Fixed an issue where sometimes hole cards were a little distorted on 4-Max tables"
-    ]
-  },
-  {
-    "time": "2021-06-27T14:18:05.995Z",
-    "version": "2.0.398+release.hard.force",
-    "changes": [
-      "Adding funds thorugh UPI is now much more seamless",
-      "Fixed an issue where you could not straddle sometimes",
-      "India's hottest cash games action gets even hotter with Cash Smash 5.0 starting on 1st July",
-      "As always, this update comes with tons of bugs fixes & improvement so that playing poker is more fun for you"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.0.398.apk"
-  },
-  {
-    "time": "2021-06-22T03:06:19.550Z",
-    "version": "2.0.383+release.soft.force",
-    "changes": [
-      "Click on your opponent’s or your own avatar to view current chip-stack along with how many big blinds they have at the same time",
-      "Bug fixes and performance improvements"
-    ]
   }
 ]

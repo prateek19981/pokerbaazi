@@ -1,5 +1,4 @@
 import React, { FunctionComponent, useRef, useState } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,6 +8,7 @@ import { colors, Icon } from '@theme'
 
 import { CustomImage } from '../custom-image'
 import { SwipeModal } from '../swipe-modal'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './banner-modal.styles'
 
@@ -51,11 +51,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}
     >
-      <TouchableOpacity
-        style={styles.Container}
-        activeOpacity={0.95}
-        onPress={onBannerPress}
-      >
+      <CustomTouchableOpacity style={styles.Container} activeOpacity={0.95} onPress={onBannerPress}>
         { homeScreenBanner?.imageUri &&
             <CustomImage
               source={{ uri: homeScreenBanner.imageUri }}
@@ -64,10 +60,10 @@ export const BannerModal: FunctionComponent = observer(() => {
               onLoadStart={onLoad}
             />
         }
-      </TouchableOpacity>
-      <TouchableOpacity onPress={closeBannerModal} style={styles.CrossIconStyle}>
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity onPress={closeBannerModal} style={styles.CrossIconStyle}>
         <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </SwipeModal>
   )
 })

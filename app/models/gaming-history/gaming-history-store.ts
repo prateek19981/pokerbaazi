@@ -29,43 +29,43 @@ export const GamingHistoryModel = types
     handHistoryDetail: {
       flop: {
         tableCards: [],
-        usersAction: [],
+        usersAction: []
       },
       preFlop: {
         tableCards: [],
-        usersAction: [],
+        usersAction: []
       },
       river: {
         tableCards: [],
-        usersAction: [],
+        usersAction: []
       },
       turn: {
         tableCards: [],
-        usersAction: [],
-      },
+        usersAction: []
+      }
     },
     totalRecords: {
       cash: 0,
       tournament: 0,
-      session: 0,
+      session: 0
     },
     offsets: {
       cash: 0,
       tournament: 0,
-      session: 0,
+      session: 0
     },
     isTableHistoryLoading: {
       cash: false,
-      tournament: false,
+      tournament: false
     },
     isTableHistoryAppending: {
       cash: false,
-      tournament: false,
+      tournament: false
     },
     isHandHistoryLoading: false,
     isHandSessionHistoryAppending: false,
     isHandHistoryDetailLoading: false,
-    selectedFilter: {},
+    selectedFilter: {}
   }))
   .actions((self) => ({
     setGameType: (gameType: string) => {
@@ -105,8 +105,7 @@ export const GamingHistoryModel = types
           const toDate = moment().subtract(0, 'days').format(dateFormat)
           return { fromDate, toDate }
         }
-        default:
-          return { fromDate: '', toDate: '' }
+        default: return { fromDate: '', toDate: '' }
       }
     },
 
@@ -121,6 +120,7 @@ export const GamingHistoryModel = types
           { key: 'from_date', value: fromDate },
           { key: 'to_date', value: toDate },
           { key: 'offset', value: self.offsets[game] },
+          { key: 'limit', value: 20 }
         ]
         const data = yield Api.getTableHistory(payload)
         const { msg } = data
@@ -128,7 +128,7 @@ export const GamingHistoryModel = types
         if (gameType === 'cash') {
           self.cashGameTableHistoryList = isOffsetIncreased ? self.cashGameTableHistoryList.concat(cashGameTableList) : cashGameTableList
           self.totalRecords.cash = totalRecords
-        } else if (gameType === 'tournament') {
+        } else if (gameType === "tournament") {
           self.tournamentGameTableHistoryList = isOffsetIncreased ? self.tournamentGameTableHistoryList.concat(tournamentGameTableList) : tournamentGameTableList
           self.totalRecords.tournament = totalRecords
         }
@@ -150,11 +150,10 @@ export const GamingHistoryModel = types
         const payload = [
           { key: 'game_type', value: self.gameType },
           { key: 'internal_ref_no', value: self.selectedInternalRef },
-          { key: 'offset', value: self.offsets.session },
+          { key: 'offset', value: self.offsets.session }
         ]
         const data = yield Api.getHandHistory(payload)
         const { msg } = data
-
         if (isOffsetIncreased) {
           const hands = self.handsHistory.hands.concat(msg.hands)
           self.handsHistory = { ...msg, hands }
@@ -185,26 +184,22 @@ export const GamingHistoryModel = types
         self.isHandHistoryDetailLoading = false
       } catch (error) {
         self.isHandHistoryDetailLoading = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getHandHistoryDetailFailed',
-          sentryLogText: 'getHandHistoryDetail',
-        })
+        self.rootStore.showApiError({ error, defaultError: 'getHandHistoryDetailFailed', sentryLogText: 'getHandHistoryDetail' })
       }
     }),
 
-    setFilter: flow(function* (screenId, selectedFilter: string, gameType?: string) {
+    setFilter: flow(function*(screenId, selectedFilter: string, gameType?: string) {
       if (gameType && !self.gameType) self.setGameType(gameType)
       if (self.selectedFilter[self.gameType] !== selectedFilter) {
         const { fromDate, toDate } = self.getFromToDate(selectedFilter)
         self.selectedFilter = {
           ...self.selectedFilter,
-          [self.gameType]: { value: selectedFilter, fromDate, toDate },
+          [self.gameType]: { value: selectedFilter, fromDate, toDate }
         }
         self.offsets[self.gameType] = 0
         yield self.getTableHistory(screenId, self.gameType)
       }
-    }),
+    })
 
   }))
 export type GamingHistoryStoreType = typeof GamingHistoryModel.Type;

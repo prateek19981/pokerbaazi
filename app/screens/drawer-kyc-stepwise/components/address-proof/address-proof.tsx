@@ -1,21 +1,11 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
+import { BetterInput, Button, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import {
-  BetterInput,
-  Button,
-  CardView,
-  CustomPicker,
-  LoadProgress,
-  PickerText,
-  RNDateTimePickerModal,
-  CustomImage
-} from '@components'
-import { Device, validate, images } from '@utils'
+import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
 
 import {
@@ -35,7 +25,8 @@ import { ImagePicker } from '../image-picker/image-picker'
 
 import DateRangeIcon from '../../../cashier-coin-summary/assets/date-range-icon.svg'
 
-import { styles } from './address-proof.styles'
+import { makeStyles } from './address-proof.styles'
+import { useTheme } from '@theme'
 
 interface AddressProofProps {
   isSelectedKycType?: boolean
@@ -47,6 +38,9 @@ const DEFAULT_STATE_OPTION = { label: 'Select state', value: '' }
 const screenId = 'KycAddressProof'
 
 export const AddressProof: React.FunctionComponent<AddressProofProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { isSelectedKycType = false, releaseDocument = '' } = props || {}
   const navigation = useNavigation()
   const store = useStores()
@@ -74,6 +68,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const isAadhaarSelected = formState.inputValues.documentType === 'aadhaar'
   const isDlSelected = formState.inputValues.documentType === 'dl'
   const isManualKycMethod = activeMethod !== 'invoid-stepwise'
+  const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
 
   useEffect(() => {
     if (releaseDocument) {
@@ -106,7 +101,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }, [formState.inputValues.documentType, show])
 
   const onDobChange = (date) => {
-    date = moment(date).format('DD-MM-YYYY')
+    date = formatDate(date, DATE_FORMAT.DD_MM_YYYY_DASH)
     dispatch({ value: date, input: 'dob', errorMsg: '' })
     setDatePickerVisibility(false)
   }
@@ -196,6 +191,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const onSuccess = async () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof'])
     const kyc = await store.UserStore.getKycRemainingSteps()
     const status = kyc?.docDetails?.address?.documentStatus
@@ -217,6 +217,11 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onSubmit = async () => {
     Keyboard.dismiss()
+    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
 
     if (!isAadhaarSelected || isManualKycMethod) {
       if (!hasValidValues()) return null
@@ -300,8 +305,6 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const pickerText = addressDocuments.filter((item) => item?.value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
   const selectedState = (states.filter((state) => state?.value === formState.inputValues.stateName)[0])?.label || DEFAULT_STATE_OPTION.label
-
-  const { buttonText, errorText } = AddressButtonAndErrorText(documentStatus)
 
   const getImageSupportedNote = () => {
     const validFormats = [...uploadDocConstraints.validFormats]
@@ -415,7 +418,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                 <Animated.View style={[styles.OverFlowHidden, {
                   height: Animated.multiply(isDobRequired, 80)
                 }]}>
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
+                  <CustomTouchableOpacity style={styles.DobContainer} onPress={() => { setDatePickerVisibility(true) }}>
                     <DateRangeIcon height={18} width={18} />
                     <View style={styles.DobTextContainer}>
                       {formState.inputValues.dob ? (
@@ -424,7 +427,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                         <Text style={styles.Placeholder}>DOB</Text>
                       )}
                     </View>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                   {formState.inputValidities.dob ? (
                     <Text style={styles.ErrorText}>{formState.inputValidities.dob}</Text>
                   ) : (

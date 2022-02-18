@@ -1,19 +1,18 @@
 import React, { useCallback, useRef, useState, useEffect } from 'react'
-import { Animated, FlatList, Text, View, TouchableOpacity } from 'react-native'
+import { Animated, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { convertNumberToCommasKLC, Device, images, deeplinkNavigate } from '@utils'
-import { CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { AnimatedButton } from './components/animated-button/animated-button'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 
 import { styles } from './leaderboard.style'
 
-const badegesIndexImages = {
+const badgesIndexImages = {
   0: images['image_leaderboard_badge_one'],
   1: images['image_leaderboard_badge_two'],
   2: images['image_leaderboard_badge_three']
@@ -48,7 +47,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
         <CardView>
           <View style={[styles.SecondCardContainer, badgesIndex.includes(index) && { paddingVertical: 13.5 }]}>
             {badgesIndex.includes(index)
-              ? <CustomImage style={styles.LeaderboardBadgeIcon} source={badegesIndexImages[index]} />
+              ? <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
               : <Text style={styles.Rank}>#{item.rank}</Text>
             }
             <View style={styles.CashGameView}>
@@ -123,16 +122,13 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
       ) : (
         <>
           {leaderboard?.mainBanner?.uri && (
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, true)}
-            >
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, true)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
                 source={{ uri: leaderboard.mainBanner?.uri }}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )}
           {leaderboard.banners && <TinyCarousel tournamentBanners={leaderboard.banners} />}
           <View style={styles.FilterButtonsView}>

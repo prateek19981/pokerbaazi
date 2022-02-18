@@ -7,12 +7,7 @@ import { AppearanceProvider } from 'react-native-appearance'
 import { initFonts, initIcons, initTheme } from '@theme'
 import { FileLogger } from "react-native-file-logger"
 
-import {
-  AudioPlayerComponent,
-  CustomSafeAreaAssets, CustomThemeProvider,
-  ScreenshotShareModal,
-  Toaster,
-} from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -29,7 +24,7 @@ import {
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
+import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } from '@services'
 
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
@@ -70,6 +65,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
+
+  const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
+    if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
+      // console.log('onShieldDeviceResults data', data)
+      // if (await Shield.restrictAppAccess(data)) {
+      //   appBlockModalRef.current && appBlockModalRef.current.blockAppAccess()
+      // }
+    } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
+      // console.log('error', data)
+    } else {
+      // console.log('Shield incorrect eventName received', eventName, data)
+    }
+  }).current
 
   const onScreenshot = useRef(() => {
     screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
@@ -214,18 +222,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         starterRef.current.disconnect()
       } else {
         starterRef.current.updateInitStatus('Checking for updates')
-        // TODO - revert this back before merging into dev
         // Check for app updates
-        // const appUpdate = await starterRef.current.checkForUpdate() || {}
-        // if (!appUpdate.enabled) {
-        //   if (appUpdate.networkError) {
-        //     starterRef.current.disconnect()
-        //   } else {
-        // Initial checks complete
-        Shield.initShield()
-        await startApp()
-        //   }
-        // }
+        const appUpdate = await starterRef.current.checkForUpdate() || {}
+        if (!appUpdate.enabled) {
+          if (appUpdate.networkError) {
+            starterRef.current.disconnect()
+          } else {
+            // Initial checks complete
+            Shield.initShieldModule()
+            Shield.addDeviceResultsListener(onShieldDeviceResults)
+            await startApp()
+          }
+        }
       }
     }
   }).current

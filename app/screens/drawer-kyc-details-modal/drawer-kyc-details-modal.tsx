@@ -1,17 +1,34 @@
 import * as React from 'react'
 import { memo, useEffect, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, Header } from '@components'
+import { LoadProgress, Header, CustomTouchableOpacity } from '@components'
 import { styles } from './drawer-kyc-details-modal.styles'
 
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { Device } from '@utils'
 
 const screenId = 'KYCDetailsModal'
+
+interface FieldProps {
+  label: string,
+  value: string,
+}
+
+const Field = memo((props: FieldProps) => {
+  const {
+    label = '',
+    value = ''
+  } = props
+  return (
+    <View style={styles.PersonalInfoContainers}>
+      <Text style={styles.Label}>{label}</Text>
+      <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
+    </View>
+  )
+})
 
 export interface DrawerKycDetailsModalProps {
 }
@@ -20,10 +37,7 @@ export interface DrawerKycDetailsModalProps {
  * Describe your component here
  */
 export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModalProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  const rootStore = useStores()
+  const store = useStores()
   // Pull in navigation via hook
   const navigation = useNavigation()
 
@@ -35,7 +49,7 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
     account,
     addressProof,
     getProfileDetails,
-  } = rootStore.UserStore
+  } = store.UserStore
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -51,9 +65,9 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
   }, [])
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getCenterComponent = (title) => (
@@ -67,11 +81,7 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
       <Header
         centerComponent={getCenterComponent('Your KYC Details')}
         leftComponent={getLeftComponent()}
-        containerStyle={{
-          backgroundColor: colors.palette.blue04,
-          paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-          height: Device.isAndroid ? (50 + Device.insetTop) : 60,
-        }}
+        containerStyle={styles.HeaderContainer}
       />
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView contentContainerStyle={styles.Fields}>
@@ -94,24 +104,6 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
           { account.bankName ? <Field label={'Bank Name'}
             value={account.bankName} /> : null}
         </ScrollView>}
-    </View>
-  )
-})
-
-interface FieldProps {
-  label: string,
-  value: string,
-}
-
-const Field = memo((props: FieldProps) => {
-  const {
-    label = '',
-    value = ''
-  } = props
-  return (
-    <View style={styles.PersonalInfoContainers}>
-      <Text style={styles.Label}>{label}</Text>
-      <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
     </View>
   )
 })

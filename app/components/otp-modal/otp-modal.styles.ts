@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts, palette } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SwipeContentStyle: {
     paddingTop: 40,
   },
@@ -10,7 +10,9 @@ export const styles = StyleSheet.create({
     flex: 0.9
   } as ViewStyle,
 
-  Container: {} as ViewStyle,
+  Container: {
+
+  } as ViewStyle,
 
   ContainerLock: {
     alignItems: 'center',
@@ -32,7 +34,7 @@ export const styles = StyleSheet.create({
   AlertInfoContainer: {
     paddingTop: 50,
     marginTop: 33,
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
     marginHorizontal: 16,
     borderRadius: 16
   } as ViewStyle,
@@ -46,13 +48,13 @@ export const styles = StyleSheet.create({
   OTPText: {
     fontFamily: fonts.medium,
     fontSize: 18,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     alignSelf: 'center',
   },
   EmailMobileText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     alignSelf: 'center',
     marginTop: 3,
     textAlign: 'center',
@@ -92,7 +94,7 @@ export const styles = StyleSheet.create({
   ResendOtpText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.blueD4 : colors.palette.blue04,
   } as TextStyle,
 
   ContainerSubmitButton: {
@@ -115,116 +117,4 @@ export const styles = StyleSheet.create({
     fontSize: 16
   } as TextStyle,
 
-  // OTP Component Styling
-  NumberView: {
-    flexDirection: 'column',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginTop: 20
-  } as ViewStyle,
-
-  HiddenTextInputContainer: {
-    position: 'absolute',
-    left: 0,
-    bottom: 0,
-    right: 0,
-    top: 0,
-    width: '100%',
-    height: 32,
-    color: colors.palette.green00,
-    lineHeight: 1,
-    fontSize: 1,
-    zIndex: 100,
-  } as ViewStyle,
-
-  TextInput: {
-    flex: 1,
-    marginHorizontal: 24,
-    fontSize: 1,
-    lineHeight: 0,
-    backgroundColor: colors.palette.transparent,
-    color: colors.palette.transparent,
-  } as TextStyle,
-
-  ContextClickableView: {
-    top: 10,
-    left: 10,
-    right: 0,
-    bottom: 0,
-    position: 'absolute',
-    alignItems: 'center',
-    width: 55,
-    height: 32,
-  } as ViewStyle,
-
-  ContextText: {
-    width: 0,
-    height: 0,
-    backgroundColor: colors.palette.transparent,
-    borderStyle: 'solid',
-    borderLeftWidth: 8,
-    borderRightWidth: 8,
-    borderBottomWidth: 8,
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.grey36,
-    transform: [{ rotate: '180deg' }],
-    margin: 0,
-    marginLeft: 8,
-  } as TextStyle,
-
-  PasteText: {
-    backgroundColor: colors.palette.grey36,
-    borderRadius: 2,
-    padding: 5,
-  } as TextStyle,
-
-  EnterTextView: {
-    alignItems: 'center',
-    marginTop: 13,
-    marginBottom: 21,
-  } as ViewStyle,
-
-  ContainerView: {
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  TextOutput: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'space-evenly',
-  } as TextStyle,
-
-  OutputView: {
-    height: 32,
-    width: 36,
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.greyBF,
-    borderBottomWidth: 1,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  BoxView: {
-    height: 32,
-    width: 36,
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.greyBF,
-    borderWidth: 1,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  OutputText: {
-    color: colors.palette.black,
-    fontSize: 20,
-    textAlign: 'center',
-  } as TextStyle,
-
-  ErrorText: {
-    color: colors.palette.redAE,
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    alignSelf: 'center',
-    textAlign: 'center',
-    marginTop: 8,
-  } as TextStyle,
 })

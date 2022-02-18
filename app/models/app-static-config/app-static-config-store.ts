@@ -15,6 +15,9 @@ import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
+import { moreConfig } from './static-more-config'
+import { leaderboardConfig } from './static-leaderboard-config'
+import { ftdHomeTileView } from './ftd-home-tile'
 import { zoomDisabled } from './static-disable-zoom'
 
 export const AppStaticConfigData = {
@@ -31,6 +34,9 @@ export const AppStaticConfigData = {
   kycConfig,
   homeConfigDefault,
   loaderConfig,
+  moreConfig,
+  leaderboardConfig,
+  ftdHomeTileView,
   zoomDisabled
 }
 
@@ -65,6 +71,9 @@ export const AppStaticConfigModel = types
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
+    moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
+    leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileView),
     zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
   })
   .actions((self) => ({
@@ -86,19 +95,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const {
-            chatConfig,
-            cashierConfig,
-            mainBannersConfig,
-            registerScreenConfig,
-            rewardsConfig,
-            socialLinkConfig,
-            specialThemeAnthemConfig,
-            satelliteDescriptionConfig,
-            kycConfig,
-            homeConfig,
-            zoomDisabled,
-          } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig, ftdHomeTileConfig, zoomDisabled } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -111,10 +108,23 @@ export const AppStaticConfigModel = types
           if (satelliteDescriptionConfig) {
             self.satelliteDescriptionDialog = satelliteDescriptionConfig
           }
+          if (leaderboardConfig) {
+            self.leaderboardConfig = leaderboardConfig
+          }
+
+          if (ftdHomeTileConfig) {
+            self.ftdHomeTileConfig = ftdHomeTileConfig
+          }
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
             const sections = [...homeConfig.sections]
+            if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key })
+            }
+            if (AppStaticConfigData.ftdHomeTileView.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.ftdHomeTileView.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileView.key })
+            }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }
@@ -137,5 +147,10 @@ export const AppStaticConfigModel = types
           ? (errorJson?.[message] || errorJson?.['fallbackMessage'] || '')
           : (errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || '')
       ).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
+    },
+
+    getMoreOptions: function() {
+      self.moreConfig = moreConfig
+      return self.moreConfig
     },
   }))

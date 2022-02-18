@@ -1,12 +1,16 @@
 import React from 'react'
-import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { Picker } from '@react-native-picker/picker'
+
 import { Device } from '@utils'
-import { styles } from './custom-picker.styles'
-import { CustomPickerProps } from './custom-picker.props'
-import { ReactNativeModal } from '../rn-modal/rn-modal'
 import { colors } from '@theme'
+
+import { ReactNativeModal } from '../rn-modal/rn-modal'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { CustomPickerProps } from './custom-picker.props'
+import { styles } from './custom-picker.styles'
 
 // Custom Picker for android
 // Needed due to https://github.com/facebook/react-native/issues/31245 - this issue in RN 0.64 causing crash
@@ -28,14 +32,14 @@ const AndroidPicker = (props: CustomPickerProps) => {
   const renderPickerItem = ({ item, index }) => {
     const isSelected = selectedValue === item.value
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         style={isSelected ? styles.SelectedItemContainerAndroid : styles.ItemContainerAndroid}
         onPress={() => onValueChange(item.value, index)}
       >
         <Text style={[isSelected ? styles.SelectedItemLabelAndroid : styles.ItemLabelAndroid, pickerItemsStyle]}>
           {item.label}
         </Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
   const keyExtractor = (item, index) => `PickerItem-${index}`

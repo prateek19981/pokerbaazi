@@ -1,14 +1,13 @@
 import React, { useReducer, useState } from 'react'
-import { Keyboard, Text, View, KeyboardAvoidingView, TouchableOpacity } from 'react-native'
+import { Keyboard, Text, View, KeyboardAvoidingView } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './store-reward-address-detail-screen.styles'
 import { colors, Icon } from '@theme'
-import { BetterInput, Button, CardView, CheckBox, CustomPicker, PickerText, ScreenHeader } from '@components'
+import { BetterInput, Button, CardView, CheckBox, CustomPicker, CustomTouchableOpacity, PickerText, ScreenHeader } from '@components'
 import { ScrollView, validate, Device } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 interface StoreRewardAddressDetailScreenProps {
   route?: {
@@ -180,7 +179,7 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
       addressLabel: '',
       addressId: ''
     }
-  } = props.route?.params
+  } = props.route?.params || {}
 
   const stateOptionList = rewardStoreStates
   const [show, setShow] = useState(false)
@@ -276,11 +275,6 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
         dispatch({ type: FORM_INPUT_UPDATE, value: text, input: inputIdentifier, errorMsg: '' })
       }
     }
-  }
-
-  const isFormValid = () => {
-    return formState.inputValues.fullName && formState.inputValues.mobileNo && formState.inputValues.address1 &&
-      formState.inputValues.city && formState.inputValues.pinCode && formState.inputValues.state && formState.inputValues.addressType
   }
 
   return (
@@ -388,15 +382,14 @@ export const StoreRewardAddressDetailScreen: React.FunctionComponent<StoreReward
           <View style={styles.SavedAddressDetailHeader}><Text style={styles.AddressDetailHeaderText}>SAVE ADDRESS AS</Text></View>
           <CardView style={styles.TagsContainer}>
             <View style={styles.AddressTagView}>{addressTags.map((el) => (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 key={el.name}
                 style={[styles.AddressTagContainer, { backgroundColor: formState.inputValues.addressType === el.name ? colors.palette.greenF0 : colors.palette.gray9E, borderColor: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green6A : colors.palette.grey9E }]}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 disabled={addressLoading}
                 onPress={() => textChangeHandler('addressType', el.name)}
               >
                 <Text style={[styles.AddressTag, { color: formState.inputValues.addressType.toLowerCase() === el.name ? colors.palette.green11 : colors.palette.grey9E }]}>{el.title}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             ))}</View>
             {formState.inputValidations.addressType ? (
               <Text style={styles.AddressTypeErrorText}>{formState.inputValidations.addressType}</Text>

@@ -1,11 +1,12 @@
-import React, { useEffect, useState } from 'react'
-import {
-  Store,
-} from '../../screens/lobby-rewards/components'
-import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
-import { LogBox, FlatList, Text, TouchableOpacity } from 'react-native'
+import React, { useEffect } from 'react'
+import { LogBox, FlatList, Text } from 'react-native'
+
+import { CardView, CustomTouchableOpacity } from '@components'
 import { TabNames } from '@constants'
-import { CardView } from '@components'
+
+import { Store } from '../../screens/lobby-rewards/components'
+
+import { styles } from '../lobby-rewards-navigator/lobby-rewards-navigator.styles'
 
 interface LobbyRewardsTopNavigatorProps {
   setActiveTab: (tab) => void,
@@ -34,14 +35,14 @@ export const LobbyRewardsTopNavigator: React.FunctionComponent<LobbyRewardsTopNa
 
   const renderTab = ({ item }) => {
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         onPress={() => setActiveTab(item)}
         style={[styles.TabBarContentContainerStyle, activeTab === item ? styles.ActiveTabContainerStyle : {}]}
       >
         <Text style={[styles.LabelStyle, activeTab === item ? styles.ActiveLabelStyle : {}]}>
           {tabs[item].name}
         </Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

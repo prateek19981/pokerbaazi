@@ -9,9 +9,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
     height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+    borderBottomWidth: 0,
   } as ViewStyle,
 
   ItemLeftHeaderContainer: {
@@ -31,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   JoinButton: {
     height: 50,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5
@@ -54,12 +55,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InviteCodeText: {
     fontSize: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.grey6C
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey6C
   } as TextStyle,
 
   CopyText: {
     fontSize: 14,
-    color: colors.palette.grey6C
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey6C
   } as TextStyle,
 
   InviteCodeView: {
@@ -70,12 +71,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderStyle: 'dashed',
     borderRadius: 5,
     padding: 15,
-    borderColor: colors.palette.grey70,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     marginVertical: 22
   } as ViewStyle,
 
   InviteCodeWrapper: {
-    backgroundColor: colors.palette.white,
+    marginHorizontal: 16,
+    borderRadius: 16,
     paddingHorizontal: 30,
     paddingVertical: 18
   } as ViewStyle,
@@ -110,7 +112,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey6C
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey6C
   } as TextStyle
 
 })

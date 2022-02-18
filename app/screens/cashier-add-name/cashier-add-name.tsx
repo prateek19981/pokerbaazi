@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { Device } from '@utils'
+import { BetterInput, CardView, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cashier-add-name.styles'
@@ -24,6 +24,10 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
 
   const onSubmit = async () => {
+    trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
+      clicked_item_text: 'PROCEED'
+    },
+    )
     Keyboard.dismiss()
     const fullName = name.trim().split(" ")
     const firstName = fullName.splice(0, 1)[0]
@@ -67,9 +71,9 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
             autoFocus={true}
             onChangeText={handleNameTextChange}
           />
-          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <Text style={styles.ButtonText}>PROCEED</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
       </ScrollView>
     </CustomSafeAreaView>

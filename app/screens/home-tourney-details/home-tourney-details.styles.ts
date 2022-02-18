@@ -1,10 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   // ------------ Header
 
   HeaderRight: {
@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   TourneyDetailText: {
-    color: colors.palette.grey4F,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey4F,
     lineHeight: 14,
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -67,8 +67,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DropDownContainer: {
-    backgroundColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
   Footer: {
     height: Device.insetBottom ? 76 : 56,
     paddingTop: 10,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: colors.palette.shadowColor,
 
     // shadowOffset: {
@@ -129,7 +129,7 @@ export const styles = StyleSheet.create({
 
   SatellitesText: {
     fontSize: 12,
-    color: colors.palette.grey9D,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -175,7 +175,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF5,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ModalStyle: {

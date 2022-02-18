@@ -129,7 +129,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     minWidth: Device.screenWidth * 0.42,
     height: 35,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     borderRadius: 5,
     paddingHorizontal: 5
   },
@@ -145,7 +145,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ButtonText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   },
 
   EmptyView: {

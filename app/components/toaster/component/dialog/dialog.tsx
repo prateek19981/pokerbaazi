@@ -1,15 +1,19 @@
-import * as React from 'react'
-import { View, Text, TouchableOpacity, FlatList } from 'react-native'
-import { SwipeModal } from '../../../swipe-modal/swipe-modal'
-import { styles } from './dialog.style'
+import React, { useEffect, useState } from 'react'
+import { View, Text, FlatList } from 'react-native'
+
+import { fonts, useTheme } from '@theme'
+import { useStores } from '@models'
+import { AppHaptics } from '@utils'
+
+import { CustomTouchableOpacity } from '../../../custom-touchable-opacity'
+import { SwipeModal } from '../../../swipe-modal'
+
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
+
+import { makeStyles } from './dialog.style'
 import SorryIcon from '../../assets/sorry-icon.svg'
-import { useEffect, useState } from 'react'
-import { fonts } from '@theme'
-import { useStores } from '@models'
-import { AppHaptics } from '@utils'
 
 interface DialogMessageItem {
   label: string,
@@ -24,7 +28,7 @@ interface DialogProps {
   status: string
   note?: string
   buttons?: any
-  remove: Function,
+  remove: FunctionType,
   style?: any
 }
 
@@ -41,6 +45,10 @@ const getInfoIcon = (status) => {
 }
 
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { header, message, status, note, remove, style } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
@@ -125,9 +133,9 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
               {buttons.map(({ actionText, action, style }, index) => {
                 const { button, text } = style || {}
                 return (
-                  <TouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
+                  <CustomTouchableOpacity key={actionText} onPress={ () => onConfirm(action)} style={[styles.ButtonContainer, index !== 0 && styles.ButtonsBetweenMargin, button]}>
                     <Text style={[styles.ButtonText, text]}>{actionText || 'OKAY'}</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )
               })}
             </View>

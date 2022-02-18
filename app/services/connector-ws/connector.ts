@@ -88,7 +88,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 
-export const RESPONSE_TIMEOUT = 5000
+export const RESPONSE_TIMEOUT = 15000
 
 export const DEBOUNCE_TIME = 100
 

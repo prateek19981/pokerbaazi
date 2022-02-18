@@ -474,6 +474,11 @@ const pokerTableSettingsActions = self => ({
     yield self.setTableSettings(settingOptions)
   }),
 
+  saveTableSwitchSettings: flow(function*(settingOptions: any) {
+    self.pokerTableSettings.currentSettings.settingOptions = settingOptions
+    yield self.setTableSettings(settingOptions)
+  }),
+
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
     self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
   },

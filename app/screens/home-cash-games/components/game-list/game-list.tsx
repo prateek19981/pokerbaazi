@@ -7,6 +7,7 @@ import { translate } from '@translate'
 
 import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 const ITEM_HEIGHT = 108
 const numberOfPlaceholders = 8
@@ -23,16 +24,17 @@ export interface GameListProps {
   onRefresh
   onItemPress
   showEmptyFooter: boolean
-  flatListStyle?
+  flatListStyle?,
+  gameListType?: GAME_LIST_TYPE,
   keyExtractor?
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle, keyExtractor } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle, keyExtractor, gameListType } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} />
+      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType}/>
     },
     [onItemPress],
   )

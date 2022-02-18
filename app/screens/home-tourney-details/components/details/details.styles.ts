@@ -1,12 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   TimeContentContainer: {
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TimeTitle: {
-    color: colors.palette.grey4F,
+    color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey4F,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,
@@ -99,31 +99,29 @@ export const styles = StyleSheet.create({
 
   TextMinion: {
     fontSize: 10,
-    color: colors.palette.grey9D,
+    color: isDark ? colors.cardViewSecondaryLabelColor : colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextParagraph: {
     fontSize: 13,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   Container: {
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
     padding: 20,
   } as ViewStyle,
 
-  IconStyleContainer: {
-    marginRight: 5,
-  } as ViewStyle,
-
   IconStyle: {
     width: 16,
     height: 16,
+    marginRight: 5,
   } as ImageStyle,
 
   PrizeTicketIcon: {
@@ -134,7 +132,7 @@ export const styles = StyleSheet.create({
 
   FirstCardContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
@@ -142,7 +140,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SecondCardContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginBottom: 20,
     padding: 20,
@@ -151,14 +149,14 @@ export const styles = StyleSheet.create({
   TextHeadline: {
     fontSize: 16,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextTicketHeadline: {
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black27,
+    color: colors.palette.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -200,7 +198,7 @@ export const styles = StyleSheet.create({
 
   LinkText: {
     fontSize: 12,
-    color: colors.palette.grey50,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey50,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -220,23 +218,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   } as ViewStyle,
 
-  InfoIconContainer: {
-    marginLeft: 4,
-  } as ViewStyle,
-
   InfoIcon: {
     width: 12,
     height: 12,
+    marginLeft: 4,
   },
 
   ToolTipContainer: {
-    display: 'none',
-    position: 'relative',
-    top: 28,
-    left: -5,
+    position: 'absolute',
+    top: 70,
+    left: 45,
+  },
+
+  ToolTipContentContainer: {
     width: 130,
     borderRadius: 5,
-    justifyContent: 'flex-end',
     backgroundColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
@@ -267,24 +263,24 @@ export const styles = StyleSheet.create({
   },
 
   ToolTipArrow: {
-    display: 'none',
-    position: 'relative',
-    top: 21,
+    position: 'absolute',
+    top: -6,
     left: 9,
-    borderLeftWidth: 7,
-    borderRightWidth: 7,
-    borderBottomWidth: 7,
+    height: 12,
+    width: 12,
+    backgroundColor: colors.palette.white,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
-      height: -2,
+      height: 2,
     },
-    shadowOpacity: 0.10,
-    shadowRadius: 1.84,
-    // elevation: 4.5,
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4,
+    transform: [{ rotate: '45deg' }],
   },
 
   DealBadgeContainer: {

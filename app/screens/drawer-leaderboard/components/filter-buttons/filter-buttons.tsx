@@ -1,7 +1,8 @@
 import React, { memo, useRef } from 'react'
 import { Animated, ScrollView } from 'react-native'
-import { styles } from './filter-buttons.styles'
+import { makeStyles } from './filter-buttons.styles'
 import { AnimatedButton } from '../../../home-tourney/components/filter-buttons/animated-button'
+import { useTheme } from '@theme'
 
 const ANIMATION_DURATION = 150
 
@@ -16,6 +17,9 @@ const filters = [
   { title: 'plo', name: 'PLO' },
 ]
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { filter, setFilter } = props
   const buttons = useRef(filters.map(el => new Animated.Value(el.title === 'all' ? 1 : 0))).current
   const onPressButtonFilter = index => {

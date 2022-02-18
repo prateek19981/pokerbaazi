@@ -54,9 +54,9 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
     } else if (item.type === SchoolItemType.QUIZ) {
       return (
         <PokerSchoolQuizCard
+          containerStyle={[styles.QuizTile, item.id === currentSelectedCard && styles.CourseQuizTile]}
           title={item.quizTitle}
           question={item.questionCount}
-          containerStyle={styles.QuizTile}
           quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(item.id)}
           key={item.id}
           onPress={() => navigationHandler(item.id, item.type)}
@@ -64,7 +64,7 @@ export const PokerSchoolBottomListModal: React.FunctionComponent<PokerSchoolBott
       )
     } else if (item.type === SchoolItemType.VIDEO) {
       return <PokerSchoolLessonCard
-        containerStyle={styles.LessonCard}
+        containerStyle={[styles.LessonCard, item.id === currentSelectedCard && styles.CourseLessonCard]}
         source={item.thumbnail}
         lessonTitle={item.title}
         lessonNumber={item.audience}

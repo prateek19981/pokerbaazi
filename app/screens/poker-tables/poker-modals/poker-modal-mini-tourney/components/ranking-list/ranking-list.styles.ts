@@ -58,6 +58,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
+    flex: 1,
+    backgroundColor: colors.palette.black2F
+  } as ViewStyle,
+
+  ListFooter: {
+    height: 100,
     backgroundColor: colors.palette.black2F
   } as ViewStyle,
 

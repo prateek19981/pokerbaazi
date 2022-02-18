@@ -8,12 +8,13 @@ import { CashierVerifyAccount } from '../cashier-verify-account/cashier-verify-a
 import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
 import { DrawerKycPb } from '../drawer-kyc-pb/drawer-kyc-pb'
 import { DrawerKycStepwise } from '../drawer-kyc-stepwise/drawer-kyc-stepwise'
-import { styles } from './drawer-kyc-wrapper.styles'
+import { makeStyles } from './drawer-kyc-wrapper.styles'
 import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 import { BrowserView } from '../browser-view/browser-view'
 import { config } from '@config'
 import { useNavigation } from '@react-navigation/native'
 import { SNACKBAR_STATUS } from '@constants'
+import { useTheme } from '@theme'
 
 const screenId = 'DrawerKycWrapper'
 interface DrawerKycWrapperProps {
@@ -23,6 +24,9 @@ interface DrawerKycWrapperProps {
 export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { releaseDocument, aadharDigilockerUrl, isEditable } = props?.route?.params || {}
   const { kycRemainingSteps: kyc, states, addressProof } = store.UserStore

@@ -1,14 +1,12 @@
-import React, { FunctionComponent as Component, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button } from '@components'
+import { BetterInput, CardView, LoadProgress, OtpModal, ScreenHeader, SwipeModal, Button, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
-import { validate } from '@utils'
+import { trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import MobileLogo from './assets/mobile-logo.svg'
 import Envelope from './assets/envelope-logo.svg'
@@ -35,7 +33,7 @@ interface ConfirmationModalProps {
   onEditEmail: () => any
   onSubmit: () => any
 }
-export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
+export const ConfirmationModal: FunctionComponent<ConfirmationModalProps> = (props) => {
   const { email, visible, onModalClose, onEditEmail, onSubmit } = props
 
   return (
@@ -56,9 +54,9 @@ export const ConfirmationModal: Component<ConfirmationModalProps> = (props) => {
           <View style={styles.InfoContainer}>
             <Text style={styles.Title}>Verify email!</Text>
             <Text style={styles.Desc}>Are you sure you want to update your email address to {email}</Text>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onEditEmail}>
+            <CustomTouchableOpacity onPress={onEditEmail}>
               <Text style={styles.EditEmail}>EDIT EMAIL</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.ContainerSubmitButton}>
             <Button
@@ -87,7 +85,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
   const { releaseDocument } = props?.route?.params || {}
 
   const { personalInformation, kycRemainingSteps } = store.UserStore
-  const { requestOtp, toggleOTPDialog, isOTPDialogOpen, otpError } = store.OtpStore
+  const { isOTPDialogOpen, otpError } = store.OtpStore
 
   const [email, setEmail] = useState(personalInformation.email || '')
   const [errorMsgForEmail, setErrorMsgForEmail] = useState('')
@@ -127,21 +125,24 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     if (personalInformation.email !== email) {
       updateStatus = await store.UserStore.updateEmail(screenId, email)
     }
-    if (updateStatus) await requestOtp(screenId, OTP_PAYLOAD)
+    if (updateStatus) await store.OtpStore.requestOtp(screenId, OTP_PAYLOAD)
     setIsLoading(false)
   }
 
   const onVerifyHandler = async () => {
     const error = validate(emailConstraints, { email })
-    if (!isEmpty(error)) {
-      if (error.email) {
-        setErrorMsgForEmail(error.email[0])
-      }
+    if (error?.email) {
+      setErrorMsgForEmail(error.email[0])
     } else if (!/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/.test(email)) {
       setErrorMsgForEmail('Invalid email id')
     } else {
       // API Call
       Keyboard.dismiss()
+      trackCustomEvent(TRACK_EVENTS.EMAIL_ADDRESS_VERIFIED, store.AuthStore,
+        {
+          clicked_item_text: 'VERIFY'
+        }
+      )
       setConfirmDialogVisible(true)
     }
   }
@@ -155,18 +156,18 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     setIsLoading(true)
     otp &&
       (await store.UserStore.postKycVerifyEmailOtp(screenId, otp, () => {
-        toggleOTPDialog(screenId, false)
+        store.OtpStore.toggleOTPDialog(screenId, false)
         setIsDialogOpen(false)
       }))
     setIsLoading(false)
   }
 
   const onResendHandler = () => {
-    requestOtp(screenId, OTP_PAYLOAD)
+    store.OtpStore.requestOtp(screenId, OTP_PAYLOAD)
   }
 
   const onCloseHandler = () => {
-    toggleOTPDialog(screenId, false)
+    store.OtpStore.toggleOTPDialog(screenId, false)
     setIsDialogOpen(false)
   }
 
@@ -210,6 +211,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                       placeholder={'Email'}
                       value={email}
                       returnKeyType={'done'}
+                      autoCapitalize={'none'}
                       keyboardType={'email-address'}
                       descriptiveText="No spam, we promise!"
                       isError={errorMsgForEmail}
@@ -221,13 +223,9 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
                       onBlur={() => setEmailFocus(false)}
                     />
                   </View>
-                  <TouchableOpacity
-                    activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                    style={styles.EmailInputOtpButton}
-                    onPress={onVerifyHandler}
-                  >
+                  <CustomTouchableOpacity style={styles.EmailInputOtpButton} onPress={onVerifyHandler}>
                     <Text style={styles.EmailInputOtpButtonText}>VERIFY</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 </View>
               </CardView>
             ) : (

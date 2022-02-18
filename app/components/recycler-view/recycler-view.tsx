@@ -26,6 +26,7 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
     emptyListMessage,
     ListEmptyComponent,
     ListFooterComponent,
+    containerStyle,
   } = props
 
   const dataProvider = useRef(new DataProvider(rowComparator || ((r1, r2) => r1 !== r2))).current
@@ -82,6 +83,7 @@ export const RecyclerView: FunctionComponent<RecyclerViewProps> = memo((props: R
             rowRenderer={rowRenderer}
             renderFooter={renderFooterComponent}
             // styleOverrides={{ borderWidth: 1 }}
+            style={containerStyle}
           />
           : isLoading
             ? <LoadProgress visible={true}/>

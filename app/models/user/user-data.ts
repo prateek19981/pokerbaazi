@@ -83,6 +83,8 @@ export const userInitialData = {
   },
   totalCoins: '',
   supportedDocuments: [],
+  dailyLbWinnings: 0,
+  lifetimeLbWinnings: 0,
   isLoadingProfileDetails: true,
   isLoadingKYCDetails: false,
   isUpdatingProfileDetails: false,
@@ -117,7 +119,12 @@ export const userInitialData = {
   },
   kycButton: KYC_BUTTON.START,
   states: [],
-  selectedStateName: ''
+  selectedStateName: '',
+  ftdBonus: {
+    ftdStatus: false,
+    ftdPromotionMsg: "",
+    ftdFeaturedCode: "",
+  }
 }
 
 export const UserStoreData = {
@@ -169,11 +176,18 @@ export const UserStoreData = {
     docUpdatedDate: '',
   },
   supportedDocuments: [],
+  dailyLbWinnings: 0,
+  lifetimeLbWinnings: 0,
   kycRemainingSteps: {
     kycRemainingStep: 0,
     status: '',
     message: ''
   },
+  ftdBonus: {
+    ftdStatus: false,
+    ftdPromotionMsg: "",
+    ftdFeaturedCode: "",
+  }
 }
 
 export const KycStep = {

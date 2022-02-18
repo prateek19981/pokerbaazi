@@ -1,12 +1,13 @@
-import * as React from 'react'
+import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
 import { CashLeaderboardTab } from '../../screens/drawer-leaderboard/cash-leaderboard-tab/cash-leaderboard-tab'
-import { TournamentLeaderboardTab } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab/tournament-leaderboard-tab'
+import {
+  TournamentLeaderboardTab,
+} from '../../screens/drawer-leaderboard/tournament-leaderboard-tab/tournament-leaderboard-tab'
 
-import { styles } from './drawer-leaderboard-navigator.styles'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -18,21 +19,13 @@ const tabs: any = [
 export interface LeaderboardsTopNavigatorProps {
 }
 
-export const LeaderboardsTopNavigator: React.FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
+export const LeaderboardsTopNavigator: FunctionComponent<LeaderboardsTopNavigatorProps> = () => {
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
 
   return (
     <Tab.Navigator
-      screenOptions={{
-        lazy: false,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey9E,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressColor: colors.palette.transparent,
-        tabBarBounces: true,
-        tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle
-      }}
+      screenOptions={topTabBarScreenOptions}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

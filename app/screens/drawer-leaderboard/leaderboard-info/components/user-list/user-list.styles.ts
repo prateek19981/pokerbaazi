@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FlatListContentContainer: {
     flexGrow: 1,
     marginBottom: 10,
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
 
   TextPrimaryBlack: {
     fontSize: 14,
-    color: colors.palette.black54,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -51,19 +51,19 @@ export const styles = StyleSheet.create({
 
   TextParagraph: {
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimary: {
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
   TextPrimaryLevel: {
     fontSize: 14,
-    color: colors.palette.black54,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -71,7 +71,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     height: 56,
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginBottom: 12,
     marginHorizontal: 20,
@@ -110,20 +110,21 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderTopWidth: 0.5,
-    borderColor: colors.palette.grey,
+    borderColor: isDark ? colors.palette.black27 : colors.palette.grey,
     paddingVertical: 14,
   } as ViewStyle,
 
   PrizeStructureText: {
     fontSize: 14,
     fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   // from leaderboard
   HeaderContentContainer: {
     borderBottomWidth: 10,
-    borderColor: colors.palette.greyF2,
-    backgroundColor: colors.palette.white,
+    borderColor: colors.screenBackgroundColorLow,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
     flexDirection: 'row',
     paddingVertical: 10,
     justifyContent: 'space-around',
@@ -160,6 +161,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  LicTextCaption: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+    marginRight: 2
+  } as TextStyle,
+
   Points: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
@@ -190,11 +199,19 @@ export const styles = StyleSheet.create({
     marginHorizontal: 5,
   } as ViewStyle,
 
+  LicTopWinnerView: {
+    flexDirection: 'row',
+    paddingBottom: 20,
+    marginHorizontal: 5,
+    justifyContent: 'space-around'
+  } as ViewStyle,
+
   WinnerName: {
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
     fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   TopWinnerPoints: {
@@ -206,6 +223,11 @@ export const styles = StyleSheet.create({
 
   BadgeView: {
     marginTop: 6,
+  } as ViewStyle,
+
+  LicBadgeView: {
+    marginTop: 6,
+    alignItems: 'center'
   } as ViewStyle,
 
   Badge: {
@@ -284,7 +306,7 @@ export const styles = StyleSheet.create({
   LICContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: isDark ? colors.palette.black1A : colors.palette.white,
     height: 55,
     paddingHorizontal: 16,
   },
@@ -309,12 +331,12 @@ export const styles = StyleSheet.create({
   LICText: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    color: colors.palette.greyD4D,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
   },
   LICSubText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.grey777,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey777,
   },
   LICWinnerSide: {
     top: 50,

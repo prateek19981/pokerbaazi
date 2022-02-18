@@ -1,5 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const MENU_ITEM_HEIGHT = 48
 
@@ -39,13 +41,9 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderContainer: {
-    height: 60,
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   ItemLeftHeaderContainer: {

@@ -1,10 +1,10 @@
 import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomImageRef, IconCard, SwipeModal } from '@components'
+import { CustomImage, CustomImageRef, CustomTouchableOpacity, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { images, trackCustomEvent } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -168,14 +168,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }
 
   const applyTheme = () => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameThemeApplied`),
+    trackCustomEvent(TRACK_EVENTS.GAME_THEME_APPLIED, store.AuthStore,
       {
         tableThemeName: themeItemsList[selectedThemeIndex.current].name,
         cardFrontThemeName: cardsItemsList[selectedCardIndex.current].name,
         cardBackThemeName: cardBackItemsList[selectedCardBackIndex.current].name
-      },
+      }
     )
     store.PokerTables.setThemeSettings(
       themeItemsList[selectedThemeIndex.current].key,
@@ -208,7 +206,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         {
           themeItemsList.map((item, index) => {
             return (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 key={'tab' + index}
                 ref={ref => { deskRefs[index] = ref }}
                 onPress={() => setSelectedTheme(index)}
@@ -217,7 +215,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
               >
                 <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
                 <Text style={styles.ThemesLabel}>{item.name}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )
           })
         }
@@ -231,7 +229,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         {
           cardsItemsList.map((item, index) => {
             return (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 ref={ref => { cardRefs[index] = ref }}
                 onPress={() => { setSelectedCards(index) }}
                 key={'tab' + item.name}
@@ -242,7 +240,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                   <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
                 </View>
                 <Text style={styles.ThemesLabel}>{item.name}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )
           })
         }
@@ -256,7 +254,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         {
           cardBackItemsList.map((item, index) => {
             return (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 ref={ref => { cardBackRefs[index] = ref }}
                 onPress={() => setSelectedCardsBack(index)}
                 key={'tab' + index}
@@ -267,7 +265,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
                   <IconCard deckType={item.key} style={styles.SmallCardImg}/>
                 </View>
                 <Text style={styles.ThemesLabel}>{item.name}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )
           })
         }
@@ -278,12 +276,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const Footer = () => (
     <View style={styles.Bottom}>
       <View ref={footerButtonRef} style={styles.FooterButton}>
-        <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
+        <CustomTouchableOpacity style={[styles.ButtonContainer, styles.ButtonOrange]} onPress={resetThemes}>
           <Text style={styles.ButtonText}>Reset</Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
           <Text style={styles.ButtonText}>Apply</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <View ref={footerTextRef} style={styles.FooterText}>
         <Text style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</Text>
@@ -336,7 +334,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       <>
         <View style={styles.TabContainer}>
           {tabItemsList.map((item, index) => (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={`theme-tab-${index}`}
               style={styles.Tabs}
               activeOpacity={1}
@@ -344,7 +342,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
             >
               <Text style={styles.TabItems}>{item.name}</Text>
               <View ref={ref => { bottomBarRefs[index] = ref }} style={styles.BlueBarView} />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           ))}
         </View>
         <View style={styles.TabComponentContainer}>

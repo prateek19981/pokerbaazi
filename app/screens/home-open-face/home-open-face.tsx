@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, Text, TouchableOpacity, TouchableWithoutFeedback, View } from 'react-native'
+import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, LoadProgress } from '@components'
+import { CardView, CustomTouchableOpacity, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import { LobbyOfcList } from './components'
 
@@ -66,32 +65,20 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   useEffect(() => {
     navigation.setOptions({
       headerCenter: () => (
-        <TouchableOpacity
-          style={styles.HeaderCenterCenterButton}
-          onPress={blurModalToggle}
-        >
+        <CustomTouchableOpacity style={styles.HeaderCenterCenterButton} onPress={blurModalToggle}>
           <Text style={styles.HeaderTitleText}>{customProps.title}</Text>
           <View style={styles.HeaderTextTriangle}/>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ),
 
       headerRight: () => (
         <View style={styles.ActionsContainer}>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.IconStyle}
-            hitSlop={styles.HitSlop}
-          >
+          <CustomTouchableOpacity style={styles.IconStyle} hitSlop={styles.HitSlop}>
             <Icon name={customProps.headerIcon2} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={infoActionMethod}
-            style={styles.IconStyle}
-            hitSlop={styles.HitSlop}
-          >
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.IconStyle} onPress={infoActionMethod} hitSlop={styles.HitSlop}>
             <Icon name={customProps.headerIcon3} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       ),
     })
@@ -104,14 +91,9 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   const _renderListItem = ({ item }) => {
     const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : styles.NavigationTextNormal
     return (
-      <TouchableWithoutFeedback
-        style={styles.FlatListItem}
-        onPress={() => console.warn('navigatingToScreens')}
-      >
-        <Text style={textStyle}>
-          {item.title}
-        </Text>
-      </TouchableWithoutFeedback>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.FlatListItem} onPress={() => console.warn('navigatingToScreens')}>
+        <Text style={textStyle}>{item.title}</Text>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -153,11 +135,6 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
 
   const blurModal = () => (
     <View>
-      {/* <CustomBlur */}
-      {/*  style={styles.BlurStyle} */}
-      {/*  tint="dark" */}
-      {/*  intensity={20} */}
-      {/* /> */}
       <View style={styles.FlatListView}>
         <FlatList
           data={DATA_ARR}
@@ -178,16 +155,9 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
           })}
         />
       </View>
-      <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        hitSlop={styles.HitSlop}
-        onPress={() => {
-          DATA_ARR = []
-          // setNavigationScreen(v => !v)
-        }}
-      >
+      <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={() => { DATA_ARR = [] }}>
         <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 
@@ -207,37 +177,33 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
               },
             ]}
           >
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon1} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText1}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            </View>
+            <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon2} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText2}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            </View>
+            <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon3} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText3}</Text>
-            </TouchableOpacity>
+            </View>
 
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon4} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText4}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.DropDownChildView}>
+            </View>
+            <View style={styles.DropDownChildView}>
               <Icon name={customProps.dropDownIcon5} style={styles.DropDownIcon} size={16}/>
               <Text style={styles.DropDownText}>{customProps.dropDownText5}</Text>
-            </TouchableOpacity>
+            </View>
           </CardView>
         </View>
       </View>
       {blurModal()}
       <View style={styles.FilterButtonsPanelWrapper}>
         <View style={styles.FilterButtonsPanelContainer}>
-          {/* FIXME: Use own filter buttons panel */}
-          {/* <MainTourneyFilterButtonsPanel */}
-          {/*  filters={tournamentFilter} */}
-          {/* /> */}
         </View>
         {renderContent()}
       </View>

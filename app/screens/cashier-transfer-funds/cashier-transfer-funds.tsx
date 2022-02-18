@@ -1,33 +1,13 @@
 import * as React from 'react'
 import { useState } from 'react'
-import { Keyboard, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, Text, View } from 'react-native'
 
 import { observer } from 'mobx-react-lite'
 
 import { styles } from './cashier-transfer-funds.styles'
-import SummaryIcon from './assets/summary-icon.svg'
 
 import { CashierTransferFundsProps } from './cashier-transfer-funds.props'
-import { BetterInput, CardView, ScreenHeader } from '../../components'
-
-const withdrawalCardView = () => {
-  return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => {}}>
-      <View style={styles.WithdrawalCard}>
-        <View style={styles.Row}>
-          <SummaryIcon style={styles.ButtonIconPosition} />
-          <View style={styles.ButtonTextContainer}>
-            <Text style={styles.OtherGreyStaticText}>Commission Summary</Text>
-            <Text style={styles.OtherGreySubText}>View your commission transactions</Text>
-          </View>
-        </View>
-        <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow}/>
-        </View>
-      </View>
-    </CardView>
-  )
-}
+import { BetterInput, CardView, CustomTouchableOpacity, ScreenHeader } from '../../components'
 
 export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsProps> = observer(props => {
   const {
@@ -64,12 +44,11 @@ export const CashierTransferFunds: React.FunctionComponent<CashierTransferFundsP
             }}
             autoFocus
           />
-          <TouchableOpacity onPress={() => {
+          <CustomTouchableOpacity onPress={() => {
           }} style={styles.WithdrawalButton}>
             <Text style={styles.WithdrawalButtonText}>TRANSFER</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
-        {/* {withdrawalCardView()} */}
       </View>
     </View>
   )

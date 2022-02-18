@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images, trackCustomEventFB } from '@utils'
+import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -19,8 +19,8 @@ import { DIALOG_STATE, SnackbarStatus } from '@constants'
 
 const screenId = 'Cashier.PaymentStatus'
 
-enum PAYEMTN_STATUS {
-  SUCESS = 'success',
+enum PAYMENT_STATUS {
+  SUCCESS = 'success',
   FAILED = 'failed'
 }
 
@@ -33,15 +33,15 @@ const paymentMethods = {
 
 const getLottieSource = (status) => {
   switch (status) {
-    case PAYEMTN_STATUS.SUCESS: return paymentSuccess
-    case PAYEMTN_STATUS.FAILED: return paymentFailed
+    case PAYMENT_STATUS.SUCCESS: return paymentSuccess
+    case PAYMENT_STATUS.FAILED: return paymentFailed
     default: return paymentPending
   }
 }
 
 export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
   const {
     amount,
     fetchPaymentStatus,
@@ -51,7 +51,7 @@ export const CashierPaymentStatus = observer(() => {
     paymentParameters,
     lastTransaction,
     updateAppliedDepositCode
-  } = rootStore.PaymentStore
+  } = store.PaymentStore
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
@@ -66,8 +66,8 @@ export const CashierPaymentStatus = observer(() => {
   }, [])
 
   useEffect(() => {
-    if (paymentStatus === PAYEMTN_STATUS.SUCESS) {
-      trackCustomEventFB(translate('trackingEventNames.addCashSuccess'), rootStore.AuthStore.userNickname, rootStore.AuthStore.userId)
+    if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
     }
   }, [paymentStatus])
 
@@ -82,9 +82,9 @@ export const CashierPaymentStatus = observer(() => {
 
   const onToPanVerfication = () => {
     if (digiLockerUrlError) {
-      rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
     } else if (releaseMessage) {
-      rootStore.ToasterStore.showDialog({
+      store.ToasterStore.showDialog({
         status: DIALOG_STATE.REQUESTED,
         header: translate('accountApi.ftdHeader'),
         message: releaseMessage,
@@ -99,13 +99,13 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    const { getProfileQueryString } = rootStore.UserStore
+    const { getProfileQueryString } = store.UserStore
     const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    const { getProfileQueryString } = rootStore.UserStore
+    const { getProfileQueryString } = store.UserStore
     const queryString = getProfileQueryString()
     navigation.navigate('BrowserView', {
       uri: `${config.CHAT_WITH_US}?${queryString}`,
@@ -127,7 +127,7 @@ export const CashierPaymentStatus = observer(() => {
           )
         : (
         <View style={styles.FullFlex}>
-          {paymentStatus === PAYEMTN_STATUS.SUCESS
+          {paymentStatus === PAYMENT_STATUS.SUCCESS
             ? (
             <View style={styles.CenterFlex}>
               <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true}/>
@@ -138,7 +138,7 @@ export const CashierPaymentStatus = observer(() => {
               <CardView style={styles.RefernceCard}>
                 <PaymentReceipt/>
                 <Text style={styles.IdText}>{`Reference ID - ${paymentParameters.txnid}`}</Text>
-                {![PAYEMTN_STATUS.SUCESS, PAYEMTN_STATUS.FAILED].includes(paymentStatus) && (
+                {![PAYMENT_STATUS.SUCCESS, PAYMENT_STATUS.FAILED].includes(paymentStatus) && (
                   <Text style={styles.PendingText}>It might take 2-3 hours for the payment to be processed.</Text>
                 )}
               </CardView>
@@ -157,7 +157,7 @@ export const CashierPaymentStatus = observer(() => {
               </CardView>
             </View>
               )}
-          {(paymentStatus === PAYEMTN_STATUS.SUCESS && !!depositCode) && (
+          {(paymentStatus === PAYMENT_STATUS.SUCCESS && !!depositCode) && (
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
               {totalTickets > 0 && (
@@ -212,35 +212,35 @@ export const CashierPaymentStatus = observer(() => {
                 </View>
               </View>
               <View style={styles.FtdButtonContainer}>
-                <TouchableOpacity onPress={onToCashier} style={styles.FtdCashierButton}>
+                <CustomTouchableOpacity onPress={onToCashier} style={styles.FtdCashierButton}>
                   <Text style={styles.FtdCashierButtonText}>CASHIER</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={onToPanVerfication} style={styles.FtdPanButton}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={onToPanVerfication} style={styles.FtdPanButton}>
                   <Text style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </View>
               )
             : (
             <View style={styles.ButtonWrapper}>
-              {paymentStatus === PAYEMTN_STATUS.SUCESS
+              {paymentStatus === PAYMENT_STATUS.SUCCESS
                 ? (
-                <TouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
+                <CustomTouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
                   <Text style={styles.LobbyButtonText}>CASHIER</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
                   )
                 : (
                 <>
-                  <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
-                    <Text style={styles.StartPlayingText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
-                  </TouchableOpacity>
+                  <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
+                    <Text style={styles.StartPlayingText}>{paymentStatus === PAYMENT_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
+                  </CustomTouchableOpacity>
                   <View style={styles.InnerContainer}>
-                    <TouchableOpacity onPress={goToFaq} style={styles.FaqButton}>
+                    <CustomTouchableOpacity onPress={goToFaq} style={styles.FaqButton}>
                       <Text style={styles.LobbyButtonText}>View FAQs</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity onPress={paymentStatus === PAYEMTN_STATUS.FAILED ? goToSupport : onToCashier} style={styles.PaymentStatusButton}>
-                      <Text style={styles.LobbyButtonText}>{paymentStatus === PAYEMTN_STATUS.FAILED ? 'Chat with us' : 'Cashier'}</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
+                    <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? goToSupport : onToCashier} style={styles.PaymentStatusButton}>
+                      <Text style={styles.LobbyButtonText}>{paymentStatus === PAYMENT_STATUS.FAILED ? 'Chat with us' : 'Cashier'}</Text>
+                    </CustomTouchableOpacity>
                   </View>
                 </>
                   )}

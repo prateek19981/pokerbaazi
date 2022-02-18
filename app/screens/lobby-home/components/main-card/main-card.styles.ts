@@ -98,13 +98,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   QuickSeatButtonContainer: {
-    // flex: 1,
     width: '100%',
     borderWidth: 1,
     borderColor: colors.palette.white,
     borderRadius: 4,
     flexDirection: 'row',
+    zIndex: 100,
   } as ViewStyle,
+
   QuickSeatButtonInner: {
     width: '100%',
     flexDirection: 'row',

@@ -36,7 +36,7 @@ const EarnMoreModal = observer(
           )}
           <CardView style={styles.ModalCard}>
             <CustomImageBackground source={images['image_refer_invite_illustration']} style={styles.ModalImage}>
-              <CustomTouchableButton viewStyle={styles.ModalInviteButton} onPress={() => onShare(store)}>
+              <CustomTouchableButton viewStyle={styles.ModalInviteButton} onPress={() => onShare(store, false, translate('inviteAndEarn.earnMore.inviteButton'), 'Earn More Modal')}>
                 <Text style={styles.ButtonText}>{translate('inviteAndEarn.earnMore.inviteButton')}</Text>
               </CustomTouchableButton>
             </CustomImageBackground>

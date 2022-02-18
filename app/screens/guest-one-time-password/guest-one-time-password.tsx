@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, ScreenHeader } from '@components'
-import { colors } from '@theme'
+import { CardView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { FlowType, MfaType } from '@utils'
 import { useStores } from '@models'
@@ -12,7 +12,7 @@ import { useStores } from '@models'
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
-import { styles } from './guest-one-time-password.styles'
+import { makeStyles } from './guest-one-time-password.styles'
 
 export interface LoginOneTimePasswordScreenProps {
   route: {
@@ -27,6 +27,8 @@ export interface LoginOneTimePasswordScreenProps {
 }
 
 export const Otp = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
@@ -54,7 +56,7 @@ export const Otp = (props) => {
   }, [])
 
   useEffect(() => {
-    props.otp && changeText(props.otp);
+    props.otp && changeText(props.otp)
   }, [props.otp])
 
   const isFocus = (index) => {
@@ -123,10 +125,10 @@ export const Otp = (props) => {
         />
       </View>
       {flag && (
-        <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
+        <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
           <View style={styles.ContextText}/>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
       <View style={[styles.EnterTextView, labelStyle]}>
         <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
@@ -148,8 +150,10 @@ export const Otp = (props) => {
 }
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
-  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore;
+  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore
   const [timerValue, setTimerValue] = useState(25)
   const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
   const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
@@ -175,7 +179,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }, [timerValue])
 
   useEffect(() => {
-    return () => removeListenForOTP();
+    return () => removeListenForOTP()
   }, [])
 
   const onResendOtpPress = () => {
@@ -195,7 +199,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
         ) : (
           <ScrollView contentContainerStyle={styles.ContentContainer}>
             <View style={styles.OtpNumberView}>
-              <Text>{`OTP sent to ${phoneNo}`}</Text>
+              <Text style={styles.OtpNumberViewText}>{`OTP sent to ${phoneNo}`}</Text>
             </View>
             <CardView style={styles.OtpContainer}>
               <Otp onSubmit={submit} otp={otp} setOTP={setOTP} />
@@ -210,15 +214,15 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
                   </View>
                 </>
               ) : (
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                <CustomTouchableOpacity onPress={onResendOtpPress}>
                   <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )}
             </View>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.BottomContainerView} onPress={goToContactUs}>
+            <CustomTouchableOpacity style={styles.BottomContainerView} onPress={goToContactUs}>
               <Text style={styles.NeedHelpText}>Need Help?</Text>
               <Text style={styles.ContactUsText}>Contact us</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </ScrollView>
         )
         }

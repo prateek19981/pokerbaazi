@@ -1,23 +1,15 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomImageBackground,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  TinyCarousel,
-  Tooltip,
-} from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 import { v4 as uuid } from 'uuid'
 
 import { FilterButtons, GameList } from './components'
@@ -87,6 +79,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
   const [zoomGameItem, setZoomGameItem] = useState(null)
   const zoomGameBuyIn = useRef(null)
+
+  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
+  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -188,9 +183,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       handleJoinZoomLobby(item)
     }
     else {
-      trackCustomEvent(store.AuthStore, translate(`trackingEventNames.cashStakeSelected`), {
-        ...item,
-      })
+      trackCustomEvent(
+        item.coinType === COIN_TYPE.CASH
+          ? TRACK_EVENTS.CASH_STAKE_SELECTED
+          : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
+        store.AuthStore,
+        { ...item },
+      )
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current
@@ -205,6 +204,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     await fetchData()
     setRefreshing(false)
   }).current
+
+  const onBackButtonPress = async () => {
+    // navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
+    // navigation.navigate('LobbyNavigator')
+    navigation.goBack()
+  }
 
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
@@ -232,11 +237,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (Device.isFree) {
-      trackEventCleverTap(
-        translate('trackingEventNames.freeGamesClick'),
-        store.AuthStore.userNickname,
-        store.AuthStore.userId,
-      )
+      trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
@@ -256,25 +257,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <TouchableOpacity
-          key={`key-${index}`}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          style={styles.DropDownItem}
-          onPress={() => {
-            navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
-            tooltipRef.current.toggleTooltip()
-          }}
-        >
+        <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
           <Icon name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       ))}
     </View>
   )
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton />
+      <HeaderAddCashButton/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -285,12 +278,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <IconHeader
-          icon="header-more"
+        <IconHeader icon="header-more"
           color={colors.palette.white}
           size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}
-        />
+          style={[styles.TableRoundButton, styles.IconMore]}/>
       </Tooltip>
     </View>
   )
@@ -306,15 +297,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               rightComponent={getRightComponent()}
               title={customProps.title}
               showTitleDropDown
-              onBackButtonPress={() => {
-                navigation.dispatch((state) =>
-                  CommonActions.reset({
-                    ...state,
-                    history: [],
-                  }),
-                )
-                navigation.navigate('LobbyNavigator')
-              }}
+              onBackButtonPress={onBackButtonPress}
             />
             <FilterButtons
               filterDetails={filterDetails}
@@ -322,12 +305,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           </>
         ) : null}
-        {cashGamesListBanners && showBanners && (
-          <TinyCarousel
-            tournamentBanners={cashGamesListBanners}
-            from={translate(`trackingEventNames.cashGamesBannerClicked`)}
-          />
-        )}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
           {isFailed && isZoomFailed ? (
             <GenericErrorLottie
@@ -344,11 +322,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 isLoading={isLoading && isZoomLoading}
                 isRefreshing={isRefreshing}
                 isPlaceholderVisible={isFetchingData || isLoading}
-                list={filteredList}
+                list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
                 showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 keyExtractor={keyExtractor}
+                gameListType={gameListType}
               />
             </>
           )}

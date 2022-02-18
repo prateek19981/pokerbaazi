@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -28,7 +28,8 @@ export const styles = StyleSheet.create({
   Card: {
     flex: 1,
     height: 100,
-    padding: 9
+    padding: 9,
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   StepText: {
@@ -70,12 +71,12 @@ export const styles = StyleSheet.create({
   TabTextMedium: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black00,
+    color: colors.cardViewPrimaryLabelColor,
   } as TextStyle,
 
   TabTextLight: {
     fontSize: 12,
     fontFamily: fonts.light,
-    color: colors.palette.black00,
+    color: colors.cardViewPrimaryLabelColor,
   } as TextStyle
 })

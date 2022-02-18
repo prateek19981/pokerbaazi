@@ -29,10 +29,9 @@ import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
 import { StaticDataModel } from '../static'
-import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
 import { UserModel, UserStoreData } from '../user'
-import { WalletTransactionModel, WalletTransactionStoreData } from '../wallet-transaction'
-import { LeaderboardModel, LeaderboardStoreData } from '../leaderboard'
+import { WalletTransactionModel } from '../wallet-transaction'
+import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
 import { ToasterStore } from '../toaster'
@@ -53,6 +52,7 @@ import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
+import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -98,16 +98,15 @@ const rootStoreProps = {
   StaticStore: types.optional(StaticDataModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),
+  FTDBonusStore: types.optional(FTDBonusModel, {}),
 
-  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
-  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
-  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
+  WalletTransactionStore: types.optional(WalletTransactionModel, {}),
+  LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, WinnersData),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
-  PaymentStore: types.optional(PaymentModel, PaymentData),
-  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
+  PaymentStore: types.optional(PaymentModel, PaymentData)
 }
 
 const rootStoreVolatileProps = () => ({

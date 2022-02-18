@@ -2,8 +2,8 @@ import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { CashGames } from '../../screens/drawer-my-career/components/cash-games/cash-games'
 import { Tournaments } from '../../screens/drawer-my-career/components/tournaments/tournaments'
-import { styles } from './drawer-my-career-navigator.styles'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -13,19 +13,11 @@ const tabs: any[] = [
 ]
 
 export const DrawerMyCareerTopNavigator = () => {
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
   return (
     <Tab.Navigator
-      screenOptions={{
-        lazy: true,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey9E,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressColor: colors.palette.transparent,
-        tabBarBounces: true,
-        tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle
-      }}
+      screenOptions={topTabBarScreenOptions}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

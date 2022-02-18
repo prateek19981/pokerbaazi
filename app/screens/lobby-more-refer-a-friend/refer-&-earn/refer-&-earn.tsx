@@ -1,10 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View, ScrollView, RefreshControl } from 'react-native'
+import { Text, View, ScrollView, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomImageBackground, CustomTouchableButton, LoadProgress } from '@components'
-import { images, trackEventCleverTap } from '@utils'
+import {
+  CardView,
+  CustomImage,
+  CustomImageBackground,
+  CustomTouchableButton,
+  CustomTouchableOpacity,
+  LoadProgress,
+} from '@components'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -41,11 +48,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     useCallback(() => {
       if (activeTab === 'ReferAndEarn') {
         timerRef.current = setTimeout(() => {
-          trackEventCleverTap(
-            translate('trackingEventNames.rafMoreOptions'),
-            store.AuthStore.userNickname,
-            store.AuthStore.userId,
-          )
+          trackEventCleverTap(TRACK_EVENTS.RAF_MORE_OPTIONS, store.AuthStore)
         }, 10000)
       }
       return () => {
@@ -96,7 +99,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   const renderInviteNowButton = () => {
     return (
-      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true)}>
+      <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true, translate('inviteAndEarn.referAndEarn.inviteNow'), "Refer & Earn")}>
         <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
       </CustomTouchableButton>
     )
@@ -105,10 +108,10 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const renderBottomBanner = (image, buttonText, cb) => {
     return (
       <CustomImageBackground source={images[image]} style={styles.FriendsEarningBanner}>
-        <TouchableOpacity style={styles.ViewAllBannerButton} onPress={() => cb()}>
+        <CustomTouchableOpacity style={styles.ViewAllBannerButton} onPress={cb}>
           <Text style={styles.ViewAllButtonText}>{buttonText}</Text>
           <CustomImage source={images['images_arrow_right']} width={22} height={15} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </CustomImageBackground>
     )
   }

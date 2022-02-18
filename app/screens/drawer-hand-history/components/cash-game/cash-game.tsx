@@ -2,11 +2,10 @@ import React, { useCallback, useEffect, useState } from 'react'
 import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
-import { CardView, LoadProgress, CustomImage, GenericErrorLottie, Filter } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { CardView, CustomImage, Filter, GenericErrorLottie, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
@@ -16,13 +15,16 @@ import DownArrow from '../../assets/down-arrow.svg'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
-import { styles } from './cash-game.styles'
+import { makeStyles } from './cash-game.styles'
 
 const ITEM_HEIGHT = 113
 
 const screenId = 'HandHistory.CashGame'
 
 const CashGameItem = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef, gameName, setGameType } = props
   const isZoomGame = gameName === 'zoom'
@@ -39,10 +41,6 @@ const CashGameItem = (props) => {
     navigation.navigate('DrawerHandHistorySession')
   }
 
-  const formatDate = (date) => {
-    return moment(date).format("DD MMMM YYYY, h:mm A")
-  }
-
   return (
     <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
@@ -52,7 +50,7 @@ const CashGameItem = (props) => {
         </View>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
-          <Text style={styles.HeaderRightText}>{formatDate(startGameTime)}</Text>
+          <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
         </View>
       </View>
       <View style={styles.ItemBody}>
@@ -84,40 +82,38 @@ const CashGameItem = (props) => {
 }
 
 export const CashGameHandHistory = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [isPullToRefresh, setIsPullToRefresh] = useState(false)
   const isFocused = useIsFocused()
   const store = useStores()
   const navigation = useNavigation()
   const {
-    setGameType,
-    getTableHistory,
     cashGameTableHistoryList,
     setSelectedInternalRef,
     isTableHistoryLoading,
     totalRecords,
-    increaseOffset,
-    resetOffset,
     gameType,
     isTableHistoryAppending,
     selectedFilter,
-    setFilter
   } = store.GamingHistoryStore
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
-        await setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.CASH)
+        await store.GamingHistoryStore.setFilter(screenId, FILTER_TYPE.TODAY, GAME_TYPES.CASH)
       })()
     })
     return () => {
-      resetOffset(GAME_TYPES.CASH)
+      store.GamingHistoryStore.resetOffset(GAME_TYPES.CASH)
       task.cancel()
     }
   }, [])
 
   useEffect(() => {
     if (isFocused) {
-      setGameType(GAME_TYPES.CASH)
+      store.GamingHistoryStore.setGameType(GAME_TYPES.CASH)
     }
   }, [isFocused])
 
@@ -133,15 +129,15 @@ export const CashGameHandHistory = observer(() => {
 
   const onEndReached = () => {
     if (gameType === GAME_TYPES.CASH && totalRecords[GAME_TYPES.CASH] > cashGameTableHistoryList.length) {
-      increaseOffset(GAME_TYPES.CASH)
-      getTableHistory(screenId, GAME_TYPES.CASH)
+      store.GamingHistoryStore.increaseOffset(GAME_TYPES.CASH)
+      store.GamingHistoryStore.getTableHistory(screenId, GAME_TYPES.CASH)
     }
   }
 
   const onPullToRefresh = () => {
     setIsPullToRefresh(true)
-    resetOffset(GAME_TYPES.CASH)
-    getTableHistory(screenId, GAME_TYPES.CASH)
+    store.GamingHistoryStore.resetOffset(GAME_TYPES.CASH)
+    store.GamingHistoryStore.getTableHistory(screenId, GAME_TYPES.CASH)
   }
 
   const getItemLayout = (data, index) => {
@@ -161,11 +157,11 @@ export const CashGameHandHistory = observer(() => {
 
   return (
     <View style={styles.FullFlex}>
+      <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => store.GamingHistoryStore.setFilter(screenId, value.name)}/>
       {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => setFilter(screenId, value.name)}/>
           <FlatList
             contentContainerStyle={styles.FlatListContainer}
             data={cashGameTableHistoryList}
@@ -174,7 +170,7 @@ export const CashGameHandHistory = observer(() => {
             refreshing={isPullToRefresh}
             onRefresh={onPullToRefresh}
             onEndReached={onEndReached}
-            onEndReachedThreshold={0.1}
+            onEndReachedThreshold={0.5}
             getItemLayout={getItemLayout}
             ListEmptyComponent={listEmptyComponent}
             ListFooterComponent={

@@ -1,16 +1,25 @@
 import React, { useRef, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomImage } from '@components'
-import { countryCode, Device, validate, images } from '@utils'
+import {
+  BetterInput,
+  CardView,
+  CustomSafeAreaView,
+  ScreenHeader,
+  Button,
+  CustomImage,
+  CustomTouchableOpacity,
+} from '@components'
+import { countryCode, Device, validate, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { useRegisterHook } from './guest-register-hook'
-import { styles } from './guest-register.styles'
+import { makeStyles } from './guest-register.styles'
+import { useTheme } from '@theme'
 
 export interface GuestRegisterProps {}
 
@@ -41,11 +50,16 @@ const registrationConstraints = {
   },
 }
 
+const screenId = 'RegisterScreen'
+
 export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isLoading, submitDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
   const { registerScreen } = store.AppStaticConfigStore
@@ -103,6 +117,12 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const onPressLogin = useRef(() => {
     navigation.navigate('GuestLoginMobileNumber')
+    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+      {
+        clicked_item_text: translate('auth.login'),
+        clicked_item_section: screenId,
+      }
+    )
   }).current
 
   const onSubmit = async () => {
@@ -114,8 +134,16 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
     } else {
       // Form is validated, proceed next
       addListenForOTP()
-      submitDetails(mobile, username.toLowerCase(), signUpCode)
+      submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
     }
+    trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: translate('auth.registerButton'),
+        clicked_item_section: screenId,
+        invite_code_used: !!signUpCode,
+        invite_code: signUpCode
+      }
+    )
   }
 
   return (
@@ -184,6 +212,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
                 raised={true}
                 disabled={!mobile || !username || isLoading}
                 buttonStyle={styles.RegistrationButtonContainer}
+                disabledStyle={styles.RegistrationButtonContainerDisabled}
                 titleStyle={styles.RegisterButtonText}
                 onPress={onSubmit}
                 loading={isLoading}
@@ -192,45 +221,43 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
             {
               !Device.isSchool && !signUpCodeEnabled &&
-              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
+              <CustomTouchableOpacity style={styles.SignUpCodeButton} onPress={onPressSignUpCode}>
                 <Text style={styles.SignUpCode}>{translate('auth.haveSignUpCode')}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             }
 
             {Device.isFull && (
-              <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.TNCButton} onPress={onPressTermsAndConditions}>
+              <CustomTouchableOpacity style={styles.TNCButton} onPress={onPressTermsAndConditions}>
                 <Text style={styles.TermsTextOne}>
                   By registering, I agree to PokerBaazi's <Text style={styles.TermsTextTwo}>T&Cs</Text>
                 </Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )}
 
           </CardView>
 
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.ContactTextContainer} onPress={onPressContactUs}>
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={onPressContactUs}>
             <Text style={styles.ContactTextOne}>{translate('auth.needHelp')}</Text>
             <Text style={styles.ContactTextTwo}>{translate('auth.contactUs')}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
 
           <View style={styles.LoginContainer}>
 
             {
               !Device.isSchool
                 ? (
-                    <TouchableOpacity hitSlop={styles.HitSlop}
-                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                      onPress={onPressInvitedByFriend}>
+                    <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={onPressInvitedByFriend}>
                       <Text style={styles.LoginTextOne}>{translate('auth.invitedByFriend')}</Text>
                       <Text style={styles.LoginTextTwo}>{translate('auth.enterCode')}</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   )
                 : <View/>
             }
 
-            <TouchableOpacity hitSlop={styles.HitSlop} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPressLogin}>
+            <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={onPressLogin}>
               <Text style={styles.LoginTextOne}>{translate('auth.alreadyUser')}</Text>
               <Text style={[styles.LoginTextTwo, styles.LoginTextPosition]}>{translate('auth.login')}</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
 
           </View>
         </ScrollView>

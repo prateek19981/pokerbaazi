@@ -1,48 +1,23 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  Animated,
-  BackHandler,
-  FlatList,
-  NativeModules,
-  RefreshControl,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import SectionRedirection from './assets/section-redirection.svg'
-import {
-  AudioPlayerComponent,
-  CustomImage,
-  HeaderAddCashButton,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-  CustomImageBackground, CustomScrollBar,
-} from '@components'
-import {
-  AppHaptics,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  images,
-  initBranch,
-  Storage,
-  trackCustomEvent,
-  trackScreenView,
-} from '@utils'
+import { ImageStyle } from 'react-native-fast-image'
+
+import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home-new.styles'
-import { config } from '@config'
-import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
 import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
-import { ImageStyle } from 'react-native-fast-image'
+
+import SectionRedirection from './assets/section-redirection.svg'
+import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
+import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
+
+import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { FTDHomeTileView } from './components/ftd-bonus'
 
 const recentlyPlayedCache = {}
 
@@ -58,7 +33,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const isFocused = useIsFocused()
   const store = useStores()
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors)
+  const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -69,7 +44,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
 
   const { avatarImage } = store.AuthStore
-  const authDetails = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -86,19 +60,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     })()
   }, [store.isLobbyConnected, isFocused])
 
-  // useEffect(() => {
-  //   const removeNetInfo = NetInfo.addEventListener((state) => {
-  //     if (state.isConnected && !store.isSfsLobbyConnected) {
-  //       store.sfsLobbyConnector.initSFS()
-  //     }
-  //   })
-  //   return () => removeNetInfo()
-  // }, [])
-
   const onPress = useRef((item) => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.recentlyPlayedCashItemClicked`),
+    trackCustomEvent(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
       {
         ...item
       },
@@ -133,7 +96,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       store.CashierStore.getPendingBonus(true)
 
       trackScreenView("Home")
-      await store.UserStore.getProfileDetails("Home", ['personal_info'])
+      await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings', 'ftd_details'])
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
@@ -185,9 +148,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEvent(
-      authDetails,
-      translate(`trackingEventNames.homeScreenItemClicked`),
+    trackCustomEvent(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
       {
         bannerName: data.name || "",
         bannerText: data.buttonText || "",
@@ -204,13 +165,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButton} amountTextStyle={styles.AmountText} />
-      <TouchableOpacity onPress={() => navigateToNotifications()}>
+      <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
         <IconHeader icon='header-notification' color={isDark ? colors.palette.white : colors.palette.black} size={24} style={styles.TableRoundButton} />
         {isNewNotificationsAvailable &&
         <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
           <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
         </CustomSvg.Svg>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 
@@ -251,7 +212,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginRightFinal = screenMargin
     }
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         activeOpacity={1}
         onPress={() => navigateTo(item, section.key)}
         onPressIn={onPressIn}
@@ -267,11 +228,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             resizeMode={'cover'}
             style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
             source={{ uri: item.imageUri }}
-            placeholder={images['image_placeholder']}
+            // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
         </Animated.View>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [])
 
@@ -303,9 +264,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             scrollEventThrottle={16}
             onScroll={showCustomScrollbar && Animated.event(
               [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-              {
-                useNativeDriver: true
-              }
+              { useNativeDriver: true }
             )}
           />
           { showCustomScrollbar && (
@@ -472,10 +431,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             }
           </View>
           {section.sectionRedirection?.redirectionAvailable &&
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
-            >
+            <CustomTouchableOpacity onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}>
               <View
                 style={[
                   styles.SectionHeaderRedirectionContainer,
@@ -497,32 +453,47 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                     {section.sectionRedirection?.redirectionText}
                   </Text>
                 }
-                <SectionRedirection fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'} width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
+                <SectionRedirection
+                  fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
+                  width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
               </View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           }
         </View>
       </>
     )
   }
 
-  const renderSection = (section) => {
+  const renderSection = (section, index) => {
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
           if (recentlyPlayedCashGames.length) {
             return (
-              <View key={section.key} style={styles.SectionContainer}>
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
               </View>
             )
           }
           break
+        case "DAILY_WINNING":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <LeaderboardDailyWinnings type={'home'}/>
+            </View>
+          )
+        case "FTD_HOME_TILE": return !store.UserStore.ftdBonus.ftdStatus
+          ? (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <FTDHomeTileView />
+            </View>
+            )
+          : null
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
-              <View key={section.key} style={styles.SectionContainer}>
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
                 {renderSectionBody(section)}
               </View>
@@ -565,11 +536,9 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           rightComponent={getRightComponent()}
           centerComponent={getCenterComponent()}
           avatarImage={avatarImage}
-          containerStyle={
-            homeConfigTheme?.headerStyle ? homeConfigTheme?.headerStyle : styles.HeaderContainer
-          }
+          containerStyle={styles.HeaderContainer}
           showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={specialThemeAnthemConfig?.enabled ? { width: 100 } : { width: 200 }}
+          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
           barStyle={'light-content'}
         />
         {renderHomeScreen()}

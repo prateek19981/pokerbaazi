@@ -1,12 +1,14 @@
 import React, { useCallback, useState } from 'react'
-import { ScrollView, TouchableOpacity, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import { CardView, IconAvatar, icons, LoadProgress, ScreenHeader, Button } from '@components'
-import { colors, Icon } from '@theme'
+
+import { Button, CardView, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
-import { styles } from './drawer-my-info-modal.styles'
+
+import { makeStyles } from './drawer-my-info-modal.styles'
+
 const screenId = 'MyProfileModal'
 
 export interface DrawerMyInfoModalProps {
@@ -14,6 +16,9 @@ export interface DrawerMyInfoModalProps {
 }
 
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const store = useStores()
@@ -31,9 +36,9 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const [currentSelectedIcon, setCurrentSelectedIcon] = useState(avatarId)
 
   const getLeftComponent = useCallback(() => (
-    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onBackButtonPress}>
+    <CustomTouchableOpacity onPress={onBackButtonPress}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   ), [])
 
   const updateIcon = async (value) => {
@@ -59,7 +64,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
         />
       </CardView>
     )
-  }, [currentSelectedIcon])
+  }, [currentSelectedIcon, isDark])
 
   const selectedIconHandler = (icon) => {
     setCurrentSelectedIcon(icon)
@@ -83,13 +88,13 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
         {Object.keys(icons).map((icon) => (
-          <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
             key={icon}
             style={styles.Icon}
             onPress={selectedIconHandler.bind(null, Number(icon.split('-')[1]))}>
             {renderOverlay(Number(icon.split('-')[1]))}
             <IconAvatar style={styles.AvatarImage} icon={icon} />
-          </TouchableOpacity>))}
+          </CustomTouchableOpacity>))}
       </ScrollView>
       {renderFooter()}
     </View>

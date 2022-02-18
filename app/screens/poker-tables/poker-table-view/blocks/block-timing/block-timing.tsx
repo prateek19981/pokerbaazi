@@ -1,13 +1,13 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing, TextInput, TouchableOpacity } from 'react-native'
+import { Animated, Easing, TextInput } from 'react-native'
 
-import { CustomImageBackground, CustomImage } from '@components'
+import { CustomImageBackground, CustomImage, CustomTouchableOpacity } from '@components'
 import { images, isNumber } from '@utils'
 
-import { styles } from './block-timing.styles'
 import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
+import { styles } from './block-timing.styles'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
   forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {

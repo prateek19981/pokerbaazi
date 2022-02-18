@@ -1,11 +1,15 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, Easing, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
-import { Input } from '../rn-elements/rn-elements'
+import { Animated, Easing, InteractionManager, Text, View } from 'react-native'
+
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
+
+import { Input } from '../rn-elements/rn-elements'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
 import { BetterInputProps } from './better-input.props'
-import { styles } from './better-input.styles'
+import { makeStyles } from './better-input.styles'
 
 export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef((props, ref) => {
   const {
@@ -30,13 +34,24 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     onFocus,
     focussed,
     onBlur,
+    autoCapitalize,
     ...rest
   } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const isValue = !!trim(value)
   const amountRef = useRef(null)
   const [isFocused, setFocused] = useState(!!autoFocus)
   const [secureEntry, setSecureEntry] = useState(secureTextEntry)
   const animatedValue = useRef(new Animated.Value(isFocused ? 1 : 0)).current
+
+  const color = isFocused
+    ? isDark ? colors.palette.whiteEA : colors.palette.blue04
+    : isDark ? colors.palette.whiteEA : colors.palette.greyBF
+  const placeholderOpacity = (isFocused || isValue) ? 0 : 1
+
   const animatedConfig = {
     duration: 100,
     easing: Easing.ease,
@@ -112,14 +127,14 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     inputRange: [0, 1],
     outputRange: [1, 0],
   })
-  const color = isFocused ? colors.palette.blue04 : colors.palette.greyBF
+
   const renderRightIcon = () => {
     if (secureTextEntry) {
       return (
-        <TouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
+        <CustomTouchableOpacity hitSlop={styles.HitSlop} style={styles.EyeIcon} onPress={() => setSecureEntry(!secureEntry)}>
           {secureEntry ? <Icon name={'password-invisible-icon'} size={18} color={colors.palette.grey7b} />
             : <Icon name={'password-visible-icon'} size={18} color={colors.palette.grey7b} />}
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )
     }
     return rightIcon
@@ -149,7 +164,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     </>
   } else {
     placeholderJSX = <><Animated.Text style={[styles.ActiveTitleStyle, {
-      opacity: (isFocused || isValue) ? 0 : 1,
+      opacity: placeholderOpacity,
       color,
     }, placeholderStyle]}>
       {placeholder}
@@ -183,6 +198,7 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         rightIcon={renderRightIcon()}
         leftIcon={renderLeftIcon()}
         placeholder={null}
+        autoCapitalize={autoCapitalize}
       />
     </View>
   )

@@ -1,11 +1,11 @@
 import React, { FunctionComponent } from 'react'
-import { Animated, Text, TouchableOpacity } from 'react-native'
+import { Animated, Text } from 'react-native'
 
 import { Icon, useTheme } from '@theme'
-import { config } from '@config'
 
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { makeStyles } from './filter-buttons.styles'
+import { CustomTouchableOpacity } from '@components'
 
 export interface AnimatedButtonProps {
   animatedValue: any
@@ -25,6 +25,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   const { animatedValue, onPress, index, title, iconPosition = 'right', numberOfFilters = 0 } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
   const titleColor = animatedValue.interpolate({
     inputRange: [0, 1],
     outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor],
@@ -35,10 +36,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
     outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor],
   })
 
-  const iconWidth = animatedValue.interpolate({
-    inputRange: [0, 1],
-    outputRange: [0, 16],
-  })
+  const iconWidth = Animated.multiply(animatedValue, 16)
 
   const iconContainerStyle = {
     width: iconWidth,
@@ -47,16 +45,13 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
   }
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       key={'button-' + index}
       style={styles.ButtonContainer}
-      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
       onPress={() => !!onPress && onPress(index)}
     >
       <Animated.View style={styles.ButtonBackground}>
-        <Animated.View
-          style={[styles.ButtonBorder, { borderColor }]}
-        >
+        <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
           {iconPosition === 'left' && (
             <>
               <Animated.View
@@ -64,14 +59,7 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   styles.NumberOfFiltersContainer,
                   {
                     opacity: animatedValue,
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [0, 1],
-                        }),
-                      },
-                    ],
+                    transform: [{ scale: animatedValue }],
                   },
                 ]}
               >
@@ -83,18 +71,8 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                 style={[
                   styles.FilterOverlayIconContainer,
                   {
-                    opacity: animatedValue.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 0],
-                    }),
-                    transform: [
-                      {
-                        scale: animatedValue.interpolate({
-                          inputRange: [0, 1],
-                          outputRange: [1, 0],
-                        }),
-                      },
-                    ],
+                    opacity: Animated.subtract(1, animatedValue),
+                    transform: [{ scale: Animated.subtract(1, animatedValue) }],
                   },
                 ]}
               >
@@ -107,15 +85,11 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
               </Animated.View>
             </>
           )}
-          <Animated.Text
-            style={[styles.TableButtonTitle, { color: titleColor }]}
-          >
+          <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>
             {title}
           </Animated.Text>
           {iconPosition === 'right' && (
-            <Animated.View
-              style={[styles.IconContainer, iconContainerStyle]}
-            >
+            <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
               <Icon name={'header-cross-filled'}
                 style={styles.TableRoundButton}
                 color={colors.filterCrossColor}
@@ -124,6 +98,6 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
           )}
         </Animated.View>
       </Animated.View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

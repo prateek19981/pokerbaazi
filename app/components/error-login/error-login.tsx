@@ -1,19 +1,17 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Alert, Text, TouchableOpacity, View } from 'react-native'
-
-import { config } from '@config'
+import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import { Text, View } from 'react-native'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 
+import { CustomTouchableOpacity } from '@components'
+import { useStores } from '@models'
+
 import { LoginErrorModalProps } from './error-login.props'
 import { styles } from './error-login.styles'
-import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
 
 export const LoginErrorModal = memo(forwardRef((props: LoginErrorModalProps, ref) => {
   const loginErrorModalRef = useRef(null)
   const rootStore = useStores()
-  // const navigation = useNavigation()
 
   const show = useRef(() => {
     loginErrorModalRef.current.show()
@@ -40,13 +38,9 @@ export const LoginErrorModal = memo(forwardRef((props: LoginErrorModalProps, ref
           You have been logged out from this device since there is an error while creating connection
         </Text>
         <View style={styles.TableTopButtons}>
-          <TouchableOpacity
-            onPress={() => { rootStore.AuthStore.onLoginError() }}
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity onPress={() => { rootStore.AuthStore.onLoginError() }} style={styles.Button}>
             <Text style={styles.ButtonText}>OK</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
 

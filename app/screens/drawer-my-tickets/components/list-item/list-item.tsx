@@ -1,16 +1,21 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import { CardView, CustomImage } from '@components'
-import { styles } from './list-item.styles'
-import { ListItemProps } from './list-item.props'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
+
 import ExpiredIcon from './assets/expired-icon.svg'
 import UsedIcon from './assets/used-icon.svg'
-import { convertNumberToCommasKLC, getDurationFromNow, images } from '@utils'
+
+import { ListItemProps } from './list-item.props'
+import { makeStyles } from './list-item.styles'
+import { useTheme } from '@theme'
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { item, tabName } = props
   const navigation = useNavigation()
 
@@ -26,7 +31,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
         })
       }}>
       <View style={styles.CardContent1}>
-        <Text style={styles.TicketDate}>{moment(item.startDate).format('MMM D, YYYY | h:mm A')}</Text>
+        <Text style={styles.TicketDate}>{formatDate(item.startDate, DATE_FORMAT.MMM_D_YYYY_h_mm_A)}</Text>
         <View style={styles.TicketDescContainer}>
           <View style={styles.TicketDesc}>
             <Text style={styles.TicketTournament} numberOfLines={1} ellipsizeMode={'tail'}>{item.name}</Text>

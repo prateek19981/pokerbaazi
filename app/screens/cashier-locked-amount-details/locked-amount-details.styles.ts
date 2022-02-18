@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     // justifyContent: 'center',
     paddingHorizontal: 20,
@@ -10,12 +10,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SafeAreaContainer: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1
   } as ViewStyle,
 
   HeaderText: {
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 16,
     lineHeight: 23,
     fontFamily: fonts.regular,

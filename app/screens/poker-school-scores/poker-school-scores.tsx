@@ -112,12 +112,30 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     setIsNextLoading(false)
   }
 
-  const nextButtonHandler = async (currentItemId, itemType) => {
+  const listItemHandler = async (currentItemId, itemType) => {
     if (itemType === SchoolItemType.VIDEO) {
       navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute, id: currentItemId })
       return
     }
     if (currentItemIdRef.currentItem === currentItemId) return
+    if (userQuizzesResponses[currentItemId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+      currentItemIdRef.currentItem = currentItemId
+      await fetchNextButtonData(currentItemId)
+    }
+    if (userQuizzesResponses[currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
+      navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute, quizId: currentItemId })
+    }
+  }
+
+  const nextButtonHandler = async (currentItemId, itemType) => {
+    if (itemType === SchoolItemType.VIDEO) {
+      navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute, id: currentItemId })
+      return
+    }
+    if (currentItemIdRef.currentItem === currentItemId) {
+      navigation.navigate(goBackRoute)
+      return
+    }
     if (userQuizzesResponses[currentItemId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       currentItemIdRef.currentItem = currentItemId
       await fetchNextButtonData(currentItemId)
@@ -173,14 +191,14 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           <Text style={styles.ScoreDetailsValue}>{questionnaireScore[score]}</Text>
         </View>)}
       </View>
-      <View style={[styles.Buttons, { justifyContent: !isEmpty(nextItem) ? 'space-between' : 'center' }]}>
-        {!isEmpty(nextItem) ? <Button
+      <View style={styles.Buttons}>
+        <Button
           title={translate(`pokerSchoolStatic.next`)}
           type='solid'
           buttonStyle={styles.NextButton}
           titleStyle={styles.NextButtonText}
           onPress={() => nextButtonHandler(nextItem.id, nextItem.type)}
-        /> : null}
+        />
         <Button
           title={translate(`pokerSchoolStatic.viewSolutions`)}
           type='solid'
@@ -197,7 +215,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       list={activeList}
       visible={isVisible}
       onHideModal={onHideModalHandler}
-      nextScreen={nextButtonHandler}
+      nextScreen={listItemHandler}
       courseName={courseDetails.name}
       currentSelectedCard={currentItemIdRef.currentItem}
     />

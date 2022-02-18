@@ -1,10 +1,13 @@
-import { colors } from '@theme'
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { TouchableOpacity, View } from 'react-native'
-import { SwitchProps } from '../switch/switch.props'
-import { styles } from './switch.styles'
+import { View } from 'react-native'
+
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { SwitchProps } from '../switch/switch.props'
+import { styles } from './switch.styles'
 
 const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
@@ -19,7 +22,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     hitSlop = { top: 0, left: 0, right: 0, bottom: 0 }
   } = props
 
-  const switchRef = useRef<TouchableOpacity>(null)
+  const switchRef = useRef<any>(null)
   const currentStateRef = useRef<boolean>(value)
   const store = useStores()
 
@@ -56,7 +59,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   }).current
 
   return (
-    <TouchableOpacity
+    <CustomTouchableOpacity
       ref={switchRef}
       {...props}
       style={[
@@ -70,7 +73,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
       hitSlop={hitSlop}
     >
       <View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle]} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })
 

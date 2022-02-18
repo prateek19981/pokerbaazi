@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { countryCode, Device, validate } from '@utils'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
+import { countryCode, Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
-import { styles } from './guest-login-mobile-number.styles'
+import { makeStyles } from './guest-login-mobile-number.styles'
+import { useTheme } from '@theme'
 
 const MAX_LENGTH = 10
 
@@ -28,11 +29,16 @@ const signInConstraints = {
   }
 }
 
+const screenId = 'LoginMobileNumberScreen'
+
 export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberProps> = observer((props) => {
-  const rootStore = useStores()
-  const authDetails = rootStore.AuthStore
-  const { addListenForOTP } = rootStore.OtpStore
-  const { isLoading, submitDetails } = useLoginMobile()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const authDetails = store.AuthStore
+  const { addListenForOTP } = store.OtpStore
+  const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
 
@@ -46,11 +52,17 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(signInConstraints, { mobile })
-    if (error && error.mobile) {
-      error.mobile && setErrorMsgForMobile(error.mobile[0])
+    if (error?.mobile) {
+      setErrorMsgForMobile(error.mobile[0])
     } else {
       addListenForOTP()
-      submitDetails(mobile)
+      submitLoginDetails(mobile)
+      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'NEXT',
+          clicked_item_section: screenId,
+        }
+      )
     }
   }
 
@@ -101,33 +113,25 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
                 onPress={onSubmit}
                 disabled={!mobile || isLoading}
                 loading={isLoading}
+                disabledStyle={styles.NextButtonContainerDisabled}
               />
             </View>
           </CardView>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
             style={styles.LoginWithPhoneView}
             onPress={() => props.navigation.navigate('GuestLoginCredentials')}
           >
             <Text style={styles.LoginText}>Login using email/username</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.ContactTextContainer}
-            onPress={goToContactUs}
-          >
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={goToContactUs}>
             <Text style={styles.ContactTextOne}>Need Help?</Text>
             <Text style={styles.ContactTextTwo}>Contact Us</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
-            <TouchableOpacity
-              hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => props.navigation.navigate('GuestRegister')}
-            >
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => props.navigation.navigate('GuestRegister')}>
               <Text style={styles.NotMemberText}>Not a member?</Text>
               <Text style={styles.RegisterText}>Register</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

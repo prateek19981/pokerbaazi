@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CheckBox, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { Juspay } from '@services'
 
@@ -13,7 +13,6 @@ import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
 
 import { styles } from './cashier-add-card.styles'
-import { config } from '@config'
 
 const MAX_CARD_NUMBER_LENGTH = 23
 
@@ -31,7 +30,7 @@ export interface AddCardProps {
 }
 
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(() => {
-  const rootStore = useStores()
+  const store = useStores()
   const juspay = Juspay.getInstance()
 
   const [cardNumber, setCardNumber] = useState('')
@@ -43,24 +42,22 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const {
-    amount,
-    depositCash,
-    selectedPaymentMode,
-    updateSelectedPaymentMethod,
-    addNewCard
-  } = rootStore.PaymentStore
-  const { showDialog } = rootStore.ToasterStore
+  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isJuspay = selectedPaymentMode === 'juspay'
 
-  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
+      clicked_item_text: '',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspay) {
-      cb && await cb(clientAuthToken, orderId)
+      await cb?.(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -74,7 +71,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       hasError = true
       setErrorMsgForExpiry('Invalid expiry date')
       if (selectedPaymentMode !== 'juspay') {
-        const [expiryMonth, expiryYear] = expiry.split('/')
+        const expiryYear = expiry.split('/')[1]
         if (expiryYear && (expiryYear || '').length < 4) {
           setErrorMsgForExpiry('Invalid year')
         }
@@ -98,9 +95,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
           cvv: String(cvv),
           paymentOptionId: ''
         }
-        addNewCard(card)
+        store.PaymentStore.addNewCard(card)
       }
-      updateSelectedPaymentMethod('card')
+      store.PaymentStore.updateSelectedPaymentMethod('card')
       await onDeposit(async (clientAuthToken, orderId) => {
         return await juspay.newCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
@@ -160,7 +157,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   }
 
   const openCvvInfoDialog = () => {
-    showDialog({
+    store.ToasterStore.showDialog({
       id: ScreenId,
       status: DIALOG_STATE.NONE,
       header: 'accountApi.cvvInfoHeader',
@@ -223,9 +220,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 isError={errorMsgForCVV}
                 secureTextEntry={true}
                 rightIcon={
-                  <TouchableOpacity onPress={openCvvInfoDialog}>
+                  <CustomTouchableOpacity onPress={openCvvInfoDialog}>
                     <InfoIcon height={14} width={14}/>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 }
                 errorText={errorMsgForCVV}
                 onChangeText={handleCVVChanges}
@@ -254,13 +251,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
               onPress={() => { setSaveCard(!saveCard) }}
             />
           )}
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.Button}
-            onPress={onSubmit}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <Text style={styles.ButtonText}>PROCEED</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
       </ScrollView>
     </CustomSafeAreaView>

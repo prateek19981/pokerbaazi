@@ -126,6 +126,10 @@ import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-details'
 import { PostPokerSchoolLastSeenCourseComponent } from '../api-invokes/post-poker-school-last-seen-course-component'
 import { GetPokerSchoolLastSeenCourseComponent } from '../api-invokes/get-poker-school-last-seen-course-component'
+import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leaderboard-earnings-details'
+import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
+import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
+import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
 
 /**
  * Manages all requests to the API.
@@ -1014,8 +1018,8 @@ export class Api {
   /**
    * Get finished leaderboards
    */
-  static async getFinishedLeaderBoard(): Promise<Types.DefaultResult> {
-    return new GetFinishedLeaderboard().invoke()
+  static async getFinishedLeaderBoard(payload): Promise<Types.DefaultResult> {
+    return new GetFinishedLeaderboard().invoke(payload)
   }
 
   /**
@@ -1030,5 +1034,33 @@ export class Api {
    */
   static async updateFirebaseDeviceToken(payload): Promise<Types.DefaultResult> {
     return new PostUpdateFirebaseDeviceToken().invoke(payload)
+  }
+
+  /**
+   * getLeaderBoardEarningDetails
+   */
+  static async getLeaderBoardEarningDetails(): Promise<Types.DefaultResult> {
+    return new GetUserLeaderboardEarningsDetails().invoke()
+  }
+
+  /**
+   * getLeaderboardWinningLedger
+   */
+  static async getLeaderboardWinningLedger(payload): Promise<Types.DefaultResult> {
+    return new GetLeaderboardWinningLedger().invoke(payload)
+  }
+
+  /**
+   * getFTDBonusLedger
+   */
+  static async getFTDBonusLedger(payload): Promise<Types.DefaultResult> {
+    return new GetFtdBonusLedger().invoke(payload)
+  }
+
+  /**
+   * getFTDBonusOverview
+   */
+  static async getFTDBonusOverview(): Promise<Types.DefaultResult> {
+    return new GetFtdBonusOverview().invoke()
   }
 }

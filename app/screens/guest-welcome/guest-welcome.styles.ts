@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  IndiaKhelgaText: {
+  IndiaKhelegaText: {
     color: colors.palette.white,
     fontFamily: fonts.italic,
     fontSize: 14,

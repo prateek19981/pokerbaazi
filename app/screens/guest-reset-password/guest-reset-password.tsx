@@ -1,17 +1,16 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, Otp, ProgressBar, ScreenHeader } from '@components'
+import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
 
-import { styles } from './guest-reset-password.styles'
+import { makeStyles } from './guest-reset-password.styles'
 
 const CODE_LENGTH = { min: 8, max: 16 }
 
@@ -83,6 +82,8 @@ export interface GuestResetPasswordProps {
 }
 
 export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
 
@@ -122,7 +123,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
 
   const [passwordState, setPasswordState] = useState(PasswordValidationRules)
   const [passwordValid, setPasswordValid] = useState(false)
-  const [passwordSrength, setPasswordStrength] = useState({ status: PasswordStrengthType.WEAK, progressValue: 0 })
+  const [passwordStrength, setPasswordStrength] = useState({ status: PasswordStrengthType.WEAK, progressValue: 0 })
   useEffect(() => {
     const buttonStatus = []
     const copyList = [...passwordState]
@@ -159,7 +160,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
       password: formState.inputValues.newPassword,
       confirmPassword: formState.inputValues.confirmPassword,
     })
-    if (errors && errors.confirmPassword) {
+    if (errors?.confirmPassword) {
       dispatch({
         type: FORM_INPUT_UPDATE,
         value: formState.inputValues['confirmPassword'],
@@ -208,6 +209,14 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
     }
   }
 
+  const getPasswordStatusColor = (flag) => {
+    if (flag) {
+      return isDark ? colors.palette.green22 : colors.palette.blue04
+    } else {
+      return isDark ? colors.palette.greyA2 : colors.palette.greyA2
+    }
+  }
+
   return (
     <>
       <ScreenHeader title={'Reset Password'} />
@@ -243,29 +252,29 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
-              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordSrength.status) }}>
-                {passwordSrength.status}
+              <Text style={{ ...styles.PasswordStrengthStatus, color: getPasswordStatusStyle(passwordStrength.status) }}>
+                {passwordStrength.status}
               </Text>
               <ProgressBar style={styles.PasswordStrengthProgress}
                 width={Device.windowWidth * 0.65}
-                progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordSrength.status) }}
-                progress={passwordSrength.progressValue} />
+                progressStyle={{ backgroundColor: getPasswordStatusStyle(passwordStrength.status) }}
+                progress={passwordStrength.progressValue} />
             </View>
-            <View style={styles.ContainerPasswordStrengh}>
+            <View style={styles.ContainerPasswordStrength}>
               {passwordState.map(item => {
                 return (
                   <View key={item.header}>
                     <Text
                       style={[
                         styles.ContentPasswordHeader,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        { color: getPasswordStatusColor(item.flag) },
                       ]}>
                       {item.symbol}
                     </Text>
                     <Text
                       style={[
                         styles.ContentPasswordSymbol,
-                        { color: item.flag ? colors.palette.blue04 : colors.palette.greyA2 },
+                        { color: getPasswordStatusColor(item.flag) },
                       ]}>
                       {item.header}
                     </Text>
@@ -274,11 +283,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               })}
             </View>
             <View style={styles.OtpContainer}>
-              <Otp
-                onOTPFilled={onOtpChange}
-                labelStyle={styles.labelStyle}
-                autoFocussed={false}
-                label='Enter OTP sent to ***ty@gmail.com and 9******902' />
+              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
               <View style={styles.MiddleContainer}>
                 <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
                 {timerValue > 0 ? (
@@ -289,9 +294,9 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                     </View>
                   </>
                 ) : (
-                  <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                  <CustomTouchableOpacity onPress={onResendOtpPress}>
                     <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 )}
               </View>
             </View>
@@ -303,6 +308,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 disabled={isFormValid() || isLoading || isLoadingOtp}
                 loading={isLoading || isLoadingOtp}
                 buttonStyle={[styles.ChangeButton]}
+                disabledStyle={[styles.ChangeButtonDisabled]}
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 containerStyle={styles.ButtonRadius}

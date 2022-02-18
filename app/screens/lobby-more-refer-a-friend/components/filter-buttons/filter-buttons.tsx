@@ -1,11 +1,12 @@
 import React, { useRef, useState, memo } from 'react'
-import { Animated, TouchableOpacity, ScrollView } from 'react-native'
+import { Animated, ScrollView } from 'react-native'
 
+import { CustomTouchableOpacity } from '@components'
+import { TRANSACTION_ANIMATION_DURATION } from '@constants'
 import { colors, Icon } from '@theme'
 
-import { styles } from './filter-buttons.styles'
 import { FilterButtonsProps } from './filter-buttons.props'
-import { TRANSACTION_ANIMATION_DURATION } from '@constants'
+import { styles } from './filter-buttons.styles'
 
 const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) => {
   const { filters = [], onPress, filterApplied } = props
@@ -17,7 +18,9 @@ const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) 
     value: useState(new Animated.Value(checkSelectedItem(item) ? 1 : 0)),
     state: useState(checkSelectedItem(item)),
   }))
-  const filterButton = filters.map(() => useRef(null))
+
+  const filterButton = useRef([]).current
+
   return (
     <ScrollView horizontal={true} style={styles.Row} showsHorizontalScrollIndicator={false}>
       {filters.map((title, index) => {
@@ -46,7 +49,7 @@ const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) 
         }
 
         const handleFilterButtonPress = () => {
-          buttons.map((item, i) => {
+          buttons.forEach((item, i) => {
             if (i === index) {
               Animated.timing(buttons[i].value[0], {
                 duration: TRANSACTION_ANIMATION_DURATION,
@@ -67,11 +70,10 @@ const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) 
         }
 
         return (
-          <TouchableOpacity
+          <CustomTouchableOpacity
             key={'button-' + index}
             style={styles.ButtonContainer}
-            activeOpacity={0.75}
-            ref={filterButton[index]}
+            ref={ref => { filterButton[index] = ref }}
             onPress={handleFilterButtonPress}
           >
             <Animated.View style={styles.ButtonBackground}>
@@ -87,7 +89,7 @@ const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) 
                 </Animated.View>
               </Animated.View>
             </Animated.View>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )
       })}
     </ScrollView>

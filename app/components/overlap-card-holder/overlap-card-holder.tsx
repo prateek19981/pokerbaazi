@@ -1,7 +1,8 @@
 import { IconCard } from '../icon-card/icon-card'
-import { styles } from './overlap-card-holder.styles'
+import { makeStyles } from './overlap-card-holder.styles'
 import { Text, View, ViewStyle } from 'react-native'
 import React from 'react'
+import { useTheme } from '@theme'
 
 interface OverlapCardHolderProps {
   cards: any[],
@@ -13,6 +14,9 @@ interface OverlapCardHolderProps {
 }
 
 export const OverlapCardHolder = (props: OverlapCardHolderProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { cards, cardOverlapLeftMargin = 18, cardOverlapTopMargin = 24, cardHeight = 37, cardWidth = 24, style = {} } = props
   if (cards[0]?.length <= 0) {
     return (

@@ -1,14 +1,13 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { CustomImage, CustomButton } from '@components'
+import { CustomImage, CustomButton, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
-import { config } from '@config'
+import { useTheme } from '@theme'
 
 import { CashierBalanceItemProps } from './cashier-balance-item.props'
 import { makeStyles } from './cashier-balance-item.styles'
-import { useTheme } from '@theme'
 
 export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps> = (props) => {
   const {
@@ -25,7 +24,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     expiryText
   } = props
 
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
   const styles = makeStyles(colors)
 
   return (
@@ -33,7 +32,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
       <View style={styles.SubContainer}>
 
         <View style={styles.TitleContainer}>
-          <TouchableOpacity style={styles.Title} onPress={onInfoIconPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <CustomTouchableOpacity style={styles.Title} onPress={onInfoIconPress} >
             {
               TitleSvg
                 ? <TitleSvg style={styles.TitleIcon} />
@@ -41,7 +40,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
             }
             <Text numberOfLines={1} style={styles.TitleText}>{title}</Text>
             <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
 
           <View style={styles.ActionButtonContainer}>
             {

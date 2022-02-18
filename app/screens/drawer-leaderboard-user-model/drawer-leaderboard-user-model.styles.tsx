@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemLeftHeaderContainer: {
     height: 55,
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   Container: {
     flex: 1,
     margin: 0,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     zIndex: 3,
   } as ViewStyle,
 
@@ -33,13 +33,13 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
     // height: '100%',
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
 
   HeaderContainer: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.headerColor,
     // height: 60,
     // borderTopLeftRadius: 10,
     // borderTopRightRadius: 10,
@@ -79,7 +79,8 @@ export const styles = StyleSheet.create({
     textAlign: 'left',
     fontFamily: fonts.medium,
     fontSize: 10,
-    lineHeight: 15
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserHistoryView: {
@@ -97,7 +98,8 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'left',
     lineHeight: 20,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   UserRank: {
@@ -168,14 +170,15 @@ export const styles = StyleSheet.create({
 
   BreakLine: {
     borderWidth: 0.5,
-    borderColor: colors.palette.greyE6
+    borderColor: isDark ? colors.palette.grey71 : colors.palette.greyE6
   } as ViewStyle,
 
   UserName: {
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'left',
-    lineHeight: 20
+    lineHeight: 20,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   UserPhone: {
@@ -183,7 +186,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     textAlign: 'left',
     lineHeight: 17,
-    color: colors.palette.grey64,
+    color: isDark ? colors.palette.greyB3 : colors.palette.grey64,
   } as TextStyle,
 
   Avatar: {
@@ -224,12 +227,12 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginTop: 4
   } as TextStyle,
 
   LeftBorder: {
-    borderLeftColor: colors.palette.greyEDE,
+    borderLeftColor: isDark ? colors.palette.grey71 : colors.palette.greyEDE,
     borderLeftWidth: 1
   } as ViewStyle,
 
@@ -237,11 +240,11 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.black2EE6
+    color: isDark ? colors.palette.grey71 : colors.palette.black2EE6
   } as ViewStyle,
 
   TopBorder: {
-    borderTopColor: colors.palette.greyEDE,
+    borderTopColor: isDark ? colors.palette.grey71 : colors.palette.greyEDE,
     borderTopWidth: 1
   } as ViewStyle,
 })

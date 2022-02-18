@@ -62,6 +62,8 @@ export const API_PATH = {
   RETRIEVE_LEADERBOARD_USERS: '/leaderboard/users',
   RETRIEVE_LEADERBOARD_USERS_V2: '/v2/leaderboard/users',
   RETRIEVE_LEADERBOARD_FOR_TABLE_V2: '/v2/leaderboard/active-game-table-lb',
+  GET_USER_LEADERBOARD_EARNINGS: '/v2/leaderboard/user/earnings',
+  GET_LEADERBOARD_WINNING_LEDGER: '/v2/leaderboard/user/winning-ledger',
   RETRIEVE_REFERRALCODE: '/user/referral/refer',
   RETRIEVE_REFERRALCODE_V2: '/v2/user/referral/refer',
   RETRIEVE_REFERRALTRANSACTON: '/user/referral/transaction',
@@ -106,6 +108,8 @@ export const API_PATH = {
   UPDATE_FIREBASE_DEVICE_TOKEN: '/oauth/activate/update-device-token',
   RETRIEVE_STATES_LIST: '/state',
   DELETE_DEBIT_CARD: '/user/payment/credential',
+  FTD_BONUS_OVERVIEW: 'user/locked-bonus/overview',
+  FTD_BONUS_LEDGER: '/user/locked-bonus/ledger',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',

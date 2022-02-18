@@ -2,11 +2,11 @@ import { StyleSheet } from 'react-native'
 
 import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     shadowColor: colors.palette.black,
     borderRadius: 6,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
   },
   Disabled: {
     borderWidth: 1,
@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
   },
   ContainerWithShadow: {
     borderRadius: 6,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
 
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
