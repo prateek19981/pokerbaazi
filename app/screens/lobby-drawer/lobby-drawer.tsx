@@ -1,5 +1,5 @@
 import React, { useCallback, FunctionComponent } from 'react'
-import { Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Linking, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,6 +13,7 @@ import HandHistoryIcon from './assets/hand-history.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { styles } from './lobby-drawer.styles'
+import { FileLogger } from 'react-native-file-logger'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -41,6 +42,19 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
       </TouchableOpacity>
     ))
+  }
+
+  const sendZoomLogs = async () => {
+    try {
+      await FileLogger.sendLogFilesByEmail({
+        to: 'bhavya.saini@moonshinetechnology.com',
+        subject: 'Zoom logs',
+        body: 'Zoom logs'
+      })
+    } catch (e) {
+      Alert.alert('Error Message', e.message)
+    }
+
   }
 
   return (
@@ -178,6 +192,14 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>{'App Settings'}</Text>
           </TouchableOpacity>
         )}
+        {!Device.isRelease && <TouchableOpacity
+          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          onPress={sendZoomLogs}
+          style={styles.Button}
+        >
+          <Icon name={'more-terms'} size={20} />
+          <Text style={styles.MenuItemText}>{'Send Zoom Logs'}</Text>
+        </TouchableOpacity>}
         {Device.isFree && (
           <TouchableOpacity
             activeOpacity={config.BUTTON_ACTIVE_OPACITY}
@@ -259,7 +281,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
         </View>}
         <View style={styles.AppVersionContainer}>
-          <Text style={styles.AppVersionText}>Zoom Version: {'UAT25' || getDisplayVersion()}</Text>
+          <Text style={styles.AppVersionText}>Zoom Version: {'UAT26' || getDisplayVersion()}</Text>
           {Device.isIOS &&
             <View style={styles.AppVersionLogoContainer}>
               <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />

@@ -5,6 +5,7 @@ import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { initFonts, initIcons, initTheme } from '@theme'
+import { FileLogger } from "react-native-file-logger"
 
 import {
   AudioPlayerComponent,
@@ -33,6 +34,7 @@ import { CleverTap, initFirebaseMessaging, Sentry, Shield } from '@services'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
 import { LoginErrorModal } from './components/error-login'
+import * as RNFS from 'react-native-fs'
 
 ReactScreens.enableScreens()
 
@@ -137,6 +139,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
     await attachScreenshotListener()
+
+    FileLogger.configure({
+      logsDirectory: RNFS.ExternalDirectoryPath + '/zoom-logs/',
+      maximumNumberOfFiles: 20,
+      captureConsole: true
+    })
 
     return true
 

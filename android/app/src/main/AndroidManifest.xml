@@ -156,7 +156,7 @@
         tools:replace="android:resource" />
     </provider>
 
-  <!-- Define a FacebookContentProvider for sharing content over facebook app -->
+    <!-- Define a FacebookContentProvider for sharing content over facebook app -->
     <provider
       android:authorities="@string/facebook_content_provider"
       android:name="com.facebook.FacebookContentProvider"

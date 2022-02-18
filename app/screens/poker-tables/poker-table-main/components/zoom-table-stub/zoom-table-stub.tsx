@@ -1,5 +1,5 @@
-import React, { useCallback, useRef, useState } from 'react'
-import { Alert } from 'react-native'
+import React, { useCallback, useRef, useState, useEffect } from 'react'
+import { Alert, BackHandler } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomImage, CustomImageBackground } from '@components'
@@ -22,6 +22,23 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   const maxBuyIn = route?.params?.maxBuyIn
   const balance = route?.params?.balance
   const [isTableLoading, setTableLoading] = useState(false)
+
+  useEffect(() => {
+    const hardwareBackAction = () => {
+      store.PokerTables.setJoinSimilarInProgress(false)
+      navigation.navigate('SwitchTabs', {
+        screen: 'PokerTableMain',
+        params: { openTableIds: null, disableAnimation: true },
+      })
+      return true
+    }
+
+    const backHandler = BackHandler.addEventListener('hardwareBackPress', hardwareBackAction)
+
+    return () => {
+      backHandler.remove()
+    }
+  }, [])
 
   const handleTableLoading = () => {
     if (isTableLoading) {

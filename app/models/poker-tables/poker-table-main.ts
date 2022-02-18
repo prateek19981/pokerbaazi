@@ -7,6 +7,7 @@ import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { v4 as uuid } from 'uuid'
 import { config } from '@config'
+import { Sentry } from '@services'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -155,36 +156,41 @@ const pokerTableMainActions = (self) => ({
   joinZoomTable: flow(function*(buyInAmount) {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
-    let resolver
-    const promise = new Promise(resolve => { resolver = resolve })
-    // TODO - Check if once can be used instead of on and check promise
-    Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-      self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
-        resolver(data)
+    try {
+      let resolver
+      const promise = new Promise(resolve => { resolver = resolve })
+      // TODO - Check if once can be used instead of on and check promise
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
+          resolver(data)
+        })
       })
-    })
 
-    self.activeTable.c.joinSimilar(buyInAmount)
-    const tableData = yield promise
-    Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-      self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
-    })
-    if (tableData.isJoinSimilartable && tableData.tableName) {
-      const tableInfo = {
-        roomId: tableData.tableName,
-        serverAddress: tableData.serverAddress,
-        newGameEngine: true,
-        gameId: self.activeTable.c.roomProperties.miniGameTypeId,
-        id: tableData.tableName.replaceAll(' ', '-') + uuid(),
-        lobbyId: 11
+      self.activeTable.c.joinSimilar(buyInAmount)
+      const tableData = yield promise
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+      })
+      if (tableData.isJoinSimilartable && tableData.tableName) {
+        const tableInfo = {
+          roomId: tableData.tableName,
+          serverAddress: tableData.serverAddress,
+          newGameEngine: true,
+          gameId: self.activeTable.c.roomProperties.miniGameTypeId,
+          id: tableData.tableName.replaceAll(' ', '-') + uuid(),
+          lobbyId: 11
+        }
+
+        const table = PokerTableViewNewModel.create(tableInfo)
+        self.openTables.push(table)
+
+        return table
       }
-
-      const table = PokerTableViewNewModel.create(tableInfo)
-      self.openTables.push(table)
-
-      return table
+      return null
+    } catch (e) {
+      Sentry.log(`Join Similar issue - ${JSON.stringify(e)}`)
+      return null
     }
-    return null
   }),
 
   joinTable: flow(function*() {
