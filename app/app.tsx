@@ -126,10 +126,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     // Initialize firebase app
     await store.AuthStore.init()
-    FileLogger.configure({
-      logsDirectory: `${RNFS.DocumentDirectoryPath}/zoom-logs/`,
-      maximumNumberOfFiles: 10
-    })
 
     // As requested by Avneet, we should not wait for the following calls' execution.
     // This may or may not lead to race condition issues. E.g. following calls may not
@@ -143,6 +139,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
     await attachScreenshotListener()
+
+    FileLogger.configure({
+      logsDirectory: RNFS.ExternalDirectoryPath + '/zoom-logs/',
+      maximumNumberOfFiles: 20,
+      captureConsole: true
+    })
 
     return true
 
