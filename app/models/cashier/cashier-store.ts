@@ -35,7 +35,8 @@ export const CashierModel = types
     releaseDocument: '',
     bonusType: '',
     aadharDigilockerUrl: '',
-    bonusModalData: {}
+    bonusModalData: {},
+    ftdBonusAmount: 0
   }))
   .actions(self => ({
     updateCashierDetails: balances => {
@@ -49,6 +50,7 @@ export const CashierModel = types
       self.minimumDeposit = +balances.real.minimum_deposit
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
+      self.ftdBonusAmount = balances?.fpp_bonus?.total || 0
     },
 
     setRedeemBonusAmount: (amount = 0) => {
@@ -94,6 +96,7 @@ export const CashierModel = types
       self.signUpBonusType = ''
       self.pendingBonuses = []
       self.neverShowBonusModal = false
+      self.ftdBonusAmount  = 0
     },
   }))
   .actions(self => ({

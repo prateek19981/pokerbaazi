@@ -1,0 +1,99 @@
+import React, { useRef } from 'react'
+import { View, Text, ImageBackground, Image } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { colors, Icon } from '@theme'
+
+import { styles } from './styles'
+import { useStores } from '@models'
+import { config } from '@config'
+import { images } from '@utils'
+
+const buttonsConfig = (code) => {
+  return {
+    buttons: {
+      leftButton: {
+        title: "View Details",
+        navigateTo: "BrowserView",
+        navigationParams: {
+          uri: config.FTD_BONUS_DETAILS,
+          showHeader: false
+        }
+      },
+      rightButton: {
+        title: "Get Bonus Now",
+        navigateTo: "CashierAddCash",
+        navigationParams: { couponApplied: code, couponMinDeposit: 0 }
+      },
+    }
+  }
+}
+
+const ArrowIcon = () => <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
+
+const BannerFooter = ({ config }) => {
+  const { buttons } = config()
+  const navigation = useNavigation()
+
+  const onLeftActionPress = () => {
+    navigation.navigate(buttons.leftButton.navigateTo, buttons.leftButton.navigationParams)
+  }
+
+  const onRightActionPress = () => {
+    navigation.navigate(buttons.rightButton.navigateTo, buttons.rightButton.navigationParams)
+  }
+
+  return (
+    <View style={styles.TileFooter}>
+      {
+        buttons.leftButton
+          ? <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
+            <Text style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</Text>
+            <ArrowIcon />
+          </CustomTouchableOpacity> : null
+      }
+      {buttons.rightButton
+        ? (
+          <>
+            <View style={styles.Divider} />
+            <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
+              <Text style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</Text>
+              <ArrowIcon />
+            </CustomTouchableOpacity>
+          </>
+          ) : null
+      }
+    </View>
+  )
+}
+export const FTDHomeTileView = observer(() => {
+  const navigation = useNavigation()
+  const store = useStores()
+  const { ftdFeaturedCode, ftdPromotionMsg } = store.UserStore.ftdBonus
+  const onContainerPress = () => navigation.navigate('CashierAddCash', { couponApplied: ftdFeaturedCode, couponMinDeposit: 0 })
+
+  const TileView = () => (
+    <View style={styles.ImageBgContentContainer}>
+      <CustomImage resizeMode={'contain'} source={images['image_bonus']} style={styles.WinningHeaderIcon} />
+      <View style={styles.WinningTitleContainer}>
+        <Text style={styles.TitleText}>Add Cash To Claim Bonus</Text>
+        <Text style={styles.WinningSubTitleText}>{ftdPromotionMsg}</Text>
+      </View>
+    </View>
+  )
+
+  return (
+    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+      <ImageBackground
+        source={images['ftd-home-bg']}
+        style={styles.ImageBgStyle}
+        imageStyle={styles.ImageBgImageStyle}
+      >
+        <TileView />
+      </ImageBackground>
+      <BannerFooter config={() => buttonsConfig(ftdFeaturedCode)}/>
+    </CardView>
+  )
+})

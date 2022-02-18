@@ -1,6 +1,7 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
 import { Device } from './device'
+import { get } from 'mobx'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
 
@@ -654,6 +655,7 @@ export const images = {
   'image_up_green_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-deal/assets/up-green-icon.png')),
   'image_down_red_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-deal/assets/down-red-icon.png')),
   'image_transactions': getSource(require('../screens/cashier-main/assets/transactions/transactions.png')),
+  'image_bonus': getSource(require('../screens/cashier-main/assets/bonus/bonus.png')),
   'image_lock': getSource(require('../screens/cashier-main/assets/lock/lock.png')),
   'image_offers': getSource(require('../screens/cashier-main/assets/offers/offers.png')),
   'image_coins_summary': getSource(require('../screens/cashier-main/assets/coins-summary/coins-summary.png')),
@@ -760,6 +762,19 @@ export const images = {
   'poker-school-coin-card': getSource(require('../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.png')),
   'poker-school-heart-image': getSource(require('../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),
   'poker-school-otp-image': getSource(require('../screens/poker-school-guest-one-time-password/assets/poker-school-otp-image.png')),
+  'image-confetti': getSource(require('../components/how-to-card/assets/confetti.png')),
+  'image-ftd-unlocked': getSource(require('../components/how-to-card/assets/open-lock.png')),
+  'image-ftd-poker-table': getSource(require('../components/how-to-card/assets/poker-table.png')),
+  'image-ftd-coins-cash': getSource(require('../components/how-to-card/assets/coins-cash.png')),
+  'image-ftd-casino': getSource(require('../components/how-to-card/assets/casino-app.png')),
+  'blinds': getSource(require('../screens/ftd-bonus-details/assets/blinds.png')),
+  'bonus-claimed-icon': getSource(require('../screens/ftd-bonus-details/assets/bonus-claimed-icon.png')),
+  'bonus-claimed-text': getSource(require('../screens/ftd-bonus-details/assets/bonus-claimed-text.png')),
+  'bonus-ledger-header-icon': getSource(require('../screens/ftd-bonus-details/assets/bonus-ledger-header-icon.png')),
+  'casino-chip': getSource(require('../screens/ftd-bonus-details/assets/casino-chip.png')),
+  'money': getSource(require('../screens/ftd-bonus-details/assets/money.png')),
+  'unlocked-bonus': getSource(require('../screens/ftd-bonus-details/assets/unlocked-bonus.png')),
+  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png'))
 }
 
 export const initImages = () => {

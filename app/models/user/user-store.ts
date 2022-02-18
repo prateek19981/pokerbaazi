@@ -14,7 +14,7 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 export const UserModel = types
-  .model('UserDetailsStore', {})
+  .model('UserDetailsStore', { showHowToUnlockFtd: true })
   .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({ ...userInitialData }))
@@ -24,7 +24,7 @@ export const UserModel = types
      * Updates the model based on the data received in account-api-invokes response
      */
     updateUserDetail: (data) => {
-      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings } = data
+      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus } = data
 
       if (personalInformation) {
         self.personalInformation = personalInformation
@@ -46,6 +46,9 @@ export const UserModel = types
       }
       if (lifetimeLbWinnings) {
         self.lifetimeLbWinnings = lifetimeLbWinnings
+      }
+      if (ftdBonus) {
+        self.ftdBonus = ftdBonus
       }
     },
 
@@ -474,6 +477,9 @@ export const UserModel = types
         { key: 'mobile', value: mobile }
       ])
     },
+    hideHowToUnlockFtdBonus: () => {
+      self.showHowToUnlockFtd = false
+    }
   }))
 
 export type UserStoreType = typeof UserModel.Type;

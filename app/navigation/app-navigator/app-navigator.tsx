@@ -110,6 +110,7 @@ import {
   CashLeaderboardListing,
   CompleteLeaderboardListing,
   CashierGiftCard,
+  FTDBonusDetails,
   CashierGiftCardStatus,
   PanVerifySuccessBonus,
   FantasyGameView,
@@ -140,7 +141,7 @@ import {
   PokerSchoolGuestResetPasswordSuccess,
   PokerSchoolGuestPasswordExpired,
   PokerSchoolGuestActivateLegacyUser,
-  PokerSchoolGuestAutoLogout
+  PokerSchoolGuestAutoLogout,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
@@ -361,6 +362,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LobbyWinnersModal' component={LobbyWinnersModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='FTDBonusDetails' component={FTDBonusDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name='DrawerMyTickets' component={DrawerMyTickets} options={styles.mainScreenConfig}/>

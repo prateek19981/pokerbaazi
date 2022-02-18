@@ -52,6 +52,7 @@ import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
+import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -97,6 +98,7 @@ const rootStoreProps = {
   StaticStore: types.optional(StaticDataModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),
+  FTDBonusStore: types.optional(FTDBonusModel, {}),
 
   WalletTransactionStore: types.optional(WalletTransactionModel, {}),
   LeaderboardStore: types.optional(LeaderboardModel, {}),

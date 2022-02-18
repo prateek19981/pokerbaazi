@@ -108,6 +108,8 @@ export const API_PATH = {
   UPDATE_FIREBASE_DEVICE_TOKEN: '/oauth/activate/update-device-token',
   RETRIEVE_STATES_LIST: '/state',
   DELETE_DEBIT_CARD: '/user/payment/credential',
+  FTD_BONUS_OVERVIEW: 'user/locked-bonus/overview',
+  FTD_BONUS_LEDGER: '/user/locked-bonus/ledger',
 
   /* Uses game api endpoint */
   GET_LOGIN_TOKEN: '/v2/login-token',

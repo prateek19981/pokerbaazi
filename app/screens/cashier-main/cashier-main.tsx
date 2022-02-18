@@ -26,6 +26,12 @@ const otherSectionItems = [
     navigateTo: 'CashierTransactions'
   },
   {
+    title: translate('accountApi.ftdBonusTitle'),
+    description: translate('accountApi.ftdBonusSubText'),
+    icon: 'image_bonus',
+    navigateTo: 'FTDBonusDetails'
+  },
+  {
     title: translate('accountApi.cashierOffersTitle'),
     description: translate('accountApi.cashierOffersSubText'),
     icon: 'image_offers',
@@ -101,6 +107,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
     commission,
     practiceChips,
     pendingBonuses,
+    ftdBonusAmount,
     /* rewardPoints */
   } = store.CashierStore
 
@@ -150,6 +157,13 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
       'accountApi.lockedAmountInfoHeader',
       'accountApi.lockedAmountInfoMessage',
       // 'accountApi.lockedAmountInfoNote'
+    )
+  }
+
+  const openLockedBonusModal = () => {
+    openDialog(
+      'cashier.lockedFtdBonusInfoHeader',
+      'cashier.lockedFtdBonusInfoMessage',
     )
   }
 
@@ -427,6 +441,17 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
               />
           }
+          {
+            (ftdBonusAmount > 0) &&
+            <CashierBalanceItem
+              title={translate('cashier.ftdBonusAmount')}
+              actionButtonLabel={translate('cashier.detail')}
+              value={ftdBonusAmount}
+              isRealMoney={true}
+              onInfoIconPress={openLockedBonusModal}
+              onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
+            />
+          }
         </CardView>
       </>
     )
@@ -471,6 +496,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
       {
         otherSectionItems
           .filter(item => item.navigateTo !== 'DrawerAccountSecurity' || !!passwordStatus)
+          .filter(item => item.navigateTo !== 'FTDBonusDetails' || ftdBonusAmount > 0)
           .map((item, index) => (
             <CashierOtherItem
               key={`${item.title}-${index}`}

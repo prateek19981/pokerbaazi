@@ -107,6 +107,7 @@ export * from './lobby-rewards/components/store-reward-address-detail-screen/sto
 
 export * from './fantasy-game-view/fantasy-game-view'
 export * from './poker-tables'
+export * from './ftd-bonus-details/ftd-bonus-details'
 
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS

@@ -119,7 +119,12 @@ export const userInitialData = {
   },
   kycButton: KYC_BUTTON.START,
   states: [],
-  selectedStateName: ''
+  selectedStateName: '',
+  ftdBonus: {
+    ftdStatus: false,
+    ftdPromotionMsg: "",
+    ftdFeaturedCode: "",
+  }
 }
 
 export const UserStoreData = {
@@ -178,6 +183,11 @@ export const UserStoreData = {
     status: '',
     message: ''
   },
+  ftdBonus: {
+    ftdStatus: false,
+    ftdPromotionMsg: "",
+    ftdFeaturedCode: "",
+  }
 }
 
 export const KycStep = {

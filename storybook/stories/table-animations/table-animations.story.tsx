@@ -1009,18 +1009,18 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
             />
           ))}
         </View>
-        {/* <View style={styles.Column}> */}
+        {/* <View style={ftdBonusProgressStyles.Column}> */}
         {/*  { */}
         {/*    new Array(6).fill(0).map((v, i) => */}
         {/*      <Button */}
         {/*        key={`shift-${i}`} */}
         {/*        // title={`${i + 1}`} */}
         {/*        title={`${i + 1}`} */}
-        {/*        titleStyle={styles.TableButtonTitle} */}
-        {/*        buttonStyle={styles.SpinButton} */}
+        {/*        titleStyle={ftdBonusProgressStyles.TableButtonTitle} */}
+        {/*        buttonStyle={ftdBonusProgressStyles.SpinButton} */}
         {/*        // onPress={() => dealerShow(0, i)} */}
         {/*        // onPress={() => points.shiftSeats(i + 1, 0, 10000)} */}
-        {/*        containerStyle={styles.ButtonContainer} */}
+        {/*        containerStyle={ftdBonusProgressStyles.ButtonContainer} */}
         {/*        onPress={() => chipRef.current.updatePotsAmounts(0, */}
         {/*          Array(i + 1).fill(0).map(() => Math.round(Math.random() * 1000)) */}
         {/*        )} */}

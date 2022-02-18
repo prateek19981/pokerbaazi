@@ -222,6 +222,8 @@
     "cashierOffersSubText": "View latest offers and promotions",
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
     "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
+    "ftdBonusTitle": "Bonus Enquiry",
+    "ftdBonusSubText": "View unlocked bonus summaries",
     "cashierAccountSecurity": "Account Security",
     "cashierAccountSecuritySubText": "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
@@ -597,7 +599,10 @@
     "expiryMessage": "Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
-    "voucher": "Gift Card"
+    "voucher": "Gift Card",
+    "ftdBonusAmount": "Locked Bonus",
+    "lockedFtdBonusInfoHeader": "hey there",
+    "lockedFtdBonusInfoMessage": "hey there"
   },
 
   "pokerSchoolApi": {
@@ -759,5 +764,10 @@
     "infoDescriptionWeek": "Total winnings from Monday to Sunday for current week",
     "infoHeaderMonth": "This month means",
     "infoDescriptionMonth": "Total winnings for current month"
+  },
+
+  "ftdBonus": {
+    "unlocked": "Total amount that has been unlocked out of the total bonus claimed.",
+    "totalClaimed": "Total bonus availed after using FTD bonus code."
   }
 }

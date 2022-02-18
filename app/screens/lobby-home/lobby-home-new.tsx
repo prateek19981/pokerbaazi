@@ -17,6 +17,7 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { FTDHomeTileView } from './components/ftd-bonus'
 
 const recentlyPlayedCache = {}
 
@@ -95,7 +96,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       store.CashierStore.getPendingBonus(true)
 
       trackScreenView("Home")
-      await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings'])
+      await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings', 'ftd_details'])
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
@@ -476,6 +477,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
+        case "FTD_HOME_TILE": return  !store.UserStore.ftdBonus.ftdStatus ?
+          (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <FTDHomeTileView />
+            </View>
+          )
+          :
+          null
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (

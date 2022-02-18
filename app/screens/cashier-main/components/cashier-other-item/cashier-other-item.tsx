@@ -13,9 +13,9 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
-  const { navigateTo, icon, title, description } = props
+  const { navigateTo, icon, title, description, options } = props
 
-  const onPress = useRef(() => navigation.navigate(navigateTo)).current
+  const onPress = useRef(() => options ? navigation.navigate(navigateTo, JSON.parse(options)) : navigation.navigate(navigateTo)).current
 
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
