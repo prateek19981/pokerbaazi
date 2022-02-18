@@ -96,7 +96,7 @@ export const CashierModel = types
       self.signUpBonusType = ''
       self.pendingBonuses = []
       self.neverShowBonusModal = false
-      self.ftdBonusAmount  = 0
+      self.ftdBonusAmount = 0
     },
   }))
   .actions(self => ({
