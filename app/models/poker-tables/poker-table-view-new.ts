@@ -188,7 +188,6 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-          const response = await self.getUserBalanceInfo()
           const currentUserName = self.room.sfs.mySelf._name
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
@@ -204,21 +203,15 @@ const pokerTableModelHooks = (self) => ({
             tableId: self.id,
             maxBuyIn: self.room.roomProperties.maxBuyIn,
             minBuyIn: self.room.roomProperties.minBuyIn,
-            zoomLobbyName: zoomLobbyProperties.lobbyName,
-            zoomLobbyAddress: self.zoomLobbyAddress
+            roomName: zoomLobbyProperties.lobbyName,
+            serverAddress: self.zoomLobbyAddress,
           }
-          if (response.success) {
-            zoomBuyIn = {
-              ...zoomBuyIn,
-              ...response,
-            }
-          }
-          const gameState: any = { }
+          const gameState: any = {}
 
           gameState.gameTableMessagesDetails = {
             id: 299,
             message: 'You need to add more chips to the table in order to continue.',
-            timestamp: null
+            timestamp: null,
           }
           gameState.zoomBuyIn = zoomBuyIn
           // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)

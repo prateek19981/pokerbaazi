@@ -202,4 +202,12 @@ export const styles = StyleSheet.create({
     lineHeight: 21,
     marginHorizontal: 8,
   } as TextStyle,
+
+  LoaderContainer: {
+    position: 'absolute',
+    alignSelf: 'center',
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
+    width: "100%",
+  } as ViewStyle,
 })

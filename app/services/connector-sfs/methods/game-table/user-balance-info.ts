@@ -10,10 +10,8 @@ async function processUserBalanceInfo(this: SfsConnector, response) {
   return result
 }
 
-async function getUserBalanceInfo(this: SfsConnector) {
+async function getUserBalanceInfo(this: SfsConnector, roomName) {
   try {
-    console.log("zoomloby11111..........")
-    // this.sfs.send(new SFS2X.ExtensionRequest(USER_BALANCE_INFO, null))
 
     const response: any = await this.emitAsync(
       USER_BALANCE_INFO,
@@ -25,8 +23,8 @@ async function getUserBalanceInfo(this: SfsConnector) {
         },
       ],
       10000,
+      roomName
     )
-    console.log("zoomloby2222..........", response)
     return response[USER_BALANCE_INFO]
   } catch (err) {
     console.error(err)

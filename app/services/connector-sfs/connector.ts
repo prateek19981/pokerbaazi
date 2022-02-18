@@ -613,7 +613,6 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
-      [CONSTANTS.USER_BALANCE_INFO]: userBalanceInfo
     }
   }
 
@@ -821,7 +820,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   // TODO: Need to refactor emitAsync
-  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -898,7 +897,7 @@ export class SfsConnector extends SfSBaseConnector {
         }
 
         try {
-          this.sfs.send(new SFS2X.ExtensionRequest(type, params))
+          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.sfs.getRoomByName(roomName)))
         } catch (err) {
           console.error(err)
           reject(err)

@@ -1,3 +1,6 @@
+import { MutableRefObject } from "react";
+import { ActivityIndicator, View } from "react-native";
+
 export interface ZoomModalBuyInComponentProps {
   bigBlind: number
   smallBlind: number
@@ -7,4 +10,6 @@ export interface ZoomModalBuyInComponentProps {
   isLoading: boolean
   buyInData: any
   handleBuyInData: any
+  loaderRef: MutableRefObject<ActivityIndicator>
+  loaderContainerRef: MutableRefObject<View>
 }

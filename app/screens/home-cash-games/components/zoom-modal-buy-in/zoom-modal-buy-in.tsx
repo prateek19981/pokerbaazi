@@ -19,7 +19,7 @@ const screenId = 'PokerModalTopup'
 
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading, buyInData, handleBuyInData } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading, buyInData, handleBuyInData, loaderRef, loaderContainerRef } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -208,10 +208,13 @@ const ZoomModalBuyInComponent = memo(
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.ModalContainer}
+        loaderContainerStyle={styles.LoaderContainer}
         modalStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
         enableSwipe={false}
+        loaderRef={loaderRef}
+        loaderContainerRef={loaderContainerRef}
       >
         <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
@@ -326,7 +329,10 @@ interface ZoomModalBuyInProps {
 export const ZoomModalBuyIn = observer(
   (props: ZoomModalBuyInProps, ref) => {
     const zoomGameBuyIn = useRef(null)
+    const loaderRef = useRef<View>(null)
+    const loaderContainerRef = useRef<View>(null)
 
+    const store = useStores()
     const [data, setData] = useState({
       tableId: null,
       bigBlind: null,
@@ -378,19 +384,38 @@ export const ZoomModalBuyIn = observer(
         maxBuyIn: roundedMaxBuyIn,
         sliderContent: `${roundedMaxBuyIn}`,
       })
-      if (data.zoomLobbyName) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.zoomLobbyName)
+      if (data.roomName) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.roomName)
       }
 
-      if (data.zoomLobbyAddress) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.zoomLobbyAddress)
+      if (data.serverAddress) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
       }
 
     }).current
 
+    const loaderHide = () => {
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    }
+
+    const loaderShow = () => {
+      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
+    }
+    
     const show = async (data) => {
-      StatusBar.setHidden(false)
+      loaderShow()
       zoomGameBuyIn.current && zoomGameBuyIn.current.show()
+      StatusBar.setHidden(false)
+      let updatedData = data
+
+      // No need to join lobby again in case of join similar
+      if(!data.alreadyJoined){
+        await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
+        const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+        updatedData = { ...data, ...response }
+      }
       const { smallBlind, bigBlind, tableId } = data
 
       setData({
@@ -399,7 +424,9 @@ export const ZoomModalBuyIn = observer(
         bigBlind,
         tableId,
       })
-      updateModalUI(data)
+
+      loaderHide()
+      updateModalUI(updatedData)
     }
 
     const hide = (handleModal = true) => {
@@ -422,6 +449,8 @@ export const ZoomModalBuyIn = observer(
         onPress={props.onPress}
         isLoading={props.isLoading}
         buyInData={buyInData}
+        loaderRef={loaderRef}
+        loaderContainerRef={loaderContainerRef}
         handleBuyInData={handleBuyIndata}
       />
     )
