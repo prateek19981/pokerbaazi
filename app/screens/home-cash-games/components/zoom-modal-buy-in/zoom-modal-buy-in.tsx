@@ -371,6 +371,11 @@ export const ZoomModalBuyIn = observer(
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
       }
+      else{
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
+      }
+
 
       if(balance < maxBuyIn && balance > minBuyIn){
         roundedMaxBuyIn = Math.floor(balance)
