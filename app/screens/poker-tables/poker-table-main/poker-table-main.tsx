@@ -103,11 +103,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else if (gameState.state?.isZoomGame) {
+        const response = await store.PokerTables.activeTable.getUserBalanceInfo()
         const currentTableConfigId = store.PokerTables.activeTable.c.roomProperties.configId
         const currentConfigIdArr = store.PokerTables.openTables.filter(table => table.c.configId === currentTableConfigId)
         if (gameState.state?.isJoinSimilarTableAllowed && gameState?.state.maxTablesPerUser > currentConfigIdArr.length) {
           store.PokerTables.setJoinSimilarInProgress(true)
-          navigation.navigate('ZoomTableStub')
+          navigation.navigate('ZoomTableStub', {
+            ...response
+          })
 
         } else {
           Alert.alert(
