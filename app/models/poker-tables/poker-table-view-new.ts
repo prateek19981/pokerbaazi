@@ -180,7 +180,7 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  quitTableListener: async (data) => {
+  quitTableListener: (data) => {
     if (isAlive(self)) {
       // Code = 1 -> QUIT_TABLE_DUE_TO_BUST_OUT
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
@@ -197,7 +197,7 @@ const pokerTableModelHooks = (self) => ({
             timestamp: Date.now(),
           })
           const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-          let zoomBuyIn = {
+          const zoomBuyIn = {
             smallBlind: self.room.roomProperties.smallBlind,
             bigBlind: self.room.roomProperties.bigBlind,
             tableId: self.id,
@@ -211,7 +211,7 @@ const pokerTableModelHooks = (self) => ({
           gameState.gameTableMessagesDetails = {
             id: 299,
             message: 'You need to add more chips to the table in order to continue.',
-            timestamp: null,
+            timestamp: null
           }
           gameState.zoomBuyIn = zoomBuyIn
           // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
@@ -228,6 +228,7 @@ const pokerTableModelHooks = (self) => ({
           const tableGameState = useGameState(self.roomId)
           tableGameState.resetGameState(self.roomId)
           self.roomId = `Zoom-buy-in-${tableIndex}`
+
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
