@@ -202,6 +202,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  LinkTextSmall: {
+    fontSize: 11
+  } as TextStyle,
+
   FirstBottomButton: {
     marginBottom: 20,
   } as ViewStyle,

@@ -373,7 +373,12 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   style={styles.FirstBottomButton}
                 >
                   <View style={styles.FirstBottomButtonContentContainer}>
-                    <Text style={styles.LinkText}>Satellite to {tourney.tourneyName}</Text>
+                    <Text
+                      numberOfLines={1}
+                      style={[styles.LinkText, tourney.tourneyName?.length > 30 && styles.LinkTextSmall]}
+                    >
+                      Satellite to {tourney.tourneyName}
+                    </Text>
                     <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
                   </View>
                 </CustomTouchableOpacity>
