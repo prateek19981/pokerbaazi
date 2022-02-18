@@ -3,7 +3,7 @@ import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView, CustomImage, GenericErrorLottie } from '@components'
+import { CardView, CustomGradient, CustomImage, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, getCountDownTime, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -25,7 +25,7 @@ const gameTypeBadge = {
 
 enum GAME_VARIANT {
   texas = `HOLD'EM`,
-  plo = 'PLO',
+  plo = 'PLO 4/5/6',
 }
 
 enum BUTTON_TEXT {
@@ -233,7 +233,15 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
         </View>
       </View>
       {listType === LeaderboardGameType.Cash && (
-        <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
+        item.gameType === 'plo' ? <CustomGradient
+          colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
+          useAngle={true}
+          angle={90}
+          style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}
+        >
+          <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
+        </CustomGradient>
+          : <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
           <Text style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</Text>
         </View>
       )}
