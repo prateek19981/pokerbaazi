@@ -140,6 +140,7 @@ export default {
   CHAT_WITH_US: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   BAAZI_FAIR_PLAY: 'https://mobile.pokerbaazi.com/static-web/fairplay.html',
   SATELLITE_EXPLANATION: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
+  FTD_BONUS_DETAILS: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
   SUPPORT_CONFIG: {
     EMAIL_ID: 'playerrelations@pokerbaazi.com',
   },
