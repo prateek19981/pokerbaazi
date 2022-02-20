@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite'
 
 import { ScreenHeader, TinyCarousel, FilterButtons, LoadProgress } from '@components'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { LeaderboardGameType } from '@constants'
 
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 import { RecentWinnings } from '../components/recent-winnings/recents-winnings'
 
 import { makeStyles } from './cash-leaderboard-listing.styles'
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
-import { useTheme } from '@theme'
 
 export const CashLeaderboardListing = observer((props:any) => {
   const { colors, isDark } = useTheme()
@@ -43,27 +43,24 @@ export const CashLeaderboardListing = observer((props:any) => {
     return () => {
       store.LeaderboardStore.updateCashListData([])
       store.LeaderboardStore.updateCashPromotion(null)
+      store.LeaderboardStore.filterDetails.clearFilters()
     }
   }, [])
 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} />
-      {banners && <TinyCarousel tournamentBanners={banners} from={promotionType} />}
+      { banners && <TinyCarousel tournamentBanners={banners} from={promotionType} /> }
       <View style={[styles.FilterContainer, banners && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilter}/>
       </View>
       <RecentWinnings />
       <View style={styles.FlatListContainer}>
-        {isLoading
-          ? <LoadProgress/>
-          : (
-            <LeaderboardList
-              listData={filteredCashLeaderBoard}
-              listType={'cash'}
-              promotionType={promotionType}
-            />
-            )}
+        {
+          isLoading
+            ? <LoadProgress/>
+            : <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={promotionType} />
+        }
       </View>
     </View>
   )

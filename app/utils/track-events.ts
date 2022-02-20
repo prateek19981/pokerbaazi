@@ -181,7 +181,7 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
 
 const trackEventBranchRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    RNBranch.default.setIdentity(userId.toString())
+    userId && RNBranch.default.setIdentity(userId.toString())
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.CompleteRegistration)
     event.customData = {
       'method': method?.toString() || '',
@@ -201,7 +201,7 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
 
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
-    RNBranch.default.setIdentity(userId.toString())
+    userId && RNBranch.default.setIdentity(userId.toString())
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Login)
     event.customData = {
       'method': method?.toString() || '',
@@ -240,7 +240,9 @@ const trackEventShieldRegistration = async (userId, username, signUpCode, method
 
 const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    await analytics().setUserId(userId?.toString() || '')
+    if (userId) {
+      await analytics().setUserId(userId?.toString())
+    }
     await analytics().logSignUp({ method: method?.toString() || '' })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
@@ -251,7 +253,9 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
 
 const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
   try {
-    await analytics().setUserId(userId?.toString())
+    if (userId) {
+      await analytics().setUserId(userId?.toString())
+    }
     await analytics().logLogin({ method: method?.toString() || '' })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
@@ -424,25 +428,23 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       hit_timestamp: Date.now().toString()
     }
 
-    await analytics().setUserId((authDetails?.userId || '').toString())
+    if (authDetails?.userId) {
+      analytics().setUserId((authDetails.userId).toString())
+    }
     await analytics().logEvent(eventName.toString(), data)
 
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
-    console.error('Exception in trackCustomEventFirebase', e)
-    console.error('Tried user: ', authDetails, eventName, eventData)
+    console.error('trackCustomEventFirebase - Tried user: ', authDetails, eventName, eventData)
   }
 }
 
 const trackScreenViewFirebase = (screenView: string) => {
-  analytics().logScreenView({
-    'screen_name': screenView,
-    'screen_class': screenView,
-  }).then(() => {})
+  analytics().logScreenView({ 'screen_name': screenView, 'screen_class': screenView })
 }
 
 export const trackCustomEvent = (eventName: string, authDetails: any, eventData: any = {}) => {
-  trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
+  trackCustomEventFirebase(authDetails, eventName, eventData)
 }
 
 export const trackScreenView = (screenView: string) => {

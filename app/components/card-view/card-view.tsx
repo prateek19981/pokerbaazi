@@ -1,19 +1,21 @@
 import React, { memo, useRef } from 'react'
 import { Animated, View } from 'react-native'
 
+import { useTheme } from '@theme'
+
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { CardViewProps } from './card-view.props'
 import { shadow, makeStyles } from './card-view.styles'
-import { useTheme } from '@theme'
 
 const DEFAULT_SPEED = 75
+const SHADOW_RATIO = 1
 
-export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps> = memo(props => {
+const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
+  const { disabled, style, speed = DEFAULT_SPEED, shadowRatio = SHADOW_RATIO, ...rest } = props
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, shadowRatio = 1 } = props
 
   const animated = useRef(new Animated.Value(1)).current
 
@@ -34,10 +36,12 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
       useNativeDriver: false,
     }).start()
   }
+
   const translateY = animated.interpolate({
     inputRange: [0, 1],
     outputRange: [0, -10],
   })
+
   return (
     <Animated.View style={[
       styles.Container,
@@ -46,65 +50,50 @@ export const RenderCardViewWithAnimation: React.FunctionComponent<CardViewProps>
       { transform: [{ translateY }] },
     ]}>
       <CustomTouchableOpacity
-        disabled={disabled || !onPress}
         activeOpacity={1}
-        onPress={onPress}
+        isAnimated={true}
+        disabled={disabled}
         onPressIn={shadowInActive}
         onPressOut={shadowActive}
-      >
-        {children}
-      </CustomTouchableOpacity>
+        {...rest}
+      />
     </Animated.View>
   )
 })
 
-const renderCardViewWithTouchable = (children, style, disabled, onPress) => {
+const TouchableCardView = (props: CardViewProps) => {
+  const { style, ...rest } = props
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  return (
-    <CustomTouchableOpacity
-      style={[styles.ContainerWithShadow, style]}
-      disabled={disabled || !onPress}
-      onPress={(onPress)}
-    >
-      {children}
-    </CustomTouchableOpacity>)
+  return (<CustomTouchableOpacity style={[styles.ContainerWithShadow, style]} {...rest} />)
 }
 
-const renderCardView = (children, style) => {
+const DefaultCardView = (props:CardViewProps) => {
+  const { style, ...rest } = props
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  return (
-    <View style={[
-      styles.ContainerWithShadow,
-      style,
-    ]}>
-      {children}
-    </View>
-  )
+  return (<View style={[styles.ContainerWithShadow, style]} {...rest}/>)
 }
 
 export const CardView: React.FunctionComponent<CardViewProps> = memo(props => {
 
-  const { children, style, disabled, onPress, speed = DEFAULT_SPEED, isShowAnimation, isTouchable } = props
+  const { isShowAnimation, isTouchable, ...rest } = props
 
-  if (isShowAnimation) {
-    return (
-      <RenderCardViewWithAnimation
-        // children={children}
-        style={style}
-        disabled={disabled}
-        onPress={onPress}
-        speed={speed}
-        {...props}
-      >
-        {children}
-      </RenderCardViewWithAnimation>)
+  switch (true) {
+
+    case isShowAnimation:
+      return (<AnimatedCardView {...rest}/>)
+
+    case isTouchable:
+      return (<TouchableCardView {...rest}/>)
+
+    default:
+      return (<DefaultCardView {...rest}/>)
+
   }
 
-  if (isTouchable) { return (renderCardViewWithTouchable(children, style, disabled, onPress)) }
-
-  return (renderCardView(children, style))
 })

@@ -190,15 +190,12 @@ export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
   return ''
 }
 
-export const getExpiryStatus  = ( expiry: string ) => {
-  if(moment() > moment(expiry)){
-    return true
-  }
-  return false
+export const getExpiryStatus = (expiry: string) => {
+  return moment() > moment(expiry)
 }
 
-export const getMomentDateFormat = ( date: string, format: string = DATE_FORMAT.Do_MMM_YYYY_HH_mm_A) => {
-  if(date){
+export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.Do_MMM_YYYY_HH_mm_A) => {
+  if (date) {
     return moment(date).format(format)
   }
   return moment().format(format)
