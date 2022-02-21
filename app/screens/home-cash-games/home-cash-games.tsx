@@ -70,7 +70,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     cashGameList,
     zoomGameList,
     fetchZoomList,
-    joinZoomLobby,
     setBuyInModal,
     leaveZoomLobby,
     joinZoomGameRequest,
@@ -176,9 +175,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           return
         }
       }
-
-    } else {
-      await joinZoomLobby(item.roomName, item.serverAddress)
     }
     zoomGameBuyIn.current.show(item)
   }

@@ -18,6 +18,9 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
   const store = useStores()
   const navigation = useNavigation()
   const zoomGameBuyIn = useRef(null)
+  const minBuyIn = route?.params?.minBuyIn
+  const maxBuyIn = route?.params?.maxBuyIn
+  const balance = route?.params?.balance
   const [isTableLoading, setTableLoading] = useState(false)
 
   useEffect(() => {
@@ -94,9 +97,11 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
           smallBlind: activeTable.roomProperties.smallBlind,
           bigBlind: activeTable.roomProperties.bigBlind,
           tableId: 'random',
-          minBuyIn: activeTable.roomProperties.minBuyIn,
-          maxBuyIn: activeTable.roomProperties.maxBuyIn,
-          gameId: activeTable.roomProperties.miniGameTypeId
+          minBuyIn,
+          maxBuyIn,
+          balance,
+          gameId: activeTable.roomProperties.miniGameTypeId,
+          alreadyJoined: true
         })
     }, []),
   )

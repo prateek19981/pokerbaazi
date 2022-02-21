@@ -201,12 +201,12 @@ const pokerTableModelHooks = (self) => ({
             smallBlind: self.room.roomProperties.smallBlind,
             bigBlind: self.room.roomProperties.bigBlind,
             tableId: self.id,
-            minBuyIn: self.room.roomProperties.minBuyIn,
             maxBuyIn: self.room.roomProperties.maxBuyIn,
-            zoomLobbyName: zoomLobbyProperties.lobbyName,
-            zoomLobbyAddress: self.zoomLobbyAddress
+            minBuyIn: self.room.roomProperties.minBuyIn,
+            roomName: zoomLobbyProperties.lobbyName,
+            serverAddress: self.zoomLobbyAddress,
           }
-          const gameState: any = { }
+          const gameState: any = {}
 
           gameState.gameTableMessagesDetails = {
             id: 299,
@@ -372,6 +372,10 @@ const pokerTableModelHooks = (self) => ({
       }
       yield Api.getMyCareerStats(payload)
     }
+  }),
+
+  getUserBalanceInfo: flow(function* () {
+    return yield self.room.getUserBalanceInfo()
   }),
 
   replaceTable: flow(function* (roomId: number) {
