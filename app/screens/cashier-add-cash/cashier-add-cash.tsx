@@ -43,6 +43,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const isLastDepositFailed = lastTransaction.paymentStatus?.toLowerCase() === 'failed'
 
+  const showLoader = isLoading || isValidateDepositAmountLoading || isUpdatingProfileDetails
+  const userFirstNameAvailable = personalInformation.firstName && personalInformation.firstName !== 'none'
+  const headerTitle = userFirstNameAvailable ? 'Add Cash' : 'Enter Name'
+
   const {
     couponApplied = isLastDepositFailed ? lastTransaction.appliedDepositCode : '',
     amount = isLastDepositFailed ? lastTransaction.amount : '',
@@ -55,31 +59,6 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [defaultValue, pushDefaultValue] = useState('')
 
   const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFER', 'FEATURED'].includes(item.couponTag))
-  // const featuredPromoCards = allPromoCards.filter(item => item.code && ['MY OFFERSSS'].includes(item.couponTag))
-  // const featuredPromoCards = allPromoCards
-
-  useEffect(() => {
-    (async () => {
-      setLoadingStatus(true)
-      if (!personalInformation.firstName || personalInformation.firstName === 'none') {
-        await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
-      }
-      if (!kycRemainingSteps.activeMethod) {
-        await store.UserStore.getCashierRelatedData()
-      }
-      await store.PaymentStore.getAddCashAmountSuggestions(ScreenId)
-      await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
-      setLoadingStatus(false)
-    })()
-  }, [])
-
-  useEffect(() => {
-    if (couponApplied) {
-      store.PaymentStore.updateAppliedDepositCode(couponApplied, couponMinDeposit)
-    } else {
-      store.PaymentStore.updateAppliedDepositCode(null)
-    }
-  }, [couponApplied])
 
   const navigateTo = (screenName) => {
     navigation.navigate(screenName)
@@ -147,7 +126,30 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }
 
-  const addCashCardView = () => {
+  useEffect(() => {
+    (async () => {
+      setLoadingStatus(true)
+      if (!personalInformation.firstName || personalInformation.firstName === 'none') {
+        await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
+      }
+      if (!kycRemainingSteps.activeMethod) {
+        await store.UserStore.getCashierRelatedData()
+      }
+      await store.PaymentStore.getAddCashAmountSuggestions(ScreenId)
+      await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
+      setLoadingStatus(false)
+    })()
+  }, [])
+
+  useEffect(() => {
+    if (couponApplied) {
+      store.PaymentStore.updateAppliedDepositCode(couponApplied, couponMinDeposit)
+    } else {
+      store.PaymentStore.updateAppliedDepositCode(null)
+    }
+  }, [couponApplied])
+
+  const AddCashCardView = () => {
     return (
       <CardView style={styles.MainCardView}>
         <View style={styles.CouponContainer}>
@@ -218,7 +220,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const offersAndPromotionsCard = () => {
+  const OffersAndPromotionsCard = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('CashierOffers')}>
         <View style={styles.SpaceBetweenRow}>
@@ -239,7 +241,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const responsibleGamingCard = () => {
+  const ResponsibleGamingCard = () => {
     return (
       <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('ResponsibleGaming')}>
         <View style={styles.SpaceBetweenRow}>
@@ -277,46 +279,27 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }, [appliedDepositCode])
 
-  const headerTitle = !personalInformation.firstName || personalInformation.firstName === 'none' ? 'Enter name' : 'Add Cash'
-
-  if (isLoading || isValidateDepositAmountLoading || isUpdatingProfileDetails) {
+  const UserNameInput = () => {
     return (
-      <View style={styles.Container}>
-        <ScreenHeader title={headerTitle} />
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
-        </View>
-      </View>
+      <CardView style={styles.Form}>
+        <BetterInput
+          placeholder={'Full Name'}
+          returnKeyType={'done'}
+          descriptiveText="Enter your full name as per your official govt. approved document"
+          allowSpacedValue={true}
+          value={name}
+          autoFocus={true}
+          onChangeText={handleNameTextChange}
+        />
+        <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
+          <Text style={styles.ButtonText}>PROCEED</Text>
+        </CustomTouchableOpacity>
+      </CardView>
     )
   }
 
-  if (!personalInformation.firstName || personalInformation.firstName === 'none') {
+  const AddCashView = () => {
     return (
-      <View style={styles.Container}>
-        <ScreenHeader title={'Enter Name'} />
-        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'Full Name'}
-              returnKeyType={'done'}
-              descriptiveText="Enter your full name as per your official govt. approved document"
-              allowSpacedValue={true}
-              value={name}
-              autoFocus={true}
-              onChangeText={handleNameTextChange}
-            />
-            <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
-              <Text style={styles.ButtonText}>PROCEED</Text>
-            </CustomTouchableOpacity>
-          </CardView>
-        </ScrollView>
-      </View>
-    )
-  }
-
-  return (
-    <View style={styles.Container}>
-      <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
       <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
         <View style={styles.CashBalanceHeader}>
           <View style={styles.CashBalanceTitle}>
@@ -329,8 +312,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </Text>
           </View>
         </View>
-        {addCashCardView()}
-        {featuredPromoCards?.length ? (
+        <AddCashCardView/>
+        {
+          featuredPromoCards?.length ? (
           <>
             <View style={styles.SectionHeader}>
               <View style={styles.SectionHeaderTextContainer}>
@@ -351,18 +335,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
                 contentContainerStyle={styles.FeaturedOffersContainer}
                 showsHorizontalScrollIndicator={false}
                 showsVerticalScrollIndicator={false}
-                onContentSizeChange={(width) => {
-                  setWholeWidth(width)
-                }}
-                onLayout={({
-                  nativeEvent: {
-                    layout: { width },
-                  },
-                }) => setVisibleWidth(width)}
+                onContentSizeChange={(width) => { setWholeWidth(width) }}
+                onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width)}
                 scrollEventThrottle={16}
-                onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], {
-                  useNativeDriver: true,
-                })}
+                onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true })}
               />
               {featuredPromoCards?.length > 1 && (
                 <CustomScrollBar
@@ -375,9 +351,9 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
               )}
             </View>
           </>
-        ) : (
-          offersAndPromotionsCard()
-        )}
+          ) : (
+            <OffersAndPromotionsCard/>
+          )}
         <CardView style={styles.LimitsCardView}>
           <View style={styles.FirstDetailView}>
             <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
@@ -418,9 +394,20 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             </View>
           </View>
         </CardView>
-        {responsibleGamingCard()}
+        <ResponsibleGamingCard/>
         <View style={styles.PaddingBottom} />
       </ScrollView>
+    )
+  }
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
+      {
+        showLoader
+          ? <View style={styles.AbsoluteCenter}><LoadProgress visible={true} /></View>
+          : userFirstNameAvailable ? <AddCashView/> : <UserNameInput/>
+      }
     </View>
   )
 })

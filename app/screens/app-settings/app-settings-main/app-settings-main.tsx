@@ -2,15 +2,7 @@ import React, { FunctionComponent, useRef } from 'react'
 import { Alert, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  IconAvatar,
-  ScreenHeader,
-  Switch,
-} from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'

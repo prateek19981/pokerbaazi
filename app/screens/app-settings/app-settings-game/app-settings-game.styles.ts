@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlatListContainer: {
-    marginHorizontal: 16,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   SectionContainer: {
