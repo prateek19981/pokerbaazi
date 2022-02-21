@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
-import { DIALOG_STATE, PaymentMethods, PaymentModes, SnackbarDuration, SnackbarStatus, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
