@@ -1,5 +1,7 @@
 import { TableConnector } from '@services'
 import { translate } from '@translate'
+import { TOURNEY_MESSAGES } from '@constants'
+
 import { convertNumberToCommasKLC } from '../../../../utils'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
@@ -23,9 +25,9 @@ function processTourneyMessage(this: TableConnector, response: any) {
   hideMessageState.gameHandId = this.parseInt(source.playGroupId)
   hideMessageState.timestamp = null
 
-  if (messageId === 301) { return /* Ignore response with messageId 301  */ }
+  if (messageId === TOURNEY_MESSAGES.IGNORE) { return /* Ignore response with messageId 301  */ }
 
-  else if (messageId === 306 || messageId === 307) {
+  else if ([TOURNEY_MESSAGES.BREAK_TIME, TOURNEY_MESSAGES.BREAK_TIME_2].includes(messageId)) {
 
     gameState.showTableMessages = false
     gameState.showTourneyBreak = true
@@ -33,13 +35,14 @@ function processTourneyMessage(this: TableConnector, response: any) {
     gameState.gameTableMessagesDetails.hideMessage = false
     gameState.gameTableMessagesDetails.isAddOn = this.parseInt(source.breakType) === 2
 
-  } else if (messageId === 308) {
+  } else if (messageId === TOURNEY_MESSAGES.WINNER) {
 
     const winnerDetails: any = {
       rank: this.parseInt(source.rank),
       prize: source.prize,
       isBounty: false,
       isChildTournament: source.prizeCoinTypeId === 8,
+      isSattyTicketRefund: this.parseBool(source.isSattyTicketRefund)
     }
     if (winnerDetails.isChildTournament) {
       winnerDetails.ticketTournamentName = source.tournamentName
@@ -50,7 +53,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   } else {
 
-    if (messageId === 302) {
+    if (messageId === TOURNEY_MESSAGES.TABLE_CLOSED) {
 
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tableClosed`)
@@ -64,7 +67,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       }
       this.fireAnimationEvent('table-details-set-data', timerDetails)
 
-    } else if (messageId === 303) {
+    } else if (messageId === TOURNEY_MESSAGES.BLINDS_UP) {
 
       const bigBlind = convertNumberToCommasKLC(this.parseInt(source.bigBlind), true, false, true)
       const smallBlind = convertNumberToCommasKLC(this.parseInt(source.smallBlind), true, false, true)
@@ -101,7 +104,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = `${displayMessage}${'\n'}${subMessage}`
       gameState.gameTableMessagesDetails.headerLabel = headerLabel
 
-    } else if (messageId === 304) {
+    } else if (messageId === TOURNEY_MESSAGES.FINISHED) {
 
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentFinished`)
@@ -115,22 +118,22 @@ function processTourneyMessage(this: TableConnector, response: any) {
       this.fireAnimationEvent('table-deal-making-action-hide', {})
       this.fireAnimationEvent('table-deal-making-list-hide', {})
 
-    } else if (messageId === 305) {
+    } else if (messageId === TOURNEY_MESSAGES.BREAK_STARTING) {
       gameState.gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.breakStarting`)
 
-    } else if (messageId === 309) { // Hand Starting
+    } else if (messageId === TOURNEY_MESSAGES.HAND_STARTING) { // Hand Starting
       gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.message = message
       gameState.gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
 
-    } else if (messageId === 310) {
+    } else if (messageId === TOURNEY_MESSAGES.CANCELLED) {
       gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentCancelled`)
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentCancelledDesc`)
 
-    } else if (messageId === 311) { // Bubble time or Final bubble time or Hand for Hand
+    } else if (messageId === TOURNEY_MESSAGES.HAND_FOR_HAND) { // Bubble time or Final bubble time or Hand for Hand
       const bubbleType = this.parseInt(source.bubbleType)
       const isFinalBubble = bubbleType === 2
 
@@ -138,17 +141,17 @@ function processTourneyMessage(this: TableConnector, response: any) {
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.handForHand`)
       gameState.gameTableMessagesDetails.headerLabel = isFinalBubble ? translate(`tableTourneyMessages.finalBubble`) : translate(`tableTourneyMessages.normalBubble`)
 
-    } else if (messageId === 312) {
+    } else if (messageId === TOURNEY_MESSAGES.RESCHEDULED) {
       gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentReschedule`)
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentRescheduleDesc`)
 
-    } else if (messageId === 313) {
+    } else if (messageId === TOURNEY_MESSAGES.TIMES_UP) {
       gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentTimesUp`)
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentTimesUpDesc`)
 
-    } else if (messageId === 315) {
+    } else if (messageId === TOURNEY_MESSAGES.IN_THE_MONEY) {
       gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.inTheMoney`)
@@ -162,31 +165,32 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       this.fireAnimationEvent('table-emoji-show', emojiState)
 
-    } else if (messageId === 322) {
+    } else if (messageId === TOURNEY_MESSAGES.DEAL_IN_PROGRESS) {
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.headerLabel = ''
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.dealInProgress`)
       gameState.gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60 + this.parseInt(source.remainingSeconds)) * 1000 || AUTO_HIDE_MESSAGE_TIME
       gameState.gameTableMessagesDetails.countDown = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
-    } else if (messageId === 323) {
+
+    } else if (messageId === TOURNEY_MESSAGES.DEAL_SUCCESSFUL_TOURNEY_FINISHED) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
       this.fireAnimationEvent('table-deal-making-message-show', {
         id: messageId,
         message: translate(`tableTourneyMessages.tourneyFinishOnDealSuccessful`)
       })
-    } else if (messageId === 324) {
+    } else if (messageId === TOURNEY_MESSAGES.DEAL_UNSUCCESSFUL) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
       this.fireAnimationEvent('table-deal-making-message-show', {
         id: messageId,
         message: translate(`tableTourneyMessages.dealUnsuccessful`)
       })
-    } else if (messageId === 325) {
+    } else if (messageId === TOURNEY_MESSAGES.DEAL_SUCCESSFUL) {
       this.fireAnimationEvent('table-deal-making-list-hide', {})
       this.fireAnimationEvent('table-deal-making-message-show', {
         id: messageId,
         message: translate(`tableTourneyMessages.dealSuccessful`)
       })
-    } else if (messageId === 317) {
+    } else if (messageId === TOURNEY_MESSAGES.MULTI_DAY_LAST_LEVEL) {
       gameState.gameTableMessagesDetails.hideMessage = false
       gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.multiDayLastLevel`)
     }
@@ -202,7 +206,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-tourney-message-hide', hideMessageState)
   }
 
-  if ([323, 325].includes(messageId)) {
+  if ([TOURNEY_MESSAGES.DEAL_SUCCESSFUL_TOURNEY_FINISHED, TOURNEY_MESSAGES.DEAL_SUCCESSFUL].includes(messageId)) {
     const result = { timestamp: null, isDealMaking: false }
     this.fireAnimationEvent('table-deal-making-action-hide', result)
   }

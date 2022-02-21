@@ -8,6 +8,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
+  FilterContainer: {
+    marginVertical: 10,
+  } as ViewStyle,
+
   CardContainer: {
     paddingTop: 25,
     paddingHorizontal: 0,
@@ -95,4 +99,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: Device.tableTabsTop + 40,
     bottom: 0
   } as ViewStyle,
+
 })

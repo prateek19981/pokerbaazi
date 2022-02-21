@@ -102,7 +102,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     const navigationParams: any = {
       from: 'PokerTable',
     }
-    let screen = "HomeCashGames"
+    let screen = 'HomeCashGames'
     if (gameState.state?.isFreeRollTourney) {
       screen = 'HomePracticeGames'
     } else if (gameState.state?.isSng) {

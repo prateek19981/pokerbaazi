@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
+import { LeaderboardGameType } from '@constants'
 
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 

@@ -135,6 +135,10 @@ export const TRACK_EVENTS = {
   POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
 }
 
+const parseString = (value:any) => {
+  return String(value ?? '')
+}
+
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -181,40 +185,38 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
 
 const trackEventBranchRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    RNBranch.default.setIdentity(userId.toString())
+    userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.CompleteRegistration)
     event.customData = {
-      'method': method?.toString() || '',
-      'userId': userId?.toString() || '',
-      'username': username?.toString() || '',
-      'signUpCode': signUpCode?.toString() || '',
-      'version': deviceParams?.pack_version?.toString() || '',
-      'buildType': deviceParams?.build_version?.toString() || ''
+      'method': parseString(method),
+      'userId': parseString(userId),
+      'username': parseString(username),
+      'signUpCode': parseString(signUpCode),
+      'version': parseString(deviceParams?.pack_version),
+      'buildType': parseString(deviceParams?.build_version)
     }
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`trackEventBranchRegistration: ${e}, Tried user: ${{ userId, username, signUpCode, method, deviceParams }}`)
-    console.error('Exception in trackEventBranchRegistration', e)
-    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
+    console.error(`trackEventBranchRegistration: ${e}, Tried user: ${{ userId, username, signUpCode, method, deviceParams }}`)
   }
 }
 
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
-    RNBranch.default.setIdentity(userId.toString())
+    userId && RNBranch.default.setIdentity(parseString(userId))
     const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Login)
     event.customData = {
-      'method': method?.toString() || '',
-      'userId': userId?.toString() || '',
-      'username': username?.toString() || '',
-      'version': deviceParams?.pack_version?.toString() || '',
-      'buildType': deviceParams?.build_version?.toString() || ''
+      'method': parseString(method),
+      'userId': parseString(userId),
+      'username': parseString(username),
+      'version': parseString(deviceParams?.pack_version),
+      'buildType': parseString(deviceParams?.build_version)
     }
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventBranchLogin', e)
-    console.error('Tried user: ', userId, username, method, deviceParams)
+    console.error(`Exception in trackEventBranchLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -223,8 +225,7 @@ const trackEventShieldLogin = async (userId, username, method, user, deviceParam
     await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
   } catch (e) {
     Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventShieldLogin', e)
-    console.error('Tried user: ', userId, username, method, deviceParams)
+    console.error(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -233,30 +234,31 @@ const trackEventShieldRegistration = async (userId, username, signUpCode, method
     await Shield.sendShieldAttributes("REGISTER", userId, username, method, deviceParams)
   } catch (e) {
     Sentry.log(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventShieldRegistration', e)
-    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
+    console.error(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
 const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
   try {
-    await analytics().setUserId(userId?.toString() || '')
-    await analytics().logSignUp({ method: method?.toString() || '' })
+    if (userId) {
+      await analytics().setUserId(parseString(userId))
+    }
+    await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventFirebaseRegistration', e)
-    console.error('Tried user: ', userId, username, signUpCode, method, deviceParams)
+    console.error(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
 const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
   try {
-    await analytics().setUserId(userId?.toString())
-    await analytics().logLogin({ method: method?.toString() || '' })
+    if (userId) {
+      await analytics().setUserId(parseString(userId))
+    }
+    await analytics().logLogin({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error('Exception in trackEventFirebaseLogin', e)
-    console.error('Tried user: ', userId, username, method, deviceParams)
+    console.error(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -415,34 +417,30 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
   try {
     const data = {
       ...eventData,
-      username: (authDetails?.userNickname || authDetails?.username || '').toString(),
       app_instance_id: await analytics().getAppInstanceId(),
-      user_id: (authDetails?.userId || '').toString(),
-      user_ID: (authDetails?.userId || '').toString(),
-      user_login_status: !!authDetails.isLoggedIn,
-      user_registration_status: !!authDetails.isLoggedIn,
-      hit_timestamp: Date.now().toString()
+      user_ID: parseString((authDetails?.userId)),
+      user_login_status: parseString(!!authDetails.isLoggedIn),
+      user_registration_status: parseString(!!authDetails.isLoggedIn),
+      hit_timestamp: parseString(Date.now())
     }
 
-    await analytics().setUserId((authDetails?.userId || '').toString())
-    await analytics().logEvent(eventName.toString(), data)
+    if (authDetails?.userId) {
+      analytics().setUserId(parseString((authDetails.userId)))
+    }
+    await analytics().logEvent(eventName, data)
 
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
-    console.error('Exception in trackCustomEventFirebase', e)
-    console.error('Tried user: ', authDetails, eventName, eventData)
+    console.error(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
   }
 }
 
 const trackScreenViewFirebase = (screenView: string) => {
-  analytics().logScreenView({
-    'screen_name': screenView,
-    'screen_class': screenView,
-  }).then(() => {})
+  analytics().logScreenView({ 'screen_name': screenView, 'screen_class': screenView })
 }
 
 export const trackCustomEvent = (eventName: string, authDetails: any, eventData: any = {}) => {
-  trackCustomEventFirebase(authDetails, eventName, eventData).then(() => {})
+  trackCustomEventFirebase(authDetails, eventName, eventData)
 }
 
 export const trackScreenView = (screenView: string) => {

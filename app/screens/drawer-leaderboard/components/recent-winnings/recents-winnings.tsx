@@ -18,7 +18,7 @@ export const RecentWinnings = observer(() => {
 
   const handleButtonClick = () => navigation.navigate('CompleteLeaderboardListing')
 
-  const onNoWinningsPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+  const onNoWinningsPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'RecentWinnings' })
 
   const NoWinningView = () => (
     <CustomTouchableOpacity onPress={onNoWinningsPress}>

@@ -264,8 +264,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   return (
-    <View style={styles.Container}>
-      <ScrollView style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={toggleBuyInToolTip}>
+    <View style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={() => setBuyInToolTipVisible(false)}>
         {!isLoading && isMount && (
           <ScrollView>
             <View style={styles.ContentContainer}>
@@ -392,7 +391,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             </View>
           </ScrollView>
         )}
-      </ScrollView>
       {!isLoading && isMount && satelliteNudgeStatus && (
         <Nudge
           icon={'light_bulb'}

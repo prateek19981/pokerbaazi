@@ -19,25 +19,25 @@ const buttonsConfig = {
   home: {
     winButtons: {
       leftButton: {
-        title: "View Cash Promotion",
-        navigateTo: "Leaderboards",
+        title: 'View Cash Promotion',
+        navigateTo: 'Leaderboards',
         navigationParams: {}
       },
       rightButton: {
-        title: "Withdraw now",
-        navigateTo: "CashierCommission",
+        title: 'Withdraw now',
+        navigateTo: 'CashierCommission',
         navigationParams: {}
       },
     },
     notWinButtons: {
       leftButton: {
-        title: "View Cash Promotion",
-        navigateTo: "Leaderboards",
+        title: 'View Cash Promotion',
+        navigateTo: 'Leaderboards',
         navigationParams: {}
       },
       rightButton: {
-        title: "Earn more",
-        navigateTo: "HomeCashGames",
+        title: 'Earn more',
+        navigateTo: 'HomeCashGames',
         navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME }
       },
     }
@@ -45,21 +45,21 @@ const buttonsConfig = {
   leaderboard: {
     winButtons: {
       leftButton: {
-        title: "Earn more",
-        navigateTo: "HomeCashGames",
+        title: 'Earn more',
+        navigateTo: 'HomeCashGames',
         navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME }
       },
       rightButton: {
-        title: "Withdraw now",
-        navigateTo: "CashierCommission",
+        title: 'Withdraw now',
+        navigateTo: 'CashierCommission',
         navigationParams: {}
       },
     },
     notWinButtons: {
       leftButton: {
-        title: "Earn more",
-        navigateTo: "HomeCashGames",
-        navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME }
+        title: 'Earn more',
+        navigateTo: 'HomeCashGames',
+        navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'Leaderboards' }
       },
       rightButton: null
     }

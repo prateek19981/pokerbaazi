@@ -7,13 +7,11 @@ import moment from 'moment'
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
+import { LeaderboardGameType } from '@constants'
 
 import { makeStyles } from './cash-leaderboard-tab.styles'
-import {
-  LeaderboardDailyWinnings
-} from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
+import { LeaderboardDailyWinnings } from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 import { useTheme } from '@theme'
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 
 interface CashLeaderboardProps {}
 

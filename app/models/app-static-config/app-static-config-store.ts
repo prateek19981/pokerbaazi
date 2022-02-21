@@ -17,7 +17,7 @@ import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
-import {ftdHomeTileView} from './ftd-home-tile'
+import { ftdHomeTileConfig } from './ftd-home-tile'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -35,7 +35,7 @@ export const AppStaticConfigData = {
   loaderConfig,
   moreConfig,
   leaderboardConfig,
-  ftdHomeTileView
+  ftdHomeTileConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -71,7 +71,7 @@ export const AppStaticConfigModel = types
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileView)
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig)
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -102,25 +102,28 @@ export const AppStaticConfigModel = types
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
           self.kycConfig = kycConfig
+
           if (satelliteDescriptionConfig) {
             self.satelliteDescriptionDialog = satelliteDescriptionConfig
           }
-          if(leaderboardConfig) {
+
+          if (leaderboardConfig) {
             self.leaderboardConfig = leaderboardConfig
           }
 
-          if(ftdHomeTileConfig){
+          if (ftdHomeTileConfig) {
             self.ftdHomeTileConfig = ftdHomeTileConfig
           }
+
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
             const sections = [...homeConfig.sections]
-            if(AppStaticConfigData.leaderboardConfig.showBannerOnHome){
-              sections.push({order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key})
+            if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key })
             }
-            if(AppStaticConfigData.ftdHomeTileView.showBannerOnHome){
-              sections.push({order: AppStaticConfigData.ftdHomeTileView.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileView.key})
+            if (AppStaticConfigData.ftdHomeTileConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.ftdHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

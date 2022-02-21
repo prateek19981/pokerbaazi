@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { InteractionManager, Text, View } from 'react-native'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
@@ -48,6 +48,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
+  const goBackRoute = route?.params?.goBackRoute
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
 
   const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
@@ -81,9 +82,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const onBackButtonPress = async () => {
-    // navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
-    // navigation.navigate('LobbyNavigator')
-    navigation.goBack()
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute)
+    } else {
+      navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
+      navigation.navigate('LobbyNavigator')
+    }
   }
 
   useEffect(() => {

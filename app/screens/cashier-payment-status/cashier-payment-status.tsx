@@ -60,27 +60,16 @@ export const CashierPaymentStatus = observer(() => {
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
-  useEffect(() => {
-    preFetchPaymentStatus()
-    fetchPaymentStatus(screenId)
-  }, [])
-
-  useEffect(() => {
-    if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
-      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
-    }
-  }, [paymentStatus])
-
-  const onTryAgain = () => {
+  const onTryAgainPress = () => {
     updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
   }
 
-  const onToCashier = () => {
+  const onCashierPress = () => {
     navigation.navigate('Cashier')
   }
 
-  const onToPanVerfication = () => {
+  const onVerifyDocPress = () => {
     if (digiLockerUrlError) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })
     } else if (releaseMessage) {
@@ -113,6 +102,17 @@ export const CashierPaymentStatus = observer(() => {
       showHeader: false,
     })
   }
+
+  useEffect(() => {
+    preFetchPaymentStatus()
+    fetchPaymentStatus(screenId)
+  }, [])
+
+  useEffect(() => {
+    if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
+    }
+  }, [paymentStatus])
 
   const isRcbExist = !!(rcb + '').trim()
   return (
@@ -212,10 +212,10 @@ export const CashierPaymentStatus = observer(() => {
                 </View>
               </View>
               <View style={styles.FtdButtonContainer}>
-                <CustomTouchableOpacity onPress={onToCashier} style={styles.FtdCashierButton}>
+                <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
                   <Text style={styles.FtdCashierButtonText}>CASHIER</Text>
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={onToPanVerfication} style={styles.FtdPanButton}>
+                <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
                   <Text style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</Text>
                 </CustomTouchableOpacity>
               </View>
@@ -225,20 +225,20 @@ export const CashierPaymentStatus = observer(() => {
             <View style={styles.ButtonWrapper}>
               {paymentStatus === PAYMENT_STATUS.SUCCESS
                 ? (
-                <CustomTouchableOpacity onPress={onToCashier} style={styles.LobbyButton}>
+                <CustomTouchableOpacity onPress={onCashierPress} style={styles.LobbyButton}>
                   <Text style={styles.LobbyButtonText}>CASHIER</Text>
                 </CustomTouchableOpacity>
                   )
                 : (
                 <>
-                  <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? onTryAgain : goToSupport} style={styles.StartPlayingButton}>
+                  <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? onTryAgainPress : goToSupport} style={styles.StartPlayingButton}>
                     <Text style={styles.StartPlayingText}>{paymentStatus === PAYMENT_STATUS.FAILED ? 'TRY AGAIN' : 'Chat with us'}</Text>
                   </CustomTouchableOpacity>
                   <View style={styles.InnerContainer}>
                     <CustomTouchableOpacity onPress={goToFaq} style={styles.FaqButton}>
                       <Text style={styles.LobbyButtonText}>View FAQs</Text>
                     </CustomTouchableOpacity>
-                    <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? goToSupport : onToCashier} style={styles.PaymentStatusButton}>
+                    <CustomTouchableOpacity onPress={paymentStatus === PAYMENT_STATUS.FAILED ? goToSupport : onCashierPress} style={styles.PaymentStatusButton}>
                       <Text style={styles.LobbyButtonText}>{paymentStatus === PAYMENT_STATUS.FAILED ? 'Chat with us' : 'Cashier'}</Text>
                     </CustomTouchableOpacity>
                   </View>

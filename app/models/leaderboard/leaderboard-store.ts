@@ -1,17 +1,18 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Sentry } from '@services'
-import { SNACKBAR_STATUS } from '@constants'
+import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-import { LeaderboardGameType } from './constant'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
+import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
 export const LeaderboardModel = types
   .model('Leaderboard', {
     filterDetails: types.optional(LeaderboardListFilterModel, {}),
+    finishedLeaderboardFilterDetails: types.optional(FinishedLeaderboardListFilterModel, {}),
   })
   .extend(withRootStore)
   .volatile(() => ({
@@ -43,9 +44,15 @@ export const LeaderboardModel = types
     ledgerItemsOffset: 0
   }))
   .views(self => ({
+
     get filteredCashLeaderBoard() {
       return self.filterDetails.filter(self.cashListData)
+    },
+
+    get filteredFinishedLeaderBoard() {
+      return self.finishedLeaderboardFilterDetails.filter(self.finishedLeaderboard)
     }
+
   }))
   .actions((self) => ({
 

@@ -31,6 +31,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [isLoading, setLoadingStatus] = useState(false)
   const [name, setName] = useState('')
 
+  const indicator = new Animated.Value(0)
+  const [wholeWidth, setWholeWidth] = useState(0)
+  const [visibleWidth, setVisibleWidth] = useState(Device.screenWidth)
+
   const { appliedDepositCode, isValidateDepositAmountLoading, minDepositForAppliedCode, lastTransaction, amountSuggestions } = store.PaymentStore
   const { bannedState, suggestedAddCashAmounts } = store.AppStaticConfigStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
@@ -84,15 +88,14 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const onSubmit = async () => {
     trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
       clicked_item_text: 'PROCEED'
-    },
-    )
+    })
     Keyboard.dismiss()
-    const fullName = name.trim().split(" ")
+    const fullName = name.trim().split(' ')
     const firstName = fullName.splice(0, 1)[0]
-    const lastName = fullName.join(" ")
+    const lastName = fullName.join(' ')
     store.UserStore.updateProfileDetails(ScreenId, {
-      'first_name': firstName,
-      'last_name': lastName
+      first_name: firstName,
+      last_name: lastName,
     })
   }
 
@@ -109,7 +112,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       states[length - 2] = states[length - 2] + ' or ' + states[length - 1]
       states.pop()
     }
-    return states.join(", ")
+    return states.join(', ')
   }
 
   const onBackButtonPress = () => {
@@ -133,7 +136,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         id: ScreenId,
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.addCashMinimumDepositValidation',
-        dynamicValues: { 'AMOUNT': Math.max(minDepositForAppliedCode, minimumDeposit) }
+        dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) },
       })
     } else {
       const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
@@ -154,7 +157,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
             containerStyle={styles.BetterInputContainer}
             placeholderY={22}
             maxLength={6}
-            placeholder='Amount'
+            placeholder={'Amount'}
             value={value.replace(/\s/g, '')}
             returnKeyType={'done'}
             isUnderline={false}
@@ -274,15 +277,23 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }, [appliedDepositCode])
 
+  const headerTitle = !personalInformation.firstName || personalInformation.firstName === 'none' ? 'Enter name' : 'Add Cash'
+
+  if (isLoading || isValidateDepositAmountLoading || isUpdatingProfileDetails) {
+    return (
+      <View style={styles.Container}>
+        <ScreenHeader title={headerTitle} />
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true} />
+        </View>
+      </View>
+    )
+  }
+
   if (!personalInformation.firstName || personalInformation.firstName === 'none') {
     return (
       <View style={styles.Container}>
-        <ScreenHeader title={'Enter Name'}/>
-        {(isUpdatingProfileDetails) && (
-          <View style={styles.AbsoluteCenter}>
-            <LoadProgress visible={true}/>
-          </View>
-        )}
+        <ScreenHeader title={'Enter Name'} />
         <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
             <BetterInput
@@ -303,115 +314,113 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     )
   }
 
-  const indicator = new Animated.Value(0)
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(Device.screenWidth)
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} onBackButtonPress={onBackButtonPress} />
-      {isLoading ? (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
+      <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
+        <View style={styles.CashBalanceHeader}>
+          <View style={styles.CashBalanceTitle}>
+            <Text style={styles.StaticText}>Cash Balance</Text>
+          </View>
+          <View style={styles.CashBalanceValue}>
+            <Text style={styles.BalanceText}>
+              {'\u20B9'}
+              {convertNumberToCommasKLC(totalBalance, false, true)}
+            </Text>
+          </View>
         </View>
-      ) : (
-        <>
-          {isValidateDepositAmountLoading && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true} />
-            </View>
-          )}
-          <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
-            <View style={styles.CashBalanceHeader}>
-              <View style={styles.CashBalanceTitle}>
-                <Text style={styles.StaticText}>Cash Balance</Text>
+        {addCashCardView()}
+        {featuredPromoCards?.length ? (
+          <>
+            <View style={styles.SectionHeader}>
+              <View style={styles.SectionHeaderTextContainer}>
+                <Text style={styles.SectionMainTitle}>Featured Offers</Text>
               </View>
-              <View style={styles.CashBalanceValue}>
-                <Text style={styles.BalanceText}>
-                  {'\u20B9'}{convertNumberToCommasKLC(totalBalance, false, true)}
-                </Text>
-              </View>
-            </View>
-            {addCashCardView()}
-            {featuredPromoCards?.length ? (
-              <>
-                <View style={styles.SectionHeader}>
-                  <View style={styles.SectionHeaderTextContainer}>
-                      <Text style={styles.SectionMainTitle}>Featured Offers</Text>
-                  </View>
-                  <CustomTouchableOpacity onPress={() => navigateTo('CashierOffers')}>
-                    <View style={styles.SectionHeaderRedirectionContainer}>
-                      <Text style={styles.SectionRedirectionText}>View All</Text>
-                      <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20}/>
-                    </View>
-                  </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={() => navigateTo('CashierOffers')}>
+                <View style={styles.SectionHeaderRedirectionContainer}>
+                  <Text style={styles.SectionRedirectionText}>View All</Text>
+                  <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20} />
                 </View>
-                <View style={styles.FeaturedCarouselContainer}>
-                  <AnimatedFlatList
-                    data={featuredPromoCards}
-                    renderItem={renderWelcomeCarousel}
-                    horizontal={true}
-                    contentContainerStyle={styles.FeaturedOffersContainer}
-                    showsHorizontalScrollIndicator={false}
-                    showsVerticalScrollIndicator={false}
-                    onContentSizeChange={(width) => { setWholeWidth(width) }}
-                    onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width)}
-                    scrollEventThrottle={16}
-                    onScroll={Animated.event(
-                      [{ nativeEvent: { contentOffset: { x: indicator } } }],
-                      {
-                        useNativeDriver: true
-                      }
-                    )}
-                  />
-                  {featuredPromoCards?.length > 1 &&
-                    <CustomScrollBar
-                      indicator={indicator}
-                      visibleWidth={visibleWidth}
-                      wholeWidth={wholeWidth}
-                      containerWidth={50}
-                      indicatorWidth={15}
-                    />
-                  }
-                </View>
-              </>
-            ) : offersAndPromotionsCard()}
-            <CardView style={styles.LimitsCardView}>
-              <View style={styles.FirstDetailView}>
-                <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
-                <Text style={styles.AmountText}>{'\u20B9'}{minimumDeposit}</Text>
-              </View>
+              </CustomTouchableOpacity>
+            </View>
+            <View style={styles.FeaturedCarouselContainer}>
+              <AnimatedFlatList
+                data={featuredPromoCards}
+                renderItem={renderWelcomeCarousel}
+                horizontal={true}
+                contentContainerStyle={styles.FeaturedOffersContainer}
+                showsHorizontalScrollIndicator={false}
+                showsVerticalScrollIndicator={false}
+                onContentSizeChange={(width) => {
+                  setWholeWidth(width)
+                }}
+                onLayout={({
+                  nativeEvent: {
+                    layout: { width },
+                  },
+                }) => setVisibleWidth(width)}
+                scrollEventThrottle={16}
+                onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], {
+                  useNativeDriver: true,
+                })}
+              />
+              {featuredPromoCards?.length > 1 && (
+                <CustomScrollBar
+                  indicator={indicator}
+                  visibleWidth={visibleWidth}
+                  wholeWidth={wholeWidth}
+                  containerWidth={50}
+                  indicatorWidth={15}
+                />
+              )}
+            </View>
+          </>
+        ) : (
+          offersAndPromotionsCard()
+        )}
+        <CardView style={styles.LimitsCardView}>
+          <View style={styles.FirstDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Minimum Deposit</Text>
+            <Text style={styles.AmountText}>
+              {'\u20B9'}
+              {minimumDeposit}
+            </Text>
+          </View>
 
-              <View style={styles.SecondDetailView}>
-                <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
-                <Text style={styles.AmountText}>{'\u20B9'}{convertNumberToCommasKLC(availableLimit, false, true)}</Text>
-              </View>
-              <View style={styles.ThirdDetailView}>
-                <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
-                <View style={styles.Row}>
-                  {kycRemainingSteps.kycRemainingStep ? (
-                    <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerKycWrapper')} style={styles.completeKYCButton}>
-                      <Text style={styles.completeKYCText}>COMPLETE KYC</Text>
-                    </CustomTouchableOpacity>
-                  ) : null}
-                  <Text
-                    style={[
-                      styles.GreenText,
-                      !!kycRemainingSteps.kycRemainingStep && {
-                        color: colors.palette.yellow00,
-                      },
-                    ]}
-                  >
-                    {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
-                  </Text>
-                </View>
-              </View>
-            </CardView>
-            {responsibleGamingCard()}
-            <View style={styles.PaddingBottom} />
-          </ScrollView>
-        </>
-      )}
+          <View style={styles.SecondDetailView}>
+            <Text style={styles.OtherGreyStaticText}>Available Limit</Text>
+            <Text style={styles.AmountText}>
+              {'\u20B9'}
+              {convertNumberToCommasKLC(availableLimit, false, true)}
+            </Text>
+          </View>
+          <View style={styles.ThirdDetailView}>
+            <Text style={styles.OtherGreyStaticText}>KYC Status</Text>
+            <View style={styles.Row}>
+              {kycRemainingSteps.kycRemainingStep ? (
+                <CustomTouchableOpacity
+                  onPress={() => navigation.navigate('DrawerKycWrapper')}
+                  style={styles.completeKYCButton}
+                >
+                  <Text style={styles.completeKYCText}>COMPLETE KYC</Text>
+                </CustomTouchableOpacity>
+              ) : null}
+              <Text
+                style={[
+                  styles.GreenText,
+                  !!kycRemainingSteps.kycRemainingStep && {
+                    color: colors.palette.yellow00,
+                  },
+                ]}
+              >
+                {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
+              </Text>
+            </View>
+          </View>
+        </CardView>
+        {responsibleGamingCard()}
+        <View style={styles.PaddingBottom} />
+      </ScrollView>
     </View>
   )
 })

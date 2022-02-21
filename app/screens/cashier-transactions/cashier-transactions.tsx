@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { useStores } from '@models'
@@ -18,6 +19,8 @@ export interface CashierTransactionsProps {
   route: {
     params: {
       tab?: string
+      goBackRoute?: string
+      goBackRouteParams?: any
     }
   }
 }
@@ -27,11 +30,15 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const navigation = useNavigation()
 
   const { personalInformation } = store.UserStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
   const { isRevertSuccessful } = store.WalletTransactionStore
   const { showCashierRafModal } = store.WithDrawStore
+
+  const goBackRoute = props.route.params?.goBackRoute
+  const goBackRouteParams = props.route.params?.goBackRouteParams
 
   const revertData = useRef({ type: '', transactionId: '' }).current
 
@@ -62,13 +69,21 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionId, revertData.type, otp)
   }).current
 
+  const onBackButtonPress = () => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
+
   useEffect(() => {
     store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
   }, [])
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'My Transactions'} />
+      <ScreenHeader title={'My Transactions'} onBackButtonPress={onBackButtonPress}/>
       {(sendingOTP || isRevertSuccessful) && (
         <View style={styles.LoaderContainer}>
           <LoadProgress visible={true} />

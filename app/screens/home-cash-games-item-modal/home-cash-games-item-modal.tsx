@@ -61,7 +61,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise, it's it will display over the game table!
-    // navigation.navigate('HomeCashGames')
     if (item) {
       trackCustomEvent(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {

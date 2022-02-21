@@ -33,28 +33,30 @@ export const styles = StyleSheet.create({
   FooterContainer: {
     flex: 0.25,
     marginBottom: Device.insetBottom,
-    alignSelf: 'center',
-    width: 175,
+    width: Device.screenWidth,
+    paddingHorizontal: 20,
+    alignItems: 'center'
   } as ViewStyle,
 
   ShareButton: {
     backgroundColor: colors.palette.green4E,
     justifyContent: 'center',
     alignItems: 'center',
-    width: '100%',
+    alignSelf: 'center',
+    width: 175,
     height: 50,
     borderRadius: 4,
     marginBottom: 14
   } as ViewStyle,
 
-  ShareButtonText: {
+  ButtonText: {
     color: colors.palette.white,
-    fontSize: 18,
+    fontSize: 16,
     fontFamily: fonts.regular
   } as TextStyle,
 
   IconsContainer: {
-    width: '80%',
+    width: '50%',
     flexDirection: 'row',
     alignItems: 'center',
     alignSelf: 'center',
@@ -270,5 +272,85 @@ export const styles = StyleSheet.create({
     lineHeight: 18,
     paddingTop: 0
   } as TextStyle,
+
+  // ------------------ Refund Details ------------------- //
+
+  RefundContainer: {
+    display: 'none',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RefundBackgroundImage: {
+    height: 133,
+    width: 319,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+  } as ViewStyle,
+
+  RefundAmountContainer: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center'
+
+  } as ViewStyle,
+
+  RefundIcon: {
+    height: 15,
+    width: 20,
+    marginRight: 5
+  } as ImageStyle,
+
+  RefundAmount: {
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    color: colors.palette.green22
+  } as TextStyle,
+
+  RefundTitle: {
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    fontSize: 14,
+    marginTop: 12,
+    textAlign: 'center'
+  } as TextStyle,
+
+  RefundDescription: {
+    fontFamily: fonts.regular,
+    color: colors.palette.greyBB,
+    fontSize: 12,
+    marginTop: 5,
+    textAlign: 'center'
+  } as TextStyle,
+
+  RefundButtonsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+  } as ViewStyle,
+
+  SupportButton: {
+    flex: 1,
+    backgroundColor: colors.palette.blue48,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    borderRadius: 4,
+    marginBottom: 14,
+    borderWidth: 1,
+    borderColor: colors.palette.white
+  } as ViewStyle,
+
+  TransactionsButton: {
+    flex: 1,
+    backgroundColor: colors.palette.green4E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    borderRadius: 4,
+    marginBottom: 14,
+    marginLeft: 10,
+  } as ViewStyle,
 
 })

@@ -31,7 +31,6 @@ export const addLoginEvent = async (method) => {
   trackCustomEvent(
     TRACK_EVENTS.LOGIN,
     {
-      username: gameUsername,
       userId: gameUserId,
       isLoggedIn: true
     },
