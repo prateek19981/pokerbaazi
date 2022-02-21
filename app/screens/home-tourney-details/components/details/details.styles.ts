@@ -116,6 +116,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     padding: 20,
+    paddingBottom: 80,
   } as ViewStyle,
 
   IconStyle: {
