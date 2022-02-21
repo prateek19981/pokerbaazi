@@ -29,7 +29,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
-      clicked_item_text: '',
+      clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode
     })

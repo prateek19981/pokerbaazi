@@ -68,7 +68,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   const onWhatsAppShare = async () => {
     trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: 'Whatsapp',
         clicked_item_section: "Invite Banner"
       }
     )
