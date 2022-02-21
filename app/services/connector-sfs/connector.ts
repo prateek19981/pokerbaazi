@@ -1,6 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
 
-import makeConnectionRequest from './methods/make-connection/make-connection-request'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
 import reserveSeat from './methods/game-table/table-reserve-seat'
@@ -169,7 +168,6 @@ export class RoomHandler extends SfSBaseConnector {
   protected gameStarted = false
   protected previousUserSeatId = null
 
-  makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
