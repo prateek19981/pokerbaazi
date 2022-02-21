@@ -38,7 +38,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
-  const [isLoading, setLoader] = useState(false)
+  const [isLoading, setLoading] = useState(false)
   const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
@@ -71,10 +71,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
   const initiateHyperSdk = async (withLoader = false) => {
-    if (withLoader) setLoader(true)
+    if (withLoader) setLoading(true)
     const { status = '' } = await juspay.initiateHyperSdk(juspayCustomerId)
     setJuspayInitiateFailedStatus(status !== 'success')
-    if (withLoader) setLoader(false)
+    if (withLoader) setLoading(false)
     return true
   }
 
@@ -96,7 +96,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => {
     (async () => {
-      setLoader(true)
+      setLoading(true)
       juspay.init(juspayErrorListener, juspaySuccessListener)
       const paymentMode = await getPaymentStoreData(ScreenId)
       if (PaymentModes.JUSPAY === paymentMode) {
@@ -104,7 +104,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         const { availableApps = [] } = await juspay.getAvailableApps()
         updateAvailableApps(availableApps)
       }
-      setLoader(false)
+      setLoading(false)
     })()
     return juspay.terminate
   }, [])

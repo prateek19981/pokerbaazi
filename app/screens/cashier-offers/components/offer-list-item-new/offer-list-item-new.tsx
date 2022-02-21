@@ -92,8 +92,14 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
       </View>
       <View style={styles.PromoCardBottomContainer}>
         <View style={styles.PromoCardBottomValueContainer}>
-          <Text style={styles.PromoInfoTitleText}>Coin Criteria: </Text>
-          <Text style={styles.PromoInfoInfoText}>{'\u20B9'}{convertNumberToCommasKLC(coinCriteria, false, true)}</Text>
+          {
+            coinCriteria ? (
+              <>
+                <Text style={styles.PromoInfoTitleText}>Coin Criteria: </Text>
+                <Text style={styles.PromoInfoInfoText}>{'\u20B9'}{convertNumberToCommasKLC(coinCriteria, false, true)}</Text>
+              </>
+            ) : null
+          }
         </View>
         <View style={styles.PromoCardBottomValueContainer}>
           <Text style={styles.PromoInfoTitleText}>Expiry: </Text>
