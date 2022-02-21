@@ -113,9 +113,7 @@ export const CashierPaymentStatus = observer(() => {
     if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
       trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
       if (appliedDepositCode === ftdFeaturedCode) {
-        setTimeout(() => {
-          navigation.navigate('FTDBonusDetails')
-        }, 1000)
+        navigation.navigate('FTDBonusDetails')
       }
     }
   }, [paymentStatus])
