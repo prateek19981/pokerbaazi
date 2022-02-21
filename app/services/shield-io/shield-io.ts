@@ -57,9 +57,9 @@ export const Shield = {
     try {
       if (Device.isAndroid) {
         const data = {
-          user_id: userId.toString(),
-          username: username.toString(),
-          method: method.toString(),
+          user_id: String(userId || ''),
+          username: String(username || ''),
+          method: String(method || ''),
         }
         ShieldModule.sendAttributes(screenName, data)
         // console.log('ShieldModule Success sendShieldAttributes', data)

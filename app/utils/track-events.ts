@@ -12,6 +12,7 @@ import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 import { Device } from './device'
+import { DATE_FORMAT, getFormattedDate } from './date'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
@@ -308,8 +309,8 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   const deviceParams = await getCommonParams()
   CleverTap.recordEvent(eventName,
     {
-      userName: authDetails.userNickname || '',
-      userId: authDetails?.userId || '',
+      userName: parseString(authDetails.userNickname),
+      userId: parseString(authDetails?.userId),
       timeStamp: Date.now(),
       ...deviceParams,
       ...extraParams
@@ -421,7 +422,7 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),
       user_registration_status: parseString(!!authDetails.isLoggedIn),
-      hit_timestamp: parseString(Date.now())
+      hit_timestamp: parseString(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))
     }
 
     if (authDetails?.userId) {

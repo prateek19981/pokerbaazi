@@ -58,7 +58,9 @@ export const DATE_FORMAT = {
 
   'lll': 'lll',
 
-  'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A'
+  'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A',
+
+  'E_LLL_dd_yyyy_HH_mm_ss_z': 'E LLL dd yyyy HH:mm:ss z'
 }
 
 const getInFormat = (value, format) => {
@@ -200,3 +202,5 @@ export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.D
   }
   return moment().format(format)
 }
+
+console.log(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))

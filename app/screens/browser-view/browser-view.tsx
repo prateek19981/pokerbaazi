@@ -37,7 +37,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     goBackRouteParams
   } = route.params || {}
 
-  const [loading, setLoading] = useState(true)
+  const [isLoading, setLoading] = useState(true)
   const store = useStores()
 
   const parseBool = (value): boolean => {
@@ -102,35 +102,33 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>
-      <ProgressWebView
-        source={{ uri, method, headers, body }}
-        javaScriptEnabled={true}
-        domStorageEnabled={true}
-        startInLoadingState={true}
-        onNavigationStateChange={onNavigationStateChange}
-        injectedJavaScript={injectedJavaScript}
-        originWhitelist={['*']}
-        onMessage={event => {
-          const { data } = event.nativeEvent
-          handleBrowserMessage(data)
-        }}
-        onLoadEnd={() => {
-          setLoading(false)
-        }}
-        onLoadError={() => {
-          setLoading(false)
-        }}
-        // For media autoplay
-        mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-        // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
-      />
-      {
-        loading && (
-          <View style={styles.BrowserView}>
-            <LoadProgress visible={true} />
-          </View>
-        )
-      }
+      <View style={styles.WebViewContainer}>
+        <ProgressWebView
+          source={{ uri, method, headers, body }}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={true}
+          onNavigationStateChange={onNavigationStateChange}
+          injectedJavaScript={injectedJavaScript}
+          originWhitelist={['*']}
+          onMessage={event => {
+            const { data } = event.nativeEvent
+            handleBrowserMessage(data)
+          }}
+          onLoadEnd={() => setLoading(false) }
+          onLoadError={() => setLoading(false) }
+          // For media autoplay
+          mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
+          // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
+        />
+         {
+          isLoading ? (
+            <View style={styles.BrowserView}>
+               <LoadProgress visible={true} />
+            </View>
+          ) : null
+         }
+      </View>
     </ContainerView>
   ) : null
 }
