@@ -32,7 +32,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
-      clicked_item_text: '',
+      clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode
     })

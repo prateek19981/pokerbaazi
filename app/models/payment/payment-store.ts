@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
-import { PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -272,6 +272,14 @@ export const PaymentModel = types
         } else if (error.code === 422104) {
           const state = error.message
           dynamicValues['STATE_NAME'] = state
+        } else if (error.code === 422029) {
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            message: 'accountApi.sameTicket',
+            dynamicValues: { message: { 'SAME_TICKET_MESSAGE': `${error.message}` } }
+          })
+          return false
         }
         self.rootStore.showApiError({
           error,

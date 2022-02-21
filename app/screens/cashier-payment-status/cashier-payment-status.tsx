@@ -52,6 +52,7 @@ export const CashierPaymentStatus = observer(() => {
     lastTransaction,
     updateAppliedDepositCode
   } = store.PaymentStore
+  const { ftdFeaturedCode } = store.UserStore.ftdBonus
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
@@ -111,6 +112,9 @@ export const CashierPaymentStatus = observer(() => {
   useEffect(() => {
     if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
       trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
+      if (appliedDepositCode === ftdFeaturedCode) {
+        navigation.navigate('FTDBonusDetails')
+      }
     }
   }, [paymentStatus])
 
