@@ -137,6 +137,7 @@
     "invalidPaymentGateway": "Unable to validate payment gateway. Please try again or contact support",
     "fetchPaymentStatusFailed": "Unable to fetch payment status. Please try again or contact support",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
+    "sameTicket": "SAME_TICKET_MESSAGE",
     "addCashMonthlyCountLimitExceeded": "Your monthly deposit count has exceeded",
     "addCashMonthlyTransactionLimitExceeded": "Your monthly deposit limit has exceeded",
     "addCashWeeklyCountLimitExceeded": "Your weekly deposit count has exceeded",
