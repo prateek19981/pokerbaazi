@@ -144,7 +144,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
         payment_method: PaymentMethods.NETBANKING
       }
@@ -159,7 +159,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
         payment_method: PaymentMethods.WALLET
       }
@@ -173,7 +173,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.CARD)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
         payment_method: PaymentMethods.CARD
       }
@@ -219,7 +219,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.UPI)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
         payment_method: PaymentMethods.UPI
       }
@@ -232,7 +232,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onPaytmAllInOne = async () => {
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: 'onPaytmAllInOne',
         selected_amount: amount,
         payment_method: 'PayTM'
       }
