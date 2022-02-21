@@ -32,7 +32,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
-    onBackButtonPress
+    onBackButtonPress,
+    goBackRoute,
+    goBackRouteParams
   } = route.params || {}
 
   const [loading, setLoading] = useState(true)
@@ -44,19 +46,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
     return value
   }
-
-  useEffect(() => {
-    // LogBox.ignoreLogs([
-    //   'Non-serializable values were found in the navigation state'
-    // ])
-
-    if (uri === config.HOW_TO_PLAY_POKER) {
-      trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
-    }
-    return () => {
-      store.AudioPlayerStore.setForcePause(false)
-    }
-  }, [])
 
   const navigation = useNavigation()
 
@@ -81,12 +70,32 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }
 
+  const onHeaderBackPress = () => {
+    if (onBackButtonPress) {
+      onBackButtonPress()
+    } else if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
+
+  useEffect(() => {
+
+    if (uri === config.HOW_TO_PLAY_POKER) {
+      trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
+    }
+    return () => {
+      store.AudioPlayerStore.setForcePause(false)
+    }
+  }, [])
+
   return uri ? (
     <ContainerView behavior={'padding'} style={styles.Container}>
       {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
-          onBackButtonPress={onBackButtonPress}
+          onBackButtonPress={onHeaderBackPress}
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}

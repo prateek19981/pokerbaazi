@@ -1,7 +1,8 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
-import { CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomTouchableOpacity, SwipeModal } from '@components'
 import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -9,12 +10,14 @@ import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
+import { config } from '@config'
 
 interface PokerModalWinnerProps { }
 
 export const PokerModalWinner = memo(
   forwardRef((props: PokerModalWinnerProps, ref) => {
     const store = useStores()
+    const navigation = useNavigation()
     const bountyModalRef = useRef(null)
 
     const bountyContainerRef = useRef<View>(null)
@@ -34,6 +37,10 @@ export const PokerModalWinner = memo(
     const ticketNameTextRef = useRef<TextInput>(null)
     const ticketTimeTextRef = useRef<TextInput>(null)
 
+    const refundDetailsContainerRef = useRef<View>(null)
+    const refundAmountTextRef = useRef<TextInput>(null)
+    const refundButtonsRef = useRef<TextInput>(null)
+
     const setData = data => {
       if (data.isBounty) {
 
@@ -43,6 +50,7 @@ export const PokerModalWinner = memo(
         bountyContainerRef.current.setNativeProps({ display: 'flex' })
         winnerContainerRef.current.setNativeProps({ display: 'none' })
         ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
+        refundDetailsContainerRef.current.setNativeProps({ display: 'none' })
 
       } else {
 
@@ -50,9 +58,27 @@ export const PokerModalWinner = memo(
         winnerContainerRef.current.setNativeProps({ display: 'flex' })
         bountyContainerRef.current.setNativeProps({ display: 'none' })
 
-        if (data.isChildTournament && data.ticketTournamentName && data.ticketTournamentStartTime) {
+        if (data.isSattyTicketRefund) {
+
+          ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
+
+          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
+          winningAmountRef.current.setNativeProps({ text: '' })
+          ticketNameTextRef.current.setNativeProps({ text: '' })
+          ticketTimeTextRef.current.setNativeProps({ text: '' })
+
+          refundAmountTextRef.current.setNativeProps({ text: `${data.prize || 0}` })
+          refundDetailsContainerRef.current.setNativeProps({ display: 'flex' })
+
+          shareButtonRef.current.setNativeProps({ display: 'none' })
+          downloadRef.current.setNativeProps({ display: 'none' })
+          refundButtonsRef.current.setNativeProps({ display: 'flex' })
+
+        } else if (data.isChildTournament && data.isChildTournament && data.ticketTournamentName && data.ticketTournamentStartTime) {
 
           const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
+
+          refundDetailsContainerRef?.current.setNativeProps({ display: 'none' })
 
           winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
           winningAmountRef.current.setNativeProps({ text: '' })
@@ -62,6 +88,7 @@ export const PokerModalWinner = memo(
 
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
+          refundButtonsRef.current.setNativeProps({ display: 'none' })
 
         } else if (data.prize) {
 
@@ -71,6 +98,7 @@ export const PokerModalWinner = memo(
 
           shareButtonRef.current.setNativeProps({ display: 'flex' })
           downloadRef.current.setNativeProps({ display: 'flex' })
+          refundButtonsRef.current.setNativeProps({ display: 'none' })
 
         } else {
 
@@ -79,6 +107,7 @@ export const PokerModalWinner = memo(
 
           shareButtonRef.current.setNativeProps({ display: 'none' })
           downloadRef.current.setNativeProps({ display: 'none' })
+          refundButtonsRef.current.setNativeProps({ display: 'none' })
 
         }
 
@@ -95,6 +124,7 @@ export const PokerModalWinner = memo(
       winnerContainerRef?.current.setNativeProps({ display: 'none' })
       bountyContainerRef?.current.setNativeProps({ display: 'none' })
       ticketDetailsContainerRef?.current.setNativeProps({ display: 'none' })
+      refundDetailsContainerRef?.current.setNativeProps({ display: 'none' })
     }).current
 
     const setTournamentName = useRef(name => {
@@ -113,6 +143,19 @@ export const PokerModalWinner = memo(
         type: 'image/jpeg',
       }
       await RNShare.open(options)
+    }).current
+
+    const onTransactionsPress = useRef(() => {
+      navigation.navigate('CashierTransactions', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
+    }).current
+
+    const onSupportPress = useRef(() => {
+      navigation.navigate('BrowserView', {
+        uri: config.SUPPORT,
+        title: 'Contact Us',
+        goBackRoute: 'PokerTableMain',
+        goBackRouteParams: { openTableIds: null }
+      })
     }).current
 
     const downloadPrizeImg = useRef(async () => {
@@ -193,7 +236,7 @@ export const PokerModalWinner = memo(
               numberOfLines={3}
               textAlignVertical={'top'}
             />
-            <View ref = {ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
+            <View ref={ticketDetailsContainerRef} style={styles.WinnerTicketContainer}>
               <CustomImageBackground style={styles.WinnerTicketImage} source={images['image_winner_ticket']}>
                 <Text style={styles.TicketDetailsLabel}>{translate('pokerTable.tournamentName')}</Text>
                 <TextInput
@@ -214,6 +257,23 @@ export const PokerModalWinner = memo(
                 />
               </CustomImageBackground>
             </View>
+            <View ref={refundDetailsContainerRef} style={styles.RefundContainer}>
+              <CustomImageBackground style={styles.RefundBackgroundImage} source={images.image_refund_background}>
+                <View style={styles.RefundAmountContainer}>
+                  <CustomImage source={images.image_refund_icon} style={styles.RefundIcon}/>
+                  <TextInput
+                    ref={refundAmountTextRef}
+                    style={styles.RefundAmount}
+                    editable={false}
+                    underlineColorAndroid={null}
+                    numberOfLines={1}
+                    multiline={true}
+                  />
+                </View>
+                <Text style={styles.RefundTitle}>{translate('pokerTable.refundTitle')}</Text>
+                <Text style={styles.RefundDescription}>{translate('pokerTable.refundDescription')}</Text>
+              </CustomImageBackground>
+            </View>
           </View>
 
         </View>
@@ -221,8 +281,18 @@ export const PokerModalWinner = memo(
         {/* Footer */}
         <View style={styles.FooterContainer} ref={footerRef}>
           <CustomTouchableOpacity ref={shareButtonRef} onPress={captureAndShareScreenshot} style={styles.ShareButton} >
-            <Text style={styles.ShareButtonText}>SHARE</Text>
+            <Text style={styles.ButtonText}>SHARE</Text>
           </CustomTouchableOpacity>
+
+          <View ref={refundButtonsRef} style={styles.RefundButtonsContainer}>
+            <CustomTouchableOpacity onPress={onSupportPress} style={styles.SupportButton} >
+              <Text style={styles.ButtonText}>Customer Support</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity onPress={onTransactionsPress} style={styles.TransactionsButton} >
+              <Text style={styles.ButtonText}>My Transactions</Text>
+            </CustomTouchableOpacity>
+          </View>
+
           <View style={styles.IconsContainer}>
             <CustomTouchableOpacity ref={downloadRef} onPress={downloadPrizeImg} style={styles.IconContainer}>
               <Icon name={'icon-save'} size={IconWidth} color={colors.palette.green4E} />

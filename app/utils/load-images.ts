@@ -1,7 +1,6 @@
 import FastImage from 'react-native-fast-image'
 import { Image } from 'react-native'
 import { Device } from './device'
-import { get } from 'mobx'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
 
@@ -94,6 +93,8 @@ export const images = {
   'image_bounty_ko': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-knocked-out-image.png')),
   'image_tournament_rank': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/tournament-rank-image.png')),
   'image_winner_ticket': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/winner-ticket.png')),
+  'image_refund_background': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/refund-background.png')),
+  'image_refund_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/refund-icon.png')),
   'image_checkbox_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-tables/poker-modals/poker-modal-buy-in/assets/chips.png')),
   'image_stats': getSource(require('../screens/poker-tables/poker-modals/poker-modal-stats/assets/stats.png')),

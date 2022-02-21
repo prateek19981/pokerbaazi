@@ -479,7 +479,9 @@
     "colorTagPlayer": "You can color tag this player",
     "initialising": "Initializing...",
     "securedBy": "Secured by",
-    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned"
+    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned",
+    "refundTitle": "This amount will be refunded!",
+    "refundDescription": "As you already have a ticket for this tournament. We will refund your Buy-In and fee"
   },
 
   "privateTable": {
