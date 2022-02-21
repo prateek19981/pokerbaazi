@@ -59,6 +59,7 @@ export const images = {
   'image_leaderboard_flag': getSource(require('../screens/drawer-leaderboard/assets/leaderboard_flag/leaderboard_flag.png')),
   'image_coin_stack_icon': getSource(require('../screens/drawer-leaderboard/assets/coins/coins.png')),
   'image_rank_icon': getSource(require('../screens/drawer-leaderboard/assets/rank/rank.png')),
+  'tournament-card-icon': getSource(require('../screens/drawer-leaderboard/assets/tournament-card-icon.png')),
 
   'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
   'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),

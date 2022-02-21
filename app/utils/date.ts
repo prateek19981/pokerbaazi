@@ -60,7 +60,9 @@ export const DATE_FORMAT = {
 
   'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A',
 
-  'E_LLL_dd_yyyy_HH_mm_ss_z': 'E LLL dd yyyy HH:mm:ss z'
+  'E_LLL_dd_yyyy_HH_mm_ss_z': 'E LLL dd yyyy HH:mm:ss z',
+
+  'L_L': 'll'
 }
 
 const getInFormat = (value, format) => {
