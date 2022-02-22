@@ -43,7 +43,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
 
-  useEffect(()=>{
+  useEffect(() => {
     getBonusOverview()
     getBonusLedger()
   }, [])
@@ -112,7 +112,8 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   const onPress = useRef(() => {
     navigation.navigate('BrowserView', {
       uri: config.FTD_BONUS_DETAILS,
-      showHeader: false,
+      showHeader: true,
+      title: 'Welcome Bonus'
     })
   }).current
 
