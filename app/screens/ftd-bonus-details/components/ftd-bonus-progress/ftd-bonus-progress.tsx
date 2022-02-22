@@ -1,19 +1,25 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
-import { CustomImage, ProgressBar } from '@components'
+import { CustomImage, ProgressBar, Tooltip } from '@components'
 import { addCommasToNumber, Device, images } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { styles } from './ftd-bonus-progress-styles'
+import { colors } from '@theme'
+import { translate } from '@translate'
 
 type Props = {
   totalEligible: number | undefined
   unlockedBonus: number | undefined
 }
 
+const customProps = {
+  dropDownHeight: 59,
+  dropDownWidth: 170,
+}
+
 export const FTDBonusProgress = (props: Props) => {
   const {totalEligible = 0, unlockedBonus  = 0} = props
-  const store = useStores()
 
   const [progress , setProgress] = useState(0)
 
@@ -24,46 +30,62 @@ export const FTDBonusProgress = (props: Props) => {
     }
   }, [totalEligible, unlockedBonus])
 
-  const handleUnlockedOnPress = useRef(() => {
-    store.ToasterStore.showDialog({
-      status: DIALOG_STATE.UPDATED,
-      message: 'ftdBonus.unlocked',
-    })
-  }).current
+  const renderPopover = (renderText: string) => {
+    return(
+      <View>
+        <Text style={styles.PopoverContent}>{renderText}</Text>
+      </View>
+    )
+  }
 
-  const handleTotalClaimedOnPress = useRef(() => {
-    store.ToasterStore.showDialog({
-      status: DIALOG_STATE.UPDATED,
-      message: 'ftdBonus.totalClaimed',
-    })
-  }).current
 
   const LockedUnlockedStats = () => (
     <View style={styles.LockedUnlockedContainer}>
       <View style={styles.UnlockedContainer}>
         <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(unlockedBonus)}
+          ₹ {addCommasToNumber(Math.floor(unlockedBonus))}
         </Text>
         <View style={styles.UnlockedTitleContainer}>
           <Text style={styles.UnlockedTitle}>
-            Unlocked bonus
+            Released Bonus
           </Text>
-          <TouchableOpacity onPress={handleUnlockedOnPress} style={styles.InfoIconButton}>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            pointerColor={colors.palette.white}
+            containerStyle={styles.DropDownContainer}
+            backgroundColor={colors.palette.white}
+            overlayColor={colors.palette.transparent}
+            popover={renderPopover(translate('cashier.unlockedTooltipContent'))}
+            height={customProps.dropDownHeight}
+            width={customProps.dropDownWidth}
+            toggleOnPress={true}
+          >
             <CustomImage style={styles.InfoIconImage} source={images['image_info']} />
-          </TouchableOpacity>
+          </Tooltip>
+
         </View>
       </View>
       <View style={styles.TotalEligibleContainer}>
         <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(totalEligible)}
+          ₹ {addCommasToNumber(Math.floor(totalEligible))}
         </Text>
         <View style={styles.UnlockedTitleContainer}>
           <Text style={styles.UnlockedTitle}>
-            Total eligible bonus
+            Total Available Bonus
           </Text>
-          <TouchableOpacity onPress={handleTotalClaimedOnPress} style={styles.InfoIconButton}>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            pointerColor={colors.palette.white}
+            containerStyle={styles.DropDownContainer}
+            backgroundColor={colors.palette.white}
+            overlayColor={colors.palette.transparent}
+            popover={renderPopover(translate('cashier.availableBonusTooltipContent'))}
+            height={customProps.dropDownHeight}
+            width={customProps.dropDownWidth}
+            toggleOnPress={true}
+          >
             <CustomImage style={styles.InfoIconImage} source={images['image_info']} />
-          </TouchableOpacity>
+          </Tooltip>
         </View>
       </View>
     </View>

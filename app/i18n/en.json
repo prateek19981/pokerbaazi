@@ -105,8 +105,8 @@
     "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
     "practiceChipInfoHeader": "Practice Chips",
     "practiceChipInfoMessage": "Practice chips can be used to play on practice tables and do not have any monetary value.\nYou can log in and claim 50,000 practice chips daily.",
-    "lockedAmountInfoHeader": "Locked balance + Locked Bonus",
-    "lockedAmountInfoMessage": "**Locked Balance** - This represents the amount of withdrawable balance that is locked, whenever a deposit code with a coins criteria is used. \n**Locked Bonus** - This represents the amount of bonus that is released in parts as you play cash games.",
+    "lockedAmountInfoHeader": "Releasable Deposit",
+    "lockedAmountInfoMessage": "The amount that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "lockedAmountInfoNote": "You cannot withdraw your locked amount",
     "getTableHistoryFailed": "Unable to fetch your game sessions. Please try again or contact support",
     "getHandHistoryFailed": "Unable to fetch hand history. Please try again or contact support",
@@ -592,7 +592,7 @@
     "claim": "CLAIM",
     "rewardPoints": "Reward Points",
     "store": "STORE",
-    "lockedAmount": "Locked Amount",
+    "lockedAmount": "Releasable Deposit",
     "detail": "DETAIL",
     "bonus": "Bonus",
     "claimYourBonus": "Claim Your Bonuses",
@@ -603,9 +603,12 @@
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
     "voucher": "Gift Card",
-    "ftdBonusAmount": "Locked Bonus",
-    "lockedFtdBonusInfoHeader": "hey there",
-    "lockedFtdBonusInfoMessage": "hey there"
+    "ftdBonusAmount": "Releasable Bonus",
+    "lockedFtdBonusInfoHeader": "Releasable Bonus",
+    "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
+    "unlockedTooltipContent": "Total amount that has been released out of the total available bonus.",
+    "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code.",
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger."
   },
 
   "pokerSchoolApi": {

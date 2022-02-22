@@ -26,7 +26,7 @@ export const TableFTDBonusButton = observer((props: Props) => {
   if ( ftdBonusAmount > 0 ) {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
-        <CustomImage source={images['image_bonus']} style={styles.BonusIcon} />
+        <CustomImage source={images['released-bonus']} style={styles.BonusIcon} />
       </CustomTouchableOpacity>
     )
   }

@@ -21,7 +21,8 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     containerStyle,
     onActionButtonPress,
     onInfoIconPress,
-    expiryText
+    expiryText,
+    titlePng
   } = props
 
   const { colors } = useTheme()
@@ -36,7 +37,7 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
             {
               TitleSvg
                 ? <TitleSvg style={styles.TitleIcon} />
-                : <CustomImage style={styles.TitleIcon} source={images['image_chip']} />
+                : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
             }
             <Text numberOfLines={1} style={styles.TitleText}>{title}</Text>
             <CustomImage style={styles.InfoIcon} source={images['image_info']} />

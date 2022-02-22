@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl, View, TouchableOpacity } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -30,7 +30,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   const { eligibleBonus, expiringOn, unlockedBonus } = ftdBonusDetails
 
   let bonusStatus = BONUS_STATUS.LOCKED
-  if (unlockedBonus === eligibleBonus) {
+  if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
     bonusStatus = BONUS_STATUS.BONUS_CLAIMED
   } else if (getExpiryStatus(expiringOn)) {
     bonusStatus = BONUS_STATUS.CODE_EXPIRED
@@ -43,9 +43,14 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
 
+  useEffect(() => {
+    getBonusOverview()
+    getBonusLedger()
+  }, [])
+
   const statsButtonMap = {
     locked: {
-      title: 'Play Now To Unlock Bonus',
+      title: 'Play Now To Release Bonus',
       status: 'locked',
       navigateTo: '',
     },
@@ -71,7 +76,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         containerStyle={styles.LottieContainerStyle}
         isLottie={true}
         lottieSource={require('../drawer-leaderboard/leaderboard-user-stats/assets/empty-list.json')}
-        detail={'No unlocked bonus to show. Play hands on cash tables to unlock bonus.'}
+        detail={'No released bonus! to show. Play hands on cash tables to release bonus.'}
         actionText={'Play On Cash Tables Now'}
         onPress={handleEmptyLedgerButtonPress}
       />
@@ -98,7 +103,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   }
 
   const onRefresh = useRef(async () => {
-    setRefreshing(true)
+    await setRefreshing(true)
     await getBonusOverview()
     await getBonusLedger()
     setRefreshing(false)
@@ -107,7 +112,8 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   const onPress = useRef(() => {
     navigation.navigate('BrowserView', {
       uri: config.FTD_BONUS_DETAILS,
-      showHeader: false,
+      showHeader: true,
+      title: 'Welcome Bonus'
     })
   }).current
 
@@ -121,22 +127,24 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           </TouchableOpacity>
         }
       />
-      {isLoading ? (
+      {isLoading && !isRefreshing ? (
         <View style={styles.LoadingContainer}>
           <LoadProgress />
         </View>
       ) : (
         <FlatList
-          keyExtractor={(_, index) => `ledger-item-${index}`}
+          keyExtractor={(_, index) => `bonus-ledger-item-${index}`}
           stickyHeaderIndices={[1]}
           removeClippedSubviews={false}
           data={tempData}
           refreshing={isRefreshing}
-          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} />}
+          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
           renderItem={renderItem}
           onEndReached={loadMoreBonusLedgerDetails}
-          onRefresh={onRefresh}
           ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
+          style={{
+            flex: 1
+          }}
         />
       )}
     </CustomImageBackground>
