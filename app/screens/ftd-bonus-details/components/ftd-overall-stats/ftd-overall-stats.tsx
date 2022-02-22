@@ -13,7 +13,7 @@ export const FTDOverallStats = (props: Props) => {
   return(
     <View style={styles.Container}>
       <View>
-        <CustomImage source={images['image_bonus']} style={styles.ImageContainer} />
+        <CustomImage source={images['released-bonus']} style={styles.ImageContainer} />
       </View>
       <View style={styles.ContentContainer}>
         <Text style={styles.UnlockedText}>

@@ -23,14 +23,14 @@ export const styles = StyleSheet.create({
     elevation: 4.5,
   } as ViewStyle,
   TitleIcon: {
-    width: 35,
-    height: 35
+    width: 24,
+    height: 24
   },
   TitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 25,
-    marginLeft: 24
+    marginLeft: 16,
   },
   TextContainer: {
     backgroundColor: colors.palette.blue5E,
@@ -53,14 +53,14 @@ export const styles = StyleSheet.create({
   } as TextStyle,
   LeftRow: {
     flexDirection: 'column',
-    marginLeft: 30
   } as ViewStyle,
   RightRow: {
   } as ViewStyle,
   Content: {
     flexDirection: 'row',
     marginTop: 20,
-    width: 280
+    width: 280,
+    marginLeft: 16
   } as ViewStyle,
   Icon: {
     padding: 10,
@@ -86,15 +86,24 @@ export const styles = StyleSheet.create({
     marginBottom: 15
   } as ViewStyle,
   Divider: {
-    borderColor: colors.palette.blue12,
-    borderLeftWidth: 2,
+    backgroundColor: colors.palette.blue12,
+    width: 4,
     height: 38,
-    marginLeft: 15
+    marginLeft: 16
+    // marginLeft: 16
   },
   Button: {
     color: colors.palette.blue68,
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 16
+  },
+  TitleIconContainer: {
+    height: 40,
+    width: 40,
+    borderRadius: 20,
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    alignItems: 'center'
   }
 })
