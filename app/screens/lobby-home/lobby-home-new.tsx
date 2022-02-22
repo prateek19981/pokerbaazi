@@ -148,7 +148,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       Animated.timing(animatedHeight, {
         delay: 1000,
         duration: 500,
-        toValue: ftdBonus.ftdStatus ? 1 : 0,
+        toValue: ftdBonus.ftdStatus ? 0 : 1,
         useNativeDriver: false,
       }).start()
     }

@@ -58,7 +58,7 @@ export const LedgerHeader = () => {
         </View>
         <View style={styles.GeneralLedgerHeader}>
           <CustomImage
-            source={images['unlocked-bonus']}
+            source={images['released']}
             style={styles.LedgerHeaderImage}
           />
           <Text

@@ -23,10 +23,12 @@ export const HowToCard = () => {
         imageStyle={styles.ImageBackground}
       >
         <View style={styles.TitleContainer}>
-          <CustomImage source={images['image-ftd-unlocked']} style={styles.TitleIcon}/>
-            <View style={styles.TextContainer}>
-            <Text style={styles.Title}>How To Unlock Cash Bonus</Text>
-            </View>
+          <View style={styles.TitleIconContainer}>
+            <CustomImage source={images['image-ftd-release']} style={styles.TitleIcon}/>
+          </View>
+          <View style={styles.TextContainer}>
+            <Text style={styles.Title}>How To Release Bonus?</Text>
+          </View>
         </View>
         <View style={styles.Content}>
           <View style={styles.LeftRow}>
