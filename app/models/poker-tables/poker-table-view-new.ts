@@ -230,6 +230,16 @@ const pokerTableModelHooks = (self) => ({
           self.roomId = `Zoom-buy-in-${tableIndex}`
 
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
+          const currentUserName = self.room.sfs.mySelf._name
+          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            seatIds: self.room.userList
+              .filter((users) => users.username !== currentUserName)
+              .map((users) => users.seatId),
+            userWasSeated: false,
+            timestamp: Date.now(),
+          })
+          self.room.setUserList(self.room.userList
+            .filter((users) => users.username === currentUserName))
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
           })
@@ -253,7 +263,6 @@ const pokerTableModelHooks = (self) => ({
         }
         self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         // self.room.setUserList([])
-        self.room.setFoldedUsers([])
         self.room.setPlayersChanged(false)
       }
     }

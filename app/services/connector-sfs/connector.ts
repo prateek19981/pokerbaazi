@@ -162,8 +162,6 @@ export class RoomHandler extends SfSBaseConnector {
   protected playersChanged = false
   protected isTableShifted = false
   protected bustOutShown = false
-  protected foldedUsers: Array<UserList> = []
-  protected tableResetEvent = false
   protected findingOpponentTimeout = null
   protected gameStarted = false
   protected previousUserSeatId = null
@@ -259,10 +257,6 @@ export class RoomHandler extends SfSBaseConnector {
     this.userList = userList
   }
 
-  setFoldedUsers(userList) {
-    this.foldedUsers = userList
-  }
-
   setRoomData(sfs, roomData) {
     this.sfs = sfs
     this.room = roomData
@@ -292,12 +286,6 @@ export class RoomHandler extends SfSBaseConnector {
   setBustOutShown(shown: boolean) {
     if (this.bustOutShown !== shown) {
       this.bustOutShown = shown
-    }
-  }
-
-  setTableResetEvent(reset: boolean) {
-    if (this.tableResetEvent !== reset) {
-      this.tableResetEvent = reset
     }
   }
 
