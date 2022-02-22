@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -12,6 +12,11 @@ export const styles = StyleSheet.create({
   TitleContainer: {
     flexDirection: 'row',
     alignItems: 'center'
+  },
+  TitleContentContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
   },
   HeaderImage: {
     height: 32,
@@ -57,5 +62,27 @@ export const styles = StyleSheet.create({
   GeneralLedgerHeader: {
     alignItems: 'center',
     flex: 0.2
-  }
+  },
+  HeaderTitleImage: {
+    height: 18,
+    width: 18
+  },
+  PopoverContent: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular
+  },
+  DropDownContainer: {
+    borderRadius: 8,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    zIndex: 3,
+  } as ViewStyle,
 })

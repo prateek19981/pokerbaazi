@@ -3,9 +3,8 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    height: 230,
     alignItems: 'center',
-    paddingTop: 50
+    justifyContent: 'center'
   },
   ClaimedImage: {
     height: 78,
@@ -22,5 +21,11 @@ export const styles = StyleSheet.create({
   ClaimedTextImage: {
     width: 215,
     height: 17,
+  },
+  BgImage: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    width: 370,
+    height: 230
   }
 })

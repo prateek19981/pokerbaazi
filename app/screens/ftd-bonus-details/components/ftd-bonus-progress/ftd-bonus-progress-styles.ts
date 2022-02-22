@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -32,13 +32,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.greyA6A,
   },
-  InfoIconButton: {
-    justifyContent: 'center',
-    marginLeft: 2
-  },
   InfoIconImage: {
     width: 12,
-    height: 12
+    height: 12,
+    marginLeft: 2
   },
   TotalEligibleContainer: {
     width: '50%',
@@ -61,5 +58,24 @@ export const styles = StyleSheet.create({
   },
   ProgressBar: {
     backgroundColor: colors.palette.green44A
+  },
+  DropDownContainer: {
+    borderRadius: 8,
+    backgroundColor: colors.palette.white,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+    zIndex: 3,
+  } as ViewStyle,
+
+  PopoverContent: {
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular
   }
 })

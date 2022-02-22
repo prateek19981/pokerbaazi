@@ -62,6 +62,7 @@ export const images = {
   'tournament-card-icon': getSource(require('../screens/drawer-leaderboard/assets/tournament-card-icon.png')),
   'releasable-deposit': getSource(require('../screens/cashier-main/assets/deposit.png')),
   'releasable-bonus': getSource(require('../screens/cashier-main/assets/relasable-bonus.png')),
+  'claimed-bg-confetti': getSource(require('../screens/ftd-bonus-details/assets/Confetti.png')),
 
   'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
   'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),

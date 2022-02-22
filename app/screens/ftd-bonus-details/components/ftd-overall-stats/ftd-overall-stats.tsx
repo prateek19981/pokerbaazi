@@ -17,7 +17,7 @@ export const FTDOverallStats = (props: Props) => {
       </View>
       <View style={styles.ContentContainer}>
         <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(lockedBonus)}
+          ₹ {addCommasToNumber(Math.floor(lockedBonus))}
         </Text>
         {
           expiringOn ?

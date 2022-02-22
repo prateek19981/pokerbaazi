@@ -50,7 +50,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
 
   const statsButtonMap = {
     locked: {
-      title: 'Play Now To Unlock Bonus',
+      title: 'Play Now To Release Bonus',
       status: 'locked',
       navigateTo: '',
     },
@@ -76,7 +76,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         containerStyle={styles.LottieContainerStyle}
         isLottie={true}
         lottieSource={require('../drawer-leaderboard/leaderboard-user-stats/assets/empty-list.json')}
-        detail={'No unlocked bonus to show. Play hands on cash tables to unlock bonus.'}
+        detail={'No released bonus! to show. Play hands on cash tables to release bonus.'}
         actionText={'Play On Cash Tables Now'}
         onPress={handleEmptyLedgerButtonPress}
       />
@@ -103,7 +103,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   }
 
   const onRefresh = useRef(async () => {
-    setRefreshing(true)
+    await setRefreshing(true)
     await getBonusOverview()
     await getBonusLedger()
     setRefreshing(false)
@@ -127,22 +127,24 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           </TouchableOpacity>
         }
       />
-      {isLoading ? (
+      {isLoading && !isRefreshing ? (
         <View style={styles.LoadingContainer}>
           <LoadProgress />
         </View>
       ) : (
         <FlatList
-          keyExtractor={(_, index) => `ledger-item-${index}`}
+          keyExtractor={(_, index) => `bonus-ledger-item-${index}`}
           stickyHeaderIndices={[1]}
           removeClippedSubviews={false}
           data={tempData}
           refreshing={isRefreshing}
-          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} />}
+          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
           renderItem={renderItem}
           onEndReached={loadMoreBonusLedgerDetails}
-          onRefresh={onRefresh}
           ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
+          style={{
+            flex: 1
+          }}
         />
       )}
     </CustomImageBackground>
