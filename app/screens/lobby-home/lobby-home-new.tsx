@@ -148,7 +148,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       Animated.timing(animatedHeight, {
         delay: 1000,
         duration: 500,
-        toValue: ftdBonus.ftdStatus ? 1 : 0,
+        toValue: ftdBonus.ftdStatus ? 0 : 1,
         useNativeDriver: false,
       }).start()
     }
@@ -501,12 +501,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
-        case "FTD_HOME_TILE": return !ftdBonus?.ftdStatus ?
-          (
+        case "FTD_HOME_TILE": return !ftdBonus?.ftdStatus
+          ? (
             <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
               <FTDHomeTileView />
             </Animated.View>
-          ) : null
+            ) : null
 
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
