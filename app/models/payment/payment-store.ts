@@ -362,10 +362,10 @@ export const PaymentModel = types
       }
     })
 
-    const fetchPaymentStatus = flow(function* (screenId: string) {
+    const fetchPaymentStatus = flow(function* () {
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
-      yield getPaymentStatus(screenId)
+      yield getPaymentStatus()
     })
 
     const preFetchPaymentStatus = () => {
