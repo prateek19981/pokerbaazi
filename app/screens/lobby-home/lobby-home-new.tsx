@@ -501,12 +501,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
-        case "FTD_HOME_TILE": return !ftdBonus?.ftdStatus
-          ? (
+        case "FTD_HOME_TILE":
+          return (
             <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
               <FTDHomeTileView />
             </Animated.View>
-            ) : null
+          )
 
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
