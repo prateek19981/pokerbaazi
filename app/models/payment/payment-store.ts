@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
+import { card, CardStore, NetBankingStore, UPIStore, Wallets } from './payment-method-store'
 import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -23,6 +23,7 @@ const PaymentStatusInfo = types.model('PaymentStatusInfo', {
   releaseMessage: types.maybeNull(types.string),
   userSelectedState: types.maybeNull(types.string),
   digiLockerUrlError: types.maybeNull(types.string),
+  fppBonus: types.maybeNull(types.number),
 })
 
 const JuspayOrderInfo = types.model('', {
@@ -194,9 +195,9 @@ export const PaymentModel = types
       return paymentMethodPayloads
     }
 
-    const depositCash = flow(function* (screenId: string) {
+    const depositCash = flow(function* () {
       try {
-        let payload: {}
+        let payload:any
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           payload = getAddCashPayloads()
         } else {
@@ -227,7 +228,7 @@ export const PaymentModel = types
       }
     })
 
-    const getPaymentStoreData = flow(function* (screenId: string) {
+    const getPaymentStoreData = flow(function* () {
       setGatewayLoadingStatus(true)
       try {
         const response = yield Api.getPaymentGateway()
@@ -270,8 +271,7 @@ export const PaymentModel = types
           const amount = error.message.split(':')[1]
           dynamicValues['AMOUNT'] = amount || 25
         } else if (error.code === 422104) {
-          const state = error.message
-          dynamicValues['STATE_NAME'] = state
+          dynamicValues['STATE_NAME'] = error.message
         } else if (error.code === 422029) {
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
@@ -313,7 +313,7 @@ export const PaymentModel = types
       self.lastTransaction = {}
     }
 
-    const getPaymentStatus = flow(function* (screenId: string) {
+    const getPaymentStatus = flow(function* () {
       try {
         self.paymentStatusRetryCount += 1
         self.isGettingPaymentStatus = true
