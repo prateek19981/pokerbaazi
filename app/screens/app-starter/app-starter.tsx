@@ -258,7 +258,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
-              <View style={styles.Bullet}/>
+              {change?.trim() ? <View style={styles.Bullet} /> : null}
               <Text style={styles.TextChange}>{change}</Text>
             </View>
           ))
