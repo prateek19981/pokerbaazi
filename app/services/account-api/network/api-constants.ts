@@ -111,6 +111,9 @@ export const API_PATH = {
   GET_LOGIN_TOKEN: '/v2/login-token',
   GAME_LOGOUT: '/logout',
 
+  ZOOM_GAME_LISTING: '/lobby-list',
+  JOINED_ROOMS: '/user-joined-rooms',
+
   /* Uses txn api endpoint */
   VALIDATE_DEPOSIT_AMOUNT: '/user/payment/check',
   WITHDRAW_AMOUNT: '/user/payment/withdraw',

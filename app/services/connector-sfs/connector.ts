@@ -24,7 +24,6 @@ import joinGameAfterSitOut from './methods/game-table/join-game-request-after-si
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/table-show-hole-cards'
 import * as CONSTANTS from './methods/sfs-connector-methods'
-import lobbyDetails from './methods/game-table/get-lobby-details'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
 import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
 import roomDetails from './methods/game-table/lobby-get-room-details'
@@ -190,7 +189,6 @@ export class RoomHandler extends SfSBaseConnector {
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
-  getLobbyDetails = lobbyDetails.requestMethod
   leaveZoomGameRequest = leaveZoomGame.requestMethod
   getRoomDetails = roomDetails.requestMethod
   gameFastFoldAction = zoomUserAction.requestMethod
@@ -203,7 +201,6 @@ export class RoomHandler extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
       [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
       [CONSTANTS.SEAT_REQUEST]: seatAction,
@@ -508,7 +505,6 @@ export class SfsConnector extends SfSBaseConnector {
   isLoginInProgress = false
   isConnectionInProgress = false
   loginRequest = loginRequest
-  getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
@@ -608,7 +604,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,

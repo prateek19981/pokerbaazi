@@ -335,6 +335,8 @@ const authSessionActions = (self) => ({
                   Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
                   // sfsConnector.removeAllSfsListeners()
                 }
+                const response = yield Api.getUserJoinedRooms()
+                console.log("RESPONSE", response)
                 sfsConnector.off('login_success', loginSuccess)
                 sfsConnector.off('disconnected', disconnected)
                 sfsConnector.off('connection_failed', connectionFailed)

@@ -2,8 +2,8 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { LOBBY_TYPE } from '@constants'
-import { config } from '@config'
 import { withRootStore } from '@models'
+import { Api } from '@services'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -104,7 +104,7 @@ export const HomeCashGamesGroupsListModel = types
         self.isLoading = false
       }
     }),
-    fetchZoomList: flow(function* (listType: string) {
+    fetchZoomList: flow(function* () {
       self.isZoomLoading = true
       self.isZoomFailed = false
       const { zoomDisabled } = self.rootStore.AppStaticConfigStore
@@ -113,14 +113,11 @@ export const HomeCashGamesGroupsListModel = types
         self.setLoader(false)
         return
       }
-      const zoomDataListener = (type, event, data) => {
-        if (event === 'zoom-games') {
-          self.setZoomList(self.convertZoomList(data.list))
-          self.setLoader(false)
-        }
-      }
-      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
-      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
+      const response = yield Api.getZoomLobbyList()
+      const { msg } = response
+      console.log("LIST", msg.list)
+      self.setZoomList(self.convertZoomList(msg.list))
+      self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
