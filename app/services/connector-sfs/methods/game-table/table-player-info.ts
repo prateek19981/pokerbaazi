@@ -1,4 +1,4 @@
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
@@ -61,7 +61,7 @@ function getGameNumberOfCards(this:RoomHandler) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler, response:any) {
-  const user = this.userList.find(_user => _user.username === this.sfs.mySelf._name)
+  const user = this.userList.find(_user => _user.username === SfsConnector.username)
   return user.seatId
 
 }
@@ -73,7 +73,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   const userSeatId = getCurrentUserSeatId.call(this, response)
   const gameNumberOfCards = getGameNumberOfCards.call(this)
   this.userList.forEach(user => {
-    if (user.username === this.sfs.mySelf._name) {
+    if (user.username === SfsConnector.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
       user.cards = new Array(gameNumberOfCards).fill('CB')

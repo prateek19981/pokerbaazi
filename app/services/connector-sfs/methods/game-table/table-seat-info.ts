@@ -1,5 +1,5 @@
 import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 
 function getUserCaption(this: RoomHandler, user) {
@@ -53,7 +53,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   // TODO - Confirm leave seat use case
 
-  const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
+  const currentUser = params.seatResponseDataList.find((users) => users.userName === SfsConnector.username)
   console.log(currentUser, 'currentUser')
 
   if (currentUser && params.seatResponseDataList.length === 1) {
@@ -65,11 +65,11 @@ async function processSeatInfo(this: RoomHandler, params) {
   }
 
   if (!currentUser) {
-    const currentUserLeft = this.userList.find((users) => users.username === this.sfs.mySelf._name)
+    const currentUserLeft = this.userList.find((users) => users.username === SfsConnector.username)
     console.log(currentUserLeft, 'left user')
     if (currentUserLeft) {
       // If current user is leaving remove other players in case of zoom
-      const otherUsers = this.userList.filter((users) => users.username !== this.sfs.mySelf._name)
+      const otherUsers = this.userList.filter((users) => users.username !== SfsConnector.username)
       const gameState: any = {}
       const handStrength: any = {}
       const hideState: any = {}
@@ -209,7 +209,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     return
   }
 
-  const _currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
+  const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
   result.userSeatId = _currentUser?.seatId ?? -1
 
   if (this.playersChanged) {

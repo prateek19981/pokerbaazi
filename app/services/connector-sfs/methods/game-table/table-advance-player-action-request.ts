@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
 import { ADVANCE_PLAYER_ACTION_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { ACTION_ID } from '../../constants'
 
 async function advancePlayerActionRequest(this: RoomHandler, actionType) {
@@ -17,7 +17,7 @@ async function advancePlayerActionRequest(this: RoomHandler, actionType) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler) {
-  const user = this.userList.find(_user => _user.username === this.sfs.mySelf._name)
+  const user = this.userList.find(_user => _user.username === SfsConnector.username)
   return user.seatId
 }
 

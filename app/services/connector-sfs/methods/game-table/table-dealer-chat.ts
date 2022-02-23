@@ -1,5 +1,5 @@
 import { DEALER_CHAT } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 
 function processDealerChat(this:RoomHandler, response) {
   if (response.dealerMessage && response.dealerMessage.includes('New Hand')) {
@@ -15,7 +15,7 @@ function processDealerChat(this:RoomHandler, response) {
     result.seats = this.userList
     result.timestamp = response.timestamp
 
-    const _currentUser = this.userList.find((user) => user.username === this.sfs.mySelf._name)
+    const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
     result.userSeatId = _currentUser?.seatId ?? -1
 
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
@@ -31,7 +31,7 @@ function processDealerChat(this:RoomHandler, response) {
       this.previousUserSeatId = _currentUser.seatId
     }
     result.timestamp = response.timestamp
-    result.seats = result.seats.filter((user) => user.username !== this.sfs.mySelf._name)
+    result.seats = result.seats.filter((user) => user.username !== SfsConnector.username)
 
     this.fireAnimationEvent('table-zoom-players-show', result)
     this.setPlayersChanged(true)
