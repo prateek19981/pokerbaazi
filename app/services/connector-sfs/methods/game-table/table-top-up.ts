@@ -1,11 +1,11 @@
 import * as SFS2X from 'sfs2x-api'
 import { TOPUP_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 
 function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
 
-  const reJoin = { timestamp: null }
+  // const reJoin = { timestamp: null }
 
   const gameState: any = {}
   gameState.topUpMessage = this.parseString(response.message)
@@ -16,7 +16,7 @@ function processTopUp(this: RoomHandler, response) {
   gameState.timestamp = null
   // Animation Events
   if (this.parseBool(response.addedChip)) {
-    const currentSeatId = this.userList.find(user => user.username === this.sfs.mySelf._name)?.seatId
+    const currentSeatId = this.userList.find(user => user.username === SfsConnector.username)?.seatId
     userBalanceDetails.betChipsInfo = [{
       balance: this.parseFloat(response.currentTableAmount),
       seatId: this.parseInt(currentSeatId),

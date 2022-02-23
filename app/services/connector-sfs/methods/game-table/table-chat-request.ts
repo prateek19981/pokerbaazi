@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
 import { CHATING_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
 
 function getMessagePath(voiceMessage, username) {
@@ -16,7 +16,7 @@ function getUserName(this: RoomHandler, params) {
   let userName = params.userName
 
   if (params.userName === 'You') {
-    userName = this.sfs.mySelf._name
+    userName = SfsConnector.username
   }
   return userName
 }
@@ -49,7 +49,7 @@ function chatMessageInfo(this: RoomHandler, params: any) {
   result.replyMessageType = this.parseString(params.replyToMessageType)
   result.avatarId = this.parseInt(params.avatarNumber)
   result.seatId = getCurrentUserSeatId.call(this, params)
-  result.userId = this.parseString(this.sfs.mySelf._name)
+  result.userId = this.parseString(SfsConnector.username)
   result.path = getMessagePath(params.voiceMessage, params.userName)
   result.voiceDuration = this.parseInt(params.voiceDuration)
 
