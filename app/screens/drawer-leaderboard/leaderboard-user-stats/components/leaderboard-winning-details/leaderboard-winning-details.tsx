@@ -4,17 +4,20 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
-import { styles } from './leaderboard-winning-details.styles'
+import { makeStyles } from './leaderboard-winning-details.styles'
 
 interface LeaderboardUserStatsProps {}
 
 const CurrentStatsItem = ({ title, amount, onPress }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   return (
     <CustomTouchableOpacity onPress={onPress}>
       <Text style={styles.CurrentStatsAmount}>₹ {addCommasToNumber(amount)}</Text>
@@ -29,6 +32,9 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
 const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, promotionType }) => {
   const navigation = useNavigation()
   const shineAnim = useRef(new Animated.Value(0)).current
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const startShineAnim = () => {
     Animated.loop(
@@ -89,6 +95,9 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, promotionT
 export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { userEarningDetails } = store.LeaderboardStore
   const {

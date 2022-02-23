@@ -59,6 +59,10 @@ export const images = {
   'image_leaderboard_flag': getSource(require('../screens/drawer-leaderboard/assets/leaderboard_flag/leaderboard_flag.png')),
   'image_coin_stack_icon': getSource(require('../screens/drawer-leaderboard/assets/coins/coins.png')),
   'image_rank_icon': getSource(require('../screens/drawer-leaderboard/assets/rank/rank.png')),
+  'tournament-card-icon': getSource(require('../screens/drawer-leaderboard/assets/tournament-card-icon.png')),
+  'releasable-deposit': getSource(require('../screens/cashier-main/assets/deposit.png')),
+  'releasable-bonus': getSource(require('../screens/cashier-main/assets/relasable-bonus.png')),
+  'claimed-bg-confetti': getSource(require('../screens/ftd-bonus-details/assets/Confetti.png')),
 
   'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
   'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),
@@ -753,6 +757,7 @@ export const images = {
   'more_about_us_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
   'more_how_to_play_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
   'more_fairplay_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-fairplay-icon.webp')),
+  'released-bonus': getSource(require('../screens/ftd-bonus-details/assets/bonus-released.png')),
 
   'image_pokerschool_logo': getSource(require('../screens/poker-school-guest-welcome/assets/pokerbaazi-logo.png')),
   'welcome_carousel_pokerschool_banner_1': getSource(require('../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-1.png')),
@@ -775,7 +780,9 @@ export const images = {
   'casino-chip': getSource(require('../screens/ftd-bonus-details/assets/casino-chip.png')),
   'money': getSource(require('../screens/ftd-bonus-details/assets/money.png')),
   'unlocked-bonus': getSource(require('../screens/ftd-bonus-details/assets/unlocked-bonus.png')),
-  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png'))
+  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png')),
+  'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
+  'image-ftd-release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
 }
 
 export const initImages = () => {

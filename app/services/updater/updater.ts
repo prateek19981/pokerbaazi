@@ -21,18 +21,27 @@ export class Updater {
   private async getLatestVersion() {
     const response = await Api.getAppInfo(`${this.options.url}?timestamp=${Date.now()}`)
 
+    const currentVersion = semverParse(this.options.version)
     const latestVersion = semverParse(Device.isIOS ? response.msg.ipa_version : response.msg.apk_version)
+
+    if (satisfies(currentVersion.version, `>= ${latestVersion.version}`)) {
+      this.info = null
+      return null
+    }
+
     const isSoft = latestVersion.build.includes('soft')
 
     if (!isSoft && this.options.storeUrl) {
-      const storeResponse = await Api.getAppInfo(`${this.options.storeUrl}&timestamp=${Date.now()}`)
-      if (storeResponse.msg.results && storeResponse.msg.results.length) {
-        const storeVersion = semverParse(storeResponse.msg.results[0].version)
-        if (satisfies(storeVersion.version, `= ${latestVersion.version}`)) {
-          return latestVersion
+      try {
+        const storeResponse = await Api.getAppInfo(`${this.options.storeUrl}&timestamp=${Date.now()}`)
+        if (storeResponse.msg.results && storeResponse.msg.results.length) {
+          const storeVersion = semverParse(storeResponse.msg.results[0].version)
+          if (satisfies(storeVersion.version, `= ${latestVersion.version}`)) {
+            return latestVersion
+          }
         }
-      } else {
-        Sentry.log('App not found : ' + this.options.url)
+      } catch (error) {
+        Sentry.log('App store update check error : ' + error)
       }
     } else {
       return latestVersion
@@ -46,11 +55,6 @@ export class Updater {
       const currentVersion = semverParse(this.options.version)
       let remoteVersion = await this.getLatestVersion()
       if (!remoteVersion) return null
-
-      if (satisfies(currentVersion.version, `>= ${remoteVersion.version}`)) {
-        this.info = null
-        return null
-      }
 
       const historyResponse = await Api.getAppInfo(`${this.options.history}?timestamp=${Date.now()}`)
       const isSoft = remoteVersion.build.includes('soft')
@@ -66,17 +70,12 @@ export class Updater {
         (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
       )
 
-      const isOutdatedMajor = remoteVersion.major > currentVersion.major
-      if (isOutdatedMajor) {
-        remoteVersion.version = `${remoteVersion.major}.0.0`
-      }
+      const historyCurrent = historyRange.find((item) => satisfies(item.version, `${remoteVersion.version}`))
 
-      const historyCurrent = historyRange.find(
-        (item) => satisfies(item.version, `${remoteVersion.version}`)
-      )
       if (!historyCurrent) {
         return null
       }
+
       if (isSoft && enabled.app) {
         this.driver = new UpdaterCodePush(this.options, historyCurrent)
       } else if (enabled.apk) {

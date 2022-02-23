@@ -13,11 +13,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ListFooter: {
     top: -1,
     height: 100,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
   } as ViewStyle,
 
   LedgerHeaderContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     paddingVertical: 10,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
@@ -40,11 +40,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderTitle: {
     fontSize: 16,
     fontFamily: fonts.medium,
-    color: colors.palette.black
+    color: isDark ? colors.palette.whiteEA : colors.palette.black
   } as TextStyle,
 
   Divider: {
-    backgroundColor: colors.palette.grey70,
+    backgroundColor: isDark ? colors.palette.white : colors.palette.grey70,
     height: 1,
     width: '100%',
     marginTop: 5,
@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ColumnHeaderText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black
+    color: isDark ? colors.palette.whiteEA : colors.palette.black
   } as TextStyle,
 
   ColumnHeaderImage: {
@@ -89,7 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LedgerItemContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     paddingTop: 10,
     paddingHorizontal: 20,
   } as ViewStyle,
@@ -110,13 +110,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PrizeText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black
+    color: isDark ? colors.palette.whiteEA : colors.palette.black
   } as TextStyle,
 
   RankText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black
+    color: isDark ? colors.palette.whiteEA : colors.palette.black
   } as TextStyle,
 
   LeaderboardNameContainer: {
@@ -126,13 +126,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardName: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black
+    color: isDark ? colors.palette.whiteEA : colors.palette.black
   } as TextStyle,
 
   LeaderboardDateTime: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     opacity: 0.6,
     marginTop: 5
   } as TextStyle,
@@ -163,7 +163,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   EmptyViewContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     // height: 250,

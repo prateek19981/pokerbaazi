@@ -191,7 +191,6 @@ export const TransactionsConfig = {
     requestType: 'commission',
     requestSubType: 'all',
     ...DefaultConfig
-
   },
   TDS: {
     requestType: 'tds',

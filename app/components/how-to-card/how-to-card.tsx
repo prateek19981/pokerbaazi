@@ -1,12 +1,15 @@
-import * as React from 'react'
+import React from 'react'
 import { View, Text, ImageBackground } from 'react-native'
-import { Button } from '../rn-elements'
-import { styles } from './how-to-card.styles'
-import { images } from '@utils'
-import { CustomImage } from '../custom-image'
-import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
-export const HowToCard = () => {
+import { images } from '@utils'
+import { useStores } from '@models'
+import { Button } from '../rn-elements'
+import { CustomImage } from '../custom-image'
+
+import { styles } from './how-to-card.styles'
+
+export const HowToCard = observer(() => {
   const store = useStores()
   const { showHowToUnlockFtd, hideHowToUnlockFtdBonus } = store.UserStore
 
@@ -23,10 +26,12 @@ export const HowToCard = () => {
         imageStyle={styles.ImageBackground}
       >
         <View style={styles.TitleContainer}>
-          <CustomImage source={images['image-ftd-unlocked']} style={styles.TitleIcon}/>
-            <View style={styles.TextContainer}>
-            <Text style={styles.Title}>How To Unlock Cash Bonus</Text>
-            </View>
+          <View style={styles.TitleIconContainer}>
+            <CustomImage source={images['image-ftd-release']} style={styles.TitleIcon}/>
+          </View>
+          <View style={styles.TextContainer}>
+            <Text style={styles.Title}>How To Release Bonus?</Text>
+          </View>
         </View>
         <View style={styles.Content}>
           <View style={styles.LeftRow}>
@@ -56,4 +61,4 @@ export const HowToCard = () => {
     </View>
       : null
   )
-}
+})

@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 4,
-    backgroundColor: colors.palette.lightblue,
+    backgroundColor: colors.palette.green22,
   },
   ProgressButtonText: {
     color: colors.palette.white,

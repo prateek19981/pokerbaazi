@@ -7,7 +7,7 @@ export const FTDBonusModel = types
   .model('FTDBonusModel', {})
   .extend(withRootStore)
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
     bonusLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,
     ftdBonusDetails: {}

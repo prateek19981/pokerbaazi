@@ -131,9 +131,9 @@ export class GetProfileDetails implements BaseApiHandler {
     }
     if (ftdDetails) {
       const ftdBonus = {
-        ftdStatus: ftdDetails.ftd_staus || true,
-        ftdPromotionMsg: ftdDetails.ftd_promotion_msg || "Get 100% bonus upto 20000",
-        ftdFeaturedCode: ftdDetails.ftd_featured_code || "FTD100",
+        ftdStatus: !!ftdDetails.ftd_status,
+        ftdPromotionMsg: ftdDetails.ftd_promotion_msg || '',
+        ftdFeaturedCode: ftdDetails.ftd_featured_code || ''
       }
       resultantObject = { ...resultantObject, ftdBonus }
     }

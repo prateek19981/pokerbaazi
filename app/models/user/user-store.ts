@@ -14,7 +14,9 @@ import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 export const UserModel = types
-  .model('UserDetailsStore', { showHowToUnlockFtd: true })
+  .model('UserDetailsStore', {
+    showHowToUnlockFtd: true
+  })
   .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({ ...userInitialData }))
