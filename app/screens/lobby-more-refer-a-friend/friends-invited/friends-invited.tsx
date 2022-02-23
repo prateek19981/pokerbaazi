@@ -96,7 +96,8 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
         {
           clicked_item_text: "Nudge",
-          clicked_item_section: "Friends Invited"
+          clicked_item_section: "Friends Invited",
+          referral_code: referralCode?.referralCode
         }
       )
 

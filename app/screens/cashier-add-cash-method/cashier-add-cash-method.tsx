@@ -146,7 +146,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       {
         clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
-        payment_method: PaymentMethods.NETBANKING
+        payment_method: PaymentMethods.NETBANKING,
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -161,7 +162,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       {
         clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
-        payment_method: PaymentMethods.WALLET
+        payment_method: PaymentMethods.WALLET,
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -175,7 +177,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       {
         clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
-        payment_method: PaymentMethods.CARD
+        payment_method: PaymentMethods.CARD,
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -221,7 +224,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       {
         clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
-        payment_method: PaymentMethods.UPI
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -232,9 +236,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onPaytmAllInOne = async () => {
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: 'onPaytmAllInOne',
+        clicked_item_text: 'Pay',
         selected_amount: amount,
-        payment_method: 'PayTM'
+        payment_method: 'PayTM',
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
