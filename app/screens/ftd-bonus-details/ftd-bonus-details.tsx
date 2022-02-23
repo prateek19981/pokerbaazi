@@ -27,12 +27,12 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
 
   const [isRefreshing, setRefreshing] = useState(false)
 
-  const { eligibleBonus, expiringOn, unlockedBonus } = ftdBonusDetails
+  const { eligibleBonus, unlockedBonus, expiredBonus } = ftdBonusDetails
 
   let bonusStatus = BONUS_STATUS.LOCKED
   if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
     bonusStatus = BONUS_STATUS.BONUS_CLAIMED
-  } else if (getExpiryStatus(expiringOn)) {
+  } else if (expiredBonus) {
     bonusStatus = BONUS_STATUS.CODE_EXPIRED
   }
 
@@ -142,11 +142,8 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           renderItem={renderItem}
           onEndReached={loadMoreBonusLedgerDetails}
           ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
-          style={{
-            flex: 1
-          }}
         />
       )}
     </CustomImageBackground>
   )
-})
+});

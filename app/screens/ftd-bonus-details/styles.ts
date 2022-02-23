@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
   },
   ListFooter: {
     top: -1,
-    height: 250,
+    height: 280,
     backgroundColor: colors.palette.white,
   },
   ProgressButtonContainer: {
