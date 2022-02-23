@@ -6,8 +6,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: 16,
-    bottom: -1,
+    paddingTop: 16,
+    paddingHorizontal: 16,
   },
   TitleContainer: {
     flexDirection: 'row',
@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.medium,
     color: colors.palette.black,
-    lineHeight: 21.6
   },
   Divider: {
     backgroundColor: colors.palette.grey70,
@@ -41,12 +40,12 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   },
   HeaderGameTypeContainer: {
-    flex: 0.4
+    flex: 0.35,
+    alignItems: 'flex-start'
   },
   GameTypeContentContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: '50%'
   },
   LedgerHeaderImage: {
     height: 16,
@@ -56,8 +55,9 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyA9A,
-    marginTop: 4
+    marginTop: 4,
   },
+
   GeneralLedgerHeader: {
     alignItems: 'center',
     flex: 0.25

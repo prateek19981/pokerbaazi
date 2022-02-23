@@ -4,8 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { getExpiryStatus, images } from '@utils'
-
+import { images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { OverallStats } from './overall-stats'
@@ -40,8 +39,8 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
   }
 
   const tempData = [{ type: 'ftdOverallStats' }]
-  if (!bonusLedger?.list?.length) {
-    tempData.push({ type: 'emptyLedger' })
+  if (!list?.length) {
+    tempData.push({ type: 'ledgerHeaderEmpty' }, { type: 'emptyLedger' })
   } else {
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
@@ -90,8 +89,10 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     switch (item.type) {
       case 'ftdOverallStats':
         return <OverallStats ftdBonusDetails={ftdBonusDetails} title={statsButtonMap[bonusStatus].title} />
+      case 'ledgerHeaderEmpty':
+        return <LedgerHeader withColumnHeader={false}/>
       case 'ledgerHeader':
-        return <LedgerHeader />
+        return <LedgerHeader withColumnHeader={true}/>
       case 'emptyLedger':
         return <EmptyListItem />
       default:
@@ -158,4 +159,4 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
       )}
     </CustomImageBackground>
   )
-});
+})

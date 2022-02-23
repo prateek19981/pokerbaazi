@@ -12,9 +12,6 @@ export const styles = StyleSheet.create({
 
   LottieContainerStyle: {
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    marginTop: 24,
   },
   BgContainer: {
     backgroundColor: colors.screenBackgroundColorLow,

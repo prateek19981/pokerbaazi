@@ -30,7 +30,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
 
   const isAllowedGameType = !gameState.state?.isTourney && !gameState.state?.isSng && !gameState.state?.isPracticeGame && !gameState.state?.isFreeRollTourney
 
-  if (!ftdBonusAmount && isAllowedGameType) {
+  if (ftdBonusAmount && isAllowedGameType) {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
         <CustomImage source={images['released-bonus']} style={styles.BonusIcon} />
