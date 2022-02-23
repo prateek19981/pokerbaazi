@@ -26,7 +26,8 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
   trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
     {
       clicked_item_text: text,
-      clicked_item_section: section
+      clicked_item_section: section,
+      referral_code: referralCode.referralCode
     }
   )
   try {

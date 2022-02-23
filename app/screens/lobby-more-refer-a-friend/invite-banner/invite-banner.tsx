@@ -69,7 +69,8 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
       {
         clicked_item_text: 'Whatsapp',
-        clicked_item_section: "Invite Banner"
+        clicked_item_section: "Invite Banner",
+        referral_code: referralCode.referralCode
       }
     )
     trackEventCleverTap(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)

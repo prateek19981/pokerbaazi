@@ -49,7 +49,8 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
       {
         clicked_item_text: 'PROCEED',
         selected_amount: amount,
-        payment_method: PaymentMethods.UPI
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -62,7 +63,8 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
       {
         clicked_item_text: 'PROCEED',
         selected_amount: amount,
-        payment_method: PaymentMethods.UPI
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode
       }
     )
     Keyboard.dismiss()
