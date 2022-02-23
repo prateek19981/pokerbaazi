@@ -60,9 +60,7 @@ export const DATE_FORMAT = {
 
   'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A',
 
-  'E_LLL_dd_yyyy_HH_mm_ss_z': 'ddd MMM DD yyyy HH:mm:ss z',
-
-  'L_L': 'll'
+  'E_LLL_dd_yyyy_HH_mm_ss_z': 'E LLL dd yyyy HH:mm:ss z'
 }
 
 const getInFormat = (value, format) => {
@@ -78,8 +76,6 @@ export const getTimeInHMS = (time, format) => moment(time, format).format(DATE_F
 export const getMillis = (date: string, format: string = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => moment(date, format).valueOf()
 
 export const getFormattedDate = (timeInMillis, dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).format(dateFormat)
-
-export const getFormattedDateInUTC = (timeInMillis, dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).utc().format(dateFormat)
 
 export const checkUpcomingTourney = (item) => {
   const tourneyTime = new Date(item.startTime).getTime()
@@ -206,3 +202,5 @@ export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.D
   }
   return moment().format(format)
 }
+
+console.log(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))
