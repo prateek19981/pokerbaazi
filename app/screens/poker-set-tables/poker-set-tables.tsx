@@ -54,6 +54,10 @@ export const PokerSetTables = observer(
         }
       } else if (event === 'zoom-go-to-table') {
         console.log(`Event Zoom go to table`, data)
+        const alreadyExistingTable = store.PokerTables.openTables.find((table) => table.roomId === data.tableName)
+        if (alreadyExistingTable) {
+          return
+        }
         const buyInTable = store.PokerTables.openTables.find((table) => table.roomId.includes('Zoom-buy-in'))
         const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
         if (buyInTable) {

@@ -54,6 +54,7 @@ async function processSeatInfo(this: RoomHandler, params) {
   // TODO - Confirm leave seat use case
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === this.sfs.mySelf._name)
+  console.log(currentUser, 'currentUser')
 
   if (currentUser && params.seatResponseDataList.length === 1) {
     this.setFindingOpponentTimeout(
@@ -65,6 +66,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   if (!currentUser) {
     const currentUserLeft = this.userList.find((users) => users.username === this.sfs.mySelf._name)
+    console.log(currentUserLeft, 'left user')
     if (currentUserLeft) {
       // If current user is leaving remove other players in case of zoom
       const otherUsers = this.userList.filter((users) => users.username !== this.sfs.mySelf._name)
@@ -130,7 +132,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
       this.setUserList([{ ...currentUserLeft }])
     }
-    this.setFoldedUsers([])
+
     return
   }
 
@@ -142,42 +144,40 @@ async function processSeatInfo(this: RoomHandler, params) {
       ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
     )
 
-    if (this.tableResetEvent) {
-      const sitOutUsers = this.userList.filter(
-        ({ username: id1 }) => params.seatResponseDataList.some(({ userName: id2, caption }) => id2 === id1 && caption === 'Sitout'),
-      )
-      // Removing reference for sit out players
-      const removeUsers = [...leftUsers, ...sitOutUsers]
-      const foldedUsers = {
-        seatIds: removeUsers.map((users) => users.seatId),
-        userWasSeated: false,
-        timestamp: Date.now(),
-      }
-      const gameState:any = {}
-      removeUsers.forEach(user => {
-        gameState.seatId = this.parseInt(user.seatId)
-        gameState.timestamp = params.timestamp
-
-        this.fireDataEvent('table-free-seat', gameState)
-      })
-
-      this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
-      this.setTableResetEvent(false)
-
-    } else {
-      leftUsers
-        .filter((user) => user.state !== 'fold')
-        .forEach((user) => {
-          user.state = 'fold'
-          this.foldedUsers.push(user)
-          const foldDetails = { seatId: null, timestamp: 0 }
-
-          foldDetails.seatId = user.seatId
-          foldDetails.timestamp = params.timestamp
-
-          this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
-        })
+    const sitOutUsers = this.userList.filter(
+      ({ username: id1 }) => params.seatResponseDataList.some(({ userName: id2, caption }) => id2 === id1 && caption === 'Sitout'),
+    )
+    console.log(sitOutUsers, 'sitoutusers')
+    // Removing reference for sit out players
+    const removeUsers = [...leftUsers]
+    const foldedUsers = {
+      seatIds: removeUsers.map((users) => users.seatId),
+      userWasSeated: false,
+      timestamp: Date.now(),
     }
+    const gameState:any = {}
+    removeUsers.forEach(user => {
+      gameState.seatId = this.parseInt(user.seatId)
+      gameState.timestamp = params.timestamp
+
+      this.fireDataEvent('table-free-seat', gameState)
+    })
+
+    this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
+
+    // } else {
+    //   leftUsers
+    //     .filter((user) => user.state !== 'fold')
+    //     .forEach((user) => {
+    //       user.state = 'fold'
+    //       const foldDetails = { seatId: null, timestamp: 0 }
+    //
+    //       foldDetails.seatId = user.seatId
+    //       foldDetails.timestamp = params.timestamp
+    //
+    //       this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
+    //     })
+    // }
 
   }
 
@@ -199,7 +199,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     })
   })
 
-  result.seats = [...result.seats, ...this.foldedUsers]
+  result.seats = [...result.seats]
 
   result.timestamp = params.timestamp
 

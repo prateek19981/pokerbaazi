@@ -1,6 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
 
-import makeConnectionRequest from './methods/make-connection/make-connection-request'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
 import reserveSeat from './methods/game-table/table-reserve-seat'
@@ -162,13 +161,10 @@ export class RoomHandler extends SfSBaseConnector {
   protected playersChanged = false
   protected isTableShifted = false
   protected bustOutShown = false
-  protected foldedUsers: Array<UserList> = []
-  protected tableResetEvent = false
   protected findingOpponentTimeout = null
   protected gameStarted = false
   protected previousUserSeatId = null
 
-  makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
@@ -258,10 +254,6 @@ export class RoomHandler extends SfSBaseConnector {
     this.userList = userList
   }
 
-  setFoldedUsers(userList) {
-    this.foldedUsers = userList
-  }
-
   setRoomData(sfs, roomData) {
     this.sfs = sfs
     this.room = roomData
@@ -291,12 +283,6 @@ export class RoomHandler extends SfSBaseConnector {
   setBustOutShown(shown: boolean) {
     if (this.bustOutShown !== shown) {
       this.bustOutShown = shown
-    }
-  }
-
-  setTableResetEvent(reset: boolean) {
-    if (this.tableResetEvent !== reset) {
-      this.tableResetEvent = reset
     }
   }
 

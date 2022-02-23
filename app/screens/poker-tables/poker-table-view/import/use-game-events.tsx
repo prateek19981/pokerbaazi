@@ -212,9 +212,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       blocks.timing.current && blocks.timing.current.hide()
       blocks.timing.current && blocks.timing.current.hideExtraTimer()
       modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
-      if (gameState.state?.isZoomGame) {
-        modals.advanceAction.current && modals.advanceAction.current.reset()
-      }
+      modals.advanceAction.current && modals.advanceAction.current.reset()
 
       if (prvHandId) {
         gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
