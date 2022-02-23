@@ -206,5 +206,3 @@ export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.D
   }
   return moment().format(format)
 }
-
-console.log("date", getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))

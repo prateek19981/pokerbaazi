@@ -52,6 +52,7 @@ export const CashierPaymentStatus = observer(() => {
     lastTransaction,
     updateAppliedDepositCode
   } = store.PaymentStore
+
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const { depositCode, totalAmount, depositCodeDesc, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()

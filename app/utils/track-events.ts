@@ -12,7 +12,7 @@ import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 import { Device } from './device'
-import { DATE_FORMAT, getFormattedDate, getFormattedDateInUTC } from './date'
+import { DATE_FORMAT, getFormattedDateInUTC } from './date'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',
