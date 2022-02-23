@@ -115,7 +115,6 @@ export const HomeCashGamesGroupsListModel = types
       }
       const response = yield Api.getZoomLobbyList()
       const { msg } = response
-      console.log("LIST", msg.list)
       self.setZoomList(self.convertZoomList(msg.list))
       self.setLoader(false)
     }),

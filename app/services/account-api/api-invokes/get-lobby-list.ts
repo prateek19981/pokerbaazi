@@ -28,12 +28,13 @@ export class GetZoomLobbyList implements BaseApiHandler {
     }
   }
 
-  transformResponse = (response) => {
-    const { data } = response
-    const zoomListing = {
-      list: [...data.data.mainLobbyZoomSharedData['11']['1']],
-      serverAddress: data.data.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
-    }
-    return { list: zoomListing }
-  }
+  // transformResponse = ({ response }) => {
+  //   const { data } = response
+  //   const zoomListing = {
+  //     list: [...data.data.mainLobbyZoomSharedData['11']['1']],
+  //     serverAddress: data.data.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
+  //   }
+  //   return { list: zoomListing }
+  // }
+
 }

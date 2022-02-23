@@ -416,12 +416,8 @@ export const ZoomModalBuyIn = observer(
       let updatedData = data
 
       // No need to join lobby again in case of join similar
-      if(!data.alreadyJoined){
-        // const tables = store.PokerTables.openTables
-        // const isOpenTableIndex = tables.findIndex((table) => table.roomId === data.roomName)
-        
-        // if(isOpenTableIndex !== -1){
-        if(!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut){
+      if (!data.alreadyJoined) {
+        if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
           await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
         }
         const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)

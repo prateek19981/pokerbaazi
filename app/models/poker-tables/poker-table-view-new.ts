@@ -205,6 +205,7 @@ const pokerTableModelHooks = (self) => ({
             minBuyIn: self.room.roomProperties.minBuyIn,
             roomName: zoomLobbyProperties.lobbyName,
             serverAddress: self.zoomLobbyAddress,
+            burstedOut: true
           }
           const gameState: any = {}
 
