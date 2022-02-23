@@ -123,7 +123,7 @@ const getLeaderboardDetails = (item, isDark) => {
   }
 }
 
-export const LeaderboardListItem = ({ item, listType, promotionType }) => {
+export const LeaderboardListItem = React.memo(({ item, listType, promotionType }:any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -263,7 +263,8 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
       )}
     </CardView>
   )
-}
+}, (prevProps, nextProps) => prevProps.item !== nextProps.item)
+
 export const LeaderboardList = ({ listData, listType, promotionType }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)

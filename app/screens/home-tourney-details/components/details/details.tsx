@@ -264,9 +264,9 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }
 
   return (
-    <View style={styles.Container} onStartShouldSetResponder={() => true} onResponderGrant={() => setBuyInToolTipVisible(false)}>
+    <View style={styles.Container}>
         {!isLoading && isMount && (
-          <ScrollView>
+          <ScrollView showsVerticalScrollIndicator={false}>
             <View style={styles.ContentContainer}>
               {renderTime()}
               <CardView style={styles.FirstCardContainer}>

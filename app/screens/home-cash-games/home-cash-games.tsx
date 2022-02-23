@@ -49,6 +49,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
+  const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
 
   const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
@@ -83,7 +84,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onBackButtonPress = async () => {
     if (goBackRoute) {
-      navigation.navigate(goBackRoute)
+      navigation.navigate(goBackRoute, goBackRouteParams)
     } else {
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')

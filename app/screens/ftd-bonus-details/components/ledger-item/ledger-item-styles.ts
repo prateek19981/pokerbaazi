@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   ColumnContainer: {
     flex: 0.4
   },
-  GameTypeColumn : {
+  GameTypeColumn: {
     justifyContent: 'center',
   },
   GameTypeTextContainer: {
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   },
   GenericColumn: {
     alignItems: 'center',
-    flex: 0.2
+    flex: 0.25
   },
   Divider: {
     backgroundColor: colors.palette.grey70,
@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     opacity: 0.14
   },
   GenericColumnText: {
-    fontSize: 16,
+    fontSize: 15,
     fontFamily: fonts.medium,
     color: colors.palette.black,
   }

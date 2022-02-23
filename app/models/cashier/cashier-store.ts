@@ -36,7 +36,8 @@ export const CashierModel = types
     bonusType: '',
     aadharDigilockerUrl: '',
     bonusModalData: {},
-    ftdBonusAmount: 0
+    ftdBonusAmount: 0,
+    showBonusEnquiry: false
   }))
   .actions(self => ({
     updateCashierDetails: balances => {
@@ -51,6 +52,7 @@ export const CashierModel = types
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
       self.ftdBonusAmount = balances?.fpp_bonus?.total || 0
+      self.showBonusEnquiry = !!balances?.fpp_bonus?.have_fpp
     },
 
     setRedeemBonusAmount: (amount = 0) => {

@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef } from 'react'
+import React, { memo, useEffect, useMemo, useRef } from 'react'
 import { Animated, ScrollView, View } from 'react-native'
 
 import { useTheme } from '@theme'
@@ -41,20 +41,28 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
 
   useEffect(onFilterUpdated, [filters])
 
+  const animatedButtons = useMemo(() => {
+    return (
+      <>
+        {
+          filters.map((filterItem, index) => (
+            <AnimatedFilterButton
+              key={`filter-button-${index}`}
+              isSelected={buttons[index]}
+              onPress={() => onFilterPress(filterItem, index)}
+              title={filterItem.title}
+            />
+          ))
+        }
+      </>
+    )
+  }, [])
+
   return (
     <View style={styles.ScrollViewContainer}>
       <ScrollView style={style} horizontal={true} overScrollMode={'always'} showsHorizontalScrollIndicator={false}>
         <View style={styles.EmptyView}/>
-        {
-          filters.map((filterItem, index) => (
-              <AnimatedFilterButton
-                key={`filter-button-${index}`}
-                isSelected={buttons[index]}
-                onPress={() => onFilterPress(filterItem, index)}
-                title={filterItem.title}
-              />
-          ))
-        }
+        {animatedButtons}
       </ScrollView>
     </View>
 

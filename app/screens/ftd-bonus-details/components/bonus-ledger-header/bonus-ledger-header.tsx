@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { CustomImage, Tooltip } from '@components'
 import React from 'react'
 
@@ -15,7 +15,7 @@ const customProps = {
 export const LedgerHeader = () => {
 
   const renderPopover = (renderText: string) => {
-    return(
+    return (
       <View>
         <Text style={styles.PopoverContent}>{renderText}</Text>
       </View>
@@ -26,14 +26,8 @@ export const LedgerHeader = () => {
     <View style={styles.Container}>
       <View style={styles.TitleContentContainer}>
         <View style={styles.TitleContainer}>
-          <CustomImage source={images['bonus-ledger-header-icon']}
-            style={styles.HeaderImage}
-          />
-          <Text
-            style={styles.HeaderTitle}
-          >
-            Bonus Ledger
-          </Text>
+          <CustomImage source={images['bonus-ledger-header-icon']} style={styles.HeaderImage} />
+          <Text style={styles.HeaderTitle}>Bonus Ledger</Text>
         </View>
         <Tooltip
           skipAndroidStatusBar={true}
@@ -46,56 +40,30 @@ export const LedgerHeader = () => {
           width={customProps.dropDownWidth}
           toggleOnPress={true}
         >
-          <CustomImage style={styles.HeaderTitleImage} source={images['image_info']} />
+          <View style={styles.HeaderImageContainer}>
+            <CustomImage style={styles.HeaderTitleImage} source={images['image_info']} />
+          </View>
         </Tooltip>
       </View>
       <View style={styles.Divider} />
       <View style={styles.LedgerHeaderContainer}>
         <View style={styles.HeaderGameTypeContainer}>
           <View style={styles.GameTypeContentContainer}>
-            <CustomImage
-              source={images['casino-chip']}
-              style={styles.LedgerHeaderImage}
-            />
-            <Text
-              style={styles.LedgerHeaderText}
-            >
-              Game Type
-            </Text>
+            <CustomImage source={images['casino-chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'}/>
+            <Text style={styles.LedgerHeaderText}>Game Type</Text>
           </View>
         </View>
         <View style={styles.GeneralLedgerHeader}>
-          <CustomImage
-            source={images['blinds']}
-            style={styles.LedgerHeaderImage}
-          />
-          <Text
-            style={styles.LedgerHeaderText}
-          >
-            Blinds
-          </Text>
+          <CustomImage source={images['blinds']} style={styles.LedgerHeaderImage} resizeMode={'contain'}/>
+          <Text style={styles.LedgerHeaderText}>Blinds</Text>
         </View>
         <View style={styles.GeneralLedgerHeader}>
-          <CustomImage
-            source={images['money']}
-            style={styles.LedgerHeaderImage}
-          />
-          <Text
-            style={styles.LedgerHeaderText}
-          >
-            Total Buy-in
-          </Text>
+          <CustomImage source={images['money']} style={styles.LedgerHeaderImage} resizeMode={'contain'}/>
+          <Text style={styles.LedgerHeaderText}>Total Buy-in</Text>
         </View>
         <View style={styles.GeneralLedgerHeader}>
-          <CustomImage
-            source={images['released']}
-            style={styles.LedgerHeaderImage}
-          />
-          <Text
-            style={styles.LedgerHeaderText}
-          >
-            Released
-          </Text>
+          <CustomImage source={images['released']} style={styles.LedgerHeaderImage} resizeMode={'contain'}/>
+          <Text style={styles.LedgerHeaderText}>Released</Text>
         </View>
       </View>
       <View style={styles.Divider}/>
