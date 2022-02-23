@@ -39,6 +39,7 @@ export const PokerModalWinner = memo(
 
     const refundDetailsContainerRef = useRef<View>(null)
     const refundAmountTextRef = useRef<TextInput>(null)
+    const ticketRefundTitleRef = useRef<TextInput>(null)
     const refundButtonsRef = useRef<TextInput>(null)
 
     const setData = data => {
@@ -67,7 +68,8 @@ export const PokerModalWinner = memo(
           ticketNameTextRef.current.setNativeProps({ text: '' })
           ticketTimeTextRef.current.setNativeProps({ text: '' })
 
-          refundAmountTextRef.current.setNativeProps({ text: `${data.prize || 0}` })
+          refundAmountTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.prize || 0, false, true)}` })
+          ticketRefundTitleRef.current.setNativeProps({ text: translate('pokerTable.refundTitle').replace('__TOURNAMENT_NAME__', data.ticketTournamentName) })
           refundDetailsContainerRef.current.setNativeProps({ display: 'flex' })
 
           shareButtonRef.current.setNativeProps({ display: 'none' })
@@ -146,7 +148,11 @@ export const PokerModalWinner = memo(
     }).current
 
     const onTransactionsPress = useRef(() => {
-      navigation.navigate('CashierTransactions', { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } })
+      navigation.navigate('CashierTransactions', {
+        tab: 'Tournament Wins & Refunds',
+        goBackRoute: 'PokerTableMain',
+        goBackRouteParams: { openTableIds: null }
+      })
     }).current
 
     const onSupportPress = useRef(() => {
@@ -266,12 +272,15 @@ export const PokerModalWinner = memo(
                     style={styles.RefundAmount}
                     editable={false}
                     underlineColorAndroid={null}
-                    numberOfLines={1}
-                    multiline={true}
                   />
                 </View>
-                <Text style={styles.RefundTitle}>{translate('pokerTable.refundTitle')}</Text>
-                <Text style={styles.RefundDescription}>{translate('pokerTable.refundDescription')}</Text>
+                <TextInput
+                  ref={ticketRefundTitleRef}
+                  style={styles.RefundTitle}
+                  editable={false}
+                  underlineColorAndroid={null}
+                  multiline={true}
+                />
               </CustomImageBackground>
             </View>
           </View>
@@ -286,7 +295,7 @@ export const PokerModalWinner = memo(
 
           <View ref={refundButtonsRef} style={styles.RefundButtonsContainer}>
             <CustomTouchableOpacity onPress={onSupportPress} style={styles.SupportButton} >
-              <Text style={styles.ButtonText}>Customer Support</Text>
+              <Text style={styles.ButtonText}>Get Help</Text>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity onPress={onTransactionsPress} style={styles.TransactionsButton} >
               <Text style={styles.ButtonText}>My Transactions</Text>

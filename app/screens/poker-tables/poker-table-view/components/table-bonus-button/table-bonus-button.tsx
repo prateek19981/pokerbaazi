@@ -1,29 +1,36 @@
 import React, { useCallback } from 'react'
-import { CustomImage, CustomTouchableOpacity } from '@components'
-import { styles } from './table-bonus-button-styles'
-import { images } from '@utils'
-import { useNavigation } from '@react-navigation/core'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/core'
 
+import { CustomImage, CustomTouchableOpacity } from '@components'
+import { images } from '@utils'
+import { useStores } from '@models'
 
-type Props = {
-  table: any
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+
+import { styles } from './table-bonus-button-styles'
+
+interface TableFTDBonusButtonProps {
+  table: PokerTableView
+  gameState: any
 }
-export const TableFTDBonusButton = observer((props: Props) => {
-  const { table } = props
+
+export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) => {
+  const { gameState } = props
   const navigation = useNavigation()
   const store = useStores()
-  const {ftdBonusAmount} = store.CashierStore
+  const { ftdBonusAmount } = store.CashierStore
 
   const handlePress = useCallback(() => {
     navigation.navigate('FTDBonusDetails', {
-      goBackRouteParams: { openTableIds: null },
       goBackRoute: 'PokerTableMain',
+      goBackRouteParams: { openTableIds: null }
     })
-  }, [table])
+  }, [])
 
-  if ( ftdBonusAmount > 0 ) {
+  const isAllowedGameType = !gameState.state?.isTourney && !gameState.state?.isSng && !gameState.state?.isPracticeGame && !gameState.state?.isFreeRollTourney
+
+  if (!ftdBonusAmount && isAllowedGameType) {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
         <CustomImage source={images['released-bonus']} style={styles.BonusIcon} />

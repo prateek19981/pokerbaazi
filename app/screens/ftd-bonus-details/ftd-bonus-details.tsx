@@ -17,13 +17,16 @@ import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-head
 import { BONUS_STATUS } from './models'
 import { styles } from './styles'
 
-interface FTDBonusScreenProps {}
+interface FTDBonusScreenProps {
+  route:any
+}
 
-export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer(() => {
+export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const stores = useStores()
   const { isLoading, bonusLedger, ftdBonusDetails, getBonusOverview, getBonusLedger } = stores.FTDBonusStore
   const { list = [], totalRecords } = bonusLedger
+  const { goBackRoute, goBackRouteParams } = props.route.params || {}
 
   const [isRefreshing, setRefreshing] = useState(false)
 
@@ -117,10 +120,19 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     })
   }).current
 
+  const onBackButtonPress = useRef(() => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }).current
+
   return (
     <CustomImageBackground style={styles.BgContainer} source={images.image_leaderboard_stats_background}>
       <ScreenHeader
         title={'Bonus release info'}
+        onBackButtonPress={onBackButtonPress}
         rightComponent={
           <TouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
             <CustomImage style={styles.HeaderRightImage} source={images['image_info']} />
