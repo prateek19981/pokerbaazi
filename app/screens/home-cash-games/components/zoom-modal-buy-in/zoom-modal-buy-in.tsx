@@ -357,7 +357,7 @@ export const ZoomModalBuyIn = observer(
     }, [])
 
     const updateModalUI = useRef((data) => {
-      const { minBuyIn, maxBuyIn, balance } = data
+      const { minBuyIn, maxBuyIn, balance = store.CashierStore.totalBalance } = data
       const roundedMinBuyIn = Math.ceil(minBuyIn)
       let roundedMaxBuyIn = Math.floor(maxBuyIn)
 
@@ -416,8 +416,10 @@ export const ZoomModalBuyIn = observer(
       let updatedData = data
 
       // No need to join lobby again in case of join similar
-      if(!data.alreadyJoined){
-        await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
+      if (!data.alreadyJoined) {
+        if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
+          await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
+        }
         const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
         updatedData = { ...data, ...response }
       }
