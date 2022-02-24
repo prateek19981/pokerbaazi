@@ -29,9 +29,6 @@ const UserNameInput = () => {
   const [name, setName] = useState('')
 
   const onSubmit = async () => {
-    trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
-      clicked_item_text: 'PROCEED'
-    })
     Keyboard.dismiss()
     const fullName = name.trim().split(' ')
     const firstName = fullName.splice(0, 1)[0]
@@ -413,6 +410,15 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       setLoadingStatus(false)
     })()
   }, [])
+
+  useEffect(() => {
+    if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
+        clicked_item_text: 'PROCEED'
+      },
+      )
+    }
+  }, [personalInformation.firstName])
 
   useEffect(() => {
     if (couponApplied) {

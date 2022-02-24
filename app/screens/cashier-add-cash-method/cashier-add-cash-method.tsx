@@ -147,7 +147,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
         payment_method: PaymentMethods.NETBANKING,
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -163,7 +163,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
         payment_method: PaymentMethods.WALLET,
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -178,7 +178,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
         payment_method: PaymentMethods.CARD,
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -225,7 +225,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
         payment_method: PaymentMethods.UPI,
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -239,7 +239,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         clicked_item_text: 'Pay',
         selected_amount: amount,
         payment_method: 'PayTM',
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {

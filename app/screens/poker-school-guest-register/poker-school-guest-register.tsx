@@ -128,15 +128,20 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
       addListenForOTP()
       submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
     }
-    trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
-      {
-        clicked_item_text: translate('auth.registerButton'),
-        clicked_item_section: screenId,
-        invite_code_used: !!signUpCode,
-        invite_code: signUpCode,
-      },
-    )
   }
+
+  React.useEffect(() => {
+    if (mobile && username && !isLoading && Object.keys(validationErrors).length === 0) {
+      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: translate('auth.registerButton'),
+          clicked_item_section: "",
+          invite_code_used: !!signUpCode || "",
+          invite_code: signUpCode
+        }
+      )
+    }
+  }, [Object.keys(validationErrors).length])
 
   // edges={Device.isIOS ? ['bottom'] : []}
   return (
