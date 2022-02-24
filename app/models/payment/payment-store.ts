@@ -6,25 +6,25 @@ import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@co
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const PaymentStatusInfo = types.model('PaymentStatusInfo', {
-  amount: types.string,
-  createdDate: types.string,
-  depositCode: types.maybeNull(types.string),
-  paymentStatus: types.string,
-  txnid: types.string,
-  updatedDate: types.string,
-  tickets: types.array(types.string),
-  rcb: types.maybeNull(types.string),
-  totalAmount: types.maybeNull(types.number),
-  depositCodeDesc: types.maybeNull(types.string),
-  bonusStatus: types.maybeNull(types.string),
-  releaseDocument: types.maybeNull(types.string),
-  aadharDigilockerUrl: types.maybeNull(types.string),
-  releaseMessage: types.maybeNull(types.string),
-  userSelectedState: types.maybeNull(types.string),
-  digiLockerUrlError: types.maybeNull(types.string),
-  fppBonus: types.maybeNull(types.number),
-})
+const defaultPaymentStatusInfo = {
+  amount: '',
+  createdDate: '',
+  depositCode: '',
+  paymentStatus: '',
+  txnid: '',
+  updatedDate: '',
+  tickets: '',
+  rcb: '',
+  totalAmount: 0,
+  depositCodeDesc: '',
+  bonusStatus: '',
+  releaseDocument: '',
+  aadharDigilockerUrl: '',
+  releaseMessage: '',
+  userSelectedState: '',
+  digiLockerUrlError: '',
+  fppBonus: 0,
+}
 
 const JuspayOrderInfo = types.model('', {
   id: types.string,
@@ -58,7 +58,6 @@ export const PaymentModel = types
       'PaymentMethods',
       Object.values(PaymentMethods),
     ),
-    paymentStatusInfo: PaymentStatusInfo,
     amount: types.number,
     minDepositForAppliedCode: types.number,
     newCard: card,
@@ -80,8 +79,13 @@ export const PaymentModel = types
     lastTransaction: {},
     appliedDepositCode: null,
     amountSuggestions: null,
+    paymentStatusInfo: defaultPaymentStatusInfo,
   }))
-  .actions((self) => {
+  .actions((self) => ({
+    clearPaymentData: () => {
+      self.paymentStatusInfo = defaultPaymentStatusInfo
+    }
+  })).actions((self) => {
 
     const setGatewayLoadingStatus = (status: boolean) => {
       self.isPaymentGatewayLoading = status
@@ -135,7 +139,7 @@ export const PaymentModel = types
       self.paymentMethods.walletStore.updateWalletsList(walletList)
     }
 
-    const updatepaymentMethods = ({ bankStore, cardList, UPIList, walletList, cardIconList }) => {
+    const updatePaymentMethods = ({ bankStore, cardList, UPIList, walletList, cardIconList }) => {
       updateCardStore(cardList)
       updateNetBankingStore(bankStore)
       updateUPIStore(UPIList)
@@ -240,7 +244,7 @@ export const PaymentModel = types
         } else if (paymentModes.includes(PaymentModes.PAYU)) {
           updateSelectedPaymentMode(PaymentModes.PAYU)
         }
-        updatepaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
+        updatePaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           setGatewayLoadingStatus(false)
         }
