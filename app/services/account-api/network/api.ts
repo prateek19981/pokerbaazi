@@ -59,6 +59,7 @@ import { GetWinners } from '../api-invokes/get-winners'
 import { GetWinnersUser } from '../api-invokes/get-winner-user'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 import { GameLogin } from '../api-invokes/game-login'
+import { GameLoginLocationCheck } from '../api-invokes/game-login-location-check'
 import { GameLogout } from '../api-invokes/game-logout'
 import { GetKycUrl } from '../api-invokes/get-kyc-url'
 import { PostKycVerifyEmailOtp } from '../api-invokes/post-kyc-verfiy-email-otp'
@@ -724,8 +725,15 @@ export class Api {
   /**
    * Game login
    */
-  static async gameLogin(params) {
-    return new GameLogin().invoke(params)
+  static async gameLogin() {
+    return new GameLogin().invoke()
+  }
+
+  /**
+   * Game login
+   */
+  static async gameLoginLocationCheck(loginRefNo) {
+    return new GameLoginLocationCheck().invoke(loginRefNo)
   }
 
   /**

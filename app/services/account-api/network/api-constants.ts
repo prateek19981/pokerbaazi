@@ -112,7 +112,8 @@ export const API_PATH = {
   FTD_BONUS_LEDGER: '/user/locked-bonus/ledger',
 
   /* Uses game api endpoint */
-  GET_LOGIN_TOKEN: '/v2/login-token',
+  GET_LOGIN_TOKEN: '/gameAuth/game-login',
+  LOCATION_CHECK: '/lc/check-loc',
   GAME_LOGOUT: '/logout',
 
   /* Uses txn api endpoint */

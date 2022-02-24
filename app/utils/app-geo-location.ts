@@ -4,6 +4,12 @@ import { AndroidUtils } from './android-utils.android'
 import { Device } from './device'
 import { Sentry } from '../services/sentry'
 
+interface LocationParams {
+  latitude: number,
+  longitude: number,
+  hasPermission: boolean
+}
+
 const hasIOSPermission = async () => {
   const iOSPermission = await Geolocation.requestAuthorization('whenInUse')
   switch (iOSPermission) {
@@ -24,14 +30,11 @@ const hasAndroidPermission = async () => {
   return await AndroidUtils.checkPermission(AndroidUtils.FINE_LOCATION)
 }
 
-const getGeoCoordinates = async () => {
-  const latLong = {
+const getGeoCoordinates = async () : Promise<LocationParams> => {
+  const latLong: LocationParams = {
     latitude: 0,
     longitude: 0,
-    hasPermission: false,
-    city: '',
-    state: '',
-    country: ''
+    hasPermission: false
   }
   try {
     const hasPermission = Device.isIOS ? await hasIOSPermission() : await hasAndroidPermission()

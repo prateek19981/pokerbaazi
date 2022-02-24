@@ -120,3 +120,80 @@ export type TwoStepVerificationStatusRequest = {
   status: boolean;
   otp: number
 };
+
+export interface GameLoginApiRequest {
+  app_type_info: {
+    /**
+     * 1 - Mobile, 2 - Desktop
+     */
+    device_type: number;
+    /**
+     * App Type for different platforms and partners
+     */
+    app_type: number;
+    [k: string]: unknown;
+  };
+  app_version_info: {
+    /**
+     * App Internal Version
+     */
+    pack_version: string;
+    /**
+     * Native build version of the app (Hard Update Version)
+     */
+    build_version: string;
+    [k: string]: unknown;
+  };
+  device_identifiers: {
+    /**
+     * Device AD ID
+     */
+    device_ad_identifier: string;
+    /**
+     * Device Fingerprint
+     */
+    device_fingerprint: string;
+    /**
+     * Device Unique ID
+     */
+    device_unique_id: string;
+    [k: string]: unknown;
+  };
+  device_info: {
+    /**
+     * Device Model
+     */
+    device_model: string;
+    /**
+     * Device OS Version
+     */
+    operating_system: string;
+    /**
+     * Device Screen Size
+     */
+    screen_size: string;
+    [k: string]: unknown;
+  };
+  /**
+   * Firebase Messaging Token
+   */
+  firebase_messaging_token: string;
+  /**
+   * Shield Session ID
+   */
+  user_id_game: string;
+  [k: string]: unknown;
+}
+
+export interface BaaziLocationCheck {
+  app_type: number;
+  organization_name: string;
+  login_ref_no: string;
+  geo_location?: {
+    latitude: number;
+    longitude: number;
+    hasPermission: boolean;
+    [k: string]: unknown;
+  };
+  [k: string]: unknown;
+}

@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Text, View, BackHandler } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { BackHandler, Text, View } from 'react-native'
 
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 
@@ -22,58 +22,106 @@ const getInfoIcon = (status) => {
 export const AppBlockModal = memo(forwardRef((props: AppBlockModalProps, ref) => {
   const appBlockModalRef = useRef(null)
 
+  const [isLocationAllowed, setIsLocationAllowed] = useState(true)
+  const [deviceParamsAllowed, setDeviceParamsAllowed] = useState(true)
+
   const onExit = () => {
     BackHandler.exitApp()
   }
 
-  const show = useRef(() => {
-    appBlockModalRef.current.show()
+  const blockAppAccessLocation = useRef(async () => {
+    setIsLocationAllowed(false)
   }).current
 
-  const hide = useRef(() => {
-    appBlockModalRef.current.hide()
+  const blockAppAccessDeviceParams = useRef(async () => {
+    setDeviceParamsAllowed(false)
   }).current
 
-  const blockAppAccess = useRef(async () => {
-    show()
-  }).current
+  useImperativeHandle(ref, () => ({ blockAppAccessLocation, blockAppAccessDeviceParams }))
 
-  useImperativeHandle(ref, () => ({ show, hide, blockAppAccess }))
-
-  return (
-    <SwipeModal
-      ref={appBlockModalRef}
-      isVisible={false}
-      onBackdropPress={hide}
-      onModalHide={hide}
-      showHeader={false}
-      animationOffset={-500}
-    >
-      <View style={styles.Container} >
-        <View style={styles.AlertIconContainer}>
-          {getInfoIcon('failure')}
-        </View>
-        <View style={styles.AlertInfoContainer}>
-          <View style={styles.InfoContainer}>
-            <Text style={styles.TitleText}>Access Restricted</Text>
-            <Text style={styles.InfoText}>Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.</Text>
-            <Text style={styles.NoteText}>Note: Rooted/Jailbroken devices are prohibited</Text>
-            <View style={styles.ButtonWrapper}>
-              <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainer}>
-                <Text style={styles.ButtonText}>{'Contact Us'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                onPress={onExit}
-                style={styles.ButtonContainerSecondary}
-              >
-                <Text style={styles.ButtonText}>{'Exit'}</Text>
-              </CustomTouchableOpacity>
+  const locationBlockedModal = useMemo(() => {
+    return (
+      <SwipeModal
+        ref={appBlockModalRef}
+        isVisible={!isLocationAllowed}
+        inOutAnimation={'slide'}
+        onBackdropPress={null}
+        onModalHide={onExit}
+        showHeader={false}
+        animationOffset={-500}
+        enableSwipe={false}
+      >
+        <View style={styles.Container} >
+          <View style={styles.AlertIconContainer}>
+            {getInfoIcon('failure')}
+          </View>
+          <View style={styles.AlertInfoContainer}>
+            <View style={styles.InfoContainer}>
+              <Text style={styles.TitleText}>Access Restricted</Text>
+              <Text style={styles.InfoText}>Access to PokerBaazi app has been restricted since you are from a restricted location.</Text>
+              <Text style={styles.NoteText}></Text>
+              <View style={styles.ButtonWrapper}>
+                <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainer}>
+                  <Text style={styles.ButtonText}>{'Contact Us'}</Text>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity
+                  onPress={onExit}
+                  style={styles.ButtonContainerSecondary}
+                >
+                  <Text style={styles.ButtonText}>{'Exit'}</Text>
+                </CustomTouchableOpacity>
+              </View>
             </View>
           </View>
         </View>
-      </View>
+      </SwipeModal>
+    )
+  }, [isLocationAllowed])
 
-    </SwipeModal>
+  const deviceParamsBlockedModal = useMemo(() => {
+    return (
+      <SwipeModal
+        ref={appBlockModalRef}
+        isVisible={!deviceParamsAllowed}
+        inOutAnimation={'slide'}
+        onBackdropPress={null}
+        onModalHide={onExit}
+        showHeader={false}
+        animationOffset={-500}
+        enableSwipe={false}
+      >
+        <View style={styles.Container} >
+          <View style={styles.AlertIconContainer}>
+            {getInfoIcon('failure')}
+          </View>
+          <View style={styles.AlertInfoContainer}>
+            <View style={styles.InfoContainer}>
+              <Text style={styles.TitleText}>Access Restricted</Text>
+              <Text style={styles.InfoText}>Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.</Text>
+              <Text style={styles.NoteText}>Note: Rooted/Jailbroken devices are prohibited</Text>
+              <View style={styles.ButtonWrapper}>
+                <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainer}>
+                  <Text style={styles.ButtonText}>{'Contact Us'}</Text>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity
+                  onPress={onExit}
+                  style={styles.ButtonContainerSecondary}
+                >
+                  <Text style={styles.ButtonText}>{'Exit'}</Text>
+                </CustomTouchableOpacity>
+              </View>
+            </View>
+          </View>
+        </View>
+      </SwipeModal>
+    )
+  }, [deviceParamsAllowed])
+
+  return (
+    <>
+      { locationBlockedModal }
+      { deviceParamsBlockedModal }
+    </>
   )
 })
 )
