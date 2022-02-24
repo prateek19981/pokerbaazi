@@ -42,13 +42,13 @@ const DepositCode = ({ depositCode }) => {
   }
 }
 
-const DropDownArrow = ({ isVisible, isStatusDetailVisible, onPress }) => {
+const DropDownArrow = ({ label, isVisible, isStatusDetailVisible, onPress }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   if (isVisible) {
     return (
       <CustomTouchableOpacity style={styles.ViewStatusButton} onPress={onPress}>
-        <Text style={styles.ViewStatusText}>View Status</Text>
+        <Text style={styles.ViewStatusText}>{label}</Text>
         {isStatusDetailVisible ? <ArrowUp /> : <ArrowDown />}
       </CustomTouchableOpacity>
     )
@@ -104,6 +104,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
         <View style={styles.DepositCodeContainer}>
           <DepositCode depositCode={transaction.depositCode}/>
           <DropDownArrow
+            label={statusConfig.dropDownLabel}
             isVisible={(transaction.tournament || transaction.isFraud) && statusConfig.showDropDown}
             isStatusDetailVisible={isStatusDetailVisible}
             onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}

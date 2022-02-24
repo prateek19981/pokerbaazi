@@ -1,6 +1,6 @@
 import React from 'react'
 import { Text, View } from 'react-native'
-import { addCommasToNumber, DATE_FORMAT, getExpiryStatus, getMomentDateFormat, images } from '@utils'
+import { addCommasToNumber, DATE_FORMAT, fixedToDecimal, getMomentDateFormat, images } from '@utils'
 import { CustomImage } from '@components'
 
 import { styles } from './ftd-overall-stats-styles'
@@ -19,7 +19,7 @@ export const FTDOverallStats = (props: Props) => {
       </View>
       <View style={styles.ContentContainer}>
         <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(Math.floor( expiredBonus ? expiredBonus :  lockedBonus))}
+          ₹ {addCommasToNumber(fixedToDecimal((expiredBonus || lockedBonus), 2, true))}
         </Text>
         {
           expiringOn

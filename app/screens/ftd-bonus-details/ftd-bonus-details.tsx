@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, View, TouchableOpacity } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import React, { useCallback, useRef, useState } from 'react'
+import { FlatList, RefreshControl, View, TouchableOpacity, InteractionManager } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
@@ -23,13 +23,14 @@ interface FTDBonusScreenProps {
 export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const stores = useStores()
-  const { isLoading, bonusLedger, ftdBonusDetails, getBonusOverview, getBonusLedger } = stores.FTDBonusStore
-  const { list = [], totalRecords } = bonusLedger
+
   const { goBackRoute, goBackRouteParams } = props.route.params || {}
 
-  const [isRefreshing, setRefreshing] = useState(false)
-
+  const { isLoading, bonusLedger, ftdBonusDetails } = stores.FTDBonusStore
+  const { list = [], totalRecords } = bonusLedger
   const { eligibleBonus, unlockedBonus, expiredBonus } = ftdBonusDetails
+
+  const [isRefreshing, setRefreshing] = useState(false)
 
   let bonusStatus = BONUS_STATUS.LOCKED
   if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
@@ -45,10 +46,15 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
 
-  useEffect(() => {
-    getBonusOverview()
-    getBonusLedger()
-  }, [])
+  useFocusEffect(
+    useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        stores.FTDBonusStore.getBonusOverview()
+        stores.FTDBonusStore.getBonusLedger(0)
+      })
+      return () => task.cancel()
+    }, [])
+  )
 
   const statsButtonMap = {
     locked: {
@@ -102,14 +108,14 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
 
   const loadMoreBonusLedgerDetails = () => {
     if (totalRecords && list?.length < totalRecords) {
-      getBonusLedger(1)
+      stores.FTDBonusStore.getBonusLedger(1)
     }
   }
 
   const onRefresh = useRef(async () => {
     await setRefreshing(true)
-    await getBonusOverview()
-    await getBonusLedger()
+    await stores.FTDBonusStore.getBonusOverview()
+    await stores.FTDBonusStore.getBonusLedger(0)
     setRefreshing(false)
   }).current
 
