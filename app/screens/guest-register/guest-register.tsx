@@ -133,17 +133,17 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
       error.username && setErrorMsgForUsername(error.username[0])
     } else {
       // Form is validated, proceed next
+      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: translate('auth.registerButton'),
+          clicked_item_section: "",
+          invite_code_used: !!signUpCode || "",
+          invite_code: signUpCode
+        }
+      )
       addListenForOTP()
       submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
     }
-    trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
-      {
-        clicked_item_text: translate('auth.registerButton'),
-        clicked_item_section: screenId,
-        invite_code_used: !!signUpCode,
-        invite_code: signUpCode
-      }
-    )
   }
 
   return (
