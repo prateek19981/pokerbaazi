@@ -7,7 +7,7 @@ import {
   getCommonParams,
   addLoginEvent,
   getAvatarIcon,
-  AppGeoLocation,
+  AppGeoLocation, parseBool,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
@@ -185,13 +185,11 @@ const authSessionActions = (self) => ({
 
             if (!gameAuthToken) {
               const gameTokenResponse = yield Api.gameLogin()
-              // console.log('gameTokenResponse', gameTokenResponse)
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
-                console.log('gameAuthToken', gameAuthToken)
-                // yield self.checkLocation(gameAuthToken)
+                self.checkLocation(gameAuthToken)
                 self.isLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
@@ -219,7 +217,6 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.removeAllListeners('error')
               lobbyConnector.on('error', async data => {
-                console.log('lobbyConnectorError', data)
                 if (data?.type === 'TransportError') {
                   lobbyConnector.connect()
                 } else {
@@ -285,8 +282,6 @@ const authSessionActions = (self) => ({
               if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
-              console.log('username', userSessionData?.['user_details']?.['username'])
-              console.log('avatar_id', userSessionData?.['user_details']?.['avatar_id'])
               self.userNickname = userSessionData?.['user_details']?.['username']
               self.avatarId = getAvatarIcon(userSessionData?.['user_settings']?.['avatar_id'])
               // self.isLoggedIn = true
@@ -452,11 +447,10 @@ const authSessionActions = (self) => ({
 
 const gameLoginActions = (self) => ({
   checkLocation: async (loginRefNo = "") => {
-    console.log('loginRefNo', loginRefNo)
     const locationResult = await Api.gameLoginLocationCheck(loginRefNo)
-    console.log('locationResult', locationResult)
-    if (locationResult?.kind === 'ok' && locationResult?.msg?.['is_location_allowed']) {
-      const isLocationAllowed = locationResult?.msg?.['is_location_allowed']
+    console.log('checkLocation locationResult', locationResult)
+    if (locationResult?.kind === 'ok') {
+      const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'])
       if (!isLocationAllowed) {
         self.isLocationAllowed = false
       }
