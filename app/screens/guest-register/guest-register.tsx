@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -133,6 +133,13 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
       error.username && setErrorMsgForUsername(error.username[0])
     } else {
       // Form is validated, proceed next
+      addListenForOTP()
+      submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
+    }
+  }
+
+  useEffect(() => {
+    if (mobile && username && !isLoading && Object.keys(validationErrors).length === 0) {
       trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
@@ -141,10 +148,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
           invite_code: signUpCode
         }
       )
-      addListenForOTP()
-      submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
     }
-  }
+  }, [Object.keys(validationErrors).length])
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>

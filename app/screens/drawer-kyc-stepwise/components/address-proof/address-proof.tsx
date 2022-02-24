@@ -193,7 +193,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   const onSuccess = async () => {
     trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
       {
-        clicked_item_text: buttonText
+        clicked_item_text: buttonText,
+        document_type: addressProof?.documents?.documentType
       }
     )
     await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof'])
@@ -219,7 +220,8 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     Keyboard.dismiss()
     trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
       {
-        clicked_item_text: buttonText
+        clicked_item_text: buttonText,
+        document_type: formState.inputValues.documentType || ''
       }
     )
 
