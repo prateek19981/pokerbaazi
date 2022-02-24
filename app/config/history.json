@@ -1,49 +1,14 @@
 [
   {
-    "time": "2022-02-23T04:34:59.369Z",
-    "version": "2.1.110+staging-test.soft",
+    "time": "2022-02-24T05:51:52.466Z",
+    "version": "2.1.113+staging-test.soft",
     "changes": [
       "Bug fixes & improvements"
     ]
   },
   {
-    "time": "2022-02-22T10:50:21.316Z",
-    "version": "2.1.109+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-22T09:35:51.252Z",
-    "version": "2.1.108+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-22T04:52:06.218Z",
-    "version": "2.1.107+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-21T11:30:07.707Z",
-    "version": "2.1.106+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-21T08:08:36.944Z",
-    "version": "2.1.105+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-21T05:54:49.259Z",
-    "version": "2.1.104+staging-test.soft",
+    "time": "2022-02-23T15:00:05.112Z",
+    "version": "2.1.112+staging-test.soft.force",
     "changes": [
       "Bug fixes & improvements"
     ]
@@ -56,13 +21,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.103.apk"
-  },
-  {
-    "time": "2022-02-14T05:09:16.152Z",
-    "version": "2.1.102+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
   },
   {
     "time": "2022-02-05T09:01:29.352Z",
@@ -90,24 +48,6 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.100.apk"
   },
   {
-    "time": "2022-02-02T19:52:07.480Z",
-    "version": "2.1.92+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.92.apk"
-  },
-  {
-    "time": "2022-02-02T03:23:30.402Z",
-    "version": "2.1.91+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.91.apk"
-  },
-  {
     "time": "2022-01-31T10:41:09.590Z",
     "version": "2.1.90+release.soft.force",
     "changes": [
@@ -115,20 +55,6 @@
       "Error messages in email verification process fixed",
       "Color scheme refactored to reflect transaction statuses (Success : Green; Pending: Yellow; Failed: Red)",
       "Commission transfer issues fixed"
-    ]
-  },
-  {
-    "time": "2022-01-31T09:46:58.009Z",
-    "version": "2.1.89+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-01-31T04:23:13.471Z",
-    "version": "2.1.87+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
@@ -140,15 +66,6 @@
       "If APT is your destination then we have you covered, series and satty schedule for APT Jan 2022 is now live!🏆",
       "Practice gratitude at the tables with our new 'Thanks' emoji. 😇"
     ]
-  },
-  {
-    "time": "2022-01-20T04:47:52.317Z",
-    "version": "2.1.79+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.79.apk"
   },
   {
     "time": "2022-01-14T07:48:19.111Z",

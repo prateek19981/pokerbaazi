@@ -4,8 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { getExpiryStatus, images } from '@utils'
-
+import { images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { OverallStats } from './overall-stats'
@@ -17,28 +16,31 @@ import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-head
 import { BONUS_STATUS } from './models'
 import { styles } from './styles'
 
-interface FTDBonusScreenProps {}
+interface FTDBonusScreenProps {
+  route:any
+}
 
-export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer(() => {
+export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const stores = useStores()
   const { isLoading, bonusLedger, ftdBonusDetails, getBonusOverview, getBonusLedger } = stores.FTDBonusStore
   const { list = [], totalRecords } = bonusLedger
+  const { goBackRoute, goBackRouteParams } = props.route.params || {}
 
   const [isRefreshing, setRefreshing] = useState(false)
 
-  const { eligibleBonus, expiringOn, unlockedBonus } = ftdBonusDetails
+  const { eligibleBonus, unlockedBonus, expiredBonus } = ftdBonusDetails
 
   let bonusStatus = BONUS_STATUS.LOCKED
   if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
     bonusStatus = BONUS_STATUS.BONUS_CLAIMED
-  } else if (getExpiryStatus(expiringOn)) {
+  } else if (expiredBonus) {
     bonusStatus = BONUS_STATUS.CODE_EXPIRED
   }
 
   const tempData = [{ type: 'ftdOverallStats' }]
-  if (!bonusLedger?.list?.length) {
-    tempData.push({ type: 'emptyLedger' })
+  if (!list?.length) {
+    tempData.push({ type: 'ledgerHeaderEmpty' }, { type: 'emptyLedger' })
   } else {
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
@@ -87,8 +89,10 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     switch (item.type) {
       case 'ftdOverallStats':
         return <OverallStats ftdBonusDetails={ftdBonusDetails} title={statsButtonMap[bonusStatus].title} />
+      case 'ledgerHeaderEmpty':
+        return <LedgerHeader withColumnHeader={false}/>
       case 'ledgerHeader':
-        return <LedgerHeader />
+        return <LedgerHeader withColumnHeader={true}/>
       case 'emptyLedger':
         return <EmptyListItem />
       default:
@@ -117,10 +121,19 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     })
   }).current
 
+  const onBackButtonPress = useRef(() => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }).current
+
   return (
     <CustomImageBackground style={styles.BgContainer} source={images.image_leaderboard_stats_background}>
       <ScreenHeader
         title={'Bonus release info'}
+        onBackButtonPress={onBackButtonPress}
         rightComponent={
           <TouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
             <CustomImage style={styles.HeaderRightImage} source={images['image_info']} />
@@ -142,9 +155,6 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           renderItem={renderItem}
           onEndReached={loadMoreBonusLedgerDetails}
           ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
-          style={{
-            flex: 1
-          }}
         />
       )}
     </CustomImageBackground>

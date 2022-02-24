@@ -43,7 +43,8 @@ export class GetLeaderboard implements BaseApiHandler {
         promotionLink: item.promotion_link,
         updatedLbDate: item.update_leaderboard_start_date,
         userData: item?.user,
-        stakesGroup: item?.stakes_group
+        stakesGroup: item?.stakes_group,
+        imageUrl: item?.icons?.['3x']
       }
       let leaderboards = []
       if (item.leaderboards) {

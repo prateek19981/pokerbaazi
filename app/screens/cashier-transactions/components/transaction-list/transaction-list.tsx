@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { TransactionType } from '@constants'
 import { translate } from '@translate'
 import { images } from '@utils'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { TransactionListItem } from '../transaction-list-item/transaction-list-item'
 import { makeStyles } from './transaction-list.styles'

@@ -14,28 +14,26 @@ export const LedgerItem = (props: Props) => {
   const { data } = props
   return (
     <View style={styles.Container}>
-      <View >
-        <View style={styles.RowContainer}>
-          <View style={styles.ColumnContainer}>
-            <View style={styles.GameTypeColumn}>
-              <View style={[styles.GameTypeTextContainer, GameVariantColorPresets[data.gameType]]}>
-                <Text style={styles.GameTypeText}>{GameVariants[data.gameType]}</Text>
-              </View>
-              <Text style={styles.DateText}>{getMomentDateFormat(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
+      <View style={styles.RowContainer}>
+        <View style={styles.ColumnContainer}>
+          <View style={styles.GameTypeColumn}>
+            <View style={[styles.GameTypeTextContainer, GameVariantColorPresets[data.gameType]]}>
+              <Text style={styles.GameTypeText}>{GameVariants[data.gameType]?.toUpperCase() || ''}</Text>
             </View>
-          </View>
-          <View style={styles.GenericColumn}>
-            <Text style={styles.GenericColumnText}>{data.blinds}</Text>
-          </View>
-          <View style={styles.GenericColumn}>
-            <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.buyIn)}</Text>
-          </View>
-          <View style={styles.GenericColumn}>
-            <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.unlockedBonus)}</Text>
+            <Text style={styles.DateText}>{getMomentDateFormat(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
           </View>
         </View>
-        <View style={styles.Divider}/>
+        <View style={styles.GenericColumn}>
+          <Text style={styles.GenericColumnText}>{data.blinds}</Text>
+        </View>
+        <View style={styles.GenericColumn}>
+          <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.buyIn)}</Text>
+        </View>
+        <View style={styles.GenericColumn}>
+          <Text style={styles.GenericColumnText}>{convertNumberToCommasKLC(data.unlockedBonus)}</Text>
+        </View>
       </View>
+      <View style={styles.Divider} />
     </View>
   )
 }

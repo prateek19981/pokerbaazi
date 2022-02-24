@@ -140,6 +140,7 @@ export const UserModel = types
       Object.keys(userInitialData).forEach(key => {
         self[key] = userInitialData[key]
       })
+      self.showHowToUnlockFtd = true
     }
   }))
   .actions(self => ({
