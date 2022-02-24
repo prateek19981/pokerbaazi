@@ -14,12 +14,11 @@ import {
 } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { colors, fonts, useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
 
 import { makeStyles } from './leaderboard-tournament-list-styles'
-
 
 enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
@@ -116,8 +115,7 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
   }
 }
 
-
-export const LeaderboardTournamentListItem = ({ item, listType, promotionType }) => {
+export const LeaderboardTournamentListItem = ({ item, listType }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -147,20 +145,9 @@ export const LeaderboardTournamentListItem = ({ item, listType, promotionType })
   }
 
   return (
-    <CardView
-      style={{
-        paddingTop: 16,
-        paddingHorizontal: 0,
-        marginHorizontal: 16,
-        marginTop: 16,
-        marginBottom: 8,
-        backgroundColor: colors.cardViewBackgroundColor,
-      }}
-      isTouchable={true}
-      onPress={onPress}
-    >
-      <View style={{ flexDirection: 'row' }}>
-        <CustomImage source={images['tournament-card-icon']} style={styles.CardImage} />
+    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onPress}>
+      <View style={styles.ItemSubContainer}>
+        <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} resizeMode={'contain'}/>
         <View style={styles.ContentContainer}>
           <Text style={styles.TournamentName} numberOfLines={1}>{item.name}</Text>
           <Text style={styles.CardSubText} numberOfLines={2}>Play and win</Text>
@@ -189,7 +176,7 @@ export const LeaderboardTournamentListItem = ({ item, listType, promotionType })
     </CardView>
   )
 }
-export const LeaderboardTournamentList = ({ listData, listType, promotionType }) => {
+export const LeaderboardTournamentList = ({ listData, listType }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -215,7 +202,7 @@ export const LeaderboardTournamentList = ({ listData, listType, promotionType })
   )
 
   const renderItem = useRef(({ item }) => {
-    return <LeaderboardTournamentListItem item={item} listType={listType} promotionType={promotionType} />
+    return <LeaderboardTournamentListItem item={item} listType={listType} />
   }).current
 
   return (
