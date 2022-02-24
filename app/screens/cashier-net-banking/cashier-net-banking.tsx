@@ -48,7 +48,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         clicked_item_text: bank.label,
         selected_amount: amount,
         payment_method: 'netbanking',
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {

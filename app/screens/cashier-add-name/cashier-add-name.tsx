@@ -24,10 +24,6 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
   const { updateProfileDetails, isUpdatingProfileDetails, isLoadingProfileDetails, personalInformation } = rootStore.UserStore
 
   const onSubmit = async () => {
-    trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
-      clicked_item_text: 'PROCEED'
-    },
-    )
     Keyboard.dismiss()
     const fullName = name.trim().split(" ")
     const firstName = fullName.splice(0, 1)[0]
@@ -40,6 +36,10 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
 
   useEffect(() => {
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
+      trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
+        clicked_item_text: 'PROCEED'
+      },
+      )
       navigation.navigate('CashierAddCash', { goBackRoute: 'Cashier', ...params })
     }
   }, [personalInformation.firstName])

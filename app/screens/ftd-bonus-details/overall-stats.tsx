@@ -33,7 +33,7 @@ export const OverallStats = (props: Props) => {
       {
         (ftdBonusDetails.eligibleBonus !== ftdBonusDetails.unlockedBonus) || ftdBonusDetails.eligibleBonus === 0
           ? <>
-            <FTDOverallStats expiringOn={ftdBonusDetails.expiringOn} lockedBonus={ftdBonusDetails.lockedBonus} />
+            <FTDOverallStats expiringOn={ftdBonusDetails.expiringOn} lockedBonus={ftdBonusDetails.lockedBonus} expiredBonus={ftdBonusDetails.expiredBonus} />
             <FTDBonusProgress unlockedBonus={ftdBonusDetails.unlockedBonus} totalEligible={ftdBonusDetails.eligibleBonus} />
             <HowToCard />
           </>

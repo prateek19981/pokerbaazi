@@ -48,7 +48,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         clicked_item_text: 'Search for Wallet',
         selected_amount: amount,
         payment_method: 'wallet',
-        deposit_code: appliedDepositCode
+        deposit_code: appliedDepositCode || ""
 
       }
     )

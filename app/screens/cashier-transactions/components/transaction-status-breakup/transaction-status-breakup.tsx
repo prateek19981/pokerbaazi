@@ -5,7 +5,7 @@ import { styles } from './transaction-status-breakup.styles'
 
 type ViewStatusProps = {
   data: any
-  transId: string
+  transaction: any
 }
 
 const Dashes = ({ count }) => {
@@ -13,7 +13,7 @@ const Dashes = ({ count }) => {
 }
 
 export const TransactionStatusBreakup = (props: ViewStatusProps) => {
-  const { data, transId } = props
+  const { data, transaction } = props
 
   if (!data?.dropDownList) return null
 
@@ -23,7 +23,7 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
         data.dropDownList.map((item, index) => {
 
           return (
-              <View key={`${transId}-${index}`} style={styles.ItemContainer}>
+              <View key={`${transaction.transId}-${index}`} style={styles.ItemContainer}>
                 <View >
                   <View style={item.active ? styles.StatusCircleContainerActive : styles.StatusCircleContainer}>
                     <View style={item.active ? styles.StatusCircleActive : styles.StatusCircle} />
@@ -39,7 +39,7 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
                     {item.label}
                   </Text>
                   <Text style={styles.SubLabelText}>
-                    {item.subLabel}
+                    {item.subLabel?.replace('__TOURNAMENT__', transaction.tournament || 'Tournament') || ''}
                   </Text>
                 </View>
               </View>

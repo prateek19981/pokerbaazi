@@ -1,9 +1,7 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { useEffect, useState } from 'react'
+import { Text, View } from 'react-native'
 import { CustomImage, ProgressBar, Tooltip } from '@components'
-import { addCommasToNumber, Device, images } from '@utils'
-import { DIALOG_STATE } from '@constants'
-import { useStores } from '@models'
+import { addCommasToNumber, Device, fixedToDecimal, images } from '@utils'
 import { styles } from './ftd-bonus-progress-styles'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -19,36 +17,31 @@ const customProps = {
 }
 
 export const FTDBonusProgress = (props: Props) => {
-  const {totalEligible = 0, unlockedBonus  = 0} = props
+  const { totalEligible = 0, unlockedBonus = 0 } = props
 
-  const [progress , setProgress] = useState(0)
+  const [progress, setProgress] = useState(0)
 
-  useEffect(()=>{
-    if(totalEligible && unlockedBonus){
-      const tempProgress = (100 * unlockedBonus)/ totalEligible
+  useEffect(() => {
+    if (totalEligible && unlockedBonus) {
+      const tempProgress = (100 * unlockedBonus) / totalEligible
       setProgress(tempProgress)
     }
   }, [totalEligible, unlockedBonus])
 
   const renderPopover = (renderText: string) => {
-    return(
+    return (
       <View>
         <Text style={styles.PopoverContent}>{renderText}</Text>
       </View>
     )
   }
 
-
   const LockedUnlockedStats = () => (
     <View style={styles.LockedUnlockedContainer}>
       <View style={styles.UnlockedContainer}>
-        <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(Math.floor(unlockedBonus))}
-        </Text>
+        <Text style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(unlockedBonus, 2, true))}</Text>
         <View style={styles.UnlockedTitleContainer}>
-          <Text style={styles.UnlockedTitle}>
-            Released Bonus
-          </Text>
+          <Text style={styles.UnlockedTitle}>Released Bonus</Text>
           <Tooltip
             skipAndroidStatusBar={true}
             pointerColor={colors.palette.white}
@@ -66,13 +59,9 @@ export const FTDBonusProgress = (props: Props) => {
         </View>
       </View>
       <View style={styles.TotalEligibleContainer}>
-        <Text style={styles.UnlockedText}>
-          ₹ {addCommasToNumber(Math.floor(totalEligible))}
-        </Text>
+        <Text style={styles.UnlockedText}>₹ {addCommasToNumber(fixedToDecimal(totalEligible, 2, true))}</Text>
         <View style={styles.UnlockedTitleContainer}>
-          <Text style={styles.UnlockedTitle}>
-            Total Available Bonus
-          </Text>
+          <Text style={styles.UnlockedTitle}>Total Available Bonus</Text>
           <Tooltip
             skipAndroidStatusBar={true}
             pointerColor={colors.palette.white}
@@ -93,22 +82,15 @@ export const FTDBonusProgress = (props: Props) => {
 
   const ProgressView = () => (
     <View style={styles.ProgressViewContainer}>
-      <ProgressBar
-        width={Device.screenWidth - 64}
-        progress={progress || 0}
-        progressStyle={styles.ProgressBar} />
+      <ProgressBar width={Device.screenWidth - 64} progress={progress || 0} progressStyle={styles.ProgressBar} />
       <View style={styles.ProgressTitleContainer}>
-        <Text style={styles.ProgressTitle}>
-          {`${progress.toFixed(0)} % unlocked`}
-        </Text>
-        <Text style={styles.ProgressTitle}>
-          100%
-        </Text>
+        <Text style={styles.ProgressTitle}>{`${fixedToDecimal(progress, 2, true)} % released`}</Text>
+        <Text style={styles.ProgressTitle}>100%</Text>
       </View>
     </View>
   )
 
-  return(
+  return (
     <View >
       <LockedUnlockedStats />
       <ProgressView />

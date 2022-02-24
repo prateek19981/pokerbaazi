@@ -199,12 +199,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onWithdraw = async () => {
     Keyboard.dismiss()
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
-      {
-        clicked_item_text: 'WITHDRAW',
-        selected_amount: withdrawalAmount
-      }
-    )
+    if (withdrawalAmount !== "")
+      trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'WITHDRAW',
+          selected_amount: withdrawalAmount
+        }
+      )
     if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
       store.ToasterStore.showDialog({
         id: screenId,
@@ -296,6 +297,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [isOtpRequesting[screenId]])
 
   const onWithdrawDone = () => {
+    trackCustomEvent(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore,
+      {
+        clicked_item_text: 'SUBMIT',
+        selected_amount: withdrawalAmount
+      }
+    )
     const task = InteractionManager.runAfterInteractions(() => {
       if (isFraud) {
         store.ToasterStore.showDialog({
@@ -322,12 +329,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [withdrawDone])
 
   const onOTPSubmit = (otp) => {
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore,
-      {
-        clicked_item_text: 'SUBMIT',
-        selected_amount: withdrawalAmount
-      }
-    )
     otp && store.WithDrawStore.withdrawMoney(screenId, otp, false, false)
   }
 

@@ -12,9 +12,6 @@ export const styles = StyleSheet.create({
 
   LottieContainerStyle: {
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    marginTop: 24,
   },
   BgContainer: {
     backgroundColor: colors.screenBackgroundColorLow,
@@ -32,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   ListFooter: {
     top: -1,
-    height: 250,
+    height: 50,
     backgroundColor: colors.palette.white,
   },
   ProgressButtonContainer: {
@@ -50,4 +47,9 @@ export const styles = StyleSheet.create({
     lineHeight: 16,
     fontFamily: fonts.medium,
   },
+
+  FlatList: {
+    flex: 1
+  } as ViewStyle
+
 })

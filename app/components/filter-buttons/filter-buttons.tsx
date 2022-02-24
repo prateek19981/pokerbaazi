@@ -39,6 +39,18 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
 
   }
 
+  const onAnimatedButtonPress = (filterItem, index) => {
+    previousFilters.current[index].selected = !previousFilters.current[index].selected
+    Animated.timing(buttons[index], {
+      duration: ANIMATION_DURATION,
+      useNativeDriver: false,
+      toValue: previousFilters.current[index].selected ? 1 : 0,
+    }).start(() => {
+      onFilterPress(filterItem, index)
+    })
+
+  }
+
   useEffect(onFilterUpdated, [filters])
 
   const animatedButtons = useMemo(() => {
@@ -49,7 +61,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
             <AnimatedFilterButton
               key={`filter-button-${index}`}
               isSelected={buttons[index]}
-              onPress={() => onFilterPress(filterItem, index)}
+              onPress={() => onAnimatedButtonPress(filterItem, index)}
               title={filterItem.title}
             />
           ))

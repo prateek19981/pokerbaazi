@@ -366,6 +366,8 @@ const authSessionActions = (self) => ({
     self.rootStore.MyRewardStore.clearVisitedScreenState()
     self.rootStore.CashierStore.clearCashierData()
     self.rootStore.UserStore.clearUserData()
+    self.rootStore.FTDBonusStore.clearFtdData()
+    self.rootStore.WalletTransactionStore.clearTransactionsData()
   }),
 
   onLoginError: flow(function* () {
@@ -389,7 +391,6 @@ const authSessionActions = (self) => ({
     yield self.env.lobbyConnector.logout()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
     delete self.env.lobbyConnector
-
     return true
 
   }),
