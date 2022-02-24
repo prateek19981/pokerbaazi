@@ -221,6 +221,8 @@ const authSessionActions = (self) => ({
             self.isLoggedIn = true
 
             if (gameAuthToken) {
+              // const response = yield Api.getUserJoinedRooms()
+              // console.log("RESPONSE", response)
               const lobbyConnector = self.env.getLobbyConnector({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),

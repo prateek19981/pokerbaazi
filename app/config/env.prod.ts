@@ -82,6 +82,8 @@ export const coreEnv = {
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
 
+  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
+
   // New connector
   NEW_HOST: '13.127.131.128',
   NEW_PORT: 9933,

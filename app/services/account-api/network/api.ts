@@ -126,6 +126,8 @@ import { GetWithdrawLimits } from '../api-invokes/get-withdraw-limits'
 import { GetSchoolLearningDetails } from '../api-invokes/get-school-learning-details'
 import { PostPokerSchoolLastSeenCourseComponent } from '../api-invokes/post-poker-school-last-seen-course-component'
 import { GetPokerSchoolLastSeenCourseComponent } from '../api-invokes/get-poker-school-last-seen-course-component'
+import { GetZoomLobbyList } from '../api-invokes/get-lobby-list'
+import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 
 /**
  * Manages all requests to the API.
@@ -1031,4 +1033,18 @@ export class Api {
   static async updateFirebaseDeviceToken(payload): Promise<Types.DefaultResult> {
     return new PostUpdateFirebaseDeviceToken().invoke(payload)
   }
+
+  /**
+   * get lobby listing
+   */
+   static async getZoomLobbyList(): Promise<Types.APIResult> {
+    return new GetZoomLobbyList().invoke()
+  }
+
+  /** 
+   * get user joined rooms
+  */
+ static async getUserJoinedRooms(): Promise<Types.APIResult>{
+   return new GetUserJoinedRooms().invoke()
+ }
 }

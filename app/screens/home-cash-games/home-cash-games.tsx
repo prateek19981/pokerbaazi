@@ -197,8 +197,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
-    await fetchData()
+    await Promise.all([await fetchZoomList(), await fetchData()])
     setRefreshing(false)
   }).current
 
@@ -219,8 +218,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
-        await fetchData()
+        await Promise.all([await fetchZoomList(), await fetchData()])
         setFetchingData(false)
       }
     })
