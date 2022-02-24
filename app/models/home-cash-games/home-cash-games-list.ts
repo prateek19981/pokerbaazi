@@ -105,7 +105,7 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     fetchZoomList: flow(function* () {
-      self.isZoomLoading = true
+      self.setLoader(true)
       self.isZoomFailed = false
       const { zoomDisabled } = self.rootStore.AppStaticConfigStore
 
@@ -113,9 +113,13 @@ export const HomeCashGamesGroupsListModel = types
         self.setLoader(false)
         return
       }
-      const response = yield Api.getZoomLobbyList()
-      const { msg } = response
-      self.setZoomList(self.convertZoomList(msg.list))
+      try {
+        const response = yield Api.getZoomLobbyList()
+        const { msg } = response
+        self.setZoomList(self.convertZoomList(msg.list))
+      } catch (e) {
+        console.log('Error in fetching lobby list - ', e)
+      }
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {

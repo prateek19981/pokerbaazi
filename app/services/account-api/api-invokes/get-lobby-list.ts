@@ -12,9 +12,6 @@ export class GetZoomLobbyList implements BaseApiHandler {
     const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_LISTING}`, {
       baseURL: 'https://nxtgenapiqa.alphabetabox.com/zm',
       // transformResponse: this.transformResponse,
-      extras: {
-        timeout: config.APP_REMOTE_CONFIG.timeout
-      }
     })
     const { data = {}, kind = '' } = result
     const zoomListing = {
