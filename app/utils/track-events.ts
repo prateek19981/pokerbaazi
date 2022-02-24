@@ -442,7 +442,6 @@ const trackScreenViewFirebase = (screenView: string) => {
 
 export const trackCustomEvent = (eventName: string, authDetails: any, eventData: any = {}) => {
   trackCustomEventFirebase(authDetails, eventName, eventData)
-  console.log("track", eventData, eventName)
 }
 
 export const trackScreenView = (screenView: string) => {
