@@ -163,7 +163,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     if (!store.isAppminimized && !store.isSfsLobbyConnected) {
-      store.sfsLobbyConnector.initSFS()
+      store.sfsLobbyConnector && store.sfsLobbyConnector.initSFS()
     }
   }, [store.isAppMinimized])
 
