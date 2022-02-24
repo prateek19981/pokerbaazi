@@ -72,10 +72,16 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     const tableThemeId = gameState?.state?.tableThemeId
     if (currentTheme) {
 
-      const { backgroundType, frontCardType, backCardType } = currentTheme
+      const { frontCardType, backCardType } = currentTheme
+      let { backgroundType } = currentTheme
+      let deskType = backgroundType
+      if (table.lobbyId === 11) {
+        backgroundType = 'tourneyBackgroundZoom'
+        deskType = 'tourneyDeskZoom'
+      }
       if (!isFinalGame && !tableThemeId) {
         // Updating Desk image
-        sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[backgroundType] })
+        sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current].setNativeProps({ source: tableDesks[deskType] })
 
         // Updating Background image
         sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current].setNativeProps({ source: tableBackgrounds[backgroundType] })
