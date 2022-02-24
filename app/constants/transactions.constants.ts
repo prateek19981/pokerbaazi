@@ -171,6 +171,34 @@ const WithdrawalConfig = {
   },
 }
 
+const TourneyWinRefundConfig = {
+  ...DefaultConfig,
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showDropDown: true,
+    dropDownList: [
+      {
+        label: 'Auto satty winner refund',
+        subLabel: 'You already have a ticket to __TOURNAMENT__',
+        active: true,
+        transType: 'satty_refund'
+      },
+      {
+        label: 'Tournament Cancellation',
+        subLabel: 'The __TOURNAMENT__ has been cancelled and your BuyIn amount has been refunded to your poker wallet',
+        active: true,
+        transType: 'cancel_refund'
+      },
+      {
+        label: 'Tournament Win',
+        subLabel: 'Congratulations! You have cashed __TOURNAMENT__',
+        active: true,
+        transType: 'win'
+      }
+    ]
+  }
+}
+
 export const TransactionsConfig = {
   DEPOSIT: {
     requestType: 'real',
@@ -207,16 +235,29 @@ export const TransactionsConfig = {
     requestSubType: 'all',
     ...DefaultConfig
   },
+  TOURNEY_WIN_REFUND: {
+    requestType: 'tournament',
+    requestSubType: 'all',
+    ...TourneyWinRefundConfig
+  },
 }
 
 export type TransactionType = keyof typeof TransactionsConfig
 
-export const getTransactionStatusConfig = (type:TransactionType, status:string) => {
+export const getTransactionStatusConfig = (type:TransactionType, status:string, transType:string) => {
 
   if (status) {
     // To convert the type and status in upper case and replace spaces and hyphens(-) to underscore(_)
     status = status.trim().toUpperCase().replaceAll(/[ -]/g, '_')
-    return TransactionsConfig[type]?.[status] || {}
+    const config = TransactionsConfig[type]?.[status] || {}
+    if (config && transType) {
+      return {
+        ...config,
+        dropDownList: config.dropDownList?.filter(item => item.transType === transType) || []
+      }
+    }
+    return config
   }
+
   return {}
 }

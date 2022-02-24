@@ -6,8 +6,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
-    padding: 16,
-    bottom: -1,
+    paddingTop: 16,
+    paddingHorizontal: 16,
   },
   TitleContainer: {
     flexDirection: 'row',
@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
   TitleContentContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    paddingBottom: 5
   },
   HeaderImage: {
     height: 32,
@@ -27,45 +28,48 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: fonts.medium,
     color: colors.palette.black,
-    lineHeight: 21.6
   },
   Divider: {
     backgroundColor: colors.palette.grey70,
     height: 1,
-    width: '100%',
-    marginTop: 8,
     opacity: 0.14
   },
   LedgerHeaderContainer: {
     flexDirection: 'row',
-    height: 58,
     alignItems: 'center',
+    paddingVertical: 8,
   },
   HeaderGameTypeContainer: {
-    flex: 0.4
+    flex: 0.35,
+    alignItems: 'flex-start'
   },
   GameTypeContentContainer: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: '50%'
   },
   LedgerHeaderImage: {
     height: 16,
-    width: 16,
+    width: 20,
   },
   LedgerHeaderText: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.greyA9A,
-    marginTop: 4
+    marginTop: 4,
   },
+
   GeneralLedgerHeader: {
     alignItems: 'center',
-    flex: 0.2
+    flex: 0.25
   },
+
+  HeaderImageContainer: {
+    padding: 10
+  } as ViewStyle,
+
   HeaderTitleImage: {
     height: 18,
-    width: 18
+    width: 18,
   },
   PopoverContent: {
     fontSize: 10,

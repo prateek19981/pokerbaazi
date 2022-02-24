@@ -1,12 +1,15 @@
-import * as React from 'react'
+import React from 'react'
 import { View, Text, ImageBackground } from 'react-native'
-import { Button } from '../rn-elements'
-import { styles } from './how-to-card.styles'
-import { images } from '@utils'
-import { CustomImage } from '../custom-image'
-import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
-export const HowToCard = () => {
+import { images } from '@utils'
+import { useStores } from '@models'
+import { Button } from '../rn-elements'
+import { CustomImage } from '../custom-image'
+
+import { styles } from './how-to-card.styles'
+
+export const HowToCard = observer(() => {
   const store = useStores()
   const { showHowToUnlockFtd, hideHowToUnlockFtdBonus } = store.UserStore
 
@@ -58,4 +61,4 @@ export const HowToCard = () => {
     </View>
       : null
   )
-}
+})

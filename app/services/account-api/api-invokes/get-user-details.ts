@@ -131,7 +131,7 @@ export class GetProfileDetails implements BaseApiHandler {
     }
     if (ftdDetails) {
       const ftdBonus = {
-        ftdStatus: !!ftdDetails.ftd_staus,
+        ftdStatus: !!ftdDetails.ftd_status,
         ftdPromotionMsg: ftdDetails.ftd_promotion_msg || '',
         ftdFeaturedCode: ftdDetails.ftd_featured_code || ''
       }

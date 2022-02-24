@@ -27,7 +27,6 @@ export class GetPaymentStatus implements BaseApiHandler {
       return name
     })
 
-    console.log(JSON.stringify(data))
     return {
       amount: data.amount,
       totalAmount: +data.total_amount_with_bonus || 0,

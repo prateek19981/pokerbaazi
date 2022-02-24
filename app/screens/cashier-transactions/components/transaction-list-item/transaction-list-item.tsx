@@ -4,7 +4,7 @@ import { Text, View } from 'react-native'
 import { CardView, CustomButton, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -70,7 +70,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
 
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
 
-  const statusConfig = getTransactionStatusConfig(transactionType, transaction.status)
+  const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType)
   const isReward = transactionType === 'REWARDS'
 
   const onStatusPress = useRef(() => {
@@ -104,7 +104,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
         <View style={styles.DepositCodeContainer}>
           <DepositCode depositCode={transaction.depositCode}/>
           <DropDownArrow
-            isVisible={transaction.isFraud && statusConfig.showDropDown}
+            isVisible={(transaction.tournament || transaction.isFraud) && statusConfig.showDropDown}
             isStatusDetailVisible={isStatusDetailVisible}
             onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
           />
@@ -126,7 +126,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
       </View>
       {
         isStatusDetailVisible
-          ? <TransactionStatusBreakup transId={transaction?.transId} data={statusConfig} />
+          ? <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
           : null
       }
     </CardView>

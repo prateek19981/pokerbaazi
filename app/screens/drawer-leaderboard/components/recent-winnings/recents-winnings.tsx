@@ -11,14 +11,24 @@ import { colors, Icon } from '@theme'
 import { styles } from './recents-winnings.styles'
 import { GAME_LIST_TYPE } from '@constants'
 
-export const RecentWinnings = observer(() => {
+interface RecentWinningsProps{
+  title:string,
+  promotionType:string
+}
+
+export const RecentWinnings = observer((props:RecentWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
+  const { title, promotionType } = props
   const { recentWinnings } = store.LeaderboardStore.selectedCashPromotion || {}
 
   const handleButtonClick = () => navigation.navigate('CompleteLeaderboardListing')
 
-  const onNoWinningsPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'RecentWinnings' })
+  const onNoWinningsPress = () => navigation.navigate('HomeCashGames', {
+    gameListType: GAME_LIST_TYPE.CASH_GAME,
+    goBackRoute: 'CashLeaderboardListing',
+    goBackRouteParams: { title, promotionType }
+  })
 
   const NoWinningView = () => (
     <CustomTouchableOpacity onPress={onNoWinningsPress}>

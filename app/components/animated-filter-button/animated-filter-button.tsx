@@ -8,7 +8,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { AnimatedFilterButtonProps } from './animated-filter-button.props'
 import { makeStyles } from './animated-filter-button.styles'
 
-export const AnimatedFilterButton: FunctionComponent<AnimatedFilterButtonProps> = (props) => {
+const AnimatedFilterButtonComponent: FunctionComponent<AnimatedFilterButtonProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -51,3 +51,5 @@ export const AnimatedFilterButton: FunctionComponent<AnimatedFilterButtonProps> 
     </CustomTouchableOpacity>
   )
 }
+
+export const AnimatedFilterButton = React.memo(AnimatedFilterButtonComponent)

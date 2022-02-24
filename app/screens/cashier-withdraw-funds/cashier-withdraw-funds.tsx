@@ -199,13 +199,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onWithdraw = async () => {
     Keyboard.dismiss()
+    trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: 'WITHDRAW',
+        selected_amount: withdrawalAmount
+      }
+    )
     if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
-      trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
-        {
-          clicked_item_text: 'WITHDRAW',
-          selected_amount: withdrawalAmount
-        }
-      )
       store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,

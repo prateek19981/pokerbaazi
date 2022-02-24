@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 
 const filterConfig = [
-  { key: 'gameTypeTexas', title: 'Texas Hold\'em' },
+  { key: 'gameTypeTexas', title: 'Texas' },
   { key: 'gameTypePlo', title: 'PLO' },
   { key: 'blindsMicro', title: 'Micro' },
   { key: 'blindsLow', title: 'Low' },
@@ -104,7 +104,6 @@ export const LeaderboardListFilterModel = types
   .actions(self => ({
 
     applyFilter: (selectedFilter) => {
-
       const updatedFilterData:any = { ...self.filterData }
 
       if (selectedFilter.key === 'gameTypePlo') updatedFilterData.gameTypeTexas = false

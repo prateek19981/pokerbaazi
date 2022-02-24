@@ -315,14 +315,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  RefundDescription: {
-    fontFamily: fonts.regular,
-    color: colors.palette.greyBB,
-    fontSize: 12,
-    marginTop: 5,
-    textAlign: 'center'
-  } as TextStyle,
-
   RefundButtonsContainer: {
     flexDirection: 'row',
     alignItems: 'center',
