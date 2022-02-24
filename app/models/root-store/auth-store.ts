@@ -373,6 +373,7 @@ const authSessionActions = (self) => ({
     self.rootStore.CashierStore.clearCashierData()
     self.rootStore.UserStore.clearUserData()
     self.rootStore.FTDBonusStore.clearFtdData()
+    self.rootStore.WalletTransactionStore.clearTransactionsData()
   }),
 
   onLoginError: flow(function* () {

@@ -7,8 +7,15 @@ import { Sentry } from '../../sentry'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 
 import { APIError, getGeneralApiProblem } from './api-problem'
-import * as ApiConstants from './api-constants'
-import { API_TIMEOUT, MAX_RETRY, REFRESH_TOKEN_TIME, RETRY_APIS } from './api-constants'
+import {
+  API_CONFIG,
+  API_OK,
+  API_RESPONSE_TYPE,
+  API_TIMEOUT,
+  MAX_RETRY,
+  REFRESH_TOKEN_TIME,
+  RETRY_APIS,
+} from './api-constants'
 import { ERROR_CODES, TOKEN_ERROR_CODES } from './api-error-code'
 
 const isUnauthorizedResponse = (res) => {
@@ -83,12 +90,8 @@ class ApiService {
   /**
    *
    */
-  constructor(authToken = '') {
-    if (authToken) {
-      ApiConstants.API_CONFIG.headers.Authorization = authToken
-      this.setTokenExpirationTime().then(() => {})
-    }
-    this.axiosClient = axios.create({ ...ApiConstants.API_CONFIG, baseURL: config.ACCOUNT_API })
+  constructor() {
+    this.axiosClient = axios.create({ ...API_CONFIG, baseURL: config.ACCOUNT_API })
     this.tokenExpirationTime = new Date().getTime()
     this.unAuthApiCount = {}
     this.retryCounter = {}
@@ -107,9 +110,12 @@ class ApiService {
    * @memberof ApiService
    */
   static getInstance = (firebaseIdToken = null) => {
+    if (!ApiService.instance) {
+      ApiService.instance = new ApiService()
+    }
     if (firebaseIdToken) {
-      const authToken = `Bearer ${firebaseIdToken}`
-      ApiService.instance = new ApiService(authToken)
+      API_CONFIG.headers.Authorization = `Bearer ${firebaseIdToken}`
+      ApiService.instance.setTokenExpirationTime().then(() => {})
     }
     return ApiService.instance
   }
@@ -132,7 +138,7 @@ class ApiService {
     if (token) {
       this.setTokenExpirationTime().then(() => {})
     }
-    this.axiosClient.defaults.headers.common.Authorization = `Bearer ${token}`
+    API_CONFIG.headers.Authorization = `Bearer ${token}`
   }
 
   /**
@@ -170,16 +176,16 @@ class ApiService {
 
     if (statusText === 'OK') {
       delete this.retryCounter[response?.config?.url]
-      response.kind = ApiConstants.API_OK
+      response.kind = API_OK
       return { ...response, data }
     } else if (data && data.status === 'success') {
       delete data.status
       delete this.retryCounter[response?.config?.url]
-      response.kind = ApiConstants.API_OK
+      response.kind = API_OK
       return { ...response, data }
     } else if (response.status === 200) {
       delete this.retryCounter[response?.config?.url]
-      response.kind = ApiConstants.API_OK
+      response.kind = API_OK
       return { ...response, data }
     } else if (response.status === 401) {
       delete this.retryCounter[response?.config?.url]
@@ -329,13 +335,14 @@ class ApiService {
       .get(apiPath, {
         baseURL: options?.baseURL,
         cancelToken: source.token,
+        headers: API_CONFIG.headers,
         transformRequest: [
           (data, headers) => {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
           },
         ],
         transformResponse: (res) => responseTransformer(res, options?.transformResponse),
-        responseType: ApiConstants.API_RESPONSE_TYPE,
+        responseType: API_RESPONSE_TYPE,
         // validateStatus returns the response in case of error
         validateStatus: () => true,
         ...options?.extras
@@ -360,6 +367,7 @@ class ApiService {
       apiPath,
       {
         data: payload,
+        headers: API_CONFIG.headers,
         transformResponse: (res) => responseTransformer(res, options?.transformResponse),
         // validateStatus returns the response in case of error
         validateStatus: () => true,
@@ -381,6 +389,7 @@ class ApiService {
       .post(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
         cancelToken: source.token,
+        headers: API_CONFIG.headers,
         transformRequest: [
           (data, headers) => {
             return options?.transformRequest ? options.transformRequest(data, headers) : data
@@ -409,6 +418,7 @@ class ApiService {
       .put(apiPath, JSON.stringify(payload), {
         baseURL: options?.baseURL,
         cancelToken: source.token,
+        headers: API_CONFIG.headers,
         transformResponse: (res) => responseTransformer(res, options?.transformResponse),
 
         // validateStatus returns the response in case of error

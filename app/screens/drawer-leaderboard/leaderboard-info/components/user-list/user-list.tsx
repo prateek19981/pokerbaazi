@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
@@ -64,7 +64,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
             ) : (
               <Text style={styles.TextPrimaryLevel}>
                 {'\u20B9'}
-                {isPodium ? Number(prize) : convertNumberToCommasKLC(Number(prize?.split(' ')[0]), true, false)}
+                {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
               </Text>
             )}
           </View>
@@ -89,7 +89,7 @@ const ListItem = memo(({ username, rank, points, prize, index, gameType, showEmp
         ) : (
           <Text style={styles.TextPrimaryLevel}>
             {'\u20B9'}
-            {isPodium ? Number(prize) : convertNumberToCommasKLC(Number(prize?.split(' ')[0]), true, false)}
+            {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
           </Text>
         )}
       </View>

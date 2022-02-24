@@ -12,6 +12,7 @@ const DefaultConfig = {
   INITIATED: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Initiated',
     dropDownList: []
   },
@@ -19,6 +20,7 @@ const DefaultConfig = {
   PENDING: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Pending',
     dropDownList: []
   },
@@ -26,6 +28,7 @@ const DefaultConfig = {
   SUCCESS: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Success',
     dropDownList: []
   },
@@ -33,6 +36,7 @@ const DefaultConfig = {
   APPROVED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Approved',
     dropDownList: []
   },
@@ -40,6 +44,7 @@ const DefaultConfig = {
   CREDITED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Credited',
     dropDownList: []
   },
@@ -47,6 +52,7 @@ const DefaultConfig = {
   DEBITED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Debited',
     dropDownList: []
   },
@@ -61,6 +67,7 @@ const DefaultConfig = {
   REJECTED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Rejected',
     dropDownList: []
   },
@@ -68,6 +75,7 @@ const DefaultConfig = {
   REVERTED: {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'Reverted',
     dropDownList: []
   },
@@ -75,6 +83,7 @@ const DefaultConfig = {
   IN_PROCESS: {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
+    dropDownLabel: 'View Status',
     statusLabel: 'In-Process',
     dropDownList: []
   },
@@ -82,6 +91,7 @@ const DefaultConfig = {
   SEMI_APPROVED: {
     backgroundColor: colors.palette.green0F,
     showDropDown: true,
+    dropDownLabel: 'View Status',
     statusLabel: 'Partially Approved',
     showAmount: true,
     dropDownList: []
@@ -176,6 +186,7 @@ const TourneyWinRefundConfig = {
   SUCCESS: {
     ...DefaultConfig.SUCCESS,
     showDropDown: true,
+    dropDownLabel: 'View Details',
     dropDownList: [
       {
         label: 'Auto satty winner refund',
@@ -184,7 +195,7 @@ const TourneyWinRefundConfig = {
         transType: 'satty_refund'
       },
       {
-        label: 'Tournament Cancellation',
+        label: 'Tournament Cancelled',
         subLabel: 'The __TOURNAMENT__ has been cancelled and your BuyIn amount has been refunded to your poker wallet',
         active: true,
         transType: 'cancel_refund'

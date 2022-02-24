@@ -55,6 +55,15 @@ export const WalletTransactionModel = types
         self.transactions[transactionType] = [...self.transactions[transactionType], ...transactionItems]
       }
 
+    },
+
+    clearTransactionsData: () => {
+      self.isWalletTransactionLoading = true
+      self.isRevertWalletTransactionLoading = false
+      self.isRevertSuccessful = false
+      self.transactions = {}
+      self.offset = {}
+      self.totalPages = {}
     }
   }))
   .actions(self => ({

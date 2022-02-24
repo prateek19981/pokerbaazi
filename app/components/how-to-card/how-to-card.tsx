@@ -52,7 +52,7 @@ export const HowToCard = observer(() => {
             </View>
             <View style={styles.TileContainer}>
               <Text style={styles.TitleText}>Get bonus on every hand</Text>
-              <Text style={styles.SubTitleText}>Amount equivalent to 50% of coins generated will be unlocked after a hand is over.</Text>
+              <Text style={styles.SubTitleText}>Amount equivalent to 50% of coins generated will be released after a hand is over.</Text>
             </View>
           </View>
         </View>
