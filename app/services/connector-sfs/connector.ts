@@ -786,7 +786,9 @@ export class SfsConnector extends SfSBaseConnector {
     // Saving and connecting to user's lobby when zoom lobby is connected
     data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
-        this.joinRoomRequest(tableName)
+        if (!restored) {
+          this.joinRoomRequest(tableName)
+        }
         const room = this.sfs.getRoomByName(tableName)
         const {
           isJoinSimilarTableAllowed,
