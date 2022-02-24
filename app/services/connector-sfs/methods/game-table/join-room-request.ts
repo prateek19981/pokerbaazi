@@ -11,7 +11,12 @@ export default async function joinRoomRequest(this:SfsConnector, roomName) {
     // For more info - http://docs2x.smartfoxserver.com/api-docs/jsdoc/client/JoinRoomRequest.html
     const roomObject = this.sfs.getRoomByName(roomName)
     if (roomObject?.containsUser(this.sfs.mySelf) && roomName.includes('Lobby_ZOOM_')) {
-      this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
+      // Don't do anything user will be able to join another table for this lobby
+
+      // this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
+      // Case - user want to join again if user have exited the table using 'Exit Table' option
+      // above command is for getting user already joined table on which user is playing
+      // this functionality is not required as of now
     } else {
       this.sfs.send(new SFS2X.JoinRoomRequest(roomName, null, -1, true))
     }

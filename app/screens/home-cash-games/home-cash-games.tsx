@@ -168,7 +168,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
       if (isOpenTableIndex === -1) {
-        await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
+        // await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
         if (isOpenTableIndex > -1) {
