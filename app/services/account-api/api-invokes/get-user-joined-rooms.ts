@@ -9,8 +9,8 @@ export class GetUserJoinedRooms implements BaseApiHandler {
    * Function to invoke GET API to fetch zoom game listing
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(`${API_PATH.JOINED_ROOMS}`, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/zm',
+    const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_JOINED_ROOMS}`, {
+      baseURL: config.ZOOM_GAME_BASE_URL,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout
       }

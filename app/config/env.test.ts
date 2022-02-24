@@ -85,6 +85,8 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test',
 
+  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
+
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
   //

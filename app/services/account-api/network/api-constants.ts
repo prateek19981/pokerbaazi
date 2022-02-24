@@ -142,7 +142,7 @@ export const API_PATH = {
   POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
 
   ZOOM_GAME_LISTING: '/lobby-list',
-  JOINED_ROOMS: '/user-joined-rooms',
+  ZOOM_GAME_JOINED_ROOMS: '/user-joined-rooms',
 }
 
 // Axios config

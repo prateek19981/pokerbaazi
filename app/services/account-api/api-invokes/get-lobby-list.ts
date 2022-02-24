@@ -10,7 +10,7 @@ export class GetZoomLobbyList implements BaseApiHandler {
    */
   async invoke(): Promise<APIResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_LISTING}`, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/zm',
+      baseURL: config.ZOOM_GAME_BASE_URL,
       // transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result
