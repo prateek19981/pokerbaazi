@@ -154,6 +154,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           totalBytes: info.totalBytes,
           progress: Math.round(info.progress * 100)
         }))
+        console.log('assasa')
 
         RNBootSplash.show().then(() => {})
         await update.install()
@@ -258,7 +259,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         {
           item?.changes?.map((change, i) => (
             <View key={`change-${index}-${i}`} style={styles.ChangeLogItem}>
-              <View style={styles.Bullet}/>
+              {change?.trim() ? <View style={styles.Bullet} /> : null}
               <Text style={styles.TextChange}>{change}</Text>
             </View>
           ))

@@ -209,7 +209,10 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Invalid bank name!',
   },
   '422025': {
-    'fallbackMessage': 'Either you are in cooldown period or Your request is already pending.',
+    'fallbackMessage': 'Either you are in cooldown period or Your request is already pending',
+  },
+  '422084': {
+    'fallbackMessage': 'Your name is already verified',
   },
   '422021': {
     'fallbackMessage': 'Provided values is greater or equal than current values',

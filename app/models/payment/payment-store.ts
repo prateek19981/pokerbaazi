@@ -1,29 +1,30 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { CardStore, NetBankingStore, UPIStore, card, Wallets } from './payment-method-store'
-import { PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
+import { card, CardStore, NetBankingStore, UPIStore, Wallets } from './payment-method-store'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const PaymentStatusInfo = types.model('PaymentStatusInfo', {
-  amount: types.string,
-  createdDate: types.string,
-  depositCode: types.maybeNull(types.string),
-  paymentStatus: types.string,
-  txnid: types.string,
-  updatedDate: types.string,
-  tickets: types.array(types.string),
-  rcb: types.maybeNull(types.string),
-  totalAmount: types.maybeNull(types.number),
-  depositCodeDesc: types.maybeNull(types.string),
-  bonusStatus: types.maybeNull(types.string),
-  releaseDocument: types.maybeNull(types.string),
-  aadharDigilockerUrl: types.maybeNull(types.string),
-  releaseMessage: types.maybeNull(types.string),
-  userSelectedState: types.maybeNull(types.string),
-  digiLockerUrlError: types.maybeNull(types.string),
-})
+const defaultPaymentStatusInfo = {
+  amount: '',
+  createdDate: '',
+  depositCode: '',
+  paymentStatus: '',
+  txnid: '',
+  updatedDate: '',
+  tickets: '',
+  rcb: '',
+  totalAmount: 0,
+  depositCodeDesc: '',
+  bonusStatus: '',
+  releaseDocument: '',
+  aadharDigilockerUrl: '',
+  releaseMessage: '',
+  userSelectedState: '',
+  digiLockerUrlError: '',
+  fppBonus: 0,
+}
 
 const JuspayOrderInfo = types.model('', {
   id: types.string,
@@ -57,7 +58,6 @@ export const PaymentModel = types
       'PaymentMethods',
       Object.values(PaymentMethods),
     ),
-    paymentStatusInfo: PaymentStatusInfo,
     amount: types.number,
     minDepositForAppliedCode: types.number,
     newCard: card,
@@ -79,8 +79,13 @@ export const PaymentModel = types
     lastTransaction: {},
     appliedDepositCode: null,
     amountSuggestions: null,
+    paymentStatusInfo: defaultPaymentStatusInfo,
   }))
-  .actions((self) => {
+  .actions((self) => ({
+    clearPaymentData: () => {
+      self.paymentStatusInfo = defaultPaymentStatusInfo
+    }
+  })).actions((self) => {
 
     const setGatewayLoadingStatus = (status: boolean) => {
       self.isPaymentGatewayLoading = status
@@ -134,7 +139,7 @@ export const PaymentModel = types
       self.paymentMethods.walletStore.updateWalletsList(walletList)
     }
 
-    const updatepaymentMethods = ({ bankStore, cardList, UPIList, walletList, cardIconList }) => {
+    const updatePaymentMethods = ({ bankStore, cardList, UPIList, walletList, cardIconList }) => {
       updateCardStore(cardList)
       updateNetBankingStore(bankStore)
       updateUPIStore(UPIList)
@@ -194,9 +199,9 @@ export const PaymentModel = types
       return paymentMethodPayloads
     }
 
-    const depositCash = flow(function* (screenId: string) {
+    const depositCash = flow(function* () {
       try {
-        let payload: {}
+        let payload:any
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           payload = getAddCashPayloads()
         } else {
@@ -227,7 +232,7 @@ export const PaymentModel = types
       }
     })
 
-    const getPaymentStoreData = flow(function* (screenId: string) {
+    const getPaymentStoreData = flow(function* () {
       setGatewayLoadingStatus(true)
       try {
         const response = yield Api.getPaymentGateway()
@@ -239,7 +244,7 @@ export const PaymentModel = types
         } else if (paymentModes.includes(PaymentModes.PAYU)) {
           updateSelectedPaymentMode(PaymentModes.PAYU)
         }
-        updatepaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
+        updatePaymentMethods({ bankStore, cardList, UPIList, walletList, cardIconList })
         if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
           setGatewayLoadingStatus(false)
         }
@@ -270,8 +275,15 @@ export const PaymentModel = types
           const amount = error.message.split(':')[1]
           dynamicValues['AMOUNT'] = amount || 25
         } else if (error.code === 422104) {
-          const state = error.message
-          dynamicValues['STATE_NAME'] = state
+          dynamicValues['STATE_NAME'] = error.message
+        } else if (error.code === 422029) {
+          self.rootStore.ToasterStore.showDialog({
+            id: screenId,
+            status: DIALOG_STATE.FAILURE,
+            message: 'accountApi.sameTicket',
+            dynamicValues: { message: { 'SAME_TICKET_MESSAGE': `${error.message}` } }
+          })
+          return false
         }
         self.rootStore.showApiError({
           error,
@@ -305,7 +317,7 @@ export const PaymentModel = types
       self.lastTransaction = {}
     }
 
-    const getPaymentStatus = flow(function* (screenId: string) {
+    const getPaymentStatus = flow(function* () {
       try {
         self.paymentStatusRetryCount += 1
         self.isGettingPaymentStatus = true
@@ -354,10 +366,10 @@ export const PaymentModel = types
       }
     })
 
-    const fetchPaymentStatus = flow(function* (screenId: string) {
+    const fetchPaymentStatus = flow(function* () {
       self.paymentStatusRetryCount = 0
       self.isGettingPaymentStatus = true
-      yield getPaymentStatus(screenId)
+      yield getPaymentStatus()
     })
 
     const preFetchPaymentStatus = () => {

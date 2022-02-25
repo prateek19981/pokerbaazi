@@ -3,6 +3,7 @@ import { Text, StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -14,8 +15,6 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 
 import { Storybook } from '../../../storybook'
-
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import {
   AppDebug,
@@ -77,7 +76,6 @@ import {
   LobbyDrawer,
   LobbyRewards,
   LobbyWinners,
-  LobbyMore,
   LockedAmountDetail,
   ResponsibleGaming,
   DrawerChangePassword,
@@ -126,7 +124,6 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   HomeTourneySatelliteExplanation,
-  PokerSchoolPracticeGames,
   AppSettingsMain,
   AppSettingsTheme,
   AppSettingsGame,

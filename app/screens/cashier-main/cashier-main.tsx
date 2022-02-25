@@ -108,6 +108,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
     practiceChips,
     pendingBonuses,
     ftdBonusAmount,
+    showBonusEnquiry,
     /* rewardPoints */
   } = store.CashierStore
 
@@ -439,6 +440,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
                 isRealMoney={true}
                 onInfoIconPress={openLockedAmountModal}
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
+                titlePng={'releasable-deposit'}
               />
           }
           {
@@ -450,6 +452,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
               isRealMoney={true}
               onInfoIconPress={openLockedBonusModal}
               onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
+              titlePng={'releasable-bonus'}
             />
           }
         </CardView>
@@ -495,8 +498,12 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
       <CashierSectionHeader title={translate('cashier.others')}/>
       {
         otherSectionItems
-          .filter(item => item.navigateTo !== 'DrawerAccountSecurity' || !!passwordStatus)
-          .filter(item => item.navigateTo !== 'FTDBonusDetails' || ftdBonusAmount > 0)
+          .filter(item => {
+            return (
+              (item.navigateTo !== 'DrawerAccountSecurity' || passwordStatus) &&
+              (item.navigateTo !== 'FTDBonusDetails' || showBonusEnquiry)
+            )
+          })
           .map((item, index) => (
             <CashierOtherItem
               key={`${item.title}-${index}`}

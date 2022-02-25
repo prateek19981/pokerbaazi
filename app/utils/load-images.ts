@@ -59,6 +59,10 @@ export const images = {
   'image_leaderboard_flag': getSource(require('../screens/drawer-leaderboard/assets/leaderboard_flag/leaderboard_flag.png')),
   'image_coin_stack_icon': getSource(require('../screens/drawer-leaderboard/assets/coins/coins.png')),
   'image_rank_icon': getSource(require('../screens/drawer-leaderboard/assets/rank/rank.png')),
+  'tournament-card-icon': getSource(require('../screens/drawer-leaderboard/assets/tournament-card-icon.png')),
+  'releasable-deposit': getSource(require('../screens/cashier-main/assets/deposit.png')),
+  'releasable-bonus': getSource(require('../screens/cashier-main/assets/relasable-bonus.png')),
+  'claimed-bg-confetti': getSource(require('../screens/ftd-bonus-details/assets/Confetti.png')),
 
   'image_leaderboard_stats_background': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.png')),
   'image_leaderboard_stats_coin': getSource(require('../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),
@@ -93,6 +97,8 @@ export const images = {
   'image_bounty_ko': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-knocked-out-image.png')),
   'image_tournament_rank': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/tournament-rank-image.png')),
   'image_winner_ticket': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/winner-ticket.png')),
+  'image_refund_background': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/refund-background.png')),
+  'image_refund_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-winner/assets/refund-icon.png')),
   'image_checkbox_icon': getSource(require('../screens/poker-tables/poker-modals/poker-modal-buy-in/assets/checkbox-icon.png')),
   'image_chips': getSource(require('../screens/poker-tables/poker-modals/poker-modal-buy-in/assets/chips.png')),
   'image_stats': getSource(require('../screens/poker-tables/poker-modals/poker-modal-stats/assets/stats.png')),
@@ -459,11 +465,11 @@ export const images = {
   'emoji_image_12': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-12.png')),
   'emoji_image_13': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-13.png')),
   'emoji_image_14': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-14.png')),
-  'emoji_image_15': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-15.png')),
   'emoji_image_16': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-16.png')),
   'emoji_image_17': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-17.png')),
-  'emoji_image_18': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-18.png')),
   'emoji_image_19': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-19.png')),
+  'emoji_image_20': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-20.png')),
+  'emoji_image_21': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-21.png')),
 
   'emoji_image_100': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-100.png')),
   'emoji_image_101': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-101.png')),
@@ -473,6 +479,8 @@ export const images = {
   'emoji_image_105': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-105.png')),
   'emoji_image_106': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-106.png')),
   'emoji_image_107': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-107.png')),
+  'emoji_image_108': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-108.png')),
+  'emoji_image_109': getSource(require('../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-109.png')),
 
   'image_chip_default': getSource(require('../screens/poker-tables/poker-table-view/blocks/block-move-chips/assets/chip.png')),
   'image_chip_blue': getSource(require('../screens/poker-tables/poker-table-view/blocks/block-move-chips/assets/chip-blue.png')),
@@ -755,6 +763,7 @@ export const images = {
   'more_about_us_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-about-us-icon.webp')),
   'more_how_to_play_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-how-to-play-icon.webp')),
   'more_fairplay_icon': getSource(require('../screens/app-settings/app-settings-main/assets/more-fairplay-icon.webp')),
+  'released-bonus': getSource(require('../screens/ftd-bonus-details/assets/bonus-released.png')),
 
   'image_pokerschool_logo': getSource(require('../screens/poker-school-guest-welcome/assets/pokerbaazi-logo.png')),
   'welcome_carousel_pokerschool_banner_1': getSource(require('../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-1.png')),
@@ -777,7 +786,9 @@ export const images = {
   'casino-chip': getSource(require('../screens/ftd-bonus-details/assets/casino-chip.png')),
   'money': getSource(require('../screens/ftd-bonus-details/assets/money.png')),
   'unlocked-bonus': getSource(require('../screens/ftd-bonus-details/assets/unlocked-bonus.png')),
-  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png'))
+  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png')),
+  'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
+  'image-ftd-release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
 }
 
 export const initImages = () => {

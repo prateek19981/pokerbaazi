@@ -1,13 +1,13 @@
 import { types, flow } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
-import { withRootStore } from '@models'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const FTDBonusModel = types
   .model('FTDBonusModel', {})
   .extend(withRootStore)
   .volatile(() => ({
-    isLoading: false,
+    isLoading: true,
     bonusLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,
     ftdBonusDetails: {}
@@ -53,5 +53,12 @@ export const FTDBonusModel = types
         })
       }
       self.isLoading = false
-    })
+    }),
+
+    clearFtdData: () => {
+      self.isLoading = true
+      self.bonusLedger = { totalRecords: 0, list: [] }
+      self.ledgerItemsOffset = 0
+      self.ftdBonusDetails = {}
+    }
   }))

@@ -38,6 +38,7 @@ export class GetPaymentStatus implements BaseApiHandler {
       updatedDate: data.updated_date,
       tickets: tickets || [],
       rcb: data.deposit_code_offers?.rcb || '',
+      fppBonus: +(data.deposit_code_offers?.fpp_bonus || 0),
       bonusStatus: data.bonus_status || '',
       releaseDocument: data.release_document || '',
       aadharDigilockerUrl: data.digilocker_url || '',

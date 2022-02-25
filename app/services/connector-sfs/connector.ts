@@ -58,7 +58,7 @@ import EventEmitter from 'events'
 import { config } from '@config'
 import { v4 as uuid } from 'uuid'
 
-export const RESPONSE_TIMEOUT = 5000
+const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
 export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK

@@ -1,5 +1,5 @@
-import React, { useRef } from 'react'
-import { View, Text, ImageBackground, Image } from 'react-native'
+import React from 'react'
+import { View, Text, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -19,7 +19,8 @@ const buttonsConfig = (code) => {
         navigateTo: "BrowserView",
         navigationParams: {
           uri: config.FTD_BONUS_DETAILS,
-          showHeader: false
+          showHeader: true,
+          title: 'Welcome Bonus'
         }
       },
       rightButton: {

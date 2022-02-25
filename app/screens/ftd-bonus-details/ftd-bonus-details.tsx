@@ -1,96 +1,90 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { FlatList, RefreshControl, View, TouchableOpacity } from 'react-native'
-
-import {
-  CustomImage,
-  CustomImageBackground,
-  GenericErrorLottie,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
-import { getExpiryStatus, images } from '@utils'
-
-import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
-import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-header'
-import { LedgerItem } from './components/ledger-item/ledger-item'
+import React, { useCallback, useRef, useState } from 'react'
+import { FlatList, RefreshControl, View, TouchableOpacity, InteractionManager } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+
+import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { images } from '@utils'
+import { colors } from '@theme'
 import { useStores } from '@models'
-import { styles } from './styles'
-import { BONUS_STATUS, BonusOverviewType } from './models'
 import { OverallStats } from './overall-stats'
 import { config } from '@config'
 import { GAME_LIST_TYPE } from '@constants'
 
-type FTDBonusScreenProps = {}
+import { LedgerItem } from './components/ledger-item/ledger-item'
+import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-header'
+import { BONUS_STATUS } from './models'
+import { styles } from './styles'
 
-export const FTDBonusDetails : React.FunctionComponent<FTDBonusScreenProps> = observer(() => {
+interface FTDBonusScreenProps {
+  route:any
+}
 
+export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const stores = useStores()
-  const { isLoading, bonusLedger, ftdBonusDetails, getBonusOverview, getBonusLedger } = stores.FTDBonusStore
+
+  const { goBackRoute, goBackRouteParams } = props.route.params || {}
+
+  const { isLoading, bonusLedger, ftdBonusDetails } = stores.FTDBonusStore
   const { list = [], totalRecords } = bonusLedger
+  const { eligibleBonus, unlockedBonus, expiredBonus } = ftdBonusDetails
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [bonusStatus, setBonusStatus] = useState(BONUS_STATUS.LOCKED)
 
-  useEffect(() => {
-    getBonusOverview()
-    getBonusLedger()
-  }, [])
+  let bonusStatus = BONUS_STATUS.LOCKED
+  if (unlockedBonus === eligibleBonus && unlockedBonus > 0) {
+    bonusStatus = BONUS_STATUS.BONUS_CLAIMED
+  } else if (expiredBonus) {
+    bonusStatus = BONUS_STATUS.CODE_EXPIRED
+  }
 
   const tempData = [{ type: 'ftdOverallStats' }]
-  if (!bonusLedger?.list?.length) {
-    tempData.push({ type: 'emptyLedger' })
-  }
-  else {
+  if (!list?.length) {
+    tempData.push({ type: 'ledgerHeaderEmpty' }, { type: 'emptyLedger' })
+  } else {
     tempData.push({ type: 'ledgerHeader' }, ...list)
   }
 
-  useEffect(() => {
-    if (ftdBonusDetails) {
-      setBonusStatusData(ftdBonusDetails)
-    }
-  }, [ftdBonusDetails])
-
-  const setBonusStatusData = (overviewData: BonusOverviewType) => {
-    const { eligibleBonus, expiringOn, unlockedBonus } = overviewData
-    if (unlockedBonus === eligibleBonus) {
-      setBonusStatus(BONUS_STATUS.BONUS_CLAIMED)
-    }
-    if (getExpiryStatus(expiringOn)) {
-      setBonusStatus(BONUS_STATUS.CODE_EXPIRED)
-    }
-  }
+  useFocusEffect(
+    useCallback(() => {
+      const task = InteractionManager.runAfterInteractions(() => {
+        stores.FTDBonusStore.getBonusOverview()
+        stores.FTDBonusStore.getBonusLedger(0)
+      })
+      return () => task.cancel()
+    }, [])
+  )
 
   const statsButtonMap = {
     locked: {
-      title: 'Play Now To Unlock Bonus',
+      title: 'Play Now To Release Bonus',
       status: 'locked',
-      navigateTo: ''
+      navigateTo: '',
     },
     codeExpired: {
       title: 'Code Expired. Keep Playing',
       status: 'codeExpired',
-      navigateTo: ''
+      navigateTo: '',
     },
     bonusClaimed: {
       title: 'Full Bonus Claimed! Keep Playing',
       status: 'bonusClaimed',
-      navigateTo: ''
-    }
+      navigateTo: '',
+    },
   }
 
-  const handleEmptyLedgerButtonPress = useRef(() => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })).current
+  const handleEmptyLedgerButtonPress = useRef(() =>
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'FTDBonusDetails' }),
+  ).current
 
   const EmptyListItem = () => {
-
     return (
       <GenericErrorLottie
         containerStyle={styles.LottieContainerStyle}
         isLottie={true}
         lottieSource={require('../drawer-leaderboard/leaderboard-user-stats/assets/empty-list.json')}
-        detail={'No unlocked bonus to show. Play hands on cash tables to unlock bonus.'}
+        detail={'No released bonus! to show. Play hands on cash tables to release bonus.'}
         actionText={'Play On Cash Tables Now'}
         onPress={handleEmptyLedgerButtonPress}
       />
@@ -99,64 +93,76 @@ export const FTDBonusDetails : React.FunctionComponent<FTDBonusScreenProps> = ob
 
   const renderItem = ({ item }) => {
     switch (item.type) {
-      case "ftdOverallStats" : return <OverallStats ftdBonusDetails={ftdBonusDetails} title={statsButtonMap[bonusStatus].title} />
-      case "ledgerHeader": return <LedgerHeader />
-      case "emptyLedger": return <EmptyListItem />
-      default: return <LedgerItem data={item} />
+      case 'ftdOverallStats':
+        return <OverallStats ftdBonusDetails={ftdBonusDetails} title={statsButtonMap[bonusStatus].title} />
+      case 'ledgerHeaderEmpty':
+        return <LedgerHeader withColumnHeader={false}/>
+      case 'ledgerHeader':
+        return <LedgerHeader withColumnHeader={true}/>
+      case 'emptyLedger':
+        return <EmptyListItem />
+      default:
+        return <LedgerItem data={item} />
     }
   }
 
   const loadMoreBonusLedgerDetails = () => {
-    if (totalRecords && (list?.length < totalRecords)) {
-      getBonusLedger(1)
+    if (totalRecords && list?.length < totalRecords) {
+      stores.FTDBonusStore.getBonusLedger(1)
     }
   }
 
   const onRefresh = useRef(async () => {
-    setRefreshing(true)
-    await getBonusOverview()
-    await getBonusLedger()
+    await setRefreshing(true)
+    await stores.FTDBonusStore.getBonusOverview()
+    await stores.FTDBonusStore.getBonusLedger(0)
     setRefreshing(false)
   }).current
 
   const onPress = useRef(() => {
     navigation.navigate('BrowserView', {
       uri: config.FTD_BONUS_DETAILS,
-      showHeader: false
+      showHeader: true,
+      title: 'Welcome Bonus'
     })
   }).current
 
+  const onBackButtonPress = useRef(() => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }).current
+
   return (
-    <CustomImageBackground
-      style={styles.BgContainer}
-      source={images.image_leaderboard_stats_background}
-    >
+    <CustomImageBackground style={styles.BgContainer} source={images.image_leaderboard_stats_background}>
       <ScreenHeader
         title={'Bonus release info'}
-        rightComponent={<TouchableOpacity onPress={onPress}
-          style={styles.ScreenHeader}
-        >
-        <CustomImage
-          style={styles.HeaderRightImage}
-          source={images['image_info']}
+        onBackButtonPress={onBackButtonPress}
+        rightComponent={
+          <TouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
+            <CustomImage style={styles.HeaderRightImage} source={images['image_info']} />
+          </TouchableOpacity>
+        }
+      />
+      {isLoading && !isRefreshing ? (
+        <View style={styles.LoadingContainer}>
+          <LoadProgress />
+        </View>
+      ) : (
+        <FlatList
+          keyExtractor={(_, index) => `bonus-ledger-item-${index}`}
+          stickyHeaderIndices={[1]}
+          removeClippedSubviews={false}
+          data={tempData}
+          refreshing={isRefreshing}
+          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
+          renderItem={renderItem}
+          onEndReached={loadMoreBonusLedgerDetails}
+          ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
         />
-      </TouchableOpacity>} />
-      {
-        isLoading
-          ? <View style={styles.LoadingContainer}><LoadProgress /></View>
-          : <FlatList
-            keyExtractor={(_, index) => `ledger-item-${index}`}
-            stickyHeaderIndices={[1]}
-            removeClippedSubviews={false}
-            data={tempData}
-            refreshing={isRefreshing}
-            refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white}/>}
-            renderItem={renderItem}
-            onEndReached={loadMoreBonusLedgerDetails}
-            onRefresh={onRefresh}
-            ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
-          />
-      }
+      )}
     </CustomImageBackground>
   )
 })

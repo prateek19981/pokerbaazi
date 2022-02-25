@@ -29,7 +29,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
-      clicked_item_text: '',
+      clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode
     })
@@ -47,7 +47,9 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
       {
         clicked_item_text: 'Search for Wallet',
         selected_amount: amount,
-        payment_method: 'wallet'
+        payment_method: 'wallet',
+        deposit_code: appliedDepositCode || ""
+
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {

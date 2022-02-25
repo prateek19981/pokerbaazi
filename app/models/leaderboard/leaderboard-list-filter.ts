@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 
 const filterConfig = [
-  { key: 'gameTypeTexas', title: 'Texas Hold\'em' },
+  { key: 'gameTypeTexas', title: 'Texas' },
   { key: 'gameTypePlo', title: 'PLO' },
   { key: 'blindsMicro', title: 'Micro' },
   { key: 'blindsLow', title: 'Low' },
@@ -21,13 +21,29 @@ const STAKE_TYPE = {
   HIGH: 'high',
 }
 
+const STAKE_SORTING_VALUE = {
+  'micro': 1,
+  'low': 2,
+  'mid': 3,
+  'high': 4,
+}
+
 const sortComparator = (item1, item2) => {
   if (item1?.isActive !== item2?.isActive) {
     return item1.isActive ? -1 : 1
   } else if (item1.isActive) {
-    if (!item2.userData?.rank) return -1
-    if (!item1.userData?.rank) return 1
-    return item2.userData?.rank - item1.userData?.rank
+    let difference = 0
+
+    if ('score' in item2.userData) {
+      difference = item2.userData.score - item1.userData.score
+    } else if ('coins' in item2.userData) {
+      difference = item2.userData.coins - item1.userData.coins
+    }
+
+    if (!difference) {
+      difference = STAKE_SORTING_VALUE[item1.stakesGroup] - STAKE_SORTING_VALUE[item2.stakesGroup]
+    }
+    return difference
   }
   return 0
 }
@@ -88,7 +104,6 @@ export const LeaderboardListFilterModel = types
   .actions(self => ({
 
     applyFilter: (selectedFilter) => {
-
       const updatedFilterData:any = { ...self.filterData }
 
       if (selectedFilter.key === 'gameTypePlo') updatedFilterData.gameTypeTexas = false
@@ -96,5 +111,16 @@ export const LeaderboardListFilterModel = types
       updatedFilterData[selectedFilter.key] = !updatedFilterData[selectedFilter.key]
 
       self.filterData = updatedFilterData
+    },
+
+    clearFilters: () => {
+      self.filterData = {
+        gameTypeTexas: false,
+        gameTypePlo: false,
+        blindsMicro: false,
+        blindsLow: false,
+        blindsMid: false,
+        blindsHigh: false,
+      }
     }
   }))

@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
 export const useGameTests = (table: PokerTableView, points, blocks, modals, sharedComponents, tableIndex) => {
   const themeId = useRef(0)
 
-  const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal') => {
+  const testTourneyWinner = (type?: 'bounty'|'ticket'|'normal'|'refund') => {
     const gameTourneyWinnerDetails = {
       rank: 1,
       isBounty: false,
@@ -52,7 +52,8 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
       earnedBountyAmount: 0,
       eliminatedUsersCount: 0,
       ticketTournamentName: '',
-      ticketTournamentStartTime: ''
+      ticketTournamentStartTime: '',
+      isSattyTicketRefund: false
     }
     modals.bounty.current.setTournamentName('Child Satty to Parent Satty August Tournament')
     if (type === 'normal') {
@@ -65,6 +66,13 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
 
     } else if (type === 'ticket') {
       gameTourneyWinnerDetails.isChildTournament = true
+      gameTourneyWinnerDetails.ticketTournamentName = 'React Native Test Ticket - Parent'
+      gameTourneyWinnerDetails.ticketTournamentStartTime = '2021-07-17 19:00:00'
+
+    } else if (type === 'refund') {
+      gameTourneyWinnerDetails.isSattyTicketRefund = true
+      gameTourneyWinnerDetails.isChildTournament = true
+      gameTourneyWinnerDetails.prize = '10000'
       gameTourneyWinnerDetails.ticketTournamentName = 'React Native Test Ticket - Parent'
       gameTourneyWinnerDetails.ticketTournamentStartTime = '2021-07-17 19:00:00'
     }
@@ -86,18 +94,13 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-throw-objects-show', params)
   }
 
-  const joinSimilar = () => {
-    table.c.joinSimilar(50)
-  }
-
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
-    // testTourneyWinner('normal')
+    testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
-    // joinSimilar()
   }, [])
 
   const renderButtons = useCallback(() => {

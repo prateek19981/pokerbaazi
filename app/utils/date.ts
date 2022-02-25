@@ -58,7 +58,11 @@ export const DATE_FORMAT = {
 
   'lll': 'lll',
 
-  'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A'
+  'Do_MMM_YYYY_HH_mm_A': 'Do MMM YYYY, HH:mm A',
+
+  'E_LLL_dd_yyyy_HH_mm_ss_z': 'E LLL dd yyyy HH:mm:ss z',
+
+  'L_L': 'll'
 }
 
 const getInFormat = (value, format) => {
@@ -191,10 +195,7 @@ export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
 }
 
 export const getExpiryStatus = (expiry: string) => {
-  if (moment() > moment(expiry)) {
-    return true
-  }
-  return false
+  return moment() > moment(expiry)
 }
 
 export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.Do_MMM_YYYY_HH_mm_A) => {
@@ -203,3 +204,5 @@ export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.D
   }
   return moment().format(format)
 }
+
+console.log(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))

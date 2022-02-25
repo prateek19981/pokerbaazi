@@ -40,7 +40,6 @@ interface AppProps {
 }
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
-
   // After suspense mode stable release, we should update to it.
   // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).

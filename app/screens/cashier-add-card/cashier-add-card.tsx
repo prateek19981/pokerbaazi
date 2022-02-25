@@ -51,7 +51,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: '',
+      clicked_item_text: 'Card',
       selected_amount: amount,
       deposit_code: appliedDepositCode
     })

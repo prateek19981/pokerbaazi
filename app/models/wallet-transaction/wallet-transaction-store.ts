@@ -17,7 +17,9 @@ const getTransformedData = (list = []) => {
       subType: item.sub_type,
       transId: item.txn_id,
       depositCode: item.deposit_code,
-      isFraud: item.is_fraud === "true"
+      isFraud: item.is_fraud === 'true',
+      transType: item.txn_type || '',
+      tournament: item.tournament || ''
     })
   })
   return dataList
@@ -53,6 +55,15 @@ export const WalletTransactionModel = types
         self.transactions[transactionType] = [...self.transactions[transactionType], ...transactionItems]
       }
 
+    },
+
+    clearTransactionsData: () => {
+      self.isWalletTransactionLoading = true
+      self.isRevertWalletTransactionLoading = false
+      self.isRevertSuccessful = false
+      self.transactions = {}
+      self.offset = {}
+      self.totalPages = {}
     }
   }))
   .actions(self => ({

@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
+import { LeaderboardGameType } from '@constants'
 
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
-import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { makeStyles } from './tournament-leaderboard-tab.styles'
 import { useTheme } from '@theme'
+import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list/leaderboard-tournament-list'
 
 enum screenId {
   Cash = 'cashLeaderboard',
@@ -57,7 +57,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <LeaderboardList listData={tournamentData}
+          <LeaderboardTournamentList listData={tournamentData}
             listType={LeaderboardGameType[screenName]}
             promotionType={undefined} />
         )}

@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   WinningDetailsContainer: {
     marginBottom: 35
   },
@@ -134,7 +134,7 @@ export const styles = StyleSheet.create({
   LeaderboardGroupItemTitle: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
   } as TextStyle,
 
   LeaderboardGroupItemAmountContainer: {
@@ -155,7 +155,7 @@ export const styles = StyleSheet.create({
   LeaderboardGroupItemAmount: {
     fontSize: 18,
     fontFamily: fonts.medium,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
   } as TextStyle,
 
   LeaderboardGroupItemAmountLabel: {

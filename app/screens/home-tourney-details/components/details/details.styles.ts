@@ -116,6 +116,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     padding: 20,
+    paddingBottom: 80,
   } as ViewStyle,
 
   IconStyle: {
@@ -200,6 +201,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey50,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  LinkTextSmall: {
+    fontSize: 11
   } as TextStyle,
 
   FirstBottomButton: {

@@ -1,17 +1,17 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
 import { CardView, CustomGradient, CustomImage, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, getCountDownTime, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
+import { LeaderboardGameType } from '@constants'
 
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
-import { LeaderboardGameType } from '../../../../models/leaderboard/constant'
 import { makeStyles } from './leaderboard-list.styles'
 
 const gameTypeBadge = {
@@ -36,7 +36,7 @@ enum BUTTON_TEXT {
 
 const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
-const renderButtonText = (item, isDark) => {
+const getLeaderboardDetails = (item, isDark) => {
   const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
   const currentDate = moment(new Date()).utc(true)
   const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
@@ -63,9 +63,24 @@ const renderButtonText = (item, isDark) => {
     .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
 
   if (item.isActive || isIntervalActive) {
-    return { text: BUTTON_TEXT.ACTIVE, isIntervalActive, isAfterStartTime }
+
+    const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
+    const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
+
+    return {
+      text: BUTTON_TEXT.ACTIVE,
+      isIntervalActive,
+      isAfterStartTime,
+      countDownTime,
+    }
+
   } else if (isAfterEndTime) {
-    return { buttonStyle: { backgroundColor: colors.palette.redC5 }, text: BUTTON_TEXT.FINISHED, finished: true, isAfterStartTime }
+    return {
+      buttonStyle: { backgroundColor: colors.palette.redC5 },
+      text: BUTTON_TEXT.FINISHED,
+      finished: true,
+      isAfterStartTime
+    }
   } else {
     let time
     let alreadyStarted = false
@@ -103,12 +118,12 @@ const renderButtonText = (item, isDark) => {
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
       text: alreadyStarted ? time : `Starts in ${time}`,
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
-      isAfterStartTime
+      isAfterStartTime,
     }
   }
 }
 
-export const LeaderboardListItem = ({ item, listType, promotionType }) => {
+export const LeaderboardListItem = React.memo(({ item, listType, promotionType }:any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -122,8 +137,9 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
     arrowStyle = {},
     isIntervalActive = false,
     finished = false,
-    isAfterStartTime
-  } = renderButtonText(item, isDark)
+    isAfterStartTime,
+    countDownTime
+  } = getLeaderboardDetails(item, isDark)
 
   const gameTypeStrip = {
     texas: {
@@ -191,7 +207,7 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
         text === BUTTON_TEXT.ACTIVE && (
         <View style={styles.StopWatchContainer}>
           <Icon name={'stopwatch'} color={colors.palette.redA80} size={15}/>
-          <Text style={styles.CountDown}>Ends in {getCountDownTime(`${item.endDate} ${item.endTime}`)}</Text>
+          <Text style={styles.CountDown}>Ends in {countDownTime}</Text>
         </View>
         )
       }
@@ -247,7 +263,8 @@ export const LeaderboardListItem = ({ item, listType, promotionType }) => {
       )}
     </CardView>
   )
-}
+}, (prevProps, nextProps) => prevProps.item !== nextProps.item)
+
 export const LeaderboardList = ({ listData, listType, promotionType }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -273,9 +290,9 @@ export const LeaderboardList = ({ listData, listType, promotionType }) => {
     [],
   )
 
-  const renderItem = useCallback(({ item }) => {
+  const renderItem = useRef(({ item }) => {
     return <LeaderboardListItem item={item} listType={listType} promotionType={promotionType} />
-  }, [])
+  }).current
 
   return (
     <FlatList

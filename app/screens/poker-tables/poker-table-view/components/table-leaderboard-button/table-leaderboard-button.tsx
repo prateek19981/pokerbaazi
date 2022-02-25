@@ -5,12 +5,12 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button.styles'
-import { LeaderboardGameType } from '../../../../../models/leaderboard/constant'
 
 interface TableTopUpProps {
   table: PokerTableView

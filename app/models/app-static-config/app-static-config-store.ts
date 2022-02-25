@@ -17,7 +17,7 @@ import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
-import { ftdHomeTileView } from './ftd-home-tile'
+import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomDisabled } from './static-disable-zoom'
 
 export const AppStaticConfigData = {
@@ -36,7 +36,6 @@ export const AppStaticConfigData = {
   loaderConfig,
   moreConfig,
   leaderboardConfig,
-  ftdHomeTileView,
   zoomDisabled
 }
 
@@ -73,7 +72,7 @@ export const AppStaticConfigModel = types
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileView),
+    ftdHomeTileConfig: types.frozen<any>(ftdHomeTileConfig),
     zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
   })
   .actions((self) => ({
@@ -105,9 +104,11 @@ export const AppStaticConfigModel = types
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
           self.kycConfig = kycConfig
+
           if (satelliteDescriptionConfig) {
             self.satelliteDescriptionDialog = satelliteDescriptionConfig
           }
+
           if (leaderboardConfig) {
             self.leaderboardConfig = leaderboardConfig
           }
@@ -115,6 +116,7 @@ export const AppStaticConfigModel = types
           if (ftdHomeTileConfig) {
             self.ftdHomeTileConfig = ftdHomeTileConfig
           }
+
           self.specialThemeAnthemConfig = specialThemeAnthemConfig
           self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
@@ -122,8 +124,8 @@ export const AppStaticConfigModel = types
             if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
               sections.push({ order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key })
             }
-            if (AppStaticConfigData.ftdHomeTileView.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.ftdHomeTileView.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileView.key })
+            if (ftdHomeTileConfig.showBannerOnHome) {
+              sections.push({ order: ftdHomeTileConfig.homeBannerOrder, key: ftdHomeTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

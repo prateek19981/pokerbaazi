@@ -36,21 +36,38 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoaded, setLoaded] = useState(false)
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
-  const recentlyPlayedCashGames = store.PokerTables.recentlyPlayedCashGames
+  const { recentlyPlayedCashGames } = store.PokerTables
 
   const { avatarImage } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
-
+  const { ftdBonus } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const branchUnsubscribe = useRef(null)
+  const animatedHeight = useRef(new Animated.Value(0)).current
+
+  const height = 104
+
+  const ftdAnimatedStyle = useRef({
+    height: Animated.multiply(animatedHeight, height),
+    marginBottom: Animated.multiply(animatedHeight, 24),
+    marginTop: Animated.multiply(animatedHeight, 6),
+    opacity: animatedHeight,
+  }).current
+
+  const getRequiredDetails = async () => {
+    store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+    store.CashierStore.getCashierData('balance-home', false, false)
+    await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings', 'ftd_details'])
+  }
 
   useEffect(() => {
     (async () => {
@@ -96,7 +113,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       store.CashierStore.getPendingBonus(true)
 
       trackScreenView("Home")
-      await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings', 'ftd_details'])
+      await getRequiredDetails()
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
@@ -118,6 +135,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
         Storage.remove('IOS_NOTIFICATION', false)
       }
+      setLoaded(true)
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
@@ -130,20 +148,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }, [store.isAppMinimized])
 
-  useEffect(() => {
-    if (isFocused) {
-      store.CashierStore.getCashierData('balance-home', false, false)
-      store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
-    }
-  }, [isFocused])
-
   const getAppConfig = async() => {
     setRefreshing(true)
     await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
-    await store.CashierStore.getCashierData('balance-home', false, false)
-    await store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+    getRequiredDetails()
   }
 
   const navigateTo = (data, sectionName = "") => {
@@ -161,6 +171,23 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const navigateToNotifications = () => { navigation.navigate('UserNotifications') }
 
   const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
+
+  useEffect(() => {
+    if (isFocused) {
+      getRequiredDetails()
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    if (isLoaded) {
+      Animated.timing(animatedHeight, {
+        delay: 1000,
+        duration: 500,
+        toValue: ftdBonus.ftdStatus ? 0 : 1,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [ftdBonus.ftdStatus, isLoaded])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
@@ -211,6 +238,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginBottomFinal = section.marginBottom
       marginRightFinal = screenMargin
     }
+
     return (
       <CustomTouchableOpacity
         activeOpacity={1}
@@ -477,19 +505,21 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             )
           }
           break
+
         case "DAILY_WINNING":
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
-        case "FTD_HOME_TILE": return !store.UserStore.ftdBonus.ftdStatus
-          ? (
-            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+
+        case "FTD_HOME_TILE":
+          return (
+            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
               <FTDHomeTileView />
-            </View>
-            )
-          : null
+            </Animated.View>
+          )
+
         default:
           if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
@@ -525,12 +555,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   return (
-    <View
-      style={[
-        styles.Container,
-        homeConfigTheme.homeContainerStyle
-      ]}
-    >
+    <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         <ScreenHeader
           rightComponent={getRightComponent()}

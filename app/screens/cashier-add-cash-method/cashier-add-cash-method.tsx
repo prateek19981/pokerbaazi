@@ -38,7 +38,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
-  const [isLoading, setLoader] = useState(false)
+  const [isLoading, setLoading] = useState(false)
   const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
@@ -71,10 +71,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
   const initiateHyperSdk = async (withLoader = false) => {
-    if (withLoader) setLoader(true)
+    if (withLoader) setLoading(true)
     const { status = '' } = await juspay.initiateHyperSdk(juspayCustomerId)
     setJuspayInitiateFailedStatus(status !== 'success')
-    if (withLoader) setLoader(false)
+    if (withLoader) setLoading(false)
     return true
   }
 
@@ -96,7 +96,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => {
     (async () => {
-      setLoader(true)
+      setLoading(true)
       juspay.init(juspayErrorListener, juspaySuccessListener)
       const paymentMode = await getPaymentStoreData(ScreenId)
       if (PaymentModes.JUSPAY === paymentMode) {
@@ -104,7 +104,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         const { availableApps = [] } = await juspay.getAvailableApps()
         updateAvailableApps(availableApps)
       }
-      setLoader(false)
+      setLoading(false)
     })()
     return juspay.terminate
   }, [])
@@ -128,7 +128,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     Keyboard.dismiss()
     setDepositProcessStatus(true)
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
-      clicked_item_text: '',
+      clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode
     })
@@ -144,9 +144,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
-        payment_method: PaymentMethods.NETBANKING
+        payment_method: PaymentMethods.NETBANKING,
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -159,9 +160,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
-        payment_method: PaymentMethods.WALLET
+        payment_method: PaymentMethods.WALLET,
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -173,9 +175,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.CARD)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
-        payment_method: PaymentMethods.CARD
+        payment_method: PaymentMethods.CARD,
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -219,9 +222,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateSelectedPaymentMethod(PaymentMethods.UPI)
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
-        payment_method: PaymentMethods.UPI
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
@@ -232,9 +236,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onPaytmAllInOne = async () => {
     trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: '',
+        clicked_item_text: 'Pay',
         selected_amount: amount,
-        payment_method: 'PayTM'
+        payment_method: 'PayTM',
+        deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {

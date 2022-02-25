@@ -12,12 +12,12 @@ export const addRegisterEvent = async (method, signUpCode = '', screenId?) => {
     {
       username: gameUsername,
       userId: gameUserId,
-      isLoggedIn: false
+      isLoggedIn: true
     },
     {
-      clicked_item_text: 'Register',
+      clicked_item_text: '',
       clicked_item_section: screenId,
-      invite_code_used: !!signUpCode,
+      invite_code_used: !!signUpCode || "",
       invite_code: signUpCode
     }
   )
@@ -28,17 +28,28 @@ export const addLoginEvent = async (method) => {
   const gameUserId = await getFirebaseCustomClaimsUserId(user)
   const gameUsername = await getFirebaseCustomClaimsUsername(user)
   trackEventLogin(gameUserId, gameUsername, user, translate(method))
+  let eventMethod = ""
+  switch (method) {
+    case 'signUpInMethods.signInPhoneNumber':
+      eventMethod = "signInPhoneNumber"
+      break
+    case 'signUpInMethods.signInCredentials':
+      eventMethod = "signInEmail"
+      break
+    case 'signUpInMethods.signUpNormal':
+      eventMethod = "signUpPhoneNumber"
+      break
+  }
   trackCustomEvent(
     TRACK_EVENTS.LOGIN,
     {
-      username: gameUsername,
       userId: gameUserId,
       isLoggedIn: true
     },
     {
       clicked_item_text: 'Login',
       clicked_item_section: 'LoginScreen',
-      method: method,
+      method: eventMethod,
     }
   )
 }
