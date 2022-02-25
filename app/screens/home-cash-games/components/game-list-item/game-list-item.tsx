@@ -82,17 +82,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                 </Text>
                 <Text style={styles.ContentText}>Playing</Text>
               </View>
-              <View style={styles.BottomContent}>
-                <View style={styles.ContentIconContainer}>
-                  <CustomImage
-                    style={styles.ContentIcon}
-                    source={images['image_cash_games_buy_in_icon']}
-                  />
-                </View>
-                <Text
-                  style={styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
-                <Text style={styles.ContentText}>Min Buy-in</Text>
-              </View>
               {
                 coinType === COIN_TYPE.PRACTICE
                   ? (

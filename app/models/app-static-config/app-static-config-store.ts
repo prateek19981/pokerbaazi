@@ -36,6 +36,7 @@ export const AppStaticConfigData = {
   loaderConfig,
   moreConfig,
   leaderboardConfig,
+  ftdHomeTileConfig,
   zoomDisabled
 }
 
@@ -72,7 +73,7 @@ export const AppStaticConfigModel = types
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(ftdHomeTileConfig),
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
   })
   .actions((self) => ({
@@ -124,8 +125,8 @@ export const AppStaticConfigModel = types
             if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
               sections.push({ order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key })
             }
-            if (ftdHomeTileConfig.showBannerOnHome) {
-              sections.push({ order: ftdHomeTileConfig.homeBannerOrder, key: ftdHomeTileConfig.key })
+            if (AppStaticConfigData.ftdHomeTileConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.ftdHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
