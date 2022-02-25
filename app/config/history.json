@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-02-25T02:14:15.961Z",
+    "version": "2.1.116+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ]
+  },
+  {
     "time": "2022-02-24T12:26:08.548Z",
     "version": "2.1.115+staging-test.soft",
     "changes": [
