@@ -273,7 +273,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }, 500)
 
   const onGoBackToLobby = () => {
-    if (typeof store.PokerTables.activeTable?.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
+    if (store.PokerTables.activeTable && typeof store.PokerTables.activeTable?.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
       exitTableHandler()
     } else {
       hide()

@@ -226,7 +226,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
-    const foldedUser = table.c.foldedUsers.findIndex((user) => user.userId === userId)
+    const foldedUser = table.c.userList.findIndex((user) => user.userId === userId && user.state === 'fold')
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)

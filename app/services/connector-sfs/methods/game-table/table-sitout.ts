@@ -1,6 +1,6 @@
 import * as SFS2X from 'sfs2x-api'
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 
 function getUserStatusInfo(this: RoomHandler, params: any) {
   const result = {
@@ -9,7 +9,7 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
     gameHandId: null,
     timestamp: 0,
   }
-  const currentUserSeatId = this.userList.find(user => user.username === this.sfs.mySelf._name)
+  const currentUserSeatId = this.userList.find(user => user.username === SfsConnector.username)
 
   result.seatId = currentUserSeatId.seatId
   result.status = 'none'

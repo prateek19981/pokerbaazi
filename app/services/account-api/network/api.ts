@@ -130,6 +130,8 @@ import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leade
 import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
 import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
+import { GetZoomLobbyList } from '../api-invokes/get-lobby-list'
+import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 
 /**
  * Manages all requests to the API.
@@ -1062,5 +1064,19 @@ export class Api {
    */
   static async getFTDBonusOverview(): Promise<Types.DefaultResult> {
     return new GetFtdBonusOverview().invoke()
+  }
+
+  /**
+   * get lobby listing
+   */
+  static async getZoomLobbyList(): Promise<Types.APIResult> {
+    return new GetZoomLobbyList().invoke()
+  }
+
+  /**
+   * get user joined rooms
+  */
+  static async getUserJoinedRooms(): Promise<Types.APIResult> {
+    return new GetUserJoinedRooms().invoke()
   }
 }

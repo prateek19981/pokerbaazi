@@ -62,7 +62,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     cashGameList,
     zoomGameList,
     fetchZoomList,
-    joinZoomLobby,
     setBuyInModal,
     leaveZoomLobby,
     joinZoomGameRequest,
@@ -166,16 +165,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
       if (isOpenTableIndex === -1) {
-        await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
+        // await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
         if (isOpenTableIndex > -1) {
           return
         }
       }
-
-    } else {
-      await joinZoomLobby(item.roomName, item.serverAddress)
     }
     zoomGameBuyIn.current.show(item)
   }
@@ -202,8 +198,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
-    await fetchData()
+    await Promise.all([await fetchZoomList(), await fetchData()])
     setRefreshing(false)
   }).current
 
@@ -233,8 +228,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        fetchZoomList(GAME_LIST_TYPE.ZOOM_GAME)
-        await fetchData()
+        await Promise.all([await fetchZoomList(), await fetchData()])
         setFetchingData(false)
       }
     })

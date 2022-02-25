@@ -1,6 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
 
-import makeConnectionRequest from './methods/make-connection/make-connection-request'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
 import reserveSeat from './methods/game-table/table-reserve-seat'
@@ -24,7 +23,6 @@ import joinGameAfterSitOut from './methods/game-table/join-game-request-after-si
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/table-show-hole-cards'
 import * as CONSTANTS from './methods/sfs-connector-methods'
-import lobbyDetails from './methods/game-table/get-lobby-details'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
 import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
 import roomDetails from './methods/game-table/lobby-get-room-details'
@@ -52,6 +50,9 @@ import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-hi
 import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
 import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
+import userBalanceInfo from './methods/game-table/user-balance-info'
+import tableGameBalance from './methods/game-table/table-game-balance'
+import lobbyDetails from './methods/game-table/get-lobby-details'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -161,13 +162,10 @@ export class RoomHandler extends SfSBaseConnector {
   protected playersChanged = false
   protected isTableShifted = false
   protected bustOutShown = false
-  protected foldedUsers: Array<UserList> = []
-  protected tableResetEvent = false
   protected findingOpponentTimeout = null
   protected gameStarted = false
   protected previousUserSeatId = null
 
-  makeConnectionRequest = makeConnectionRequest
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
   leaveSeatRequest = leaveSeat.requestMethod
@@ -188,7 +186,6 @@ export class RoomHandler extends SfSBaseConnector {
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
-  getLobbyDetails = lobbyDetails.requestMethod
   leaveZoomGameRequest = leaveZoomGame.requestMethod
   getRoomDetails = roomDetails.requestMethod
   gameFastFoldAction = zoomUserAction.requestMethod
@@ -197,10 +194,10 @@ export class RoomHandler extends SfSBaseConnector {
   throwObject = throwObject.requestMethod
   setStraddle = straddle.requestMethod
   joinSimilar = joinSimilar.requestMethod
+  getUserBalanceInfo = tableGameBalance.requestMethod
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
       [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
       [CONSTANTS.SEAT_REQUEST]: seatAction,
@@ -237,7 +234,8 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
       [CONSTANTS.THROW_OBJECT]: throwObject,
       [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
-      [CONSTANTS.DEALER_CHAT]: tableDealerChat
+      [CONSTANTS.DEALER_CHAT]: tableDealerChat,
+      [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance
     }
   }
 
@@ -255,10 +253,6 @@ export class RoomHandler extends SfSBaseConnector {
 
   setUserList(userList) {
     this.userList = userList
-  }
-
-  setFoldedUsers(userList) {
-    this.foldedUsers = userList
   }
 
   setRoomData(sfs, roomData) {
@@ -290,12 +284,6 @@ export class RoomHandler extends SfSBaseConnector {
   setBustOutShown(shown: boolean) {
     if (this.bustOutShown !== shown) {
       this.bustOutShown = shown
-    }
-  }
-
-  setTableResetEvent(reset: boolean) {
-    if (this.tableResetEvent !== reset) {
-      this.tableResetEvent = reset
     }
   }
 
@@ -508,6 +496,7 @@ export class SfsConnector extends SfSBaseConnector {
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
+  getUserBalanceInfo = userBalanceInfo.requestMethod
 
   userTablesWithAddress : UserTablesData = {}
   userJoinedTables:Array<string> = []
@@ -515,6 +504,9 @@ export class SfsConnector extends SfSBaseConnector {
   autoOpenTableData : UserTablesData = {}
   zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
+
+  protected _pendingResponses = {}
+  protected _responseTimers: any = {}
 
   static sessionId = null
   static username = null
@@ -626,10 +618,15 @@ export class SfsConnector extends SfSBaseConnector {
         const eventName = evtParams.cmd
         const autoResponseModules = this.processExtensionResponse()
         const handlerMethod = autoResponseModules[eventName]
-        if (handlerMethod && handlerMethod.responseHandlers) {
-          for (const handler of handlerMethod.responseHandlers) {
-            if (eventName === handler.triggerAction) {
-              handler.processMethod && handler.processMethod.call(this, parsedResult)
+        if (this._pendingResponses[eventName]) {
+          this.emit(eventName, parsedResult)
+        }
+        else {
+          if (handlerMethod && handlerMethod.responseHandlers) {
+            for (const handler of handlerMethod.responseHandlers) {
+              if (eventName === handler.triggerAction) {
+                handler.processMethod && handler.processMethod.call(this, parsedResult)
+              }
             }
           }
         }
@@ -787,7 +784,9 @@ export class SfsConnector extends SfSBaseConnector {
     // Saving and connecting to user's lobby when zoom lobby is connected
     data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
-        this.joinRoomRequest(tableName)
+        if (!restored) {
+          this.joinRoomRequest(tableName)
+        }
         const room = this.sfs.getRoomByName(tableName)
         const {
           isJoinSimilarTableAllowed,
@@ -801,6 +800,95 @@ export class SfsConnector extends SfSBaseConnector {
     if (restored) {
       this.emit('zoom-lobby-restored')
     }
+  }
+
+  // TODO: Need to refactor emitAsync
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
+    return new Promise((resolve, reject) => {
+      // maintain an internal table of event arrival statuses
+      // subscribe to all events
+      // start timer
+      // if timer expires - reject + detach handlers
+      // if all events arrive - resolve + detach handlers
+      if (this.sfs) {
+        const cumulativeResponse = {}
+
+        const waitForResponses = waitEvents && waitEvents.length
+
+        if (waitForResponses) {
+          let responsesRemaining = waitEvents.reduce((count, event) => {
+            return count + (event.count || 1)
+          }, 0)
+
+          const responseHandler = (event, data) => {
+            this._pendingResponses[event.triggerAction]--
+
+            const eventResponse = event.processMethod && event.processMethod.call(this, data)
+
+            if (eventResponse) {
+              if (event.count) {
+                if (cumulativeResponse[event.triggerAction]) {
+                  cumulativeResponse[event.triggerAction].push(eventResponse)
+                } else {
+                  cumulativeResponse[event.triggerAction] = [eventResponse]
+                }
+
+                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
+              } else {
+                cumulativeResponse[event.triggerAction] = eventResponse
+              }
+            }
+
+            if (!--responsesRemaining) {
+              clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
+            }
+          }
+
+          waitEvents.forEach((event) => {
+            this._pendingResponses[event.triggerAction] = event.count || 1
+            if (event.count) {
+              this.on(event.triggerAction, (data) => responseHandler(event, data))
+            } else {
+              this.once(event.triggerAction, (data) => responseHandler(event, data))
+            }
+          })
+
+          this._responseTimers[type] = setTimeout(() => {
+            // Taking out all events which were not supposed to fail and their response is not received.
+            const failedEvents = waitEvents.filter(
+              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
+            )
+
+            waitEvents.forEach((event) => {
+              this._pendingResponses[event.triggerAction] = false
+              this.removeAllListeners(event.triggerAction)
+            })
+
+            if (failedEvents.length) {
+              delete this._responseTimers[type]
+              reject(new Error(`Request ${type} timed out: ${timeout}`))
+            } else {
+              resolve(cumulativeResponse)
+            }
+          }, timeout)
+        } else {
+          this._responseTimers[type] = setTimeout(() => {
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+        }
+
+        try {
+          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.sfs.getRoomByName(roomName)))
+        } catch (err) {
+          console.error(err)
+          reject(err)
+        }
+      } else {
+        reject(new Error(`SFS is not connected at ${type}`))
+      }
+    })
   }
 
   onPingPong() {

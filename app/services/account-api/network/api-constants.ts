@@ -144,6 +144,9 @@ export const API_PATH = {
   POST_VIDEO_RATING: '/postuserfeedback',
   RETRIEVE_LAST_SEEN_COURSE_COMPONENT: '/getlastseen',
   POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
+
+  ZOOM_GAME_LISTING: '/lobby-list',
+  ZOOM_GAME_JOINED_ROOMS: '/user-joined-rooms',
 }
 
 // Axios config

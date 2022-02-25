@@ -201,12 +201,13 @@ const pokerTableModelHooks = (self) => ({
             smallBlind: self.room.roomProperties.smallBlind,
             bigBlind: self.room.roomProperties.bigBlind,
             tableId: self.id,
-            minBuyIn: self.room.roomProperties.minBuyIn,
             maxBuyIn: self.room.roomProperties.maxBuyIn,
-            zoomLobbyName: zoomLobbyProperties.lobbyName,
-            zoomLobbyAddress: self.zoomLobbyAddress
+            minBuyIn: self.room.roomProperties.minBuyIn,
+            roomName: zoomLobbyProperties.lobbyName,
+            serverAddress: self.zoomLobbyAddress,
+            burstedOut: true
           }
-          const gameState: any = { }
+          const gameState: any = {}
 
           gameState.gameTableMessagesDetails = {
             id: 299,
@@ -230,6 +231,16 @@ const pokerTableModelHooks = (self) => ({
           self.roomId = `Zoom-buy-in-${tableIndex}`
 
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
+          const currentUserName = self.room.sfs.mySelf._name
+          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            seatIds: self.room.userList
+              .filter((users) => users.username !== currentUserName)
+              .map((users) => users.seatId),
+            userWasSeated: false,
+            timestamp: Date.now(),
+          })
+          self.room.setUserList(self.room.userList
+            .filter((users) => users.username === currentUserName))
           self.eventQueueManager.emit('model', 'table-reset', {
             timestamp: null,
           })
@@ -253,7 +264,6 @@ const pokerTableModelHooks = (self) => ({
         }
         self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         // self.room.setUserList([])
-        self.room.setFoldedUsers([])
         self.room.setPlayersChanged(false)
       }
     }
@@ -372,6 +382,10 @@ const pokerTableModelHooks = (self) => ({
       }
       yield Api.getMyCareerStats(payload)
     }
+  }),
+
+  getUserBalanceInfo: flow(function* () {
+    return yield self.room.getUserBalanceInfo()
   }),
 
   replaceTable: flow(function* (roomId: number) {

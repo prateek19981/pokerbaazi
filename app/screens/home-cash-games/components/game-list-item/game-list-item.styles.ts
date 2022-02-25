@@ -145,7 +145,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 17,
     right: -3,
     width: 34,
-    height: "60%",
+    height: 50,
   } as ImageStyle,
 
   RITBlock: {

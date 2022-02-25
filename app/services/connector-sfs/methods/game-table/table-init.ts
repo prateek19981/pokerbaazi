@@ -165,7 +165,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     console.log(`GameInitResponse data`, params.gameInitResponseData)
     console.log(`Init user list`, params.seatInfoRsponseData.seatResponseDataList)
     if (!params.gameInitResponseData) {
-      userList = userList.filter(user => user.userName === this.sfs.mySelf?._name)
+      userList = userList.filter(user => user.userName === SfsConnector.username)
     }
     userList.forEach((user) => {
       const state =
@@ -173,7 +173,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
           ? 'none'
           : user.caption.toLowerCase()
       let cards = []
-      if (user.userName === this.sfs.mySelf?._name) {
+      if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
           console.log('Previous user seat id set')
@@ -420,7 +420,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
   const isTableShifted = this.isTableShifted
 
-  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === this.sfs.mySelf._name) ?? []
+  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === SfsConnector.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
@@ -473,7 +473,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = params.seatInfoRsponseData.seatResponseDataList
-    const user = userList.find(_user => _user.username === this.sfs.mySelf._name)
+    const user = userList.find(_user => _user.username === SfsConnector.username)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -696,7 +696,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
-    // gameState.tableThemeId = tableThemeInfo.tableThemeId
+    gameState.tableThemeId = isZoomGame && 'Zoom'
     // gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
     // gameState.isDealMaking = dealMakingInfo.isDealMaking
     // gameState.isSng = sngDetail.isSng
@@ -878,11 +878,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
-    }
-
-    if (gameState?.isZoomGame) {
-      this.fireAnimationEvent('table-update-theme', { tableThemeId: 'Zoom' })
-      this.fireDataEvent('table-update-theme', { tableThemeId: 'Zoom' })
     }
 
     if (currentUser && userSeats.seats.length === 1) {

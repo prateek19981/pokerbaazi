@@ -147,6 +147,9 @@ const rootAppStateActions = (self) => {
     setLobbyConnected: (value) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
     },
+    reInitializeZoomLobby: () => {
+      self.zoomLobbyConnector = {}
+    },
     setSfsLobbyConnector: (value) => {
       if (self.sfsLobbyConnector !== value) {
         self.sfsLobbyConnector = value
@@ -174,20 +177,22 @@ const rootAppStateActions = (self) => {
           })
           self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
             // Delete previous zoom lobby connectors
-            Object.keys(self.zoomLobbyConnector).forEach(address => {
-              delete self.zoomLobbyConnector[address]
-            })
-            self.zoomLobbyConnector = {}
-
-            const addressArr = data.map(restoreData => restoreData.serverAddress)
+            // Object.keys(self.zoomLobbyConnector).forEach(address => {
+            //   delete self.zoomLobbyConnector[address]
+            // })
+            // self.reInitializeZoomLobby()
+            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
             const newZoomLobbyAddress = [...new Set(addressArr)]
 
             newZoomLobbyAddress.forEach((address:string) => {
-              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress === address).map(d => d.tableName)
+              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
               const connector = self.env.getSfsConnector(address)
               self.setZoomLobbyConnector(connector, address)
               if (!connector.sfs?.isConnected || !connector.isConnected) {
                 connector.initSFS()
+              } else {
+                connector.setZoomLobbyData(self.restoredZoomLobby[address], true)
+                delete self.restoredZoomLobby[address]
               }
             })
 
