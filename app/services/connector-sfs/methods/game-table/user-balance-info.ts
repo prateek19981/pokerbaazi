@@ -1,6 +1,5 @@
 import { USER_BALANCE_INFO } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import * as SFS2X from 'sfs2x-api'
 
 async function processUserBalanceInfo(this: SfsConnector, response) {
   const result: any = { success: true, balance: 0, maxBuyIn: 0, minBuyIn: 0 }

@@ -1,8 +1,8 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { LOBBY_TYPE } from '@constants'
-import { withRootStore } from '@models'
+import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types

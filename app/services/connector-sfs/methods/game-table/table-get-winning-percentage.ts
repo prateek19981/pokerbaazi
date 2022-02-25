@@ -1,4 +1,4 @@
-import { RoomHandler } from '@services'
+import { RoomHandler } from '../../connector'
 import { fixedToDecimal } from '@utils'
 import { POKER_ODDS } from '../sfs-connector-methods'
 

@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { DEALER_CARDS_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '@services'
+import { Sentry } from '../../../sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'

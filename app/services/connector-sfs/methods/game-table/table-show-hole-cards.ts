@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { SHOW_HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '@services'
+import { Sentry } from '../../../sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -68,7 +68,7 @@ function getShowUserCards(this:RoomHandler, response:any) {
 }
 async function processShowHoleCards(this:RoomHandler, response: any) {
   const showCards = getShowUserCards.call(this, response)
-  
+
   if (showCards.userCards?.length) {
     this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
   }
