@@ -20,7 +20,7 @@ const tabs: TabType[] = [
   { name: 'TDS', transactionType: 'TDS' },
   { name: 'Bonus', transactionType: 'BONUS' },
   { name: 'Rewards', transactionType: 'REWARDS' },
-  { name: 'Tournament Wins & Refunds', transactionType: 'TOURNEY_WIN_REFUND' }
+  { name: 'Tournament Figures', transactionType: 'TOURNEY_WIN_REFUND' }
 ]
 
 export interface CashierTransactionsTopNavigatorProps {
@@ -35,7 +35,7 @@ export interface CashierTransactionsTopNavigatorProps {
 
 export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTransactionsTopNavigatorProps> = (props) => {
   const { colors, isDark } = useTheme()
-  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 3.5)
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2.9)
 
   const { route, onRevert, ListComponent } = props
   const { tab } = route?.params || {}
