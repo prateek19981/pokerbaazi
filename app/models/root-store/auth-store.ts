@@ -311,32 +311,32 @@ const authSessionActions = (self) => ({
                 sfsConnector.once('disconnected', disconnected)
                 sfsConnector.once('connection_failed', connectionFailed)
                 sfsConnector.once('room_join_error', lobbyRoomFailed)
-                try {
-                  sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-                  const sfsLoginData = yield sfsLoginPromise
-                  if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
-                    sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
-                      const zoomLobbyConnector = self.env.getSfsConnector(address)
-                      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
-                      if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
-                        let resolver
-                        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-                        const loginSuccess = data => {
-                          resolver(data)
-                        }
-                        zoomLobbyConnector.once('login_success', loginSuccess)
-                        zoomLobbyConnector.initSFS()
-                        await zoomLobbyLogin
-                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
-                        zoomLobbyConnector.off('login_success', loginSuccess)
-                      }
-                    })
+                // try {
+                //   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                //   const sfsLoginData = yield sfsLoginPromise
+                //   if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                //     sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
+                //       const zoomLobbyConnector = self.env.getSfsConnector(address)
+                //       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+                //       if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
+                //         let resolver
+                //         const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+                //         const loginSuccess = data => {
+                //           resolver(data)
+                //         }
+                //         zoomLobbyConnector.once('login_success', loginSuccess)
+                //         zoomLobbyConnector.initSFS()
+                //         await zoomLobbyLogin
+                //         zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
+                //         zoomLobbyConnector.off('login_success', loginSuccess)
+                //       }
+                //     })
 
-                  }
-                } catch (e) {
-                  Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
-                  // sfsConnector.removeAllSfsListeners()
-                }
+                //   }
+                // } catch (e) {
+                //   Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
+                //   // sfsConnector.removeAllSfsListeners()
+                // }
                 sfsConnector.off('login_success', loginSuccess)
                 sfsConnector.off('disconnected', disconnected)
                 sfsConnector.off('connection_failed', connectionFailed)

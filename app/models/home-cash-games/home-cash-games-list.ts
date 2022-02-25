@@ -4,6 +4,8 @@ import { withEnvironment } from '../extensions/with-environment'
 import { LOBBY_TYPE } from '@constants'
 import { withRootStore } from '@models'
 import { Api } from '@services'
+import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -123,6 +125,19 @@ export const HomeCashGamesGroupsListModel = types
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+      let resolver, rejector
+      const user = yield getFirebaseUser()
+      const firebaseIdToken = yield user.getIdToken(false)
+      const sfsLoginPromise = new Promise((resolve, reject) => { resolver = resolve; rejector = reject })
+      const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+      const loginSuccess = data => {
+        resolver(data)
+      }
+      sfsConnector.once('login_success', loginSuccess)
+      
+      sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+      const sfsLoginData = yield sfsLoginPromise
+      console.log("LOGINNNN", sfsLoginData)
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
