@@ -182,12 +182,11 @@ const rootAppStateActions = (self) => {
             //   delete self.zoomLobbyConnector[address]
             // })
             // self.reInitializeZoomLobby()
-
-            const addressArr = data.map(restoreData => restoreData.serverAddress)
+            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
             const newZoomLobbyAddress = [...new Set(addressArr)]
 
             newZoomLobbyAddress.forEach((address:string) => {
-              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress === address).map(d => d.tableName)
+              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
               const connector = self.env.getSfsConnector(address)
               self.setZoomLobbyConnector(connector, address)
               if (!connector.sfs?.isConnected || !connector.isConnected) {
