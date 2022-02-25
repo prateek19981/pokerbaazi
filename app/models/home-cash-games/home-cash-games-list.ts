@@ -3,7 +3,7 @@ import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-g
 import { withEnvironment } from '../extensions/with-environment'
 import { LOBBY_TYPE } from '@constants'
 import { withRootStore } from '@models'
-import { Api } from '@services'
+import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -113,13 +113,22 @@ export const HomeCashGamesGroupsListModel = types
         self.setLoader(false)
         return
       }
-      try {
-        const response = yield Api.getZoomLobbyList()
-        const { msg } = response
-        self.setZoomList(self.convertZoomList(msg.list))
-      } catch (e) {
-        console.log('Error in fetching lobby list - ', e)
+      const zoomDataListener = (type, event, data) => {
+        if (event === 'zoom-games') {
+          self.setZoomList(self.convertZoomList(data.list))
+          self.setLoader(false)
+        }
       }
+      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+
+      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
+      // try {
+      //   const response = yield Api.getZoomLobbyList()
+      //   const { msg } = response
+      //   self.setZoomList(self.convertZoomList(msg.list))
+      // } catch (e) {
+      //   console.log('Error in fetching lobby list - ', e)
+      // }
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
