@@ -85,19 +85,23 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   beforeDetach: flow(function* () {
-    console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
-    self.connector.removeListener('connected', self.connectedListener)
-    self.connector.removeListener('disconnected', self.disconnectedListener)
-    self.connector.removeListener('login_success', self.loginSuccessListener)
-    self.connector.removeListener('room_joined', self.roomJoinListener)
-    self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
-    self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
-    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
-      'login_success',
-      self.zoomLobbyConnectedListener,
-    )
+    try {
+      console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
+      self.connector.removeListener('connected', self.connectedListener)
+      self.connector.removeListener('disconnected', self.disconnectedListener)
+      self.connector.removeListener('login_success', self.loginSuccessListener)
+      self.connector.removeListener('room_joined', self.roomJoinListener)
+      self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
+      self.room.removeListener('auto_quit_table', self.quitTableListener)
+      self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+      self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
+      self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
+        'login_success',
+        self.zoomLobbyConnectedListener,
+      )
+    } catch (e) {
+      console.error(`Error while detaching ${self.roomId} :`, e)
+    }
   }),
 
   initializeConnector: flow(function* () {
