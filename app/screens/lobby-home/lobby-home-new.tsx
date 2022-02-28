@@ -17,7 +17,7 @@ import { GameListItem } from '../home-cash-games/components/game-list-item/game-
 import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
-import { FTDHomeTileView } from './components/ftd-bonus'
+import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
 
 const recentlyPlayedCache = {}
 
@@ -510,7 +510,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         case "FTD_HOME_TILE":
           return (
             <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
-              <FTDHomeTileView />
+              <FTDBonusTileView />
             </Animated.View>
           )
 

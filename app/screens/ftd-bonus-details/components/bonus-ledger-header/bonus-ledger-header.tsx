@@ -13,7 +13,6 @@ const customProps = {
 }
 
 export const LedgerHeader = ({ withColumnHeader }) => {
-
   const renderPopover = (renderText: string) => {
     return (
       <View>
@@ -46,33 +45,31 @@ export const LedgerHeader = ({ withColumnHeader }) => {
         </Tooltip>
       </View>
       <View style={styles.Divider} />
-      {
-        withColumnHeader ? (
+      {withColumnHeader ? (
         <>
           <View style={styles.LedgerHeaderContainer}>
-          <View style={styles.HeaderGameTypeContainer}>
-            <View style={styles.GameTypeContentContainer}>
-              <CustomImage source={images['casino-chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-              <Text style={styles.LedgerHeaderText}>Game Type</Text>
+            <View style={styles.HeaderGameTypeContainer}>
+              <View style={styles.GameTypeContentContainer}>
+                <CustomImage source={images['casino-chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+                <Text style={styles.LedgerHeaderText}>Game Type</Text>
+              </View>
+            </View>
+            <View style={styles.GeneralLedgerHeader}>
+              <CustomImage source={images['blinds']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <Text style={styles.LedgerHeaderText}>Blinds</Text>
+            </View>
+            <View style={styles.GeneralLedgerHeader}>
+              <CustomImage source={images['money']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <Text style={styles.LedgerHeaderText}>Total Buy-in</Text>
+            </View>
+            <View style={styles.GeneralLedgerHeader}>
+              <CustomImage source={images['released']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+              <Text style={styles.LedgerHeaderText}>Released</Text>
             </View>
           </View>
-          <View style={styles.GeneralLedgerHeader}>
-            <CustomImage source={images['blinds']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-            <Text style={styles.LedgerHeaderText}>Blinds</Text>
-          </View>
-          <View style={styles.GeneralLedgerHeader}>
-            <CustomImage source={images['money']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-            <Text style={styles.LedgerHeaderText}>Total Buy-in</Text>
-          </View>
-          <View style={styles.GeneralLedgerHeader}>
-            <CustomImage source={images['released']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
-            <Text style={styles.LedgerHeaderText}>Released</Text>
-          </View>
-        </View>
-        <View style={styles.Divider}/>
-          </>
-        ) : null
-      }
+          <View style={styles.Divider} />
+        </>
+      ) : null}
     </View>
   )
 }

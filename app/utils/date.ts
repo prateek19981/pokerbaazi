@@ -112,8 +112,11 @@ export const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
   return dateTime.format(outputFormat)
 }
 
-export const formatDate = (inputDate, outputFormat) => {
-  return moment(inputDate).format(outputFormat)
+export const formatDate = (inputDate, outputFormat: string = DATE_FORMAT.Do_MMM_YYYY_HH_mm_A) => {
+  if (inputDate) {
+    return moment(inputDate).format(outputFormat)
+  }
+  return moment().format(outputFormat)
 }
 
 /**
@@ -193,16 +196,3 @@ export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
   }
   return ''
 }
-
-export const getExpiryStatus = (expiry: string) => {
-  return moment() > moment(expiry) ? true : false
-}
-
-export const getMomentDateFormat = (date: string, format: string = DATE_FORMAT.Do_MMM_YYYY_HH_mm_A) => {
-  if (date) {
-    return moment(date).format(format)
-  }
-  return moment().format(format)
-}
-
-console.log(getFormattedDate(Date.now(), DATE_FORMAT.E_LLL_dd_yyyy_HH_mm_ss_z))

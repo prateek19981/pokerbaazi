@@ -1,10 +1,9 @@
 import React from 'react'
 import { View, Text } from 'react-native'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, getMomentDateFormat } from '@utils'
-import { LedgerItemType } from '../../models'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
 import { styles } from './ledger-item-styles'
-import { GameVariantColorPresets, GameVariants } from '@constants'
+import { GameVariantColorPresets, GameVariants, LedgerItemType } from '@constants'
 
 type Props = {
   data: LedgerItemType
@@ -20,7 +19,7 @@ export const LedgerItem = (props: Props) => {
             <View style={[styles.GameTypeTextContainer, GameVariantColorPresets[data.gameType]]}>
               <Text style={styles.GameTypeText}>{GameVariants[data.gameType]?.toUpperCase() || ''}</Text>
             </View>
-            <Text style={styles.DateText}>{getMomentDateFormat(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
+            <Text style={styles.DateText}>{formatDate(data.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_A)}</Text>
           </View>
         </View>
         <View style={styles.GenericColumn}>

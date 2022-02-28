@@ -791,7 +791,7 @@ export const images = {
   'casino-chip': getSource(require('../screens/ftd-bonus-details/assets/casino-chip.png')),
   'money': getSource(require('../screens/ftd-bonus-details/assets/money.png')),
   'unlocked-bonus': getSource(require('../screens/ftd-bonus-details/assets/unlocked-bonus.png')),
-  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus/assets/ftd-bg.png')),
+  'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus-tile-view/assets/ftd-bg.png')),
   'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
   'image-ftd-release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
 }
