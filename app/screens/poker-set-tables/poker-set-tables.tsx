@@ -3,14 +3,34 @@ import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { RootNavigation } from '@utils'
+import { parseBool, RootNavigation } from '@utils'
 import { translate } from '@translate'
 
 import { MAX_OPEN_TABLES } from '@constants'
+import { Api } from '@services'
 
 export const PokerSetTables = observer(() => {
   const store = useStores()
   const tourneyTables = useRef(null)
+  const sessionId = store.AuthStore.sessionId
+
+  useEffect(() => {
+    (async() => {
+      console.log('sessionId', sessionId)
+      if (sessionId && sessionId !== '') {
+        const locationResult = await Api.gameLoginLocationCheck(sessionId)
+        console.log('checkLocation locationResult', locationResult)
+        if (locationResult?.kind === 'ok') {
+          const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'])
+          if (!isLocationAllowed) {
+            store.AuthStore.setLocationAllowed(false)
+          } else {
+            store.AuthStore.setLocationAllowed(true)
+          }
+        }
+      }
+    })()
+  }, [sessionId])
 
   const showTourneyStartAlert = useCallback(
     table => {

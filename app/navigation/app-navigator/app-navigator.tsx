@@ -8,7 +8,15 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage } from '@components'
+import {
+  IconFooter,
+  ScreenBlocker,
+  ActiveTableBadge,
+  BannerModal,
+  BonusModal,
+  CustomImage,
+  AppBlockModal,
+} from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
@@ -397,6 +405,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
+      <AppBlockModal />
       <BannerModal />
       <BonusModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
@@ -526,6 +535,6 @@ const DebugTabsNavigator = (props) => {
   )
 }
 
-export const RootNavigator = Device.isDebug
+export const RootNavigator = !Device.isDebug
   ? DebugTabsNavigator
   : MainStackNavigator

@@ -60,7 +60,8 @@ const authInstance = () => ({
   totalTournaments: 0,
   userPromoBalance: 0,
   isLoginError: false,
-  isLocationAllowed: true
+  isLocationAllowed: true,
+  isDeviceParamsAllowed: true
 })
 
 const authViews = (self) => ({
@@ -189,7 +190,7 @@ const authSessionActions = (self) => ({
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
-                self.checkLocation(gameAuthToken)
+                // self.checkLocation(gameAuthToken)
                 self.isLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
@@ -446,15 +447,8 @@ const authSessionActions = (self) => ({
 })
 
 const gameLoginActions = (self) => ({
-  checkLocation: async (loginRefNo = "") => {
-    const locationResult = await Api.gameLoginLocationCheck(loginRefNo)
-    console.log('checkLocation locationResult', locationResult)
-    if (locationResult?.kind === 'ok') {
-      const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'])
-      if (!isLocationAllowed) {
-        self.isLocationAllowed = false
-      }
-    }
+  setLocationAllowed: (isLocationAllowed: boolean) => {
+    self.isLocationAllowed = isLocationAllowed
   },
 })
 

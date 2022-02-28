@@ -58,7 +58,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
-  const appBlockModalRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
 
@@ -307,12 +306,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     })()
   }, [])
 
-  useEffect(() => {
-    if (!store?.AuthStore?.isLocationAllowed) {
-      appBlockModalRef.current && appBlockModalRef.current.blockAppAccessLocation()
-    }
-  }, [store?.AuthStore?.isLocationAllowed])
-
   return useMemo(() => {
 
     // Before we show the app, we have to wait for our state to be ready.
@@ -358,7 +351,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 onRetryPress={performInitialChecks} />
               <LoginErrorModal ref={loginErrorModalRef} />
               <ScreenshotShareModal ref={screenshotShareModalRef} />
-              <AppBlockModal ref={appBlockModalRef} />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
           </CustomThemeProvider>
