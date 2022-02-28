@@ -114,7 +114,7 @@ export const CashGameHandHistory = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
-      store.GamingHistoryStore.setGameType(GAME_TYPES.CASH)
+      setGameType(GAME_TYPES.CASH)
     }
   }, [isFocused])
 
