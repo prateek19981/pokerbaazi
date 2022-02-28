@@ -90,6 +90,7 @@ export const CashGameHandHistory = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const {
+    setGameType,
     cashGameTableHistoryList,
     setSelectedInternalRef,
     isTableHistoryLoading,
