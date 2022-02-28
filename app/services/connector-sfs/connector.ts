@@ -902,7 +902,7 @@ export class SfsConnector extends SfSBaseConnector {
     // Error code 2 indicates user already login in server
     // Error code 3 wrong password
     // Error code 7 server full
-    if (evtParams.errorCode === 2 || evtParams.errorCode === 3 || evtParams.errorCode === 7) {
+    if (evtParams.errorCode === 2 || evtParams.errorCode === 7) {
       this.disconnect()
     }
     console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)

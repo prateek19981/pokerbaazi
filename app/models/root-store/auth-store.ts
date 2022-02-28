@@ -44,6 +44,7 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
+import { errCodes } from '../../services/firebase-oauth'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -167,7 +168,7 @@ const authSessionActions = (self) => ({
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
         Sentry.addBreadcrumb({ gameUserId })
-        if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
+        if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected || !self.env.sfsConnector.sfs?.isConnected || !self.env.sfsConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
 
@@ -271,6 +272,7 @@ const authSessionActions = (self) => ({
                     self.rootStore.setZoomServerFull(true)
                   } else if (data.errorCode === 3 || data.errorCode === 21) {
                     // Wrong password due to session expiry
+                    Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
                     await self.clearUserSession()
                     sfsConnector && sfsConnector.disconnect()
                     if (autoLogin) {
