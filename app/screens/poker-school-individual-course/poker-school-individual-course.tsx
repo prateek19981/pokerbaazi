@@ -21,6 +21,7 @@ import Video from '../poker-school-courses/assets/video-icon.svg'
 
 import { styles } from './poker-school-individual-course.style'
 import { translate } from '@translate'
+import { ReadMoreReadLess } from '../../components/read-more-read-less/read-more-read-less'
 
 export interface SchoolIndividualCourseProps {
   route: {
@@ -39,11 +40,9 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
   const { individualCourseDetail, currentCourseId } = store.PokerSchoolStore.Courses
 
   const [isLoading, setIsLoading] = useState(true)
-  const [showMoreButton, setShowMoreButton] = useState(false)
-  const [numLines, setNumLines] = useState(undefined)
-  const [totalNumLines, setTotalNumLines] = useState(undefined)
   const [refreshing, setRefreshing] = useState(false)
   const [isButtonLoading, setIsButtonLoading] = useState(false)
+
   const randomNumberRef = useRef(randomNumberGenerator())
 
   const fetchDetails = () => store.PokerSchoolStore.Courses.fetchCoursesChaptersDetails(screenId, courseId)
@@ -67,24 +66,6 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       await trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId: courseId, courseName: individualCourseDetail.name })
     })
   }, [individualCourseDetail])
-
-  const onTextLayout = (e) => {
-    if (!totalNumLines) {
-      setTotalNumLines(e.nativeEvent.lines.length)
-      setNumLines(2)
-    }
-    if (e.nativeEvent.lines.length > 2) {
-      setShowMoreButton(true)
-    }
-  }
-
-  const toggleTextShown = () => {
-    if (numLines < totalNumLines) {
-      setNumLines(totalNumLines)
-    } else {
-      setNumLines(2)
-    }
-  }
 
   const onPress = (chapter) => {
     navigation.navigate('PokerSchoolChapter', { chapterId: chapter.chapterId })
@@ -142,17 +123,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
                 style={styles.Title}>{individualCourseDetail.name}</Text>
 
               <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
-              <Text onTextLayout={onTextLayout}
-                numberOfLines={numLines}
-                style={styles.DescriptionText}
-                ellipsizeMode='tail'>
-                {individualCourseDetail?.description?.trim()}
-              </Text>
-              {showMoreButton ? (
-                <Text onPress={toggleTextShown} style={styles.ToggleText}>
-                  {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
-                </Text>
-              ) : null}
+              <ReadMoreReadLess text={individualCourseDetail?.description?.trim()} numberOfLines={2}/>
             </View>
             <ScrollView style={styles.Scroll}
               refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}>

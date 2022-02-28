@@ -125,19 +125,6 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   } as ViewStyle,
 
-  ContainerProgress: {
-    height: 4,
-    borderRadius: 20,
-    width: '100%',
-    backgroundColor: colors.palette.grayE4,
-    marginBottom: 4,
-    marginTop: 12,
-  } as ViewStyle,
-
-  Progress: {
-    backgroundColor: colors.palette.blue06,
-  } as ViewStyle,
-
   ScrollContainer: {
     marginBottom: 10
   } as ViewStyle
