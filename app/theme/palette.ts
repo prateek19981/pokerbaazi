@@ -58,6 +58,7 @@ export const palette = {
   grayE4: '#E4ECF7',
   gray7A: '#7A7A7A',
   grayE3: '#E3E6E9',
+  grey7A: '#7A7373',
 
   whiteFF: '#FFFAFA',
   whiteF8: '#FAFAF8',
@@ -234,6 +235,7 @@ export const palette = {
   grey152: 'rgba(152, 180, 195, 0.2)',
   greyBDB: '#BDBDBE',
   greyA6A: '#A6A7A9',
+  grey6B: '#6B6464',
 
   orange: '#FBA928',
   orangeDarker: '#EB9918',
@@ -370,6 +372,8 @@ export const palette = {
   blue5E: '#04195E',
   blue12: '#122C82',
   blue68: '#68B5FF',
+  blueF2: '#F2F7FF',
+  blueF0: '#F0F6FF',
 
   red: '#FF0000',
   red45: '#DD4545',

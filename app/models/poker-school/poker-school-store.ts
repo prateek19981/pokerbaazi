@@ -4,6 +4,7 @@ import { PokerSchoolQuizModel } from './poker-school-quiz'
 import { PokerSchoolCoursesModel } from './poker-school-courses'
 import { PokerSchoolHomeModel } from './poker-school-home'
 import { PokerSchoolFeedsModel } from './poker-school-feeds'
+import { PokerSchoolBadgeModel } from './poker-school-badge'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '../../services/account-api/network/api'
@@ -14,6 +15,7 @@ const schoolRootStoreProps = {
   Courses: types.optional(PokerSchoolCoursesModel, {}),
   Home: types.optional(PokerSchoolHomeModel, {}),
   Feeds: types.optional(PokerSchoolFeedsModel, {}),
+  Badge: types.optional(PokerSchoolBadgeModel,{}),
 }
 
 const initialState = {
@@ -55,6 +57,8 @@ const schoolRootStoreActions = (self) => ({
 
   fetchUserProgress: flow(function* () {
     try {
+      self.appQuizProgress = {}
+      self.appVideoProgress = {}
       const resp = yield Api.getPokerSchoolUserProgress()
       self.appProgress = resp.msg
       self.courseProgress = resp.msg.courseProgress
@@ -96,6 +100,7 @@ const schoolRootStoreActions = (self) => ({
 
   fetchLastSeenCoursesComponent: flow(function* () {
     try {
+      self.appLastSeenCoursesComponent = {}
       const resp = yield Api.getPokerSchoolLastSeenCourseComponent()
       self.getLastSeenCoursesComponent(resp.msg.lastSeenCourses)
       self.Courses.getSchoolLastSeenCoursesVideo()
@@ -115,6 +120,7 @@ const schoolRootStoreActions = (self) => ({
     self.Courses.clearVideosData()
     self.Feeds.clearFeedsData()
     self.Home.clearHomeData()
+    self.Badge.clearBadgeData()
     self.clearUserProgressData()
   }
 })

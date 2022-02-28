@@ -18,7 +18,8 @@ const initialState = {
   questionnaireData: [],
   freeQuizzes: [],
   quizStatus: {},
-  quizProgress: 0
+  quizProgress: 0,
+  badgeAchieved: []
 }
 
 export const PokerSchoolQuizModel = types
@@ -40,7 +41,8 @@ export const PokerSchoolQuizModel = types
     questionnaireData: [],
     freeQuizzes: [],
     quizStatus: {},
-    quizProgress: 0
+    quizProgress: 0,
+    badgeAchieved: []
   }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
@@ -170,12 +172,13 @@ export const PokerSchoolQuizModel = types
 
     postUserSchoolQuizProgress: flow(function* (screenId: string, payload: any) {
       try {
-        yield Api.postUserSchoolProgress(payload)
+        const { msg } = yield Api.postUserSchoolProgress(payload)
         self.userQuizzesResponses[payload.bulkData[0].componentId] = {
           status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.userQuizzesResponses[payload.bulkData[0].componentId].status,
           userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }
+        self.badgeAchieved = msg?.badgeAchieved
       } catch (error) {
         self.userQuizzesResponses[payload.bulkData[0].componentId] = {
           status: self.userQuizzesResponses[payload.bulkData[0].componentId].status,

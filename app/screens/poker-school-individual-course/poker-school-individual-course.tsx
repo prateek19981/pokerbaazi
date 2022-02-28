@@ -64,9 +64,9 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
 
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
-      trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId: courseId, courseName: individualCourseDetail.name })
+      await trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_CLICKED, store.AuthStore, { courseId: courseId, courseName: individualCourseDetail.name })
     })
-  }, [])
+  }, [individualCourseDetail])
 
   const onTextLayout = (e) => {
     if (!totalNumLines) {
@@ -126,7 +126,7 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
       <ScreenHeader containerStyle={styles.HeaderContainer}
         titleColor={colors.palette.black}
         backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.courses`)}
+        title={translate(`pokerSchoolStatic.course`)}
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {
@@ -160,16 +160,16 @@ export const PokerSchoolIndividualCourse: FunctionComponent<SchoolIndividualCour
               <View style={styles.ContentContainer}>
                 <View style={styles.ContentView}>
                   <ChapterIcon size={22} />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} {translate('pokerSchoolStatic.chapter')}</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.chapterCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.chapters')}` : `${translate('pokerSchoolStatic.chapter')}`}</Text>
                 </View>
 
                 <View style={styles.ContainingTextView}>
                   <Video />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} {translate('pokerSchoolStatic.video')}</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.videoCount} {individualCourseDetail.videoCount > 1 ? `${translate('pokerSchoolStatic.videos')}` : `${translate('pokerSchoolStatic.video')}`}</Text>
                 </View>
                 <View style={styles.ContainingTextView}>
                   <QuizIcon />
-                  <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {translate('pokerSchoolStatic.quizzes')}</Text>
+                  <Text style={styles.ContainingText}>{individualCourseDetail.quizCount} {individualCourseDetail.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</Text>
                 </View>
               </View>
               <Button

@@ -130,6 +130,9 @@ import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leade
 import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
 import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
+import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
+import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
+import { GetPokerSchoolBadgeInfo } from '../api-invokes/get-school-badge-info'
 
 /**
  * Manages all requests to the API.
@@ -908,6 +911,27 @@ export class Api {
    */
   static async getPokerSchoolLastSeenCourseComponent() {
     return new GetPokerSchoolLastSeenCourseComponent().invoke()
+  }
+
+  /**
+   * Get school badge header component
+   */
+  static async getPokerSchoolBadgeHeader() {
+    return new GetSchoolBadgeHeader().invoke()
+  }
+
+  /**
+   * Get school earned badges
+   */
+  static async getPokerSchoolEarnedBadge() {
+    return new GetSchoolEarnedBadge().invoke()
+  }
+
+  /**
+   * Get school badge info on login
+   */
+  static async getPokerSchoolBadgeInfo() {
+    return new GetPokerSchoolBadgeInfo().invoke()
   }
 
   /**

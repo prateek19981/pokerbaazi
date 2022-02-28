@@ -20,12 +20,19 @@ import { translate } from '@translate'
 import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
-export interface SchoolCoursesProps {}
+export interface SchoolCoursesProps {
+  route: {
+    params: {
+      type: string
+    }
+  }
+}
 
-export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(() => {
+export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(({ route }) => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
+  const type = route.params?.type
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -33,12 +40,11 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
   const randomNumberRef = useRef(randomNumberGenerator())
-
   const { courses } = store.PokerSchoolStore.Courses
   const backdropPressed = useRef<boolean>(false)
 
   useEffect(() => {
-    if (isFocused && courses.length === 0) {
+    if (isFocused && courses?.length === 0) {
       (async () => {
         setIsLoading(true)
         await store.PokerSchoolStore.Courses.fetchCoursesList()
@@ -46,16 +52,20 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
       })()
     }
     return () => {
+      navigation.setParams({ type: null })
       setAppliedFilter({})
       setIsSelection({})
       setIsVisible(false)
     }
   }, [isFocused])
 
-  const onPressCourseCard = useCallback((item) => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
-    }) }, [])
+  useEffect(() => {
+    if (type) {
+      setAppliedFilter({ type })
+    }
+  }, [type])
+
+  const onPressCourseCard = (item) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: item.courseId })
 
   const listEmptyComponent = () => (
     <GenericErrorLottie
@@ -148,8 +158,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
-        : <>{courses.length > 0 &&
+          {courses.length > 0 &&
           <FilterButtons
             filterDetails={appliedFilter}
             filterAudience={appliedFilter['type']}
@@ -158,8 +167,11 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
             onPress={(title) => {
               setIsVisible(true)
               setIsType(title)
-            }} />}<FlatList
-          keyExtractor={(item, index) => String(index)}
+            }} />}
+      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+        : <>
+          <FlatList
+          keyExtractor={item => item.courseId}
           data={renderData()}
           renderItem={renderItem}
           contentContainerStyle={styles.DataContainer}
