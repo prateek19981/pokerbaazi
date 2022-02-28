@@ -22,7 +22,7 @@ export const PokerSchoolHomeCourseCard: React.FunctionComponent<PokerSchoolHomeC
   const quizCountText = <Text style={styles.QuizCount}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
 
   return (
-    <CustomTouchableOpacity style={styles.Container} onPress={onPress} >
+    <CustomTouchableOpacity style={styles.Container} onPress={onPress} hitSlop={{ top: 30, bottom: 30, left: 30, right: 30 }}>
       <View style={styles.InnerContainer}>
         <View style={styles.ProficiencyContainer}>
           <Text style={styles.ProficiencyTag}>{proficiency}</Text>

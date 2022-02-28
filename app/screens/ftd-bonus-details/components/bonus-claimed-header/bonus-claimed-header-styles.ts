@@ -4,11 +4,11 @@ import { colors, fonts } from '@theme'
 export const styles = StyleSheet.create({
   Container: {
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
   ClaimedImage: {
     height: 78,
-    width: 78
+    width: 78,
   },
   ClaimedBonusText: {
     fontSize: 32,
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.semibold,
     marginBottom: 8,
-    marginTop: 12
+    marginTop: 12,
   },
   ClaimedTextImage: {
     width: 215,
@@ -26,6 +26,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: 370,
-    height: 230
-  }
+    height: 230,
+  },
 })

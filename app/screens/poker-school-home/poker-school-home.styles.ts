@@ -24,12 +24,6 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
-  HeaderCenterContainer: {
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start',
-    marginLeft: -16,
-  },
-
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
@@ -129,10 +123,6 @@ export const styles = StyleSheet.create({
 
   ButtonWrapper: {
     flexDirection: 'row',
-  } as ViewStyle,
-
-  ButtonsBetweenMargin: {
-    // marginHorizontal: 24,
   } as ViewStyle,
 
   ButtonContainer: {

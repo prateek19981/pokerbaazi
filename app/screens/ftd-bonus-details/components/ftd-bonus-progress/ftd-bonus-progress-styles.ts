@@ -6,14 +6,14 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     marginHorizontal: 32,
     marginTop: 10,
-    height: 45
+    height: 45,
   },
   UnlockedContainer: {
     width: '50%',
     justifyContent: 'center',
     borderRightWidth: 1,
     borderColor: colors.palette.white,
-    paddingRight: 14
+    paddingRight: 14,
   },
   UnlockedText: {
     fontSize: 18,
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   UnlockedTitleContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 5
+    marginTop: 5,
   },
   UnlockedTitle: {
     fontSize: 14,
@@ -35,29 +35,29 @@ export const styles = StyleSheet.create({
   InfoIconImage: {
     width: 12,
     height: 12,
-    marginLeft: 2
+    marginLeft: 2,
   },
   TotalEligibleContainer: {
     width: '50%',
     justifyContent: 'center',
-    paddingLeft: 14
+    paddingLeft: 14,
   },
   ProgressViewContainer: {
     marginHorizontal: 32,
-    marginTop: 18
+    marginTop: 18,
   },
   ProgressTitleContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginTop: 4
+    marginTop: 4,
   },
   ProgressTitle: {
     color: colors.palette.greyA6A,
     fontSize: 12,
-    lineHeight: 16
+    lineHeight: 16,
   },
   ProgressBar: {
-    backgroundColor: colors.palette.green44A
+    backgroundColor: colors.palette.green44A,
   },
   DropDownContainer: {
     borderRadius: 8,
@@ -76,6 +76,6 @@ export const styles = StyleSheet.create({
   PopoverContent: {
     fontSize: 10,
     lineHeight: 12,
-    fontFamily: fonts.regular
-  }
+    fontFamily: fonts.regular,
+  },
 })

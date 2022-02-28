@@ -12,11 +12,9 @@ export const BonusClaimedHeader = (props: Props) => {
   const { claimedBonus = 0 } = props
   return (
     <View style={styles.Container}>
-      <ImageBackground source={images['claimed-bg-confetti']} style={styles.BgImage} >
+      <ImageBackground source={images['claimed-bg-confetti']} style={styles.BgImage}>
         <CustomImage resizeMode={'contain'} source={images['bonus-claimed-icon']} style={styles.ClaimedImage} />
-        <Text style={styles.ClaimedBonusText}>
-          {convertNumberToCommasKLC(claimedBonus)}
-        </Text>
+        <Text style={styles.ClaimedBonusText}>{convertNumberToCommasKLC(claimedBonus)}</Text>
         <CustomImage resizeMode={'contain'} source={images['bonus-claimed-text']} style={styles.ClaimedTextImage} />
       </ImageBackground>
     </View>

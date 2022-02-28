@@ -29,7 +29,6 @@ export const styles = StyleSheet.create({
   },
   ListFooter: {
     top: -1,
-    height: 50,
     backgroundColor: colors.palette.white,
   },
   ProgressButtonContainer: {
@@ -49,7 +48,6 @@ export const styles = StyleSheet.create({
   },
 
   FlatList: {
-    flex: 1
-  } as ViewStyle
-
+    flex: 1,
+  } as ViewStyle,
 })
