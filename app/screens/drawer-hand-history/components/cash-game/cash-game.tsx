@@ -90,6 +90,7 @@ export const CashGameHandHistory = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const {
+    setGameType,
     cashGameTableHistoryList,
     setSelectedInternalRef,
     isTableHistoryLoading,
@@ -113,7 +114,7 @@ export const CashGameHandHistory = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
-      store.GamingHistoryStore.setGameType(GAME_TYPES.CASH)
+      setGameType(GAME_TYPES.CASH)
     }
   }, [isFocused])
 
