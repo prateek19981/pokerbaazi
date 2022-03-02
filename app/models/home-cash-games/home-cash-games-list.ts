@@ -133,7 +133,13 @@ export const HomeCashGamesGroupsListModel = types
       } catch (e) {
         console.log('Error in fetching lobby list - ', e)
       }
-      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+      // const zoomDataListener = (type, event, data) => {
+      //   if (event === 'zoom-games') {
+      //     self.setZoomList(self.convertZoomList(data.list))
+      //     self.setLoader(false)
+      //   }
+      // }
+      // self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
 
       yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
       // try {

@@ -494,6 +494,7 @@ export class SfsConnector extends SfSBaseConnector {
   isLoginInProgress = false
   isConnectionInProgress = false
   loginRequest = loginRequest
+  getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
@@ -593,6 +594,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
+      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
