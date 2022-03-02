@@ -58,19 +58,6 @@ export const styles = StyleSheet.create({
     marginTop: 24
   } as ViewStyle,
 
-  DescriptionText: {
-    lineHeight: 20,
-    fontSize: 12,
-    color: colors.palette.grey41,
-    fontWeight: '400',
-  } as TextStyle,
-
-  ToggleText: {
-    lineHeight: 20,
-    fontSize: 12,
-    color: colors.palette.blue28
-  } as TextStyle,
-
   DescriptionTitle: {
     fontFamily: fonts.regular,
     fontWeight: '500',

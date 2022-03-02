@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 
-import { styles } from './styles'
+import { styles } from './ftd-bonus-tile-view-styles'
 import { useStores } from '@models'
 import { config } from '@config'
 import { images } from '@utils'
@@ -69,7 +69,7 @@ const BannerFooter = ({ config }) => {
     </View>
   )
 }
-export const FTDHomeTileView = observer(() => {
+export const FTDBonusTileView = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const { ftdFeaturedCode, ftdPromotionMsg } = store.UserStore.ftdBonus

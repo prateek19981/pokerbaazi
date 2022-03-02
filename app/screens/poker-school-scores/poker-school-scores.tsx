@@ -10,6 +10,8 @@ import {
   PokerSchoolBottomListModal,
   PokerSchoolBottomTile,
   CustomSafeAreaView,
+  PokerSchoolBadgeEarnedModal,
+  PokerSchoolEarnedBadgeCard,
 } from '@components'
 import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
 import { colors, Icon } from '@theme'
@@ -36,22 +38,25 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   const isFocused = useIsFocused()
   const store = useStores()
 
-  const [isLoading, setIsLoading] = useState(true)
-  const [isNextLoading, setIsNextLoading] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-
   const goBackRoute = props.route.params?.goBackRoute
   const currentItemId = props.route.params?.quizId
   const currentItemIdRef = useRef({ currentItem: currentItemId }).current
 
   const { homeScreenBanners } = store.PokerSchoolStore.Home
-  const { activeList, nextItem, quizType, courseDetails } = store.PokerSchoolStore.Courses
-  const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
+  const { activeList, nextItem, quizType, courseDetails, currentCourseId } = store.PokerSchoolStore.Courses
+  const { questionnaireScore, questionnaireData, totalQuestions, userQuizzesResponses, } = store.PokerSchoolStore.Quiz
+  const { badgeAchieved, userBadgeModalData } = store.PokerSchoolStore.Badge
+
+  const [isLoading, setIsLoading] = useState(true)
+  const [isNextLoading, setIsNextLoading] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
+  const [modalVisible, setModalVisible] = useState(badgeAchieved.length > 0)
 
   const fetchData = async (quizId) => {
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
+      await store.PokerSchoolStore.Badge.fetchEarnedBadge()
     }
     store.PokerSchoolStore.Courses.getNextItemFromActiveList(quizId)
   }
@@ -69,11 +74,16 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       await fetchData(currentItemIdRef.currentItem)
       setIsLoading(false)
     })()
-
     return () => {
       store.PokerSchoolStore.Quiz.resetQuestionnaireScore()
     }
   }, [props.route?.params])
+
+  useEffect(() => {
+    return () => {
+      store.PokerSchoolStore.Badge.resetBadgeAchieved()
+    }
+  }, [])
 
   const getUserAnswers = () => {
     const scores = questionnaireData.map((question, index) => <View
@@ -158,6 +168,20 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     Alert.alert('To be discussed')
   }
 
+  useEffect(() => {
+    store.PokerSchoolStore.Badge.getEarnedBadge()
+  }, [])
+
+  const onShowLearningModal = (item) => {
+    store.PokerSchoolStore.Badge.getBadgeModalData(item, 'View Badge')
+    setModalVisible(true)
+  }
+
+  const onHideLearningModal = () => {
+    store.PokerSchoolStore.Badge.resetBadgeAchieved()
+    setModalVisible(false)
+  }
+
   return <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
     {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
       width='100%'
@@ -191,6 +215,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           <Text style={styles.ScoreDetailsValue}>{questionnaireScore[score]}</Text>
         </View>)}
       </View>
+      {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null}
       <View style={styles.Buttons}>
         <Button
           title={translate(`pokerSchoolStatic.next`)}
@@ -223,6 +248,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       item={nextItem}
       onPress={onShowModalHandler}
     />
-    </>}
+      {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData} isVisible={modalVisible} onHideModal={onHideLearningModal}/> : null}
+    </>
+    }
   </CustomSafeAreaView>
 })

@@ -121,7 +121,12 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   NextItemContainer: {
-    marginHorizontal: 22.5
+    marginHorizontal: 22.5,
+    marginBottom: 20,
   } as ViewStyle,
+
+  ScrollContainer: {
+    marginBottom: 10
+  } as ViewStyle
 
 })

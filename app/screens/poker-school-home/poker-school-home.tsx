@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, FlatList, InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
+import { Alert, FlatList, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -16,6 +16,7 @@ import {
   SwipeModal,
   CustomImage,
   CustomTouchableOpacity,
+  HeaderSchoolLearningButton,
 } from '@components'
 import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate, randomNumberGenerator, trackEventCleverTap } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
@@ -101,14 +102,21 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
+  useEffect(() => {
+    if (isFocused) {
+      store.PokerSchoolStore.Badge.fetchHeaderBadge('badgeStatus')
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
+  }, [])
+
   const navigateTo = (data) => {
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
-  const onPressHomeCourse = useCallback((course) => {
-    InteractionManager.runAfterInteractions(() => {
-      navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
-    }) }, [])
+  const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
 
   const onPressFreeLesson = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList)
@@ -168,13 +176,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <ScrollView
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          persistentScrollbar={true}
-          focusable={true}
           style={styles.ScrollView}
         >
           {
-            homeScreenCourses.map((course) => {
-              return <PokerSchoolHomeCourseCard title={course.name}
+            homeScreenCourses.map((course) =>
+              <PokerSchoolHomeCourseCard title={course.name}
                   thumbnailSource={course.thumbnail}
                   videoCount={course.videoCount}
                   quizCount={course.quizCount}
@@ -182,7 +188,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                   onPress={() => onPressHomeCourse(course)}
                   key={course.courseId}
                 />
-            })
+            )
           }
         </ScrollView>
       </>
@@ -334,6 +340,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [])
 
+  const getRightComponent = () => { return <HeaderSchoolLearningButton/> }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -342,6 +350,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
         centerContainerStyle={styles.HeaderCenterContainer}
+        rightComponent={getRightComponent()}
       />
       {
         isLoading
@@ -377,7 +386,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <Text style={styles.InfoText}>{getReminderPopUpText(modalStatus).message}</Text>
               <View style={styles.ButtonWrapper}>
                 <CustomTouchableOpacity onPress={() => setModalStatus(null)}
-                  style={[styles.ButtonContainer, styles.ButtonsBetweenMargin]}>
+                  style={styles.ButtonContainer}>
                   <Text style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</Text>
                 </CustomTouchableOpacity>
               </View>

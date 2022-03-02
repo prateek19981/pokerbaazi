@@ -2,7 +2,6 @@ import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-
   Container: {
     backgroundColor: colors.palette.white,
     paddingHorizontal: 16,
@@ -11,11 +10,11 @@ export const styles = StyleSheet.create({
   RowContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingVertical: 12
+    paddingVertical: 12,
   },
 
   ColumnContainer: {
-    flex: 0.35
+    flex: 0.35,
   },
 
   GameTypeColumn: {
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 2,
-    borderRadius: 2
+    borderRadius: 2,
   },
 
   GameTypeText: {
@@ -43,12 +42,12 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.greyA9A,
     marginTop: 4,
-    lineHeight: 12
+    lineHeight: 12,
   },
 
   GenericColumn: {
     alignItems: 'center',
-    flex: 0.25
+    flex: 0.25,
   },
 
   Divider: {
@@ -58,13 +57,12 @@ export const styles = StyleSheet.create({
     right: 16,
     backgroundColor: colors.palette.grey70,
     height: 1,
-    opacity: 0.14
+    opacity: 0.14,
   },
 
   GenericColumnText: {
     fontSize: 15,
     fontFamily: fonts.medium,
     color: colors.palette.black,
-  }
-
+  },
 })

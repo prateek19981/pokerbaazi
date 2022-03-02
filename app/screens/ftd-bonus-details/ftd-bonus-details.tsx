@@ -9,15 +9,14 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { OverallStats } from './overall-stats'
 import { config } from '@config'
-import { GAME_LIST_TYPE } from '@constants'
+import { BONUS_STATUS, GAME_LIST_TYPE } from '@constants'
 
 import { LedgerItem } from './components/ledger-item/ledger-item'
 import { LedgerHeader } from './components/bonus-ledger-header/bonus-ledger-header'
-import { BONUS_STATUS } from './models'
-import { styles } from './styles'
+import { styles } from './ftd-bonus-details-styles'
 
 interface FTDBonusScreenProps {
-  route:any
+  route: any
 }
 
 export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = observer((props) => {
@@ -53,7 +52,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         stores.FTDBonusStore.getBonusLedger(0)
       })
       return () => task.cancel()
-    }, [])
+    }, []),
   )
 
   const statsButtonMap = {
@@ -96,9 +95,9 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
       case 'ftdOverallStats':
         return <OverallStats ftdBonusDetails={ftdBonusDetails} title={statsButtonMap[bonusStatus].title} />
       case 'ledgerHeaderEmpty':
-        return <LedgerHeader withColumnHeader={false}/>
+        return <LedgerHeader withColumnHeader={false} />
       case 'ledgerHeader':
-        return <LedgerHeader withColumnHeader={true}/>
+        return <LedgerHeader withColumnHeader={true} />
       case 'emptyLedger':
         return <EmptyListItem />
       default:
@@ -123,7 +122,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
     navigation.navigate('BrowserView', {
       uri: config.FTD_BONUS_DETAILS,
       showHeader: true,
-      title: 'Welcome Bonus'
+      title: 'Welcome Bonus',
     })
   }).current
 
@@ -157,10 +156,16 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
           removeClippedSubviews={false}
           data={tempData}
           refreshing={isRefreshing}
-          refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />}
+          refreshControl={
+            <RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh} />
+          }
           renderItem={renderItem}
           onEndReached={loadMoreBonusLedgerDetails}
-          ListFooterComponent={list?.length ? <View style={styles.ListFooter} /> : null}
+          ListFooterComponent={
+            list?.length ? (
+              <View style={[styles.ListFooter, { height: list.length <= 6 ? 300 - (list.length * 50) : 50 }]} />
+            ) : null
+          }
         />
       )}
     </CustomImageBackground>

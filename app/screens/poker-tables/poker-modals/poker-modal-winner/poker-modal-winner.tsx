@@ -149,7 +149,7 @@ export const PokerModalWinner = memo(
 
     const onTransactionsPress = useRef(() => {
       navigation.navigate('CashierTransactions', {
-        tab: 'Tournament Wins & Refunds',
+        tab: 'Tournament Figures',
         goBackRoute: 'PokerTableMain',
         goBackRouteParams: { openTableIds: null }
       })
