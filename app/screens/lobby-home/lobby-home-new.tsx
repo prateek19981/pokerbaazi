@@ -51,6 +51,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { ftdBonus } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
   const branchUnsubscribe = useRef(null)
   const animatedHeight = useRef(new Animated.Value(0)).current
 
@@ -177,11 +178,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       Animated.timing(animatedHeight, {
         delay: 1000,
         duration: 500,
-        toValue: ftdBonus.ftdStatus ? 0 : 1,
+        toValue: showFtdTile ? 1 : 0,
         useNativeDriver: false,
       }).start()
     }
-  }, [ftdBonus.ftdStatus, isLoaded])
+  }, [showFtdTile, isLoaded])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>

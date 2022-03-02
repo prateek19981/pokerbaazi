@@ -250,7 +250,7 @@ export const apiErrorMessages = {
   '401001': { 'fallbackMessage': 'Invalid Credentials' },
   '401002': { 'fallbackMessage': 'Invalid Token' },
   '401003': { 'fallbackMessage': 'Token expired' },
-  '401004': { 'fallbackMessage': 'Poker beak' },
+  '401004': { 'fallbackMessage': 'Poker break' },
   '401005': { 'fallbackMessage': 'Token Not Provided' },
   '401007': { 'fallbackMessage': 'Login in somewhere else' },
   '401009': { 'fallbackMessage': 'Only 2 signups allowed in a device every 24 hours' },
