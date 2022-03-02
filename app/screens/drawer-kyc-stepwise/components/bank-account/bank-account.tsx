@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, CustomImage } from '@components'
-import { images, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
+import { images, trackCustomEvent, TRACK_EVENTS, validate, getAppInstanceId } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
@@ -20,7 +20,6 @@ import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 
 import { styles } from './bank-account.styles'
-import analytics from '@react-native-firebase/analytics'
 
 const screenId = 'KycBankAccount'
 
@@ -117,7 +116,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: accountNumber,
       ifsc_code: ifscNumber,
       bank_name: bankName,
-      ga_client_id: await analytics().getAppInstanceId()
+      ga_client_id: await getAppInstanceId()
     }
     setIsLoading(true)
     trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
@@ -155,7 +154,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: formState.inputValues.accountNumber,
       ifsc_code: formState.inputValues.ifscNumber,
       bank_name: formState.inputValues.bankName,
-      ga_client_id: await analytics().getAppInstanceId()
+      ga_client_id: await getAppInstanceId()
     }
 
     setIsLoading(true)
