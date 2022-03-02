@@ -7,9 +7,10 @@ import { CardView, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
+import { GAME_LIST_TYPE } from '@constants'
+import { config } from '@config'
 
 import { styles } from './leaderboard-daily-winnings.styles'
-import { GAME_LIST_TYPE } from '@constants'
 
 type DailyWinningsProps = {
   type : 'home' | 'leaderboard'
@@ -18,12 +19,16 @@ type DailyWinningsProps = {
 const buttonsConfig = {
   home: {
     winButtons: {
-      leftButton: {
-        title: 'View Cash Promotion',
-        navigateTo: 'Leaderboards',
-        navigationParams: {}
-      },
       rightButton: {
+        title: 'What are LBs?',
+        navigateTo: 'BrowserView',
+        navigationParams: {
+          uri: config.LEADERBOARD_DETAILS,
+          title: 'What are LBs?',
+          showHeader: true
+        }
+      },
+      leftButton: {
         title: 'Withdraw now',
         navigateTo: 'CashierCommission',
         navigationParams: {}
@@ -31,14 +36,18 @@ const buttonsConfig = {
     },
     notWinButtons: {
       leftButton: {
-        title: 'View Cash Promotion',
+        title: 'View Cash LBs',
         navigateTo: 'Leaderboards',
         navigationParams: {}
       },
       rightButton: {
-        title: 'Earn more',
-        navigateTo: 'HomeCashGames',
-        navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME }
+        title: 'What are LBs?',
+        navigateTo: 'BrowserView',
+        navigationParams: {
+          uri: config.LEADERBOARD_DETAILS,
+          title: 'What are LBs?',
+          showHeader: true
+        }
       },
     }
   },
@@ -118,7 +127,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
     <View style={styles.ImageBgContentContainer}>
       <Image source={images.image_leaderboard_daily_winnings_no_winning} style={styles.NoWinningHeaderIcon} />
       <View style={styles.NoWinningTitleContainer}>
-        <Text style={styles.TitleText}>No winnings yet!</Text>
+        <Text style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</Text>
         <Text style={styles.NoWinningSubTitleText}>Click here and view all winnings</Text>
       </View>
     </View>
@@ -128,7 +137,7 @@ export const LeaderboardDailyWinnings = observer((props: DailyWinningsProps) => 
     <View style={styles.ImageBgContentContainer}>
       <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>Your Daily Winnings</Text>
+        <Text style={styles.TitleText}>LB Winnings Today</Text>
         <Text style={styles.WinningSubTitleText}>Click here and view all winnings</Text>
       </View>
       <View style={styles.DailyEarningsContainer}>
