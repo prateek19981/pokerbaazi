@@ -230,6 +230,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       if (store.isLobbyConnected) {
         await Promise.all([await fetchZoomList(), await fetchData()])
         setFetchingData(false)
+        if (openingTable) {
+          setOpeningTable(false)
+        }
       }
     })
   }, [store.isLobbyConnected])

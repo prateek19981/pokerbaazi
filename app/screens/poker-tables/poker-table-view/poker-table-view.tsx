@@ -39,6 +39,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+  const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
@@ -281,7 +282,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isReady, table.isActive])
 
   useEffect(() => {
-    if (table.isReady) table.eventQueueManager.executeInitEvent()
+    if (table.isReady) {
+      table.eventQueueManager.executeInitEvent()
+      if (openingTable) {
+        setOpeningTable(false)
+      }
+    }
   }, [table.isReady])
 
   useEffect(() => {

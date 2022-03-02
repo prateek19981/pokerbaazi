@@ -17,7 +17,7 @@ export const PokerSetTables = observer(
     const tourneyTables = useRef(null)
     const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
     const openTableList = useRef([])
-    const { setOpeningTable } = store.HomeCashGamesGroupsStore
+    const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
     const showTourneyStartAlert = useCallback(
       table => {
@@ -88,8 +88,10 @@ export const PokerSetTables = observer(
               }
             })
           }
-          setOpeningTable(false)
         } catch (e) {
+          if(openingTable){
+            setOpeningTable(false)
+          }
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
         }
       }

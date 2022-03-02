@@ -167,7 +167,10 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     leaveZoomLobby: flow(function* () {
-      yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+      if (roomJoined) {
+        yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      }
       self.setZoomLobby('', '')
     }),
     joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {
