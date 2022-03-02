@@ -15,19 +15,23 @@ const requestUserPermission = async () => {
 }
 
 export const getFirebaseNotificationToken = async (onTokenRefresh?: TokenRefreshCallback) => {
-  if (await requestUserPermission()) {
-    const token = await messaging().getToken()
-    if (token) {
-      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-    }
-    messaging().onTokenRefresh(async (deviceToken) => {
-      const user: any = await getFirebaseUser()
-      const firebaseIdToken = await user.getIdToken()
-      onTokenRefresh && onTokenRefresh({ deviceToken, firebaseIdToken })
+  try {
+    if (await requestUserPermission()) {
+      const token = await messaging().getToken()
+      if (token) {
+        Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+      }
+      messaging().onTokenRefresh(async (deviceToken) => {
+        const user: any = await getFirebaseUser()
+        const firebaseIdToken = await user.getIdToken()
+        onTokenRefresh && onTokenRefresh({ deviceToken, firebaseIdToken })
 
-      Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
-    })
-    return token
+        Storage.saveString(config.FIREBASE_CONFIG.notificationTokenStorageKey, token, Device.isRelease)
+      })
+      return token
+    }
+  } catch (error) {
+    return ''
   }
   return ''
 }
