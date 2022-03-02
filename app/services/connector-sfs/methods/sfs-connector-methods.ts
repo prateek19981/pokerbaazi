@@ -33,6 +33,7 @@ export const DEALER_CHAT = 'game.dealer_chat'
 export const USER_BALANCE_INFO = 'zoomlobby.user_balance_info'
 export const GAME_USER_BALANCE = 'game.user_balance_info'
 export const THEME_ENGINE = 'lobby.theme_engine'
+export const ZOOM_JOIN_SIMILAR_TABLE = 'zoomlobby.join_similar_table'
 
 /** Auto responses from server **/
 
