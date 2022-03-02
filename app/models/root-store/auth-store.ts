@@ -7,7 +7,7 @@ import {
   getCommonParams,
   addLoginEvent,
   getAvatarIcon,
-  AppGeoLocation, parseBool,
+  AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
@@ -190,7 +190,6 @@ const authSessionActions = (self) => ({
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
-                // self.checkLocation(gameAuthToken)
                 self.isLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)

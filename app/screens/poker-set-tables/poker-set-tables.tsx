@@ -16,10 +16,8 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async() => {
-      console.log('sessionId', sessionId)
       if (sessionId && sessionId !== '') {
         const locationResult = await Api.gameLoginLocationCheck(sessionId)
-        console.log('checkLocation locationResult', locationResult)
         if (locationResult?.kind === 'ok') {
           const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'])
           if (!isLocationAllowed) {
