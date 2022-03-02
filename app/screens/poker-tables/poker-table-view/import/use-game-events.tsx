@@ -13,6 +13,7 @@ import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
+import { Logger } from '../../../../services/logger'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -133,7 +134,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      console.log(`Frontend Event-${event}`, JSON.stringify(params))
+      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Frontend Event-${event} params - ${JSON.stringify(params)}`)
 
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom

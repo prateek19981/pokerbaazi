@@ -9,6 +9,7 @@ import { v4 as uuid } from 'uuid'
 
 import { MAX_OPEN_TABLES } from '@constants'
 import { Sentry } from '@services'
+import { Logger } from '../../services/logger'
 
 export const PokerSetTables = observer(
   () => {
@@ -57,7 +58,7 @@ export const PokerSetTables = observer(
           openTableList.current = []
         }
       } else if (event === 'zoom-go-to-table') {
-        console.log(`Event Zoom go to table`, data)
+        Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
         try {
           // const alreadyExistingTable = store.PokerTables.openTables.find((table) => table.roomId === data.tableName)
           // if (alreadyExistingTable) {

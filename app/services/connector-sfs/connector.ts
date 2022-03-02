@@ -59,6 +59,7 @@ import EventEmitter from 'events'
 import { config } from '@config'
 import { v4 as uuid } from 'uuid'
 import { JOIN_SIMILAR_SUCCESS } from './constants'
+import { Logger } from '../logger'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -603,8 +604,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
-      console.log(`Backend - Event name - ${evtParams.cmd} Address - ${this.address} params - `, JSON.stringify(JSON.parse(evtParams.params.getUtfString('data')) || {})
-      )
+      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
     }
 
     if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
