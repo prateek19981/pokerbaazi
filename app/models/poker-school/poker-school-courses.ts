@@ -5,7 +5,7 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
 import { SNACKBAR_STATUS } from '@constants'
-import { formatHMSToSec, formatStringToHHMMSS } from '@utils'
+import { formatHMSToSec, formatStringToHHMMSS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 const initialState = {
   courses: [],
@@ -444,9 +444,6 @@ export const PokerSchoolCoursesModel = types
       } else {
         self.nextItem = self.activeList.find(item => (item?.type === SchoolItemType.VIDEO && self.videoStatus[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) || (item?.type === SchoolItemType.QUIZ && self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[item.id]?.status !== SchoolQuizVideoFinalStatus.COMPLETED)) ?? self.activeList[currentItemIndex]
       }
-      // self.nextItem = (currentItemIndex + 1 < self.activeList.length)
-      //   ? self.activeList[currentItemIndex + 1].chapterNumber
-      //     ? self.activeList[currentItemIndex + 2] : self.activeList[currentItemIndex + 1] : self.activeList[currentItemIndex]
     },
 
     getCurrentItemFromActiveList(currentItemId) {
@@ -486,6 +483,45 @@ export const PokerSchoolCoursesModel = types
 
     getSchoolLastSeenCoursesVideo() {
       self.userLastSeenCoursesVideo = { ...self.userLastSeenCoursesVideo, ...self.rootStore.PokerSchoolStore.appLastSeenCoursesComponent }
+    },
+
+    checkIfCourseCompleted(courseId, ScreenId) {
+      let videoCount = 0; let quizCount = 0; let completedVideoCount = 0; let completedQuizCount = 0
+      if (ScreenId === 'PokerSchoolLearning') {
+        self.learningCoursesChapterDetails[courseId].forEach(chapterObj => {
+          if (chapterObj.type === SchoolItemType.VIDEO) videoCount = videoCount + 1
+          if (chapterObj.type === SchoolItemType.QUIZ) quizCount = quizCount + 1
+          if (self.videoStatus[chapterObj.id] && chapterObj.type === SchoolItemType.VIDEO) {
+            if (self.videoStatus[chapterObj.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+              completedVideoCount = completedVideoCount + 1
+            }
+          } else if (self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[chapterObj.id] && chapterObj.type === SchoolItemType.QUIZ) {
+            if (self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[chapterObj.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+              completedQuizCount = completedQuizCount + 1
+            }
+          }
+        })
+        if (videoCount === completedVideoCount && quizCount === completedQuizCount) {
+          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, { completedCourseId: self.learningCoursesObj[courseId].courseId, completedCourseName: self.learningCoursesObj[courseId].name })
+        }
+      } else if (ScreenId === 'PokerSchoolChapter' || ScreenId === 'PokerSchoolIndividualCourse') {
+        self.courseChapterDetails.forEach(course => {
+          if (course.type === SchoolItemType.VIDEO) videoCount = videoCount + 1
+          if (course.type === SchoolItemType.QUIZ) quizCount = quizCount + 1
+          if (self.videoStatus[course.id] && course.type === SchoolItemType.VIDEO) {
+            if (self.videoStatus[course.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+              completedVideoCount = completedVideoCount + 1
+            }
+          } else if (self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[course.id] && course.type === SchoolItemType.QUIZ) {
+            if (self.rootStore.PokerSchoolStore.Quiz.userQuizzesResponses[course.id]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
+              completedQuizCount = completedQuizCount + 1
+            }
+          }
+        })
+        if (videoCount === completedVideoCount && quizCount === completedQuizCount) {
+          trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_COURSE_COMPLETED, self.rootStore.AuthStore, { completedCourseId: self.courseDetails.courseId, completedCourseName: self.courseDetails.name })
+        }
+      }
     },
 
     clearVideosData() {

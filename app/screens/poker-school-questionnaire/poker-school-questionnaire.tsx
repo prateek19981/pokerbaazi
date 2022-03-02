@@ -39,7 +39,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
   const randomNumberRef = useRef(randomNumberGenerator())
 
   const { questionnaire, totalQuestions, userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { quizType } = store.PokerSchoolStore.Courses
+  const { currentCourseId, quizType } = store.PokerSchoolStore.Courses
 
   const isShowSolution = userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED && enabledSolution
   const quizStatus = userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED && enabledSolution ? StatusType.COMPLETED : null
@@ -105,6 +105,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       } else {
         setIsQuizSubmitted(true)
         await sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, SchoolQuizVideoFinalStatus.COMPLETED)
+        store.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
         // await store.PokerSchoolStore.fetchUserProgress()
         await store.PokerSchoolStore.Badge.fetchEarnedBadge()
         await store.PokerSchoolStore.Badge.getEarnedBadge()
