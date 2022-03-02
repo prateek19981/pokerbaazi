@@ -134,6 +134,7 @@ export const TRACK_EVENTS = {
   // POKER SCHOOL EVENTS
   POKER_SCHOOL_LANGUAGE_CHOICE: "language_choice",
   POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
+  POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
 }
 
 const parseString = (value:any) => {
