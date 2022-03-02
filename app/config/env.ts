@@ -152,6 +152,8 @@ export default {
   BAAZI_FAIR_PLAY: 'https://mobile.pokerbaazi.com/static-web/fairplay.html',
   SATELLITE_EXPLANATION: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
   FTD_BONUS_DETAILS: 'https://mobile.pokerbaazi.com/static-web/ftd-msite.html',
+  LEADERBOARD_DETAILS: 'https://mobile.pokerbaazi.com/static-web/leaderboard-msite.html',
+
   SUPPORT_CONFIG: {
     EMAIL_ID: 'playerrelations@pokerbaazi.com',
   },

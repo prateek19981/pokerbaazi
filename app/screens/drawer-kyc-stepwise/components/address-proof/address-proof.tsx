@@ -194,7 +194,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
       {
         clicked_item_text: buttonText,
-        document_type: addressProof?.documents?.documentType
+        document_type: formState.inputValues.documentType || ''
       }
     )
     await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof'])

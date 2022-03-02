@@ -20,6 +20,7 @@ export function useIsMounted() {
 export const useRegisterHook = () => {
   const navigation = useNavigation()
   const [isLoading, setLoading] = useState<boolean>(false)
+  const [isSuccessful, setSuccessful] = useState<boolean>(false)
   const [validationErrors, setValidationErrors] = useState({})
   const store = useStores()
   const { signUpOtp } = store.AuthStore
@@ -34,9 +35,11 @@ export const useRegisterHook = () => {
     if (typeof apiStatus === 'boolean' && apiStatus) {
       const isLoginSuccess = await store.AuthStore.login()
       if (isLoginSuccess) {
+        setSuccessful(true)
         addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code'], screenId)
       }
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
+      setSuccessful(true)
       if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
         navigation.navigate('GuestOneTimePassword', {
           creds,
@@ -54,6 +57,7 @@ export const useRegisterHook = () => {
       }
     } else if ('errCode' in apiStatus) {
       const apiError = apiStatus
+      setSuccessful(false)
       if ([ERROR_CODES.ALREADY_GOT_REFER_BENEFITS, ERROR_CODES.REFER_FROM_SAME_DEVICE].includes(apiError?.errCode)) {
         creds.extras['bypass_refer_check'] = true
         handleSignUpOtp({ ...creds }, screenId)
@@ -73,5 +77,5 @@ export const useRegisterHook = () => {
     }, screenId)
   }
 
-  return { isLoading, submitSignUpDetails, validationErrors }
+  return { isLoading, submitSignUpDetails, validationErrors, isSuccessful }
 }

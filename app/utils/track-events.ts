@@ -141,6 +141,10 @@ const parseString = (value:any) => {
   return String(value ?? '')
 }
 
+export const getAppInstanceId = async () => {
+  return await analytics().getAppInstanceId()
+}
+
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
@@ -419,7 +423,7 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
   try {
     const data = {
       ...eventData,
-      app_instance_id: await analytics().getAppInstanceId(),
+      app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),
       user_registration_status: parseString(!!authDetails.isLoggedIn),

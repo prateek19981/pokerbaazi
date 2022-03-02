@@ -55,7 +55,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
   const { registerScreen } = store.AppStaticConfigStore
@@ -131,7 +131,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
   }
 
   React.useEffect(() => {
-    if (mobile && username && !isLoading && Object.keys(validationErrors).length === 0) {
+    if (isSuccessful === true) {
       trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
@@ -141,7 +141,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
         }
       )
     }
-  }, [Object.keys(validationErrors).length])
+  }, [isSuccessful])
 
   // edges={Device.isIOS ? ['bottom'] : []}
   return (

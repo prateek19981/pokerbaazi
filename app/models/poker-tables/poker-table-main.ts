@@ -86,6 +86,7 @@ const EmojiUsedModel = types.model({
   'emojiId-19': 0,
   'emojiId-20': 0,
   'emojiId-21': 0,
+  'emojiId-22': 0,
   counter: 0
 })
 
