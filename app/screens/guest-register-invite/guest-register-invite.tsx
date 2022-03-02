@@ -69,7 +69,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForInviteCode, setErrorMsgForInviteCode] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
   const { signUpCode = '' } = route.params || {}
 
   useEffect(() => {

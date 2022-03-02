@@ -20,6 +20,7 @@ import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 
 import { styles } from './bank-account.styles'
+import analytics from '@react-native-firebase/analytics'
 
 const screenId = 'KycBankAccount'
 
@@ -83,6 +84,11 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
 
   const onSuccess = () => {
+    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: buttonText
+      }
+    )
     trackCustomEvent(TRACK_EVENTS.KYC_SUCCESSFUL, store.AuthStore,
       {
         clicked_item_text: buttonText
@@ -111,6 +117,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: accountNumber,
       ifsc_code: ifscNumber,
       bank_name: bankName,
+      ga_client_id: await analytics().getAppInstanceId()
     }
     setIsLoading(true)
     trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
@@ -148,6 +155,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: formState.inputValues.accountNumber,
       ifsc_code: formState.inputValues.ifscNumber,
       bank_name: formState.inputValues.bankName,
+      ga_client_id: await analytics().getAppInstanceId()
     }
 
     setIsLoading(true)
@@ -180,16 +188,6 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
         releaseDocument === BonusReleaseDocType.BANK
       )
     ) {
-      trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
-        {
-          clicked_item_text: buttonText
-        }
-      )
-      trackCustomEvent(TRACK_EVENTS.KYC_SUCCESSFUL, store.AuthStore,
-        {
-          clicked_item_text: buttonText
-        }
-      )
       navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
     }
     setIsLoading(false)

@@ -59,7 +59,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
   const { registerScreen } = store.AppStaticConfigStore
@@ -139,7 +139,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   }
 
   useEffect(() => {
-    if (mobile && username && !isLoading && Object.keys(validationErrors).length === 0) {
+    if (isSuccessful === true) {
       trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
@@ -149,7 +149,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
         }
       )
     }
-  }, [Object.keys(validationErrors).length])
+  }, [isSuccessful])
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
