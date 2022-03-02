@@ -55,7 +55,6 @@ export const FTDBonusProgress = (props: Props) => {
           >
             <CustomImage style={styles.InfoIconImage} source={images['image_info']} />
           </Tooltip>
-
         </View>
       </View>
       <View style={styles.TotalEligibleContainer}>
@@ -91,7 +90,7 @@ export const FTDBonusProgress = (props: Props) => {
   )
 
   return (
-    <View >
+    <View>
       <LockedUnlockedStats />
       <ProgressView />
     </View>

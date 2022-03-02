@@ -106,6 +106,8 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         setIsQuizSubmitted(true)
         await sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, SchoolQuizVideoFinalStatus.COMPLETED)
         // await store.PokerSchoolStore.fetchUserProgress()
+        await store.PokerSchoolStore.Badge.fetchEarnedBadge()
+        await store.PokerSchoolStore.Badge.getEarnedBadge()
         setIsQuizSubmitted(false)
         navigation.navigate('PokerSchoolScores', { goBackRoute, quizId })
       }

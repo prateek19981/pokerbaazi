@@ -8,15 +8,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
-import {
-  IconFooter,
-  ScreenBlocker,
-  ActiveTableBadge,
-  BannerModal,
-  BonusModal,
-  CustomImage,
-  AppBlockModal,
-} from '@components'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal, AppBlockModal } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
@@ -437,6 +429,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
+      <PokerSchoolWelcomeModal/>
       <PokerSetTables />
     </>
   )

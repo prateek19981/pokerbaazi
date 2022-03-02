@@ -55,7 +55,8 @@ const initialState = {
   starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
   ratingSubmitting: false,
   userLastSeenCoursesVideo: {},
-  userLastSeenCoursesVideoData: []
+  userLastSeenCoursesVideoData: [],
+  badgeAchieved: []
 }
 
 export const PokerSchoolCoursesModel = types
@@ -109,7 +110,8 @@ export const PokerSchoolCoursesModel = types
     starRating: { 1: false, 2: false, 3: false, 4: false, 5: false },
     ratingSubmitting: false,
     userLastSeenCoursesVideo: {},
-    userLastSeenCoursesVideoData: []
+    userLastSeenCoursesVideoData: [],
+    badgeAchieved: []
   }))
   .actions(self => ({
     getCoursesFilters(courses) {
@@ -247,8 +249,6 @@ export const PokerSchoolCoursesModel = types
       try {
         const { msg } = yield Api.getSchoolCourses()
         self.courses = msg.courses
-        self.getFilteredCourses()
-        self.getCoursesFilters(self.courses)
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesFailed', sentryLogText: 'getSchoolCourses' })
       }
@@ -408,12 +408,14 @@ export const PokerSchoolCoursesModel = types
     postUserSchoolVideoProgress: flow(function* (screenId: string, payload: any) {
       try {
         self.isVideoCompleted = true
-        yield Api.postUserSchoolProgress(payload)
+        self.badgeAchieved = []
+        const { msg } = yield Api.postUserSchoolProgress(payload)
         self.videoStatus[payload.bulkData[0].componentId] = {
           status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.videoStatus[payload.bulkData[0].componentId].status,
           watchedTime: self.videoStatus[payload.bulkData[0].componentId].watchedTime,
         }
         self.videoStatus = { ...self.videoStatus }
+        self.badgeAchieved = msg?.badgeAchieved
         self.isVideoCompleted = false
       } catch (error) {
         self.videoStatus[payload.bulkData[0].componentId] = {

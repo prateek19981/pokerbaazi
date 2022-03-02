@@ -3,16 +3,15 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { CustomTouchableOpacity, HowToCard } from '@components'
-import { GAME_LIST_TYPE } from '@constants'
+import { BonusOverviewType, GAME_LIST_TYPE } from '@constants'
 
-import { BonusOverviewType } from './models'
 import { FTDBonusProgress } from './components/ftd-bonus-progress/ftd-bonus-progress'
 import { FTDOverallStats } from './components/ftd-overall-stats/ftd-overall-stats'
 import { BonusClaimedHeader } from './components/bonus-claimed-header/bonus-claimed-header'
-import { styles } from './styles'
+import { styles } from './ftd-bonus-details-styles'
 
 type Props = {
-  ftdBonusDetails: BonusOverviewType,
+  ftdBonusDetails: BonusOverviewType
   title: string
 }
 
@@ -20,25 +19,38 @@ export const OverallStats = (props: Props) => {
   const { ftdBonusDetails, title = '' } = props
   const navigation = useNavigation()
 
-  const handleProgressButtonPress = useRef(() => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })).current
+  const handleProgressButtonPress = useRef(() =>
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME }),
+  ).current
 
   const StatsProgressButton = () => (
-    <CustomTouchableOpacity activeOpacity={0.9} onPress={handleProgressButtonPress} style={styles.ProgressButtonContainer}>
+    <CustomTouchableOpacity
+      activeOpacity={0.9}
+      onPress={handleProgressButtonPress}
+      style={styles.ProgressButtonContainer}
+    >
       <Text style={styles.ProgressButtonText}>{title}</Text>
     </CustomTouchableOpacity>
   )
 
   return (
     <View>
-      {
-        (ftdBonusDetails.eligibleBonus !== ftdBonusDetails.unlockedBonus) || ftdBonusDetails.eligibleBonus === 0
-          ? <>
-            <FTDOverallStats expiringOn={ftdBonusDetails.expiringOn} lockedBonus={ftdBonusDetails.lockedBonus} expiredBonus={ftdBonusDetails.expiredBonus} />
-            <FTDBonusProgress unlockedBonus={ftdBonusDetails.unlockedBonus} totalEligible={ftdBonusDetails.eligibleBonus} />
-            <HowToCard />
-          </>
-          : <BonusClaimedHeader claimedBonus={ftdBonusDetails.unlockedBonus} />
-      }
+      {ftdBonusDetails.eligibleBonus !== ftdBonusDetails.unlockedBonus || ftdBonusDetails.eligibleBonus === 0 ? (
+        <>
+          <FTDOverallStats
+            expiringOn={ftdBonusDetails.expiringOn}
+            lockedBonus={ftdBonusDetails.lockedBonus}
+            expiredBonus={ftdBonusDetails.expiredBonus}
+          />
+          <FTDBonusProgress
+            unlockedBonus={ftdBonusDetails.unlockedBonus}
+            totalEligible={ftdBonusDetails.eligibleBonus}
+          />
+          <HowToCard />
+        </>
+      ) : (
+        <BonusClaimedHeader claimedBonus={ftdBonusDetails.unlockedBonus} />
+      )}
       <StatsProgressButton />
     </View>
   )

@@ -10,9 +10,21 @@ export class PostUserSchoolProgress implements BaseApiHandler {
    */
   async invoke(payload): Promise<DefaultResult> {
     const result = await ApiService.getInstance().post(API_PATH.POST_SCHOOL_DATA, payload, {
-      baseURL: config.SCHOOL_API
+      baseURL: config.SCHOOL_API,
+      transformResponse: this.transformResponse
+
     })
     const { data = {}, kind = '' } = result
     return { kind, msg: data }
+  }
+
+  transformResponse(response) {
+    const responseObj: any = {
+      badgeAchieved: [],
+    }
+    if (response.data?.length) {
+      responseObj.badgeAchieved = response.data
+    }
+    return responseObj
   }
 }

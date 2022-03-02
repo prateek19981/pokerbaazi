@@ -148,7 +148,8 @@ export const styles = StyleSheet.create({
     marginTop: 50,
     flexDirection: 'row',
     marginHorizontal: 28,
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    marginBottom: 20
   } as ViewStyle,
 
   NextButton: {
@@ -195,6 +196,20 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   modalHeight: {
-    height: Device.screenHeight * 0.1
-  }
+    height: Device.screenHeight * 0.1,
+  },
+
+  ContainerProgress: {
+    height: 4,
+    borderRadius: 20,
+    backgroundColor: colors.palette.grayE4,
+    marginBottom: 4,
+    marginTop: 12,
+  } as ViewStyle,
+
+  Progress: {
+    backgroundColor: colors.palette.blue06,
+  } as ViewStyle,
+
+  ScrollContainer: { paddingBottom: 20 }
 })

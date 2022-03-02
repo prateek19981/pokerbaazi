@@ -145,6 +145,9 @@ export const API_PATH = {
   POST_VIDEO_RATING: '/postuserfeedback',
   RETRIEVE_LAST_SEEN_COURSE_COMPONENT: '/getlastseen',
   POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
+  SCHOOL_BADGE_HEADER: '/badgeheader',
+  SCHOOL_EARNED_BADGE: '/badgedetail',
+  SCHOOL_WELCOME_BADGE: '/welcomebadge'
 }
 
 // Axios config

@@ -189,7 +189,7 @@ const TourneyWinRefundConfig = {
     dropDownLabel: 'View Details',
     dropDownList: [
       {
-        label: 'Auto satty winner refund',
+        label: 'Satty Ticket',
         subLabel: 'You already have a ticket to __TOURNAMENT__',
         active: true,
         transType: 'satty_refund'

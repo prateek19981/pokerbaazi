@@ -146,6 +146,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       sendVideoProgressEvery20SecRef.secondsElapsed = 0
       if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
         await sendVideoProgressRequest(videoStatus[currentItemIdRef.currentItemId]?.watchedTime, SchoolQuizVideoFinalStatus.COMPLETED)
+        await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
+        await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
     }

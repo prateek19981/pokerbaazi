@@ -6,10 +6,9 @@ import moment from 'moment'
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import {
   convertNumberToCommasKLC,
-  DATE_FORMAT,
+  DATE_FORMAT, formatDate,
   getCountDownTime,
   getFormattedDate,
-  getMomentDateFormat,
   images,
 } from '@utils'
 import { translate } from '@translate'
@@ -164,7 +163,7 @@ export const LeaderboardTournamentListItem = ({ item, listType }) => {
       <View style={styles.FooterContainer}>
         <CustomImage source={images['image_calendar']} style={styles.CalendarIcon} />
         <Text style={styles.Date}>
-          {getMomentDateFormat(item.startDate, DATE_FORMAT.L_L)} - {getMomentDateFormat(item.endDate, DATE_FORMAT.L_L)}
+          {formatDate(item.startDate, DATE_FORMAT.L_L)} - {formatDate(item.endDate, DATE_FORMAT.L_L)}
         </Text>
         <View style={[styles.ActiveTextContainer, buttonStyle]}>
           <Text style={[styles.ActiveText, textStyle]}>{text}</Text>
