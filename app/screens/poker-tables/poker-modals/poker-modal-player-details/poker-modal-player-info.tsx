@@ -454,7 +454,7 @@ export const PlayerInfo = memo(
       return (
         <FlatList
           data={emojiData}
-          numColumns={4}
+          numColumns={3}
           renderItem={renderItem}
           keyExtractor={item => `${item.id}`}
           maxToRenderPerBatch={8}

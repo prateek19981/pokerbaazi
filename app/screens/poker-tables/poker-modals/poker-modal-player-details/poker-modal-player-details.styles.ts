@@ -405,8 +405,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   LottieIcon: {
-    height: Device.horizontalScale(72),
-    width: Device.horizontalScale(72)
+    height: Device.horizontalScale(90),
+    width: Device.horizontalScale(90)
   } as ImageStyle,
 
   NotesInputContainer: {

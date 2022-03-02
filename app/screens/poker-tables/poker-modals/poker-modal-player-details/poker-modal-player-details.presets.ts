@@ -23,6 +23,7 @@ export default {
     { source: Emoji.lottie19, image: images['emoji_image_19'], id: 19 },
     { source: Emoji.lottie20, image: images['emoji_image_20'], id: 20 },
     { source: Emoji.lottie21, image: images['emoji_image_21'], id: 21 },
+    { source: Emoji.lottie22, image: images['emoji_image_22'], id: 22 },
   ],
 
   throwingObjects: [
