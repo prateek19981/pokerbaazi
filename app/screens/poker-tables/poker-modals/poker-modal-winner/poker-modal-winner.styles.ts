@@ -113,7 +113,6 @@ export const styles = StyleSheet.create({
     textShadowRadius: 1,
     includeFontPadding: false,
     textAlign: 'center',
-    flex: 0.3,
   } as TextStyle,
 
   WinnerAmount: {

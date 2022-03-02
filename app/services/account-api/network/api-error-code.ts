@@ -12,7 +12,7 @@
  *  401001: Invalid Credentials
  *  401002: Invalid Token
  *  401003: Token expired
- *  401004: Poker beak
+ *  401004: Poker break
  *  401005: Token Not Provided
  *  401007: Login in somewhere else
  *  401009: Only 2 signups allowed in a device every 24 hours
