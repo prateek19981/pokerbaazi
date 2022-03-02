@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 

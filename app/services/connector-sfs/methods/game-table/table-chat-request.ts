@@ -26,7 +26,7 @@ function getCurrentUserSeatId(this: RoomHandler, params: any) {
   const userName = getUserName.call(this, params)
   const user = list.find((_user) => _user.username === userName)
 
-  return user.seatId
+  return { seatId: user.seatId, userId: user.userId }
 }
 
 function chatMessageInfo(this: RoomHandler, params: any) {
@@ -42,14 +42,15 @@ function chatMessageInfo(this: RoomHandler, params: any) {
     replyMessageType: null,
     voiceDuration: null,
   }
+  const { seatId, userId } = getCurrentUserSeatId.call(this, params)
   result.username = this.parseString(params.userName)
   result.message = this.parseString(params.message)
   result.replyUsername = this.parseString(params.replyToUsername)
   result.replyMessage = this.parseString(params.replyToMessage)
   result.replyMessageType = this.parseString(params.replyToMessageType)
   result.avatarId = this.parseInt(params.avatarNumber)
-  result.seatId = getCurrentUserSeatId.call(this, params)
-  result.userId = this.parseString(SfsConnector.username)
+  result.seatId = this.parseInt(seatId)
+  result.userId = this.parseInt(userId)
   result.path = getMessagePath(params.voiceMessage, params.userName)
   result.voiceDuration = this.parseInt(params.voiceDuration)
 

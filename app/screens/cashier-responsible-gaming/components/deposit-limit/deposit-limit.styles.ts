@@ -1,10 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  ScreenContainer: {
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow
+  } as ViewStyle,
+
   MainContainer: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2
+    backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
   FullFlex: {
@@ -111,7 +116,7 @@ export const styles = StyleSheet.create({
   InputContainerText: {
     fontSize: 18,
     fontFamily: fonts.regular,
-    color: colors.palette.darkGrey,
+    color: colors.cardViewPrimaryLabelColor,
     textAlign: 'right'
   } as TextStyle,
 
@@ -130,7 +135,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     lineHeight: 20,
-    color: colors.palette.black933,
+    color: colors.cardViewPrimaryLabelColor,
     marginBottom: 4
   } as TextStyle,
 
@@ -185,7 +190,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.darkGrey
+    color: colors.cardViewPrimaryLabelColor
   } as TextStyle,
 
   DescText: {
@@ -235,7 +240,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   FooterContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     paddingTop: 15,
     paddingBottom: 20
   } as ViewStyle

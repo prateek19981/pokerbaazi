@@ -133,7 +133,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
       confirmPassword: formState.inputValues.confirmPassword,
     })
 
-    if (errors && errors.confirmPassword) {
+    if (errors?.confirmPassword) {
       dispatch({ type: FORM_INPUT_UPDATE, value: formState.inputValues.confirmPassword, errorMsg: errors.confirmPassword[0], input: 'confirmPassword' })
       return
     }
@@ -148,7 +148,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
           password: formState.inputValues.newPassword,
           confirmPassword: text,
         })
-        if (errors && errors.confirmPassword) {
+        if (errors?.confirmPassword) {
           dispatch({
             type: FORM_INPUT_UPDATE,
             value: text,
@@ -165,7 +165,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
           password: formState.inputValues.newPassword,
           confirmPassword: text,
         })
-        if (errors && errors.confirmPassword) {
+        if (errors?.confirmPassword) {
           dispatch({
             type: FORM_INPUT_UPDATE,
             value: formState.inputValues.confirmPassword,
@@ -212,7 +212,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'Current Password'}
               value={formState.inputValues.currentPassword}
               maxLength={CODE_LENGTH.max}
@@ -226,7 +226,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
               editable={!isLoading}
             />
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'New Password'}
               value={formState.inputValues.newPassword}
               maxLength={CODE_LENGTH.max}
@@ -243,7 +243,7 @@ export const GuestPasswordExpired: React.FunctionComponent<GuestPasswordExpiredP
             />
             {showPasswordStrength === 'newPassword' ? <PasswordProgress text={formState.inputValues.newPassword} qualifiedConditions={ getQualifiedConditions}/> : null}
             <BetterInput
-              containerStyle={{ marginTop: 30 }}
+              containerStyle={styles.InputContainer}
               placeholder={'Confirm New Password'}
               value={formState.inputValues.confirmPassword}
               maxLength={CODE_LENGTH.max}

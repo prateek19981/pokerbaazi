@@ -1,19 +1,21 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { CustomImage } from '@components'
+
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
-import { styles } from './stage-levels.styles'
 import { translate } from '@translate'
+
 import { StageLevelProps } from './stage-levels.props'
+import { styles } from './stage-levels.styles'
 
 const StageLevels: React.FunctionComponent<StageLevelProps> = observer(props => {
   const { data, onPressNudge, item } = props
   const renderPokeFriendsButton = title => {
     return (
-      <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.referralName)}>
+      <CustomTouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.referralName)}>
         <Text style={styles.NudgeButtonText}>{translate('inviteAndEarn.friendsInvited.pokeFriendButton')}</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -52,9 +54,9 @@ const StageLevels: React.FunctionComponent<StageLevelProps> = observer(props => 
           </Text>
         </View>
         {DOC.status === 'active' && (
-          <TouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.releaseMethod, item.referralName)}>
+          <CustomTouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(DOC.releaseMethod, item.referralName)}>
             <Text style={styles.NudgeButtonText}>{translate('inviteAndEarn.friendsInvited.activeStagePokeButton')}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
       </View>
     )

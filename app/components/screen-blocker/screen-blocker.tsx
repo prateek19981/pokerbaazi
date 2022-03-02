@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { Animated, ActivityIndicator, TextInput, View, TouchableOpacity, Text } from 'react-native'
+import { Animated, ActivityIndicator, TextInput, View, Text } from 'react-native'
 
 import { colors, Icon } from '@theme'
 import { images, randomNumberGenerator } from '@utils'
@@ -10,6 +10,7 @@ import { CustomImage } from '../custom-image'
 
 import { ScreenBlockerProps } from './screen-blocker.props'
 import { styles } from './screen-blocker.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 export const FADE_DURATION = 200 // Should be same as blocks show/hide duration
 
@@ -33,7 +34,7 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
   const loaderRef = useRef<View>(null)
   const blockerMessageRef = useRef<TextInput>(null)
   const blockerFairPlayMessageRef = useRef<TextInput>(null)
-  const buttonRef = useRef<TouchableOpacity>(null)
+  const buttonRef = useRef<any>(null)
 
   const visibilityState = useRef<boolean>(defaultVisible)
   const timeoutRef = useRef<any>(null)
@@ -164,14 +165,17 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         underlineColorAndroid={null}
       />
 
-      <TextInput
-        style={styles.FairPlayText}
-        ref={blockerFairPlayMessageRef}
-        defaultValue={translate('pokerTable.fairPlayMessage')}
-        editable={false}
-        underlineColorAndroid={null}
-        multiline={true}
-      />
+      <View style={styles.FairPlayContainer}>
+        <CustomImage style={styles.BulbImage} source={images['image_bulb']}/>
+        <TextInput
+          style={styles.FairPlayText}
+          ref={blockerFairPlayMessageRef}
+          defaultValue={translate('pokerTable.fairPlayMessage')}
+          editable={false}
+          underlineColorAndroid={null}
+          multiline={true}
+        />
+      </View>
 
       <View style={styles.BottomViewContainer}>
         <View style={styles.SecuredByContainer}>
@@ -180,9 +184,9 @@ export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref) =>
         </View>
         <CustomImage style={styles.FairPlayImage} source={images.baazi_fair_play} resizeMode={'contain'}/>
         <View style={styles.ButtonContainer}>
-          <TouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
+          <CustomTouchableOpacity ref={buttonRef} style={styles.Button} onPress={onButtonPress}>
             <Text style={styles.ButtonText}>{buttonText}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     </Animated.View>

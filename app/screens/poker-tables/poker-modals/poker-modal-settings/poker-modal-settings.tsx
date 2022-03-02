@@ -1,11 +1,10 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Text, TextInput, View } from 'react-native'
 
-import { RangeSlider, SwipeModal, Switch } from '@components'
+import { CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus } from '@constants'
-import { config } from '@config'
 
 import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../../../models/poker-tables/poker-table-main'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -39,12 +38,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
   const preFlopList = useRef(initialPreFlops)
-  const preFlop = useRef<Array<TouchableOpacity>>([]).current
+  const preFlop = useRef<Array<View>>([]).current
   const preFlopSliderRef = useRef(null)
   const preFlopInputRef = useRef<Array<TextInput>>([]).current
 
   const betOptionsList = useRef(initialBetOptions)
-  const betOptions = useRef<Array<TouchableOpacity>>([]).current
+  const betOptions = useRef<Array<View>>([]).current
   const betOptionsSliderRef = useRef(null)
   const betOptionsInputRef = useRef<Array<TextInput>>([]).current
 
@@ -194,7 +193,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const renderListItem = ({ item, index }) => {
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         style={styles.ItemContainer}
         activeOpacity={1}
         disabled={item.isDisabled}
@@ -206,7 +205,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
           ref={ref => { switchRefs[index] = ref }}
           style={styles.SwitchStyle}
         />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -258,7 +257,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             getItemLayout={getItemLayout}
           />
 
-          <Text style={styles.SepratorText}>Customised Raise Actions</Text>
+          <Text style={styles.SeparatorText}>Customised Raise Actions</Text>
         </View>
 
         <View style={styles.FooterContainer}>
@@ -266,12 +265,9 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
           <View style={styles.SliderButtonsContainer}>
             {preFlopList.current.map((item, index) => (
-              <TouchableOpacity
-                ref={ref => {
-                  preFlop[index] = ref
-                }}
+              <CustomTouchableOpacity
+                ref={ref => { preFlop[index] = ref }}
                 disabled={(isPLO.current && preFlopList.current.length - 1 === index)}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
                 key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
@@ -294,7 +290,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                   editable={false}
                   underlineColorAndroid={null}
                 />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             ))}
           </View>
         </View>
@@ -320,11 +316,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
           <View style={styles.SliderButtonsContainer}>
             {betOptionsList.current.map((item, index) => (
-              <TouchableOpacity
-                ref={ref => {
-                  betOptions[index] = ref
-                }}
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+              <CustomTouchableOpacity
+                ref={ref => { betOptions[index] = ref }}
                 key={`button-${index}`}
                 style={[
                   styles.ButtonContainer,
@@ -346,7 +339,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
                   pointerEvents={'none'}
                   editable={false}
                 />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             ))}
           </View>
         </View>

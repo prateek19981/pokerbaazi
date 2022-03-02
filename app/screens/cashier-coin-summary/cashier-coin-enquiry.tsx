@@ -1,24 +1,27 @@
 import React, { useEffect, useState } from 'react'
-import { Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal } from '@components'
+import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import moment from 'moment'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import DateRangeIcon from './assets/date-range-icon.svg'
 import CoinsAccumulated from './assets/coins-accumulated.svg'
 
-import { styles } from './cashier-coin-enquiry.styles'
+import { makeStyles } from './cashier-coin-enquiry.styles'
+import { useTheme } from '@theme'
 
 export interface CashierCoinEnquiryProps {}
 
 const screenId = 'Cashier.CoinEnquiry'
 
 export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const [startDate, setStartDate] = useState(moment().subtract(30, 'day').format('YYYY-MM-DD'))
   const [endDate, setEndDate] = useState(moment().format('YYYY-MM-DD'))
@@ -66,24 +69,16 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
           <View style={styles.DateSectionContainer}>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(startDate).format('MMM DD YYYY')}</Text>
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.IconContainer}
-                onPress={() => setStartDatePickerVisibility(true)}
-              >
-                <DateRangeIcon height={24} width={24} />
-              </TouchableOpacity>
+              <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setStartDatePickerVisibility(true)}>
+                <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
+              </CustomTouchableOpacity>
             </View>
             <Text style={styles.DateSeparator}> - </Text>
             <View style={styles.DateContainer}>
               <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
-              <TouchableOpacity
-                activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                style={styles.IconContainer}
-                onPress={() => setEndDatePickerVisibility(true)}
-              >
-                <DateRangeIcon height={24} width={24} />
-              </TouchableOpacity>
+              <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setEndDatePickerVisibility(true)}>
+                <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
+              </CustomTouchableOpacity>
             </View>
           </View>
 
@@ -125,7 +120,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         isVisible={isStartDatePickerVisible}
         mode='date'
         headerTextIOS={'Select Start Date'}
-        display={Platform.OS === 'ios' ? 'inline' : 'default'}
+        display={Device.isIOS ? 'inline' : 'default'}
         maximumDate={new Date()}
         onConfirm={handleStartDateConfirm}
         onCancel={hideStartDatePicker}
@@ -139,7 +134,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         isVisible={isEndDatePickerVisible}
         mode='date'
         headerTextIOS={'Select End Date'}
-        display={Platform.OS === 'ios' ? 'inline' : 'default'}
+        display={Device.isIOS ? 'inline' : 'default'}
         maximumDate={new Date()}
         onConfirm={handleEndDateConfirm}
         onCancel={hideEndDatePicker}

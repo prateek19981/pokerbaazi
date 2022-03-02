@@ -1,11 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyFA,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContactTextContainer: {
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   ContactTextOne: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey90,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
@@ -52,13 +52,13 @@ export const styles = StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey57,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey57,
   } as TextStyle,
 
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     textAlign: 'right',
   } as TextStyle,
 
@@ -66,6 +66,13 @@ export const styles = StyleSheet.create({
     borderRadius: 5,
     height: 50,
     backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  RegistrationButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -92,6 +99,7 @@ export const styles = StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.regular,
     fontSize: 18,
+    color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   RegistrationBonusTextTwo: {
@@ -116,12 +124,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey47,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey47,
   } as TextStyle,
 
   TermsTextTwo: {
     fontFamily: fonts.medium,
-    color: colors.palette.grey47,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey47,
   } as TextStyle,
 
   Wrapper: {

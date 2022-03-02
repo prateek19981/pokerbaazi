@@ -1,12 +1,11 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } from 'react'
-import { View, Text, TextInput, Easing, Animated, TouchableOpacity } from 'react-native'
+import { View, Text, TextInput, Easing, Animated } from 'react-native'
 import { Button } from 'react-native-elements'
 
-import { CheckboxButtonGlow, CircularProgress, CustomImage, SwipeModal } from '@components'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
-import { config } from '@config'
 
 import { PokerModalDealProps } from './poker-modal-deal.props'
 
@@ -283,9 +282,9 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           </View>
           <Text style={styles.HeaderText}>Deal Making</Text>
           <View style={styles.HeaderSpace}>
-            <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onInfoPress}>
+            <CustomTouchableOpacity onPress={onInfoPress}>
               <Icon name={'healp'} style={styles.QuestionMark} size={20}/>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
         {fieldHeader()}

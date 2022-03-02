@@ -1,5 +1,6 @@
 import reverse from 'lodash/reverse'
-import { RoomHandler, Sentry } from '@services'
+import { RoomHandler } from '../../connector'
+import { Sentry } from '../../../sentry'
 import { GAME_HAND_HISTORY } from '../sfs-connector-methods'
 
 function getCardRank(this: RoomHandler, rank: string) {

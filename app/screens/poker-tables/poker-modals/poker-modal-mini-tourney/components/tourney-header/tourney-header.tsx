@@ -1,15 +1,17 @@
+import React, { FunctionComponent, memo } from 'react'
+import { Text, View } from 'react-native'
+
+import { CustomImage } from '@components'
 import { useStores } from '@models'
 import { Icon } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, View } from 'react-native'
+
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
-import { CustomImage } from '@components'
 
-export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((props) => {
+export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = memo((props) => {
 
   const {
     lateRegEndTime,
@@ -108,16 +110,16 @@ export const TourneyHeader: Component<GameTableTournamentHeaderProps> = memo((pr
               <View style={styles.EntrantsContainer}>
                 <Text style={styles.InnerHeader}>Entrants</Text>
                 <Text style={styles.Contents}>{entrants || '-'}</Text>
-                {/*{*/}
-                {/*  remainingPlayers*/}
-                {/*    ? (*/}
-                {/*        <View style={styles.RemainingPlayersContainer}>*/}
-                {/*          <Text style={styles.RemainingPlayerText}>{`${remainingPlayers} `}</Text>*/}
-                {/*          <Text style={styles.RemainingPlayerText}>Remaining</Text>*/}
-                {/*        </View>*/}
-                {/*      )*/}
-                {/*    : null*/}
-                {/*}*/}
+                {
+                  remainingPlayers
+                    ? (
+                        <View style={styles.RemainingPlayersContainer}>
+                          <Text style={styles.RemainingPlayerText}>{`${remainingPlayers} `}</Text>
+                          <Text style={styles.RemainingPlayerText}>Remaining</Text>
+                        </View>
+                      )
+                    : null
+                }
               </View>
             </View>
             <View style={[styles.InnerContainer, styles.TourneyBreakRowContainer]}>

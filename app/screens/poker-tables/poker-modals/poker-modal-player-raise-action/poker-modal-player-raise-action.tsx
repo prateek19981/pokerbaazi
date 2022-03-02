@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TouchableOpacity, View, Animated, TouchableWithoutFeedback } from 'react-native'
 
-import { RangeSlider, Button, Input } from '@components'
+import { RangeSlider, Button, Input, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -186,7 +186,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     return (
       <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
-        <TouchableWithoutFeedback onPress={onCloseModal}>
+        <CustomTouchableOpacity onPress={onCloseModal} activeOpacity={1}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
               <View style={styles.RaiseMultipleContainer}>
@@ -219,8 +219,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       inputContainerStyle={styles.InputUnderline}
                       containerStyle={styles.InputContainer}
                       value={`${raiseValue >= values.max && values.max >= Math.floor(userBalance)
-                      ? getStatusText()
-                      : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
+                        ? getStatusText()
+                        : store.PokerTables.getFormattedBalance(raiseValue, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
                       inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}
@@ -276,7 +276,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               />
             </View>
           </View>
-        </TouchableWithoutFeedback>
+        </CustomTouchableOpacity>
       </Animated.View>
     )
   })

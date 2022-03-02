@@ -1,8 +1,8 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, Text, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, ReadMoreReadLess } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -27,9 +27,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
   const store = useStores()
 
   const [isLoading, setIsLoading] = useState(true)
-  const [showMoreButton, setShowMoreButton] = useState(false)
-  const [numLines, setNumLines] = useState(undefined)
-  const [totalNumLines, setTotalNumLines] = useState(undefined)
+
   const chapterIdRef = useRef({ chapterId: route.params?.chapterId }).current
   const randomNumberRef = useRef(randomNumberGenerator())
 
@@ -43,24 +41,6 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
       setIsLoading(false)
     })()
   }, [])
-
-  const onTextLayout = (e) => {
-    if (!totalNumLines) {
-      setTotalNumLines(e.nativeEvent.lines.length)
-      setNumLines(2)
-    }
-    if (e.nativeEvent.lines.length > 2) {
-      setShowMoreButton(true)
-    }
-  }
-
-  const toggleTextShown = () => {
-    if (numLines < totalNumLines) {
-      setNumLines(totalNumLines)
-    } else {
-      setNumLines(2)
-    }
-  }
 
   useEffect(() => {
     if (courseChapterDetails.length > 0) {
@@ -103,16 +83,7 @@ export const PokerSchoolChapter: FunctionComponent<SchoolChapterProps> = observe
               <Text style={styles.Tag}>{chapterDetails.audience}</Text>
             </View>
             <Text style={styles.DescriptionTitle}>{translate('pokerSchoolStatic.description')}</Text>
-            <Text
-              onTextLayout={onTextLayout}
-              numberOfLines={numLines}
-              style={styles.DescriptionText}
-            >
-              {chapterDetails?.description}
-            </Text>
-            {showMoreButton ? <Text onPress={toggleTextShown} style={styles.ToggleText}>
-              {totalNumLines > numLines ? translate(`pokerSchoolStatic.readMore`) : translate(`pokerSchoolStatic.readLess`)}
-            </Text> : null}
+            <ReadMoreReadLess text={chapterDetails?.description.trim()} numberOfLines={2}/>
             <View style={styles.TabNavigator}>
               <PokerSchoolChapterNavigator tabs = {chapterTabs}/>
             </View>

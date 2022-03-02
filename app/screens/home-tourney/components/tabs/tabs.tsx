@@ -1,17 +1,16 @@
 import React from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
 
-import { CardView, CustomImage, TinyCarousel } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, TinyCarousel } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
+import { useTheme } from '@theme'
+import { GAME_LIST_TYPE } from '@constants'
 
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
 import { TabsProps } from './tabs.props'
 import { makeStyles } from './tabs.styles'
-import { useTheme } from '@theme'
-import { translate } from '@translate'
 
 const windowWidth = Device.screenWidth
 
@@ -144,9 +143,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
 
           const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}
@@ -154,15 +152,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
             >
               {getTournamentTabIcon(index)}
               <Animated.Text style={[styles.TextStyle, { opacity }]}>{getTournamentTabLabel(index)}</Animated.Text>
-              <Animated.View
-                style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
-              />
-            </TouchableOpacity>
+              <Animated.View style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]} />
+            </CustomTouchableOpacity>
           )
         })}
       </CardView>
       <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
-      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} from={translate(`trackingEventNames.tournamentsBannerClicked`)} />}
+      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} from={GAME_LIST_TYPE.TOURNAMENT} />}
     </View>
   )
 }

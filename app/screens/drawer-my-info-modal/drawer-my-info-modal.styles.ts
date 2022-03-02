@@ -1,12 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 export const AVATAR_BASE_RADIUS = 70
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   IconContentContainer: {
@@ -30,7 +30,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Footer: {
-    backgroundColor: colors.palette.white,
     height: 86,
     alignItems: 'center'
   } as ViewStyle,

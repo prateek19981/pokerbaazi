@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Alert, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, Text, View } from 'react-native'
 
 import { Device, CaptureShot, RNShare, RNFbsdk } from '@utils'
 import { Sentry } from '@services'
-import { config } from '@config'
 
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SwipeModal } from '../swipe-modal/swipe-modal'
 import { CustomImage } from '../custom-image'
 import Facebook from './assets/facebook-icon.svg'
@@ -47,7 +47,7 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
     const options = { ...shareOptions.current, social, ...(Device.isIOS && social === RNShare.Social.WHATSAPP && { message: '' }) }
     !options.social && delete options.social
     const shareType = options.social ? 'shareSingle' : 'open'
-    RNShare[shareType](options)
+    RNShare[shareType](options as any)
       .then(hide)
       .catch(err => { Sentry.log(`Share failed : ${err}`) })
   }).current
@@ -100,28 +100,28 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
             <CustomImage resizeMode='contain' source={{ uri: imageUrl }} style={styles.Screenshot} />
             <View style={styles.ShareSocialMediaContainer}>
               <View style={styles.ShareSocialMediaRowContainer}>
-                <TouchableOpacity onPress={shareScreenshotFacebook} style={styles.SocialIcon}>
+                <CustomTouchableOpacity onPress={shareScreenshotFacebook} style={styles.SocialIcon}>
                   <Facebook height={50} width={50} />
                   <Text style={styles.SocialIconText}>Facebook</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={shareScreenshotTwitter} style={styles.SocialIcon}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={shareScreenshotTwitter} style={styles.SocialIcon}>
                   <Twitter height={50} width={50} />
                   <Text style={styles.SocialIconText}>Twitter</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <View style={styles.ShareSocialMediaRowContainer}>
-                <TouchableOpacity onPress={shareScreenshotWhatsapp} style={styles.SocialIcon}>
+                <CustomTouchableOpacity onPress={shareScreenshotWhatsapp} style={styles.SocialIcon}>
                   <Whatsapp height={50} width={50} />
                   <Text style={styles.SocialIconText}>WhatsApp</Text>
-                </TouchableOpacity>
-                <TouchableOpacity onPress={shareScreenshotInstagram} style={styles.SocialIcon}>
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={shareScreenshotInstagram} style={styles.SocialIcon}>
                   <Instagram height={50} width={50} />
                   <Text style={styles.SocialIconText}>Instagram</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
-              <TouchableOpacity onPress={() => shareScreenshot()} style={styles.ShareButton} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+              <CustomTouchableOpacity onPress={() => shareScreenshot()} style={styles.ShareButton}>
                 <Text style={styles.ShareButtonText}>SHARE</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </View>
           </View>
         </View>

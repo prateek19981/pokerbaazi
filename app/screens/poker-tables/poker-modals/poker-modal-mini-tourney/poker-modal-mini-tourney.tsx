@@ -174,7 +174,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
             miniTourneyRef?.current && miniTourneyRef.current.hide()
-            navigation.navigate('PokerTableMain', { openTableIds: [tableInfo] })
+            navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], disableAnimation: true })
           } else {
             Alert.alert(
               translate('commonMessages.maximumTableOpened'),

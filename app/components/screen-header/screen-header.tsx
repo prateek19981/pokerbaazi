@@ -1,16 +1,15 @@
 import React, { memo } from 'react'
-import { StatusBar, Text, TouchableOpacity, View } from 'react-native'
+import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { Device, trackCustomEvent } from '@utils'
-import { translate } from '@translate'
+import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { Header } from '../rn-elements/rn-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
@@ -33,9 +32,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     titleColor = palette.white,
     barStyle = 'light-content'
   } = props
+
   const navigation = useNavigation()
   const store = useStores()
-  const authDetails = store.AuthStore
   const { userNickname } = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
@@ -53,11 +52,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
-    trackCustomEvent(
-      authDetails,
-      translate(`trackingEventNames.drawerAvatarIconClicked`),
-      { },
-    )
+    trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
@@ -66,10 +61,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   }
 
   const getUserAvatarComponent = () => (
-    <TouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onAvatarPress}>
+    <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
       {showUsername && <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getTitleComponent = (titleColor) => ({
@@ -84,12 +79,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const getCenterComponent = () => (
-    <TouchableOpacity disabled={Device.isFree}
+    <CustomTouchableOpacity disabled={Device.isFree}
       style={styles.CenterContainer}
       onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
       {Device.isFull && <View style={styles.Triangle} />}
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   return (

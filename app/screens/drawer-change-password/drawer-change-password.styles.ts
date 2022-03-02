@@ -1,14 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Loader: {
     zIndex: 100,
     ...StyleSheet.absoluteFillObject
   } as ViewStyle,
 
   Container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -29,7 +30,12 @@ export const styles = StyleSheet.create({
   Form: {
     paddingHorizontal: 10,
     marginHorizontal: 20,
-    marginTop: 24
+    marginTop: 24,
+    backgroundColor: colors.cardViewBackgroundColor,
+  } as ViewStyle,
+
+  InputContainer: {
+    marginTop: 30
   } as ViewStyle,
 
   mv14: {

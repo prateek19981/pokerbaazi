@@ -3,9 +3,9 @@ import { observer } from 'mobx-react-lite'
 import { Switch, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { CardView, LoadProgress, OtpModal, ScreenHeader, CustomImage } from '@components'
-import { styles } from './drawer-account-security.styles'
+import { makeStyles } from './drawer-account-security.styles'
 import TwoFAIcon from './assets/two-fa.svg'
 
 import { images } from '@utils'
@@ -23,33 +23,26 @@ export interface DrawerAccountSecurityProps {
 }
 
 export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurityProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
+
   const store = useStores()
-  // Pull in navigation via hook
   const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const { personalInformation } = store.UserStore
   const { isOTPDialogOpen } = store.OtpStore
   const { twoStepStatus, otpError } = store.TwoFactorVerificationStore
   const { passwordStatus } = store.ChangePasswordStore
 
-  const [isDialogOpen, setIsDialogOpen] = useState(false)
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
-
-  useEffect(() => {
-    if (isOTPDialogOpen[screenId]) {
-      setIsDialogOpen(isOTPDialogOpen[screenId])
-    }
-  }, [isOTPDialogOpen[screenId]])
 
   useEffect(() => {
     (async () => {
       setIsLoadingTwoStepStatus(true)
       await store.UserStore.getProfileDetails(screenId, ['personal_info'])
-      await store.TwoFactorVerificationStore.getTwoStepVerificationStatus(screenId)
+      await store.TwoFactorVerificationStore.getTwoStepVerificationStatus()
       setIsLoadingTwoStepStatus(false)
     })()
   }, [])
@@ -69,7 +62,6 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     }
     otp && await store.TwoFactorVerificationStore.updateTwoStepVerificationStatus(screenId, payload, () => {
       store.OtpStore.toggleOTPDialog(screenId, false)
-      setIsDialogOpen(false)
     })
     setIsLoading(false)
   }
@@ -81,14 +73,13 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   const onCloseHandler = () => {
     store.OtpStore.toggleOTPDialog(screenId, false)
-    setIsDialogOpen(false)
   }
 
   return (
     <View style={styles.Container}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} />
-      {isLoading ? (<View style={[styles.Loader, { zIndex: 13 }]}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingTwoStepStatus ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
+      {isLoadingTwoStepStatus ? (<View style={styles.TwoStepLoader}><LoadProgress visible={true} /></View>)
         : (<View style={styles.CardContainer}>
           {passwordStatus ? <CardView
             isTouchable={true}
@@ -110,7 +101,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
           </CardView>
         </View>)}
       <OtpModal
-        enabled={isDialogOpen}
+        enabled={isOTPDialogOpen[screenId]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
         onOTPSubmit={onOtpSubmitHandler}

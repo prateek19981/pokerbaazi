@@ -1,19 +1,20 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
+
+import { colors, Icon } from '@theme'
+import { CircularProgress } from '../animated-circular-progress'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolCourseVideoCardProps } from './poker-school-course-video-card.props'
 import { styles } from './poker-school-course-video-card.style'
-import { colors, Icon } from '@theme'
-import { CircularProgress } from '../animated-circular-progress'
-import { StatusType } from '@constants'
 
 export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCourseVideoCardProps> = memo((props: PokerSchoolCourseVideoCardProps) => {
-  const { lessonTitle, onPress, containerStyle, lessonNumber, duration, videoProgress, videoStatus} = props
+  const { lessonTitle, onPress, containerStyle, lessonNumber, duration, videoProgress, videoStatus } = props
 
   const renderTickIcon = () => videoStatus ? colors.palette.blue06 : colors.palette.transparent
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.6}>
+    <CustomTouchableOpacity onPress={onPress}>
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.InnerContainer}>
           <View style={styles.ProgressContainer}>
@@ -39,6 +40,6 @@ export const PokerSchoolCourseVideoCard: React.FunctionComponent<PokerSchoolCour
           </View>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

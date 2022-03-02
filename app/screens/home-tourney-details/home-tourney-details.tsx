@@ -1,21 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { Alert, InteractionManager, Text, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { Tooltip, CardView, GenericErrorLottie, IconHeader, ScreenHeader, LoadProgress, CustomImage, CustomTouchableButton } from '@components'
+import { CardView, CustomImage, CustomTouchableButton, CustomTouchableOpacity, GenericErrorLottie, IconHeader, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
-import { TourneyDetailsPresets, TOURNEY_DETAILS_STATUS, GameVariants, TourneyType } from '@constants'
-import { config } from '@config'
+import { GameVariants, TOURNEY_DETAILS_STATUS, TourneyDetailsPresets, TourneyType } from '@constants'
 
 import { HomeTourneyDetailsTopNavigator } from '../../navigation/home-tourney-details-navigator'
 import { PokerModalCommon } from '../poker-tables/poker-modals/poker-modal-common/poker-modal-common'
 import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 
-import { styles } from './home-tourney-details.styles'
+import { makeStyles } from './home-tourney-details.styles'
 
 const customProps = {
   dropDownHeight: 112,
@@ -31,6 +30,8 @@ export interface CashGamesModalProps {
 }
 
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { tourney } = props.route.params
   const navigation = useNavigation()
   const store = useStores()
@@ -119,6 +120,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
           gameId: table.gameId,
           gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
         }],
+        disableAnimation: true
       }
     })
   }
@@ -187,8 +189,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       <CardView style={styles.Footer}>
         <View style={styles.FooterContentContainer}>
           <View style={styles.RowView}>
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+            <CustomTouchableOpacity
               style={styles.SatellitesButton}
               disabled={!satelliteTourneyCount}
               onPress={() => navigation.navigate('TourneySatelliteListing')}
@@ -199,7 +200,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
                   <Text style={styles.SatellitesText}>{satelliteTourneyCount} satellites</Text>
                 </View>
               )}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
             {buttonDetails && (
               <View>
                 <CustomTouchableButton
@@ -237,7 +238,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     <Tooltip
       skipAndroidStatusBar={true}
       containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.palette.white}
+      backgroundColor={colors.screenBackgroundColorHigh}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       height={customProps.dropDownHeight}

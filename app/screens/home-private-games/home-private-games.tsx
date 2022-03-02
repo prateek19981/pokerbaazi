@@ -154,6 +154,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           gameId: item.gameId,
           gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
         }],
+        disableAnimation: true
       }
     })
   }
@@ -292,7 +293,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         }}
       />
       <View style={styles.MarginHelper} />
-      <TinyCarousel tournamentBanners={privateTablesListBanners} from={translate(`trackingEventNames.privateGamesBannerClicked`)} />
+      <TinyCarousel tournamentBanners={privateTablesListBanners} from={GAME_LIST_TYPE.PRIVATE_GAME} />
       <View style={styles.ActionButtonWrapper} >
         <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>

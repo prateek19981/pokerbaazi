@@ -1,20 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Easing, Linking, Text, TouchableOpacity, View } from 'react-native'
-import { makeStyles } from './invite-banner.styles'
-import { CustomImage, CustomTouchableButton, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, trackEventCleverTap } from '@utils'
+import { Animated, Easing, Linking, Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+import Share from 'react-native-share'
 import Clipboard from '@react-native-community/clipboard'
+
+import { CustomImage, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { observer } from 'mobx-react-lite'
-import { config } from '@config'
-import Share from 'react-native-share'
 import { Sentry } from '@services'
-import { base64WhatsappHindi, base64Whatsapp } from '../assets'
-import { InviteBannerProps } from './invite-banner.props'
 import { TRANSACTION_HIT_SLOP } from '@constants'
-import { onShare } from '../components/share/share'
 import { useTheme } from '@theme'
+
+import { base64WhatsappHindi, base64Whatsapp } from '../assets'
+import { onShare } from '../components/share/share'
+
+import { InviteBannerProps } from './invite-banner.props'
+import { makeStyles } from './invite-banner.styles'
 
 export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer(() => {
   const store = useStores()
@@ -41,12 +43,8 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onMoreOptionShare = () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafInviteAndEarn'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-    )
-    onShare(store)
+    trackEventCleverTap(TRACK_EVENTS.RAF_INVITE_AND_EARN, store.AuthStore)
+    onShare(store, false, translate('inviteAndEarn.inviteBanner.moreOptionsButton'), "Invite Banner")
   }
 
   const shareOnAndroidDevice = shareOptions => {
@@ -68,11 +66,14 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onWhatsAppShare = async () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafWhatsapp'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
+    trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+      {
+        clicked_item_text: 'Whatsapp',
+        clicked_item_section: "Invite Banner",
+        referral_code: referralCode.referralCode
+      }
     )
+    trackEventCleverTap(TRACK_EVENTS.RAF_WHATSAPP, store.AuthStore)
     const branchObjectLink = await generateBranchObjectLink(
       referLinkTitle,
       referLinkDescription,
@@ -100,11 +101,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onCopyCode = async () => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafCodeCopy'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userId,
-    )
+    trackEventCleverTap(TRACK_EVENTS.RAF_CODE_COPY, store.AuthStore)
     await Clipboard.setString(referralCode.referralCode)
     setIsCopy(true)
   }
@@ -156,17 +153,13 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
           </View>
         </View>
       </View>
-      <TouchableOpacity
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-        style={styles.ReferCodeContainer}
-        onPress={onCopyCode}
-      >
+      <CustomTouchableOpacity style={styles.ReferCodeContainer} onPress={onCopyCode}>
         <Text style={styles.ReferCode}>{referralCode.referralCode}</Text>
         <View style={styles.RowCentered}>
           <CustomImage source={images['image_code_copy']} style={styles.CodeCopyImage} />
           <Text style={styles.CodeCopyText}>{isCopy ? 'COPIED' : 'COPY CODE'}</Text>
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
       <View style={styles.ButtonBlock}>
         <CustomTouchableButton viewStyle={styles.MoreOptionButton} onPress={onMoreOptionShare}>
           <CustomImage source={images['image_share_icon']} style={styles.ShareIcon} />

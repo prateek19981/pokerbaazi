@@ -36,6 +36,28 @@ export enum TOURNEY_DETAILS_STATUS {
   TICKET_UNAVAILABLE = 12, // Ticket Unavailable
 }
 
+export enum TOURNEY_MESSAGES {
+  IGNORE = 301,
+  TABLE_CLOSED = 302,
+  BLINDS_UP = 303,
+  FINISHED = 304,
+  BREAK_STARTING = 305,
+  BREAK_TIME = 306,
+  BREAK_TIME_2 = 307,
+  WINNER = 308,
+  HAND_STARTING = 309,
+  CANCELLED = 310,
+  HAND_FOR_HAND = 311,
+  RESCHEDULED = 312,
+  TIMES_UP = 313,
+  IN_THE_MONEY = 315,
+  MULTI_DAY_LAST_LEVEL = 317,
+  DEAL_IN_PROGRESS = 322,
+  DEAL_SUCCESSFUL_TOURNEY_FINISHED = 323,
+  DEAL_UNSUCCESSFUL = 324,
+  DEAL_SUCCESSFUL = 325,
+}
+
 export const TourneyListPresets = {
   0: { label: translate('tourney.announced'), backgroundColor: colors.palette.green0F, },
   1: { label: translate('tourney.registering'), backgroundColor: colors.palette.blue04, },

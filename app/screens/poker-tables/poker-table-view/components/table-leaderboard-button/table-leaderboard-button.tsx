@@ -1,17 +1,16 @@
 import React, { useCallback } from 'react'
-import { TouchableOpacity } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
-import { CustomImage } from '@components'
-import { AppHaptics, images, trackCustomEvent } from '@utils'
+import { CustomImage, CustomTouchableOpacity } from '@components'
+import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button.styles'
-import { translate } from '@translate'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -26,9 +25,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const { gameState, table } = props
 
   const handleOpenLeaderboard = useCallback(async() => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameLeaderboardShortcutClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -46,11 +43,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
     if (data?.leaderboardId) {
       const { leaderboardId, groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
+      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
 
       const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
       store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.updateHeaderOnClick(groupId)
+      store.LeaderboardStore.setHeaderOnClick(groupId)
       store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
 
       store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
@@ -76,9 +73,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   if (!gameState.state?.isTourney && table) {
     return (
-      <TouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
+      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
         <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

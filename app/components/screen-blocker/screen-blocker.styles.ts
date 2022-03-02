@@ -23,15 +23,16 @@ export const styles = StyleSheet.create({
   RowContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    marginTop: 25,
   } as ViewStyle,
 
   MessageText: {
-    width: '80%',
     fontSize: 16,
     color: colors.palette.white,
     marginTop: 20,
     textAlign: 'center',
   } as TextStyle,
+
   PokerBaaziImage: {
     height: 63,
     width: 72,
@@ -94,6 +95,19 @@ export const styles = StyleSheet.create({
     opacity: 0.7
   } as TextStyle,
 
+  FairPlayContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 20,
+    width: '70%',
+  } as ViewStyle,
+
+  BulbImage: {
+    height: 40,
+    width: 40,
+  } as ImageStyle,
+
   FairPlayImage: {
     height: 35,
     width: 102,
@@ -101,11 +115,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   FairPlayText: {
+    flex: 1,
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    textAlign: 'center',
-    marginTop: 32,
-    width: '80%'
+    textAlign: 'center'
   } as TextStyle,
 })

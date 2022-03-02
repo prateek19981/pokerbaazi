@@ -1,14 +1,24 @@
-import React, { FunctionComponent as Component, memo, useEffect, useRef, useState } from 'react'
-import { InteractionManager, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
+import { InteractionManager, ScrollView, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
-import { CardView, IconAvatar, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, Otp } from '@components'
+import {
+  CardView,
+  IconAvatar,
+  CustomSafeAreaView,
+  LoadProgress,
+  ScreenHeader,
+  Button,
+  OtpView,
+  CustomTouchableOpacity,
+} from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
+import { translate } from '@translate'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -19,9 +29,8 @@ import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
-import { styles } from './drawer-my-info.styles'
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
-import { translate } from '@translate'
+import { makeStyles } from './drawer-my-info.styles'
 
 const GENDERS = [
   {
@@ -82,14 +91,18 @@ const Field = memo((props: FieldProps) => {
     }
     // setErrorMsgForMobile('')
   }).current
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   return (
     <View style={[styles.PersonalInfoContainers, lowSpace && styles.AddressSpace]}>
       <View style={styles.FieldLabelContainer}>
         <Text style={styles.Label}>{label}</Text>
-        {showEditOption && (<TouchableOpacity style={styles.EditButtonContainer} onPress={onEdit}>
+        {showEditOption && (
+          <CustomTouchableOpacity style={styles.EditButtonContainer} onPress={onEdit}>
             <Text style={styles.LabelEditText}>Edit</Text>
-            <EditIcon />
-          </TouchableOpacity>
+            <EditIcon fill={'#FFFFFF'}/>
+          </CustomTouchableOpacity>
         )}
       </View>
       <View style={styles.FieldActionContainer}>
@@ -103,9 +116,9 @@ const Field = memo((props: FieldProps) => {
             onChangeText={onChangeMobile} />)
         }
         {onPress && (
-          <TouchableOpacity onPress={() => onPress(newMobile)}>
+          <CustomTouchableOpacity onPress={() => onPress(newMobile)}>
             <Text style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )}
       </View>
     </View>
@@ -123,7 +136,7 @@ export interface ComponentOtpProps {
 
 }
 
-export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
+export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => {
   const {
     enabled,
     onOTPSubmit,
@@ -138,6 +151,9 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
   const [otp, setOTP] = useState('')
   const [emailOtp, setEmailOTP] = useState('')
   const [message, setMessage] = useState('')
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
     if (resetTimer) setTimerValue(25)
@@ -202,7 +218,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
       </View>
       <View style={styles.OTPContainer}>
         <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Mobile</Text>
-        <Otp isFocused={visible}
+        <OtpView isFocused={visible}
           onOTPFilled={otpReceived}
           message={message}
           resetOTP={false}
@@ -213,7 +229,7 @@ export const OtpComponent: Component<ComponentOtpProps> = memo(props => {
             <View>
               <View style={styles.OtpPartition} />
               <Text style={styles.OtpText}>{translate('accountApi.enterOtp')}Email</Text>
-              <Otp isFocused={visible}
+              <OtpView isFocused={visible}
                 onOTPFilled={emailOtpReceived}
                 message={message}
                 resetOTP={false}
@@ -244,6 +260,8 @@ export interface DrawerMyInfoProps {
 }
 
 export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
 
@@ -306,20 +324,20 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           {passwordStatus ? <View style={styles.AccountSecurityView}>
-            <TouchableOpacity style={styles.RowCenter}
+            <CustomTouchableOpacity style={styles.RowCenter}
               onPress={() => navigation.navigate('DrawerAccountSecurity', { passwordStatus })}>
               <CardLockIcon height={18} width={18} />
               <Text style={styles.AccountSecurityText}>ACCOUNT SECURITY</Text>
               {arrow}
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View> : null}
           <Text style={styles.HeadingText}>Personal Information</Text>
           <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
             <View style={styles.AvatarWrapper}>
-              <TouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
+              <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
                 <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
                 <EditAvatarIcon style={styles.AvatarIcon} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
               <Field label={'Name'}
                 value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
             </View>
@@ -429,8 +447,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                       />
                       {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
                       <Field label={'IFSC'} value={account.ifscCode} />
-                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started' ?
-                        <Text style={styles.BankDetailUpdateComment}>Note: {translate('accountApi.unableToFetchGovtDetails') != null
+                      {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started'
+                        ? <Text style={styles.BankDetailUpdateComment}>Note: {translate('accountApi.unableToFetchGovtDetails') != null
                           ? translate('accountApi.unableToFetchGovtDetails') : kycInfo.BANK.bankUpdateComment}</Text>
                         : null}
                       {kycInfo.BANK.bankUpdateStatus !== 'pending' ? <Button
@@ -457,17 +475,17 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 ) : (<><View style={styles.VerifyKyc}>
                   <View style={styles.Note}>
                     <Text style={[styles.ContactText, styles.PokerNoteText]}>{translate('accountApi.futurePokerMove')}</Text>
-                    <TouchableOpacity onPress={navigationHandler}>
+                    <CustomTouchableOpacity onPress={navigationHandler}>
                       <Text style={[styles.ContactText, styles.KnockOffText]}>{translate('accountApi.knockOffKyc')}</Text>
-                    </TouchableOpacity></View>
-                  <TouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}>
+                    </CustomTouchableOpacity></View>
+                  <CustomTouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}>
                     <Text style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</Text>
-                  </TouchableOpacity>
+                  </CustomTouchableOpacity>
                 </View></>)
                 }
               </CardView>
               <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
-              <TouchableOpacity style={styles.Link}
+              <CustomTouchableOpacity style={styles.Link}
                 onPress={() => {
                   const { getProfileQueryString } = store.UserStore
                   const queryString = getProfileQueryString()
@@ -478,7 +496,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   })
                 }}>
                 <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             </>
           }
         </ScrollView>}

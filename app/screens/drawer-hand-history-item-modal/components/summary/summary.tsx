@@ -2,79 +2,67 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC } from '@utils'
 import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 
-import { styles } from './summary.styles'
+import { makeStyles } from './summary.styles'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
 
 const ITEM_HEIGHT = 115
 
-export const Summary = observer(() => {
-  const rootStore = useStores()
-  const { handHistorySummaryList, isHandHistoryDetailLoading, handsHistory, selectedHandIndex } = rootStore.GamingHistoryStore
-  const { userNickname } = rootStore.AuthStore
-  const tableRit = handsHistory.hands[selectedHandIndex].tableRit
-  const userRitData = handHistorySummaryList.filter(({ username }) => username === userNickname)
-  const roundOne = handHistorySummaryList.filter(({ round }) => round === 1)
-  const roundTwo = handHistorySummaryList.filter(({ round }) => round === 2)
-  const [openRoundOne, setRoundOne] = useState(false)
-  const [openRoundTwo, setRoundTwo] = useState(false)
+const HandRecord = props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-  const onPress = selectedRound => {
-    if (selectedRound === 1) {
-      setRoundOne(prev => !prev)
+  const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const SVG = winLoss > 0 ? UpArrow : DownArrow
+
+  const getWinType = () => {
+    const isFolded = Array.isArray(playerCards)
+      ? playerCards.filter((item) => item === 'folded').length
+      : false
+    if (winType) {
+      return winType && isFolded && isMuckEnabled ? 'Muck' : winType
     } else {
-      setRoundTwo(prev => !prev)
+      // For current user
+      if (+winLoss < 0 && !isFolded) {
+        return 'Fold'
+      } else {
+        return +winLoss > 0 ? '' : isFolded ? 'Fold' : isMuckEnabled ? 'Muck' : ''
+      }
     }
   }
-  const renderItem = useCallback(
-    ({ item }) => {
-      return tableRit ? (
-        <HandRitRecord
-          {...item}
-          tableRit={tableRit}
-          onPress={() => onPress(item.round)}
-          openRoundOne={openRoundOne}
-          openRoundTwo={openRoundTwo}
-          roundOne={roundOne}
-          roundTwo={roundTwo}
-        />
-      ) : (
-        <HandRecord {...item} />
-      )
-    },
-    [openRoundOne, openRoundTwo],
-  )
-
-  const getItemLayout = useCallback(
-    (data, index) => {
-      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-    },
-    [ITEM_HEIGHT],
-  )
 
   return (
-    <View style={styles.FullFlex}>
-      {isHandHistoryDetailLoading ? (
-        <LoadProgress visible={true} />
-      ) : (
-        <FlatList
-          data={tableRit ? userRitData : handHistorySummaryList}
-          renderItem={renderItem}
-          keyExtractor={(item, index) => `${index}`}
-          getItemLayout={getItemLayout}
-        />
-      )}
-    </View>
+    <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
+      <View style={styles.HeaderContainer}>
+        <View style={styles.ActionTextContainer}>
+          <Text style={styles.ActionText}>{position}</Text>
+        </View>
+        <Text style={styles.HeaderText}>{username}</Text>
+      </View>
+      <View style={styles.BodyContainer}>
+        <OverlapCardHolder cards={[playerCards]} />
+        <View>
+          <View style={styles.AmountTextContainer}>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <SVG />
+          </View>
+          <Text style={styles.PostionText}>{getWinType()}</Text>
+        </View>
+      </View>
+    </CardView>
   )
-})
+}
 
 const HandRitRecord = props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const {
     playerCards,
     winLoss,
@@ -168,44 +156,65 @@ const HandRitRecord = props => {
   )
 }
 
-const HandRecord = props => {
-  const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
-  const SVG = winLoss > 0 ? UpArrow : DownArrow
+export const Summary = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-  const getWinType = () => {
-    const isFolded = Array.isArray(playerCards)
-      ? playerCards.filter((item) => item === 'folded').length
-      : false
-    if (winType) {
-      return winType && isFolded && isMuckEnabled ? 'Muck' : winType
+  const rootStore = useStores()
+  const { handHistorySummaryList, isHandHistoryDetailLoading, handsHistory, selectedHandIndex } = rootStore.GamingHistoryStore
+  const { userNickname } = rootStore.AuthStore
+  const tableRit = handsHistory.hands[selectedHandIndex].tableRit
+  const userRitData = handHistorySummaryList.filter(({ username }) => username === userNickname)
+  const roundOne = handHistorySummaryList.filter(({ round }) => round === 1)
+  const roundTwo = handHistorySummaryList.filter(({ round }) => round === 2)
+  const [openRoundOne, setRoundOne] = useState(false)
+  const [openRoundTwo, setRoundTwo] = useState(false)
+
+  const onPress = selectedRound => {
+    if (selectedRound === 1) {
+      setRoundOne(prev => !prev)
     } else {
-      // For current user
-      if (+winLoss < 0 && !isFolded) {
-        return 'Fold'
-      } else {
-        return +winLoss > 0 ? '' : isFolded ? 'Fold' : isMuckEnabled ? 'Muck' : ''
-      }
+      setRoundTwo(prev => !prev)
     }
   }
+  const renderItem = useCallback(
+    ({ item }) => {
+      return tableRit ? (
+        <HandRitRecord
+          {...item}
+          tableRit={tableRit}
+          onPress={() => onPress(item.round)}
+          openRoundOne={openRoundOne}
+          openRoundTwo={openRoundTwo}
+          roundOne={roundOne}
+          roundTwo={roundTwo}
+        />
+      ) : (
+        <HandRecord {...item} />
+      )
+    },
+    [openRoundOne, openRoundTwo],
+  )
+
+  const getItemLayout = useCallback(
+    (data, index) => {
+      return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+    },
+    [ITEM_HEIGHT],
+  )
 
   return (
-    <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
-      <View style={styles.HeaderContainer}>
-        <View style={styles.ActionTextContainer}>
-          <Text style={styles.ActionText}>{position}</Text>
-        </View>
-        <Text style={styles.HeaderText}>{username}</Text>
-      </View>
-      <View style={styles.BodyContainer}>
-        <OverlapCardHolder cards={[playerCards]} />
-        <View>
-          <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
-            <SVG />
-          </View>
-          <Text style={styles.PostionText}>{getWinType()}</Text>
-        </View>
-      </View>
-    </CardView>
+    <View style={styles.FullFlex}>
+      {isHandHistoryDetailLoading ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <FlatList
+          data={tableRit ? userRitData : handHistorySummaryList}
+          renderItem={renderItem}
+          keyExtractor={(item, index) => `${index}`}
+          getItemLayout={getItemLayout}
+        />
+      )}
+    </View>
   )
-}
+})

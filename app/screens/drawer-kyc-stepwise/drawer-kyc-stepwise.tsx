@@ -11,7 +11,8 @@ import { stringifyArray } from '@utils'
 import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
 import { KycScreenComponentKey, KycDocStatus, BonusReleaseDocType } from './kyc-constants'
 
-import { styles } from './drawer-kyc-stepwise.styles'
+import { makeStyles } from './drawer-kyc-stepwise.styles'
+import { useTheme } from '@theme'
 
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
@@ -25,6 +26,9 @@ interface DrawerKycStepwiseProps {
 }
 
 export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { kycInfo, kycRemainingSteps } = store.UserStore
   const { kycConfig } = store.AppStaticConfigStore

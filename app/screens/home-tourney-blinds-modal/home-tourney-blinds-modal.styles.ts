@@ -1,8 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.palette.transparent,
@@ -10,9 +10,15 @@ export const styles = StyleSheet.create({
     margin: 0,
   } as ViewStyle,
 
+  HeaderContainer: {
+    backgroundColor: colors.headerColor,
+    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
+    height: Device.isAndroid ? (50 + Device.insetTop) : 60
+  } as ViewStyle,
+
   ModalContainer: {
     height: '100%',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   BlindStructure: {
@@ -57,8 +63,8 @@ export const styles = StyleSheet.create({
   HeaderBlind: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    backgroundColor: colors.palette.white,
-    borderBottomColor: colors.palette.greyA7,
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    borderBottomColor: isDark ? colors.headerColor : colors.palette.greyA7,
   } as ViewStyle,
   TitleText: {
     fontSize: 16,
@@ -73,8 +79,15 @@ export const styles = StyleSheet.create({
 
   Row: {
     flexDirection: 'row',
+    borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyE6,
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
+  TableItemContainer: {
+    flexDirection: 'row',
     borderBottomColor: colors.palette.greyE6,
     borderBottomWidth: 1,
+    height: 50
   } as ViewStyle,
 
   Column: {
@@ -85,10 +98,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Minion: {
-    fontSize: 10, color: colors.palette.grey71, fontFamily: fonts.regular,
+    fontSize: 10,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey71,
+    fontFamily: fonts.regular,
   },
 
-  Paragraph: { fontSize: 14, fontFamily: fonts.regular },
+  Paragraph: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00
+  },
 
   Empty: {
     alignItems: 'center',

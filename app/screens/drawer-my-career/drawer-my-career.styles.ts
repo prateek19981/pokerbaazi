@@ -27,7 +27,8 @@ export const styles = StyleSheet.create({
   },
 
   Flex: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   }
 
 })

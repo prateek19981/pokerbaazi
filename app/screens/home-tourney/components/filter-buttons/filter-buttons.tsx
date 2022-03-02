@@ -3,14 +3,14 @@ import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedButton } from './animated-button'
 import { LOBBY_TYPE } from '@constants'
+import { useTheme } from '@theme'
+import { TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { useStores } from '@models'
+
+import { AnimatedButton } from './animated-button'
 
 import { makeStyles } from './filter-buttons.styles'
-import { useTheme } from '@theme'
-import { trackCustomEvent } from '@utils'
-import { translate } from '@translate'
-import { useStores } from '@models'
 
 const filters = [
   { title: 'My Tourneys', key: 'categoryMyTourneys' },
@@ -63,9 +63,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const newValue = !value
 
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.tournamentFilterApplied`),
+    trackCustomEvent(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
       {
         filterName: key,
         filterValue: !value,

@@ -1,11 +1,10 @@
-import React, { FunctionComponent as Component, memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent, memo } from 'react'
+import { Text, View } from 'react-native'
 
-import { CustomImage, IconHighlightActiveTable } from '@components'
+import { CustomImage, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { FlatList, images } from '@utils'
-import { config } from '@config'
 
 import { useGameState } from '../../../../poker-table-main/poker-table-main-state'
 
@@ -14,7 +13,7 @@ import { styles } from './table-list.styles'
 
 const ITEM_HEIGHT = 40
 
-export const TableList: Component<TableListProps> = memo((props) => {
+export const TableList: FunctionComponent<TableListProps> = memo((props) => {
   const store = useStores()
   const { tableList, onTablePress } = props
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
@@ -26,9 +25,8 @@ export const TableList: Component<TableListProps> = memo((props) => {
     const [, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     return (
-      <TouchableOpacity
+      <CustomTouchableOpacity
         disabled={disableTableOpening}
-        activeOpacity={config.BUTTON_ACTIVE_OPACITY}
         style={disableTableOpening ? styles.DisabledCardWrapper : styles.CardWrapper}
         onPress={() => { onTablePress({ tableId: item.tableId, gameType: 2 }) }}
       >
@@ -56,7 +54,7 @@ export const TableList: Component<TableListProps> = memo((props) => {
           <View style={styles.Arrow} />
         </View>
 
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
   const ListHeader = () => {

@@ -188,6 +188,15 @@ async function enquireAppType() {
       { value: 'school', name: 'PokerBaazi-School' },
       { value: 'free', name: 'PokerBaazi-Free' },
     ]
+  }, {
+    type: 'list',
+    name: 'splashType',
+    message: 'Which splash screen needs to be updated?',
+    choices: [
+      { value: 'all', name: 'All Splashes' },
+      { value: 'js', name: 'JS Splash' },
+      { value: 'native', name: 'Native Splash' },
+    ]
   }])
 
   console.log('')
@@ -198,25 +207,26 @@ async function enquireSplashDetails() {
   const previousIosSplashName = await getPreviousIosSplash()
 
   const questions = []
-  if (selectedApp.type !== 'free') {
+  if (selectedApp.splashType !== 'js') {
+    if (selectedApp.type !== 'free') {
 
-    questions.push({
-      type: 'input',
-      name: 'newIosSplashName',
-      message: 'What will be the new IOS splash name?',
-      default: () => previousIosSplashName,
-      validate: value => {
-        if (value === previousIosSplashName) {
-          return 'Invalid splash name. Splash name should different from previous splash name'
-        } else if (!/^[A-Z][a-z]*([A-Z][a-z])*/.test(value)) {
-          return 'Invalid splash name. Splash name should be in pascal case (eg. SplashScreen)'
-        }
-        return true
-      },
-    })
+      questions.push({
+        type: 'input',
+        name: 'newIosSplashName',
+        message: 'What will be the new IOS splash name?',
+        default: () => previousIosSplashName,
+        validate: value => {
+          if (value === previousIosSplashName) {
+            return 'Invalid splash name. Splash name should different from previous splash name'
+          } else if (!/^[A-Z][a-z]*([A-Z][a-z])*/.test(value)) {
+            return 'Invalid splash name. Splash name should be in pascal case (eg. SplashScreen)'
+          }
+          return true
+        },
+      })
 
+    }
   }
-
   questions.push({
     type: 'confirm',
     name: 'confirm',
@@ -240,15 +250,20 @@ async function saveChanges() {
   if (config.confirm) {
     const progressFeedback = setInterval(() => process.stdout.write(' . '), 1000)
 
-    process.stdout.write(chalk.bold(' Updating bundle splash '))
-    await updateBundleSplash()
+    if (['all', 'js'].includes(selectedApp.splashType)) {
+      process.stdout.write(chalk.bold(' Updating bundle splash '))
+      await updateBundleSplash()
+    }
 
-    process.stdout.write(chalk.bold(' Updating android splash '))
-    await updateAndroidSplash()
+    if (['all', 'native'].includes(selectedApp.splashType)) {
 
-    process.stdout.write(chalk.bold(' Updating ios splash '))
-    await updateIOSSplash(config.previousIosSplashName, config.newIosSplashName)
+      process.stdout.write(chalk.bold(' Updating android splash '))
+      await updateAndroidSplash()
 
+      process.stdout.write(chalk.bold(' Updating ios splash '))
+      await updateIOSSplash(config.previousIosSplashName, config.newIosSplashName)
+
+    }
     clearInterval(progressFeedback)
   }
 

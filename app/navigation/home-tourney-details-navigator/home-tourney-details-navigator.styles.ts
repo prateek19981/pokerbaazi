@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 const width = Device.screenWidth
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   InitialLayout: {
     width,
@@ -20,13 +20,15 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 3.84,
     elevation: 4.5,
+    backgroundColor: colors.tabBarBackgroundColor,
   },
 
   IndicatorStyle: {
     height: 3,
     width: 52,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.tabBarActiveIndicatorColor,
     marginHorizontal: (width / 4 - 52) / 2,
+    zIndex: 9999,
   },
 
   LabelStyle: {

@@ -5,8 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, trackCustomEventFB } from '@utils'
-import { translate } from '@translate'
+import { Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -22,6 +21,7 @@ import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
+import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -39,6 +39,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+  const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
@@ -249,11 +250,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setHideBlocker(true)
         let eventName
         if (Device.isFree) {
-          eventName = gameState.state.isTourney ? translate('trackingEventNames.freeTournamentJoined') : translate('trackingEventNames.freeCashGameJoined')
+          eventName = gameState.state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
         } else {
-          eventName = gameState.state.isTourney ? translate('trackingEventNames.tournamentJoined') : translate('trackingEventNames.cashGameJoined')
+          eventName = gameState.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
-        trackCustomEventFB(eventName, store.AuthStore.userNickname, store.AuthStore.userId, { roomId: table.roomId })
+        trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 
@@ -281,7 +282,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isReady, table.isActive])
 
   useEffect(() => {
-    if (table.isReady) table.eventQueueManager.executeInitEvent()
+    if (table.isReady) {
+      table.eventQueueManager.executeInitEvent()
+      if (openingTable) {
+        setOpeningTable(false)
+      }
+    }
   }, [table.isReady])
 
   useEffect(() => {
@@ -304,6 +310,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       {Device.isFull && <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />}
+      {Device.isFull && <TableFTDBonusButton gameState={gameState} table={table} />}
 
       <View style={styles.TableContainer}>
         <CustomImage

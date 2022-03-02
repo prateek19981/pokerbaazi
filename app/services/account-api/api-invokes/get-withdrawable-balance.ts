@@ -32,7 +32,7 @@ export class GetWithdrawableBalance implements BaseApiHandler {
           totalWithdrawals: transaction.total_withdrawal,
           transactionAmount: transaction.txn_amount,
           transactionType: transaction.type,
-          withDrawableAmountWothoutTax: transaction.withdraw_amt_without_tax,
+          withDrawableAmountWithoutTax: transaction.withdraw_amt_without_tax,
         }
       })
     }

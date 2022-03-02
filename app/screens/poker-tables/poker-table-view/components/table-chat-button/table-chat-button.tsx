@@ -1,14 +1,13 @@
 import React, { useRef } from 'react'
-import { TouchableOpacity } from 'react-native'
 
 import { colors, Icon } from '@theme'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-chat-button.styles'
-import { trackCustomEvent } from '@utils'
+import { TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
+import { CustomTouchableOpacity } from '@components'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
@@ -24,9 +23,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = (props)
   const table = store.PokerTables.openTables[tableIndex]
 
   const handleChatSidebar = useRef(() => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameChatClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -42,9 +39,9 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = (props)
   }).current
 
   return (
-    <TouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
+    <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
       <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
 }

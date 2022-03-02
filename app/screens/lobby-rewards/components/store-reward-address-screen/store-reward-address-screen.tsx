@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react'
-import { View, Text, ImageBackground, TouchableOpacity } from 'react-native'
+import { View, Text, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CardView, CustomImage, ScreenHeader, LoadProgress } from '@components'
+import { Button, CardView, CustomImage, ScreenHeader, LoadProgress, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
 import { images, ScrollView, isEmpty } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { RewardsCommonModal } from '../rewards-common-modal/rewards-common-modal'
 import { styles } from './store-reward-address-screen.styles'
@@ -27,7 +26,7 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
   const [isScreenLoading, setIsScreenLoading] = useState(true)
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
-  const { modalData } = props.route?.params
+  const { modalData } = props.route?.params || {}
 
   const navigation = useNavigation()
 
@@ -116,10 +115,8 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
               titleStyle={styles.ChangeAddressButtonText}
               onPress={() => {
                 if (isEmpty(defaultOrAnyAvailableAddress)) {
-                  // @ts-ignore
                   navigation.navigate('StoreRewardAddressDetailScreen', { modalData })
                 } else {
-                  // @ts-ignore
                   navigation.navigate('StoreRewardSelectAddressScreen', { modalData })
                 }
               }}
@@ -134,9 +131,9 @@ export const StoreRewardAddressScreen: React.FunctionComponent<StoreRewardAddres
               source={{ uri: modalData.backgroundImage3x }}
               style={styles.BackgroundImage}>
               <View style={styles.CrossIconContainer}>
-                <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={closeModal}>
+                <CustomTouchableOpacity onPress={closeModal}>
                   <Icon name={'header-cross'} size={30} color={colors.palette.transparent} />
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <View style={styles.RewardsDetailsContainer}>
                 <View style={styles.ProductImageContainer}>

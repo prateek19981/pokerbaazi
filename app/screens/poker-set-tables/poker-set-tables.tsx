@@ -9,6 +9,7 @@ import { v4 as uuid } from 'uuid'
 
 import { MAX_OPEN_TABLES } from '@constants'
 import { Sentry } from '@services'
+import { Logger } from '../../services/logger'
 
 export const PokerSetTables = observer(
   () => {
@@ -16,16 +17,20 @@ export const PokerSetTables = observer(
     const tourneyTables = useRef(null)
     const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
     const openTableList = useRef([])
-    const { setOpeningTable } = store.HomeCashGamesGroupsStore
+    const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
     const showTourneyStartAlert = useCallback(
-      (table) => {
+      table => {
         if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-          // open game table right away
-          RootNavigation.navigate('PokerTableMain', { openTableIds: [table] })
+        // open game table right away
+          RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
+
         } else {
           if (table.isSng) {
-            Alert.alert(translate(`sitAndGo.sitAndGoStarting`), translate(`sitAndGo.couldNotStartSitAndGo`))
+            Alert.alert(
+              translate(`sitAndGo.sitAndGoStarting`),
+              translate(`sitAndGo.couldNotStartSitAndGo`),
+            )
           } else {
             Alert.alert(
               translate(`tableTourneyMessages.tournamentStarting`),
@@ -49,40 +54,46 @@ export const PokerSetTables = observer(
           (receivedOpenTable.current.currentGameEngine || store.isNewServerFull) &&
           openTableList.current.length > 0
         ) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current })
+          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current, disableAnimation: true })
           openTableList.current = []
         }
       } else if (event === 'zoom-go-to-table') {
-        console.log(`Event Zoom go to table`, data)
-        const alreadyExistingTable = store.PokerTables.openTables.find((table) => table.roomId === data.tableName)
-        if (alreadyExistingTable) {
-          return
+        Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
+        try {
+          // const alreadyExistingTable = store.PokerTables.openTables.find((table) => table.roomId === data.tableName)
+          // if (alreadyExistingTable) {
+          //   return
+          // }
+          const buyInTable = store.PokerTables.openTables.find((table) => typeof table.roomId === 'string' && table.roomId.includes?.('Zoom-buy-in'))
+          const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
+          if (buyInTable) {
+            buyInTable.changeToNewTable(data)
+          } else if (prevTable) {
+            prevTable.changeToNewTable(data)
+          } else {
+            RootNavigation.navigate('SwitchTabs', {
+              screen: 'PokerTableMain',
+              params: {
+                openTableIds: [
+                  {
+                    roomId: data.tableName,
+                    serverAddress: data.serverAddress,
+                    newGameEngine: true,
+                    gameId: 1,
+                    id: data.tableName.replaceAll(' ', '-') + uuid(),
+                    lobbyId: 11,
+                  },
+                ],
+                disableAnimation: true,
+              }
+            })
+          }
+        } catch (e) {
+          if(openingTable){
+            setOpeningTable(false)
+          }
+          Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
         }
-        const buyInTable = store.PokerTables.openTables.find((table) => table.roomId.includes('Zoom-buy-in'))
-        const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
-        if (buyInTable) {
-          buyInTable.changeToNewTable(data)
-        } else if (prevTable) {
-          prevTable.changeToNewTable(data)
-        } else {
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [
-                {
-                  roomId: data.tableName,
-                  serverAddress: data.serverAddress,
-                  newGameEngine: true,
-                  gameId: 1,
-                  id: data.tableName.replaceAll(' ', '-') + uuid(),
-                  lobbyId: 11,
-                },
-              ],
-              disableAnimation: true,
-            }
-          })
-        }
-        setOpeningTable(false)
       }
       else if (event === 'join-zoom-game') {
         if (!data.isSuccess) {

@@ -1,18 +1,19 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const width = Device.screenWidth
 
-export const styles = StyleSheet.create({
-
-  BackgroundImage: {
-    ...StyleSheet.absoluteFillObject,
-  },
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    // backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.headerColorAlternate,
+    borderBottomWidth: 1,
   } as ViewStyle,
 
   Wrapper: {
@@ -21,19 +22,29 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TopContainer: {
-    backgroundColor: colors.palette.blue04,
+    // backgroundColor: colors.palette.blue04,
     // paddingVertical: 20,
     justifyContent: 'center',
   } as ViewStyle,
 
-  InputContainer: {
+  InputCardContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.white,
-    borderRadius: 4,
+    backgroundColor: colors.cardViewBackgroundColor,
     padding: 0,
     marginHorizontal: 20,
     marginVertical: 10,
-    alignItems: 'center'
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    borderRadius: 100,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  InputContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  Input: {
+    color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   InitialLayout: {
@@ -74,17 +85,14 @@ export const styles = StyleSheet.create({
   ApplyText: {
     right: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 14,
     lineHeight: 17,
     alignSelf: 'center',
   } as TextStyle,
 
   TabsContainer: {
-    // borderBottomWidth: 10,
-    // borderColor: colors.palette.greyF2,
     height: 43,
-    backgroundColor: colors.palette.white,
     flexGrow: 1,
   } as ViewStyle,
 
@@ -101,4 +109,159 @@ export const styles = StyleSheet.create({
   FlatListContentContainer: {
     paddingBottom: 20,
   } as ViewStyle,
+
+  CarouselCard: {
+    paddingHorizontal: 10,
+    paddingTop: 30,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.white,
+    marginHorizontal: 15,
+    marginTop: 8,
+  } as ViewStyle,
+
+  GameTypeBadge: {
+    position: 'absolute',
+    top: 0,
+    left: -15,
+    zIndex: 2,
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  FeaturedText: {
+    lineHeight: 8,
+    marginLeft: 25,
+    color: colors.palette.greyF2,
+    fontSize: 8,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  Ribbon: {
+    position: 'absolute',
+    top: 11,
+    left: -8,
+  } as ViewStyle,
+
+  RibbonLower: {
+    height: 5,
+    width: 6,
+    backgroundColor: colors.palette.black20,
+    position: 'absolute',
+    bottom: 11,
+    left: 9,
+    transform: [{ rotate: '13deg' }],
+  } as ViewStyle,
+
+  RibbonUpper: {
+    height: 34,
+    width: 84
+  } as ViewStyle,
+
+  ApplyButtonWrapper: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingBottom: 5
+  } as ViewStyle,
+
+  ApplyButton: {
+    backgroundColor: colors.palette.green04,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 5,
+    width: 80,
+    height: 30,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  AppliedButton: {
+    backgroundColor: colors.palette.greyA2,
+  },
+
+  ApplyButtonText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    lineHeight: 20,
+    marginHorizontal: 4,
+  } as TextStyle,
+
+  PromoCardBottomContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingBottom: 10,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.palette.greyA2,
+    paddingTop: 5
+  } as ViewStyle,
+
+  PromoCardBottomValueContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  PromoCodeWrapper: {
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    paddingHorizontal: 10,
+    backgroundColor: colors.palette.blueFFF,
+    borderColor: colors.palette.blue67,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  CodeText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.blue67,
+    lineHeight: 20,
+  } as TextStyle,
+
+  MinDepositContainer: {
+    flexDirection: 'row',
+    marginTop: 10,
+    marginBottom: 5
+  } as ViewStyle,
+
+  PromoInfoTitleText: {
+    color: colors.palette.greyA2,
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  PromoDescriptionContainer: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.palette.greyA2,
+    minHeight: 50,
+    paddingTop: 5,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  PromoTitleText: {
+    color: colors.palette.black,
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.medium,
+    marginVertical: 8
+  } as TextStyle,
+
+  PromoDescriptionText: {
+    color: colors.palette.black,
+    fontSize: 13,
+    lineHeight: 21,
+    fontFamily: fonts.medium,
+    marginLeft: 5,
+    marginRight: 10,
+  } as TextStyle,
+
+  PromoInfoInfoText: {
+    color: colors.palette.black,
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  PromoExpiryText: {
+    color: colors.palette.redD5,
+    fontSize: 10,
+    lineHeight: 12,
+  } as TextStyle,
 })

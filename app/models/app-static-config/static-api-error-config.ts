@@ -151,7 +151,8 @@ export const apiErrorMessages = {
     'documentNotSelectedPleaseSelectCorrectDocumentTypeAndTryAgain': 'Oh-oh, Please select a valid document type and try again',
     'invalidEmail': 'Your given email is invalid',
     'emailIsRequired': 'Please verify your email before proceeding',
-    'yourGivenEmailIsAlreadyExistsInOurRecord': 'Your given email is already exists in our record'
+    'yourGivenEmailIsAlreadyExistsInOurRecord': 'This Email ID already exists',
+    'yourGivenEmailIsInvalid': 'Your given email is not valid'
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
@@ -208,7 +209,10 @@ export const apiErrorMessages = {
     'fallbackMessage': 'Invalid bank name!',
   },
   '422025': {
-    'fallbackMessage': 'Either you are in cooldown period or Your request is already pending.',
+    'fallbackMessage': 'Either you are in cooldown period or Your request is already pending',
+  },
+  '422084': {
+    'fallbackMessage': 'Your name is already verified',
   },
   '422021': {
     'fallbackMessage': 'Provided values is greater or equal than current values',
@@ -246,7 +250,7 @@ export const apiErrorMessages = {
   '401001': { 'fallbackMessage': 'Invalid Credentials' },
   '401002': { 'fallbackMessage': 'Invalid Token' },
   '401003': { 'fallbackMessage': 'Token expired' },
-  '401004': { 'fallbackMessage': 'Poker beak' },
+  '401004': { 'fallbackMessage': 'Poker break' },
   '401005': { 'fallbackMessage': 'Token Not Provided' },
   '401007': { 'fallbackMessage': 'Login in somewhere else' },
   '401009': { 'fallbackMessage': 'Only 2 signups allowed in a device every 24 hours' },
@@ -315,6 +319,7 @@ export const apiErrorMessages = {
     'getWalletTransactionFailed': 'Unable to fetch data. Please try again or contact support',
     'revertWalletTransactionFailed': 'There is no pending withdrawal with this reference no',
     'getLeaderboardFailed': 'Unable to fetch leaderboards',
+    'getLeaderboardWinnings': 'Unable to fetch leaderboard winnings',
     'getReferralCodeFailed': 'Unable to fetch data',
     'getReferralTransactionFailed': 'Unable to fetch data',
     'getReferralListFailed': 'Unable to fetch data',
@@ -349,6 +354,9 @@ export const apiErrorMessages = {
     'getPokerSchoolFreeQuizzesFailed': 'Failed to fetch details. Please try again',
     'getSchoolHomeScreenFailed': 'Failed to fetch details. Please try again',
     'getSchoolFeedDetailsFailed': 'Failed to fetch details. Please try again',
+    'getSchoolEarnedBadgeFailed': 'Failed to fetch details. Please try again',
+    'getPokerSchoolBadgeInfoFailed': 'Failed to fetch details. Please try again',
+    'getPokerSchoolBadgeHeaderFailed': 'Failed to fetch details. Please try again',
     'getSchoolCoursesFailed': 'Failed to fetch details. Please try again',
     'getSchoolCourseDetailsFailed': 'Failed to fetch details. Please try again',
     'getSchoolFreeLessonsFailed': 'Failed to fetch details. Please try again',

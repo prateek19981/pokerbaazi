@@ -1,7 +1,7 @@
 import React, { forwardRef, FunctionComponent, memo, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
-import { Animated, Easing, TextInput, TouchableOpacity } from 'react-native'
+import { Animated, Easing, TextInput } from 'react-native'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, images, isNumber } from '@utils'
 
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
@@ -216,7 +216,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
         />
         : null}
       <Animated.View style={[styles.Container, anim.card]}>
-        <TouchableOpacity
+        <CustomTouchableOpacity
           style={styles.CardContainerShadow}
           onPress={async() => {
             showCardSelected.current = !showCardSelected.current // Toggling card clicked value
@@ -245,7 +245,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
             supportHighlight={false}
           />
           <CustomImage ref={showCardIconRef} source={images['show-card-icon']} style={[styles.ShowCardIcon, styles.ShowCardIconNew]}/>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </Animated.View>
     </>
   )

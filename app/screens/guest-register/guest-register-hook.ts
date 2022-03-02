@@ -4,6 +4,8 @@ import { useNavigation } from '@react-navigation/native'
 import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType } from '@utils'
 import { useStores } from '@models'
 
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+
 export function useIsMounted() {
   const isMounted = useRef(false)
   useEffect(() => {
@@ -18,12 +20,13 @@ export function useIsMounted() {
 export const useRegisterHook = () => {
   const navigation = useNavigation()
   const [isLoading, setLoading] = useState<boolean>(false)
+  const [isSuccessful, setSuccessful] = useState<boolean>(false)
   const [validationErrors, setValidationErrors] = useState({})
   const store = useStores()
   const { signUpOtp } = store.AuthStore
   const isMounted = useIsMounted()
 
-  const handleSignUpOtp = async (options: any) => {
+  const handleSignUpOtp = async (options: any, screenId) => {
     const creds = options
     setLoading(true)
     // Resetting validation errors
@@ -32,9 +35,11 @@ export const useRegisterHook = () => {
     if (typeof apiStatus === 'boolean' && apiStatus) {
       const isLoginSuccess = await store.AuthStore.login()
       if (isLoginSuccess) {
-        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code']).then(() => {})
+        setSuccessful(true)
+        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code'], screenId)
       }
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
+      setSuccessful(true)
       if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
         navigation.navigate('GuestOneTimePassword', {
           creds,
@@ -52,10 +57,10 @@ export const useRegisterHook = () => {
       }
     } else if ('errCode' in apiStatus) {
       const apiError = apiStatus
-      if (apiError?.errCode === 422126 || apiError?.errCode === 422125) {
-        // DEVICE_ALREADY_GOT_REFER_BENEFITS, REFER_FROM_SAME_DEVICE
+      setSuccessful(false)
+      if ([ERROR_CODES.ALREADY_GOT_REFER_BENEFITS, ERROR_CODES.REFER_FROM_SAME_DEVICE].includes(apiError?.errCode)) {
         creds.extras['bypass_refer_check'] = true
-        handleSignUpOtp({ ...creds })
+        handleSignUpOtp({ ...creds }, screenId)
       } else {
         apiError?.validationErrors && setValidationErrors(apiError.validationErrors)
       }
@@ -63,14 +68,14 @@ export const useRegisterHook = () => {
     if (isMounted) setLoading(false)
   }
 
-  const submitDetails = async (phoneNumber, username, inviteCode?) => {
+  const submitSignUpDetails = async (phoneNumber, username, inviteCode, screenId) => {
     const signUpParams = await getSignUpParams(inviteCode)
     handleSignUpOtp({
       'username': username,
       'phno': { 'number': Number(phoneNumber), 'country_code': countryCode },
       'extras': { ...signUpParams },
-    })
+    }, screenId)
   }
 
-  return { isLoading, submitDetails, validationErrors }
+  return { isLoading, submitSignUpDetails, validationErrors, isSuccessful }
 }

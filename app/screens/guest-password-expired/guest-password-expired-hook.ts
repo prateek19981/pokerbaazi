@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
+import { Device } from '@utils'
 
 export const useUpdateExpiredPassword = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -18,7 +19,7 @@ export const useUpdateExpiredPassword = () => {
     })
     setLoading(false)
     if (typeof apiStatus === 'boolean') {
-      navigation.navigate('GuestResetPasswordSuccess')
+      navigation.navigate(Device.isSchool ? 'PokerSchoolGuestResetPasswordSuccess' : 'GuestResetPasswordSuccess')
     }
   }
 

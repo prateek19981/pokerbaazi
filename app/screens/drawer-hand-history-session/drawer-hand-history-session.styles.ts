@@ -1,9 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ActivityIndicator: {
@@ -28,13 +29,12 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     paddingHorizontal: 15,
     paddingTop: 14,
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   ItemContainer: {
     marginHorizontal: 15,
     marginTop: 14,
-    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   ItemHeader: {
@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyBEB
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
 
   HeaderLeftText: {
@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   TimeContainer: {
@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
   HeaderRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 4
   } as TextStyle,
 
@@ -95,7 +95,7 @@ export const styles = StyleSheet.create({
   ItemRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 4
   } as TextStyle,
 
@@ -121,14 +121,14 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
     lineHeight: 23,
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardInfoDescText: {
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 15,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     textAlign: 'center'
   } as TextStyle,
 

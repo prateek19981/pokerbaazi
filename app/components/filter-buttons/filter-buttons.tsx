@@ -1,77 +1,80 @@
-import React, { memo, useState } from 'react'
-import { Animated, TouchableOpacity, View, ScrollView } from 'react-native'
+import React, { memo, useEffect, useMemo, useRef } from 'react'
+import { Animated, ScrollView, View } from 'react-native'
 
-import { colors } from '@theme'
+import { useTheme } from '@theme'
+
+import { AnimatedFilterButton } from '../animated-filter-button'
 
 import { FilterButtonsProps } from './filter-buttons.props'
-import { styles } from './filter-button.styles'
+import { makeStyles } from './filter-button.styles'
 
 const ANIMATION_DURATION = 250
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((props) => {
-  const { filters = [], setDataFilter, style } = props
-  const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
-  const [filter, setFilter] = useState('all')
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { filters = [], onFilterPress, style } = props
+  const buttons = useRef(filters.map(filter => new Animated.Value(filter.name === 'all' ? 1 : 0))).current
+
+  const previousFilters = useRef(filters)
+
+  const onFilterUpdated = () => {
+    const animations = []
+    previousFilters.current.forEach((previousFilter, index) => {
+      if (previousFilter.selected !== filters[index].selected) {
+        animations.push(
+          Animated.timing(buttons[index], {
+            duration: ANIMATION_DURATION,
+            useNativeDriver: false,
+            toValue: filters[index].selected ? 1 : 0,
+          })
+        )
+      }
+    })
+
+    Animated.parallel(animations).start(() => {
+      previousFilters.current = filters
+    })
+
+  }
+
+  const onAnimatedButtonPress = (filterItem, index) => {
+    previousFilters.current[index].selected = !previousFilters.current[index].selected
+    Animated.timing(buttons[index], {
+      duration: ANIMATION_DURATION,
+      useNativeDriver: false,
+      toValue: previousFilters.current[index].selected ? 1 : 0,
+    }).start(() => {
+      onFilterPress(filterItem, index)
+    })
+
+  }
+
+  useEffect(onFilterUpdated, [filters])
+
+  const animatedButtons = useMemo(() => {
+    return (
+      <>
+        {
+          filters.map((filterItem, index) => (
+            <AnimatedFilterButton
+              key={`filter-button-${index}`}
+              isSelected={buttons[index]}
+              onPress={() => onAnimatedButtonPress(filterItem, index)}
+              title={filterItem.title}
+            />
+          ))
+        }
+      </>
+    )
+  }, [])
 
   return (
     <View style={styles.ScrollViewContainer}>
       <ScrollView style={style} horizontal={true} overScrollMode={'always'} showsHorizontalScrollIndicator={false}>
-        <View style={styles.spacing}/>
-        {filters.map((el, index) => {
-          const titleColor = buttons[index].interpolate({
-            inputRange: [0, 1],
-            outputRange: [colors.palette.white86, colors.palette.blue0A],
-          })
-          const borderColor = buttons[index].interpolate({
-            inputRange: [0, 1],
-            outputRange: [
-              colors.palette.greyCAC,
-              colors.palette.blue04,
-            ],
-          })
-
-          const handleFilterButtonPress = index => {
-            const selectedFilterIndex = filters.findIndex(el => el.name === filter)
-            if (index === selectedFilterIndex) {
-              return
-            }
-            const prevAnimatedButton = buttons[selectedFilterIndex]
-            const animatedButton = buttons[index]
-
-            const animations = [
-              Animated.timing(animatedButton, {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: 1,
-              }),
-              Animated.timing(prevAnimatedButton, {
-                duration: ANIMATION_DURATION,
-                useNativeDriver: false,
-                toValue: 0,
-              }),
-            ]
-
-            Animated.parallel(animations).start(() => {
-              setFilter(filters[index].name)
-              setDataFilter(filters[index].name)
-            })
-          }
-
-          return (
-            <TouchableOpacity
-              key={'button-' + index}
-              style={styles.ButtonContainer}
-              activeOpacity={0.75}
-              onPress={() => handleFilterButtonPress(index)}
-            >
-              <Animated.View style={styles.ButtonBackground}>
-                <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
-                  <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</Animated.Text>
-                </Animated.View>
-              </Animated.View>
-            </TouchableOpacity>
-          )
-        })}
+        <View style={styles.EmptyView}/>
+        {animatedButtons}
       </ScrollView>
     </View>
 

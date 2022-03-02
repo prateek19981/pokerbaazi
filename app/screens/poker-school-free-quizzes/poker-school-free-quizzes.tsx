@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View, Alert, RefreshControl, Text, FlatList } from 'react-native'
+import { View, RefreshControl, Text, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,13 +8,14 @@ import {
   LoadProgress,
   ScreenHeader,
   PokerSchoolQuizCard,
-  PokerSchoolPromotionalCard,
-  CheckBox, SwipeModal, CustomSafeAreaView,
+  CheckBox,
+  SwipeModal,
+  CustomSafeAreaView,
 } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Device, images, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 import { SchoolQuizVideoFinalStatus } from '@constants'
@@ -29,7 +30,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const store = useStores()
 
   const { freeQuizzes, userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { homeScreenBanners } = store.PokerSchoolStore.Home
+  // const { homeScreenBanners } = store.PokerSchoolStore.Home
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [isVisible, setIsVisible] = useState(false)
@@ -37,6 +38,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const [isType, setIsType] = useState('')
   const [isSelected, setIsSelection] = useState({})
   const randomNumberRef = useRef(randomNumberGenerator())
+  const backdropPressed = useRef<boolean>(false)
 
   const fetchData = async () => {
     await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
@@ -66,12 +68,12 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       navigation.navigate('PokerSchoolQuestionnaire', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
     }
   }
+  //
+  // const appBannerHandler = () => {
+  //   Alert.alert('To be discussed')
+  // }
 
-  const appBannerHandler = () => {
-    Alert.alert('To be discussed')
-  }
-
-  const onSelection = (index, data) => {
+  const onSelection = (index) => {
     setIsSelection({ ...isSelected, ...index })
   }
 
@@ -116,6 +118,37 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
     />
   }
 
+  const onHide = () => {
+    setIsVisible(false)
+    if (Object.keys(appliedFilter).length === 0 && !backdropPressed.current) {
+      setIsSelection({})
+    } else if (!backdropPressed.current) {
+      setIsSelection({ ...appliedFilter })
+    }
+  }
+
+  const onModalHide = () => {
+    backdropPressed.current = false
+    onHide()
+  }
+
+  const onBackDropPress = () => {
+    backdropPressed.current = true
+    onHide()
+  }
+
+  const onDonePress = () => {
+    setIsVisible(false)
+    setAppliedFilter({ ...isSelected })
+    const obj = {}
+    for (const [key, value] of Object.entries(isSelected)) {
+      if (key === 'language') {
+        obj[key] = value
+      }
+    }
+    trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
+  }
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
@@ -146,9 +179,9 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
       <SwipeModal
         isVisible={isVisible}
-        onBackdropPress={() => setIsVisible(false)}
+        onBackdropPress={onBackDropPress}
         slideDirection={'bottom'}
-        onModalHide={() => setIsVisible(false)}
+        onModalHide={onModalHide}
         animationOffset={-500}
         showHeader={false}
         containerStyle={styles.FilterModalContainer}
@@ -158,21 +191,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
           <View style={styles.FilterHeaderContainer}>
             <Text style={styles.FilterModalHeader}>Select {isType}</Text>
             <Text style={styles.FilterDoneText}
-              onPress={() => {
-                setIsVisible(false)
-                setAppliedFilter({ ...isSelected })
-                const obj = {}
-                for (const [key, value] of Object.entries(isSelected)) {
-                  if (key === 'language') {
-                    obj[key] = value
-                  }
-                }
-
-                trackEventCleverTap(translate('trackingSchoolEventNames.languageChoice'),
-                  store.AuthStore.userNickname,
-                  store.AuthStore.userId,
-                  obj)
-              }}
+              onPress={onDonePress}
             >Done</Text>
           </View>
           {[...new Map(freeQuizzes?.map(item =>
@@ -183,7 +202,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
               selection={isSelected[isType] === item[isType]}
               checked={isSelected[isType] === item[isType]}
               title={item[isType]}
-              onPress={() => onSelection({ [isType]: item[isType] }, item)}
+              onPress={() => onSelection({ [isType]: item[isType] })}
               iconRight={true}
               containerStyle={styles.FilterModalOptionContainer}
               wrapperStyle={styles.FilterModalWrapper}

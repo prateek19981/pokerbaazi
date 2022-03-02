@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, getDateDiffInMiliseconds, getMillis, getSplitDateTime, images } from '@utils'
-import { colors } from '@theme'
+import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { DATE_FORMAT, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import ClearNotificationIcon from './assets/clear-notification-icon.svg'
 import NotificationIcon from './assets/notification-icon.svg'
 
-import { styles } from './home-notifications.styles'
+import { makeStyles } from './home-notifications.styles'
 
 export interface UserNotificationsProps { }
 
@@ -19,6 +19,9 @@ const ITEM_HEIGHT = 113
 
 const screenId = 'UserNotifications'
 export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { getNotifications, notifications, isLoading, clearNotifications, markNotificationRead, totalNotifications } = store.UserNotificationsStore
   const { showDialog } = store.ToasterStore
@@ -58,15 +61,15 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }, [isLoading])
 
   const renderItem = useCallback(({ item }) => {
-    const timeDifference = getDateDiffInMiliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
+    const timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(item.date, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
     const [remainsDays, remainsHours, remainsMinutes] = getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1))
     const finalDate =
       remainsDays > 0
         ? (`${remainsDays} days ago`)
         : (remainsHours > 0
-          ? (`${remainsHours} hours ago`)
-          : (`${remainsMinutes} mins ago`)
-        )
+            ? (`${remainsHours} hours ago`)
+            : (`${remainsMinutes} mins ago`)
+          )
     return (
       <CardView style={styles.NotificationContainer}>
         <View style={styles.TopContainer}>
@@ -85,7 +88,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
         </View>
       </CardView>
     )
-  }, [])
+  }, [isDark])
 
   const clearAllNotifications = () => {
     if (notifications.length > 0) {
@@ -113,11 +116,9 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
   }
   const getRightComponent = () => (
     <>
-      <TouchableOpacity style={styles.Header} onPress={() => {
-        clearAllNotifications()
-      }}>
+      <CustomTouchableOpacity style={styles.Header} onPress={clearAllNotifications}>
         <ClearNotificationIcon />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </>
   )
 
@@ -188,7 +189,7 @@ export const HomeNotifications: React.FunctionComponent<UserNotificationsProps> 
               removeClippedSubviews={true}
             />
           </View>
-        )}
+          )}
     </View>
   )
 })

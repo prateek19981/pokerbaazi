@@ -1,12 +1,11 @@
 import React from 'react'
-import { Text, TouchableOpacity, View, ScrollView } from 'react-native'
+import { Text, View, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertToLocalTimestamp, deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import CountDown from './components/countdown'
 
@@ -42,16 +41,13 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
       ) : (
         <ScrollView>
           {info.mainBanner?.uri && (
-            <TouchableOpacity
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => deeplinkNavigate(navigation, info.mainBanner?.deeplinkParams, true)}
-            >
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, info.mainBanner?.deeplinkParams, true)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
                 source={{ uri: info.mainBanner?.uri }}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )}
           {info.countdownSection?.countdownAvailable && (
             <View style={styles.CountDownContainer}>
@@ -63,13 +59,12 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
             </View>
           )}
           {info.primaryCTA?.primaryCTAAvailable && (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               style={styles.PrimaryCTAButton}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
             >
               <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )}
           <View style={styles.BannerContainer}>
             {info.bannersGroup.map(bannerGroup => (
@@ -78,11 +73,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
                 {!(bannerGroup.subTitle === "") && <Text style={styles.BannerSubTitle}>{bannerGroup.subTitle}</Text>}
                 <ScrollView style={styles.BannerScrollableView} horizontal={bannerGroup.scrollType === 'horizontal'}>
                   {bannerGroup.banners.map(banner => (
-                    <TouchableOpacity
-                      key={banner.imageUri}
-                      activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                      onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}
-                    >
+                    <CustomTouchableOpacity key={banner.imageUri} onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}>
                       <CustomImage
                         resizeMode={'contain'}
                         style={[
@@ -95,7 +86,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
                         ]}
                         source={{ uri: banner.imageUri }}
                       />
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   ))}
                 </ScrollView>
               </View>

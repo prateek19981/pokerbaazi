@@ -1,11 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flexGrow: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
   FlatListContainer: {
     flex: 1,
@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginTop: 16,
     marginBottom: 8,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   CashItemContainer: {
@@ -35,11 +36,12 @@ export const styles = StyleSheet.create({
   Heading: {
     fontSize: 18,
     fontFamily: fonts.medium,
+    color: isDark ? colors.palette.white : colors.palette.black00,
   },
 
   SubText: {
     fontSize: 10,
-    color: colors.palette.grey777,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey777,
     marginBottom: 15,
   },
 
@@ -48,6 +50,7 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     marginLeft: 5,
     includeFontPadding: false,
+    color: isDark ? colors.palette.white : colors.palette.black00,
   } as TextStyle,
 
   CashValueContainer: {
@@ -57,7 +60,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     borderBottomRightRadius: 8,
     borderBottomLeftRadius: 8,
-    backgroundColor: colors.palette.greyF5,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyF5,
   } as ViewStyle,
 
   ActiveTextContainer: {
@@ -104,7 +107,7 @@ export const styles = StyleSheet.create({
   PromotionIcon: {
     width: 104,
     height: 96,
-    marginLeft: 16,
+    marginLeft: 5,
   },
 
   Row: { flexDirection: 'row' },
@@ -114,7 +117,8 @@ export const styles = StyleSheet.create({
   CalendarImage: { width: 12, height: 14, marginLeft: 16, marginRight: 10 },
 
   Date: {
-    fontSize: 11
+    fontSize: 11,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
   },
 
   CompleteBoardContainer: {
@@ -125,6 +129,10 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 30,
     paddingTop: 10,
     paddingBottom: 12
+  } as ViewStyle,
+
+  DailyWinningWidgetContainer: {
+    marginTop: 15
   } as ViewStyle,
 
   CashIcon: {

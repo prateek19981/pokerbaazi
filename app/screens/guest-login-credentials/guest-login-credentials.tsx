@@ -1,16 +1,15 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button } from '@components'
-import { Device, validate } from '@utils'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
+import { Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { useLoginCredentials } from './guest-login-credentials-hook'
 
-import { styles } from './guest-login-credentials.styles'
+import { makeStyles } from './guest-login-credentials.styles'
+import { useTheme } from '@theme'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -36,7 +35,11 @@ export interface LoginCredentialsProps {
   navigation: any
 }
 
+const screenId = 'LoginCredentialsScreen'
+
 export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const authDetails = store.AuthStore
@@ -45,7 +48,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
   const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-  const { isLoading, submitDetails } = useLoginCredentials()
+  const { isLoading, submitLoginDetails } = useLoginCredentials()
 
   useEffect(() => {
     (async () => {
@@ -59,7 +62,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })
-    if (!isEmpty(error)) {
+    if (Object.keys(error).length) {
       if (error.emailUsername) {
         setErrorMsgForEmailUsername(error.emailUsername[0])
       }
@@ -68,7 +71,13 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
       }
     } else {
       addListenForOTP()
-      submitDetails(emailUsername, password)
+      submitLoginDetails(emailUsername, password)
+      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'SUBMIT',
+          clicked_item_section: screenId,
+        }
+      )
     }
   }
 
@@ -85,16 +94,9 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Login'}/>
-      {/* <StatusBar barStyle={'light-content'} translucent={true}/> */}
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.CardWrapper}>
-            {/* {(!Device.isRelease || !Device.isIOS) && */}
-            {/* <View> */}
-            {/*  <GuestLoginProvider /> */}
-            {/*  <Text style={styles.OptionDivider}>or</Text> */}
-            {/* </View> */}
-            {/* } */}
             <BetterInput
               placeholder={'Username or Email'}
               keyboardType={'email-address'}
@@ -131,36 +133,25 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 raised={true}
                 disabled={!emailUsername || !password || isLoading}
                 buttonStyle={styles.NextButtonContainer}
+                disabledStyle={styles.NextButtonContainerDisabled}
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}
               />
             </View>
           </CardView>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.LoginWithPhoneNumber}
-            onPress={() => navigation.navigate('GuestLoginMobileNumber')}
-          >
+          <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
             <Text style={styles.LoginText}>Login using phone number</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            style={styles.ContactTextContainer}
-            onPress={() => navigation.navigate('GuestForgotPassword')}
-          >
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
             <Text style={styles.ContactTextOne}>Forgot Password?</Text>
             <Text style={styles.ContactTextTwo}>Reset</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
-            <TouchableOpacity
-              hitSlop={styles.RegisterBtnHitSlop}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              onPress={() => navigation.navigate('GuestRegister')}
-            >
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestRegister')}>
               <Text style={styles.NotMemberText}>Not a member?</Text>
               <Text style={styles.RegisterText}>Register</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

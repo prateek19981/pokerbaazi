@@ -1,11 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Form: {
@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
   VerifyText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67,
   } as TextStyle,
 
   VerifiedText: {
@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
     height: Device.insetBottom + 75,
     width: '100%',
     paddingTop: 8,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     justifyContent: 'flex-start',
     alignItems: 'center',
   },
@@ -64,7 +64,7 @@ export const styles = StyleSheet.create({
     marginTop: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.greyC9,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyC9,
   },
 
   RedeemButtonSuccess: {

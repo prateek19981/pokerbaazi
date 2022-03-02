@@ -1,13 +1,14 @@
 import React, { useCallback, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, CustomSafeAreaView, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, payOptionImageName } from '@utils'
+import { BetterInput, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, Device, images, payOptionImageName, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { Juspay } from '@services'
 
 import { styles } from '../cashier-add-card/cashier-add-card.styles'
+import { PaymentMethods } from '@constants'
 
 export interface AddUpiProps {
   route?: any
@@ -23,13 +24,18 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const [errorMsgForVPA, setErrorMsgForVPA] = useState('')
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const { amount, depositCash, availableApps, updateSelectedPaymentMethod, selectedPaymentMode, addNewUpi } = rootStore.PaymentStore
+  const { amount, depositCash, availableApps, updateSelectedPaymentMethod, selectedPaymentMode, addNewUpi, appliedDepositCode } = rootStore.PaymentStore
 
   const isJuspay = selectedPaymentMode === 'juspay'
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: 'Add Cash',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
@@ -39,12 +45,28 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: 'PROCEED',
+        selected_amount: amount,
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
   const onSubmit = async () => {
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: 'PROCEED',
+        selected_amount: amount,
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     Keyboard.dismiss()
     if (/^[\w.-]+@[\w.-]+$/.test(vpa)) {
       addNewUpi(vpa)
@@ -74,9 +96,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
             </View>
             <Text style={styles.UpiAppName}>{appName}</Text>
           </View>
-          <TouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
+          <CustomTouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
             <Text style={styles.QuickPayButtonText}>Pay</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     )
@@ -107,9 +129,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
             autoFocus={true}
             onChangeText={handleUpiTextChange}
           />
-          <TouchableOpacity style={styles.Button} onPress={onSubmit}>
+          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <Text style={styles.ButtonText}>PROCEED</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </CardView>
         <View style={styles.UpiList}>
           {availableApps && availableApps.map((item) => {

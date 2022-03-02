@@ -1,8 +1,7 @@
 import React, { memo, useCallback } from 'react'
-import { View, ViewStyle, TouchableOpacity, ImageBackground } from 'react-native'
+import { View, ViewStyle, ImageBackground } from 'react-native'
 
-import { CardView, Carousel, Pagination } from '@components'
-import { config } from '@config'
+import { CardView, Carousel, CustomTouchableOpacity, Pagination } from '@components'
 import { Device } from '@utils'
 
 import { styles } from './benefits-carousel.styles'
@@ -19,7 +18,7 @@ const BenefitsCarouselComponent: React.FunctionComponent<BenefitsCarouselProps> 
   const renderTinyItem = ({ item }) => (
     <CardView style={styles.CardViewContainer}>
       <ImageBackground style={styles.CardView} source={item.imgSrc}>
-        <TouchableOpacity onPress={() => { }} activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.Flex}/>
+        <CustomTouchableOpacity onPress={() => { }} style={styles.Flex}/>
       </ImageBackground>
     </CardView>
   )

@@ -1,10 +1,9 @@
 import React from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
 
-import { CardView, TinyCarousel } from '@components'
+import { CardView, CustomTouchableOpacity, TinyCarousel } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { TabsProps } from './tabs.props'
 import { styles } from './tabs.styles'
@@ -76,11 +75,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
           const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
 
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-              // Commented out since TypeScript was complaining.
-              // accessibilityStates={isFocused ? ['selected'] : []}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}
@@ -90,7 +86,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </CardView>

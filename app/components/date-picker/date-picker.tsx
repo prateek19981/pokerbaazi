@@ -1,8 +1,9 @@
 import DateTimePicker from '@react-native-community/datetimepicker'
 import React, { FunctionComponent } from 'react'
-import { Modal, Platform, Text, TouchableOpacity, View } from 'react-native'
+import { Modal, Platform, Text, View } from 'react-native'
 import { DatePickerProps } from './date-picker.props'
 import { styles } from './date-picker.style'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
   const { onDateChange, date, iosMode = 'date', androidMode = 'calendar', showPicker, onBackDropOrCancel, onDone, minDate, maxDate } = props
@@ -15,14 +16,11 @@ export const DatePicker: FunctionComponent<DatePickerProps> = (props) => {
           transparent
           animationType={'slide'}
         >
-          <TouchableOpacity
-            style={styles.ModalBackDrop}
-            onPress={onBackDropOrCancel}
-          />
+          <CustomTouchableOpacity style={styles.ModalBackDrop} onPress={onBackDropOrCancel} />
           <View style={styles.ModalViewMiddle}>
-            <TouchableOpacity onPress={onDone} hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}>
+            <CustomTouchableOpacity onPress={onDone} hitSlop={{ top: 4, right: 4, bottom: 4, left: 4 }}>
               <Text allowFontScaling={false} style={styles.done}>Done</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
           <DateTimePicker
             maximumDate={maxDate}

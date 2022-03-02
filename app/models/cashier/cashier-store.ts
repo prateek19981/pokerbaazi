@@ -4,8 +4,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { translate } from '@translate'
-import { Device, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -36,7 +35,9 @@ export const CashierModel = types
     releaseDocument: '',
     bonusType: '',
     aadharDigilockerUrl: '',
-    bonusModalData: {}
+    bonusModalData: {},
+    ftdBonusAmount: 0,
+    showBonusEnquiry: false
   }))
   .actions(self => ({
     updateCashierDetails: balances => {
@@ -50,6 +51,8 @@ export const CashierModel = types
       self.minimumDeposit = +balances.real.minimum_deposit
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
+      self.ftdBonusAmount = balances?.fpp_bonus?.total || 0
+      self.showBonusEnquiry = !!balances?.fpp_bonus?.have_fpp
     },
 
     setRedeemBonusAmount: (amount = 0) => {
@@ -95,6 +98,7 @@ export const CashierModel = types
       self.signUpBonusType = ''
       self.pendingBonuses = []
       self.neverShowBonusModal = false
+      self.ftdBonusAmount = 0
     },
   }))
   .actions(self => ({
@@ -167,12 +171,8 @@ export const CashierModel = types
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
         if (Device.isFree) {
-          trackEventCleverTap(
-            translate('trackingEventNames.claimPracticeChips'),
-            self.rootStore.AuthStore.userNickname,
-            self.rootStore.AuthStore.userId,
-          )
-          trackCustomEvent(self.rootStore.AuthStore, translate('trackingEventNames.claimPracticeChips'), {})
+          trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
+          trackCustomEvent(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
         }
       } catch (error) {
         if (error.code === 422095) {

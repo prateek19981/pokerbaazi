@@ -5,11 +5,13 @@ import { useNavigation } from '@react-navigation/native'
 import moment from 'moment'
 
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
+import { LeaderboardGameType } from '@constants'
 
-import { styles } from './cash-leaderboard-tab.styles'
-import { translate } from '@translate'
+import { makeStyles } from './cash-leaderboard-tab.styles'
+import { LeaderboardDailyWinnings } from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
+import { useTheme } from '@theme'
 
 interface CashLeaderboardProps {}
 
@@ -17,16 +19,19 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
   const store = useStores()
   const navigation = useNavigation()
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [isLoading, setIsLoading] = useState(true)
 
-  const { cashData, totalPromotionWinnings } = store.LeaderboardStore
+  const { cashData } = store.LeaderboardStore
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', 'cash')
+        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
         setIsLoading(false)
       })()
     })
@@ -43,6 +48,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
         store.LeaderboardStore.updateCashListData(item.leaderboardGroup)
         navigation.navigate('CashLeaderboardListing', {
           title: item.promotionName,
+          promotionType: item.promotionType,
         })
       }}
     >
@@ -74,29 +80,17 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     </CardView>
   )
 
-  const totalWinningCard = (
-    <View style={styles.CompleteBoardContainer}>
-      <View style={styles.TextContainer}>
-        <Text style={styles.TitleText}>Your Daily Winnings</Text>
-        <Text style={styles.DescriptionText}>Leaderboards with withdrawable prizes</Text>
-        <Text style={styles.DescriptionText}>Keep playing, keep winning!</Text>
-      </View>
-      <View style={styles.AmountWrapper}>
-        <CustomImage style={styles.CashIcon} source={images['image_cash']}/>
-        <Text style={styles.LinkText}>{addCommasToNumber(totalPromotionWinnings || 0)}</Text>
-      </View>
-    </View>
-  )
-
   return (
     <View style={styles.Container}>
-      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={translate(`trackingEventNames.cashLeaderboardBannerClicked`)} />}
+      {leaderboardCashListBanners && <TinyCarousel tournamentBanners={leaderboardCashListBanners} from={'cashLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
           <>
-            {totalWinningCard}
+            <View style={styles.DailyWinningWidgetContainer}>
+              <LeaderboardDailyWinnings type={'leaderboard'}/>
+            </View>
             <FlatList data={cashData} keyExtractor={item => item.promotionName} renderItem={renderItem} />
           </>
         )}

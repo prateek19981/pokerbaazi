@@ -371,13 +371,12 @@ export const ZoomModalBuyIn = observer(
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
       }
-      else{
+      else {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
       }
 
-
-      if(balance < maxBuyIn && balance > minBuyIn){
+      if (balance < maxBuyIn && balance > minBuyIn) {
         roundedMaxBuyIn = Math.floor(balance)
       }
 
@@ -408,7 +407,7 @@ export const ZoomModalBuyIn = observer(
       loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
     }
-    
+
     const show = async (data) => {
       loaderShow()
       zoomGameBuyIn.current && zoomGameBuyIn.current.show()
@@ -417,9 +416,9 @@ export const ZoomModalBuyIn = observer(
 
       // No need to join lobby again in case of join similar
       if (!data.alreadyJoined) {
-        if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
-          await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
-        }
+        // if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
+        await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
+        // }
         const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
         updatedData = { ...data, ...response }
       }

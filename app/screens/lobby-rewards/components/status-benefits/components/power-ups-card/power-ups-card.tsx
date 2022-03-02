@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React from 'react'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import moment from 'moment'
 
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
+import { images } from '@utils'
+import { useStores } from '@models'
 
+import Timer from './timer'
 import Alert from '../../assets/alert.svg'
 
 import { styles } from './power-ups-card.styles'
-import { CustomImage } from '@components'
-import { images } from '@utils'
-import { useStores } from '@models'
-import Timer from './timer'
-import moment from 'moment'
 
 export interface PowerUpsCardProps {
   data: any,
@@ -23,7 +23,7 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
 
   const store = useStores()
 
-  const { updatePowerUpModalState, powerUpClaimedCount: powerUpUsed, powerUpExpiry: expiry, powerUpClaimedCount } = store.MyRewardStore
+  const { updatePowerUpModalState, powerUpClaimedCount: powerUpUsed, powerUpExpiry: expiry } = store.MyRewardStore
 
   const handleActivatePowerUps = () => {
     updatePowerUpModalState(true)
@@ -87,16 +87,16 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                     <View key={`${progress}-${index}`}
                       style={[styles.PowerUPSProgressBar, index === 0 && styles.PowerUPSProgressLeftBorder, index === 4 && styles.PowerUPSProgressRightBorder, { backgroundColor: index < powerUpUsed ? colors.palette.blueFF : colors.palette.blueFF40 }]} />)}
                 </View>
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   style={styles.PowerUPSButton}
-                  onPress={() => claimedForCurrentWeek || (moment(expiry) > moment()) ? null : handleActivatePowerUps()}
-                  activeOpacity={claimedForCurrentWeek || (moment(expiry) > moment()) ? 1 : 0.4}
+                  disabled={claimedForCurrentWeek || (moment(expiry) > moment())}
+                  onPress={handleActivatePowerUps}
                 >
                   <Text style={styles.PowerUPSButtonText}>
                     {moment(expiry) > moment() ? 'Powerup Activated' : 'Activate Power Ups'}
                   </Text>
                   {/* <PowerUpButton /> */}
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
                 <Text style={styles.PowerUPSConditionsText}>* You can use only one powerup per week *</Text>
               </View>
               : null

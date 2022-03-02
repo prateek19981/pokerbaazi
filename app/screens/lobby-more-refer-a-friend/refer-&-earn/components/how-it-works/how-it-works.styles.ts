@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HowItWorksContainer: {
     marginBottom: 24,
   },
@@ -12,12 +12,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.semibold,
     marginBottom: 8,
     marginLeft: 4,
+    color: colors.inverseBlackWhiteColor,
   },
 
   HowItWorksSubHeading: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.grey6C,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey6C,
     marginBottom: 18,
     marginLeft: 4,
   },
@@ -30,7 +31,7 @@ export const styles = StyleSheet.create({
   },
 
   EarnMoreText: {
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.yellow0A : colors.palette.blue67,
     fontFamily: fonts.bold,
     fontSize: 12
   },
@@ -43,24 +44,25 @@ export const styles = StyleSheet.create({
 
   HowItWorksSubText: {
     fontSize: 12,
-    color: colors.palette.grey6C,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey6C,
   },
 
   HowItWorksEarningText: {
     fontSize: 12,
-    color: colors.palette.grey6C,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey6C,
     width: Device.screenWidth - 128,
   },
 
   HowItWorksText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    marginBottom: 2
+    marginBottom: 2,
+    color: colors.inverseBlackWhiteColor,
   },
 
   HintText: {
     fontSize: 10,
-    color: colors.palette.grey6C,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey6C,
     textAlign: 'right'
   },
 
@@ -73,7 +75,7 @@ export const styles = StyleSheet.create({
 
   HowItWorksButton: {
     borderWidth: 1,
-    borderColor: colors.palette.blue67,
+    borderColor: isDark ? colors.palette.white : colors.palette.blue67,
     width: 96,
     height: 32,
     justifyContent: 'center',
@@ -84,7 +86,7 @@ export const styles = StyleSheet.create({
   HowItWorksButtonText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.white : colors.palette.blue67,
   },
 
 })

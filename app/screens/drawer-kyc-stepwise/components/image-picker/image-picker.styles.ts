@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UploadBackDocument: {
     height: 110,
     flex: 1,
@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   UploadDocumentButton: {
     flex: 1,
     height: 116,
-    backgroundColor: colors.palette.greyF5,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyF5,
     justifyContent: 'center',
     alignItems: 'center',
     borderRadius: 5,
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   UploadDocumentButtonTitle: {
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 12,
     fontFamily: fonts.regular,
     marginHorizontal: 8,

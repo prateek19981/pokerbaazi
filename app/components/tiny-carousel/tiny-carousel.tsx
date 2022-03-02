@@ -1,18 +1,17 @@
 import React, { memo, useCallback } from 'react'
-import { TouchableOpacity, View, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { deeplinkNavigate, Device, trackCustomEvent } from '@utils'
-import { config } from '@config'
+import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
 import { CustomGradient } from '../custom-gradient'
 import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './tiny-carousel.styles'
-import { useStores } from '@models'
-import { translate } from '@translate'
 
 export interface TinyCarouselProps {
   tournamentBanners?: any
@@ -27,7 +26,6 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
-  const authDetails = store.AuthStore
 
   const {
     tournamentBanners,
@@ -46,12 +44,10 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
         />
         {
           item?.imageUri
-            ? <TouchableOpacity
+            ? <CustomTouchableOpacity
               onPress={() => {
                 deeplinkNavigate(navigation, item, true)
-                trackCustomEvent(
-                  authDetails,
-                  translate(`trackingEventNames.marketingBannerClicked`),
+                trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: item.name || "",
                     buttonText: item.buttonText || "",
@@ -59,7 +55,6 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                   }
                 )
               }}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               style={[styles.CardViewImage, { height, width }]}
             >
               <CustomImage
@@ -67,8 +62,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                 source={{ uri: item.imageUri }}
                 style={[styles.CardViewImage, { height, width }]}
               />
-            </TouchableOpacity>
-
+            </CustomTouchableOpacity>
             : null
         }
       </View>

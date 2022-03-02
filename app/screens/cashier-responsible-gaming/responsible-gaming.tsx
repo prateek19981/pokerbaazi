@@ -1,20 +1,23 @@
 import React, { useEffect } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomTouchableOpacity, ScreenHeader } from '@components'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
-import { styles } from './responsible-gaming.styles'
+import { makeStyles } from './responsible-gaming.styles'
 
 const screenId = 'ResponsibleGaming'
 
 export interface ResponsibleGamingProps {}
 
 export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
   const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
@@ -39,9 +42,9 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
       <ScreenHeader
         title={'Responsible Gaming'}
         rightComponent={
-          <TouchableOpacity onPress={openResponsibleGamingModal}>
+          <CustomTouchableOpacity onPress={openResponsibleGamingModal}>
             <Icon name={'info-icon-big'} color={colors.palette.white} size={18} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       <ResponsibleGamingTopNavigator/>

@@ -1,4 +1,12 @@
 {
+  "welcome": {
+    "indiaBiggestPlatform": "India's Biggest Poker Platform",
+    "register": "REGISTER",
+    "invitedByFriend": "Invited by a friend?",
+    "enterCode": "Enter Code",
+    "alreadyUser": "Already a user?",
+    "login": "Login"
+  },
   "lobbyHome": {
     "addCashNudge": "Add cash and head to the felts",
     "topUpBalanceNow": "Top-up your cash balance now!",
@@ -97,8 +105,8 @@
     "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
     "practiceChipInfoHeader": "Practice Chips",
     "practiceChipInfoMessage": "Practice chips can be used to play on practice tables and do not have any monetary value.\nYou can log in and claim 50,000 practice chips daily.",
-    "lockedAmountInfoHeader": "Locked balance + Locked Bonus",
-    "lockedAmountInfoMessage": "**Locked Balance** - This represents the amount of withdrawable balance that is locked, whenever a deposit code with a coins criteria is used. \n**Locked Bonus** - This represents the amount of bonus that is released in parts as you play cash games.",
+    "lockedAmountInfoHeader": "Releasable Deposit",
+    "lockedAmountInfoMessage": "The amount that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "lockedAmountInfoNote": "You cannot withdraw your locked amount",
     "getTableHistoryFailed": "Unable to fetch your game sessions. Please try again or contact support",
     "getHandHistoryFailed": "Unable to fetch hand history. Please try again or contact support",
@@ -129,6 +137,7 @@
     "invalidPaymentGateway": "Unable to validate payment gateway. Please try again or contact support",
     "fetchPaymentStatusFailed": "Unable to fetch payment status. Please try again or contact support",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",
+    "sameTicket": "SAME_TICKET_MESSAGE",
     "addCashMonthlyCountLimitExceeded": "Your monthly deposit count has exceeded",
     "addCashMonthlyTransactionLimitExceeded": "Your monthly deposit limit has exceeded",
     "addCashWeeklyCountLimitExceeded": "Your weekly deposit count has exceeded",
@@ -146,7 +155,7 @@
     "getTableLimitDataFailed": "Unable to fetch limits",
     "invalidCardsDetails": "Invalid card details",
     "invalidEmail": "Your given email is invalid",
-    "emailUpdated": "Your email was updated successfully, please proceed with verification",
+    "enterOtpToVerify": "Please enter the OTP to complete the verification process",
     "invalidCardDetails": "Invalid card details",
     "invalidVPA": "Invalid UPI ID",
     "voluntarilyPutInPotHeader": "VPIP",
@@ -214,6 +223,8 @@
     "cashierOffersSubText": "View latest offers and promotions",
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
     "cashierCoinsEnquirySubText": "Keep track of the coins you earn",
+    "ftdBonusTitle": "Bonus Enquiry",
+    "ftdBonusSubText": "View unlocked bonus summaries",
     "cashierAccountSecurity": "Account Security",
     "cashierAccountSecuritySubText": "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
@@ -281,73 +292,7 @@
     "apiNotImplemented": "API NOT IMPLEMENTED",
     "resetPasswordSuccess": "Password is updated successfully"
   },
-  "trackingEventNames": {
-    "buttonClick": "button_click",
-    "templateChatMsg": "template_chat_message_posted",
-    "rafInviteAndEarn": "raf_invite_and_earn",
-    "rafInviteAndEarn10": "raf_invite_and_earn_user_stayed_10s",
-    "rafMoreOptions": "raf_more_options",
-    "rafWhatsapp": "raf_whatsapp",
-    "rafCodeCopy": "raf_code_copy",
-    "fantasyClick": "fantasy_click",
-    "claimPracticeChips": "claim_practice_chips",
-    "depositAttempt": "deposit_attempt",
-    "freeGamesClick": "free_games_click",
-    "gameTableOpen": "game_table_open",
-    "addCashSuccess": "add_cash_success",
-    "cashGameJoined": "cash_game_joined",
-    "tournamentJoined": "tournament_joined",
-    "freeCashGameJoined": "free_cash_game_joined",
-    "freeTournamentJoined": "free_tournament_joined",
-    "cashGameSeatTaken": "cash_game_seat_taken",
-    "tournamentSeatTaken": "tournament_seat_taken",
-    "freeCashGameSeatTaken": "free_cash_game_seat_taken",
-    "freeTournamentSeatTaken": "free_tournament_seat_taken",
-    "rafScreenOpen": "raf_screen_open",
-    "registration": "registration",
-    "baaziFairPlayClick": "baazi_fair_play_click",
-    "drawerAvatarIconClicked": "DRAWER_AVATAR_ICON_CLICKED",
-    "chatTemplateIconClicked": "GAME_CHAT_TEMPLATE_ICON_CLICKED",
-    "chatTemplateMessageSent": "GAME_CHAT_TEMPLATE_MESSAGE_SENT",
-    "chatMessageSent": "GAME_CHAT_MESSAGE_SENT",
-    "activeTableBadgeClicked": "ACTIVE_TABLE_BADGE_CLICKED",
-    "cashStakeSelected": "CASH_STAKE_SELECTED",
-    "cashTableSelected": "CASH_TABLE_SELECTED",
-    "cashFilterApplied": "CASH_FILTER_APPLIED",
-    "tournamentSelected": "TOURNAMENT_SELECTED",
-    "tournamentFilterApplied": "TOURNAMENT_FILTER_APPLIED",
-    "tournamentRegister": "TOURNAMENT_REGISTER",
-    "tournamentUnregister": "TOURNAMENT_UNREGISTER",
-    "gameMenuClicked": "GAME_MENU_CLICKED",
-    "gameStatsClicked": "GAME_STATS_CLICKED",
-    "gameJoinSimilarClicked": "GAME_JOIN_SIMILAR_CLICKED",
-    "gameHandHistoryClicked": "GAME_HAND_HISTORY_CLICKED",
-    "gameChatClicked": "GAME_CHAT_CLICKED",
-    "gameTopupShortcutClicked": "GAME_TOPUP_SHORTCUT_CLICKED",
-    "gameLeaderboardShortcutClicked": "GAME_LEADERBOARD_SHORTCUT_CLICKED",
-    "gameMenuTopupClicked": "GAME_MENU_TOPUP_CLICKED",
-    "gameMenuLeaderboardClicked": "GAME_MENU_LEADERBOARD_CLICKED",
-    "gameMenuThemeClicked": "GAME_MENU_THEME_SETTINGS_CLICKED",
-    "gameMenuSettingsClicked": "GAME_MENU_SETTINGS_CLICKED",
-    "gameThemeApplied": "GAME_THEME_APPLIED",
-    "gameEmojiClicked": "GAME_EMOJI_CLICKED",
-    "gameThrowableClicked": "GAME_THROWABLE_CLICKED",
-    "cashierOffersManualInputClicked": "CASHIER_OFFERS_MANUAL_INPUT_CLICKED",
-    "cashierOffersManualInputApplied": "CASHIER_OFFERS_MANUAL_INPUT_APPLIED",
-    "marketingBannerClicked": "MARKETING_BANNER_CLICKED",
-    "cashGamesBannerClicked": "CASH_GAMES_BANNER_CLICKED",
-    "tournamentsBannerClicked": "TOURNAMENTS_BANNER_CLICKED",
-    "practiceGamesBannerClicked": "PRACTICE_GAMES_BANNER_CLICKED",
-    "sitGoBannerClicked": "SIT_AND_GO_BANNER_CLICKED",
-    "privateGamesBannerClicked": "PRIVATE_GAMES_BANNER_CLICKED",
-    "cashLeaderboardBannerClicked": "CASH_LEADERBOARD_BANNER_CLICKED",
-    "cashLeaderboardLicBannerClicked": "CASH_LEADERBOARD_LIC_BANNER_CLICKED",
-    "cashLeaderboardCashSmashBannerClicked": "CASH_LEADERBOARD_CASH_SMASH_BANNER_CLICKED",
-    "tournamentLeaderboardBannerClicked": "TOURNAMENT_LEADERBOARD_BANNER_CLICKED",
-    "tinyCarouselItemClicked": "TINY_CAROUSEL_CLICKED",
-    "homeScreenItemClicked": "HOME_SCREEN_ITEM_CLICKED",
-    "recentlyPlayedCashItemClicked": "RECENTLY_PLAYED_CASH_ITEM_CLICKED"
-  },
+
   "signUpInMethods": {
     "signInPhoneNumber": "PHONE",
     "signInCredentials": "PASSWORD",
@@ -377,7 +322,7 @@
     "noGameResultsAvailable": "Results will be available after the next hand",
     "noSessionStatsAvailable": "Your session statistics will be available after your first hand",
     "actionTextTryAgain": "TRY AGAIN",
-    "actionTextGoBack": "Go back",
+    "actionTextGoBack": "GO BACK",
     "actionTextViewAllTournaments": "VIEW ALL TOURNAMENTS",
     "actionTextViewAllSitAndGos": "VIEW ALL SIT & GO",
     "actionTextCreatePrivateTable": "CREATE PRIVATE TABLE",
@@ -392,7 +337,7 @@
     "noInviteTransactionHeading": "No Transactions Found",
     "noInviteTransaction": "Invite more friends and start earning",
     "inviteFriendsActionText": "INVITE & EARN",
-    "noDataFound": "No Data",
+    "noDataFound": "No Data Available",
     "noLeaderboardAvailableHeading": "No leaderboards running right now",
     "noLeaderboardAvailable": "You can view upcoming promotions to stay updated",
     "noLeaderboardAvailableActionText": "VIEW ALL PROMOTIONS",
@@ -537,7 +482,8 @@
     "colorTagPlayer": "You can color tag this player",
     "initialising": "Initializing...",
     "securedBy": "Secured by",
-    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned"
+    "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned",
+    "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\""
   },
 
   "privateTable": {
@@ -647,7 +593,7 @@
     "claim": "CLAIM",
     "rewardPoints": "Reward Points",
     "store": "STORE",
-    "lockedAmount": "Locked Amount",
+    "lockedAmount": "Releasable Deposit",
     "detail": "DETAIL",
     "bonus": "Bonus",
     "claimYourBonus": "Claim Your Bonuses",
@@ -657,7 +603,13 @@
     "expiryMessage": "Expires in __DAYS__ Days",
     "signup": "Signup Bonus",
     "ftd": "1st Deposit Bonus",
-    "voucher": "Gift Card"
+    "voucher": "Gift Card",
+    "ftdBonusAmount": "Releasable Bonus",
+    "lockedFtdBonusInfoHeader": "Releasable Bonus",
+    "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
+    "unlockedTooltipContent": "Total amount that has been released out of the total available bonus.",
+    "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code.",
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger."
   },
 
   "pokerSchoolApi": {
@@ -676,10 +628,10 @@
   "inviteAndEarn": {
     "inviteAndEarn": "Invite And Earn",
     "referShareTitle": "Play Poker on PokerBaazi",
-    "referShareMessageWhatsApp": "20 LAC+ Indian poker players are playing real poker with real money and winning daily on India’s biggest Poker platform PokerBaazi.com. Now it’s your turn to start your poker journey with PokerBaazi’s *‘₹10 Mein 10 Lakhpati Har Sunday’* tournament from 23 Jan to 20 Feb! Every Sunday, 10 players will win 1 LAC each and by 20 Feb, there will be total 50 Lakhpatis! Download the app with my referral code to get your *FREE ticket* to the tournament and become a lakhpati! *__REFERRAL_CODE__*. Get it now: __LINK__",
-    "referShareMessageMoreOption": "20 LAC+ Indian poker players are playing real poker with real money and winning daily on India’s biggest Poker platform PokerBaazi.com. Now it’s your turn!  Start your poker journey with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25 LAC+. Get it now: __LINK__",
-    "referShareMessageHindiWhatsApp": "20 लाख से ज्यादा भारतीय पोकर प्लेयर्स खेल रहे हैं रियल पोकर और जीत रहे हैं रियल कैश भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर. अब आपकी बारी है ! अपने पोकर का सफ़र शुरू करें पोकरबाज़ी के *'₹10 में 10 लखपति हर संडे’* टूर्नामेंट के साथ! 23 Jan से 20 Feb तक चलने वाले इस टूर्नामेंट में हर संडे 10 प्लेयर्स को मिलेंगे एक एक लाख रूपये. 5 संडे मतलब टोटल 50 लखपति. मेरे रेफरल कोड के साथ एप डाउनलोड करें और अपनी *फ़्री टिकट* से खेलना शुरू करें। *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
-    "referShareMessageHindiMoreOption": "20 लाख से ज्यादा भारतीय पोकर प्लेयर्स खेल रहे हैं रियल पोकर और जीत रहे हैं रियल कैश भारत के सबसे बड़े पोकर प्लेटफार्म पोकरबाज़ी पर, अब आपकी बारी है ! पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक:  __LINK__",
+    "referShareMessageWhatsApp": "On PokerBaazi, referring is caring. I am winning big prizes playing real money games with 2 million+ users on India’s biggest poker platform. You can win too! Start your poker journey smoothly in style with my referral code *__REFERRAL_CODE__* and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get the app: __LINK__",
+    "referShareMessageMoreOption": "Referring is caring. I am winning big prizes playing real money games with 2 million+ players on PokerBaazi. You can too! Start your poker journey in style with my referral code __REFERRAL_CODE__ and win from FREE ENTRY TOURNAMENTS worth 25LAC+. Get it now: __LINK__",
+    "referShareMessageHindiWhatsApp": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। इंतज़ार किसका है? पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड: *__REFERRAL_CODE__* इंस्टॉल लिंक: __LINK__",
+    "referShareMessageHindiMoreOption": "दोस्त ही दोस्त को समझ सकता है! मेरी तरह आप भी पोकर खेल सकते हैं इंडिया की सबसे बड़ी पोकर एप पोकर बाज़ी पर। पोकर का सफ़र शुरू करें मेरे रेफरल कोड के साथ और खेलें 25 LAC+ प्राइज पूल वाले फ्री एंट्री टूर्नामेंट्स। कोड : __REFERRAL_CODE__ इंस्टॉल लिंक: __LINK__",
     "referLinkTitle": "Play Poker on PokerBaazi",
     "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
     "branchShareReferFeature": "share",
@@ -765,16 +717,19 @@
     "viewSolutions": "VIEW SOLUTIONS",
     "watchNow": "WATCH NOW",
     "tryAgain": "Try again",
-    "courses": "Course",
+    "course": "Course",
+    "courses": "Courses",
     "okay": "OKAY",
+    "video": "Video",
     "quiz": "Quiz",
     "allPracticeQuizzes": "All Practice Quizzes",
     "allFreeLessons": "All Individual Lessons",
     "feed": "Feeds",
     "allCourses": "All Courses",
-    "video": "Videos",
+    "videos": "Videos",
     "quizzes": "Quizzes",
     "chapter": "Chapter",
+    "chapters": "Chapters",
     "whatGet": "WHAT YOU’LL GET",
     "description": "DESCRIPTION",
     "postVideoQuiz": "POST VIDEO QUIZ",
@@ -794,16 +749,26 @@
     "readMore": "Read More",
     "readLess": "Read Less",
     "upcoming": "Upcoming",
-    "learning": "My learning"
-  },
+    "learning": "My learning",
+    "learnGameGo": "Learn the game on the go!",
+    "welcomeToPokerSchool": "Welcome to Poker School, let’s start your learning journey",
+    "note": "Note:",
+    "shareMyAchievement": "SHARE MY ACHIEVEMENT",
+    "youRewardedWith": "You are rewarded with",
+    "journey": "Journey",
+    "okGotIt": "Okay, got it!",
+    "baazigar": "Baazigar",
+    "startCourse": "Start course",
+    "startToEarnBadge": "Start the course to earn the beginner badge",
+    "viewBadge": "VIEW BADGE",
+    "youAreAlmostThere": "You are almost there!",
+    "courseCompleted": "course completed"
 
-  "trackingSchoolEventNames": {
-    "languageChoice": "Language Choice",
-    "courseClicked": "Course clicked"
+
   },
 
   "mediaPlayer": {
-    "audio": ""
+    "audio": "specialThemeAnthem"
   },
 
   "satelliteExplanation": {
@@ -814,5 +779,19 @@
     "satelliteTourneyDescription": "Players pay a buy-in fee & compete against each other to qualify for a series or tournament main event / events.",
     "multiFlightTourney": "Multi-Flight Tournaments:",
     "multiFlightTourneyDescription": "Tournaments with multiple rounds. Each \nflight (or phase) will be played up to a certain point of the day & the remaining players will qualify for the final phase of the tournament."
+  },
+
+  "leaderboard": {
+    "infoHeaderDay": "Today means",
+    "infoDescriptionDay": "Total winnings for current day",
+    "infoHeaderWeek": "This week means",
+    "infoDescriptionWeek": "Total winnings from Monday to Sunday for current week",
+    "infoHeaderMonth": "This month means",
+    "infoDescriptionMonth": "Total winnings for current month"
+  },
+
+  "ftdBonus": {
+    "unlocked": "Total amount that has been unlocked out of the total bonus claimed.",
+    "totalClaimed": "Total bonus availed after using FTD bonus code."
   }
 }

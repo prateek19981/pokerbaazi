@@ -1,10 +1,9 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { TextInput, TouchableOpacity, View } from 'react-native'
+import { TextInput, View } from 'react-native'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
-import { config } from '@config'
 
 import { styles } from './poker-modal-deal-message.styles'
 
@@ -41,11 +40,11 @@ export const PokerModalDealMessage = memo(forwardRef((props: PokerModalDealMessa
         underlineColorAndroid={null}
         pointerEvents={'none'}
       />
-      <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} style={styles.CrossTouchable} onPress={hide}>
+      <CustomTouchableOpacity style={styles.CrossTouchable} onPress={hide}>
         <View style={styles.CrossIcon}>
           <Icon name={'header-cross'} size={20} color={colors.palette.blue3B}/>
         </View>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
   )
 }))

@@ -1,8 +1,9 @@
 import * as React from 'react'
 import { memo, useState } from 'react'
-import { Animated, TouchableOpacity, View, ScrollView } from 'react-native'
+import { Animated, View, ScrollView } from 'react-native'
 import { styles } from './filter-button.styles'
 import { colors } from '@theme'
+import { CustomTouchableOpacity } from '@components'
 
 export interface FilterButtonsProps {
   filters: Array<{title, name}>
@@ -73,10 +74,9 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
             })
           }
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={'button-' + index}
               style={styles.ButtonContainer}
-              activeOpacity={0.75}
               onPress={() => {
                 setTimeout(() => {
                   handleFilterButtonPress(index)
@@ -88,7 +88,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = memo((
                   <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{el.title}</Animated.Text>
                 </Animated.View>
               </Animated.View>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </ScrollView>

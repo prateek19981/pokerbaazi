@@ -1,10 +1,10 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
-import { LOBBY_TYPE } from '@constants'
-import { withRootStore } from '@models'
 import { Api } from '@services'
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
@@ -89,6 +89,17 @@ export const HomeCashGamesGroupsListModel = types
       })
     },
 
+    getSingleItemByCoinTypeGameId: (coinType: COIN_TYPE = COIN_TYPE.PRACTICE, gameId: GAME_ID[] = [GAME_ID.HOLD_EM]) => {
+      let practiceItem = null
+      self.list.forEach((item) => {
+        if (item.coinType === coinType && gameId.includes(item.gameId)) {
+          if (!practiceItem || item.playersCount > practiceItem.playersCount) {
+            practiceItem = item
+          }
+        }
+      })
+      return practiceItem
+    },
   }))
   .actions((self) => ({
     fetch: flow(function* (listType: string) {
@@ -122,6 +133,16 @@ export const HomeCashGamesGroupsListModel = types
       } catch (e) {
         console.log('Error in fetching lobby list - ', e)
       }
+      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+
+      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
+      // try {
+      //   const response = yield Api.getZoomLobbyList()
+      //   const { msg } = response
+      //   self.setZoomList(self.convertZoomList(msg.list))
+      // } catch (e) {
+      //   console.log('Error in fetching lobby list - ', e)
+      // }
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
@@ -162,7 +183,10 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     leaveZoomLobby: flow(function* () {
-      yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+      if (roomJoined) {
+        yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      }
       self.setZoomLobby('', '')
     }),
     joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {

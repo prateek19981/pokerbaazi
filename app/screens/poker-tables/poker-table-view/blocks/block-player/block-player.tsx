@@ -1,14 +1,15 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo } from 'react'
-import { Animated, Easing, Text, TextInput, TouchableOpacity, View, ViewStyle } from 'react-native'
+import { Animated, Easing, Text, TextInput, View, ViewStyle } from 'react-native'
 
-import { colors } from '@theme'
+import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar } from '@components'
 import { Device, images, isNumber } from '@utils'
-import { CustomImage, CustomImageBackground, IconAvatar } from '@components'
-import { scaleAvatar, styles } from './block-player.styles'
+import { colors } from '@theme'
+
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
+import { scaleAvatar, styles } from './block-player.styles'
 import { useStores } from '@models'
 
-const AnimatedTouchableOpacity = Animated.createAnimatedComponent(TouchableOpacity)
+const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
 const getAvatarIcon = (avatarId?: number) => {
   let name = 'avatar-1'

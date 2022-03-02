@@ -1,14 +1,12 @@
 import React from 'react'
-import {
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Text, View } from 'react-native'
+
+import { CustomImage } from '../custom-image'
+import { ProgressBar } from '../progress-bar'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolCourseProgressCardProps } from './poker-school-course-progress-card.props'
 import { styles } from './poker-school-course-progress-card.style'
-import { CustomImage } from '../custom-image'
-import { ProgressBar } from '../progress-bar'
 
 export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolCourseProgressCardProps> = props => {
   const {
@@ -22,7 +20,7 @@ export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolC
 
   const quizCountText = <Text style={styles.LessonNumber}>| {quizCount} {quizCount > 1 ? 'Quizzes' : 'Quiz'}</Text>
   return (
-    <TouchableOpacity style={styles.Container} onPress={onPress}>
+    <CustomTouchableOpacity style={styles.Container} onPress={onPress}>
       <View style={styles.ImageContainer}>
         <CustomImage source={{ uri: source }} style={styles.Thumbnail} resizeMode={'contain'}/>
       </View>
@@ -36,6 +34,6 @@ export const PokerSchoolCourseProgressCard: React.FunctionComponent<PokerSchoolC
           <Text style={styles.UpdateStatusProgress}>{courseProgress}% complete</Text>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

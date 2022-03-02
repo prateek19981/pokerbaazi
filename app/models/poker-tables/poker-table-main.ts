@@ -84,6 +84,9 @@ const EmojiUsedModel = types.model({
   'emojiId-17': 0,
   'emojiId-18': 0,
   'emojiId-19': 0,
+  'emojiId-20': 0,
+  'emojiId-21': 0,
+  'emojiId-22': 0,
   counter: 0
 })
 
@@ -96,6 +99,8 @@ const ThrowableUsedModel = types.model({
   'emojiId-105': 0,
   'emojiId-106': 0,
   'emojiId-107': 0,
+  'emojiId-108': 0,
+  'emojiId-109': 0,
   counter: 0
 })
 
@@ -471,6 +476,11 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => Number(ele.value))
     self.pokerTableSettings.currentSettings = tableSettings
+    yield self.setTableSettings(settingOptions)
+  }),
+
+  saveTableSwitchSettings: flow(function*(settingOptions: any) {
+    self.pokerTableSettings.currentSettings.settingOptions = settingOptions
     yield self.setTableSettings(settingOptions)
   }),
 

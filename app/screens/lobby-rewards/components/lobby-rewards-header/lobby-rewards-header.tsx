@@ -1,22 +1,23 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
+import Share from "react-native-share"
 
-import { CardView, Carousel, CustomGradient, CustomImage, Pagination } from '@components'
-import { colors, Icon } from '@theme'
+import { CardView, Carousel, CustomGradient, CustomImage, CustomTouchableOpacity, Pagination } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
+import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
+import { config } from '@config'
+import { TabNames } from '@constants'
 
 import ShareIcon from '../../assets/share.svg'
 
 import { CommonStyles, styles } from './lobby-rewards-header.styles'
-import { config } from '@config'
-import { TabNames } from '@constants'
-import Share from "react-native-share"
+
 export interface LobbyRewardsHeaderProps {
   balance?: any
   route?: {
@@ -132,19 +133,16 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         colors={[colors.palette.blue40, colors.palette.blue04, colors.palette.blue40]}
         style={styles.EllipseGradient}
       />
-      <View style={styles.ShareIcon}><TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onShare}><ShareIcon /></TouchableOpacity></View>
+      <View style={styles.ShareIcon}><CustomTouchableOpacity onPress={onShare}><ShareIcon /></CustomTouchableOpacity></View>
       <View style={CommonStyles.Center}>
         <View style={CommonStyles.RowCenter}>
           <CustomImage source={images['image_diamond_reward_icon']} style={styles.DiamondIcon} />
           <Text style={styles.DiamondValue}>{`${balance ? convertNumberToCommasKLC(balance) : 0}`}</Text>
         </View>
-        <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          style={CommonStyles.RowCenter}
-          onPress={() => setActiveTab('store')}
-        >
+        <CustomTouchableOpacity style={CommonStyles.RowCenter} onPress={() => setActiveTab('store')}>
           <Text style={styles.TotalDiamondsText}>Total Diamonds</Text>
           <Icon name={'lobby-drawer-arrow'} size={14} color={colors.palette.white} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <CustomImage source={images['image_ellipse_reward_icon']}
         style={styles.EllipseBGImage}
@@ -181,21 +179,19 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
           <Text style={styles.ExclusiveBenefitsText}>EXCLUSIVE BENEFITS</Text>
         </View>
       </View>
-      <TouchableOpacity activeOpacity={0.6} onPress={() => {
-        const { getProfileQueryString } = store.UserStore
-        const queryString = getProfileQueryString()
-        navigation.navigate(navigatingScreens.browser, {
-          uri: `${config.FAQ}?${queryString}`,
-          title: 'View All',
-          showHeader: false
-        })
-      }}>
+      <CustomTouchableOpacity
+        onPress={() => {
+          const queryString = store.UserStore.getProfileQueryString()
+          navigation.navigate(navigatingScreens.browser, {
+            uri: `${config.FAQ}?${queryString}`,
+            title: 'View All',
+            showHeader: false
+          })
+        }}>
         <Text style={styles.ViewAllText}>View All</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     </View>
-    <View
-      style={styles.Card}
-    >
+    <View style={styles.Card}>
       {
         carouselData && carouselData.length
           ? <Carousel

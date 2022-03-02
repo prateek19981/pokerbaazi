@@ -1,15 +1,17 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   KeyboardView: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
     flexGrow: 1,
     paddingHorizontal: 30,
     marginTop: 32,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ChangeButton: {
@@ -34,7 +36,7 @@ export const styles = StyleSheet.create({
     marginTop: 32,
     marginBottom: 37,
     fontSize: 14,
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     textAlign: 'center',
     paddingHorizontal: 18,
   } as TextStyle,

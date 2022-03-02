@@ -1,8 +1,9 @@
-import React, { FunctionComponent as Component } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent } from 'react'
+import { Text, View } from 'react-native'
 import { styles } from './blind-list.styles'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
+import { CustomTouchableOpacity } from '@components'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -11,13 +12,12 @@ export interface GameTableBlindListProps {
 
 const ITEM_HEIGHT = 40
 
-export const BlindList: Component<GameTableBlindListProps> = (props) => {
+export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
   const currentLevels = currentLevel.split('/')
-  // let currentStakeIndex = 0
-  // currentStakeIndex = stakeDetails.findIndex((item) =>
-  //   (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
-  // )
+  const currentStakeIndex = stakeDetails.findIndex((item) =>
+    (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
+  )
 
   const ListHeader = () => {
     return (
@@ -37,7 +37,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
     }
 
     return (
-      <TouchableOpacity activeOpacity={1} style={styles.SubContainer}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.SubContainer}>
         <Text style={[styles.LevelLabel, styles.TACenter, isHighlight && styles.HighlightText]}>{item.level}</Text>
         <Text style={[styles.SmallBlindLabel, isHighlight && styles.HighlightText]}>
           {convertNumberToCommasKLC(item.smallBlind, true, false, true)}
@@ -45,7 +45,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
         </Text>
         <Text style={[styles.AnteLabel, isHighlight && styles.HighlightText]}>{convertNumberToCommasKLC(item.ante, true, false, true)}</Text>
         <Text style={[styles.PeriodLabel, isHighlight && styles.HighlightText]}>{item.levelPeriod}</Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -55,7 +55,7 @@ export const BlindList: Component<GameTableBlindListProps> = (props) => {
 
   return (
     <FlatList
-      // initialScrollIndex={currentStakeIndex || 0}
+      initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
       data={stakeDetails}
       renderItem={renderItems}
       ListHeaderComponent={() => <ListHeader/>}

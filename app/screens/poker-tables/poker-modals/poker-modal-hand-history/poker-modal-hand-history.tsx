@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { Pressable, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Pressable, StatusBar, Text, TextInput, View } from 'react-native'
 
 import { CustomImage, SwipeModal } from '@components'
 import { AppHaptics, Device, images } from '@utils'
@@ -37,8 +37,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const mainContainerRef = useRef(null)
   const swipeModalRef = useRef(null)
 
-  const leftArrowRef = useRef<TouchableOpacity>(null)
-  const rightArrowRef = useRef<TouchableOpacity>(null)
+  const leftArrowRef = useRef<any>(null)
+  const rightArrowRef = useRef<any>(null)
 
   const updateNewRecord = (newIndex: number) => {
     tabsRef[activeTabIndex.current] && tabsRef[activeTabIndex.current].updateHandIndex(newIndex)

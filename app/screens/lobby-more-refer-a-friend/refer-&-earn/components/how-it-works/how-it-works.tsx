@@ -1,16 +1,19 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './how-it-works.styles'
+import { makeStyles } from './how-it-works.styles'
 import { HowItWorksProps } from './how-it-works.props'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
 const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { setActiveTab } = props
 
@@ -36,10 +39,10 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
         </View>
       </View>
       <View style={styles.HowItWorksFooter}>
-        <TouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
+        <CustomTouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
           <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.gotIt')}</Text>
-        </TouchableOpacity>
-        <TouchableOpacity
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity
           style={styles.HowItWorksButton}
           onPress={() => {
             setActiveTab('HowItWorks')
@@ -47,7 +50,7 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
           }}
         >
           <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.tellMeMore')}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     </View>
   )

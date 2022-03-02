@@ -52,13 +52,16 @@ import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
+import lobbyDetails from './methods/game-table/get-lobby-details'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
 import { config } from '@config'
 import { v4 as uuid } from 'uuid'
+import { JOIN_SIMILAR_SUCCESS } from './constants'
+import { Logger } from '../logger'
 
-export const RESPONSE_TIMEOUT = 5000
+const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
 export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
@@ -599,11 +602,15 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
-      console.log(`Backend - Event name - ${evtParams.cmd} Address - ${this.address} params - `, JSON.stringify(JSON.parse(evtParams.params.getUtfString('data')) || {})
-      )
+      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
     }
+
+    if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
+      this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
+    }
+
     if (
-      evtParams.cmd === 'zoomlobby.join_table' &&
+      evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
     ) {
       this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
@@ -781,7 +788,9 @@ export class SfsConnector extends SfSBaseConnector {
     // Saving and connecting to user's lobby when zoom lobby is connected
     data.forEach((tableName) => {
       if (tableName.includes('Lobby_ZOOM_')) {
-        this.joinRoomRequest(tableName)
+        if (!restored) {
+          this.joinRoomRequest(tableName)
+        }
         const room = this.sfs.getRoomByName(tableName)
         const {
           isJoinSimilarTableAllowed,
@@ -897,7 +906,7 @@ export class SfsConnector extends SfSBaseConnector {
     // Error code 2 indicates user already login in server
     // Error code 3 wrong password
     // Error code 7 server full
-    if (evtParams.errorCode === 2 || evtParams.errorCode === 3 || evtParams.errorCode === 7) {
+    if (evtParams.errorCode === 2 || evtParams.errorCode === 7) {
       this.disconnect()
     }
     console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)

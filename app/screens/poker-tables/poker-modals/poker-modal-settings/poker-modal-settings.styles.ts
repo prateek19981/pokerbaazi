@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 20,
     paddingRight: 20,
   },
-  SepratorText: {
+  SeparatorText: {
     marginVertical: 10,
     fontSize: 14,
     fontFamily: fonts.regular,

@@ -1,13 +1,13 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, LoadProgress, PickerText } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Device } from '@utils'
 
-import { styles } from './ofc-limit.styles'
+import { makeStyles } from './ofc-limit.styles'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.OfcLimit'
@@ -15,6 +15,9 @@ const screenId = 'ResponsibleGaming.OfcLimit'
 interface OFCLimitProps {}
 
 export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
 
   const { kycRemainingSteps } = store.UserStore
@@ -27,7 +30,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
 
   const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
-  const isButtonDisabled = defaultOption.value === selectedOption.value
+  const isButtonDisabled = defaultOption?.value === selectedOption?.value
 
   const [show, setShow] = useState(false)
 
@@ -39,7 +42,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
   const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId) }
 
   return (
-    <>
+    <View style={styles.Container}>
       {isLoading && (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true} />
@@ -47,15 +50,15 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
       )}
       <CardView style={styles.CardView}>
         <PickerText
-          text={selectedOption.label || DEFAULT_OPTION.label}
+          text={selectedOption?.label || DEFAULT_OPTION.label}
           style={{
             pickerView: styles.InputAndroidContainer,
             pickerText: styles.InputAndroidPicker
           }}
           onPress={() => setShow(true)}/>
-        <TouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
+        <CustomTouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
           <Text style={styles.ButtonText}>SET LIMIT</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
         <Text style={styles.FooterText}>
           By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
           <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
@@ -68,7 +71,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
           done={'Done'}
           prompt={'Select'}
           isVisible={show}
-          selectedValue={selectedOption.value}
+          selectedValue={selectedOption?.value}
           onValueChange={(value, itemIndex) => {
             onValueChange(value, itemIndex)
             Device.isAndroid && setShow(false)
@@ -77,9 +80,9 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
           showPickerText={true}
           onPress={() => {
             setShow(false) }}
-          text={selectedOption.label || DEFAULT_OPTION.label}
+          text={selectedOption?.label || DEFAULT_OPTION.label}
         />
       </>
-    </>
+    </View>
   )
 })

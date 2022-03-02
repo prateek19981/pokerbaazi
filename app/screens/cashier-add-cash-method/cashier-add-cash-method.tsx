@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, images } from '@utils'
+import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { AppHaptics, convertNumberToCommasKLC, Device, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -12,7 +12,8 @@ import { Juspay } from '@services'
 
 import { AddedCardList, AddNewButton, PayOption } from './compoennts'
 
-import { styles } from './cashier-add-cash-method.styles'
+import { makeStyles } from './cashier-add-cash-method.styles'
+import { useTheme } from '@theme'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
@@ -30,11 +31,14 @@ const getBlockedOptions = (list) => {
 }
 
 export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
-  const [isLoading, setLoader] = useState(false)
+  const [isLoading, setLoading] = useState(false)
   const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
@@ -55,7 +59,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     updateTransactionId,
     updateSelectedNetBankingOption,
     updateSelectedWallet,
-    deleteCard
+    deleteCard,
+    appliedDepositCode
   } = rootStore.PaymentStore
   const { showSnackbar } = rootStore.ToasterStore
 
@@ -66,10 +71,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const isPaytmAppExist = ((availableApps || []).filter(({ appName }) => (appName || '').toLowerCase().includes('paytm')) || [])[0]
 
   const initiateHyperSdk = async (withLoader = false) => {
-    if (withLoader) setLoader(true)
+    if (withLoader) setLoading(true)
     const { status = '' } = await juspay.initiateHyperSdk(juspayCustomerId)
     setJuspayInitiateFailedStatus(status !== 'success')
-    if (withLoader) setLoader(false)
+    if (withLoader) setLoading(false)
     return true
   }
 
@@ -91,7 +96,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   useEffect(() => {
     (async () => {
-      setLoader(true)
+      setLoading(true)
       juspay.init(juspayErrorListener, juspaySuccessListener)
       const paymentMode = await getPaymentStoreData(ScreenId)
       if (PaymentModes.JUSPAY === paymentMode) {
@@ -99,7 +104,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         const { availableApps = [] } = await juspay.getAvailableApps()
         updateAvailableApps(availableApps)
       }
-      setLoader(false)
+      setLoading(false)
     })()
     return juspay.terminate
   }, [])
@@ -119,12 +124,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }, [netBankingStore.lastUpdatedTimeStamp])
 
-  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
+  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: 'Add Cash',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
-      cb && await cb(clientAuthToken, orderId)
+      await cb?.(clientAuthToken, orderId)
     }
     setDepositProcessStatus(false)
   }
@@ -132,6 +142,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption(bank)
     updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
+        selected_amount: amount,
+        payment_method: PaymentMethods.NETBANKING,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.netBanking(orderId, clientAuthToken, bank.code)
     })
@@ -140,6 +158,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod(PaymentMethods.WALLET)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: wallet?.name || PaymentMethods.WALLET,
+        selected_amount: amount,
+        payment_method: PaymentMethods.WALLET,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.wallet(orderId, clientAuthToken, wallet.code)
     })
@@ -147,6 +173,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onSavedCardPay = async (card) => {
     updateSelectedPaymentMethod(PaymentMethods.CARD)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: card?.name || PaymentMethods.CARD,
+        selected_amount: amount,
+        payment_method: PaymentMethods.CARD,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return await juspay.savedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
     })
@@ -186,12 +220,28 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod(PaymentMethods.UPI)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: app?.name || PaymentMethods.UPI,
+        selected_amount: amount,
+        payment_method: PaymentMethods.UPI,
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       return juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     })
   }
 
   const onPaytmAllInOne = async () => {
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: 'Pay',
+        selected_amount: amount,
+        payment_method: 'PayTM',
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       const { status } = await juspay.isAppReady()
       if (status) {
@@ -263,9 +313,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         <ScreenHeader title={'Add Cash'} />
         <View style={styles.SdkInitiateFailedContainer}>
           <Text>Failed to initiate payment. Please retry</Text>
-          <TouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={() => initiateHyperSdk(true)} >
             <Text style={styles.ButtonText}>RETRY</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     )
@@ -305,9 +355,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <View style={styles.RecommendedImageContainer}>
               <CustomImage source={images['image_paytm']} style={styles.PaytmLogo}/>
             </View>
-            <TouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
+            <CustomTouchableOpacity style={styles.QuickPayButton} onPress={onPaytmAllInOne}>
               <Text style={styles.QuickPayButtonText}>Pay</Text>
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </>

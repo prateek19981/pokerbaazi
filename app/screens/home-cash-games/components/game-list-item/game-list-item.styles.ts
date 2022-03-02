@@ -73,6 +73,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
     marginVertical: 12,
     backgroundColor: colors.cardViewBackgroundColor,
+    flexDirection: 'column',
+    borderRadius: 12,
   } as ViewStyle,
 
   ContentContainer: {
@@ -80,7 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: 16,
-
+    width: '100%',
     height: 84,
     overflow: 'visible',
     borderRadius: 8,
@@ -166,6 +168,74 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: 15,
     left: 8
-  } as TextStyle
+  } as TextStyle,
 
+  CardViewCustomPractice: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+  } as ViewStyle,
+
+  PracticeIndicator: {
+    backgroundColor: colors.palette.red4E,
+    width: 8,
+    borderTopLeftRadius: 12,
+    borderBottomLeftRadius: 12,
+  } as ViewStyle,
+
+  BottomContentFree: {
+    // width: 80,
+    flexDirection: 'column',
+    marginRight: 30,
+  } as ViewStyle,
+
+  ContentValueFree: {
+    textAlign: 'center',
+    fontSize: 14,
+    lineHeight: 24,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.white
+  } as TextStyle,
+
+  ContentTextFree: {
+    textAlign: 'center',
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+  } as TextStyle,
+
+  FreeBuyinContainer: {
+    backgroundColor: colors.palette.green22,
+    borderRadius: 4,
+    marginVertical: 6,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  PracticeGameContainer: {
+    backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.white,
+    flexDirection: 'row',
+    paddingVertical: 6,
+    justifyContent: 'space-around',
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+  } as ViewStyle,
+
+  PracticeGameBadge: {
+    backgroundColor: colors.palette.red4E,
+    borderRadius: 4,
+  } as ViewStyle,
+
+  PracticeGameBadgeText: {
+    color: colors.palette.white,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  PracticeGameBadgeHelperText: {
+    color: isDark ? colors.palette.white : colors.palette.grey1D,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    fontSize: 10,
+  } as TextStyle,
 })

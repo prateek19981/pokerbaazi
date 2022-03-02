@@ -1,12 +1,13 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { styles } from './nudge.style'
+import { makeStyles } from './nudge.style'
 
 interface NudgeProps {
   icon?: string,
@@ -20,6 +21,9 @@ interface NudgeProps {
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
   const { title, description, actionText, onAction, onClose, icon } = props
 
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   return (
     <View style={styles.NudgeContainer}>
       <View style={styles.NudgeWrapper}>
@@ -31,12 +35,12 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
           <Text style={styles.PaymentNudgeDesc}>{description}</Text>
         </View>
         <View style={styles.CenteredRow}>
-          <TouchableOpacity onPress={onAction} style={styles.RetryButtonContainer}>
+          <CustomTouchableOpacity onPress={onAction} style={styles.RetryButtonContainer}>
             <Text style={styles.RetryButtonText}>{actionText}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={styles.CloseIcon} onPress={onClose}>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
             <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
       </View>
     </View>

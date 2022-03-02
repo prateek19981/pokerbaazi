@@ -4,13 +4,13 @@ import { observer } from 'mobx-react-lite'
 
 import { LoadProgress } from '@components'
 import { useStores } from '@models'
+import { LeaderboardGameType } from '@constants'
 
-import { LeaderboardGameType } from '../../../models/leaderboard/constant'
 import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
-import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
-import { styles } from './tournament-leaderboard-tab.styles'
-import { translate } from '@translate'
+import { makeStyles } from './tournament-leaderboard-tab.styles'
+import { useTheme } from '@theme'
+import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list/leaderboard-tournament-list'
 
 enum screenId {
   Cash = 'cashLeaderboard',
@@ -26,6 +26,9 @@ export interface TournamentLeaderboardProps {
 
 export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderboardProps> = observer(props => {
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const screenName = props.route.name
 
@@ -49,12 +52,14 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
 
   return (
     <View style={styles.Container}>
-      {banners && <TinyCarousel tournamentBanners={banners} from={translate(`trackingEventNames.tournamentLeaderboardBannerClicked`)} />}
+      {banners && <TinyCarousel tournamentBanners={banners} from={'tournamentLeaderboard'} />}
       <View style={styles.FlatListContainer}>
         {isLoading ? (
           <LoadProgress visible={true} />
         ) : (
-          <LeaderboardList listData={tournamentData} listType={LeaderboardGameType[screenName]} />
+          <LeaderboardTournamentList listData={tournamentData}
+            listType={LeaderboardGameType[screenName]}
+            promotionType={undefined} />
         )}
       </View>
     </View>

@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomContainerView: {
     justifyContent: 'center',
     marginTop: 38,
@@ -119,8 +119,12 @@ export const styles = StyleSheet.create({
     marginTop: 27,
   } as ViewStyle,
 
+  OtpNumberViewText: {
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+  } as TextStyle,
+
   OutputText: {
-    color: colors.palette.black,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black,
     fontSize: 14,
     fontWeight: '400',
     textAlign: 'center',
@@ -129,8 +133,8 @@ export const styles = StyleSheet.create({
   OutputView: {
     height: 32,
     width: 32,
-    backgroundColor: colors.palette.white,
-    borderColor: colors.palette.greyBF,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.white,
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBF,
     borderWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,
@@ -182,7 +186,7 @@ export const styles = StyleSheet.create({
   TouchableText: {} as TextStyle,
 
   Container: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
   } as ViewStyle,
 
@@ -191,7 +195,6 @@ export const styles = StyleSheet.create({
   },
 
   OtpContainer: {
-    backgroundColor: colors.palette.white,
     height: 96,
     marginHorizontal: 7,
     marginTop: 20,

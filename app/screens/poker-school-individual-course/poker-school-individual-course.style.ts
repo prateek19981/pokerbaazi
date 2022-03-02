@@ -67,19 +67,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey41,
   } as ViewStyle,
 
-  DescriptionText: {
-    lineHeight: 20,
-    fontSize: 12,
-    color: colors.palette.grey41,
-    fontWeight: '400',
-  } as TextStyle,
-
-  ToggleText: {
-    lineHeight: 20,
-    fontSize: 12,
-    color: colors.palette.blue28
-  } as TextStyle,
-
   Scroll: {
     flex: 1,
     paddingHorizontal: 25

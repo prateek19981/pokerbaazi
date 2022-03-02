@@ -1,5 +1,6 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
-import { joinedZoomLobby, RoomHandler, Sentry, SfsConnector } from '@services'
+import { Sentry } from '../../../sentry'
+import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 
@@ -695,7 +696,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
-    // gameState.tableThemeId = tableThemeInfo.tableThemeId
+    gameState.tableThemeId = isZoomGame && 'Zoom'
     // gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
     // gameState.isDealMaking = dealMakingInfo.isDealMaking
     // gameState.isSng = sngDetail.isSng
@@ -877,11 +878,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
-    }
-
-    if (gameState?.isZoomGame) {
-      this.fireAnimationEvent('table-update-theme', { tableThemeId: 'Zoom' })
-      this.fireDataEvent('table-update-theme', { tableThemeId: 'Zoom' })
     }
 
     if (currentUser && userSeats.seats.length === 1) {

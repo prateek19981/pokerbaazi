@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Header, IconHighlightActiveTable } from '@components'
-import { convertNumberToCommasKLC, Device, images, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { CardView, CustomImage, CustomTouchableOpacity, Header, IconHighlightActiveTable } from '@components'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -61,11 +61,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise, it's it will display over the game table!
-    // navigation.navigate('HomeCashGames')
     if (item) {
-      trackCustomEvent(
-        store.AuthStore,
-        translate(`trackingEventNames.cashTableSelected`),
+      trackCustomEvent(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
           averageStack: item.averageStack,
           bigBlind: item.bigBlind,
@@ -121,9 +118,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [])
 
   const getLeftComponent = () => (
-    <TouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
+    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
       <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 
   const getRightComponent = () => (
@@ -159,11 +156,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         onPress={async () => {
           if (store.PokerTables.canJoinTables || isOpenTable) {
             if (Device.isFree) {
-              trackEventCleverTap(
-                translate('trackingEventNames.gameTableOpen'),
-                store.AuthStore.userNickname,
-                store.AuthStore.userId,
-              )
+              trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
             }
             navigateToTableNavigator(item)
           } else {
@@ -293,10 +286,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             }
 
             return (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 key={'button-' + index}
                 style={styles.ButtonContainer}
-                activeOpacity={0.75}
                 onPress={() => setTimeout(handleFilterButtonPress, 0)}
               >
                 <Animated.View style={styles.ButtonBackground}>
@@ -312,7 +304,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
                     </Animated.View>
                   </Animated.View>
                 </Animated.View>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )
           })}
         </View>

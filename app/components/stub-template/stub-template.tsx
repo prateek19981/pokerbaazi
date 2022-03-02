@@ -1,5 +1,5 @@
 import React from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -15,6 +15,7 @@ import { CustomSafeAreaView } from '../custom-safe-area-view'
 
 import { StubTemplateProps } from './stub-template.props'
 import { styles } from './stub-template.styles'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 // FIXME: Known problems:
 //
@@ -58,7 +59,7 @@ export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer
               key={link.name}
               type="clear"
               title={link.title}
-              TouchableComponent={TouchableOpacity}
+              TouchableComponent={CustomTouchableOpacity}
               onPress={() => navigation.navigate({ name: link.name, key: link.key || null, params: link.params || {} })}
             />
           ))}

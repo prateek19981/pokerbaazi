@@ -1,18 +1,22 @@
 import React, { useRef, useState } from 'react'
-import { Animated, TouchableOpacity, View } from 'react-native'
+import { Animated, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { styles } from './filter-buttons.styles'
-import { colors, Icon } from '@theme'
+import { makeStyles } from './filter-buttons.styles'
+import { colors, Icon, useTheme } from '@theme'
+import { CustomTouchableOpacity } from '@components'
 
 const ANIMATION_DURATION = 150
 
 export interface FilterButtonsProps {
   filters?: Array<string>
-  toggleData?: Function
+  toggleData?: FunctionType
 }
 
 export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observer(props => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { filters = [], toggleData } = props
   const buttons = filters.map(() => ({
     check: useState(false),
@@ -25,13 +29,13 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
       {filters.map((title, index) => {
         const titleColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
-          outputRange: [colors.palette.grey9E, colors.palette.blue04],
+          outputRange: [colors.palette.grey9E, isDark ? colors.palette.whiteEA : colors.palette.blue04],
         })
         const borderColor = buttons[index].value[0].interpolate({
           inputRange: [0, 1],
           outputRange: [
             colors.palette.grey9E,
-            buttons[index].check[1] && colors.palette.blue04,
+            buttons[index].check[1] && (isDark ? colors.palette.whiteEA : colors.palette.blue04),
           ],
         })
 
@@ -61,7 +65,7 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
             toggleData('pastTickets')
           }
 
-          buttons.map((item, i) => {
+          buttons.forEach((item, i) => {
             if (i === index) {
               Animated.timing(buttons[index].value[0], {
                 duration: ANIMATION_DURATION,
@@ -81,10 +85,9 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
         }
 
         return (
-          <TouchableOpacity
+          <CustomTouchableOpacity
             key={'button-' + index}
             style={styles.ButtonContainer}
-            activeOpacity={0.75}
             ref={filterButton[index]}
             onPress={() => {
               setTimeout(() => {
@@ -96,11 +99,11 @@ export const FilterButtons: React.FunctionComponent<FilterButtonsProps> = observ
               <Animated.View style={[styles.ButtonBorder, { borderColor }]}>
                 <Animated.Text style={[styles.TableButtonTitle, { color: titleColor }]}>{title}</Animated.Text>
                 <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
-                  <Icon name={'header-cross-filled'} size={13} style={styles.TableRoundButton} color={colors.palette.blue04} />
+                  <Icon name={'header-cross-filled'} size={13} style={styles.TableRoundButton} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />
                 </Animated.View>
               </Animated.View>
             </Animated.View>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         )
       })}
     </View>

@@ -3,13 +3,14 @@ import ApiService from '../network/api-service'
 import { APIResult, BaseApiHandler } from '../network/api-types'
 import { config } from '@config'
 import { API_PATH } from '../network/api-constants'
+import { getAppInstanceId } from '@utils'
 
 export class PostAddCash implements BaseApiHandler {
   /**
    * Function to invoke POST API to add cash
    */
   async invoke(payload): Promise<APIResult> {
-    const result = await ApiService.getInstance().post(API_PATH.DEPOSIT_PAYMENT, payload, {
+    const result = await ApiService.getInstance().post(API_PATH.DEPOSIT_PAYMENT, { ...payload, ga_client_id: await getAppInstanceId() }, {
       baseURL: config.TRANSACTION_API,
       transformResponse: this.transformResponse(payload)
     })

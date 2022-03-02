@@ -3,19 +3,18 @@ import { Text, StatusBar, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from 'react-native-screens/native-stack'
+import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device, images } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage } from '@components'
+import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 
 import { Storybook } from '../../../storybook'
-
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import {
   AppDebug,
@@ -77,7 +76,6 @@ import {
   LobbyDrawer,
   LobbyRewards,
   LobbyWinners,
-  LobbyMore,
   LockedAmountDetail,
   ResponsibleGaming,
   DrawerChangePassword,
@@ -97,6 +95,7 @@ import {
   GuestActivateLegacyUser,
   Leaderboards,
   LeaderboardInfo,
+  LeaderboardUserStats,
   SpecialSeries,
   PokerSetTables,
   SpecialSeriesLeaderboardDetails,
@@ -109,6 +108,7 @@ import {
   CashLeaderboardListing,
   CompleteLeaderboardListing,
   CashierGiftCard,
+  FTDBonusDetails,
   CashierGiftCardStatus,
   PanVerifySuccessBonus,
   FantasyGameView,
@@ -124,20 +124,33 @@ import {
   PokerSchoolFreeQuizzes,
   PokerSchoolThankYou,
   HomeTourneySatelliteExplanation,
-  PokerSchoolPracticeGames,
-  AppSettings,
+  AppSettingsMain,
+  AppSettingsTheme,
+  AppSettingsGame,
   PokerSchoolLearning,
+  PokerSchoolGuestWelcome,
+  PokerSchoolGuestLoginCredentials,
+  PokerSchoolGuestLoginMobileNumber,
+  PokerSchoolGuestOneTimePassword,
+  PokerSchoolGuestRegister,
+  PokerSchoolGuestForgotPassword,
+  PokerSchoolGuestResetPassword,
+  PokerSchoolGuestResetPasswordSuccess,
+  PokerSchoolGuestPasswordExpired,
+  PokerSchoolGuestActivateLegacyUser,
+  PokerSchoolGuestAutoLogout,
 } from '@screens'
 import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 import { useTheme } from '@theme'
+import { BlurView } from '@react-native-community/blur'
 import { SFS_MANUAL_DISCONNECTION_MSG } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
-// const lightBlurType = Device.isIOS ? "xlight" : "light"
-// const darkBlurType = Device.isIOS ? "extraDark" : "dark"
+const lightBlurType = Device.isIOS ? "xlight" : "light"
+const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
@@ -186,13 +199,22 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
-        <View
-          style={{
-            height: 100,
-            backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-            opacity: 0.95,
-          }}
-        />
+        Device.isIOS
+          ? <BlurView
+              style={{
+                height: 100,
+              }}
+              blurRadius={10}
+              blurAmount={80}
+              blurType={isDark ? darkBlurType : lightBlurType}
+          />
+          : <View
+              style={{
+                height: 100,
+                backgroundColor: colors.bottomTabNavigatorBackgroundColor,
+                opacity: 0.95,
+              }}
+          />
       ),
     }
   }, [colors, isDark])
@@ -209,7 +231,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
       }
       <LobbyTabs.Screen name='Winners' component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
       <LobbyTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
-      <LobbyTabs.Screen name='More' component={LobbyMore} options={getTabOptions('footer-more', 'More')} />
+      <LobbyTabs.Screen name='More' component={AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
     </LobbyTabs.Navigator>
   )
 })
@@ -244,7 +266,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} />
+      {/* <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} /> */}
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -363,10 +385,12 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='Leaderboards' component={Leaderboards} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardInfo' component={LeaderboardInfo} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='LeaderboardUserStats' component={LeaderboardUserStats} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserModal' component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LobbyWinnersModal' component={LobbyWinnersModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='FTDBonusDetails' component={FTDBonusDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name='DrawerMyTickets' component={DrawerMyTickets} options={styles.mainScreenConfig}/>
@@ -400,8 +424,9 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name={'ZoomTableStub'} component={ZoomTableStub} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='AppSettings' component={AppSettings} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <BannerModal />
@@ -435,6 +460,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
+      <PokerSchoolWelcomeModal/>
       <PokerSetTables />
     </>
   )
@@ -480,12 +506,42 @@ const GuestStackNavigator = observer((props) => {
   )
 })
 
+const GuestSchoolStackNavigator = observer((props) => {
+
+  const store = useStores()
+  return (
+    <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AuthStore.autoLogout && (
+        <GuestStack.Screen name='PokerSchoolGuestAutoLogout' component={PokerSchoolGuestAutoLogout} options={styles.mainScreenConfig}/>
+      )}
+      <GuestStack.Screen name='PokerSchoolGuestWelcome' component={PokerSchoolGuestWelcome} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestLoginCredentials' component={PokerSchoolGuestLoginCredentials} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestLoginMobileNumber' component={PokerSchoolGuestLoginMobileNumber} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestOneTimePassword' component={PokerSchoolGuestOneTimePassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestRegister' component={PokerSchoolGuestRegister} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='GuestRegisterInvite' component={GuestRegisterInvite} options={styles.mainScreenConfig}/> */}
+      <GuestStack.Screen name='PokerSchoolGuestResetPassword' component={PokerSchoolGuestResetPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestResetPasswordSuccess' component={PokerSchoolGuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='GuestVerifyMobile' component={GuestVerifyMobile} options={styles.mainScreenConfig}/> */}
+      <GuestStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestForgotPassword' component={PokerSchoolGuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestActivateLegacyUser' component={PokerSchoolGuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestPasswordExpired' component={PokerSchoolGuestPasswordExpired} options={styles.mainScreenConfig}/>
+    </GuestStack.Navigator>
+  )
+})
+
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+
+  useEffect(() => {
+    trackCustomEvent(TRACK_EVENTS.APP_OPEN, store.AuthStore)
+  }, [])
+
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {!store.AuthStore.isLoggedIn ? (
-        <MainStack.Screen name='GuestStack' component={GuestStackNavigator} options={styles.fadeScreenConfig}/>
+        <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
       ) : (
         <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
       )}

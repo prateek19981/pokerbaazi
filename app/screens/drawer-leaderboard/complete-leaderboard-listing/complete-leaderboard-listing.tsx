@@ -1,15 +1,17 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { observer } from 'mobx-react-lite'
 import { FlatList, Text, View } from 'react-native'
-import { CardView, CustomImage, GenericErrorLottie, HorizontalFilter, LoadProgress, ScreenHeader } from '@components'
-import { styles } from './complete-leaderboard-listing.styles'
-import { colors } from '@theme'
+import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
+import moment from 'moment'
+
+import { CardView, CustomImage, FilterButtons, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { config } from '@config'
-import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
+
+import { makeStyles } from './complete-leaderboard-listing.styles'
 
 const gameTypeBadge = {
   texas: {
@@ -34,13 +36,6 @@ enum GAME_VARIANT {
   plo = 'PLO',
 }
 
-const filters = [
-  { title: 'recentlyFinished', name: 'Recently Finished', key: 'recentlyFinished' },
-  { title: 'winningHighToLow', name: 'Winnings (High to low)', key: 'winningHighToLow' },
-  { title: 'texas', name: 'Texas', key: 'texas' },
-  { title: 'plo', name: 'Plo', key: 'plo' },
-]
-
 interface CompleteLeaderboardListItemProps {
   gameType: string
   coins: number
@@ -52,6 +47,8 @@ interface CompleteLeaderboardListItemProps {
 }
 
 export const CompleteLeaderboardListItem: FunctionComponent<CompleteLeaderboardListItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { gameType, coins, name, rank = 'N/R', winnings = 0, desc, onItemPress } = props
 
   const stats = [
@@ -100,53 +97,37 @@ export const CompleteLeaderboardListItem: FunctionComponent<CompleteLeaderboardL
   )
 }
 
-interface CompleteLeaderboardListingProps {}
+interface CompleteLeaderboardListingProps {
+  route:any
+}
 
-export const CompleteLeaderboardListing = observer(props => {
+export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardListingProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const navigation = useNavigation()
-  const { finishedLeaderboard, fetchFinishedLeaderboard } = store.LeaderboardStore
-  const [filteredList, setFilteredList] = useState([])
-  const [selectedFilters, setSelectedFilters] = useState({ recentlyFinished: true })
+
+  const { filteredFinishedLeaderBoard, finishedLeaderboardFilterDetails } = store.LeaderboardStore
+
   const [isLoading, setLoading] = useState(false)
 
-  const applyFilter = (appliedFilter) => {
-    const { texas, plo, winningHighToLow, recentlyFinished } = appliedFilter
-    const selectedGameType = texas ? 'texas' : plo ? 'plo' : ''
-    const list = finishedLeaderboard.filter(item => (item.gameType === selectedGameType || !selectedGameType))
-    if (winningHighToLow) {
-      list.sort((item1, item2) => item2.winnings - item1.winnings)
-    }
-    if (recentlyFinished) {
-      list.sort((item1, item2) => +new Date(item2.endDate) - +new Date(item1.endDate))
-    }
-    setFilteredList(list)
-  }
   useEffect(() => {
     (async() => {
       setLoading(true)
-      const list = await fetchFinishedLeaderboard()
-      setFilteredList(list)
+      await store.LeaderboardStore.fetchFinishedLeaderboard(props?.route?.params?.promotionType)
       setLoading(false)
     })()
-  }, [])
 
-  const onFilterPress = (key, value) => {
-    let filter = {}
-    if (['texas', 'plo'].includes(key)) {
-      filter = { ...selectedFilters, texas: false, plo: false, [key]: value }
-      setSelectedFilters({ ...selectedFilters, texas: false, plo: false, [key]: value })
+    return () => {
+      store.LeaderboardStore.finishedLeaderboardFilterDetails.clearFilters()
     }
-    if (['winningHighToLow', 'recentlyFinished'].includes(key)) {
-      filter = { ...selectedFilters, winningHighToLow: false, recentlyFinished: false, [key]: value }
-      setSelectedFilters({ ...selectedFilters, winningHighToLow: false, recentlyFinished: false, [key]: value })
-    }
-    applyFilter(filter)
-  }
+
+  }, [])
 
   const onItemPress = (item) => {
     const { id, name, startDate, endDate } = item
-    store.LeaderboardStore.updateHeaderOnClick(id)
+    store.LeaderboardStore.setHeaderOnClick(id)
 
     const startTime = moment(new Date(moment(startDate)), 'HH:mm:ss').format('hh:mm A')
     const endTime = moment(new Date(moment(endDate)), 'HH:mm:ss').format('hh:mm A')
@@ -168,7 +149,7 @@ export const CompleteLeaderboardListing = observer(props => {
     return (<CompleteLeaderboardListItem {...item} onItemPress={() => { onItemPress(item) }} />)
   }, [])
 
-  const listEmptyComponent = () => (
+  const ListEmptyComponent = () => (
     <GenericErrorLottie
       detail={'No completed leaderboards available'}
       lottieSource={images['image_no_leaderboard']}
@@ -187,22 +168,25 @@ export const CompleteLeaderboardListing = observer(props => {
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Completed Leaderboards'} />
-      {isLoading ? (
+      {
+        isLoading ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
-      ) : (
+        ) : (
         <>
-          <HorizontalFilter selectedFilters={selectedFilters} filters={filters} onFilterPress={onFilterPress}/>
+          <View style={styles.FilterContainer}>
+            <FilterButtons filters={finishedLeaderboardFilterDetails.filters} onFilterPress={store.LeaderboardStore.finishedLeaderboardFilterDetails.applyFilter}/>
+          </View>
           <FlatList
             keyExtractor={(item, index) => (`${item['transId']}${index}`)}
-            data={filteredList}
+            data={filteredFinishedLeaderBoard}
             renderItem={renderItem}
             onEndReached={() => {}}
-            ListEmptyComponent={listEmptyComponent}
+            ListEmptyComponent={ListEmptyComponent}
           />
         </>
-      )}
+        )}
     </View>
   )
 })

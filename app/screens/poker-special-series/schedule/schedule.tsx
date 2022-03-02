@@ -1,9 +1,9 @@
 import React, { useRef, useState } from 'react'
-import { Animated, SectionList, Text, TouchableOpacity, View } from 'react-native'
+import { Animated, SectionList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
-import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader } from '@components'
+import { CustomSafeAreaView, CustomImage, LoadProgress, ScreenHeader, CustomTouchableOpacity } from '@components'
 import { deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -99,16 +99,13 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
         <LoadProgress visible />
       ) : (
         <>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-            onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, true)}
-          >
+          <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, true)}>
             <CustomImage
               resizeMode={'contain'}
               style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
               source={{ uri: schedule.mainBanner?.uri }}
             />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           {schedule.banners && <TinyCarousel tournamentBanners={schedule.banners} />}
           <View style={styles.FilterButtonsView}>
             {filters.map(({ title, name }, index) => {

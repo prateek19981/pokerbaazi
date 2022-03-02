@@ -1,5 +1,5 @@
-import { MutableRefObject } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { MutableRefObject } from "react"
+import { ActivityIndicator, View } from "react-native"
 
 export interface ZoomModalBuyInComponentProps {
   bigBlind: number

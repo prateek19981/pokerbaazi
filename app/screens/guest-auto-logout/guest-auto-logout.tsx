@@ -1,8 +1,8 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
-import { StatusBar, CustomImage } from '@components'
+import { StatusBar, CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import { colors, Icon } from '@theme'
 import { config } from '@config'
@@ -33,13 +33,9 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
         You have been logged out from this device since you logged in from another device
       </Text>
       <View style={styles.TableTopButtons}>
-        <TouchableOpacity
-          onPress={() => { navigation.navigate('GuestLoginMobileNumber') }}
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          style={styles.Button}
-        >
+        <CustomTouchableOpacity style={styles.Button} onPress={() => { navigation.navigate('GuestLoginMobileNumber') }}>
           <Text style={styles.ButtonText}>LOGIN AGAIN</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <Text style={styles.ErrorDetailSupport}>
         If you did not do this, then kindly{' '}

@@ -4,12 +4,12 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage } from '@components'
 import { images } from '@utils'
-import { colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { KycScreenComponentKey, KycDocStatus } from '../../kyc-constants'
 
-import { styles } from './kyc-header.styles'
+import { makeStyles } from './kyc-header.styles'
 
 interface KycHeaderProps {
   activeIndex: number
@@ -48,6 +48,9 @@ const getStatusInfo = (status) => {
 }
 
 export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { kycInfo } = store.UserStore
   const { kycConfig } = store.AppStaticConfigStore

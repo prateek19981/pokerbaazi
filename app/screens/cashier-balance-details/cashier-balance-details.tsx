@@ -4,13 +4,17 @@ import { Device } from '@utils'
 import { CustomSafeAreaView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { CashierBalanceDetailsTopNavigator } from '../../navigation/cashier-balance-details-navigator'
-import { styles } from './cashier-balance-details.style'
+import { makeStyles } from './cashier-balance-details.style'
+import { useTheme } from '@theme'
 
 const screenId = 'Cashier.BalanceDetail'
 
 export interface BalanceDetailsProps {}
 
 export const CashierBalanceDetails: React.FunctionComponent<BalanceDetailsProps> = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const { getWithDrawableBalance } = rootStore.LockedAmountStore
 

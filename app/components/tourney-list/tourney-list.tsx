@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { Icon, useTheme } from '@theme'
-import { Device, trackCustomEvent } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
 
 import { TourneyListItem } from '../tourney-list-item'
@@ -117,9 +117,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   )
 
   const onTourneyPress = useRef((tourney) => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.tournamentSelected`),
+    trackCustomEvent(TRACK_EVENTS.TOURNAMENT_SELECTED, store.AuthStore,
       {
         buyIn: tourney.buyIn,
         featured: tourney.featured,

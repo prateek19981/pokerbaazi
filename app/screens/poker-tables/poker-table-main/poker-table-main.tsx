@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, BackHandler, InteractionManager, TouchableOpacity, View } from 'react-native'
+import { Alert, BackHandler, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, AppKeepAwake, trackCustomEvent } from '@utils'
+import { CustomTouchableOpacity, ScreenBlocker, StatusBar } from '@components'
+import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -45,9 +45,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       table.closeTableBuyIn()
     }
     sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameMenuClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -69,9 +67,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     } else {
       sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameStatsClicked`),
+    trackCustomEvent(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -159,9 +155,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate(table.id, { disableAnimation: true })
         }
       }
-      trackCustomEvent(
-        store.AuthStore,
-        translate(`trackingEventNames.gameJoinSimilarClicked`),
+      trackCustomEvent(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore,
         {
           miniGameTypeId: store.PokerTables.activeTable?.gameId,
           bigBlind: gameState.state?.gameBigBlind,
@@ -349,15 +343,15 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true}/>
 
-      <TouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+      <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
 
       {
         store.PokerTables.openTables.length
-          ? <TouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+          ? <CustomTouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
             <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
           : null
       }
       { canRenderModals && sharedComponents.modals }

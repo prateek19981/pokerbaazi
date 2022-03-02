@@ -1,15 +1,16 @@
 import React, { useEffect } from 'react'
-import { View, Text, TouchableOpacity } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { CardView, Filter, LoadProgress } from '@components'
-import { colors, Icon } from '@theme'
+import { CardView, CustomTouchableOpacity, Filter, LoadProgress } from '@components'
+import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
+
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { CircleProgress, HorizontalProgress, StackedProgress } from '../progress/progress'
 
-import { styles } from './cash-games-style'
+import { makeStyles } from './cash-games-style'
 
 const ScreenId = 'MyCareer.CashGame'
 const filters = [
@@ -22,7 +23,22 @@ const filters = [
 const gameType = 'cash'
 const miniGameType = ['0', '1', '2', '17', '20']
 
+const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
+      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+      <Text numberOfLines={1} style={textStyle}>{text}</Text>
+      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+    </CustomTouchableOpacity>
+  )
+}
+
 export const CashGames = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const { userId } = store.AuthStore
@@ -132,7 +148,7 @@ export const CashGames = observer(() => {
             <CardView style={styles.CircularProgressContainer}>
               <CircleProgress
                 VPIPProgressColor={colors.palette.red06}
-                PFRProgressColor={colors.palette.blue67}
+                PFRProgressColor={isDark ? colors.palette.blue : colors.palette.blue67}
                 vpip={vpip}
                 pfr={pfr}
               >
@@ -227,13 +243,3 @@ export const CashGames = observer(() => {
     </View>
   )
 })
-
-const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
-  return (
-    <TouchableOpacity onPress={onPress} style={styles.CenteredRow}>
-      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
-      <Text numberOfLines={1} style={textStyle}>{text}</Text>
-      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
-    </TouchableOpacity>
-  )
-}

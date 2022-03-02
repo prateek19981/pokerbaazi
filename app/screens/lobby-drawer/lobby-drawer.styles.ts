@@ -1,12 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white, // Should match the color of StausBar icons
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StausBar icons
   } as ViewStyle,
 
   Divider: {
@@ -20,7 +20,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 22 + Device.insetTop,
     paddingBottom: 18,
-    backgroundColor: colors.palette.black,
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   AvatarImage: {
@@ -83,11 +83,15 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  MenuIconColor: {
+    color: colors.inverseBlackWhiteColor,
+  },
+
   MenuItemText: {
     marginLeft: 16,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ComingSoonText: {
@@ -113,7 +117,7 @@ export const styles = StyleSheet.create({
     marginBottom: 24,
     alignItems: 'center',
     height: 75,
-    backgroundColor: colors.palette.white
+    // backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HelpIconText: {
@@ -130,18 +134,19 @@ export const styles = StyleSheet.create({
   HelpText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 8,
   } as TextStyle,
 
   HelpArrow: {
     marginLeft: 8,
+    color: colors.inverseBlackWhiteColor,
   },
 
   AppVersionText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.greyCC : colors.palette.greyFC,
   } as TextStyle,
 
   AppVersionContainer: {

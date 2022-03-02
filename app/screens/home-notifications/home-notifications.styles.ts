@@ -1,11 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     justifyContent: 'center',
     paddingTop: 10,
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   MainContainer: {
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   NotificationHeaderText: {
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     textAlign: 'left',
     fontSize: 13,
     lineHeight: 17,
@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   DateText: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 10,
     lineHeight: 15,
     textAlign: 'right',
@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   NotificationDetailText: {
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
     fontSize: 12,
     lineHeight: 18,
     textAlign: 'left',
@@ -85,7 +85,6 @@ export const styles = StyleSheet.create({
 
   NotificationBody: {
     paddingHorizontal: 16,
-    backgroundColor: colors.palette.white,
     borderRadius: 8,
     paddingVertical: 8,
   } as ViewStyle,

@@ -1,22 +1,26 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { KeyboardAvoidingView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
 import tinycolor from 'tinycolor2'
 
-import { ScreenHeader, StatusBar } from '@components'
-import { Device, deeplinkNavigate } from '@utils'
-import { colors } from '@theme'
+import { LoadProgress, ScreenHeader, StatusBar } from '@components'
+import { deeplinkNavigate, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useTheme } from '@theme'
 import { Sentry } from '@services'
 import { useStores } from '@models'
 
-import { styles } from './browser-view.styles'
+import { makeStyles } from './browser-view.styles'
+import { config } from '@config'
 
 interface BrowserViewProps {
   route?: any
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const {
     uri,
     method = 'GET',
@@ -28,8 +32,12 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
-    onBackButtonPress
+    onBackButtonPress,
+    goBackRoute,
+    goBackRouteParams
   } = route.params || {}
+
+  const [isLoading, setLoading] = useState(true)
   const store = useStores()
 
   const parseBool = (value): boolean => {
@@ -38,16 +46,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
     return value
   }
-
-  useEffect(() => {
-    // LogBox.ignoreLogs([
-    //   'Non-serializable values were found in the navigation state'
-    // ])
-
-    return () => {
-      store.AudioPlayerStore.setForcePause(false)
-    }
-  }, [])
 
   const navigation = useNavigation()
 
@@ -72,34 +70,65 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }
 
+  const onHeaderBackPress = () => {
+    if (onBackButtonPress) {
+      onBackButtonPress()
+    } else if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
+
+  useEffect(() => {
+
+    if (uri === config.HOW_TO_PLAY_POKER) {
+      trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
+    }
+    return () => {
+      store.AudioPlayerStore.setForcePause(false)
+    }
+  }, [])
+
   return uri ? (
     <ContainerView behavior={'padding'} style={styles.Container}>
       {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
-          onBackButtonPress={onBackButtonPress}
+          onBackButtonPress={onHeaderBackPress}
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>
-      <ProgressWebView
-        source={{ uri, method, headers, body }}
-        javaScriptEnabled={true}
-        domStorageEnabled={true}
-        startInLoadingState={true}
-        onNavigationStateChange={onNavigationStateChange}
-        injectedJavaScript={injectedJavaScript}
-        originWhitelist={['*']}
-        onMessage={event => {
-          const { data } = event.nativeEvent
-          handleBrowserMessage(data)
-        }}
-        // For media autoplay
-        mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
-        // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
-      />
+      <View style={styles.WebViewContainer}>
+        <ProgressWebView
+          source={{ uri, method, headers, body }}
+          javaScriptEnabled={true}
+          domStorageEnabled={true}
+          startInLoadingState={true}
+          onNavigationStateChange={onNavigationStateChange}
+          injectedJavaScript={injectedJavaScript}
+          originWhitelist={['*']}
+          onMessage={event => {
+            const { data } = event.nativeEvent
+            handleBrowserMessage(data)
+          }}
+          onLoadEnd={() => setLoading(false) }
+          onLoadError={() => setLoading(false) }
+          // For media autoplay
+          mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
+          // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
+        />
+         {
+          isLoading ? (
+            <View style={styles.BrowserView}>
+               <LoadProgress visible={true} />
+            </View>
+          ) : null
+         }
+      </View>
     </ContainerView>
   ) : null
 }

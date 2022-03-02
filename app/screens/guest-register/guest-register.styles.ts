@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContactContainer: {
     alignItems: 'center',
     marginTop: 48,
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   ContactTextOne: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey90,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey90,
   } as TextStyle,
 
   ContactTextTwo: {
@@ -100,17 +100,17 @@ export const styles = StyleSheet.create({
   LoginTextOne: {
     fontSize: 13,
     fontFamily: fonts.regular,
-    color: colors.palette.grey57,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey57,
   } as TextStyle,
 
   LoginTextTwo: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
   } as TextStyle,
 
   OptionDivider: {
-    color: colors.palette.grey71,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey71,
     fontFamily: fonts.regular,
     fontSize: 12,
     textAlign: 'center',
@@ -131,6 +131,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   } as ViewStyle,
 
+  RegistrationButtonContainerDisabled: {
+    borderRadius: 5,
+    height: 50,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   RegistrationButton: {
     marginHorizontal: 10,
     marginTop: 25,
@@ -142,12 +149,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.grey47,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey47,
   } as TextStyle,
 
   TermsTextTwo: {
     fontFamily: fonts.medium,
-    color: colors.palette.grey47,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey47,
   } as TextStyle,
 
   TNCButton: {
@@ -159,7 +166,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyFA,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   HitSlop: {
@@ -190,12 +197,12 @@ export const styles = StyleSheet.create({
   },
 
   TitleText: {
-    color: colors.palette.black00,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     fontSize: 18
   },
 
   SubTitleText: {
-    color: colors.palette.grey90,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey90,
     fontSize: 10
   },
 

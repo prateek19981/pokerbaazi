@@ -27,6 +27,9 @@ export class GetProfileDetails implements BaseApiHandler {
       pan_detail: panDetail,
       address_proof: addressProof,
       support_docs: supportDocs,
+      daily_lb_winnings: dailyLbWinnings,
+      lifetime_lb_winnings: lifetimeLbWinnings,
+      ftd_details: ftdDetails
     } = response.data
     let resultantObject = {}
     if (personalInfo) {
@@ -126,6 +129,15 @@ export class GetProfileDetails implements BaseApiHandler {
       })
       resultantObject = { ...resultantObject, supportedDocuments }
     }
-    return { ...resultantObject }
+    if (ftdDetails) {
+      const ftdBonus = {
+        ftdStatus: !!ftdDetails.ftd_status,
+        ftdPromotionMsg: ftdDetails.ftd_promotion_msg || '',
+        ftdFeaturedCode: ftdDetails.ftd_featured_code || ''
+      }
+      resultantObject = { ...resultantObject, ftdBonus }
+    }
+    resultantObject = { ...resultantObject, dailyLbWinnings, lifetimeLbWinnings }
+    return resultantObject
   }
 }

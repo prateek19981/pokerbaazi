@@ -157,9 +157,9 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
 
       btnTextRef[key][preIndexes[key]].setNativeProps({ style: { color: colors.palette.greyCAC } })
 
-      btnTextRef[key][index].setNativeProps({ style: { color: colors.palette.blue04 } })
+      btnTextRef[key][index].setNativeProps({ style: { color: isDark ? colors.palette.whiteEA : colors.palette.blue04 } })
 
-      buttonsRef[key][index].setNativeProps({ style: { borderColor: colors.palette.blue04 } })
+      buttonsRef[key][index].setNativeProps({ style: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04 } })
 
       imagesRef[key][index].setNativeProps({ style: { display: 'flex' } })
 
@@ -203,7 +203,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                         <RangeSlider
                           ref={rangeSliderRef}
                           activeColor={colors.palette.white86}
-                          inActiveColor={colors.palette.blue04}
+                          inActiveColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
                           horizontal={true}
                           sliderMin={1}
                           sliderMax={item.options.length}

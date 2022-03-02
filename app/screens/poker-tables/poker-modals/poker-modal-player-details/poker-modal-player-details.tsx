@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { TextInput } from 'react-native'
 
-import { convertNumberToCommasKLC, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -205,26 +205,14 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [])
 
   const onEmojiPress = useCallback((emojiId: number) => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameEmojiClicked`),
-      {
-        emojiId: emojiId,
-      },
-    )
+    trackCustomEvent(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore, { emojiId: emojiId },)
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
     store.PokerTables.activeTable.c.sendEmoji(emojiId)
   }, [store.PokerTables.activeTable])
 
   const onThrowingObjectPress = useCallback((objectId: number) => {
-    trackCustomEvent(
-      store.AuthStore,
-      translate(`trackingEventNames.gameThrowableClicked`),
-      {
-        emojiId: objectId,
-      },
-    )
+    trackCustomEvent(TRACK_EVENTS.GAME_THROWABLE_CLICKED, store.AuthStore, { emojiId: objectId })
     store.PokerTables.setThrowableFrequency(objectId)
     hide()
     const userSeatId = currGameState.current.state.userSeatId
@@ -267,6 +255,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       device: gameAnonymous && isOpponent ? '' : device,
       location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
+      isTourney: isTourney,
       throwingObjectsEnabled:
         !((table.newGameEngine && foldedUser !== -1 && userSeated) || !userSeated) &&
         config.ENABLED_BLOCKS.throwingObjects,

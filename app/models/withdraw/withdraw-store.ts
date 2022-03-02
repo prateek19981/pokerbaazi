@@ -6,19 +6,15 @@ import { formatNumber } from '@utils'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { TdsStore } from './tds-store'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
-const limits = types.model({
-  coinsGeneratedMin: types.number, // min withdraw limit
-  coinsGeneratedMax: types.number, // max withdraw limit
-  limit: types.number, // withdraw limit
-})
 export const WithdrawModel = types
   .model('WithDrawStore', {
-    amount: types.string,
     tdsStore: TdsStore,
-    withdrawLimits: types.array(limits),
   }).extend(withRootStore)
   .volatile(() => ({
+    amount: '',
+    withdrawLimits: [],
     isKYCDialogOpen: false,
     isTDSDialogOpen: false,
     isTransferConfirmDialogOpen: false,
@@ -34,41 +30,30 @@ export const WithdrawModel = types
     perTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitCommission: 0,
     dailyTransactionAmountLimitUsedCommission: 0,
-    showCashierRAFPopup: false,
+    showCashierRafModal: false,
     lastWithdrawTxnId: null,
     withdrawProcessedBy: ''
   }))
-  .actions((self) => {
-    // TODO: need to reset store on screen change and after post account-api-invokes call
+  .actions(self => ({
 
-    const toggleShowCashierRAFPopUp = (status: boolean) => {
-      self.showCashierRAFPopup = status
-    }
+    toggleShowCashierRafModal: (status: boolean) => { self.showCashierRafModal = status },
 
-    const toggleKYCDialog = (status = false): void => {
-      self.isKYCDialogOpen = status
-    }
+    toggleKYCDialog: (status = false): void => { self.isKYCDialogOpen = status },
 
-    const toggleTDSDialog = (status = false): void => {
-      self.isTDSDialogOpen = status
-    }
+    toggleTDSDialog: (status = false): void => { self.isTDSDialogOpen = status },
 
-    const toggleTransferConfirmDialog = (status = false): void => {
-      self.isTransferConfirmDialogOpen = status
-    }
+    toggleTransferConfirmDialog: (status = false): void => { self.isTransferConfirmDialogOpen = status },
 
-    const toggleWithdrawDoneStatus = (status = false): void => {
-      self.withdrawDone = status
-    }
+    toggleWithdrawDoneStatus: (status = false): void => { self.withdrawDone = status },
 
-    const toggleTransferSuccessModal = (status = false, clearAmount = false): void => {
+    toggleTransferSuccessModal: (status = false, clearAmount = false): void => {
       self.isAmountTransferred = status
       if (clearAmount) {
         self.intAmount = 0
       }
-    }
+    },
 
-    const updateWithdrawLimits = (data): void => {
+    updateWithdrawLimits: (data) => {
       self.perTransactionAmountLimit = data.per_transaction_amount_limit
       self.dailyTransactionAmountLimit = data.daily_transaction_amount_limit
       self.dailyTransactionAmountLimitUsed = data.daily_transaction_amount_limit_used
@@ -78,17 +63,29 @@ export const WithdrawModel = types
       self.dailyTransactionAmountLimitUsedCommission = data.commisionLimits.daily_transaction_amount_limit_used_commision
       self.withdrawProcessedBy = data.withdraw_processed_by
     }
-    const getWithdrawLimits = flow(function* (screenId: string) {
+
+  }))
+  .actions(self => ({
+
+    getWithdrawLimits: flow(function* () {
       try {
         const result = yield Api.withdrawLimits()
-        updateWithdrawLimits(result.msg.response.data)
+        self.updateWithdrawLimits(result.msg.response.data)
       } catch (error) {
         console.log(error)
       }
-    })
+    }),
+
+    updateAmountToWithDraw: (value = '') => {
+      const transformedString = value.split(',').join('')
+      const strToNum = parseInt(transformedString)
+      const num = isNaN(strToNum) ? 0 : strToNum
+      self.intAmount = num
+      self.amount = formatNumber(num)
+    },
 
     /** account-api-invokes call for withdraw money */
-    const withdrawMoney = flow(function* (screenId: string, otp, isCommission = false, isTransfer = false) {
+    withdrawMoney: flow(function* (screenId: string, otp:string, isCommission = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
         'type': isCommission ? 'commission' : 'cash',
@@ -98,8 +95,8 @@ export const WithdrawModel = types
         payload['otp'] = otp
       }
       // to hold the error message which is to be used in catch block
-      toggleWithdrawDoneStatus(false)
-      toggleShowCashierRAFPopUp(false)
+      self.toggleWithdrawDoneStatus(false)
+      self.toggleShowCashierRafModal(false)
       self.rootStore.OtpStore.setOtpError(false)
       try {
         self.isWithdrawAmountLoading = true
@@ -112,17 +109,13 @@ export const WithdrawModel = types
          * of withdraw amount validation error
          */
         const { response } = msg
-        // to open appropriate dialog on success
-        // if (response.data.status === 'approved') {
-        // } else if (response.data.status === 'pending') {
-        // }
         self.isFraud = !!(response.data && response.data.is_fraud)
         self.lastWithdrawTxnId = response.data && response.data.ref_no
         if (isCommission && isTransfer) {
-          toggleTransferSuccessModal(true)
+          self.toggleTransferSuccessModal(true)
         } else {
           self.intAmount = 0
-          toggleWithdrawDoneStatus(true)
+          self.toggleWithdrawDoneStatus(true)
         }
         if (!isTransfer && !self.isFraud) {
           self.rootStore.ToasterStore.showSnackbar({
@@ -132,30 +125,26 @@ export const WithdrawModel = types
           })
         }
       } catch (error) {
-        if ([422006, 422124, 422123].includes(error?.code)) {
+        if ([
+          ERROR_CODES.OTP_INCORRECT,
+          ERROR_CODES.OTP_EXPIRED,
+          ERROR_CODES.OTP_LIMIT_EXCEED
+        ].includes(error?.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
           self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         }
-        if (error.code !== 422006) {
+        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
           self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
         }
         self.isWithdrawAmountLoading = false
       }
-    })
-
-    const updateAmountToWithDraw = (value = ''): void => {
-      const transformedString = value.split(',').join('')
-      const strToNum = parseInt(transformedString)
-      const num = isNaN(strToNum) ? 0 : strToNum
-      self.intAmount = num
-      self.amount = formatNumber(num)
-    }
+    }),
 
     /**
      * make post withdraw check account-api-invokes call
      */
-    const postWithdrawAmount = flow(function* (screenId: string, isCommission = false, isTransfer = false) {
+    postWithdrawAmount: flow(function* (screenId: string, isCommission = false, isTransfer = false) {
       const payload = {
         'amount': self.intAmount,
         'type': isCommission ? 'commission' : 'cash',
@@ -179,20 +168,13 @@ export const WithdrawModel = types
           const result = yield Api.postWithdrawAmount(payload)
           const { msg } = result
           if (isCommission && isTransfer) {
-            toggleTransferConfirmDialog(true)
+            self.toggleTransferConfirmDialog(true)
           } else {
-            toggleTDSDialog(true)
+            self.toggleTDSDialog(true)
           }
 
-          // if (tdsRequired) {
-          // toggleTDSDialog(true)
-          // } else {
-          //   otpRequestStatus(screenId, true)
-          //   // toggleOTPDialog(screenId, true)
-          // }
           self.tdsStore.updateTdsDetails(msg)
           self.amount = ''
-          // remove loader
           self.isPostWithdrawAmountLoading = false
         } catch (error) {
           self.isPostWithdrawAmountLoading = false
@@ -205,18 +187,4 @@ export const WithdrawModel = types
       }
     })
 
-    return {
-      postWithdrawAmount,
-      toggleKYCDialog,
-      toggleTDSDialog,
-      updateAmountToWithDraw,
-      withdrawMoney,
-      toggleWithdrawDoneStatus,
-      toggleTransferSuccessModal,
-      toggleTransferConfirmDialog,
-      toggleShowCashierRAFPopUp,
-      getWithdrawLimits,
-    }
-  })
-
-export type WithDrawStoreType = typeof WithdrawModel.Type;
+  }))

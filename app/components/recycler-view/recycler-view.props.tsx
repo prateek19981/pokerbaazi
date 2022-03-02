@@ -1,4 +1,5 @@
 import { BaseLayoutProvider } from 'recyclerlistview/src/core/dependencies/LayoutProvider'
+import { ViewStyle } from 'react-native'
 
 export interface RecyclerViewProps {
   data: any[]
@@ -21,4 +22,6 @@ export interface RecyclerViewProps {
   ListEmptyComponent?: () => JSX.Element
   ListHeaderComponent?: () => JSX.Element
   ListFooterComponent?: () => JSX.Element
+
+  containerStyle?: ViewStyle
 }

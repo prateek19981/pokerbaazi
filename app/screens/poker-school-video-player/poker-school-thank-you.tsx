@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { View, Text, Alert, TouchableOpacity } from 'react-native'
+import { View, Text, ScrollView } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,8 +7,11 @@ import {
   ScreenHeader,
   PokerSchoolLessonCard,
   PokerSchoolQuizCard,
-  PokerSchoolPromotionalCard,
+  // PokerSchoolPromotionalCard,
   LoadProgress,
+  CustomTouchableOpacity,
+  PokerSchoolBadgeEarnedModal,
+  PokerSchoolEarnedBadgeCard,
 } from '@components'
 import { colors, Icon } from '@theme'
 
@@ -18,6 +21,7 @@ import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
+import { Device, isEmpty } from '@utils'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -41,18 +45,21 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   const goBackRoute = route.params?.goBackRoute
   const videoId = route.params?.videoId
 
-  const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
+  // const { homeScreenBanners } = rootStore.PokerSchoolStore.Home
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const [isLoading, setIsLoading] = useState(true)
 
-  const { nextItem, starRating, ratingSubmitting } = rootStore.PokerSchoolStore.Courses
+  const { nextItem, starRating, ratingSubmitting, currentCourseId } = rootStore.PokerSchoolStore.Courses
+  const { badgeAchieved, userBadgeModalData } = rootStore.PokerSchoolStore.Badge
   const [userRating, setUserRating] = useState(starRating)
+  const [isVisible, setIsVisible] = useState(badgeAchieved.length > 0)
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
       const rating = await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
+      await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
       setUserRating(rating)
       setIsLoading(false)
     })()
@@ -74,7 +81,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
   const videoNavigationHandler = useCallback((videoId) =>
     navigation.navigate('PokerSchoolVideoPlayer', {
       goBackRoute,
-      id: videoId
+      id: videoId,
     }), [])
 
   const ratingHandler = async (rating) => {
@@ -85,10 +92,20 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     setUserRating(userRating)
     const payload = {
       videoId: videoId,
-      individualRating: rating
+      individualRating: rating,
     }
     const result = await rootStore.PokerSchoolStore.Courses.postVideoRating(screenId, payload)
     if (!result) setUserRating(starRating)
+  }
+
+  const onHideLearningModal = () => {
+    rootStore.PokerSchoolStore.Badge.resetBadgeAchieved()
+    setIsVisible(false)
+  }
+
+  const onShowLearningModal = (item) => {
+    rootStore.PokerSchoolStore.Badge.getBadgeModalData(item, 'View Badge')
+    setIsVisible(true)
   }
 
   return (
@@ -109,43 +126,48 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
         backgroundColor={colors.palette.white}
       />
       <View style={styles.InnerContainer}>
-        {isLoading ? <LoadProgress visible={true} /> : <><Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
-        <View style={styles.StarContainer} pointerEvents={ratingSubmitting ? 'none' : 'box-none'}>
-          {Object.keys(userRating).map((i, index) => (
-            <TouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
-              {userRating[index + 1] ? <StarFilled/> : <StarUnfilled/>}
-            </TouchableOpacity>
-          ))}
-        </View>
-        {nextItem !== null && (
-          <>
-            <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
-            <View style={styles.NextItemContainer}>
-              {nextItem?.type === SchoolItemType.VIDEO ? (
-                <PokerSchoolLessonCard
-                  lessonTitle={nextItem.description}
-                  lessonNumber={nextItem.title}
-                  duration={nextItem.duration}
-                  source={nextItem.thumbnail}
-                  videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
-                  onPress={() => videoNavigationHandler(nextItem.id)}
-                />
-              ) : nextItem?.type === SchoolItemType.QUIZ ? (
-                <PokerSchoolQuizCard
-                  title={nextItem.quizTitle}
-                  containerStyle={styles.QuizTile}
-                  question={nextItem.questionCount}
-                  quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
-                  onPress={() => quizNavigationHandler(nextItem.id)}
-                />
-              ) : null}
-            </View>
-          </>
-        )}
-        {/* {homeScreenBanners.length ? ( */}
-        {/*    <PokerSchoolPromotionalCard containerStyle={styles.ThankYouPromotionalCard} data={homeScreenBanners} onPress={() => Alert.alert('To be discuss')} /> */}
-        {/* ) : null} */}</>}
+        {isLoading ? <LoadProgress visible={true} /> : <>
+          <Text style={styles.ThankYou}>{translate('pokerSchoolStatic.thankYou')}</Text>
+          <View style={styles.StarContainer} pointerEvents={ratingSubmitting ? 'none' : 'box-none'}>
+            {Object.keys(userRating).map((i, index) => (
+              <CustomTouchableOpacity key={index} onPress={() => ratingHandler(index + 1)} disabled={ratingSubmitting}>
+                {userRating[index + 1] ? <StarFilled /> : <StarUnfilled />}
+              </CustomTouchableOpacity>
+            ))}
+          </View>
+          <ScrollView style={styles.ScrollContainer}>
+          {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null}
+          {nextItem !== null && (
+            <>
+              <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
+              <View style={styles.NextItemContainer}>
+                {nextItem?.type === SchoolItemType.VIDEO ? (
+                  <PokerSchoolLessonCard
+                    lessonTitle={nextItem.description}
+                    lessonNumber={nextItem.title}
+                    duration={nextItem.duration}
+                    source={nextItem.thumbnail}
+                    videoStatus={rootStore.PokerSchoolStore.Courses.getVideoStatus(nextItem.id)}
+                    onPress={() => videoNavigationHandler(nextItem.id)}
+                  />
+                ) : nextItem?.type === SchoolItemType.QUIZ ? (
+                  <PokerSchoolQuizCard
+                    title={nextItem.quizTitle}
+                    containerStyle={styles.QuizTile}
+                    question={nextItem.questionCount}
+                    quizStatus={rootStore.PokerSchoolStore.Quiz.getQuizStatus(nextItem.id)}
+                    onPress={() => quizNavigationHandler(nextItem.id)}
+                  />
+                ) : null}
+              </View>
+            </>
+          )}
+          </ScrollView>
+        </>}
       </View>
+      {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData}
+        isVisible={isVisible}
+        onHideModal={onHideLearningModal} /> : null}
     </View>
   )
 })

@@ -3,26 +3,28 @@ import { observer } from 'mobx-react-lite'
 import { InteractionManager, View } from 'react-native'
 
 import { LoadProgress } from '@components'
-import { styles } from './tab-current-tickets.styles'
-import { List } from '../'
-
 import { useStores } from '@models'
+
+import { List } from '../'
+import { makeStyles } from './tab-current-tickets.styles'
+import { useTheme } from '@theme'
 
 const screenId = 'TabCurrentTickets'
 
 export interface TabCurrentTicketsProps {}
 
 export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> = observer(() => {
-  // Pull in one of our MST stores
-  // const { someStore, anotherStore } = useStores()
-  // OR
-  const rootStore = useStores()
-  const { tournaments, totalCurrentRecords, getUserTickets, resetData, clearRequests } = rootStore.UserTicketsStore
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const { tournaments, totalCurrentRecords } = store.UserTicketsStore
+
   const [isLoading, setIsLoading] = useState(true)
   const [tournamentsData, setTournamentsData] = useState([])
 
-  const fetch = useCallback(async (tab = 'upcoming', offset = 0) => {
-    await getUserTickets(screenId, tab, offset)
+  const fetchTickets = useCallback(async (tab = 'upcoming', offset = 0) => {
+    await store.UserTicketsStore.getUserTickets(screenId, tab, offset)
   }, [])
 
   useEffect(() => {
@@ -37,16 +39,31 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await fetch()
+        await fetchTickets()
         setIsLoading(false)
       })()
     })
-    return () => { task.cancel(); resetData(); clearRequests() }
+    return () => {
+      task.cancel()
+      store.UserTicketsStore.resetData()
+      store.UserTicketsStore.clearRequests()
+    }
   }, [])
 
   return (
     <View style={styles.Container}>
-      {isLoading ? <LoadProgress visible={true} /> : <List ticketsData={tournamentsData} tabName = 'upcoming' fetchData={fetch} totalRecords={totalCurrentRecords}/>}
+      {
+        isLoading
+          ? <LoadProgress visible={true} />
+          : (
+            <List
+              ticketsData={tournamentsData}
+              tabName = 'upcoming'
+              fetchData={fetchTickets}
+              totalRecords={totalCurrentRecords}
+            />
+            )
+      }
     </View>
   )
 })

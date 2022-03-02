@@ -1,14 +1,14 @@
 import * as React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 
-import { config } from '@config'
+import { useTheme } from '@theme'
 
 import { CustomImage } from '../custom-image'
 import { LottieView } from '../lottie-view/lottie-view'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 import { makeStyles } from './generic-error-lottie.styles'
-import { useTheme } from '@theme'
 
 export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (
   props,
@@ -33,21 +33,28 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
 
   return (
     <View style={[styles.Container, containerStyle]}>
-      {title &&
-      <Text style={styles.ErrorTitle}>{title}</Text>
+      {
+        title && <Text style={styles.ErrorTitle}>{title}</Text>
       }
-      {isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />}
-      {isImage && <CustomImage ref={imageRef} style={{ ...styles.LottieView, ...style }} source={lottieSource} {...props} />}
-      {detail &&
-      <Text style={styles.ErrorDetail}>{`${detail}`}</Text>
+      {
+        isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />
       }
-      {info &&
-      <Text style={styles.ErrorInfo}>{info}</Text>
+      {
+        isImage && <CustomImage ref={imageRef} style={{ ...styles.LottieView, ...style }} source={lottieSource as any} {...props} />
       }
-      {actionText &&
-      <TouchableOpacity style={styles.ButtonContainer} onPress={onPress} activeOpacity={config.BUTTON_ACTIVE_OPACITY}>
-        <Text style={styles.ButtonText}>{actionText}</Text>
-      </TouchableOpacity>
+      {
+        detail && <Text style={styles.ErrorDetail}>{`${detail}`}</Text>
+      }
+      {
+        info && <Text style={styles.ErrorInfo}>{info}</Text>
+      }
+      {
+        actionText &&
+        (
+          <CustomTouchableOpacity style={styles.ButtonContainer} onPress={onPress} >
+            <Text style={styles.ButtonText}>{actionText}</Text>
+          </CustomTouchableOpacity>
+        )
       }
     </View>
   )

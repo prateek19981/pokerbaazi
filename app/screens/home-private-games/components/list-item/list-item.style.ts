@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     borderRadius: 8,
@@ -90,7 +90,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: colors.palette.grey3E3,
+    backgroundColor: isDark ? colors.palette.black27 : colors.palette.grey3E3,
     height: 30,
     borderBottomLeftRadius: 6,
     borderBottomRightRadius: 6,
@@ -167,7 +167,7 @@ export const styles = StyleSheet.create({
     lineHeight: 32,
     fontFamily: fonts.medium,
     opacity: 0.9,
-    color: colors.palette.black27,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ContentText: {
@@ -179,6 +179,6 @@ export const styles = StyleSheet.create({
   InviteText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey8B,
+    color: isDark ? colors.palette.greyB3 : colors.palette.grey8B,
   } as TextStyle,
 })

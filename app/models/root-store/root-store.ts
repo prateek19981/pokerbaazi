@@ -29,10 +29,9 @@ import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
 import { StaticDataModel } from '../static'
-import { TicketOffersModel, TicketOffersStoreData } from '../ticket-offers'
 import { UserModel, UserStoreData } from '../user'
-import { WalletTransactionModel, WalletTransactionStoreData } from '../wallet-transaction'
-import { LeaderboardModel, LeaderboardStoreData } from '../leaderboard'
+import { WalletTransactionModel } from '../wallet-transaction'
+import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
 import { ToasterStore } from '../toaster'
@@ -53,6 +52,7 @@ import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
 import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
+import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -98,16 +98,15 @@ const rootStoreProps = {
   StaticStore: types.optional(StaticDataModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),
+  FTDBonusStore: types.optional(FTDBonusModel, {}),
 
-  TicketOffersStore: types.optional(TicketOffersModel, TicketOffersStoreData),
-  WalletTransactionStore: types.optional(WalletTransactionModel, WalletTransactionStoreData),
-  LeaderboardStore: types.optional(LeaderboardModel, LeaderboardStoreData),
+  WalletTransactionStore: types.optional(WalletTransactionModel, {}),
+  LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, WinnersData),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
-  PaymentStore: types.optional(PaymentModel, PaymentData),
-  // NewWalletTransactionStore: types.optional(UpWalletTransactionModel, WalletTransactionsStoreData),
+  PaymentStore: types.optional(PaymentModel, PaymentData)
 }
 
 const rootStoreVolatileProps = () => ({
@@ -148,6 +147,9 @@ const rootAppStateActions = (self) => {
     setLobbyConnected: (value) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
     },
+    reInitializeZoomLobby: () => {
+      self.zoomLobbyConnector = {}
+    },
     setSfsLobbyConnector: (value) => {
       if (self.sfsLobbyConnector !== value) {
         self.sfsLobbyConnector = value
@@ -175,20 +177,22 @@ const rootAppStateActions = (self) => {
           })
           self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
             // Delete previous zoom lobby connectors
-            Object.keys(self.zoomLobbyConnector).forEach(address => {
-              delete self.zoomLobbyConnector[address]
-            })
-            self.zoomLobbyConnector = {}
-
-            const addressArr = data.map(restoreData => restoreData.serverAddress)
+            // Object.keys(self.zoomLobbyConnector).forEach(address => {
+            //   delete self.zoomLobbyConnector[address]
+            // })
+            // self.reInitializeZoomLobby()
+            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
             const newZoomLobbyAddress = [...new Set(addressArr)]
 
             newZoomLobbyAddress.forEach((address:string) => {
-              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress === address).map(d => d.tableName)
+              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
               const connector = self.env.getSfsConnector(address)
               self.setZoomLobbyConnector(connector, address)
               if (!connector.sfs?.isConnected || !connector.isConnected) {
                 connector.initSFS()
+              } else {
+                connector.setZoomLobbyData(self.restoredZoomLobby[address], true)
+                delete self.restoredZoomLobby[address]
               }
             })
 

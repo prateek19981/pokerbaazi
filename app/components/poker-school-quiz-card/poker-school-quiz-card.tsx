@@ -1,8 +1,10 @@
 import React, { memo } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
+
+import { images } from '@utils'
 
 import { CustomImage } from '../custom-image'
-import { images } from '@utils'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { PokerSchoolQuizCardProps } from './poker-school-quiz-card.props'
 import { styles } from './poker-school-quiz-card.style'
@@ -11,7 +13,7 @@ export const PokerSchoolQuizCard: React.FunctionComponent<PokerSchoolQuizCardPro
   const { title, question, quizStatus, onPress, containerStyle } = props
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.6}>
+    <CustomTouchableOpacity onPress={onPress} >
       <View style={[styles.Container, containerStyle]}>
         <View style={styles.InnerContainer}>
           <View style={styles.ImageContainer}><CustomImage source={images['image_quiz_placeholder']} style={styles.Image} resizeMode={'cover'}/></View>
@@ -22,6 +24,6 @@ export const PokerSchoolQuizCard: React.FunctionComponent<PokerSchoolQuizCardPro
           </View>
         </View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 })

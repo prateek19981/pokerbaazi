@@ -1,12 +1,11 @@
-import React, { useState } from 'react'
-import { Animated, TouchableOpacity, View, Text } from 'react-native'
+import React from 'react'
+import { Animated, View, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView } from '@components'
+import { CardView, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
 
 import { filters } from '../../constants'
 
@@ -16,17 +15,42 @@ import { styles } from './tabs.styles'
 const windowWidth = Device.screenWidth
 const screenId = 'HandHistory.TabFilter'
 
-export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
-  const {
-    state,
-    descriptors,
-    navigation,
-    position,
-  } = props
-  const [route, setRoute] = useState(state.routes?.[0]?.name || '')
-  const rootStore = useStores()
+interface FilterProps {
+  selectedFilter: string
+  onChange: any
+}
 
-  const { selectedFilter, gameType, setFilter } = rootStore.GamingHistoryStore
+const Filter = (props: FilterProps) => {
+  const { onChange, selectedFilter } = props
+  return (
+    <View style={styles.FilterContainer}>
+      {filters.map((filter, index) => {
+        const isSelected = selectedFilter === filter.name
+        return (
+          <CustomTouchableOpacity
+            key={filter.name}
+            onPress={() => onChange(filter.name)}
+            style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
+          >
+            <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
+            {isSelected && (
+              <CustomTouchableOpacity onPress={() => onChange('')} style={styles.RemoveFilter}>
+                <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue67} />
+              </CustomTouchableOpacity>
+            )}
+          </CustomTouchableOpacity>
+        )
+      })}
+    </View>
+  )
+}
+
+export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
+  const { state, descriptors, navigation, position } = props
+
+  const store = useStores()
+
+  const { selectedFilter, gameType } = store.GamingHistoryStore
 
   const TAB_WITH = windowWidth / state.routes.length
   return (
@@ -51,7 +75,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
             })
 
             if (!isFocused && !event.defaultPrevented) {
-              setRoute(route.name)
               navigation.navigate(route.name)
             }
           }
@@ -80,9 +103,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
           const translateX = state.routes.length > 1 ? getTranslateX(position, state.routes, TAB_WITH) : 0
 
           return (
-            <TouchableOpacity
+            <CustomTouchableOpacity
               key={`tab-${index}`}
-              activeOpacity={config.BUTTON_ACTIVE_OPACITY}
               accessibilityLabel={options.tabBarAccessibilityLabel}
               testID={options.tabBarTestID}
               onPress={onPress}
@@ -92,41 +114,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = observer((props) => {
               <Animated.View
                 style={[{ opacity: index === 0 ? 1 : 0, transform: [{ translateX }] }, styles.IndicatorStyle]}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           )
         })}
       </CardView>
-      <Filter selectedFilter={selectedFilter[gameType]?.value} onChange={(value) => setFilter(screenId, value)}/>
+      <Filter selectedFilter={selectedFilter[gameType]?.value} onChange={(value) => store.GamingHistoryStore.setFilter(screenId, value)}/>
     </View>
   )
 })
-
-interface FilterProps {
-  selectedFilter: string
-  onChange: any
-}
-
-const Filter = (props: FilterProps) => {
-  const { onChange, selectedFilter } = props
-  return (
-    <View style={styles.FilterContainer}>
-      {filters.map((filter, index) => {
-        const isSelected = selectedFilter === filter.name
-        return (
-          <TouchableOpacity
-            key={filter.name}
-            onPress={() => onChange(filter.name)}
-            style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
-          >
-            <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
-            {isSelected && (
-              <TouchableOpacity onPress={() => onChange('')} style={styles.RemoveFilter}>
-                <Icon name={'header-cross-filled'} size={14} color={colors.palette.blue67} />
-              </TouchableOpacity>
-            )}
-          </TouchableOpacity>
-        )
-      })}
-    </View>
-  )
-}

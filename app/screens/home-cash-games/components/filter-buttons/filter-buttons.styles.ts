@@ -1,15 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  ContentContainer: {
-    backgroundColor: colors.palette.transparent,
+
+  Container: {
+    marginBottom: 10,
+    paddingBottom: 10,
+    zIndex: 1,
+    flexDirection: 'row',
     paddingLeft: 16,
     paddingTop: 16,
-    width: '100%',
-  } as ViewStyle,
-
-  ScrollViewContainer: {
-    flexDirection: 'row',
+    backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
   FilterPanelContentContainer: {
@@ -88,9 +88,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 7,
   } as ViewStyle,
 
-  Container: {
-    marginBottom: 10,
-    paddingBottom: 10,
-    zIndex: 1,
-  } as ViewStyle,
 })

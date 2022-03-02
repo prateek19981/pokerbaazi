@@ -1,8 +1,7 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, FlatList, RefreshControl, ScrollView, Text, TouchableOpacity, View } from 'react-native'
-import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
+import { Alert, FlatList, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { config } from '@config'
 
 import {
   GenericErrorLottie,
@@ -15,26 +14,21 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
-  CustomImage, HeaderAddCashButton,
+  CustomImage,
+  CustomTouchableOpacity,
+  HeaderSchoolLearningButton,
 } from '@components'
-import {
-  DATE_FORMAT,
-  images,
-  transformDateTime,
-  deeplinkNavigate,
-  randomNumberGenerator,
-  trackEventCleverTap,
-} from '@utils'
+import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { colors } from '@theme'
 import { useStores } from '@models'
-
-import { styles } from './poker-school-home.styles'
 import { translate } from '@translate'
 
 import ReminderAlreadySet from './assets/reminder-already-set.svg'
 import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
-import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
+
+import { styles } from './poker-school-home.styles'
 
 export interface SchoolHomeProps {}
 
@@ -62,8 +56,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenCoursesHeader,
     homeScreenFreeLessonsHeader,
     homeScreenQuizzesHeader,
-    homeScreenBannersHeader,
-    homeScreenFeedsHeader
+    // homeScreenBannersHeader,
+    // homeScreenFeedsHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage } = store.AuthStore
@@ -71,34 +65,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
-    if (store.isAppMinimized) {
-      (async () => {
-        await store.PokerSchoolStore.postUserSchoolBulkProgress()
-        await store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
-      })()
-    }
-  }, [store.isAppMinimized])
-
-  useFocusEffect(
-    React.useCallback(() => {
-      const onBackPress = () => {
-        store.PokerSchoolStore.postUserSchoolBulkProgress()
-        store.PokerSchoolStore.postUserLastSeenCoursesVideoBulkData()
-        BackHandler.exitApp()
-        return true
-      }
-
-      BackHandler.addEventListener('hardwareBackPress', onBackPress)
-
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-    }, [])
-  )
-
-  useEffect(() => {
     (async () => {
       setIsLoading(true)
       await store.PokerSchoolStore.fetchUserProgress()
+      await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
       await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
       setIsLoading(false)
     })()
@@ -109,13 +79,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
-      store.CashierStore.getCashierData('balance-home', false, false)
     }
   }, [isFocused])
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.fetchUserProgress()
     await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
     setRefreshing(false)
   }
@@ -133,6 +101,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
   }
+
+  useEffect(() => {
+    if (isFocused) {
+      store.PokerSchoolStore.Badge.fetchHeaderBadge('badgeStatus')
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
+  }, [])
 
   const navigateTo = (data) => {
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
@@ -198,13 +176,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         <ScrollView
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          persistentScrollbar={true}
-          focusable={true}
           style={styles.ScrollView}
         >
           {
-            homeScreenCourses.map((course) => {
-              return <PokerSchoolHomeCourseCard title={course.name}
+            homeScreenCourses.map((course) =>
+              <PokerSchoolHomeCourseCard title={course.name}
                   thumbnailSource={course.thumbnail}
                   videoCount={course.videoCount}
                   quizCount={course.quizCount}
@@ -212,7 +188,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                   onPress={() => onPressHomeCourse(course)}
                   key={course.courseId}
                 />
-            })
+            )
           }
         </ScrollView>
       </>
@@ -339,11 +315,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           {
             tinyCarouselData.map((item, index) => {
               return (
-                <TouchableOpacity
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  onPress={() => { trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore.userNickname,
-                    store.AuthStore.userId,)
-                  navigateTo(item) }}
+                <CustomTouchableOpacity
+                  onPress={() => {
+                    trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore)
+                    navigateTo(item)
+                  }}
                   style={styles.TinyCarouselItem}
                   key={index}
                 >
@@ -355,7 +331,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                     />
                   </View>
                   <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )
             })
           }
@@ -364,15 +340,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [])
 
-  const getRightComponent = () => (
-    <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton
-        showBalance={true}
-        addChipsButtonStyle={styles.HeaderAddCashButton}
-        amountTextStyle={styles.AmountText}
-      />
-    </View>
-  )
+  const getRightComponent = () => { return <HeaderSchoolLearningButton/> }
 
   return (
     <View style={styles.Container}>
@@ -382,6 +350,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
         centerContainerStyle={styles.HeaderCenterContainer}
+        rightComponent={getRightComponent()}
       />
       {
         isLoading
@@ -416,10 +385,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               <Text style={styles.TitleText}>{getReminderPopUpText(modalStatus).header}</Text>
               <Text style={styles.InfoText}>{getReminderPopUpText(modalStatus).message}</Text>
               <View style={styles.ButtonWrapper}>
-                <TouchableOpacity onPress={() => setModalStatus(null)}
-                  style={[styles.ButtonContainer, styles.ButtonsBetweenMargin]}>
+                <CustomTouchableOpacity onPress={() => setModalStatus(null)}
+                  style={styles.ButtonContainer}>
                   <Text style={styles.ButtonText}>{translate(`pokerSchoolStatic.okay`)}</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </View>
           </View>

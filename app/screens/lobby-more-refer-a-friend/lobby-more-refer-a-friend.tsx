@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ScreenHeader } from '@components'
-import { trackEventCleverTap } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -26,11 +26,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const navigation = useNavigation()
 
   useEffect(() => {
-    trackEventCleverTap(
-      translate('trackingEventNames.rafScreenOpen'),
-      store.AuthStore.userNickname,
-      store.AuthStore.userNickname,
-    )
+    trackEventCleverTap(TRACK_EVENTS.RAF_SCREEN_OPEN, store.AuthStore)
   }, [])
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {

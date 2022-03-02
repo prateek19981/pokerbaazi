@@ -1,16 +1,16 @@
 import React, { useEffect, useImperativeHandle, useRef } from 'react'
-import { Easing, Text, TouchableOpacity, View } from 'react-native'
+import { Easing, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { AudioPlayer, images, SoundType } from '@utils'
-import { config } from '@config'
 
 import { CircularProgress } from '../animated-circular-progress'
 import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { styles } from './audio-player-component.style'
+import { makeStyles } from './audio-player-component.style'
 
 interface MusicPlaceholderProps {
   playerType?: 'mini' | 'large' | 'hidden'
@@ -28,10 +28,12 @@ let currentAudio = null
 export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
 
   const { playerType = 'mini', audio, isMainPlayer = false, onPress } = props
 
-  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime } = store.AudioPlayerStore
+  const { title, shouldPlayAudio, isPlaying, stop, totalDuration, currentTime, playOnLaunch } = store.AudioPlayerStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const isHidden = playerType === 'hidden'
@@ -126,7 +128,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   }, [stop])
 
   useEffect(() => {
-    if (isMainPlayer) {
+    if (isMainPlayer && playOnLaunch) {
       store.AudioPlayerStore.setPlaying(true)
     }
 
@@ -147,11 +149,7 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
   } else if (isMiniPlayer) {
     return (
       <View style={styles.ContainerMini}>
-        <TouchableOpacity
-          activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-          onPress={togglePlayingStatus}
-          style={styles.CircularWrapper}
-        >
+        <CustomTouchableOpacity onPress={togglePlayingStatus} style={styles.CircularWrapper}>
           <View style={styles.MusicControlButton}>
             <CustomImage
               source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
@@ -170,10 +168,10 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
             tintColor={colors.palette.orange}
             backgroundColor={colors.palette.whiteO1}
           />
-        </TouchableOpacity>
-        <TouchableOpacity hitSlop={styles.HitSlopText} activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onPress}>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity hitSlop={styles.HitSlopText} onPress={onPress}>
           <Text style={styles.TitleTextMini}>{title}</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
     )
   } else {
@@ -187,12 +185,12 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
               </View>
               <Text style={styles.TitleTextLarge}>{title}</Text>
             </View>
-            <TouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
+            <CustomTouchableOpacity hitSlop={styles.HitSlop} onPress={togglePlayingStatus}>
               <CustomImage
                 source={images[isPlaying ? 'image_pause_icon' : 'image_play_icon']}
                 style={styles.MusicBiggerControlIcon}
               />
-            </TouchableOpacity>
+            </CustomTouchableOpacity>
           </View>
         </View>
       </View>

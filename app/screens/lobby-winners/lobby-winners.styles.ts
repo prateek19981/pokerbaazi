@@ -9,7 +9,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    borderBottomWidth: 1,
   } as ViewStyle,
 
   FF: {
@@ -45,7 +44,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 6,
     backgroundColor: colors.cardViewBackgroundColor,
     shadowColor: colors.shadowColor,
-    paddingTop: 4
+    paddingTop: 4,
+    borderColor: isDark ? colors.palette.grey1D : colors.palette.transparent,
+    borderWidth: isDark ? 1 : 0,
   } as ViewStyle,
 
   TourneyAmount: {
@@ -108,7 +109,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.grey68,
+    color: isDark ? colors.palette.white : colors.palette.grey68,
   } as TextStyle,
 
   Avatar: {

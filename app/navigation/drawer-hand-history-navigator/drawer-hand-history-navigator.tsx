@@ -2,12 +2,12 @@ import * as React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 
 import { CashGameHandHistory } from '../../screens/drawer-hand-history/components/cash-game/cash-game'
 import { TournamentHandHistory } from '../../screens/drawer-hand-history/components/tournaments/tournaments'
 
-import { styles } from './drawer-hand-history-navigator.syles'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -19,20 +19,12 @@ const tabs: any[] = [
 export interface DrawerHandHistoryTopNavigatorProps {}
 
 export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHistoryTopNavigatorProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
 
   return (
     <Tab.Navigator
-      screenOptions={{
-        lazy: true,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarActiveTintColor: colors.palette.blue04,
-        tabBarInactiveTintColor: colors.palette.grey9E,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressColor: colors.palette.transparent,
-        tabBarBounces: true,
-        tabBarScrollEnabled: true,
-        tabBarItemStyle: styles.TabBarContentContainerStyle
-      }}
+      screenOptions={topTabBarScreenOptions}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

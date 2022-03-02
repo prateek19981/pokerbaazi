@@ -1,10 +1,9 @@
 import React from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
-import { config } from '@config'
 
 import Alert from '../../assets/alert.svg'
 import FiftyIcon from '../../assets/50PercentSticker.svg'
@@ -94,12 +93,11 @@ export const TournamentFeeWaiverCard: React.FunctionComponent<TournamentFeeWaive
                 : null
             }
           </View>
-          <TouchableOpacity
-            activeOpacity={config.BUTTON_ACTIVE_OPACITY}
+          <CustomTouchableOpacity
             onPress={() => navigation.navigate('HomeTourney')}
             style={styles.TournamentViewAllContainer}>
             <Text style={styles.TournamentViewAllText}>View All</Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         </View>
         {
           !tournamentBenefitsEligibility

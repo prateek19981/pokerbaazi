@@ -1,9 +1,10 @@
-import React, { FunctionComponent as Component } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { FunctionComponent } from 'react'
+import { Text, View } from 'react-native'
 import { styles } from './prize-list.styles'
 import { GameTablePrizeListProps } from './prize-list.props'
 import { convertNumberToCommasKLC, FlatList } from '@utils'
 import { translate } from '@translate'
+import { CustomTouchableOpacity } from '@components'
 
 const ITEM_HEIGHT = 40
 
@@ -32,7 +33,7 @@ const EmptyList = () => {
   )
 }
 
-export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
+export const PrizeList: FunctionComponent<GameTablePrizeListProps> = (props) => {
   const { prizeList, winnerList } = props
 
   const isWinnerList = !!winnerList && !!winnerList.length
@@ -41,7 +42,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
   const renderItems = ({ item }) => {
     const { position, money, percents, isTicket } = getItemData(item, isWinnerList)
     return (
-      <TouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
         <Text style={styles.TableDetails}>{position}</Text>
         <Text style={styles.TableDetails}>
           {isTicket ? (
@@ -50,7 +51,7 @@ export const PrizeList: Component<GameTablePrizeListProps> = (props) => {
             `${convertNumberToCommasKLC(+money, true, false, true)} ${percents || ''}`
           )}
         </Text>
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }
 

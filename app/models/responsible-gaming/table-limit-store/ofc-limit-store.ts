@@ -40,7 +40,7 @@ export const OFCLimitModel = types
     },
 
     getFilteredOptionsList: (isKYCApproved: boolean) => {
-      const defaultIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption.value)
+      const defaultIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption?.value) || self.ofcLimitOptionList.length
       return self.ofcLimitOptionList.filter(({ label, value }, index) => {
         return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
       })

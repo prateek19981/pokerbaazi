@@ -1,11 +1,11 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 const TAB_WIDTH = 80
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
   } as ViewStyle,
 

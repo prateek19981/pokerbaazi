@@ -173,10 +173,16 @@ export const normalizeText = (number, factor = 0.25) => moderateScale(number, fa
  */
 export const getQueryString = params => {
   let queryString = ''
-  params.forEach(input => {
-    const { key = '', value = '' } = input
-    queryString += key + '=' + value + '&'
-  })
+  if (Array.isArray(params)) {
+    params?.forEach(input => {
+      const { key = '', value = '' } = input
+      queryString += key + '=' + value + '&'
+    })
+  } else {
+    Object.keys(params).forEach((key) => {
+      queryString += key + '=' + params[key] + '&'
+    })
+  }
   return queryString.slice(0, -1)
 }
 

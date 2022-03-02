@@ -9,21 +9,24 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { withEnvironment } from '../../models/extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { getQueryString } from '@utils'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
 export const UserModel = types
-  .model('UserDetailsStore', {})
+  .model('UserDetailsStore', {
+    showHowToUnlockFtd: true
+  })
   .extend(withEnvironment)
   .extend(withRootStore)
-  .volatile(() => userInitialData)
+  .volatile(() => ({ ...userInitialData }))
   .actions(self => ({
     /**
      *
      * Updates the model based on the data received in account-api-invokes response
      */
     updateUserDetail: (data) => {
-      const { personalInformation, addressProof, panCard, account, supportedDocuments } = data
+      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus } = data
 
       if (personalInformation) {
         self.personalInformation = personalInformation
@@ -39,6 +42,15 @@ export const UserModel = types
       }
       if (supportedDocuments) {
         self.supportedDocuments = supportedDocuments
+      }
+      if (dailyLbWinnings) {
+        self.dailyLbWinnings = dailyLbWinnings
+      }
+      if (lifetimeLbWinnings) {
+        self.lifetimeLbWinnings = lifetimeLbWinnings
+      }
+      if (ftdBonus) {
+        self.ftdBonus = ftdBonus
       }
     },
 
@@ -123,11 +135,18 @@ export const UserModel = types
     resetData: () => {
       self.isLoadingProfileDetails = true
     },
+
+    clearUserData: () => {
+      Object.keys(userInitialData).forEach(key => {
+        self[key] = userInitialData[key]
+      })
+      self.showHowToUnlockFtd = true
+    }
   }))
   .actions(self => ({
-    getCashierRelatedData: flow(function* (screenId: string, infoPrams: string[] = ['personal_info']) {
+    getCashierRelatedData: flow(function* () {
       try {
-        const result = yield Api.getCashierData(infoPrams)
+        const result = yield Api.getCashierData(['personal_info'])
         const { personalInformation, password, kyc } = result?.msg || {}
         const { activeMethod = '', kycRemainingStep = 4 } = kyc
         if (personalInformation) {
@@ -248,12 +267,12 @@ export const UserModel = types
           error: 'accountApi.updateEmailSuccess',
         })
       } catch (error) {
-        if ([422006, 422124, 422123].includes(error.code)) {
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
           callback && callback()
         }
-        if (error.code !== 422006) {
+        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
           self.rootStore.showApiError({
             error,
             defaultError: 'emailVerificationFailed',
@@ -317,7 +336,7 @@ export const UserModel = types
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
           status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.emailUpdated',
+          error: 'accountApi.enterOtpToVerify',
         })
         return true
       } catch (error) {
@@ -461,6 +480,9 @@ export const UserModel = types
         { key: 'mobile', value: mobile }
       ])
     },
+    hideHowToUnlockFtdBonus: () => {
+      self.showHowToUnlockFtd = false
+    }
   }))
 
 export type UserStoreType = typeof UserModel.Type;

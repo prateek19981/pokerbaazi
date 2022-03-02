@@ -1,9 +1,9 @@
 import React, { useCallback, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { FlatList, Keyboard, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 
-import { LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC } from '@utils'
+import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { Juspay } from '@services'
@@ -20,7 +20,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const juspay = Juspay.getInstance()
 
   const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption } = rootStore.PaymentStore
+  const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedNetBankingOption, appliedDepositCode } = rootStore.PaymentStore
   const { netBankingStore } = paymentMethods
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
@@ -28,6 +28,11 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+      clicked_item_text: 'Add Cash',
+      selected_amount: amount,
+      deposit_code: appliedDepositCode
+    })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
       await cb(clientAuthToken, orderId)
@@ -38,6 +43,14 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
     updateSelectedPaymentMethod('netbanking')
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+      {
+        clicked_item_text: bank.label,
+        selected_amount: amount,
+        payment_method: 'netbanking',
+        deposit_code: appliedDepositCode || ""
+      }
+    )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       return await juspay.netBanking(orderId, clientAuthToken, bank.value)
@@ -47,7 +60,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const renderItem = useCallback(({ item }) => {
     const { label, transactionSuccessRate } = item
     return (
-      <TouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
+      <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
           <Text>{label}</Text>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
@@ -58,7 +71,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
             <Text numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</Text>
           </View>
         )}
-      </TouchableOpacity>
+      </CustomTouchableOpacity>
     )
   }, [])
 
@@ -84,9 +97,9 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       </View>
       <View style={styles.SearchBoxContainer}>
         <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} onChangeText={onChangeText} />
-        <TouchableOpacity onPress={netBankingStore.clearBankSearch}>
+        <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </View>
       <FlatList
         data={netBankingStore.searchedBankList()}

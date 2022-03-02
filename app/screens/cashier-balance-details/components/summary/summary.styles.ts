@@ -1,12 +1,18 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
+  CardViewContainer: {
     marginTop: 8,
     marginHorizontal: 15,
     paddingHorizontal: 18,
-    paddingTop: 15
+    paddingTop: 15,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   FieldRow: {
@@ -20,7 +26,7 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.cardViewPrimaryLabelColor
   } as TextStyle,
 
   DescriptionText: {
@@ -34,6 +40,6 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.medium,
-    color: colors.palette.black153
+    color: colors.cardViewPrimaryLabelColor
   } as TextStyle
 })

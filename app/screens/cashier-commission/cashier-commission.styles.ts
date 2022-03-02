@@ -1,9 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flex: 1
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Loader: {
@@ -40,13 +41,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CommissionBalanceLabel: {
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
     fontSize: 16,
   } as TextStyle,
 
   CommissionBalanceText: {
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
     fontSize: 18,
   } as TextStyle,
@@ -62,13 +63,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CommissionInput: {
-    color: colors.palette.blue67,
+    // color: colors.palette.blue67,
     fontFamily: fonts.regular,
     fontSize: 22,
     paddingBottom: 10
   } as TextStyle,
 
-  CommsionInputPlaceholder: {
+  CommissionInputPlaceholder: {
     fontSize: 22,
     fontFamily: fonts.regular,
     position: 'absolute',
@@ -83,7 +84,7 @@ export const styles = StyleSheet.create({
 
   RupeePrefixStaticText: {
     lineHeight: 30,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 22,
     paddingBottom: 10
   } as TextStyle,
@@ -107,7 +108,7 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.green22,
+    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
     marginRight: 10,
   } as ViewStyle,
 
@@ -151,7 +152,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   KycStatusLabel: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 17,
@@ -196,7 +197,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TdsPolicyText: {
-    color: colors.palette.greyFC,
+    color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
@@ -250,12 +251,12 @@ export const styles = StyleSheet.create({
   WithdrawLimitHeadingText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.black54,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black54,
   },
   WithdrawLimitText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black54,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black54,
   },
   SupportMailText: {
     color: colors.palette.blue67,

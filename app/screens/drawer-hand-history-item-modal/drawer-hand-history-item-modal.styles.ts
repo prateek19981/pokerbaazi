@@ -1,14 +1,14 @@
-import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80
 const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1
   } as ViewStyle,
 
@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   ItemContainer: {
     paddingTop: 14,
     paddingHorizontal: 15,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyEDE
   } as ViewStyle,
@@ -69,13 +69,13 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ItemRightText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 4
   } as TextStyle,
 
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
     lineHeight: 23,
-    color: colors.palette.black933,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardInfoDescText: {
