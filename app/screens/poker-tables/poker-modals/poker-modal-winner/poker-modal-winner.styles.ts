@@ -289,9 +289,8 @@ export const styles = StyleSheet.create({
 
   RefundAmountContainer: {
     flexDirection: 'row',
-    alignItems: 'baseline',
+    alignItems: 'center',
     justifyContent: 'center'
-
   } as ViewStyle,
 
   RefundIcon: {

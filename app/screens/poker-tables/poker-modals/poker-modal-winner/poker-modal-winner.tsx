@@ -69,7 +69,7 @@ export const PokerModalWinner = memo(
           ticketTimeTextRef.current.setNativeProps({ text: '' })
 
           refundAmountTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.prize || 0, false, true)}` })
-          ticketRefundTitleRef.current.setNativeProps({ text: translate('pokerTable.refundTitle').replace('__TOURNAMENT_NAME__', data.ticketTournamentName) })
+          ticketRefundTitleRef.current.setNativeProps({ text: translate('pokerTable.refundTitle').replace('__TOURNAMENT_NAME__', data.ticketTournamentName || 'Tournament') })
           refundDetailsContainerRef.current.setNativeProps({ display: 'flex' })
 
           shareButtonRef.current.setNativeProps({ display: 'none' })
