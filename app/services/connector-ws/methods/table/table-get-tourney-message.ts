@@ -44,7 +44,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       isChildTournament: source.prizeCoinTypeId === 8,
       isSattyTicketRefund: this.parseBool(source.isSattyTicketRefund)
     }
-    if (winnerDetails.isChildTournament) {
+    if (winnerDetails.isChildTournament || winnerDetails.isSattyTicketRefund) {
       winnerDetails.ticketTournamentName = source.tournamentName
       winnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
     }

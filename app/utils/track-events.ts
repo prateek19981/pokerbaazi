@@ -113,6 +113,7 @@ export const TRACK_EVENTS = {
   PAYMENT_MODE_SELECTED: 'payment_mode_selected',
   PROCEED_TO_PAYMENT_CLICK: 'proceed_to_payment_click',
   ADD_CASH_REQUESTED: 'add_cash_requested',
+  ADD_CASH_SUCCESSFUL: 'add_cash_successful',
   WITHDRAW_AMOUNT_ENTERED: 'withdraw_amount_entered',
   WITHDRAW_POPUP_CONTINUE: 'withdraw_popup_continue',
   WITHDRAW_POPUP_CANCEL: 'withdraw_popup_cancel',
