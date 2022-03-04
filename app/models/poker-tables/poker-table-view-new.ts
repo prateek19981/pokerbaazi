@@ -155,8 +155,13 @@ const pokerTableModelHooks = (self) => ({
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
-      if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress] && !self.rootStore.isAppMinimized) {
-        self.connect()
+      if (!self.rootStore.isAppMinimized) {
+        if (self.serverAddress && self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
+          // Wait for the zoom lobby to get connected if it is not connected
+          self.connect()
+        } else {
+          self.connect()
+        }
       }
     }
   },
