@@ -1,14 +1,23 @@
 [
   {
-    "time": "2022-03-03T02:27:17.174Z",
-    "version": "2.1.119+staging-prod.soft",
+    "time": "2022-03-03T08:50:03.993Z",
+    "version": "2.1.122+release.soft.force",
+    "changes": [
+      "Meet Romit Advani🏅, gold winner in the NPS 2021 Double Jump in our splash this week!",
+      "One step to the ladder🤩: Watch out for the new all new leaderboard card on the lobby",
+      "New emoji alert: Say no to gadhe vaali harkatein🤥 and use the donkey🐐 emoji!"
+    ]
+  },
+  {
+    "time": "2022-03-03T04:16:23.064Z",
+    "version": "2.1.121+staging-prod.soft",
     "changes": [
       "Bug fixes & improvements"
     ]
   },
   {
-    "time": "2022-03-03T01:42:30.915Z",
-    "version": "2.1.118+staging-test.soft",
+    "time": "2022-03-03T03:24:08.805Z",
+    "version": "2.1.120+staging-test.soft",
     "changes": [
       "Bug fixes & improvements"
     ]
@@ -24,41 +33,6 @@
       "The new NPS anthem song is here! 🎶",
       "",
       "Navigation on the game table is now smoother"
-    ]
-  },
-  {
-    "time": "2022-02-25T02:14:15.961Z",
-    "version": "2.1.116+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-24T12:26:08.548Z",
-    "version": "2.1.115+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvement"
-    ]
-  },
-  {
-    "time": "2022-02-24T09:46:33.818Z",
-    "version": "2.1.114+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-24T05:51:52.466Z",
-    "version": "2.1.113+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-02-23T15:00:05.112Z",
-    "version": "2.1.112+staging-test.soft.force",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
