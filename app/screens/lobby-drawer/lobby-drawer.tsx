@@ -229,7 +229,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
         </View>}
         <View style={styles.AppVersionContainer}>
-          <Text style={styles.AppVersionText}>Zoom Version: {'UAT29' || getDisplayVersion()}</Text>
+          <Text style={styles.AppVersionText}>Zoom Version: {'UAT29.1' || getDisplayVersion()}</Text>
           {Device.isIOS &&
             <View style={styles.AppVersionLogoContainer}>
               <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />

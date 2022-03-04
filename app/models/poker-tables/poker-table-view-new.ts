@@ -360,7 +360,9 @@ const pokerTableModelHooks = (self) => ({
   initialize: flow(function* () {
     if (!self.connector.isLoginInProgress) {
       // Checking table availability after reconnection
+      Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
+        Logger.addLog(`Current table - ${self.roomId} included - ${self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)}`)
         if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)

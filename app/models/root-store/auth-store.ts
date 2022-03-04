@@ -45,6 +45,7 @@ import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
 import { errCodes } from '../../services/firebase-oauth'
+import { Logger } from '../../services/logger'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -316,6 +317,7 @@ const authSessionActions = (self) => ({
                   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
                   const sfsLoginData = yield sfsLoginPromise
                   if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                    Logger.addLog(`SmartFox login Data - ${JSON.stringify(sfsLoginData)}`)
                     sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
                       const zoomLobbyConnector = self.env.getSfsConnector(address)
                       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)

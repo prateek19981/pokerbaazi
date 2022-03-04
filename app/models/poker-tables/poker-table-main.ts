@@ -238,6 +238,7 @@ const pokerTableMainActions = (self) => ({
         self.removeTable(table)
       }
     })
+    self.rootStore.sfsConnector && self.rootStore.sfsConnector.setReconnectedAfterJoiningTable(false)
   },
 
   exitAllTables: flow(function*(quitTable = false) {
