@@ -93,7 +93,7 @@ const pokerTableModelHooks = (self) => ({
       self.connector.removeListener('room_joined', self.roomJoinListener)
       self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
       self.room.removeListener('auto_quit_table', self.quitTableListener)
-      self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+      self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
       self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
       self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
         'login_success',
@@ -110,7 +110,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
     self.connector.on('zoom-lobby-restored', self.zoomLobbyRestored)
-    self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+    self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
     self.connector.on('login_success', self.loginSuccessListener)
@@ -121,6 +121,12 @@ const pokerTableModelHooks = (self) => ({
 
   zoomLobbyConnectedListener: () => {
     if (isAlive(self)) {
+      // In case of session expiration adding main lobby listener again
+      if (self.rootStore.sfsLobbyConnector &&
+        !self.rootStore.sfsLobbyConnector.listeners('disconnected').includes(self.lobbyDisconnectedListener)) {
+        self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+      }
       // Reconnecting table once zoom lobby is connected
       !self.connector.sfs.isConnected && self.connect()
     }
@@ -128,7 +134,7 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyDisconnectedListener: () => {
     if (isAlive(self)) {
-      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+      self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
     }
   },
 
@@ -266,10 +272,10 @@ const pokerTableModelHooks = (self) => ({
           self.autoExitTable()
           self.room.setUserList([])
         }
-        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
+        self.rootStore.sfsLobbyConnector?.setReconnectedAfterJoiningTable(false)
         // self.room.setUserList([])
         self.room.setPlayersChanged(false)
-        if(self.rootStore.PokerTables.openTables.length === 0){
+        if (self.rootStore.PokerTables.openTables.length === 0) {
           self.rootStore.PokerTables.setJoinSimilarInProgress(false)
         }
       }
@@ -352,7 +358,7 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     if (!self.connector.isLoginInProgress) {
-      // Checking if table availability after reconnection
+      // Checking table availability after reconnection
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
         if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {

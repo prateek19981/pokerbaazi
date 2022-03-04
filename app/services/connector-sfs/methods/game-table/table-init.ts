@@ -168,10 +168,19 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
     }
     userList.forEach((user) => {
-      const state =
+      let state =
         flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
           ? 'none'
           : user.caption.toLowerCase()
+      if (params.gameInitResponseData && flopState === 'preFlop') {
+        if (user.seatId - 1 === params.gameInitResponseData.smallBlindSeatId - 1) {
+          state = 'sb'
+        }
+
+        if (user.seatId - 1 === params.gameInitResponseData.bigBlindSeatId - 1) {
+          state = 'bb'
+        }
+      }
       let cards = []
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
