@@ -6,6 +6,7 @@ import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
 import unset from 'lodash/unset'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { Logger } from '../../services/logger'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -86,7 +87,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function* () {
     try {
-      console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
+      Logger.addLog(`${Date.now()} PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       self.connector.removeListener('connected', self.connectedListener)
       self.connector.removeListener('disconnected', self.disconnectedListener)
       self.connector.removeListener('login_success', self.loginSuccessListener)

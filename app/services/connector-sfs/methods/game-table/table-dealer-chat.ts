@@ -1,5 +1,6 @@
 import { DEALER_CHAT } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processDealerChat(this:RoomHandler, response) {
   if (response.dealerMessage && response.dealerMessage.includes('New Hand')) {
@@ -9,7 +10,7 @@ function processDealerChat(this:RoomHandler, response) {
     this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
     console.log(`Start Game`)
-    console.log(this.userList)
+    Logger.addLog(`${JSON.stringify(this.userList)}`)
 
     const result = { seats: [], timestamp: 0, userSeatId: null, currentUserData: null, previousUserSeatId: null }
     result.seats = this.userList

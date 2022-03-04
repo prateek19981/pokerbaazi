@@ -3,6 +3,7 @@ import { Sentry } from '../../../sentry'
 import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
+import { Logger } from '../../../logger'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -162,8 +163,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
-    console.log(`GameInitResponse data`, params.gameInitResponseData)
-    console.log(`Init user list`, params.seatInfoRsponseData.seatResponseDataList)
+    Logger.addLog(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
+    Logger.addLog(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
     }
@@ -185,7 +186,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
-          console.log('Previous user seat id set')
+          Logger.addLog('Previous user seat id set')
           this.previousUserSeatId = user.seatId - 1
         }
       } else {
