@@ -170,12 +170,13 @@ PODS:
   - GTMSessionFetcher/Core (1.7.0)
   - hermes-engine (0.7.2)
   - hyper-sdk-react (2.0.19):
-    - HyperSDK (= 2.0.43)
+    - HyperSDK (= 2.1.0)
     - React
-  - HyperSDK (2.0.43):
-    - JuspaySafeBrowser (= 0.1.65)
-    - Salvator (= 1.0.0)
-  - JuspaySafeBrowser (0.1.65)
+  - HyperSDK (2.1.0):
+    - JuspaySafeBrowser (= 0.1.72)
+    - Salvator (= 1.0.1)
+    - SimplFingerPrint (= 1.0.6)
+  - JuspaySafeBrowser (0.1.72)
   - JWT (3.0.0-beta.14):
     - Base64 (~> 1.1.2)
   - libevent (2.1.12)
@@ -588,7 +589,7 @@ PODS:
   - RNZipArchive/Core (6.0.3):
     - React-Core
     - SSZipArchive (= 2.2.3)
-  - Salvator (1.0.0)
+  - Salvator (1.0.1)
   - SDWebImage (5.12.3):
     - SDWebImage/Core (= 5.12.3)
   - SDWebImage/Core (5.12.3)
@@ -598,6 +599,7 @@ PODS:
   - Sentry (7.7.0):
     - Sentry/Core (= 7.7.0)
   - Sentry/Core (7.7.0)
+  - SimplFingerPrint (1.0.6)
   - SSZipArchive (2.2.3)
   - UMAppLoader (2.2.0)
   - UMCore (7.1.1)
@@ -738,6 +740,7 @@ SPEC REPOS:
     - SDWebImage
     - SDWebImageWebPCoder
     - Sentry
+    - SimplFingerPrint
     - SSZipArchive
 
 EXTERNAL SOURCES:
@@ -953,9 +956,9 @@ SPEC CHECKSUMS:
   GoogleUtilities: e0913149f6b0625b553d70dae12b49fc62914fd1
   GTMSessionFetcher: 43748f93435c2aa068b1cbe39655aaf600652e91
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
-  hyper-sdk-react: 1b034dcc8152cdf623230fdcb8fb28ea29d7c6e6
-  HyperSDK: fa9dfc70b3c139d9e92ec948d82e43b771ae739b
-  JuspaySafeBrowser: b23aa291e2dfa9bbe3c48b2a2cad13d47450171d
+  hyper-sdk-react: c38d969706f86e767d81ee5195618cb9bb6d33d8
+  HyperSDK: 7ef111bab04ff1bd284c79aac56101ef2cb74e56
+  JuspaySafeBrowser: 6fd559999983c05f4b99c10e391a251a2091dda6
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913
   libwebp: 98a37e597e40bfdb4c911fc98f2c53d0b12d05fc
@@ -1029,10 +1032,11 @@ SPEC CHECKSUMS:
   RNSVG: ce9d996113475209013317e48b05c21ee988d42e
   RNVectorIcons: bc69e6a278b14842063605de32bec61f0b251a59
   RNZipArchive: 924d63f15f2838837f8379ee6e9955d8ff4736c4
-  Salvator: 42c39d86aaf94918672b9ae968433d1c0e0d161d
+  Salvator: e388abcd1c8a526aff3e952ed94219bb4e12c85f
   SDWebImage: 53179a2dba77246efa8a9b85f5c5b21f8f43e38f
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: e58e062056a061ae1145e22ad3dff6e506bff177
+  SimplFingerPrint: 0ccbfb8dfa4f931863c6c8bf31f74d1aad4ad2ab
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 21af63390e55c82e037fb9752d93114a80ecf16e
   UMCore: 2f671796d7439604a1cf8ac7bbe5809cd5c50437

@@ -3,7 +3,7 @@
   "name": "new-poker-base",
   "version": "2.1.122+release.soft.force",
   "main": "node_modules/expo/AppEntry.js",
-  "hyperSdkIOSVersion": "2.0.43",
+  "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
     "start": "npx react-native start --reset-cache",
     "android": "./bin/run.sh android",
