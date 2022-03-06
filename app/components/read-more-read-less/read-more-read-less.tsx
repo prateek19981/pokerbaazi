@@ -9,7 +9,7 @@ export interface ReadMoreReadLessProps {
   numberOfLines: number
 }
 
-export const ReadMoreReadLess: FunctionComponent<ReadMoreReadLessProps> = (props) => {
+export const MoreLess: FunctionComponent<ReadMoreReadLessProps> = (props) => {
 
   const {
     text,
@@ -44,7 +44,7 @@ export const ReadMoreReadLess: FunctionComponent<ReadMoreReadLessProps> = (props
     <>
       <Text onTextLayout={onTextLayout}
         numberOfLines={numLines}
-        style={[styles.DescriptionText, { opacity: isTextLoading ? 0 : 1, height: isTextLoading ? 0 : null }]}
+        style={[styles.DescriptionText, { opacity: isTextLoading ? 0 : 1, maxHeight: isTextLoading ? 0 : null }]}
         ellipsizeMode='tail'>
         {text}
       </Text>
@@ -56,3 +56,5 @@ export const ReadMoreReadLess: FunctionComponent<ReadMoreReadLessProps> = (props
     </>
   )
 }
+
+export const ReadMoreReadLess = React.memo(MoreLess)
