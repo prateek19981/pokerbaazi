@@ -1,4 +1,4 @@
-import { ImageSourcePropType, ViewStyle } from 'react-native'
+import { ViewStyle } from 'react-native'
 
 export interface RangeSliderProps {
   /**
@@ -104,17 +104,17 @@ export interface RangeSliderProps {
   /**
    * Slider handle image source.
    */
-  handleImage?: ImageSourcePropType,
+  handleImage?: CustomImageSourceType,
 
   /**
    * Slider handle image source for minimum range.
    */
-  handleImageRangeMin?: ImageSourcePropType,
+  handleImageRangeMin?: CustomImageSourceType,
 
   /**
    * Slider handle image source for maximum range.
    */
-  handleImageRangeMax?: ImageSourcePropType,
+  handleImageRangeMax?: CustomImageSourceType,
 
   /**
    * Precise calculations.
