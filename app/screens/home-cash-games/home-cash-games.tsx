@@ -62,7 +62,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     cashGameList,
     zoomGameList,
     fetchZoomList,
-    setBuyInModal,
     leaveZoomLobby,
     joinZoomGameRequest,
     zoomTableData,
@@ -101,11 +100,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
       setZoomTableData({})
-      setOpeningTable(false)
     }
-  }, [zoomTableData])
+
+  }, [zoomTableData, zoomGameItem])
 
   useEffect(() => {
     if (Object.keys(openSelectedTable).length) {

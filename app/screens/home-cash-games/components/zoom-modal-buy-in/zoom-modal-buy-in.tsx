@@ -76,16 +76,6 @@ const ZoomModalBuyInComponent = memo(
       zoomLobbyAddress.current = value
     }).current
 
-    const resetBuyIn = useRef(() => {
-      handleBuyInData({
-        minBuyIn: 0,
-        maxBuyIn: 0,
-        sliderContent: '0',
-        reserveSeatActionMessage: '',
-        reserveTimer: 0,
-      })
-    }).current
-
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
       setSliderContent(maxBuyIn)
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
@@ -122,7 +112,7 @@ const ZoomModalBuyInComponent = memo(
       setBuyInInput(value)
     }
 
-    const validateBuyInAmount = () => {
+    const validateBuyInAmount = (changeSliderValue = true ) => {
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
         handleBuyInData({
           sliderContent: String(buyInData.minBuyIn),
@@ -134,7 +124,9 @@ const ZoomModalBuyInComponent = memo(
       }
 
       setBuyInInput(buyInData.sliderContent)
-      sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+      if(changeSliderValue){
+        sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+      }
     }
 
     const closeModal = useRef(() => {
@@ -156,7 +148,7 @@ const ZoomModalBuyInComponent = memo(
     }
 
     const onPressBuyIn = () => {
-      validateBuyInAmount()
+      validateBuyInAmount(false)
       if (onPress) {
         onPress(parseInt(buyInData.sliderContent))
       } else {
@@ -195,8 +187,7 @@ const ZoomModalBuyInComponent = memo(
       setErrorFalseRef,
       setErrorTrueRef,
       setZoomLobbyName,
-      setZoomLobbyAddress,
-      resetBuyIn,
+      setZoomLobbyAddress
     }))
 
     return (
@@ -356,13 +347,16 @@ export const ZoomModalBuyIn = observer(
       }))
     }, [])
 
-    const updateModalUI = useRef((data) => {
-      const { minBuyIn, maxBuyIn, balance = store.CashierStore.totalBalance } = data
-      const roundedMinBuyIn = Math.ceil(minBuyIn)
-      let roundedMaxBuyIn = Math.floor(maxBuyIn)
-
-      if (balance || balance === 0) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
+    const validateBuyInValues = ({ minBuyIn, maxBuyIn , balance }) =>{
+      if((!minBuyIn && minBuyIn !==0) || (!maxBuyIn && maxBuyIn !==0) || (!balance && balance !==0)){
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+        zoomGameBuyIn.current &&
+        zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
+      }
+      else{
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
       }
 
       if (balance < minBuyIn) {
@@ -375,6 +369,18 @@ export const ZoomModalBuyIn = observer(
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
       }
+    }
+
+    const updateModalUI = useRef((data) => {
+      const { minBuyIn, maxBuyIn, balance } = data
+      const roundedMinBuyIn = Math.ceil(minBuyIn)
+      let roundedMaxBuyIn = Math.floor(maxBuyIn)
+
+      if (balance || balance === 0) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
+      }
+
+      validateBuyInValues(data)
 
       if (balance < maxBuyIn && balance > minBuyIn) {
         roundedMaxBuyIn = Math.floor(balance)
@@ -440,7 +446,6 @@ export const ZoomModalBuyIn = observer(
       Keyboard.dismiss()
       zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
       handleModal && props.handleBuyInModal()
-      zoomGameBuyIn.current && zoomGameBuyIn.current.resetBuyIn()
     }
 
     useImperativeHandle(ref, () => ({ show, hide }))

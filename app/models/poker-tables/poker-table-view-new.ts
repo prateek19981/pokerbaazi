@@ -204,7 +204,7 @@ const pokerTableModelHooks = (self) => ({
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
       if (data.isSuccess) {
         if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-          const currentUserName = self.room.sfs.mySelf._name
+          const currentUserName = SfsConnector.username
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)
@@ -247,7 +247,7 @@ const pokerTableModelHooks = (self) => ({
           self.roomId = `Zoom-buy-in-${tableIndex}`
 
         } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
-          const currentUserName = self.room.sfs.mySelf._name
+          const currentUserName = SfsConnector.username
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)
@@ -261,7 +261,7 @@ const pokerTableModelHooks = (self) => ({
             timestamp: null,
           })
         } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
-          const currentUserName = self.room.sfs.mySelf._name
+          const currentUserName = SfsConnector.username
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)

@@ -59,6 +59,7 @@ export const PokerSetTables = observer(
         }
       } else if (event === 'zoom-go-to-table') {
         Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
+        store.HomeCashGamesGroupsStore.setZoomTableData(data)
         try {
           // const alreadyExistingTable = store.PokerTables.openTables.find((table) => table.roomId === data.tableName)
           // if (alreadyExistingTable) {
