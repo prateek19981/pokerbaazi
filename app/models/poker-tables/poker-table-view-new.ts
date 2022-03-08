@@ -213,7 +213,7 @@ const pokerTableModelHooks = (self) => ({
       try {
         if (data.isSuccess) {
           if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-            self.setInit(false)
+            self.room.setInit(false)
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
               seatIds: self.room.userList
