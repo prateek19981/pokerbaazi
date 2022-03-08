@@ -2,7 +2,6 @@ import React, { memo, useEffect, useRef, useState } from 'react'
 import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 import { get } from 'lodash'
 
 import {
@@ -14,7 +13,15 @@ import {
   SwipeModal,
 } from '@components'
 import { Icon, useTheme } from '@theme'
-import { DATE_FORMAT, Device, formatDate } from '@utils'
+import {
+  checkDateInBetween,
+  checkIsAfter,
+  DATE_FORMAT,
+  Device,
+  formatDate,
+  getDateInUTC,
+  subtractFromDate, TIME_HANDS,
+} from '@utils'
 import { useStores } from '@models'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
@@ -109,8 +116,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     const today = (gameType === 'tournament' && updatedLbDate)
       ? formatDate(updatedLbDate, DATE_FORMAT.YYYY_MM_DD)
       : formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
-    let date = moment(today).isAfter(endDate) ? endDate : today
-    const currentTime = moment().format('HH')
+    let date = checkIsAfter(today, endDate) ? endDate : today
+    const currentTime = formatDate(null, DATE_FORMAT.HH)
 
     // Sending group_id(handled in store) when tournament leaderboard has not started
     if (!isAfterStartTime && gameType === 'tournament') {
@@ -126,10 +133,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             if (item.startDate && item.endDate) {
               const startTime = item.startTime ?? '12:00:00'
               const endTime = item.endTime ?? '23:59:59'
-              const currentDate = moment(new Date()).utc(true)
-              const startDate = moment(new Date(`${item.startDate} ${startTime}`))
-              const endDate = moment(new Date(`${item.endDate} ${endTime}`))
-              if (currentDate.isBetween(startDate, endDate)) {
+              const currentDate =  getDateInUTC(new Date(), true)
+              const startDate = getDateInUTC(new Date(`${item.startDate} ${startTime}`))
+              const endDate = getDateInUTC(new Date(`${item.endDate} ${endTime}`))
+              if ( checkDateInBetween(startDate, endDate, currentDate) ) {
                 index = i
               }
             }
@@ -146,9 +153,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           } else if (+hour > +endHour && isLeaderboardActive) {
             // In case of midnight leaderboard with 10pm to 4am
             // sending date according to 10pm
-            date = moment()
-              .subtract(1, 'day')
-              .format('YYYY-MM-DD')
+            date = subtractFromDate( null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD )
           }
         })
         return { date, time }
@@ -166,7 +171,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
     ? leaderboardTypeDetails.leaderboards.map(item => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map(item => {
-      const label = `${moment(item.startTime, 'HH:mm:ss').format('h:mm A')} to ${moment(item.endTime, 'HH:mm:ss').format('h:mm A')}`
+      const label = `${formatDate(item.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(item.endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)}`
       return { value: item.startTime, label: label }
     })
 
@@ -326,23 +331,21 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       case 'custom':
         return (
           leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name ||
-          moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+          formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
         )
       case 'date_time':
-        startTime = moment(startTime, 'HH:mm:ss').format('hh:mm A')
-        endTime = moment(endTime, 'HH:mm:ss').format('hh:mm A')
-        return `${moment(lastFilter.date || new Date()).format(
-          'DD-MM-yyyy',
-        )} (${startTime} to ${endTime})`
+        startTime =  formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
+        endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
+        return `${formatDate(lastFilter.date || new Date() , DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
 
       case 'date':
-        return moment(lastFilter.date).format('DD-MM-yyyy')
+        return formatDate(lastFilter.date , DATE_FORMAT.DD_MM_yyyy_DASH)
     }
-    return moment(lastFilter.date).format('DD-MM-yyyy (hh:mm A to hh:mm A) ')
+    return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
   }
 
   const lastUpdate = () => {
-    return moment(updateDate).format('hh:mm A | DD-MM-YYYY')
+    return formatDate(updateDate, DATE_FORMAT.hh_mm_A_PIPE_DD_MM_YYYY_DASH)
   }
 
   const onPreviousPress = () => {

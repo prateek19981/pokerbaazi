@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
-import moment from 'moment'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 
 export const GamingHistoryModel = types
   .model('GamingHistory')
@@ -87,21 +87,21 @@ export const GamingHistoryModel = types
       const dateFormat = 'YYYY-MM-DD'
       switch (selectedFilter) {
         case 'Today': {
-          const todayDate = moment().format(dateFormat)
+          const todayDate = formatDate( null, dateFormat)
           return { fromDate: todayDate, toDate: todayDate }
         }
         case 'Yesterday': {
-          const yesterdayDate = moment().subtract(1, 'days').format(dateFormat)
+          const yesterdayDate = subtractFromDate(null, 1, TIME_HANDS.DAYS, dateFormat)
           return { fromDate: yesterdayDate, toDate: yesterdayDate }
         }
         case 'Last 7 Days': {
-          const fromDate = moment().subtract(7, 'days').format(dateFormat)
-          const toDate = moment().subtract(0, 'days').format(dateFormat)
+          const fromDate = subtractFromDate(null, 7, TIME_HANDS.DAYS, dateFormat)
+          const toDate = subtractFromDate(null, 0, TIME_HANDS.DAYS, dateFormat)
           return { fromDate, toDate }
         }
         case 'Last 30 Days': {
-          const fromDate = moment().subtract(30, 'days').format(dateFormat)
-          const toDate = moment().subtract(0, 'days').format(dateFormat)
+          const fromDate = subtractFromDate(null, 30, TIME_HANDS.DAYS, dateFormat)
+          const toDate = subtractFromDate(null, 0, TIME_HANDS.DAYS, dateFormat)
           return { fromDate, toDate }
         }
         default: return { fromDate: '', toDate: '' }

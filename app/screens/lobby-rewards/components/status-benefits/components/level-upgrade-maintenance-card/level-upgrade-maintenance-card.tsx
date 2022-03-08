@@ -2,7 +2,7 @@ import * as React from 'react'
 import { ImageBackground, Text, View } from 'react-native'
 
 import { CardView, ProgressBar } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate } from '@utils'
 import { colors, Icon } from '@theme'
 
 import { styles } from './level-upgrade-maintenance-card.styles'
@@ -10,7 +10,6 @@ import { styles } from './level-upgrade-maintenance-card.styles'
 import Alert from '../../assets/alert.svg'
 import MonthlyCoins from '../../assets/monthlycoins.svg'
 import Dollar from '../../assets/dollar.svg'
-import moment from 'moment'
 import { cardColorStyles } from '../../constants'
 
 export interface LevelUpgradeDetailsContainerProps {
@@ -84,7 +83,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
         <View style={styles.LevelBoxContainer}>
           <CardView style={styles.LevelInitialBox}>
             <Text style={styles.LevelDate}>
-              {maintenanceInfo && maintenanceInfo.date ? moment(maintenanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+              {maintenanceInfo && maintenanceInfo.date ? formatDate(maintenanceInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
             </Text>
             <Text style={styles.LevelHeading1}>Monthly Coins</Text>
             <View style={styles.RowCenter}><Text style={styles.LevelCoinsValue1}>
@@ -105,7 +104,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                     color={colors.palette.grey3E3}
                     style={styles.TickIcon} />
                   <Text style={styles.LevelDate}>
-                    {maintenanceInfo && maintenanceInfo.date ? moment(maintenanceInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+                    {maintenanceInfo && maintenanceInfo.date ? formatDate(maintenanceInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
                   </Text>
                   <Text style={styles.LevelHeading2}>Maintain</Text>
                   <View style={styles.LevelGradientContainer}>
@@ -141,7 +140,7 @@ export const LevelUpgradeMaintenanceCard: React.FunctionComponent<LevelUpgradeDe
                   color={colors.palette.grey3E3}
                   style={styles.TickIcon} />
                 <Text style={styles.LevelDate}>
-                  {nextLevelInfo && nextLevelInfo.date ? moment(nextLevelInfo.date).format('DD MMM, YYYY') : moment().format('DD MMM, YYYY')}
+                  {nextLevelInfo && nextLevelInfo.date ? formatDate(nextLevelInfo.date, DATE_FORMAT.DD_MMM_YYYY) : formatDate(null, DATE_FORMAT.DD_MMM_YYYY)}
                 </Text>
                 <Text style={styles.LevelHeading2}>Upgrade</Text>
                 <View style={styles.LevelGradientContainer}>

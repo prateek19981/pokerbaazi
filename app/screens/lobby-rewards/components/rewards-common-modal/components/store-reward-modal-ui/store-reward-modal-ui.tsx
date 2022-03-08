@@ -1,10 +1,9 @@
 import React from 'react'
 import { Text, View } from 'react-native'
-import moment from 'moment'
 
 import { colors, Icon } from '@theme'
 import { Button, CustomImage, CustomTouchableOpacity } from '@components'
-import { images } from '@utils'
+import { DATE_FORMAT, formatDate, images } from '@utils'
 
 import { styles } from './store-reward-modal-ui.styles'
 
@@ -58,7 +57,7 @@ export const StoreRewardModalUI: React.FunctionComponent<StoreRewardModalUIProps
           </View>
           <View style={styles.TournamentSubHeader2}>
             <Text style={styles.TournamentText}>Tournament Date</Text>
-            <Text style={styles.TournamentName}>{moment(tournamentDate).format('DD/MM/YYYY')}</Text>
+            <Text style={styles.TournamentName}>{formatDate(tournamentDate, DATE_FORMAT.DD_MM_YYYY)}</Text>
           </View>
         </View> : null}
         {note && <Text style={styles.NoteText}>{note}</Text>}
