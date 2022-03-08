@@ -4,6 +4,15 @@ import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '../../../logger'
+import * as SFS2X from 'sfs2x-api'
+
+async function tableInitRequest(this:RoomHandler) {
+  try {
+    this.sfs.send(new SFS2X.ExtensionRequest(TABLE_INIT_REQUEST, null, this.room))
+  } catch (err) {
+    console.error(err)
+  }
+}
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -167,6 +176,9 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     Logger.addLog(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
+    } else {
+      this.setInit(true)
+      this.setGameStarted(true)
     }
     userList.forEach((user) => {
       let state =
@@ -750,7 +762,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
-    this.fireAnimationEvent('table-init', { isGameStarted: this.gameStarted, ...gameState })
+    this.fireAnimationEvent('table-init', { isGameStarted: this.gameStarted, isInit: this.isInit, ...gameState })
+    this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
     // Update table tabs game id
@@ -904,6 +917,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 }
 
 export default {
+  requestMethod: tableInitRequest,
   responseHandlers: [{
     triggerAction: TABLE_INIT_REQUEST,
     processMethod: processTableInit

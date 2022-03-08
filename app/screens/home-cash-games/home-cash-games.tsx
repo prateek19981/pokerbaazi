@@ -214,10 +214,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
         // For preventing crash when opening table using active badge in android
-        setTimeout(() => {
-          const popAction = StackActions.pop(1)
-          navigation.dispatch(popAction)
-        }, 200)
+        // setTimeout(() => {
+        //   const popAction = StackActions.pop(1)
+        //   navigation.dispatch(popAction)
+        // }, 200)
       })
     } else {
       navigation.setParams({ from: null } as never)

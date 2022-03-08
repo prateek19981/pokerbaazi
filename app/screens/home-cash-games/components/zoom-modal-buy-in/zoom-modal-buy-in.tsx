@@ -112,7 +112,7 @@ const ZoomModalBuyInComponent = memo(
       setBuyInInput(value)
     }
 
-    const validateBuyInAmount = (changeSliderValue = true ) => {
+    const validateBuyInAmount = (changeSliderValue = true) => {
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
         handleBuyInData({
           sliderContent: String(buyInData.minBuyIn),
@@ -124,7 +124,7 @@ const ZoomModalBuyInComponent = memo(
       }
 
       setBuyInInput(buyInData.sliderContent)
-      if(changeSliderValue){
+      if (changeSliderValue) {
         sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
       }
     }
@@ -347,14 +347,14 @@ export const ZoomModalBuyIn = observer(
       }))
     }, [])
 
-    const validateBuyInValues = ({ minBuyIn, maxBuyIn , balance }) =>{
-      if((!minBuyIn && minBuyIn !==0) || (!maxBuyIn && maxBuyIn !==0) || (!balance && balance !==0)){
+    const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
+      if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
       }
-      else{
+      else {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
       }

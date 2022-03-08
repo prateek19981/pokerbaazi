@@ -90,7 +90,7 @@ export const PokerSetTables = observer(
             })
           }
         } catch (e) {
-          if(openingTable){
+          if (openingTable) {
             setOpeningTable(false)
           }
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)

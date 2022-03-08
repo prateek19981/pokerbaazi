@@ -176,6 +176,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const onBlockerButtonPress = useCallback(() => {
+    store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current && blockerRef.current.hideButton()
@@ -301,6 +302,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         Logger.addLog(`${Date.now()} PokerTableMain - UNBLOCK`)
+        store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         blockerRef?.current && blockerRef.current.hide(200)
       }
     }, [

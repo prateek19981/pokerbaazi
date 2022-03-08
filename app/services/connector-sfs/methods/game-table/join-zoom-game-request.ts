@@ -17,6 +17,7 @@ async function joinZoomGameRequest(this: SfsConnector, buyinAmount, room) {
 }
 
 async function processJoinTable(this: SfsConnector, params) {
+  console.log(params, 'params')
   this.fireLobbyDataEvent('zoom-go-to-table', params)
 }
 

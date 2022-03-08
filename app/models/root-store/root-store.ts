@@ -53,6 +53,7 @@ import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
 import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
+import { Logger } from '../../services/logger'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -156,7 +157,10 @@ const rootAppStateActions = (self) => {
         if (value) {
           self.sfsLobbyConnector.on('login_success', () => {
             self.setSfsLobbyConnected(true)
+            Logger.addLog(`Main Lobby login success root store`)
+            Logger.addLog(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
+              Logger.addLog(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
               if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
                 self.zoomLobbyConnector[address].onReconnect()
               }
@@ -169,8 +173,10 @@ const rootAppStateActions = (self) => {
           // })
           self.sfsLobbyConnector.on('disconnected', (reason) => {
             self.setSfsLobbyConnected(false)
+            Logger.addLog(`Main Lobby Disconnected - ${reason}`)
             if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
-              !self.isAppMinimized && self.sfsLobbyConnector.onReconnect()
+              Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
+              self.sfsLobbyConnector.onReconnect()
             } else {
               self.setSfsLobbyConnector(null)
             }
@@ -221,6 +227,7 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
+            Logger.addLog(`Disconnected ${address} - ${reason}`)
             if (reason === SFS_MANUAL_DISCONNECTION_MSG || reason === SFS_USER_KICK_MSG) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]

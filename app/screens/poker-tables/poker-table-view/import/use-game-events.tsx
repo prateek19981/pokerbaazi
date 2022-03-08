@@ -185,7 +185,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
         console.log(`Is game start event occured already - ${params.isGameStarted}`)
-        !params.isGameStarted && blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+        if (gameState.state?.isZoom) {
+          if (params.isGameStarted && params.isInit) {
+            blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+          }
+        } else {
+          blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+        }
         blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
         blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
         blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)

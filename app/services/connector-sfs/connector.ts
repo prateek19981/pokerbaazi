@@ -165,6 +165,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected isTableShifted = false
   protected bustOutShown = false
   protected findingOpponentTimeout = null
+  protected isInit = false
   protected gameStarted = false
   protected previousUserSeatId = null
 
@@ -197,6 +198,7 @@ export class RoomHandler extends SfSBaseConnector {
   setStraddle = straddle.requestMethod
   joinSimilar = joinSimilar.requestMethod
   getUserBalanceInfo = tableGameBalance.requestMethod
+  initRequest = tableInit.requestMethod
 
   processExtensionResponse() {
     return {
@@ -280,6 +282,12 @@ export class RoomHandler extends SfSBaseConnector {
   setTableShifted(isTableShifted: boolean) {
     if (this.isTableShifted !== isTableShifted) {
       this.isTableShifted = isTableShifted
+    }
+  }
+
+  setInit(init:boolean) {
+    if (this.isInit !== init) {
+      this.isInit = init
     }
   }
 
@@ -603,40 +611,44 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
-      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
-    }
+    try {
+      if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
+        Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
+      }
 
-    if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
-      this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
-    }
+      if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
+        this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
+      }
 
-    if (
-      evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
+      if (
+        evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
-    ) {
-      this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
-    } else {
-      if (this.joinedRoom[evtParams?.room?._name]) {
-        this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+      ) {
+        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
-        const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
-        const eventName = evtParams.cmd
-        const autoResponseModules = this.processExtensionResponse()
-        const handlerMethod = autoResponseModules[eventName]
-        if (this._pendingResponses[eventName]) {
-          this.emit(eventName, parsedResult)
-        }
-        else {
-          if (handlerMethod && handlerMethod.responseHandlers) {
-            for (const handler of handlerMethod.responseHandlers) {
-              if (eventName === handler.triggerAction) {
-                handler.processMethod && handler.processMethod.call(this, parsedResult)
+        if (this.joinedRoom[evtParams?.room?._name]) {
+          this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+        } else {
+          const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
+          const eventName = evtParams.cmd
+          const autoResponseModules = this.processExtensionResponse()
+          const handlerMethod = autoResponseModules[eventName]
+          if (this._pendingResponses[eventName]) {
+            this.emit(eventName, parsedResult)
+          }
+          else {
+            if (handlerMethod && handlerMethod.responseHandlers) {
+              for (const handler of handlerMethod.responseHandlers) {
+                if (eventName === handler.triggerAction) {
+                  handler.processMethod && handler.processMethod.call(this, parsedResult)
+                }
               }
             }
           }
         }
       }
+    } catch (e) {
+      console.error('Error in handleExtensionResponse', e)
     }
   }
 
@@ -972,14 +984,17 @@ export class SfsConnector extends SfSBaseConnector {
 
   onReconnect() {
     Logger.addLog(`Reconnecting - ${this.address}`)
-    this.removeAllSfsListeners()
-    // when reconnecting we want to get the latest session id from main lobby
-    if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
-      SfsConnector.setSessionId(null)
+    Logger.addLog(`isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    if (!this.isConnectionInProgress || !this.isLoginInProgress) {
+      this.removeAllSfsListeners()
+      // when reconnecting we want to get the latest session id from main lobby
+      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+        SfsConnector.setSessionId(null)
+      }
+      this.connected = false
+      this.initSFS()
+      this.emit('reconnected')
     }
-    this.connected = false
-    this.initSFS()
-    this.emit('reconnected')
   }
 
   setReconnectedAfterJoiningTable(value: boolean) {
