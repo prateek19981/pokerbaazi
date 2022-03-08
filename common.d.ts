@@ -13,3 +13,8 @@ type FunctionTypeNumber = (...args) => number
 type FunctionTypeString = (...args) => string
 
 type FunctionTypeObject = (...args) => ObjectType
+
+type CustomImageSourceType = {
+  uri: string,
+  isLocal?: boolean
+}
