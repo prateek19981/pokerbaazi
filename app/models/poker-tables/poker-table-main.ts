@@ -6,7 +6,6 @@ import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { v4 as uuid } from 'uuid'
-import { config } from '@config'
 import { Sentry } from '@services'
 
 interface PokerTableSettingOptions {
@@ -162,9 +161,8 @@ const pokerTableMainActions = (self) => ({
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
     try {
-      let resolver
-      const promise = new Promise(resolve => { resolver = resolve })
-      // TODO - Check if once can be used instead of on and check promise
+      let resolver, reject
+      const promise = new Promise((resolve, _reject) => { resolver = resolve; reject = _reject })
       Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
         self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
           resolver(data)
@@ -172,10 +170,17 @@ const pokerTableMainActions = (self) => ({
       })
 
       self.activeTable.c.joinSimilar(buyInAmount)
+
+      const timer = setTimeout(() => {
+        reject('Request Timeout')
+      }, 10000)
       const tableData = yield promise
+
       Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
         self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
       })
+      clearTimeout(timer)
+
       if (tableData.isJoinSimilartable && tableData.tableName) {
         const tableInfo = {
           roomId: tableData.tableName,
@@ -193,6 +198,9 @@ const pokerTableMainActions = (self) => ({
       }
       return null
     } catch (e) {
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+      })
       Sentry.log(`Join Similar issue - ${JSON.stringify(e)}`)
       return null
     }

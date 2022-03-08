@@ -44,7 +44,6 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
-import { errCodes } from '../../services/firebase-oauth'
 import { Logger } from '../../services/logger'
 
 const authProps = {
@@ -317,7 +316,7 @@ const authSessionActions = (self) => ({
                   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
                   const sfsLoginData = yield sfsLoginPromise
                   if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
-                    Logger.addLog(`SmartFox login Data - ${JSON.stringify(sfsLoginData)}`)
+                    Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
                     sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
                       const zoomLobbyConnector = self.env.getSfsConnector(address)
                       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
@@ -337,7 +336,7 @@ const authSessionActions = (self) => ({
 
                   }
                 } catch (e) {
-                  Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
+                  Sentry.addBreadcrumb(`Error smartfox - ${e}`)
                   // sfsConnector.removeAllSfsListeners()
                 }
                 sfsConnector.off('login_success', loginSuccess)

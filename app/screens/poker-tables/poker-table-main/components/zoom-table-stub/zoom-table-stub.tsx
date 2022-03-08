@@ -10,6 +10,7 @@ import { assets } from '../../../poker-table-view/poker-table-view.assets'
 import { styles } from '../../poker-table-main.styles'
 import { ZoomModalBuyIn } from '../../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { StackActions, useFocusEffect } from '@react-navigation/native'
+import { Logger } from '../../../../../services/logger'
 
 export interface ZoomTableStubProps {
   route: any
@@ -48,6 +49,7 @@ export const ZoomTableStub: React.FunctionComponent<ZoomTableStubProps> = ({ rou
 
   const onPressBuyIn = useRef(async (buyInAmount) => {
     setTableLoading(true)
+    Logger.addLog(`Sending request for join similar - ${buyInAmount}`)
     const table = await store.PokerTables.joinZoomTable(buyInAmount)
     const popAction = StackActions.pop(1)
     navigation.navigate('SwitchTabs', {
