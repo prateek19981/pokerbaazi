@@ -102,7 +102,7 @@ const pokerTableModelHooks = (self) => ({
         self.zoomLobbyConnectedListener,
       )
     } catch (e) {
-      console.error(`Error while detaching ${self.roomId} :`, e)
+      Logger.addLog(`Error while detaching ${self.roomId} : ${e}`)
     }
   }),
 
@@ -291,12 +291,12 @@ const pokerTableModelHooks = (self) => ({
           self.rootStore.sfsLobbyConnector?.setReconnectedAfterJoiningTable(false)
           // self.room.setUserList([])
           self.room.setPlayersChanged(false)
-          if (self.rootStore.PokerTables.openTables.length === 0) {
+          if (self.rootStore.PokerTables.openTables.length === 1) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
         }
       } catch (e) {
-        console.error('Error in auto quit', e)
+        Logger.addLog(`Error in auto quit - ${e}`)
       }
     }
   },
@@ -356,7 +356,7 @@ const pokerTableModelHooks = (self) => ({
         yield self.connector.joinRoomRequest(self.roomId)
       }
     } catch (e) {
-      console.error(e, 'Error in change to neew table')
+      Logger.addLog(`Error in change to new table - ${e}`)
     }
   }),
 
