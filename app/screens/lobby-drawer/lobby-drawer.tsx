@@ -14,7 +14,6 @@ import SettingsIcon from './assets/settings-icon.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { FileLogger } from 'react-native-file-logger'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -46,19 +45,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
       </CustomTouchableOpacity>
     ))
-  }
-
-  const sendZoomLogs = async () => {
-    try {
-      await FileLogger.sendLogFilesByEmail({
-        to: 'bhavya.saini@moonshinetechnology.com',
-        subject: 'Zoom logs',
-        body: 'Zoom logs'
-      })
-    } catch (e) {
-      Alert.alert('Error Message', e.message)
-    }
-
   }
 
   return (
@@ -153,13 +139,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
           <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
         </CustomTouchableOpacity>
-        {!Device.isRelease && <CustomTouchableOpacity
-          onPress={sendZoomLogs}
-          style={styles.Button}
-        >
-          <Icon name={'more-terms'} size={20} />
-          <Text style={styles.MenuItemText}>{'Send Zoom Logs'}</Text>
-        </CustomTouchableOpacity>}
         {Device.isFree && (
           <CustomTouchableOpacity
             style={styles.Button}
