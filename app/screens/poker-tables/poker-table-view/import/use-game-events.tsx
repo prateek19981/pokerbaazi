@@ -139,8 +139,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
 
-        if (gameState.state?.isZoomGame && params.isTableShifted) {
+        if (params.isZoomGame && params.isTableShifted) {
+          if (!table.c?.gameStarted && params.userSeats.length > 1) {
+            // Set player seat rotation.
+            const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
+            points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
+
+            const seats = params.userSeats.map(user => {
+              const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+              return { ...user, stake }
+            })
+            blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+          }
+
           return
+
         }
 
         // Set player seat rotation.
@@ -293,8 +306,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
           return { ...user, stake }
         })
+        const currentUserData = seats.find(user => user.seatId === params.userSeatId)
+        if (currentUserData) {
+          blocks.player.current && blocks.player.current.show(null, currentUserData, gameState.state.userNotes)
+        }
 
-        blocks.player.current && blocks.player.current.showMultiple(time, seats, gameState.state.userNotes)
+        const _seats = seats.filter(user => user.seatId !== params.userSeatId)
+        blocks.player.current && blocks.player.current.showMultiple(time, _seats, gameState.state.userNotes)
+
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
           blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(false)
@@ -421,9 +440,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-shift-seats') {
         points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
       } else if (event === 'table-zoom-shift-seats') {
-        blocks.player.current && blocks.player.current.hide(time, params.previousUserSeatId)
+        blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
         points.shiftSeats(params.userSeatId, 0, true, true)
-        blocks.player.current && blocks.player.current.show(time, params.currentUserData, gameState.state.userNotes)
+        blocks.player.current && blocks.player.current.show(null, params.currentUserData, gameState.state.userNotes)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
       } else if (event === 'table-player-hand-strength-hide') {

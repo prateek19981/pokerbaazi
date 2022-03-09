@@ -2,7 +2,7 @@ import { DEALER_CHAT } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { Logger } from '../../../logger'
 
-function processDealerChat(this:RoomHandler, response) {
+function processDealerChat(this: RoomHandler, response) {
   if (response.dealerMessage && response.dealerMessage.includes('New Hand')) {
     const findingOpponents = { timestamp: null }
     const handId = { timestamp: null, message: '' }
@@ -24,15 +24,19 @@ function processDealerChat(this:RoomHandler, response) {
 
     this.setGameStarted(true)
     console.log('game started')
+    let seatShifted = false
     if (_currentUser?.seatId >= 0 && this.previousUserSeatId !== _currentUser?.seatId) {
       result.currentUserData = _currentUser
       result.timestamp = null
       result.previousUserSeatId = this.previousUserSeatId
       this.fireAnimationEvent('table-zoom-shift-seats', result)
       this.previousUserSeatId = _currentUser.seatId
+      seatShifted = true
     }
     result.timestamp = response.timestamp
-    result.seats = result.seats.filter((user) => user.username !== SfsConnector.username)
+    if (seatShifted) {
+      result.seats = result.seats.filter((user) => user.username !== SfsConnector.username)
+    }
 
     this.fireAnimationEvent('table-zoom-players-show', result)
     this.setPlayersChanged(true)
@@ -40,8 +44,10 @@ function processDealerChat(this:RoomHandler, response) {
 }
 
 export default {
-  responseHandlers: [{
-    triggerAction: DEALER_CHAT,
-    processMethod: processDealerChat
-  }]
+  responseHandlers: [
+    {
+      triggerAction: DEALER_CHAT,
+      processMethod: processDealerChat,
+    },
+  ],
 }
