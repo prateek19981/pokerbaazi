@@ -18,7 +18,7 @@ import { AppHaptics, CustomSvg, deeplinkNavigate, Device, initBranch, Storage, t
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import { MainCard, TinyCard } from './components'
 import { mainCarouselStyle, makeStyles, tinyCarouselStyle } from './lobby-home.styles'
@@ -58,8 +58,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const styles = makeStyles(colors, isDark)
 
   const { mainBanners } = store.AppStaticConfigStore
-  const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
 
+  const { tinyCarousel = {}, homeLobbyBanners = [] } = store.AppConfigStore
   const tinyCarouselData = Object.keys(tinyCarousel || { })
 
   const { avatarImage, totalPlayers, totalTournaments } = store.AuthStore

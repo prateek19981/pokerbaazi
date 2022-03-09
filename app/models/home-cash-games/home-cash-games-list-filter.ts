@@ -20,6 +20,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
+  Zoom: false,
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
@@ -33,7 +34,8 @@ export const HomeCashGamesListFilterModel = types
     gameTypeTexas: false,
     gameTypePlo: false,
     blindsLow: false,
-    blindsMid: false,
+    blindsMid: false,  
+    Zoom: false,
     blindsHigh: false,
     minBuyIn: 0,
     maxBuyIn: 300000,
@@ -41,13 +43,14 @@ export const HomeCashGamesListFilterModel = types
   })
   .views(self => ({
     getGameListTypeResult(item) {
-      return self.listType === item.listType
+      return self.listType === item.listType || GAME_LIST_TYPE.ZOOM_GAME === item.listType
     },
 
     get gameTypeCounter () {
       let counter = 0
       self.gameTypeTexas && counter++
       self.gameTypePlo && counter++
+      self.Zoom && counter++
       return counter
     },
 
@@ -89,9 +92,10 @@ export const HomeCashGamesListFilterModel = types
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameTypePlo && !self.gameTypeTexas) ||
+        (!self.gameTypePlo && !self.gameTypeTexas && !self.Zoom) ||
         (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
-        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2))
+        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2)) ||
+        (self.Zoom && item.listType === GAME_LIST_TYPE.ZOOM_GAME)
       )
     },
 
@@ -100,8 +104,9 @@ export const HomeCashGamesListFilterModel = types
     get numberOfFilters() {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = []) => {
-      return list.filter(item => {
+    filter: (list = [], zoomList = []) => {
+      return [...zoomList, ...list].filter(item => {
+        // what is use case of isAllowed?
         let isAllowed = self.getGameListTypeResult(item)
         if (self.listType !== GAME_LIST_TYPE.PRACTICE_GAME) {
           if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)

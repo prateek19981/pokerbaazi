@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, OverlapCardHolder, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -41,7 +41,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           <Text style={styles.ItemLeftText}>Hand ID: <Text style={styles.HandIdText}>{handId}</Text></Text>
           <View style={styles.TimeContainer}>
             <Icon size={14} name={'watch'} color={colors.inverseBlackWhiteColor} />
-            <Text style={styles.ItemRightText}>{startDateTime}</Text>
+            <Text style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
           </View>
         </View>
         <View style={styles.ItemBody}>

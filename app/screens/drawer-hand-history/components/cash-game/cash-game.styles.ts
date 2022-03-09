@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -42,6 +42,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
 
+  HeaderIconView: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center' } as ViewStyle,
+
   TimeContainer: {
     flexDirection: 'row',
     alignSelf: 'center',
@@ -57,6 +59,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.blue67,
     borderRadius: 2
   } as TextStyle,
+
+  ZoomImage: { marginLeft: 6, width: 89, height: 16 } as ImageStyle,
 
   HeaderRightText: {
     fontSize: 10,

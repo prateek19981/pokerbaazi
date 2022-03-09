@@ -67,6 +67,7 @@ export interface PlayerProps {
     blackoutRef: { current: View | null }
     fireRimRef: { current: CustomImageRef | null }
   }
+  isZoom: boolean
 }
 
 export interface BlockPlayerProps {
@@ -83,4 +84,5 @@ export interface BlockPlayerProps {
     onHideAnimationEnd?: () => void
     onShowAnimationStart?: () => void
     onShowAnimationEnd?: () => void
+    isZoom: boolean
 }

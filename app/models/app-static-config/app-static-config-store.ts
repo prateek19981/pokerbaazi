@@ -18,6 +18,7 @@ import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
+import { zoomDisabled } from './static-disable-zoom'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -35,7 +36,8 @@ export const AppStaticConfigData = {
   loaderConfig,
   moreConfig,
   leaderboardConfig,
-  ftdHomeTileConfig
+  ftdHomeTileConfig,
+  zoomDisabled
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -71,7 +73,8 @@ export const AppStaticConfigModel = types
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig)
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -92,7 +95,7 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig, ftdHomeTileConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig, ftdHomeTileConfig, zoomDisabled } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -129,6 +132,7 @@ export const AppStaticConfigModel = types
             self.homeConfig = { ...homeConfig, sections }
           }
           self.loaderConfig = data.loaderConfig || loaderConfig
+          self.zoomDisabled = !!zoomDisabled
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)

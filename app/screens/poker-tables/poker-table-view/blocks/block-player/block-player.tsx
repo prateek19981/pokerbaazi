@@ -7,6 +7,7 @@ import { colors } from '@theme'
 
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
 import { scaleAvatar, styles } from './block-player.styles'
+import { useStores } from '@models'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -70,20 +71,22 @@ const badgeLabelsType = [
 ]
 
 export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
-  const { seatId, onPress, point, status, visible, blockOpacity, playerRef } = props
+  const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
 
   const anim = useMemo(() => {
     Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))
     Animated.multiply(45 * Device.tableScale,
       Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
     )
+
+    const _scaleAvatar = isZoom ? 0 : scaleAvatar
     return {
       container: {
         opacity: Animated.multiply(blockOpacity, visible),
         transform: [
           { translateX: point.x },
           { translateY: point.y },
-          { scale: Animated.add(scaleAvatar, Animated.multiply(visible, 1 - scaleAvatar)) },
+          { scale: Animated.add(_scaleAvatar, Animated.multiply(visible, 1 - _scaleAvatar)) },
         ]
       } as Animated.WithAnimatedObject<ViewStyle>,
       status: {
@@ -213,8 +216,11 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       onShowAnimationStart,
       onShowAnimationEnd,
       duration,
-      blocksCommonValues
+      blocksCommonValues,
+      isZoom
     } = props
+    const store = useStores()
+    const table = store.PokerTables.activeTable
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const statusAnimated = null // Keeps reference of the animation running to show or hide badge
@@ -247,7 +253,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (statusName in imageAction.userStatusImage) { // Setting user image status
           playerRef.userStatusImageRef.current && playerRef.userStatusImageRef.current.setNativeProps({ source: imageAction.userStatusImage[statusName] })
         } else if (statusName in imageAction.seatStatusImage) { // Setting seat image status
-          if ((blocksCommonValues.values.currentUserSeated && statusName === 'none') || blocksCommonValues.values.isTourney) {
+          if ((blocksCommonValues.values.currentUserSeated && statusName === 'none') || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
             playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage['empty'] })
           } else {
             playerRef.seatStatusImageRef.current && playerRef.seatStatusImageRef.current.setNativeProps({ source: imageAction.seatStatusImage[statusName] })
@@ -258,9 +264,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         }
       }
 
-      const setBorderColor = (userId?: number, userNotes = []) => {
+      const setBorderColor = (userId?: number, userNotes = [], userName = '') => {
         const colorRegex = /^#([0-9A-F]{3}){1,2}$/i
-        const userNote = userNotes.find(user => user.userId === userId)
+        const userNote = table?.newGameEngine ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === userId)
         if (userNote) {
           if (userNote.color && colorRegex.test(userNote.color)) {
             playerRef.containerRef.current && playerRef.containerRef.current.setNativeProps({ borderColor: userNote.color, borderWidth: 1.5 })
@@ -553,13 +559,13 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       const meta = metadata[user.seatId]
       if (meta) {
         onShowAnimationStart && onShowAnimationStart()
-        if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+        if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
           setEmpty(true)
         }
         status(time, user.seatId, user.state)
         meta.setName(user.username)
         meta.setBalance(user.stake)
-        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
+        !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
         meta.setAvatar(user.avatarId)
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
@@ -582,7 +588,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
       const meta = metadata[seatId]
 
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       } else {
         setEmpty(false)
@@ -627,6 +633,98 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
     }
 
+    const showMultiple = (time, users, userNotes) => {
+      const animArray = []
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
+        setEmpty(true)
+      }
+      users.forEach(user => {
+        const meta = metadata[user.seatId]
+        if (meta) {
+          onShowAnimationStart && onShowAnimationStart()
+
+          status(time, user.seatId, user.state)
+          meta.setName(user.username)
+          meta.setBalance(user.stake)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
+          meta.setAvatar(user.avatarId)
+
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
+            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
+            animArray.push(Animated.timing(meta.visible, {
+              toValue: 1,
+              duration: duration.PLAYER_IMAGE_SHOW - time,
+              useNativeDriver: true,
+              easing: Easing.linear,
+            }))
+          } else {
+            meta.visible.setValue(1)
+          }
+        }
+      })
+      Animated.parallel(animArray).start(() => {
+        onShowAnimationEnd && onShowAnimationEnd()
+      })
+    }
+
+    const hideMultiple = (time:number, seatIdArr:[]) => {
+      const animArr = []
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
+        setEmpty(true)
+      } else {
+        setEmpty(false)
+      }
+      seatIdArr.forEach(seatId => {
+        const meta = metadata[seatId]
+        if (meta) {
+
+          meta.status.statusName = null
+          meta.status.statusType = 'seatStatusImage'
+
+          const update = () => {
+            meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
+            meta.playerRef.balanceRef.current && meta.playerRef.balanceRef.current.setNativeProps('0')
+            meta.playerRef.containerRef.current && meta.playerRef.containerRef.current.setNativeProps({
+              borderColor: colors.palette.grey70,
+              borderWidth: 0.5 * Device.tableScale
+            })
+            meta.playerRef.noteIndicatorRef.current && meta.playerRef.noteIndicatorRef.current.setNativeProps({ display: 'none', opacity: 0 })
+
+            meta.setAvatar()
+            meta.status.seatStatusImage.setValue(1)
+            onHideAnimationEnd && onHideAnimationEnd()
+          }
+
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
+            const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
+            time > 0 && meta.visible.setValue(start)
+            onHideAnimationStart && onHideAnimationStart()
+            animArr.push({
+              anim: Animated.timing(meta.visible, {
+                toValue: 0,
+                duration: duration.PLAYER_IMAGE_HIDE - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              }),
+              fn: update
+            })
+          } else {
+            meta.visible.setValue(0)
+            update()
+            meta.setAvatar()
+            meta.status.seatStatusImage.setValue(1)
+          }
+        }
+      })
+
+      Animated.parallel(animArr.map(i => i.anim)).start(() => {
+        animArr.forEach(({ fn }) => {
+          fn()
+        })
+      })
+
+    }
+
     const init = (time: number | null, userInfo = [], userNotes = [], clear = false) => {
       if (clear) { // Updating table seats on reconnection, when some user leaves on disconnection
         metadata.forEach((_, index) => {
@@ -636,7 +734,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         })
       }
 
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney) {
+      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
         setEmpty(true)
       } else {
         setEmpty(false)
@@ -647,7 +745,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (meta) {
           meta.setName(user.username)
           meta.setBalance(user.stake)
-          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes)
+          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
           meta.setAvatar(user.avatarId)
           status(time, user.seatId, user.state)
           meta.visible.setValue(1)
@@ -671,9 +769,9 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
     }
 
     const updateBorder = (seatId, params) => {
-      const { userId, userNotes } = params
+      const { userId, userName, userNotes } = params
       const meta = metadata[seatId]
-      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes)
+      !blocksCommonValues.values.isAnonymousTable && meta && meta.setBorderColor(userId, userNotes, userName)
     }
 
     const setOnFire = (seatIds = []) => {
@@ -684,6 +782,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       init,
       show,
       hide,
+      showMultiple,
+      hideMultiple,
       status,
       clean,
       updateAvatar,
@@ -705,6 +805,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             onPress={onPress}
             statusName={meta.statusName}
             playerRef={meta.playerRef}
+            isZoom={isZoom}
           />
         ))}
       </>

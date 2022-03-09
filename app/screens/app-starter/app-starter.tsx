@@ -154,6 +154,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
           totalBytes: info.totalBytes,
           progress: Math.round(info.progress * 100)
         }))
+        console.log('assasa')
 
         RNBootSplash.show().then(() => {})
         await update.install()

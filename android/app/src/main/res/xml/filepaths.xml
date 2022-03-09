@@ -7,6 +7,9 @@
 
   <!-- cache dir is always available and requires no permissions, but space may be limited -->
   <cache-path name="cache" path="/" />
+   <external-files-path
+    name="files"
+    path="." />
   <!-- <files-path name="name" path="/" />  -->
 
   <!-- External cache dir is maybe user-friendly for downloaded APKs, but you must be careful. -->
@@ -21,3 +24,4 @@
   <!-- <external-files-path name="external-files" path="/data/user/0/com.example/cache" />  -->
   <!-- <external-media-path name="external-media" path="put-your-path-to-media-here" />  -->
 </paths>
+

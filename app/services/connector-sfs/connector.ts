@@ -1,93 +1,669 @@
 import * as SFS2X from 'sfs2x-api'
 
-import makeConnectionRequest from './methods/make-connection/make-connection-request'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
-import reserveSeatRequest from './methods/game-table/reserve-seat-request'
-import joinGameRequest from './methods/game-table/join-game-request'
-import leaveSeatRequest from './methods/game-table/leave-seat-request'
-import topUpLoadRequest from './methods/game-table/topUp-load-request'
-import topUpRequest from './methods/game-table/topUp-request'
-import chatRequest from './methods/game-table/chat-request'
-import smileyRequest from './methods/game-table/smiley-request'
-import userProfitLossRequest from './methods/game-table/user-profit-loss-request'
-import userStatisticsRequest from './methods/game-table/user-statistics-request'
-import sitOutRequest from './methods/game-table/sitout-request'
-import waitingListRequest from './methods/game-table/waiting-list-request'
-import showCardsRequest from './methods/game-table/show-cards-request'
-import autoPostBBRStateRequest from './methods/game-table/auto-post-bbr-state-request'
-import userActionRequest from './methods/game-table/user-action-request'
-import runItTwiceRequest from './methods/game-table/run-it-twice-request'
-import playerNotesRequest from './methods/game-table/player-notes-request'
-import straddleRequest from './methods/game-table/straddle-request'
-import advancePlayerActionRequest from './methods/game-table/advance-player-action-request'
-import joinGameRequestAfterSitOut from './methods/game-table/join-game-request-after-sitout'
-import quitTableRequest from './methods/game-table/quit-table-request'
+import reserveSeat from './methods/game-table/table-reserve-seat'
+import takeSeat from './methods/game-table/table-take-seat'
+import leaveSeat from './methods/game-table/table-leave-seat'
+import topUpLoad from './methods/game-table/table-top-up-load'
+import topUp from './methods/game-table/table-top-up'
+import sendChatMessage from './methods/game-table/table-chat-request'
+import sendEmoji from './methods/game-table/table-send-emoji'
+import userProfitLoss from './methods/game-table/table-user-profit-loss'
+import userStatistics from './methods/game-table/table-user-statistics'
+import sitOut from './methods/game-table/table-sitout'
+import waitingList from './methods/game-table/table-waiting-list'
+import showCardsRequest from './methods/game-table/table-show-cards'
+import autoPostBB from './methods/game-table/table-auto-post-bbr-state-request'
+import userAction from './methods/game-table/table-user-action'
+import runItTwice from './methods/game-table/table-run-it-twice'
+import playerNotes from './methods/game-table/table-player-notes'
+import advancePlayerAction from './methods/game-table/table-advance-player-action-request'
+import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
-
-// import {
-//   advancePlayerActionRequest,
-//   autoPostBBRStateRequest,
-//   chatRequest,
-//   joinGameRequest,
-//   joinGameRequestAfterSitOut,
-//   joinRoomRequest,
-//   leaveSeatRequest,
-//   lobbyDummyRequest,
-//   loginRequest,
-//   makeConnectionRequest,
-//   playerNotesRequest,
-//   quitTableRequest,
-//   reserveSeatRequest,
-//   runItTwiceRequest,
-//   showCardsRequest,
-//   sitOutRequest,
-//   smileyRequest,
-//   straddleRequest,
-//   topUpLoadRequest,
-//   topUpRequest,
-//   userActionRequest,
-//   userProfitLossRequest,
-//   userStatisticsRequest,
-//   waitingListRequest,
-// } from './index'
+import showHoleCards from './methods/game-table/table-show-hole-cards'
 import * as CONSTANTS from './methods/sfs-connector-methods'
+import joinZoomGame from './methods/game-table/join-zoom-game-request'
+import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
+import roomDetails from './methods/game-table/lobby-get-room-details'
+import gameInit from './methods/game-table/table-game-init'
+import seatInfo from './methods/game-table/table-seat-info'
+import seatAction from './methods/game-table/table-seat-action'
+import gameReady from './methods/game-table/table-game-ready'
+import potInfo from './methods/game-table/table-pot-info'
+import gameStart from './methods/game-table/table-start-game-details'
+import userTurn from './methods/game-table/table-user-turn'
+import dealerCards from './methods/game-table/table-dealer-cards-details'
+import holeCards from './methods/game-table/table-user-hole-cards-details'
+import winnerInfo from './methods/game-table/table-game-winner-info'
+import tableInit from './methods/game-table/table-init'
+import zoomUserAction from './methods/game-table/table-zoom-user-action'
+import playerInfo from './methods/game-table/table-player-info'
+import leaveRoomRequest from './methods/game-table/leave-room-request'
+import tableQuit from './methods/game-table/table-quit'
+import throwObject from './methods/game-table/table-throw-object'
+import handStrength from './methods/game-table/table-hand-strength'
+import resetTableData from './methods/game-table/table-reset'
+import straddle from './methods/game-table/table-set-straddle'
+import joinSimilar from './methods/game-table/lobby-join-similar-table'
+import tableGetGameHandHistory from './methods/game-table/table-get-game-hand-history'
+import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
+import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
+import tableDealerChat from './methods/game-table/table-dealer-chat'
+import userBalanceInfo from './methods/game-table/user-balance-info'
+import tableGameBalance from './methods/game-table/table-game-balance'
+import lobbyDetails from './methods/game-table/get-lobby-details'
+import setTableSettings from './methods/game-table/set-table-settings'
+import { Buffer } from 'buffer'
+import { hash } from '@utils'
+import EventEmitter from 'events'
+import { config } from '@config'
+import { v4 as uuid } from 'uuid'
+import { JOIN_SIMILAR_SUCCESS } from './constants'
+import { Logger } from '../logger'
 
-export class SfsConnector {
-  sfs: any = null
-  makeConnectionRequest = makeConnectionRequest
-  loginRequest = loginRequest
-  joinRoomRequest = joinRoomRequest
-  reserveSeatRequest = reserveSeatRequest
-  joinGameRequest = joinGameRequest
-  leaveSeatRequest = leaveSeatRequest
-  topUpLoadRequest = topUpLoadRequest
-  topUpRequest = topUpRequest
-  chatRequest = chatRequest
-  smileyRequest = smileyRequest
-  userProfitLossRequest = userProfitLossRequest
-  userStatisticsRequest = userStatisticsRequest
-  sitOutRequest = sitOutRequest
-  waitingListRequest = waitingListRequest
-  showCardsRequest = showCardsRequest
-  autoPostBBRStateRequest = autoPostBBRStateRequest
-  userActionRequest = userActionRequest
-  runItTwiceRequest = runItTwiceRequest
-  playerNotesRequest = playerNotesRequest
-  straddleRequest = straddleRequest
-  advancePlayerActionRequest = advancePlayerActionRequest
-  joinGameRequestAfterSitOut = joinGameRequestAfterSitOut
-  quitTableRequest = quitTableRequest
-  lobbyDummyRequest = lobbyDummyRequest
+const RESPONSE_TIMEOUT = 5000
+export const joinedZoomLobby = new Map()
+export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
+export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
 
-  async initSFS() {
-    // this.sfs = await new SFS2X.SmartFox(serverConfig)
-    this.sfs = await new SFS2X.SmartFox({})
-    this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+const LOBBY_ROOM_NAME = 'Lobby'
+const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
+
+export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
+  public parseInt(value, defaultValue = 0): number {
+    return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
   }
 
-  removeAllListeners() {
-    this.sfs.removeAllListeners()
+  public parseFloat(value, defaultValue = 0.0): number {
+    return value === undefined || value === null || isNaN(+value) ? defaultValue : parseFloat(value)
+  }
+
+  public parseString(value, defaultValue = ''): string {
+    return value === undefined || value === null ? defaultValue : String(value)
+  }
+
+  public parseBool(value, defaultValue = false): boolean {
+    return value === undefined || value === null ? defaultValue : !!value
+  }
+
+  public encodeBase64(value: string): string {
+    return Buffer.from(value).toString('base64')
+  }
+
+  public decodeBase64(value: string): string {
+    return Buffer.from(value, 'base64').toString()
+  }
+
+  public getId(prefix: string, value: string) {
+    return `${prefix}-${hash(value)}`
+  }
+
+  // public hasProperty(obj, prop, defaultValue = false) {
+  //   return prop === undefined || prop === null ? defaultValue : this.parseBool(obj?.hasOwnProperty(prop))
+  // }
+
+  public fireDataEvent(type, params) {
+    return this.emit('sfsConnector', 'data', type, params)
+  }
+
+  public fireLobbyDataEvent(type, params) {
+    return this.emit('zoomLobbyConnector', 'data', type, params)
+  }
+
+  public fireAnimationEvent(type, params) {
+    return this.emit('sfsConnector', 'animation', type, params)
+  }
+
+  public fireRequestEvent(type, params) {
+    return this.emit('sfsConnector', 'request', type, params)
+  }
+
+  // Allows to hook into socket events when game table screen mounts
+  public attachEventHandler(eventHandler: (type: string, event: string, params: any) => void, eventFilter?: string) {
+    const listener = (type: string, event: string, params: any) => {
+      if (eventFilter && eventFilter !== event) {
+        return null
+      }
+      eventHandler(type, event, params)
+    }
+    this.on('sfsConnector', listener)
+    return () => this.detachEventHandler(listener)
+  }
+
+  // Detaches socket event listener when game table screen unmounts
+  public detachEventHandler(listener?: (...args: any[]) => void) {
+    if (listener) {
+      this.removeListener('sfsConnector', listener)
+    } else {
+      this.removeAllListeners('sfsConnector')
+    }
+  }
+}
+
+interface UserList {
+  cards: any
+  seatId: number
+  stake: number
+  username: string,
+  state: string,
+  userId: number,
+  avatarId: number,
+  level: string,
+  device: string,
+  location: string
+}
+
+export class RoomHandler extends SfSBaseConnector {
+  protected sfs: any
+  protected room: any
+  protected userList: Array<UserList> = []
+  protected roomProperties: any
+  protected gameHandId: number
+  protected _pendingResponses = {}
+  protected _responseTimers: any = {}
+  protected playersChanged = false
+  protected isTableShifted = false
+  protected bustOutShown = false
+  protected findingOpponentTimeout = null
+  protected isInit = false
+  protected gameStarted = false
+  protected previousUserSeatId = null
+
+  reserveSeatRequest = reserveSeat.requestMethod
+  takeSeatRequest = takeSeat.requestMethod
+  leaveSeatRequest = leaveSeat.requestMethod
+  getUserTopUpAvailability = topUpLoad.requestMethod
+  topUpUserChips = topUp.requestMethod
+  sendChatMessage = sendChatMessage.requestMethod
+  sendEmoji = sendEmoji.requestMethod
+  getProfitLossDetails = userProfitLoss.requestMethod
+  getUserStatistics = userStatistics.requestMethod
+  userSitOut = sitOut.requestMethod
+  waitingListRequest = waitingList.requestMethod
+  showCardsRequest = showCardsRequest.requestMethod
+  autoPostBBRStateRequest = autoPostBB.requestMethod
+  userActionRequest = userAction.requestMethod
+  setRit = runItTwice.requestMethod
+  getGameHandHistory = tableGetGameHandHistory.requestMethod
+  updatePlayerNotes = playerNotes.requestMethod
+  advancePlayerActionRequest = advancePlayerAction.requestMethod
+  joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
+  lobbyDummyRequest = lobbyDummyRequest
+  leaveZoomGameRequest = leaveZoomGame.requestMethod
+  getRoomDetails = roomDetails.requestMethod
+  gameFastFoldAction = zoomUserAction.requestMethod
+  gamePlayerAction = seatAction.requestMethod
+  quit = tableQuit.requestMethod
+  throwObject = throwObject.requestMethod
+  setStraddle = straddle.requestMethod
+  joinSimilar = joinSimilar.requestMethod
+  getUserBalanceInfo = tableGameBalance.requestMethod
+  initRequest = tableInit.requestMethod
+
+  processExtensionResponse() {
+    return {
+      [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
+      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
+      [CONSTANTS.SEAT_REQUEST]: seatAction,
+      [CONSTANTS.GAME_READY_REQUEST]: gameReady,
+      [CONSTANTS.POT_INFO_REQUEST]: potInfo,
+      [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
+      [CONSTANTS.GAME_START_REQUEST]: gameStart,
+      [CONSTANTS.USER_TURN_REQUEST]: userTurn,
+      [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,
+      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomUserAction,
+      [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
+      [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
+      [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
+      [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
+      [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
+      [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
+      [CONSTANTS.WINNER_INFO_REQUEST]: winnerInfo,
+      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.TOPUP_REQUEST]: topUp,
+      [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
+      [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
+      [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
+      [CONSTANTS.SMILY_REQUEST]: sendEmoji,
+      [CONSTANTS.CHATING_REQUEST]: sendChatMessage,
+      [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
+      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
+      [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
+      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
+      [CONSTANTS.PLAYER_INFO_REQUEST]: playerInfo,
+      [CONSTANTS.SITOUT_REQUEST]: sitOut,
+      [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
+      [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
+      [CONSTANTS.TABLE_RESET]: resetTableData,
+      [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
+      [CONSTANTS.THROW_OBJECT]: throwObject,
+      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
+      [CONSTANTS.DEALER_CHAT]: tableDealerChat,
+      [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance
+    }
+  }
+
+  onConnection() {
+    // console.log('Connected to room')
+  }
+
+  onConnectionLost() {
+    console.log('not connected to room')
+  }
+
+  onRoomJoin(evt) {
+    console.log('room joined', evt, 'Roomhandler')
+  }
+
+  setUserList(userList) {
+    this.userList = userList
+  }
+
+  setRoomData(sfs, roomData) {
+    this.sfs = sfs
+    this.room = roomData
+    this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
+  }
+
+  setGameHandId(evtParams: any) {
+    if (evtParams.room.getVariable('activeGameInfo')) {
+      const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
+      const gameHandId = activeGameInfo?.gameId
+      if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+        this.gameHandId = gameHandId
+      }
+    }
+  }
+
+  setPlayersChanged(arePlayersChanged: boolean) {
+    this.playersChanged = arePlayersChanged
+  }
+
+  setTableShifted(isTableShifted: boolean) {
+    if (this.isTableShifted !== isTableShifted) {
+      this.isTableShifted = isTableShifted
+    }
+  }
+
+  setInit(init:boolean) {
+    if (this.isInit !== init) {
+      this.isInit = init
+    }
+  }
+
+  setBustOutShown(shown: boolean) {
+    if (this.bustOutShown !== shown) {
+      this.bustOutShown = shown
+    }
+  }
+
+  setGameStarted(start:boolean) {
+    if (this.gameStarted !== start) {
+      this.gameStarted = start
+    }
+  }
+
+  setFindingOpponentTimeout(timeout: any) {
+    this.findingOpponentTimeout = timeout
+  }
+
+  clearFindingOpponentTimeout() {
+    if (this.findingOpponentTimeout) {
+      clearTimeout(this.findingOpponentTimeout)
+      this.setFindingOpponentTimeout(null)
+    }
+  }
+
+  handleExtensionResponse(evtParams: any) {
+    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf?.name)
+    this.setGameHandId(evtParams)
+
+    try {
+      const parsedResult = JSON.parse(evtParams.params.getUtfString('data')) || {}
+      const eventName = evtParams.cmd
+      const autoResponseModules = this.processExtensionResponse()
+      const handlerMethod = autoResponseModules[eventName]
+      if (parsedResult) {
+        parsedResult.timestamp = Date.now()
+      }
+      if (this._pendingResponses[eventName]) {
+        this.emit(eventName, parsedResult)
+      } else {
+        if (handlerMethod && handlerMethod.responseHandlers) {
+          for (const handler of handlerMethod.responseHandlers) {
+            if (eventName === handler.triggerAction) {
+              handler.processMethod && handler.processMethod.call(this, parsedResult)
+            }
+          }
+        }
+        // eventObj.emit(eventName, [{ ...parsedResult }])
+      }
+    } catch (err) {
+      console.error('Error in parseResponse method: ', err)
+    }
+  }
+
+  protected setRoomProperties(key, value) {
+    this.roomProperties[key] = value
+  }
+
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
+    return new Promise((resolve, reject) => {
+      // maintain an internal table of event arrival statuses
+      // subscribe to all events
+      // start timer
+      // if timer expires - reject + detach handlers
+      // if all events arrive - resolve + detach handlers
+      if (this.sfs) {
+        const cumulativeResponse = {}
+
+        const waitForResponses = waitEvents && waitEvents.length
+
+        if (waitForResponses) {
+          let responsesRemaining = waitEvents.reduce((count, event) => {
+            return count + (event.count || 1)
+          }, 0)
+
+          const responseHandler = (event, data) => {
+            this._pendingResponses[event.triggerAction]--
+
+            const eventResponse = event.processMethod && event.processMethod.call(this, data)
+
+            if (eventResponse) {
+              if (event.count) {
+                if (cumulativeResponse[event.triggerAction]) {
+                  cumulativeResponse[event.triggerAction].push(eventResponse)
+                } else {
+                  cumulativeResponse[event.triggerAction] = [eventResponse]
+                }
+
+                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
+              } else {
+                cumulativeResponse[event.triggerAction] = eventResponse
+              }
+            }
+
+            if (!--responsesRemaining) {
+              clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
+            }
+          }
+
+          waitEvents.forEach((event) => {
+            this._pendingResponses[event.triggerAction] = event.count || 1
+            if (event.count) {
+              this.on(event.triggerAction, (data) => responseHandler(event, data))
+            } else {
+              this.once(event.triggerAction, (data) => responseHandler(event, data))
+            }
+          })
+
+          this._responseTimers[type] = setTimeout(() => {
+            // Taking out all events which were not supposed to fail and their response is not received.
+            const failedEvents = waitEvents.filter(
+              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
+            )
+
+            waitEvents.forEach((event) => {
+              this._pendingResponses[event.triggerAction] = false
+              this.removeAllListeners(event.triggerAction)
+            })
+
+            if (failedEvents.length) {
+              delete this._responseTimers[type]
+              reject(new Error(`Request ${type} timed out: ${timeout}`))
+            } else {
+              resolve(cumulativeResponse)
+            }
+          }, timeout)
+        } else {
+          this._responseTimers[type] = setTimeout(() => {
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+        }
+
+        try {
+          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.room))
+        } catch (err) {
+          console.error(err)
+          reject(err)
+        }
+      } else {
+        reject(new Error(`SFS is not connected at ${type}`))
+      }
+    })
+  }
+
+  // User action
+  // To be removed/refactored once old game engine implementation is removed
+  gameCallAction() {
+    this.gamePlayerAction(4, 0)
+  }
+
+  gameCheckAction() {
+    this.gamePlayerAction(3, 0)
+  }
+
+  gameFoldAction(actionId) {
+    if (actionId === 7) {
+      this.gamePlayerAction(7, 0)
+    } else {
+      // For zoom game
+      this.gameFastFoldAction(actionId)
+    }
+  }
+
+  gameRaiseAction(raiseAmount) {
+    this.gamePlayerAction(5, raiseAmount)
+  }
+
+  setUserAdvanceAction(actionId) {
+    this.advancePlayerActionRequest(actionId)
+  }
+
+  leaveSeat() {
+    if (this.roomProperties.gameType === 'Zoom') {
+      this.leaveZoomGameRequest()
+    } else {
+      this.leaveSeatRequest()
+    }
+  }
+
+  setShowCards(showCardDetail) {
+    const showCardData = []
+    Object.keys(showCardDetail).forEach((card: string) => {
+      const cardId = this.parseInt(card.slice(-1)) - 1
+      if (showCardDetail[card] === 1) {
+        showCardData.push(cardId)
+      }
+    })
+    return this.showCardsRequest(showCardData)
+  }
+}
+interface JoinedRooms {
+  [name: string] : RoomHandler
+}
+
+interface UserTablesData {
+  [name: string] : Array<string>
+}
+
+export class SfsConnector extends SfSBaseConnector {
+  private readonly address: string
+  constructor(address) {
+    super()
+    this.address = address
+  }
+
+  sfs = null
+  connected = false
+  isReconnectedAfterJoiningTable = false
+  isLoginInProgress = false
+  isConnectionInProgress = false
+  loginRequest = loginRequest
+  getLobbyDetails = lobbyDetails.requestMethod
+  joinRoomRequest = joinRoomRequest
+  leaveRoomRequest = leaveRoomRequest
+  joinZoomGameRequest = joinZoomGame.requestMethod
+  getUserBalanceInfo = userBalanceInfo.requestMethod
+  setTableSettings = setTableSettings.requestMethod
+
+  userTablesWithAddress : UserTablesData = {}
+  userJoinedTables:Array<string> = []
+  joinedRoom : JoinedRooms = {}
+  autoOpenTableData : UserTablesData = {}
+  zoomLobbyServerAddress:Array<string> = []
+  reconnectAttemptCount = 0
+
+  protected _pendingResponses = {}
+  protected _responseTimers: any = {}
+
+  static sessionId = null
+  static username = null
+  static password = null
+  static firebaseToken = null
+
+  static setSessionId(sessionId) {
+    this.sessionId = sessionId
+  }
+
+  static setCredential(username, password) {
+    this.username = username
+    this.password = password
+  }
+
+  static setFirebaseToken(firebaseToken) {
+    this.firebaseToken = firebaseToken
+  }
+
+  get isConnected() {
+    return this.connected
+  }
+
+  async initSFS(username?, password?, firebaseToken?) {
+    if (username && password) {
+      SfsConnector.setCredential(username, password)
+    }
+    if (firebaseToken && username) {
+      SfsConnector.setCredential(username, null)
+      SfsConnector.setFirebaseToken(firebaseToken)
+    }
+
+    Logger.addLog(
+      `InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
+    )
+    Logger.addLog(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
+
+    if (this.sfs?.isConnected) {
+      return
+    }
+
+    if (
+      this.reconnectAttemptCount > 1 &&
+      this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, config.SFS_CONNECTION_CONFIG.timeout))
+    }
+
+    if (!this.isConnectionInProgress) {
+      this.isConnectionInProgress = true
+      const [host, port] = this.address.split(':')
+
+      const configuration = {
+        host: host,
+        port: parseInt(port),
+        zone: config.SFS_SERVER.zone,
+        useSSL: config.SFS_SERVER.useSSL,
+        // debug: true,
+      }
+      // Create SmartFox client instance
+      this.sfs = new SFS2X.SmartFox(configuration)
+      // this.sfs = address
+
+      // Add event listeners
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+
+      // Connect to SFS2X
+      this.sfs.connect()
+    }
+  }
+
+  disconnect() {
+    this.sfs.disconnect()
+  }
+
+  logout() {
+    this.sfs.addEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
+    this.sfs.send(new SFS2X.LogoutRequest())
+  }
+
+  processExtensionResponse() {
+    return {
+      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
+      [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
+      [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
+      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
+      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [CONSTANTS.THEME_ENGINE]: setTableSettings
+    }
+  }
+
+  handleExtensionResponse(evtParams: any) {
+    try {
+      if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
+        Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
+      }
+
+      if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
+        this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
+      }
+
+      if (
+        evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
+      JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
+      ) {
+        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
+      } else {
+        if (this.joinedRoom[evtParams?.room?._name]) {
+          this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+        } else {
+          const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
+          const eventName = evtParams.cmd
+          const autoResponseModules = this.processExtensionResponse()
+          const handlerMethod = autoResponseModules[eventName]
+          if (this._pendingResponses[eventName]) {
+            this.emit(eventName, parsedResult)
+          }
+          else {
+            if (handlerMethod && handlerMethod.responseHandlers) {
+              for (const handler of handlerMethod.responseHandlers) {
+                if (eventName === handler.triggerAction) {
+                  handler.processMethod && handler.processMethod.call(this, parsedResult)
+                }
+              }
+            }
+          }
+        }
+      }
+    } catch (e) {
+      console.error('Error in handleExtensionResponse', e)
+    }
+  }
+
+  removeAllSfsListeners() {
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
+    this.sfs.enableLagMonitor(false)
   }
 
   removeEventListeners(eventName, listenerName) {
@@ -96,6 +672,13 @@ export class SfsConnector {
 
   onConnectionLost(evtParams) {
     const reason = evtParams.reason
+    this.connected = false
+    this.isLoginInProgress = false
+    this.isConnectionInProgress = false
+    Logger.addLog(`Disconnected ${reason} address - ${this.address}`)
+
+    this.emit('disconnected', reason)
+
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         console.error('A disconnection occurred due to inactivity')
@@ -104,206 +687,322 @@ export class SfsConnector {
       } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
         console.error('You have been banned by the moderator')
       } else {
-        console.error('A disconnection occurred due to unknown reason; please check the server log')
+        console.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
       }
     } else {
+      Logger.addLog(`Disconnected from ${this.address}`)
+      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+        SfsConnector.setSessionId(null)
+      }
+      this.removeAllListeners()
+      this.removeAllSfsListeners()
     }
   }
 
   getConnection(evtParams: any) {
     if (evtParams.success) {
-      console.info('Connected to SmartFoxServer 2X!')
+      this.emit('connected', evtParams)
+      this.isLoginInProgress = true
+      this.reconnectAttemptCount = 0
+      if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+        this.loginRequest(
+          SfsConnector.username,
+          SfsConnector.password,
+          SfsConnector.sessionId,
+          SfsConnector.firebaseToken,
+        )
+      } else {
+        this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
+      }
+      Logger.addLog(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
-      console.info('Connection failed. Is the server running at all?')
+      this.connected = false
+      this.isLoginInProgress = false
+      this.isConnectionInProgress = false
+      Logger.addLog(`Connection failed. Is the server running at all? - ${this.address}`)
+      ++this.reconnectAttemptCount
+      this.emit('connection_failed')
+      if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
+        this.emit('disconnected', 'Connection failed to Server')
+      }
     }
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful!')
+    Logger.addLog(`Login successful! for ${this.address}`)
+    this.sfs.enableLagMonitor(true, 3)
+    if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
+      this.joinRoomRequest(LOBBY_ROOM_NAME)
+    }
+    if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
+      const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
+      const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      this.userTablesWithAddress = {}
+      this.userJoinedTables = []
+      Object.keys(serverRoomSetMap).forEach((serverAddress) => {
+        if (serverRoomSetMap[serverAddress].length > 0) {
+          serverRoomSetMap[serverAddress].forEach((tableName) => {
+            const [address] = serverAddress.split(';')
+            if (tableName && tableName.includes('Lobby_ZOOM_')) {
+              if (!this.zoomLobbyServerAddress.includes(address)) {
+                this.zoomLobbyServerAddress.push(address)
+              }
+            } else {
+              this.userJoinedTables.push(tableName)
+            }
+
+            if (!this.userTablesWithAddress[address]) {
+              this.userTablesWithAddress[address] = [tableName]
+            } else {
+              this.userTablesWithAddress[address].push(tableName)
+            }
+          })
+        }
+      })
+
+      this.autoOpenTableData = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
+      SfsConnector.setSessionId(sessionId)
+    }
+    // this.emit('login_success', evtParams)
   }
 
-  onLoginError(evtParams: any) {
-    console.info('Login failure: ' + evtParams.errorMessage)
+  onLogout() {
+    Logger.addLog(`Logout from ${this.address}`)
+    this.connected = false
   }
 
-  onJoinSecondRoom(evtParams) {
-    console.info("onJoinSecondRoom method called ", evtParams.room._name)
-    const room = evtParams.room
-    // eventObj.emit('roomData', room)
+  autoOpenTables() {
+    const openTableList = []
+    // We get already joined rooms data in main lobby server
+    Object.keys(this.autoOpenTableData).forEach((serverAddress) => {
+      if (this.autoOpenTableData[serverAddress].length > 0) {
+        this.autoOpenTableData[serverAddress].forEach((tableName) => {
+          if (tableName.includes('Lobby_ZOOM_')) {
+            // Do Nothing
+          } else {
+            openTableList.push({
+              roomId: tableName,
+              serverAddress: serverAddress,
+              newGameEngine: true,
+              gameId: 1,
+              id: tableName.replaceAll(' ', '-') + uuid(),
+              lobbyId: 11,
+            })
+          }
+        })
+      }
+    })
+
+    this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
+
+    // Once auto open table is called, reinitializing `autoOpenTableData`
+    // to prevent opening of table again and initializing issue
+    this.autoOpenTableData = {}
   }
 
-  onRoomJoined(evtParams: any) {
-    console.info('onRoomJoined called ', evtParams.room._name)
-    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onJoinSecondRoom, this)
-    // this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onJoinSecondRoomError, this)
-    // this.sfs.send(new SFS2X.JoinRoomRequest('200Sec Turn Time 100001135'))
-  }
+  setZoomLobbyData(data, restored = false) {
+    // This method is just for zoom lobby
+    // Saving and connecting to user's lobby when zoom lobby is connected
+    data.forEach((tableName) => {
+      if (tableName.includes('Lobby_ZOOM_')) {
+        if (!restored) {
+          this.joinRoomRequest(tableName)
+        }
+        const room = this.sfs.getRoomByName(tableName)
+        const {
+          isJoinSimilarTableAllowed,
+          maxPlayersPerUser: maxTablesPerUser,
+          configId,
+        } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
+        joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: room._name, lobbyAddress: this.address })
+      }
+    })
 
-  onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams.errorMessage)
-  }
-
-  parseResponse(eventName, params) {
-    try {
-      const parsedResult = JSON.parse(params.getUtfString('data'))
-      console.info(eventName, parsedResult)
-      // eventObj.emit(eventName, [{ ...parsedResult }])
-    } catch (err) {
-      console.error('Error in parseResponse method: ', err)
+    if (restored) {
+      this.emit('zoom-lobby-restored')
     }
   }
 
-  handleExtensionResponse(evtParams: any) {
-    switch (evtParams.cmd) {
-      case CONSTANTS.ROOM_DETAILS_REQUEST:
-        this.parseResponse(CONSTANTS.ROOM_DETAILS, evtParams.params)
-        break
+  // TODO: Need to refactor emitAsync
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
+    return new Promise((resolve, reject) => {
+      // maintain an internal table of event arrival statuses
+      // subscribe to all events
+      // start timer
+      // if timer expires - reject + detach handlers
+      // if all events arrive - resolve + detach handlers
+      if (this.sfs) {
+        const cumulativeResponse = {}
 
-      case CONSTANTS.GAME_INIT_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_INIT, evtParams.params)
-        break
+        const waitForResponses = waitEvents && waitEvents.length
 
-      case CONSTANTS.SEAT_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.SEAT_INFO, evtParams.params)
-        break
+        if (waitForResponses) {
+          let responsesRemaining = waitEvents.reduce((count, event) => {
+            return count + (event.count || 1)
+          }, 0)
 
-      case CONSTANTS.POT_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.POT_INFO, evtParams.params)
-        break
+          const responseHandler = (event, data) => {
+            this._pendingResponses[event.triggerAction]--
 
-      case CONSTANTS.SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.SEAT, evtParams.params)
-        break
+            const eventResponse = event.processMethod && event.processMethod.call(this, data)
 
-      case CONSTANTS.GAME_START_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_START, evtParams.params)
-        break
+            if (eventResponse) {
+              if (event.count) {
+                if (cumulativeResponse[event.triggerAction]) {
+                  cumulativeResponse[event.triggerAction].push(eventResponse)
+                } else {
+                  cumulativeResponse[event.triggerAction] = [eventResponse]
+                }
 
-      case CONSTANTS.HOLE_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.HOLE_CARDS, evtParams.params)
-        break
+                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
+              } else {
+                cumulativeResponse[event.triggerAction] = eventResponse
+              }
+            }
 
-      case CONSTANTS.USER_TURN_REQUEST:
-        this.parseResponse(CONSTANTS.USER_TURN, evtParams.params)
-        break
+            if (!--responsesRemaining) {
+              clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
+            }
+          }
 
-      case CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST:
-        this.parseResponse(CONSTANTS.ADVANCE_PLAYER_ACTION, evtParams.params)
-        break
+          waitEvents.forEach((event) => {
+            this._pendingResponses[event.triggerAction] = event.count || 1
+            if (event.count) {
+              this.on(event.triggerAction, (data) => responseHandler(event, data))
+            } else {
+              this.once(event.triggerAction, (data) => responseHandler(event, data))
+            }
+          })
 
-      case CONSTANTS.DEALER_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.DEALER_CARDS, evtParams.params)
-        break
+          this._responseTimers[type] = setTimeout(() => {
+            // Taking out all events which were not supposed to fail and their response is not received.
+            const failedEvents = waitEvents.filter(
+              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
+            )
 
-      case CONSTANTS.WINNER_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.WINNER_INFO, evtParams.params)
-        break
+            waitEvents.forEach((event) => {
+              this._pendingResponses[event.triggerAction] = false
+              this.removeAllListeners(event.triggerAction)
+            })
 
-      case CONSTANTS.GAME_READY_REQUEST:
-        this.parseResponse(CONSTANTS.GAME_READY, evtParams.params)
-        break
+            if (failedEvents.length) {
+              delete this._responseTimers[type]
+              reject(new Error(`Request ${type} timed out: ${timeout}`))
+            } else {
+              resolve(cumulativeResponse)
+            }
+          }, timeout)
+        } else {
+          this._responseTimers[type] = setTimeout(() => {
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+        }
 
-      case CONSTANTS.HAND_STRENGTH_REQUEST:
-        this.parseResponse(CONSTANTS.HAND_STRENGTH, evtParams.params)
-        break
+        try {
+          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.sfs.getRoomByName(roomName)))
+        } catch (err) {
+          console.error(err)
+          reject(err)
+        }
+      } else {
+        reject(new Error(`SFS is not connected at ${type}`))
+      }
+    })
+  }
 
-      case CONSTANTS.WAIT_LIST_STATUS_REQUEST:
-        this.parseResponse(CONSTANTS.WAIT_LIST_STATUS, evtParams.params)
-        break
+  onPingPong() {
+    this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
+  }
 
-      case CONSTANTS.PLAYER_INFO_REQUEST:
-        this.parseResponse(CONSTANTS.PLAYER_INFO, evtParams.params)
-        break
+  onLoginError(evtParams: any) {
+    this.connected = false
+    this.isLoginInProgress = false
+    this.emit('login_failure', evtParams)
+    // Error code 2 indicates user already login in server
+    // Error code 3 wrong password
+    // Error code 7 server full
+    if (evtParams.errorCode === 2 || evtParams.errorCode === 7) {
+      this.disconnect()
+    }
+    Logger.addLog(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
+  }
 
-      case CONSTANTS.REQUEST_STATUS_REQUEST:
-        this.parseResponse(CONSTANTS.REQUEST_STATUS, evtParams.params)
-        break
+  onRoomJoined(evtParams: any) {
+    try {
+      Logger.addLog(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
+      if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
+        let configId = null
+        if (evtParams.room.getVariable('GameRoomProperties')) {
+          configId = JSON.parse(evtParams.room?.getVariable('GameRoomProperties')?._value)?.configId ?? null
+        }
+        this.emit('room_joined', { roomName: evtParams.room.name, ...(configId && { configId }) })
+        if (evtParams.room._name.includes('Lobby_ZOOM_')) {
+          const {
+            isJoinSimilarTableAllowed,
+            maxPlayersPerUser: maxTablesPerUser,
+            configId,
+          } = JSON.parse(evtParams.room.getVariable('ZoomLobbyRoomProperties')._value)
+          joinedZoomLobby.set(configId, {
+            isJoinSimilarTableAllowed,
+            maxTablesPerUser,
+            lobbyName: evtParams.room._name,
+            lobbyAddress: this.address
+          })
+        } else {
+          this.joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
+        }
+      }
+      if (evtParams.room?._name === LOBBY_ROOM_NAME) {
+        this.isLoginInProgress = false
+        this.isConnectionInProgress = false
+        setTimeout(() => {
+          this.connected = true
+          this.emit('login_success', {
+            ...evtParams,
+            zoomLobbyServerAddress: this.zoomLobbyServerAddress,
+            userTablesWithAddress: this.userTablesWithAddress,
+          })
+        }, 100)
+      }
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+    } catch (e) {
+      Logger.addLog(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
+    }
+  }
 
-      case CONSTANTS.RESERVE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.RESERVE_SEAT, evtParams.params)
-        break
+  onRoomJoinError(evtParams: any) {
+    Logger.addLog(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
+    this.emit('room_join_error', evtParams)
+    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+  }
 
-      case CONSTANTS.TAKE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.TAKE_SEAT, evtParams.params)
-        break
+  onUserExitRoom(evtParams: any) {
+    Logger.addLog('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    this.removeEventListeners(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
+  }
 
-      case CONSTANTS.LEAVE_SEAT_REQUEST:
-        this.parseResponse(CONSTANTS.LEAVE_SEAT, evtParams.params)
-        break
+  onReconnect() {
+    Logger.addLog(`Reconnecting - ${this.address}`)
+    Logger.addLog(`isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    if (!this.isConnectionInProgress || !this.isLoginInProgress) {
+      this.removeAllSfsListeners()
+      // when reconnecting we want to get the latest session id from main lobby
+      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+        SfsConnector.setSessionId(null)
+      }
+      this.connected = false
+      this.initSFS()
+      this.emit('reconnected')
+    }
+  }
 
-      case CONSTANTS.TOPUP_LOAD_REQUEST:
-        this.parseResponse(CONSTANTS.TOPUP_LOAD, evtParams.params)
-        break
-
-      case CONSTANTS.TOPUP_REQUEST:
-        this.parseResponse(CONSTANTS.TOPUP, evtParams.params)
-        break
-
-      case CONSTANTS.CHATING_REQUEST:
-        this.parseResponse(CONSTANTS.CHATTING, evtParams.params)
-        break
-
-      case CONSTANTS.SMILY_REQUEST:
-        this.parseResponse(CONSTANTS.SMILY, evtParams.params)
-        break
-
-      case CONSTANTS.USERS_PROFIT_LOSS_REQUEST:
-        this.parseResponse(CONSTANTS.USER_PROFIT_LOSS, evtParams.params)
-        break
-
-      case CONSTANTS.USER_STATISTICS_REQUEST:
-        this.parseResponse(CONSTANTS.USER_STATISTICS, evtParams.params)
-        break
-
-      case CONSTANTS.SITOUT_REQUEST:
-        this.parseResponse(CONSTANTS.SITOUT, evtParams.params)
-        break
-
-      case CONSTANTS.WAITING_LIST_REQUEST:
-        this.parseResponse(CONSTANTS.WAITING_LIST, evtParams.params)
-        break
-
-      case CONSTANTS.SHOW_CARDS_REQUEST:
-        this.parseResponse(CONSTANTS.SHOW_CARDS, evtParams.params)
-        break
-
-      case CONSTANTS.AUTO_POST_BB_REQUEST:
-        this.parseResponse(CONSTANTS.AUTO_POST_BB, evtParams.params)
-        break
-
-      case CONSTANTS.USER_ACTION_REQUEST:
-        this.parseResponse(CONSTANTS.USER_ACTION, evtParams.params)
-        break
-
-      case CONSTANTS.RIT_REQUEST:
-        this.parseResponse(CONSTANTS.RIT, evtParams.params)
-        break
-
-      case CONSTANTS.PLAYER_NOTES_REQUEST:
-        this.parseResponse(CONSTANTS.PLAYER_NOTES, evtParams.params)
-        break
-
-      case CONSTANTS.STRADDE_REQUEST:
-        this.parseResponse(CONSTANTS.STRADDLE, evtParams.params)
-        break
-
-      case CONSTANTS.JOIN_GAME_REQUEST:
-        this.parseResponse(CONSTANTS.JOIN, evtParams.params)
-        break
-
-      case CONSTANTS.QUIT_TABLE_REQUEST:
-        this.parseResponse(CONSTANTS.QUIT_TABLE, evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_REQUEST_STATUS:
-        console.info('lobby.request_status', evtParams.params)
-        break
-
-      case CONSTANTS.LOBBY_DUMMY_REQUEST:
-        console.info('lobby.request_dummy')
-        break
+  setReconnectedAfterJoiningTable(value: boolean) {
+    if (value !== this.isReconnectedAfterJoiningTable) {
+      this.isReconnectedAfterJoiningTable = value
     }
   }
 }

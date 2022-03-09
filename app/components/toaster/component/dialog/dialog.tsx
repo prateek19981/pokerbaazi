@@ -13,6 +13,7 @@ import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 
 import { makeStyles } from './dialog.style'
+import SorryIcon from '../../assets/sorry-icon.svg'
 
 interface DialogMessageItem {
   label: string,
@@ -38,6 +39,7 @@ const getInfoIcon = (status) => {
     case 'requested': return <OrangeInfoIcon height={76} width={76}/>
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>
     case 'success': return <SuccessInfoIcon height={76} width={76}/>
+    case 'sorry': return <SorryIcon height={76} width={76}/>
     default: return <BlueInfoIcon height={76} width={76}/>
   }
 }

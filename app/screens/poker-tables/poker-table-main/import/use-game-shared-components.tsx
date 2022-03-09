@@ -22,15 +22,20 @@ interface Modal {
   addMessage?: (arg1) => void
 }
 
+interface MenuModal{
+  exitZoomTable?: () => void
+}
+
 interface Tabs {
   toggleTabTimer: (tableIndex: number, showTabTimer, duration?: number) => void
   showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
   hideTabCards: (tableIndex: number, duration?: number) => void
   setTabTimer: (tableIndex: number, time: number|string) => void
+  updateGameId: (tableIndex: number, gameId: number) => void
 }
 
 export interface SharedComponentsRef {
-  menu: MutableRefObject<Modal>
+  menu: MutableRefObject<Modal & MenuModal>
   settings: MutableRefObject<Modal>
   theme: MutableRefObject<Modal>
   playerDetails: MutableRefObject<Modal>

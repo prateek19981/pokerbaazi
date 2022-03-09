@@ -15,7 +15,7 @@ const schoolRootStoreProps = {
   Courses: types.optional(PokerSchoolCoursesModel, {}),
   Home: types.optional(PokerSchoolHomeModel, {}),
   Feeds: types.optional(PokerSchoolFeedsModel, {}),
-  Badge: types.optional(PokerSchoolBadgeModel,{}),
+  Badge: types.optional(PokerSchoolBadgeModel, {}),
 }
 
 const initialState = {

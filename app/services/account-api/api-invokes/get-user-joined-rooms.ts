@@ -1,0 +1,26 @@
+import ApiService from '../network/api-service'
+import { BaseApiHandler, APIResult } from '../network/api-types'
+
+import { API_PATH, API_OK } from '../network/api-constants'
+import { config } from '@config'
+
+export class GetUserJoinedRooms implements BaseApiHandler {
+  /**
+   * Function to invoke GET API to fetch zoom game listing
+   */
+  async invoke(): Promise<APIResult> {
+    const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_JOINED_ROOMS}`, {
+      baseURL: config.ZOOM_GAME_BASE_URL,
+      extras: {
+        timeout: config.APP_REMOTE_CONFIG.timeout
+      }
+    })
+    console.log("RESULT", result)
+    const { data = {}, kind = '' } = result
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    } else {
+      throw new Error(result)
+    }
+  }
+}

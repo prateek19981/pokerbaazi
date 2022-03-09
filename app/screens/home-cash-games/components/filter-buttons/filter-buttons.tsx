@@ -10,21 +10,31 @@ import { useStores } from '@models'
 
 import { makeStyles } from './filter-buttons.styles'
 
-const filters = [
+const allFilters = [
+  { title: 'Texas', key: 'gameTypeTexas' },
+  { title: 'PLO', key: 'gameTypePlo' },
+  { title: 'Zoom', key: 'Zoom' },
+  { title: 'Low', key: 'blindsLow' },
+  { title: 'Mid', key: 'blindsMid' },
+  { title: 'High', key: 'blindsHigh' },
+]
+
+const zoomDisabledFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
-  { title: 'High', key: 'blindsHigh' }
+  { title: 'High', key: 'blindsHigh' },
 ]
 
 export interface FilterButtonsProps {
   filterDetails: any
+  onPress: () => void | null
 }
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails } = props
+  const { filterDetails, onPress } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -32,6 +42,8 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const { zoomDisabled } = store.AppStaticConfigStore
+  const filters = zoomDisabled ? zoomDisabledFilters : allFilters
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
@@ -57,8 +69,14 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const onPressButtonFilter = (index) => {
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
+
+    if (key === 'Zoom' && onPress) {
+      onPress()
+      return
+    }
     const gameTexas = filterValues[0]
     const gamePlo = filterValues[1]
+    const gameZoom = filterValues[2]
 
     const newValue = !value
 
@@ -91,10 +109,12 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     Animated.parallel(animations).start(() => {
       InteractionManager.runAfterInteractions(() => {
-        if (key === 'gameTypePlo' && gameTexas.value) {
-          filterDetails.applyFilter({ gameTypeTexas: false, [key]: newValue })
-        } else if (key === 'gameTypeTexas' && gamePlo.value) {
-          filterDetails.applyFilter({ gameTypePlo: false, [key]: newValue })
+        if (key === 'gameTypePlo' && (gameTexas.value || gameZoom.value)) {
+          filterDetails.applyFilter({ gameTypeTexas: false, Zoom: false, [key]: newValue })
+        } else if (key === 'gameTypeTexas' && (gamePlo.value || gameZoom.value)) {
+          filterDetails.applyFilter({ gameTypePlo: false, Zoom: false, [key]: newValue })
+        } else if (key === 'Zoom' && (gameTexas.value || gamePlo.value)) {
+          filterDetails.applyFilter({ gameTypeTexas: false, gameTypePlo: false, [key]: newValue })
         } else {
           filterDetails.applyFilter({ [key]: newValue })
         }

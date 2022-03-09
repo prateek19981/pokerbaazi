@@ -278,7 +278,9 @@
     "removeCardMessage": "Are you sure you want to delete this Card?",
     "bonusInfo": "Bonus Info",
     "digiLockerUrlError": "We are facing some technical issues, please try again later or contact support",
-    "dailyLimitExhaustHeading": "Your Withdrawal Will Not Be Instant"
+    "dailyLimitExhaustHeading": "Your Withdrawal Will Not Be Instant",
+    "warning": "Oops!",
+    "allTablesOccupied": "All Swift tables are occupied. Please try again in a minute."
   },
 
   "authApi": {
@@ -453,6 +455,7 @@
     "topUpNotSitting": "You can top-up only after you take seat on this table",
     "topUpMinBalance": "Your balance is less than the minimum top-up amount",
     "topUpInsufficientFunds": "Insufficient funds available",
+    "somethingWentWrong": "Something went wrong",
     "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?",
     "buyInInsufficient": "Insufficient funds available",
     "buyInSeatReserved": "You got a little late. This seat is already taken. Choose a different seat or table",

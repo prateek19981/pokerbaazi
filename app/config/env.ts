@@ -25,12 +25,21 @@ export default {
     randomizationFactor: 0,
   },
 
+  SFS_CONNECTION_CONFIG: {
+    timeout: 5000,
+    reconnectionAttempts: Infinity,
+  },
+
   // New connector
   NEW_HOST: '13.127.131.128',
   NEW_PORT: 9933,
   NEW_USE_SSL: true,
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
+
+  // Sfs Port
+  // SFS_ADDRESS: '3.6.194.29:8080',
+  SFS_ADDRESS: 'zoomain.alphabetabox.com:8443',
 
   // App update
   UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
@@ -95,6 +104,7 @@ export default {
     dealAction: enableViewModals && true,
     pokerModalDeal: enableViewModals && true,
     pokerModalMeter: enableViewModals && true,
+    findingOpponents: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,
@@ -107,6 +117,7 @@ export default {
     pokerModalChat: enableMainModals && true,
     pokerModalBuyIn: enableMainModals && true,
     pokerModalTopUp: enableMainModals && true,
+    zoomModalBuyIn: enableMainModals && true
   },
 
   BAAZI_CARE: 'https://www.pokerbaazi.com/responsible-gaming',

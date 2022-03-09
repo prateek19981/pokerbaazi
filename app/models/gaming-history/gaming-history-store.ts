@@ -22,7 +22,8 @@ export const GamingHistoryModel = types
       tournamentName: '',
       winLoss: '',
       hands: [],
-      rank: 0
+      rank: 0,
+      tourTypeId: 0,
     },
     handHistorySummaryList: [],
     handHistoryDetail: {
@@ -172,8 +173,8 @@ export const GamingHistoryModel = types
       try {
         self.isHandHistoryDetailLoading = true
         const payload = [
-          { key: 'game_type', value: self.gameType },
-          { key: 'hand_id', value: self.handsHistory.hands[self.selectedHandIndex].handId }
+          { key: 'game_type', value: (self.handsHistory.tourTypeId === 13 ? 'zoompoker' : self.gameType) },
+          { key: 'hand_id', value: self.handsHistory.hands[self.selectedHandIndex].handId },
         ]
         const data = yield Api.getHandHistoryDetail(payload)
         const { msg } = data

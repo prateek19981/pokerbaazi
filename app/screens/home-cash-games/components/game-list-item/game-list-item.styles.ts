@@ -38,6 +38,37 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  ZoomGameTypeBadge: {
+    position: 'absolute',
+    top: 2,
+    left: 100,
+    overflow: 'hidden',
+    elevation: 1000,
+    zIndex: 100,
+    alignItems: "center",
+  } as ViewStyle,
+
+  Badge: {
+    position: 'absolute',
+    top: 2,
+    left: 105,
+    overflow: 'hidden',
+    elevation: 1000,
+    flexDirection: "row",
+    alignItems: "center",
+    zIndex: 1
+  },
+
+  ZoomBadgeText: {
+    position: "absolute",
+    left: 124,
+    top: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    zIndex: 100
+
+  } as TextStyle,
+
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
@@ -107,6 +138,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
+  } as TextStyle,
+
+  ZoomListBackgroundImg: {
+    position: 'absolute',
+    top: 17,
+    right: -3,
+    width: 34,
+    height: 50,
+  } as ImageStyle,
+
+  RITBlock: {
+    borderTopWidth: 1,
+    borderColor: colors.palette.greyEB,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 3
+  } as ViewStyle,
+
+  RITText: {
+    fontSize: 11,
+    color: colors.palette.grayBD,
+    marginLeft: 3
+  } as TextStyle,
+
+  TestLabel: {
+    fontSize: 6,
+    position: 'absolute',
+    top: 15,
+    left: 8
   } as TextStyle,
 
   CardViewCustomPractice: {

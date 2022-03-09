@@ -1,0 +1,130 @@
+import reverse from 'lodash/reverse'
+import { RoomHandler } from '../../connector'
+import { Sentry } from '../../../sentry'
+import { GAME_HAND_HISTORY } from '../sfs-connector-methods'
+
+function getCardRank(this: RoomHandler, rank: string) {
+  if (rank === '11') return 'J'
+  else if (rank === '12') return 'Q'
+  else if (rank === '13') return 'K'
+  else if (rank === '14') return 'A'
+  else {
+    Sentry.log(`Not found rank in HandHistoryResponse: ${JSON.stringify({ rank })}`)
+    return null
+  }
+}
+
+function getFormattedCards(this: RoomHandler, cards: any) {
+  const result = []
+
+  if (cards) {
+    cards.forEach((card) => {
+      const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
+      const cardName = card.slice(cardNo.length, cardNo.length + 1)
+      result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
+    })
+  }
+
+  return result
+}
+
+function getPlayerDetails(this: RoomHandler, playerDetails: any) {
+  const result = []
+
+  if (playerDetails) {
+    playerDetails.forEach(player => {
+      result.push({
+        username: this.parseString(player.playerName),
+        winningAmount: this.parseFloat(player.winAmount),
+        winType: this.parseString(player.winType),
+        cardFlip: this.parseBool(player.isCardFlip),
+        userPosition: this.parseString(player.playerPosition),
+        holeCards: getFormattedCards.call(this, player.holeCards),
+        isFold: this.parseBool(player.isFold),
+        isMuck: this.parseBool(player.isMuck),
+        handRank: player.handRankList.map(item => ({ rank: item.handRank, isWin: item.isWin })),
+      })
+    })
+  }
+
+  return result
+}
+
+function getUserAction(this: RoomHandler, roundDetail: any, playerPositionMap: any) {
+  const result = []
+
+  if (roundDetail) {
+    roundDetail.forEach(playerAction => {
+      result.push({
+        username: playerAction.playerName,
+        userAction: playerAction.playerAction,
+        amount: playerAction.betAmount,
+        userPosition: playerPositionMap[playerAction.playerName],
+        time: playerAction.timeStamp,
+      })
+    })
+  }
+
+  return result
+}
+
+function getRoundDetails(this: RoomHandler, roundDetails: any, playerDetailsData: any) {
+  const result = { preFlop: [], flop: [], turn: [], river: [] }
+
+  const playerPositionMap = playerDetailsData.reduce((previousValue, currentValue) => ({
+    ...previousValue,
+    [currentValue.playerName]: currentValue.playerPosition,
+  }), {})
+
+  if (roundDetails) {
+    result.preFlop = getUserAction.call(this, roundDetails['PREFLOP'], playerPositionMap)
+    result.flop = getUserAction.call(this, roundDetails['FLOP'], playerPositionMap)
+    result.turn = getUserAction.call(this, roundDetails['TURN'], playerPositionMap)
+    result.river = getUserAction.call(this, roundDetails['RIVER'], playerPositionMap)
+  }
+
+  return result
+}
+
+function processGameHandHistoryDetails(this: RoomHandler, response: any) {
+  const source = response
+  const result: any = { success: true, handHistory: [] }
+
+  if (source.playersHandHistorySet && source.playersHandHistorySet) {
+    const hands: any = Object.values(source.playersHandHistorySet)
+    const reverseHands = reverse(hands)
+
+    for (const hand of reverseHands) {
+      result.handHistory.push({
+        handId: this.parseInt(hand.handId),
+        numberOfPlayers: this.parseInt(hand.numberOfPlayers),
+        hasRit: this.parseBool(hand.hasRit),
+        numberOfHoleCards: this.parseInt(hand.numberOfHoleCards),
+        communityCards: hand?.communityCards && hand?.communityCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityCards),
+        communityCardsRIT: this.parseBool(hand.hasRit) && hand?.communityRITCards && hand?.communityRITCards.length === 0 ? Array(5).fill('CB') : getFormattedCards.call(this, hand.communityRITCards),
+        playerDetails: getPlayerDetails.call(this, hand.playerDetailsData),
+        roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
+        totalPot: this.parseFloat(hand.totalPot),
+      })
+    }
+  }
+  return result
+}
+
+async function getGameHandHistory(this: RoomHandler) {
+  try {
+    const response: any = await this.emitAsync(
+      GAME_HAND_HISTORY, null, [{
+        triggerAction: GAME_HAND_HISTORY,
+        processMethod: processGameHandHistoryDetails,
+      }],
+    )
+    return response[GAME_HAND_HISTORY]
+  } catch {
+    return { success: false, handHistory: [] }
+  }
+}
+
+export default {
+  requestMethod: getGameHandHistory,
+}

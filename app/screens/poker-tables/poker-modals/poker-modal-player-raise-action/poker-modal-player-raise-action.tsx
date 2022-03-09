@@ -104,7 +104,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onRaiseRequest = async () => {
-      const raiseAmount = validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
+      const raiseAmount = table.newGameEngine ? validateRaiseValue(raiseValue) : validateRaiseValue(raiseValue - gameState.state?.currentBetAmount)
       await table.c.gameRaiseAction(raiseAmount)
       hide()
     }

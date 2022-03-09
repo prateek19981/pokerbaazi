@@ -37,6 +37,9 @@
     android:requestLegacyExternalStorage="true"
     android:supportsRtl="false"
     tools:replace="android:supportsRtl"
+    android:usesCleartextTraffic="true"
+    tools:targetApi="28"
+    tools:ignore="GoogleAppIndexingWarning"
     >
     <meta-data
       android:name="expo.modules.updates.EXPO_UPDATE_URL"
@@ -153,7 +156,7 @@
         tools:replace="android:resource" />
     </provider>
 
-  <!-- Define a FacebookContentProvider for sharing content over facebook app -->
+    <!-- Define a FacebookContentProvider for sharing content over facebook app -->
     <provider
       android:authorities="@string/facebook_content_provider"
       android:name="com.facebook.FacebookContentProvider"

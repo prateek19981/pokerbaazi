@@ -364,6 +364,7 @@ const PokerModalChatComponent = memo(
     const chatBlockSection = useRef(null)
 
     const store = useStores()
+    const table = store.PokerTables.activeTable
     const authDetails = store.AuthStore
     const { userNickname: username } = authDetails
     const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
@@ -727,7 +728,7 @@ const PokerModalChatComponent = memo(
           replyMessageType,
           voiceDuration,
         } = item
-        const isSelf = name === username
+        const isSelf = name === username || name === 'You'
         return (
           <ChatItem
             avatarId={avatarId}
@@ -970,13 +971,18 @@ const PokerModalChatComponent = memo(
                     multiline={true}
                   />
                   <View style={styles.SendMsgIconContainer}>
-                    <CustomTouchableOpacity style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]} onPress={checkPermissionAudio}>
-                      <AnimatedFastImage
-                        source={images['image_audio_note']}
-                        style={[styles.StartRecordButton, { opacity: iconOpacity }]}
-                        resizeMode="contain"
-                      />
-                    </CustomTouchableOpacity>
+                    {!table?.newGameEngine && (
+                      <CustomTouchableOpacity
+                        style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
+                        onPress={checkPermissionAudio}
+                      >
+                        <AnimatedFastImage
+                          source={images['image_audio_note']}
+                          style={[styles.StartRecordButton, { opacity: iconOpacity }]}
+                          resizeMode="contain"
+                        />
+                      </CustomTouchableOpacity>
+                    )}
                     <CustomTouchableOpacity style={[styles.SendButtonContainer, { zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)) }]} onPress={submitText}>
                       <AnimatedFastImage
                         source={images['image_send_button']}

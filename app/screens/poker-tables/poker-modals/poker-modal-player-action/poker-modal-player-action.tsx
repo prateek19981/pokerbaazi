@@ -50,7 +50,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const fold = async () => {
       commonModalRef?.current && commonModalRef.current.hide()
       hide()
-      await table.c.gameFoldAction()
+      await table.c.gameFoldAction(7)
     }
 
     const hideCommonModal = () => {
@@ -80,9 +80,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     return (
       <>
-        <PokerModalCommon ref={commonModalRef}/>
+        <PokerModalCommon ref={commonModalRef} />
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {actionData?.fold ? (
+          {actionData?.fold ?(
             <Button
               title={'Fold'}
               containerStyle={styles.ButtonCommon}
@@ -93,7 +93,11 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           ) : null}
           {actionData?.callAmount ? (
             <Button
-              title={`Call ${store.PokerTables.getFormattedBalance(actionData.callAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)}`}
+              title={`Call ${store.PokerTables.getFormattedBalance(
+                actionData.callAmount,
+                gameState.state?.gameBigBlind,
+                gameState.state?.isTourney,
+              )}`}
               containerStyle={styles.ButtonCommon}
               buttonStyle={styles.ButtonCall}
               titleStyle={styles.TableButtonTitle}

@@ -26,9 +26,10 @@ export class GetTableHistory implements BaseApiHandler {
           internal_ref: internalRef,
           minigames_type_id: miniGamesTypeId,
           start_datetime: startGameTime,
-          win_loss: winLoss
+          win_loss: winLoss,
+          game_name: gameName
         } = item
-        return { blinds, buyIn, gameType, miniGamesTypeId, startGameTime, winLoss, internalRef }
+        return { blinds, buyIn, gameType, miniGamesTypeId, startGameTime, winLoss, internalRef, gameName }
       })
       return { gameType, cashGameTableList, totalRecords }
     } else if (gameType === "tournament") {

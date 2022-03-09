@@ -11,7 +11,7 @@ import {
   AppGeoLocation,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, SfsConnector } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -43,6 +43,8 @@ import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-o
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { config } from '@config'
+import { Logger } from '../../services/logger'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -166,7 +168,7 @@ const authSessionActions = (self) => ({
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
         Sentry.addBreadcrumb({ gameUserId })
-        if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected) {
+        if (!self.env.lobbyConnector || !self.env.lobbyConnector.isConnected || !self.env.sfsConnector.sfs?.isConnected || !self.env.sfsConnector.isConnected) {
           // Firebase user is presents and user signed in using custom token
           self.rootStore.PokerTables.disconnectTables()
 
@@ -219,10 +221,15 @@ const authSessionActions = (self) => ({
             }
 
             if (gameAuthToken) {
+              // const response = yield Api.getUserJoinedRooms()
+              // console.log("RESPONSE", response)
               const lobbyConnector = self.env.getLobbyConnector({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
               })
+
+              const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+              self.rootStore.setSfsLobbyConnector(sfsConnector)
 
               self.rootStore.setLobbyConnector(lobbyConnector)
 
@@ -247,6 +254,96 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.detachEventHandler()
               lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+
+              if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+                sfsConnector.removeAllListeners('login_failure')
+                let resolver, rejector
+                const sfsLoginPromise = new Promise((resolve, reject) => { resolver = resolve; rejector = reject })
+                const loginSuccess = data => {
+                  resolver(data)
+                }
+                sfsConnector.once('login_success', loginSuccess)
+                const loginFailure = async data => {
+                  self.rootStore.ToasterStore.showSnackbar({
+                    status: SnackbarStatus.ERROR,
+                    error: data.errorMessage,
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                  if (data.errorCode === 7) {
+                    self.rootStore.setZoomServerFull(true)
+                  } else if (data.errorCode === 3 || data.errorCode === 21) {
+                    // Wrong password due to session expiry
+                    Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
+                    await self.clearUserSession()
+                    // sfsConnector && sfsConnector.disconnect()
+                    if (autoLogin) {
+                      // Auto login on 'Invalid Session' error and 'Transport Error'
+                      self.reset()
+                      self.check()
+
+                    } else {
+                      self.reset(true, false)
+                      await signOutFirebase()
+                    }
+                  }
+                  rejector(data)
+                }
+                const disconnected = data => {
+                  self.rootStore.ToasterStore.showSnackbar({
+                    status: SnackbarStatus.ERROR,
+                    error: `Disconnected from SmartFox reason - ${data ?? 'unkown'}`,
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                  rejector(data)
+                }
+                const connectionFailed = () => {
+                  self.rootStore.ToasterStore.showSnackbar({
+                    status: SnackbarStatus.ERROR,
+                    error: `Not able to connect to Game Engine Server`,
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                  rejector()
+                }
+                const lobbyRoomFailed = (data) => {
+                  self.rootStore.ToasterStore.showSnackbar({
+                    status: SnackbarStatus.ERROR,
+                    error: `Lobby Room join failed - ${data.errorMessage}`,
+                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                  rejector(data)
+                }
+                sfsConnector.on('login_failure', loginFailure)
+                sfsConnector.once('disconnected', disconnected)
+                sfsConnector.once('connection_failed', connectionFailed)
+                sfsConnector.once('room_join_error', lobbyRoomFailed)
+                try {
+                  sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                  const sfsLoginData = yield sfsLoginPromise
+                  if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                    Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
+                    sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
+                      const zoomLobbyConnector = self.env.getSfsConnector(address)
+                      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+                      if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
+                        let resolver
+                        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+                        const loginSuccess = data => {
+                          resolver(data)
+                        }
+                        zoomLobbyConnector.once('login_success', loginSuccess)
+                        zoomLobbyConnector.initSFS()
+                        await zoomLobbyLogin
+                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
+                        zoomLobbyConnector.off('login_success', loginSuccess)
+                      }
+                    })
+
+                  }
+                } catch (e) {
+                  Sentry.addBreadcrumb(`Error smartfox - ${e}`)
+                  // sfsConnector.removeAllSfsListeners()
+                }
+                sfsConnector.off('login_success', loginSuccess)
+                sfsConnector.off('disconnected', disconnected)
+                sfsConnector.off('connection_failed', connectionFailed)
+                sfsConnector.off('room_join_error', lobbyRoomFailed)
+              }
 
               try {
 
@@ -411,8 +508,19 @@ const authSessionActions = (self) => ({
     // Logout from firebase
     yield signOutFirebase()
     yield self.env.lobbyConnector.logout()
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.logout()
+    })
+
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.disconnect()
+    })
+
     delete self.env.lobbyConnector
+    Object.keys(self.env.sfsConnector).forEach((port) => {
+      delete self.env.sfsConnector[port]
+    })
     return true
 
   }),
@@ -424,7 +532,13 @@ const authSessionActions = (self) => ({
     yield self.reset(true, true)
     yield signOutFirebase()
     self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
+    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+      connector.disconnect()
+    })
     delete self.env.lobbyConnector
+    Object.keys(self.env.sfsConnector).forEach((port) => {
+      delete self.env.sfsConnector[port]
+    })
 
     return true
 

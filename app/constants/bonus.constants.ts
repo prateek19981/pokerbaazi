@@ -25,4 +25,3 @@ export enum BONUS_STATUS {
   CODE_EXPIRED = 'codeExpired',
   BONUS_CLAIMED = 'bonusClaimed'
 }
-

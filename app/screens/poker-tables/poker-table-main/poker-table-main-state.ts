@@ -1,4 +1,4 @@
-import _ from 'lodash'
+import cloneDeep from 'lodash/cloneDeep'
 import { PokerTableState } from './poker-table-main-state.props'
 
 const state: PokerTableState = {
@@ -125,7 +125,13 @@ const state: PokerTableState = {
 
   isFreeRollTourney: false,
 
-  isChatBlocked: false
+  isChatBlocked: false,
+
+  isZoomGame: false,
+
+  isJoinSimilarTableAllowed: false,
+
+  maxTablesPerUser: 0
 }
 
 const gameState: PokerTableState | ObjectType = { }
@@ -157,9 +163,9 @@ function setState (roomId: number, params: any) {
   }
 }
 
-function initializeState (roomId: number) {
+function initializeState (roomId: number | string) {
   console.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
-  gameState[roomId] = _.cloneDeep(state)
+  gameState[roomId] = cloneDeep(state)
 }
 
 function resetGameState (roomId: number) {
@@ -167,11 +173,14 @@ function resetGameState (roomId: number) {
   console.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
 }
 
-export function useGameState (roomId?: number) {
+export function useGameState (roomId?: number | string) {
 
   function updateGameState(roomId: number, event: string, params: any) {
 
     setState(roomId, params)
+
+    console.log(`Data events - ${event}`, JSON.stringify(params))
+    console.log(`Game state for room - ${roomId}`, JSON.stringify(params))
 
     if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
@@ -233,6 +242,10 @@ export function useGameState (roomId?: number) {
 
     else if (event === 'table-update-user-notes') {
       updatePlayerUserNotes(params)
+    }
+    // Updating in case of zoom games
+    else if (event === 'table-update-auto-sitout-status') {
+      gameState[roomId].isAutoSitout = params.isAutoSitout
     }
 
   }

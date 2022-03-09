@@ -26,7 +26,8 @@ const CashGameItem = (props) => {
   const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
-  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef } = props
+  const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef, gameName, setGameType } = props
+  const isZoomGame = gameName === 'zoom'
   const SVG = +winLoss > 0 ? UpArrow : DownArrow
   let stakes = 'NA'
   if (blinds) {
@@ -43,7 +44,10 @@ const CashGameItem = (props) => {
   return (
     <CardView isTouchable={true} style={styles.ItemContainer} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
+        <View style={styles.HeaderIconView}>
         <Text style={[styles.HeaderLeftText, Presets[miniGamesTypeId]]}>{miniGamesTypeId ? GameVariants[miniGamesTypeId].toUpperCase() : 'NA'}</Text>
+          {isZoomGame && <CustomImage source={images['image_zoom_play']} style={styles.ZoomImage} />}
+        </View>
         <View style={styles.TimeContainer}>
           <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
           <Text style={styles.HeaderRightText}>{formatDate(startGameTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</Text>
@@ -86,6 +90,7 @@ export const CashGameHandHistory = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const {
+    setGameType,
     cashGameTableHistoryList,
     setSelectedInternalRef,
     isTableHistoryLoading,
@@ -109,7 +114,7 @@ export const CashGameHandHistory = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
-      store.GamingHistoryStore.setGameType(GAME_TYPES.CASH)
+      setGameType(GAME_TYPES.CASH)
     }
   }, [isFocused])
 
@@ -120,7 +125,7 @@ export const CashGameHandHistory = observer(() => {
   }, [isTableHistoryLoading[GAME_TYPES.CASH]])
 
   const renderItem = useCallback(({ item }) => {
-    return <CashGameItem {...item} setSelectedInternalRef={setSelectedInternalRef}/>
+    return <CashGameItem {...item} setSelectedInternalRef={setSelectedInternalRef} setGameType={setGameType}/>
   }, [])
 
   const onEndReached = () => {

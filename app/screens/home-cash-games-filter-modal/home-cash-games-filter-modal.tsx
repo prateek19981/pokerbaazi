@@ -16,12 +16,14 @@ const _gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
 ]
+const _zoomFilter = [
+  { title: 'Zoom', key: 'Zoom' }
+]
 const _blindsFilterValues = [
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
   { title: 'High', key: 'blindsHigh' }
 ]
-
 const _sortByValues = [
   { label: 'Players: Low to High', value: 0 },
   { label: 'Players: High to Low', value: 1 },
@@ -35,15 +37,16 @@ const _filterOptions = [
 ]
 
 export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModalProps> = observer(props => {
+  const store = useStores()
+  const { zoomDisabled } = store.AppStaticConfigStore
   const {
     blindsFilterValues = _blindsFilterValues,
-    gameTypeFilterValues = _gameTypeFilterValues,
+    gameTypeFilterValues = zoomDisabled ? _gameTypeFilterValues : [..._gameTypeFilterValues, ..._zoomFilter],
     sortByValues = _sortByValues,
     filterOptions = _filterOptions,
   } = props
 
   const navigation = useNavigation()
-  const store = useStores()
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter

@@ -81,7 +81,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
         rotateAnim.current.stop()
         rotateAnim.current = null
       }
-      clearInterval(_timerRef.current)
+      clearTimeout(_timerRef.current)
+      _timerRef.current = null
       currentTimerValue.current = null
       soundPlayed.current = false
       progress.setValue(0)
@@ -145,7 +146,8 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
       if (currentTimerValue.current) {
         currentTimerValue.current = currentTimerValue.current - 1000 * (1 + Math.floor(_startTime / 1000))
         if (currentTimerValue.current < 1000) {
-          clearInterval(_timerRef.current)
+          clearTimeout(_timerRef.current)
+          _timerRef.current = null
         }
       }
     }).current
@@ -169,10 +171,15 @@ export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
 
         selfTimer && sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
         // time > 0 && progress.setValue(time / metadata.durationShow)
-        spin(time, metadata.durationShow, true, selfTimer, play)
-        _timerRef.current = setInterval(
-          () => spin(time, metadata.durationShow, true, selfTimer, play), 1000
-        )
+        if (!_timerRef.current) {
+          spin(time, metadata.durationShow, true, selfTimer, play)
+          _timerRef.current = setTimeout(function timer() {
+            spin(time, metadata.durationShow, true, selfTimer, play)
+            if (_timerRef.current) {
+              _timerRef.current = setTimeout(timer, 1000)
+            }
+          }, 1000)
+        }
         if (!rotateAnim.current) {
           rotateAnim.current = Animated.loop(Animated.timing(progress, {
             toValue: 1,

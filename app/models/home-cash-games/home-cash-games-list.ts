@@ -2,33 +2,91 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
 import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
+import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
+  .extend(withRootStore)
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    zoomGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
     list: [],
+    zoomList: [],
     isLoading: true,
     isFailed: false,
+    isZoomLoading: true,
+    isZoomFailed: false,
+    zoomLobbyName: null,
+    zoomLobbyAddress: null,
+    zoomTableData: {},
+    zoomLobbyServerAddress: '',
+    openingTable: false,
+    openSelectedTable: {}
   }))
-  .views(self => ({
+  .views((self) => ({
     get filteredList() {
+      const filteredListData = self.filterDetails.filter(self.list, self.zoomList)
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
+    },
+    get cashGameList() {
       const filteredListData = self.filterDetails.filter(self.list)
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
+    get zoomGameList() {
+      const filteredListData = self.filterDetails.filter([], self.zoomList)
+      self.filterDetails.sortList(filteredListData)
+      return filteredListData
+    },
   }))
-  .actions(self => ({
-    setList: list => {
+  .actions((self) => ({
+    setList: (list) => {
       self.list = list || []
       self.filterDetails.setBuyInRange(list)
+    },
+    setZoomList: (list) => {
+      self.zoomList = list || []
     },
     clearList: () => {
       self.list = []
     },
+    setLoader: function (loading) {
+      self.isZoomLoading = loading
+    },
+
+    setZoomLobby: function (name, address) {
+      self.zoomLobbyAddress = address
+      self.zoomLobbyName = name
+    },
+    setZoomTableData: function (data) {
+      self.zoomTableData = data
+    },
+    setOpeningTable: function (data) {
+      self.openingTable = data
+    },
+    setOpenSelectedTable: function(data) {
+      self.openSelectedTable = data
+    },
+    convertZoomList: function (list) {
+      return list.map((item) => {
+        const [address] = item.serverAddress.split(';')
+        return {
+          ...item,
+          playersCount: item.joinedUserCount,
+          gameId: item.miniGameTypeId,
+          listType: item.gameType,
+          id: item.roomName + '_' + item.configId,
+          serverAddress: address
+        }
+      })
+    },
+
     getSingleItemByCoinTypeGameId: (coinType: COIN_TYPE = COIN_TYPE.PRACTICE, gameId: GAME_ID[] = [GAME_ID.HOLD_EM]) => {
       let practiceItem = null
       self.list.forEach((item) => {
@@ -41,18 +99,119 @@ export const HomeCashGamesGroupsListModel = types
       return practiceItem
     },
   }))
-  .actions(self => ({
-    fetch: flow(function*(listType: string) {
+  .actions((self) => ({
+    fetch: flow(function* (listType: string) {
       self.isLoading = true
       self.isFailed = false
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
         self.filterDetails.setListType(listType)
+        self.cashGameDetails.setListType(listType)
         self.setList(response.list)
         self.isLoading = false
         return response.list
       } else {
         self.isFailed = true
+        self.isLoading = false
+      }
+    }),
+    fetchZoomList: flow(function* () {
+      self.setLoader(true)
+      self.isZoomFailed = false
+      const { zoomDisabled } = self.rootStore.AppStaticConfigStore
+
+      if (zoomDisabled) {
+        self.setLoader(false)
+        return
+      }
+      const zoomDataListener = (type, event, data) => {
+        if (event === 'zoom-games') {
+          self.setZoomList(self.convertZoomList(data.list))
+          self.setLoader(false)
+        }
+      }
+      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+
+      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
+      // try {
+      //   const response = yield Api.getZoomLobbyList()
+      //   const { msg } = response
+      //   self.setZoomList(self.convertZoomList(msg.list))
+      // } catch (e) {
+      //   console.log('Error in fetching lobby list - ', e)
+      // }
+      self.setLoader(false)
+    }),
+    joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+      const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
+      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
+      if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
+        zoomLobbyConnector.initSFS()
+        let resolver, _reject
+        const zoomLobbyLogin = new Promise((resolve, reject) => { resolver = resolve; _reject = reject })
+        const loginListener = async () => {
+          await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+          resolver('Connected successfully')
+        }
+        const zoomLobbyListener = (type, data, event) => {
+          if (event === 'zoom-go-to-table') {
+            self.setZoomTableData(data)
+          }
+        }
+        const failure = () => {
+          _reject('Error while connecting to the server')
+        }
+        const removeListener = () => {
+          zoomLobbyConnector.off('login_success', loginListener)
+          zoomLobbyConnector.off('login_failure', failure)
+          zoomLobbyConnector.off('disconnected', failure)
+          zoomLobbyConnector.off('connection_failed', failure)
+        }
+
+        zoomLobbyConnector.once('login_success', loginListener)
+        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+        zoomLobbyConnector.once('login_failure', failure)
+        zoomLobbyConnector.once('disconnected', failure)
+        zoomLobbyConnector.once('connection_failed', failure)
+
+        try {
+          const data = yield zoomLobbyLogin
+          removeListener()
+          return data
+        } catch (e) {
+          removeListener()
+          throw e
+        }
+
+      } else {
+        yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      }
+    }),
+    leaveZoomLobby: flow(function* () {
+      const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+      if (roomJoined) {
+        yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+      }
+      self.setZoomLobby('', '')
+    }),
+    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress) {
+      try {
+        const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
+        if (currentRoom?._isJoined) {
+          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
+        } else {
+          // Join the Zoom lobby before sending the request for game table in case of bust out
+          const onRoomJoined = ({ roomName }) => {
+            if (roomName === zoomLobbyName) {
+              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName)
+            }
+          }
+          self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
+          yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
+
+        }
+      } catch (e) {
+        console.log(e, 'Error in Joining game')
       }
     }),
   }))

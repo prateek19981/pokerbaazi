@@ -40,6 +40,11 @@ export enum GAME_LIST_TYPE {
   PRIVATE_GAME = 'privateGame',
   TOURNAMENT = 'tournament',
   SIT_AND_GO = 'sitAndGo',
+  ZOOM_GAME = 'Zoom'
+}
+
+export enum GAME_TYPE {
+  ZOOM_GAME = 'Zoom'
 }
 
 export enum LOBBY_TYPE {

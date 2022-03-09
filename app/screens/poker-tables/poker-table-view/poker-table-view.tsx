@@ -22,6 +22,7 @@ import { TableHandHistoryButton } from './components/table-hand-history-button/t
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
+import { Logger } from '../../../services/logger'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -39,6 +40,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   const blocks = useGameBlocks(table, gameState, points, modals, sharedComponents, tableIndex)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(table, points, blocks, modals, sharedComponents, tableIndex)
+  const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
   useFocusEffect(useCallback(() => {
     store.PokerTables.setActiveTable(table)
@@ -46,11 +48,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
-    console.log(Date.now(), 'PokerTableView - MOUNT')
+    Logger.addLog(`${Date.now()} PokerTableView - MOUNT`)
 
     return () => {
 
-      console.log(Date.now(), 'PokerTableView - UNMOUNT')
+      Logger.addLog(`${Date.now()} PokerTableView - UNMOUNT`)
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
@@ -164,16 +166,17 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table?.roomId])
 
   useEffect(() => {
+    if (table.c) {
+      // This is to make sure we have updated handleMain registered by attachQueueHandler
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
 
-    // This is to make sure we have updated handleMain registered by attachQueueHandler
-    table.eventQueueManager.detachQueueHandler()
-    table.c.detachEventHandler()
+      // Pass events from connector to event queue
+      table.c.attachEventHandler(handleEvent)
 
-    // Pass events from connector to event queue
-    table.c.attachEventHandler(handleEvent)
-
-    // Update game table and start animation
-    table.eventQueueManager.attachQueueHandler(events.handleMain)
+      // Update game table and start animation
+      table.eventQueueManager.attachQueueHandler(events.handleMain)
+    }
 
   }, [table.c, gameState])
 
@@ -187,15 +190,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // 00 - If isReconnecting is false, do nothing
       if (table.isReconnecting) {
+        table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
-        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting - do nothing, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 
       }
 
       // 01 - Connecting game table socket
       else if (!table.connected && !table.initialized) {
 
-        console.log(Date.now(), 'PokerTableView - 01 - Connecting game table socket, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
 
         await table.connect()
 
@@ -204,7 +208,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 02 - Initializing game table
       else if (table.connected && !table.initialized) {
 
-        console.log(Date.now(), 'PokerTableView - 02 - Initializing game table, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
 
         await table.initialize()
 
@@ -213,7 +217,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 03 - Initializing game points
       else if (table.connected && table.initialized && !table.pointsReady) {
 
-        console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
 
         // Initialize points and blocks.
         points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
@@ -242,7 +246,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 04 - Everything's ready...
       else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
 
-        console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 04 - Everything's ready, roomId:  ${table.roomId}`)
 
         table.setHideBlocker(true)
         let eventName
@@ -279,7 +283,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [table.isReady, table.isActive])
 
   useEffect(() => {
-    if (table.isReady) table.eventQueueManager.executeInitEvent()
+    if (table.isReady) {
+      table.eventQueueManager.executeInitEvent()
+      if (openingTable) {
+        setOpeningTable(false)
+      }
+    }
   }, [table.isReady])
 
   useEffect(() => {

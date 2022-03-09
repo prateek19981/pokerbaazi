@@ -3,11 +3,12 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { styles } from './poker-table-main-navigator.styles'
 import { PokerTableView } from '../../models/poker-tables/poker-table-view'
 import { MaterialTopTabBarProps } from '@react-navigation/material-top-tabs/lib/typescript/src/types'
+import { PokerTableViewNew } from '../../models/poker-tables/poker-table-view-new'
 
 const Tab = createMaterialTopTabNavigator()
 
 export interface PokerTableMainTopNavigatorProps {
-    tabs: PokerTableView[];
+    tabs: PokerTableView[] | PokerTableViewNew[];
     tabBar: (props: MaterialTopTabBarProps) => React.ReactNode;
     renderTable: (tableIndex: number) => React.ReactNode;
 }

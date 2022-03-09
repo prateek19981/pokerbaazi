@@ -76,13 +76,14 @@ export const convertNumberToCommasKLC = (value: number|string, forceKLC = false,
     const roundedValue = Math.floor(value)
     const digitCount = roundedValue.toString().length
 
-    if (digitCount <= 2) {
+    if (digitCount <= 3) {
 
       finalValue = (value % 1 === 0) ? value : allowTrailingZeros ? value.toFixed(2) : parseFloat(value.toFixed(2))
 
-    } else if (digitCount === 3) {
-
-      finalValue = roundedValue
+      // }
+      // else if (digitCount === 3) {
+      //
+      //   finalValue = roundedValue
 
     } else if ([4, 5].includes(digitCount)) {
 

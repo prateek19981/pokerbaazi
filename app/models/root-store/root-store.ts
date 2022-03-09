@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, SFS_MANUAL_DISCONNECTION_MSG, SFS_USER_KICK_MSG } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -53,6 +53,7 @@ import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
 import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
+import { Logger } from '../../services/logger'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -113,12 +114,19 @@ const rootStoreVolatileProps = () => ({
   isAppMinimized: false,
   lobbyConnector: null,
   isLobbyConnected: false,
+  sfsLobbyConnector: null,
+  isSfsLobbyConnected: false,
+  zoomLobbyConnector: {},
+  zoomLobbyCount: 0,
+  isZoomLobbyConnected: {},
+  isNewServerFull: false,
+  restoredZoomLobby: {}
 })
 
 const rootStoreViews = (self) => ({
   get isPlayingTable() {
     return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
-  }
+  },
 })
 
 const rootAppStateActions = (self) => {
@@ -129,13 +137,113 @@ const rootAppStateActions = (self) => {
     setLobbyConnector: (value) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
-        self.lobbyConnector.on('connected', () => self.setLobbyConnected(true))
-        self.lobbyConnector.on('disconnect', () => self.setLobbyConnected(false))
+        self.lobbyConnector.on('connected', () => {
+          self.setLobbyConnected(true)
+        })
+        self.lobbyConnector.on('disconnect', () => {
+          self.setLobbyConnected(false)
+        })
       }
     },
     setLobbyConnected: (value) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
-    }
+    },
+    reInitializeZoomLobby: () => {
+      self.zoomLobbyConnector = {}
+    },
+    setSfsLobbyConnector: (value) => {
+      if (self.sfsLobbyConnector !== value) {
+        self.sfsLobbyConnector = value
+        if (value) {
+          self.sfsLobbyConnector.on('login_success', () => {
+            self.setSfsLobbyConnected(true)
+            Logger.addLog(`Main Lobby login success root store`)
+            Logger.addLog(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
+            Object.keys(self.zoomLobbyConnector).forEach((address) => {
+              Logger.addLog(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
+              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
+                self.zoomLobbyConnector[address].onReconnect()
+              }
+            })
+          })
+          // self.sfsLobbyConnector.on('login_failure', (data) => {
+          //   if (data.errorCode === 7) {
+          //     self.setZoomServerFull(true)
+          //   }
+          // })
+          self.sfsLobbyConnector.on('disconnected', (reason) => {
+            self.setSfsLobbyConnected(false)
+            Logger.addLog(`Main Lobby Disconnected - ${reason}`)
+            if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
+              Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
+              self.sfsLobbyConnector.onReconnect()
+            } else {
+              self.setSfsLobbyConnector(null)
+            }
+          })
+          self.sfsLobbyConnector.on('restore-zoom-lobby', (data) => {
+            // Delete previous zoom lobby connectors
+            // Object.keys(self.zoomLobbyConnector).forEach(address => {
+            //   delete self.zoomLobbyConnector[address]
+            // })
+            // self.reInitializeZoomLobby()
+            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
+            const newZoomLobbyAddress = [...new Set(addressArr)]
+
+            newZoomLobbyAddress.forEach((address:string) => {
+              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
+              const connector = self.env.getSfsConnector(address)
+              self.setZoomLobbyConnector(connector, address)
+              if (!connector.sfs?.isConnected || !connector.isConnected) {
+                connector.initSFS()
+              } else {
+                connector.setZoomLobbyData(self.restoredZoomLobby[address], true)
+                delete self.restoredZoomLobby[address]
+              }
+            })
+
+          })
+        }
+      }
+    },
+    setSfsLobbyConnected: (value) => {
+      if (self.isSfsLobbyConnected !== value) self.isSfsLobbyConnected = value
+    },
+    incrementZoomLobbyCount: () => {
+      self.zoomLobbyCount++
+    },
+    setZoomLobbyConnector: (connector, address) => {
+      if (!self.zoomLobbyConnector[address] || self.zoomLobbyConnector[address] !== connector) {
+        self.zoomLobbyConnector[address] = connector
+        self.incrementZoomLobbyCount()
+        if (connector) {
+          self.zoomLobbyConnector[address].on('login_success', () => {
+            self.isZoomLobbyConnected[address] = true
+            self.incrementZoomLobbyCount()
+            if (self.restoredZoomLobby?.[address]?.length > 0) {
+              self.zoomLobbyConnector[address].setZoomLobbyData(self.restoredZoomLobby[address], true)
+              delete self.restoredZoomLobby[address]
+            }
+          })
+          self.zoomLobbyConnector[address].on('disconnected', (reason) => {
+            self.isZoomLobbyConnected[address] = false
+            Logger.addLog(`Disconnected ${address} - ${reason}`)
+            if (reason === SFS_MANUAL_DISCONNECTION_MSG || reason === SFS_USER_KICK_MSG) {
+              self.setZoomLobbyConnector(null, address)
+              delete self.zoomLobbyConnector[address]
+              delete self.isZoomLobbyConnected[address]
+            }
+            // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
+          })
+        }
+      }
+    },
+    setZoomLobbyConnected: (value) => {
+      // if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
+    },
+    setZoomServerFull: (value) => {
+      if (self.isNewServerFull !== value) self.isNewServerFull = value
+    },
   }
 }
 
@@ -153,7 +261,7 @@ const rootNavStateActions = (self) => {
       self.NavigationState = {
         state: navState,
         currentRouteName,
-        previousRouteName
+        previousRouteName,
       }
     },
     initialNavState: () => {
@@ -179,11 +287,11 @@ const rootNavStateActions = (self) => {
       if (self.NavigationState.state) {
         let stack
         if (Device.isDebug) {
-          stack = self.NavigationState.state.routes.find(route => route.name === 'MainStack')
+          stack = self.NavigationState.state.routes.find((route) => route.name === 'MainStack')
         } else {
           stack = self.NavigationState.state
         }
-        const guestStack = stack?.state?.routeNames?.find(routeName => routeName === 'GuestStack')
+        const guestStack = stack?.state?.routeNames?.find((routeName) => routeName === 'GuestStack')
         if ((self.AuthStore.isLoggedIn && guestStack) || (!self.AuthStore.isLoggedIn && !guestStack)) {
           self.NavigationState = { state: null }
         }
@@ -193,7 +301,7 @@ const rootNavStateActions = (self) => {
 }
 
 interface ShowApiErrorParams {
-  error: any,
+  error: any
   defaultError: string
   sentryLogText: string
   dynamicValues?: any
@@ -203,14 +311,20 @@ interface ShowApiErrorParams {
 const rootCommonAppActions = (self) => {
   return {
     showApiError: (params: ShowApiErrorParams) => {
-      const { error = {}, defaultError = '', dynamicValues = {}, sentryLogText = '', snackbarOptions = {} } = params || {}
+      const {
+        error = {},
+        defaultError = '',
+        dynamicValues = {},
+        sentryLogText = '',
+        snackbarOptions = {},
+      } = params || {}
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
       Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
       self.ToasterStore.showSnackbar(
         { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
-        { ...snackbarOptions, translate: false }
+        { ...snackbarOptions, translate: false },
       )
-    }
+    },
   }
 }
 

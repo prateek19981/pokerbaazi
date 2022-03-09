@@ -7,6 +7,8 @@ import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { useStores } from '@models'
+import { GAME_LIST_TYPE } from '@constants'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -29,20 +31,39 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
+  const zoomBuyChips = useRef(null)
+  const store = useStores()
 
   const hide = useRef(() => {
     commonModalRef?.current && commonModalRef.current.hide()
     messageId.current = null
   }).current
 
+  const hideModalAndLeave = useRef(() => {
+    hide()
+    const activeTable = store.PokerTables.activeTable
+    if (activeTable?.newGameEngine && activeTable?.currentUserBustOut) {
+      activeTable?.autoExitTable()
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable', disableAnimation: true })
+    }
+  }).current
+
   const buyChips = useRef(() => {
     hide()
-    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-    navigation.navigate('CashierAddCash', params)
+    if (zoomBuyChips.current) {
+      navigation.navigate('CashierAddCash')
+      zoomBuyChips.current()
+    } else {
+      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+      navigation.navigate('CashierAddCash', params)
+    }
   }).current
 
   const setData = useRef((data) => {
     if (data.id === MESSAGE_ID.NO_BALANCE) {
+      if (data.zoomBuyChips) {
+        zoomBuyChips.current = data.zoomBuyChips
+      }
       data = {
         buttons: [
           { label: 'Top-up', handler: data.topUpAction },
@@ -71,13 +92,13 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     setData(data)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useImperativeHandle(ref, () => ({ show, hide, hideModalAndLeave }))
 
   return (
     <SwipeModal
       ref={commonModalRef}
       tag={'PokerModalCommon'}
-      onBackdropPress={hide}
+      onBackdropPress={hideModalAndLeave}
       onModalHide={hide}
       showHeader={false}
       inOutAnimation={'fade'}

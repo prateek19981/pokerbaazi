@@ -203,7 +203,6 @@ function getDealCardsInfo(this: TableConnector, response: any, userInGame: boole
   const { seats } = getUserSeatInfo.call(this, response)
 
   const userCards = seats.find(user => user.seatId === userSeatId)?.cards
-
   result.userCards = (userInGame && userCards?.length) ? userCards : []
 
   result.userSeatId = userSeatId

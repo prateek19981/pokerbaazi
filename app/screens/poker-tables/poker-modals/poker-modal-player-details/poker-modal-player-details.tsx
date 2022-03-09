@@ -104,6 +104,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const initialPlayerNote = useRef('')
   const playerNote = useRef('')
   const currentUserId = useRef(0)
+  const currentUserName = useRef('')
   const activeColorIndex = useRef(0)
   const playerNoteRef = useRef<TextInput>(null)
   const colorRefs = useRef([]).current
@@ -154,10 +155,14 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     notesInputModalRef?.current && notesInputModalRef.current.hide()
   }).current
 
-  const updatePlayerNotes = useCallback(async (playerNote: string, color: string) => {
+  const updatePlayerNotes = useCallback(async (note: string, color: string) => {
     const table = store.PokerTables.activeTable
     if (table) {
-      const response = await table.c.updatePlayerNotes(currentUserId.current, playerNote, color)
+      const userInfo = table.newGameEngine ? currentUserName.current : currentUserId.current
+      const userNote = note === null && table.newGameEngine ? playerNote.current : note
+      const selectedColor = activeColorIndex.current ? colorLiterals[activeColorIndex.current] : ''
+      const noteColor = color === null && table.newGameEngine ? selectedColor : color
+      const response = await table.c.updatePlayerNotes(userInfo, userNote, noteColor)
       if (response?.success) { return true }
     }
     store.ToasterStore.showSnackbar({
@@ -189,7 +194,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }).current
 
   const getPlayerNote = useCallback(() => {
-    const note = playerUserNotes[currentUserId.current]
+    const table = store.PokerTables.activeTable
+    const userInfo = table?.newGameEngine ? currentUserName.current : currentUserId.current
+    const note = playerUserNotes[userInfo]
     const { message = '', color = colorLiterals[0] } = note || {}
     initialPlayerNote.current = message || ''
     setPlayerNote(message)
@@ -214,9 +221,13 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const setData = async (seatId) => {
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = currGameState.current.state
+    const table = store.PokerTables.activeTable
+
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
+    const foldedUser = table.c.userList.findIndex((user) => user.userId === userId && user.state === 'fold')
+
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
@@ -241,13 +252,16 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       stakeInBB,
       stakeInKLC,
       isOpponent,
-      device: (gameAnonymous && isOpponent) ? '' : device,
-      location: (gameAnonymous && isOpponent) ? '' : location,
+      device: gameAnonymous && isOpponent ? '' : device,
+      location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
       isTourney: isTourney,
+      throwingObjectsEnabled:
+        !((table.newGameEngine && foldedUser !== -1 && userSeated) || !userSeated) &&
+        config.ENABLED_BLOCKS.throwingObjects,
     })
     currentUserId.current = userId
+    currentUserName.current = username
     notesInputModalRef.current.setUserName(username)
     showPlayerInfo()
 

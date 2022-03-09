@@ -4,6 +4,9 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
+import { PokerTableViewNewModel } from './poker-table-view-new'
+import { v4 as uuid } from 'uuid'
+import { Sentry } from '@services'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -138,16 +141,69 @@ const pokerTableMainActions = (self) => ({
 
   openTable: flow(function*(tableInfo: any) {
     // Check if table instance already exists
-    const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
-    if (sameTable) return sameTable
+    try {
+      const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
+      if (sameTable) return sameTable
 
-    // Check if new table instance can be created
+      // Check if new table instance can be created
+      if (!self.canJoinTables) return null
+      // Create new table instance
+      const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      self.openTables.push(table)
+      return table
+
+    } catch (e) {
+      console.log('main error', e)
+    }
+  }),
+
+  joinZoomTable: flow(function*(buyInAmount) {
     if (!self.canJoinTables) return null
+    if (!self.activeTable) return null
+    try {
+      let resolver, reject
+      const promise = new Promise((resolve, _reject) => { resolver = resolve; reject = _reject })
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
+          resolver(data)
+        })
+      })
 
-    // Create new table insatance
-    const table = PokerTableViewModel.create(tableInfo)
-    self.openTables.push(table)
-    return table
+      self.activeTable.c.joinSimilar(buyInAmount)
+
+      const timer = setTimeout(() => {
+        reject('Request Timeout')
+      }, 10000)
+      const tableData = yield promise
+
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+      })
+      clearTimeout(timer)
+
+      if (tableData.isJoinSimilartable && tableData.tableName) {
+        const tableInfo = {
+          roomId: tableData.tableName,
+          serverAddress: tableData.serverAddress,
+          newGameEngine: true,
+          gameId: self.activeTable.c.roomProperties.miniGameTypeId,
+          id: tableData.tableName.replaceAll(' ', '-') + uuid(),
+          lobbyId: 11
+        }
+
+        const table = PokerTableViewNewModel.create(tableInfo)
+        self.openTables.push(table)
+
+        return table
+      }
+      return null
+    } catch (e) {
+      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
+        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
+      })
+      Sentry.log(`Join Similar issue - ${JSON.stringify(e)}`)
+      return null
+    }
   }),
 
   joinTable: flow(function*() {
@@ -307,6 +363,14 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
+  get isJoiningSimilarTable() {
+    let result = false
+    self.openTables.forEach((table: any) => {
+      result = result || table.isJoiningSimilarTable
+    })
+    return result
+  },
+
   get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
 
   get hasOpenTables() { return self.openTables.length > 0 },
@@ -375,8 +439,8 @@ const pokerTableMainViews = (self) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.reference(PokerTableViewModel)),
-  openTables: types.array(PokerTableViewModel),
+  activeTable: types.maybeNull(types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel)),
 }
 
 const pokerTableMainInstances = () => ({

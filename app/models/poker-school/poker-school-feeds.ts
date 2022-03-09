@@ -12,12 +12,7 @@ const initialState = {
 
 export const PokerSchoolFeedsModel = types
   .model('PokerSchoolFeeds', {}).extend(withRootStore)
-  .volatile(() => ({
-    feeds: [],
-    feedFilters: [],
-    filteredFeeds: [],
-    totalRecords: 0,
-  }))
+  .volatile(() => initialState)
   .actions(self => ({
     getFeedsFilters(feeds) {
       let tempFilters = []

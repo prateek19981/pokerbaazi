@@ -167,7 +167,6 @@ function getWinnerInfo(this: TableConnector, response: any) {
       winnerProfit,
       isWinTheButton
     })
-
   })
 
   result.userCards = getUserCardsInfo.call(this, result.winnerInfo, response)
@@ -197,7 +196,6 @@ function getMuckInfo(this: TableConnector, response: any) {
 
 function processWinnerDetails(this: TableConnector, response: any) {
   const source = response.classObj
-
   const gameState: any = { }
   const collectChips: any = { }
   const stopSpinner: any = { }

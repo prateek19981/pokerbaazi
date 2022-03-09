@@ -18,6 +18,7 @@ import { PokerTableMainTopNavigator } from '../../../navigation/poker-table-main
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
+import { Logger } from '../../../services/logger'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer(props => {
 
@@ -98,7 +99,35 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         navigation.navigate('HomeTourney', { from: 'PokerTable' })
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
-      } else {
+      } else if (gameState.state?.isZoomGame) {
+        const response = await store.PokerTables.activeTable.getUserBalanceInfo()
+        const currentTableConfigId = store.PokerTables.activeTable.c.roomProperties.configId
+        const currentConfigIdArr = store.PokerTables.openTables.filter(table => table.c.configId === currentTableConfigId)
+        if (gameState.state?.isJoinSimilarTableAllowed && gameState?.state.maxTablesPerUser > currentConfigIdArr.length) {
+          store.PokerTables.setJoinSimilarInProgress(true)
+          navigation.navigate('ZoomTableStub', {
+            ...response
+          })
+
+        } else {
+          Alert.alert(
+            'Information',
+            'No similar table found!',
+            [
+              {
+                text: "Cancel",
+                style: "cancel"
+              },
+              {
+                text: "Lobby",
+                style: "default",
+                onPress: () => { navigation.navigate('HomeCashGames') }
+              }
+            ]
+          )
+        }
+      }
+      else {
         store.PokerTables.setJoinSimilarInProgress(true)
         const table = await store.PokerTables.joinTable()
         if (!table) {
@@ -147,6 +176,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const onBlockerButtonPress = useCallback(() => {
+    store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current && blockerRef.current.hideButton()
@@ -158,7 +188,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       (async () => {
         store.AudioPlayerStore.setForcePause(true)
         const openTableIds = (props?.route?.params?.openTableIds) || []
-        console.log(Date.now(), 'PokerTableMain - OPENING TABLES, roomIds: ', openTableIds.map(id => id.roomId).join(', '))
+        Logger.addLog(`${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds.map(id => id.roomId).join(', ')}`)
         if (openTableIds.length) {
           const openTablePromises = openTableIds.map(tableId => store.PokerTables.openTable(tableId))
           const tables = await Promise.all(openTablePromises) // Wait till all tables open
@@ -190,21 +220,21 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     // the time required to open first table, since modals are already pre-rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
-    console.log(Date.now(), 'PokerTableMain - MOUNT')
+    Logger.addLog(`${Date.now()} PokerTableMain - MOUNT`)
     return () => {
-      console.log(Date.now(), 'PokerTableMain - UNMOUNT')
+      Logger.addLog(`${Date.now()} PokerTableMain - UNMOUNT`)
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
 
-      console.log(Date.now(), 'PokerTableMain - FOCUS')
+      Logger.addLog(`${Date.now()} PokerTableMain - FOCUS`)
       AppKeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
-        console.log(Date.now(), 'PokerTableMain - BLUR')
+        Logger.addLog(`${Date.now()} PokerTableMain - BLUR`)
         store.PokerTables.setFocused(false)
         AppKeepAwake.deactivateKeepAwake()
       }
@@ -247,7 +277,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        console.log(Date.now(), 'PokerTableMain - BLOCK')
+        Logger.addLog(`${Date.now()} PokerTableMain - BLOCK`)
         if (store.PokerTables.isReplacingTable) {
 
           blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
@@ -264,13 +294,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
           blockerRef.current && blockerRef.current.show(0, 'Initializing...')
 
+        } else if (store.PokerTables.isJoiningSimilarTable) {
+
+          blockerRef.current.show(200, 'Joining a table...', 'cash')
+
         }
 
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-        console.log(Date.now(), 'PokerTableMain - UNBLOCK')
+        Logger.addLog(`${Date.now()} PokerTableMain - UNBLOCK`)
+        store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         blockerRef?.current && blockerRef.current.hide(200)
       }
-    }, [store.PokerTables.isReady, store.PokerTables.isReconnecting, store.PokerTables.isCannotConnect, store.PokerTables.blocksReady, store.PokerTables.isReplacingTable])
+    }, [
+      store.PokerTables.isReady,
+      store.PokerTables.isReconnecting,
+      store.PokerTables.isCannotConnect,
+      store.PokerTables.blocksReady,
+      store.PokerTables.isReplacingTable,
+      store.PokerTables.openTables.length,
+      store.PokerTables.isJoiningSimilarTable,
+    ]),
   )
 
   const renderTable = useRef((tableIndex: number) => {

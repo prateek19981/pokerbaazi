@@ -56,7 +56,7 @@ export const FTDBonusModel = types
     }),
 
     clearFtdData: () => {
-      self.isLoading =  true
+      self.isLoading = true
       self.bonusLedger = { totalRecords: 0, list: [] }
       self.ledgerItemsOffset = 0
       self.ftdBonusDetails = {}
