@@ -2,10 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { LeaderboardGameType } from '@constants'
 
@@ -68,7 +67,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
       <View style={styles.CashValueContainer}>
         <CustomImage source={images['image_calendar']} style={styles.CalendarImage}/>
         <Text style={styles.Date}>
-          {moment(item.promotionStartDate).format('ll')} - {moment(item.promotionEndDate).format('ll')}
+          {formatDate(item.promotionStartDate, DATE_FORMAT.L_L)} - {formatDate(item.promotionEndDate, DATE_FORMAT.L_L)}
         </Text>
         <View style={styles.ActiveTextContainer}>
           <Text style={styles.ActiveText}>View All</Text>

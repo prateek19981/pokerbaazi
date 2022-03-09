@@ -1,9 +1,9 @@
 import RNCalendarEvents from 'react-native-calendar-events'
 import { Platform } from 'react-native'
-import moment from 'moment'
 
-import { isEmpty, Storage } from '@utils'
+import { DATE_FORMAT, getDuration, isEmpty, Storage, subtractFromDate, TIME_HANDS } from '@utils'
 import { DIALOG_STATE } from '@constants'
+import moment from 'moment'
 
 export class Reminder {
   static _instance: Reminder
@@ -42,10 +42,8 @@ export class Reminder {
           calendarId: calendar.id,
           alarms: [{
             date: Platform.OS === 'ios'
-              ? moment(new Date(eventData.eventDate))
-                .subtract(10, 'minutes')
-                .toISOString()
-              : moment.duration(10, 'minutes').asMinutes(),
+              ? subtractFromDate(eventData.eventDate, 10, TIME_HANDS.MINUTES, DATE_FORMAT.YYYY_MM_DD_T_HH_mm_ss_sssZ, true)
+              : getDuration(10, TIME_HANDS.MINUTES, TIME_HANDS.MINUTES),
           }],
         })
       } catch (error) {

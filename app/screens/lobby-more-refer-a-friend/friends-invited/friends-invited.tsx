@@ -1,10 +1,17 @@
-import React, { useEffect, useRef, useState, FunctionComponent, memo, useCallback } from 'react'
+import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Animated, Easing, FlatList, RefreshControl, Share, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  getDateDifference,
+  getDateInUTC,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackCustomEvent,
+} from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -211,9 +218,9 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       }
 
       const getNumberOfDays = (registrationDate) => {
-        const currentDate = moment(new Date()).utc(true)
-        const _registrationDate = moment(new Date(registrationDate))
-        return currentDate.diff(_registrationDate, 'days')
+        const currentDate = getDateInUTC( new Date(), true)
+        const _registrationDate = getDateInUTC(new Date(registrationDate))
+        return getDateDifference(currentDate, _registrationDate, TIME_HANDS.DAYS)
       }
 
       const AnimatedBox = ({ shouldShow }) => {

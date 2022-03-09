@@ -6,12 +6,11 @@ import { CardView, CustomTouchableOpacity, Header, IconAvatar, LoadProgress } fr
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { makeStyles } from './lobby-winners-model.styles'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import TournamentCashedAmount from './assets/tournament-cashed-icon.svg'
 import TournamentsPlayed from './assets/tournament-played-icon.svg'
 import TournamentsWon from './assets/tournament-won-icon.svg'
-import moment from 'moment'
 import { CustomImage } from '@components'
 
 export interface LobbyWinnersModalProps {
@@ -88,7 +87,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
               <View style={styles.Row}>
                 <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
                 <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing Since</Text>
-                <Text style={styles.UserHistoryInfo}>{moment(userData.regDate).format('MMM, yyyy')}</Text>
+                <Text style={styles.UserHistoryInfo}>{formatDate(userData.regDate, DATE_FORMAT.MMM_yyyy)}</Text>
               </View>
             </View>
           </CardView>
@@ -157,7 +156,7 @@ export const LobbyWinnersModal: React.FunctionComponent<LobbyWinnersModalProps> 
                           {convertNumberToCommasKLC(item.prize, true, false)}
                         </Text>
                       </View>
-                      <Text style={styles.RecentActivityText}>{moment(item.date).format('Do MMM, yyyy')}</Text>
+                      <Text style={styles.RecentActivityText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_yyyy)}</Text>
                     </View>
                   </View>
                 </CardView>

@@ -2,9 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { isEmpty } from '@utils'
+import { DATE_FORMAT, getDateInUTC, getFormattedDate, isEmpty } from '@utils'
 import { getDeepClone } from '../../utils/helper'
-import moment from 'moment'
 import { config } from '@config'
 
 export const MyRewardsModel = types
@@ -43,7 +42,7 @@ export const MyRewardsModel = types
     isUserEligible: true,
     powerUpModalState: false,
     powerUpClaimedCount: 0,
-    powerUpExpiry: moment(),
+    powerUpExpiry: getDateInUTC(new Date()),
     isStatusBenefitVisited: false,
     isStoreVisited: false,
     isHistoryVisited: false,

@@ -1,15 +1,20 @@
 import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import { CardView, CustomImage, GenericErrorLottie } from '@components'
 import {
+  checkDateInBetween,
+  checkIsAfter,
   convertNumberToCommasKLC,
-  DATE_FORMAT, formatDate,
+  DATE_FORMAT,
+  formatDate,
   getCountDownTime,
+  getDateDifference,
+  getDateInUTC,
   getFormattedDate,
   images,
+  TIME_HANDS,
 } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -28,20 +33,21 @@ enum BUTTON_TEXT {
 const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
 const getLeaderboardTournamentDetails = (item, isDark) => {
-  const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
-  const currentDate = moment(new Date()).utc(true)
-  const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
-  const isAfterStartTime = currentDate.isAfter(startDate)
-  const endDate = moment(new Date(`${item.endDate} ${item.endTime}`))
-  const isAfterEndTime = currentDate.isAfter(endDate)
+  const currentTime = getDateInUTC(formatDate(null, DATE_FORMAT.HH_mm_ss), false, DATE_FORMAT.HH_mm_ss )
+  const currentDate = getDateInUTC(new Date(), true)
+  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`))
+  const isAfterStartTime = checkIsAfter( currentDate, startDate )
+  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`))
+  const isAfterEndTime = checkIsAfter(currentDate, endDate)
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
   const intervalInfo =
     item?.intervals.map(i => {
-      const _startTime = moment(i.startTime, 'HH:mm:ss')
-      const _endTime = moment(i.endTime, 'HH:mm:ss')
-      const inBetweenInterval = currentTime.isBetween(_startTime, _endTime)
-      const diff = _startTime.diff(currentTime, 'seconds')
+      const _startTime = getDateInUTC(i.startTime, null,  DATE_FORMAT.HH_mm_ss)
+      const _endTime = getDateInUTC(i.endTime,null,  DATE_FORMAT.HH_mm_ss)
+      const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
+      console.log(" line 49=====> ", _startTime, currentTime)
+      const diff = getDateDifference(_startTime, currentTime, TIME_HANDS.SECONDS )
       const isActive =
         !(isAfterEndTime) &&
         isAfterStartTime &&
@@ -78,10 +84,13 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
     if (new Date(item?.startDate) < new Date()) {
       const leaderboardStartTime =
         startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
-      const startTime = moment(leaderboardStartTime, 'HH:mm:ss')
-      const _time = startTime.diff(currentTime, 'hours')
+      console.log(" log========> ", leaderboardStartTime)
+      const startTime = getDateInUTC(leaderboardStartTime, null,  DATE_FORMAT.HH_mm_ss)
+      console.log(" line 88=====> ", startTime, currentTime)
+      const _time = getDateDifference(startTime, currentTime, TIME_HANDS.HOURS)
       if (_time === 0) {
-        const timeInMin = startTime.diff(currentTime, 'minutes')
+        console.log(" line 91=====> ", startTime, currentTime)
+        const timeInMin = getDateDifference(startTime, currentTime, TIME_HANDS.MINUTES)
         time = timeInMin <= 0 ? BUTTON_TEXT.STARTING_SOON : `${timeInMin}m`
         alreadyStarted = timeInMin <= 0
       } else if (_time < 0) {
@@ -94,8 +103,9 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
       if (_time > 0) {
         time = `${_time}d`
       } else {
-        const timeInHrs = startDate.diff(currentDate, 'hours')
-        const timeInMin = startDate.diff(currentDate, 'minutes')
+        console.log(" line 105=====> ", startDate, currentTime)
+        const timeInHrs = getDateDifference(startDate, currentDate, TIME_HANDS.HOURS)
+        const timeInMin = getDateDifference(startDate, currentDate, TIME_HANDS.MINUTES)
         if (timeInHrs > 0) {
           time = `${timeInHrs}h`
         } else {

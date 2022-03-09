@@ -5,8 +5,8 @@ import { useNavigation } from '@react-navigation/core'
 import { SwipeModal } from '@components'
 import { styles } from './rewards-common-modal.styles'
 import { StoreRewardModalUI, StoreRewardModalSuccessUI } from './components'
-import moment from 'moment'
 import { StoreRewardPowerUpModalUI } from './components/store-rewards-powerup-modal'
+import { getDateInUTC } from '@utils'
 
 interface RewardsCommonModalProps {
   visible: boolean
@@ -52,7 +52,7 @@ export const RewardsCommonModal: React.FunctionComponent<RewardsCommonModalProps
       costHeading={'Cost'}
       rewardPoints={claimData?.diamondsRequired}
       tournamentName={claimData?.tournamentName}
-      tournamentDate={claimData && claimData.tournamentStartDate ? claimData.tournamentStartDate : moment()}
+      tournamentDate={claimData && claimData.tournamentStartDate ? claimData.tournamentStartDate : getDateInUTC()}
       note={'Do you want to continue ?'}
       buttons={[
         {

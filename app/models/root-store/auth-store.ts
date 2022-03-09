@@ -452,6 +452,21 @@ const authSessionActions = (self) => ({
     }
   }),
 
+  getOnlineUsers: flow(function*() {
+    const lobbyConnector = self.env.lobbyConnector
+    try {
+      const userInfo = yield lobbyConnector.getUserInfo(4, self.sessionId, 2, 1, self.sessionId, 1)
+      if (userInfo.success) {
+        self.totalPlayers = userInfo.totalPlayers
+        Sentry.addBreadcrumb(`Got total online players : ${self.totalPlayers}, response : ${self.totalPlayers} `)
+      } else {
+        Sentry.log(`Got total online players failed for user: ${self.userId}, error: Failed to fetch total online players`)
+      }
+    } catch (error) {
+      Sentry.log(`Get total online players failed for user: ${self.userId}, error: ${error}`)
+    }
+  }),
+
   getUserBalance: flow(function* () {
     const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance, data.realPromoBalance)
     const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-balance')

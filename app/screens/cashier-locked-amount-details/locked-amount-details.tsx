@@ -2,11 +2,10 @@ import * as React from 'react'
 import { useCallback, useEffect } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { CardView, CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { makeStyles } from './locked-amount-details.styles'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import moment from 'moment'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { useNavigation } from '@react-navigation/native'
@@ -36,7 +35,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
             <Text style={styles.NotificationHeaderText}>
               Amount: ₹{convertNumberToCommasKLC(item.depositAmount, false, true)}
             </Text>
-            <Text style={styles.DateTimeHeaderText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+            <Text style={styles.DateTimeHeaderText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</Text>
           </View>
           <View style={styles.Center}>
             {/* <Text style={styles.CodeTitleText}>Code Used</Text> */}

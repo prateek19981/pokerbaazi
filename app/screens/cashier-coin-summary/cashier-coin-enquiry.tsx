@@ -2,9 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, CustomSafeAreaView, LoadProgress, ScreenHeader, RNDateTimePickerModal, CustomTouchableOpacity } from '@components'
-import { Device, images } from '@utils'
-import moment from 'moment'
+import {
+  CustomSafeAreaView,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  LoadProgress,
+  RNDateTimePickerModal,
+  ScreenHeader,
+} from '@components'
+import { DATE_FORMAT, Device, formatDate, images, subtractFromDate, TIME_HANDS } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -23,8 +29,8 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-  const [startDate, setStartDate] = useState(moment().subtract(30, 'day').format('YYYY-MM-DD'))
-  const [endDate, setEndDate] = useState(moment().format('YYYY-MM-DD'))
+  const [startDate, setStartDate] = useState( subtractFromDate( null, 30, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD ) )
+  const [endDate, setEndDate] = useState(formatDate(null , DATE_FORMAT.YYYY_MM_DD))
   const [isStartDatePickerVisible, setStartDatePickerVisibility] = useState(false)
   const [isEndDatePickerVisible, setEndDatePickerVisibility] = useState(false)
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
@@ -43,7 +49,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
   const handleStartDateConfirm = (date) => {
 
-    const selectedStartDate = moment(date).format('YYYY-MM-DD')
+    const selectedStartDate = formatDate(null , DATE_FORMAT.YYYY_MM_DD)
     hideStartDatePicker()
     const selectedEndDate = selectedStartDate > endDate ? selectedStartDate : endDate
     setEndDate(selectedEndDate)
@@ -53,7 +59,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
   const handleEndDateConfirm = (date) => {
 
-    const selectedEndDate = moment(date).format('YYYY-MM-DD')
+    const selectedEndDate = formatDate(date , DATE_FORMAT.YYYY_MM_DD)
     hideEndDatePicker()
     const selectedStartDate = selectedEndDate < startDate ? selectedEndDate : startDate
     setEndDate(selectedEndDate)
@@ -68,14 +74,14 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
         <View>
           <View style={styles.DateSectionContainer}>
             <View style={styles.DateContainer}>
-              <Text style={styles.DateText}>{moment(startDate).format('MMM DD YYYY')}</Text>
+              <Text style={styles.DateText}>{formatDate(startDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
               <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setStartDatePickerVisibility(true)}>
                 <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
               </CustomTouchableOpacity>
             </View>
             <Text style={styles.DateSeparator}> - </Text>
             <View style={styles.DateContainer}>
-              <Text style={styles.DateText}>{moment(endDate).format('MMM DD YYYY')}</Text>
+              <Text style={styles.DateText}>{formatDate(endDate, DATE_FORMAT.MM_DD_YYYY)}</Text>
               <CustomTouchableOpacity style={styles.IconContainer} onPress={() => setEndDatePickerVisibility(true)}>
                 <DateRangeIcon fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} height={24} width={24} />
               </CustomTouchableOpacity>

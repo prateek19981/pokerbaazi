@@ -1,9 +1,9 @@
 import React from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './offer-list-item.styles'
-import moment from 'moment'
 import { Button, CardView, Tooltip } from '@components'
 import { colors, Icon } from '@theme'
+import { DATE_FORMAT, formatDate } from '@utils'
 
 interface OfferListItemProps {
   isApplied: boolean
@@ -34,15 +34,15 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
           <Text style={styles.DropDownText1}>Min Deposit</Text>
           <Text style={styles.DropDownText1}>Coins Criteria</Text>
           <Text style={styles.DropDownText1}>Expiry</Text>
-          {moment(expireOn).format('yyyy') <= '2098' ? <Text style={styles.Expiry}/> : null}
+          {formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098' ? <Text style={styles.Expiry}/> : null}
         </View>
         <View style={styles.DropDownItem3}>
           <Text style={styles.DropDownText2}>{'\u20B9'}{minDeposit}</Text>
           <Text style={styles.DropDownText2}>{coinCriteria}</Text>
-          {moment(expireOn).format('yyyy') <= '2098'
+          {formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098'
             ? <>
-              <Text style={styles.DropDownText2}>{moment(expireOn).format('MMM D, yyyy')}</Text>
-              <Text style={styles.DropDownText2}>{moment(expireOn).format('hh:mm A')}</Text>
+              <Text style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.MMM_D_yyyy)}</Text>
+              <Text style={styles.DropDownText2}>{formatDate(expireOn, DATE_FORMAT.hh_mm_A)}</Text>
             </>
             : <Text style={styles.DropDownText2}>N/A</Text>
           }
@@ -72,7 +72,7 @@ export const OfferListItem: React.FunctionComponent<OfferListItemProps> = (props
               backgroundColor={colors.palette.white}
               overlayColor={colors.palette.transparent}
               popover={renderPopover()}
-              height={moment(expireOn).format('yyyy') <= '2098' ? customProps.dropDownHeight : 70}
+              height={formatDate(expireOn, DATE_FORMAT.YYYY) <= '2098' ? customProps.dropDownHeight : 70}
               width={customProps.dropDownWidth}
               toggleOnPress={!(isApplied || isExpired)}
             >

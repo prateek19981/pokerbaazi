@@ -1,14 +1,9 @@
 import { flow, types } from 'mobx-state-tree'
 
-import {
-  FRIENDS_INITIAL_PAGE_NUM,
-  FRIENDS_INVITED_LIMIT,
-  TRANSACTION_LIMIT,
-  TRANS_INITIAL_PAGE_NUM,
-} from '@constants'
+import { FRIENDS_INITIAL_PAGE_NUM, FRIENDS_INVITED_LIMIT, TRANS_INITIAL_PAGE_NUM, TRANSACTION_LIMIT } from '@constants'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import moment from 'moment'
+import { getDateDifference, getDateInUTC, TIME_HANDS } from '@utils'
 
 const ReferralCodeTypes = types.model('ReferralCodeTypes', {
   referralCode: types.string,
@@ -134,9 +129,9 @@ export const ReferralModel = types
     const filterFriendReferralList = (filterCriteria) => {
       if (filterCriteria === 'expired') {
         self.referralList = self.referralList.filter(item => {
-          const currentDate = moment(new Date()).utc(true)
-          const _registrationDate = moment(new Date(item.registrationDate))
-          return currentDate.diff(_registrationDate, 'days') > 90
+          const currentDate = getDateInUTC(new Date(), true)
+          const _registrationDate = getDateInUTC(new Date(item.registrationDate))
+          return getDateDifference( currentDate, _registrationDate, TIME_HANDS.DAYS ) > 90
         })
       } else if (filterCriteria === 'highToLow') {
         self.referralList = self.referralList.sort((a, b) => a.totalBonusEarned - b.totalBonusEarned)
