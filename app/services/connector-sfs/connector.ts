@@ -53,6 +53,7 @@ import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
 import lobbyDetails from './methods/game-table/get-lobby-details'
+import setTableSettings from './methods/game-table/set-table-settings'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -507,6 +508,7 @@ export class SfsConnector extends SfSBaseConnector {
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
   getUserBalanceInfo = userBalanceInfo.requestMethod
+  setTableSettings = setTableSettings.requestMethod
 
   userTablesWithAddress : UserTablesData = {}
   userJoinedTables:Array<string> = []
@@ -606,7 +608,8 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby
+      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [CONSTANTS.THEME_ENGINE]: setTableSettings
     }
   }
 

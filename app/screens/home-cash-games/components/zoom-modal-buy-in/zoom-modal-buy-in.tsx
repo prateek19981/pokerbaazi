@@ -347,23 +347,18 @@ export const ZoomModalBuyIn = observer(
       }))
     }, [])
 
-    const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
-      if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-        zoomGameBuyIn.current &&
-        zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
-      }
-      else {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
-      }
-
-      if (balance < minBuyIn) {
+    const validateBuyInValues = ({ minBuyIn, maxBuyIn , balance }) =>{
+      if(balance < minBuyIn){
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
+      }
+      else if ((!minBuyIn && minBuyIn !==0) || (!maxBuyIn && maxBuyIn !==0) || (!balance && balance !==0)) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+        zoomGameBuyIn.current &&
+        zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
       }
       else {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')

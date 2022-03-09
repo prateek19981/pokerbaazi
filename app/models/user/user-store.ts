@@ -10,6 +10,7 @@ import { withEnvironment } from '../../models/extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { getQueryString } from '@utils'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { config } from '@config'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -293,7 +294,11 @@ export const UserModel = types
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
-        yield self.env.lobbyConnector.setTableSettings(settings[SETTINGS_OPTIONS.muckHand].isSelected, settings[SETTINGS_OPTIONS.showHandStrength].isSelected, avatarId) // Need to send avatar as well as table setting request to set avatar at backend
+        yield self.env.lobbyConnector.setTableSettings(
+          settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          avatarId,
+        ) // Need to send avatar as well as table setting request to set avatar at backend
         yield self.env.lobbyConnector.setUserAvatar(avatarId)
         self.isUpdatingProfileDetails = false
         if (screenId === 'MyProfileModal') {
@@ -313,6 +318,11 @@ export const UserModel = types
         if (setAvatar) {
           setAvatar(profileDetails)
           self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
+          self.env.sfsConnector[config.SFS_SERVER.address].setTableSettings(
+            settings[SETTINGS_OPTIONS.muckHand].isSelected,
+            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+            avatarId,
+          ) // Need to send table setting request to set avatar at zoom server
         }
         return profileDetails
       } catch (error) {

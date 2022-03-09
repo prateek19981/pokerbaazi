@@ -291,7 +291,7 @@ const pokerTableModelHooks = (self) => ({
           self.rootStore.sfsLobbyConnector?.setReconnectedAfterJoiningTable(false)
           // self.room.setUserList([])
           self.room.setPlayersChanged(false)
-          if (self.rootStore.PokerTables.openTables.length === 1) {
+          if (self.rootStore.PokerTables.openTables.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
         }
