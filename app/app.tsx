@@ -215,19 +215,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (appMaintenance.networkError) {
         starterRef.current.disconnect()
       } else {
-        // starterRef.current.updateInitStatus('Checking for updates')
-        // // Check for app updates
-        // const appUpdate = await starterRef.current.checkForUpdate() || {}
-        // if (!appUpdate.enabled) {
-        //   if (appUpdate.networkError) {
-        //     starterRef.current.disconnect()
-        //   } else {
-        // Initial checks complete
-        Shield.initShieldModule()
-        Shield.addDeviceResultsListener(onShieldDeviceResults)
-        await startApp()
-        //   }
-        // }
+        starterRef.current.updateInitStatus('Checking for updates')
+        // Check for app updates
+        const appUpdate = await starterRef.current.checkForUpdate() || {}
+        if (!appUpdate.enabled) {
+          if (appUpdate.networkError) {
+            starterRef.current.disconnect()
+          } else {
+            // Initial checks complete
+            Shield.initShieldModule()
+            Shield.addDeviceResultsListener(onShieldDeviceResults)
+            await startApp()
+          }
+        }
       }
     }
   }).current
