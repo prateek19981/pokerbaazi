@@ -184,9 +184,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
-        Logger.addLog(`Game started - ${params.isGameStarted}, isInit - ${params.isInit}, isZoomGame - ${params.isZoomGame}`)
+        Logger.addLog(`Game started - ${table.c?.gameStarted} - ${params.isZoomGame}`)
         if (params.isZoomGame) {
-          if (params.isGameStarted && params.isInit) {
+          if (!table.c?.gameStarted) {
             blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
           }
         } else {

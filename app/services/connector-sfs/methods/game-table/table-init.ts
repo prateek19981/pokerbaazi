@@ -178,7 +178,6 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
     } else {
       this.setInit(true)
-      this.setGameStarted(true)
     }
     userList.forEach((user) => {
       let state =
@@ -762,7 +761,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
-    this.fireAnimationEvent('table-init', { isGameStarted: this.gameStarted, isInit: this.isInit, ...gameState })
+    this.fireAnimationEvent('table-init', { isInit: this.isInit, ...gameState })
     this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
