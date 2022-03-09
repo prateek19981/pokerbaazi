@@ -274,7 +274,7 @@ const authSessionActions = (self) => ({
                     // Wrong password due to session expiry
                     Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
                     await self.clearUserSession()
-                    sfsConnector && sfsConnector.disconnect()
+                    // sfsConnector && sfsConnector.disconnect()
                     if (autoLogin) {
                       // Auto login on 'Invalid Session' error and 'Transport Error'
                       self.reset()
