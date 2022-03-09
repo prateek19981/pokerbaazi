@@ -32,6 +32,7 @@ const ZoomModalBuyInComponent = memo(
     const sliderRef = useRef(null)
     const topUpMessageRef = useRef<TextInput>(null)
     const errorTrueRef = useRef<View>(null)
+    const addCashContainerRef = useRef<View>(null)
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
@@ -76,6 +77,10 @@ const ZoomModalBuyInComponent = memo(
       zoomLobbyAddress.current = value
     }).current
 
+    const toggleAddCash = useRef((value : 'flex' | 'none') => {
+      addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: value })
+    }).current
+
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
       setSliderContent(maxBuyIn)
       sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
@@ -83,7 +88,12 @@ const ZoomModalBuyInComponent = memo(
     }).current
 
     const setBalance = useRef((balance: number) => {
-      balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      if (balance) {
+        addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: 'flex' })
+        balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      } else {
+        addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: 'none' })
+      }
     }).current
 
     const setSliderValue = (value: number) => {
@@ -186,6 +196,7 @@ const ZoomModalBuyInComponent = memo(
       setTopUpMessageRef,
       setErrorFalseRef,
       setErrorTrueRef,
+      toggleAddCash,
       setZoomLobbyName,
       setZoomLobbyAddress
     }))
@@ -219,7 +230,7 @@ const ZoomModalBuyInComponent = memo(
           </View>
           <View>
             <View style={styles.ContentContainer}>
-              <View style={styles.AddCashProgressContainer}>
+              <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
                 <View style={styles.BalanceContainer}>
                   <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
                   <TextInput
@@ -347,22 +358,24 @@ export const ZoomModalBuyIn = observer(
       }))
     }, [])
 
-    const validateBuyInValues = ({ minBuyIn, maxBuyIn , balance }) =>{
-      if(balance < minBuyIn){
+    const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
+      if (balance < minBuyIn) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
       }
-      else if ((!minBuyIn && minBuyIn !==0) || (!maxBuyIn && maxBuyIn !==0) || (!balance && balance !==0)) {
+      else if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('none')
         zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
       }
       else {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('flex')
       }
     }
 
@@ -415,13 +428,17 @@ export const ZoomModalBuyIn = observer(
       StatusBar.setHidden(false)
       let updatedData = data
 
-      // No need to join lobby again in case of join similar
-      if (!data.alreadyJoined) {
-        // if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
-        await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
-        // }
-        const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
-        updatedData = { ...data, ...response }
+      try { // No need to join lobby again in case of join similar
+        if (!data.alreadyJoined) {
+          // if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
+          await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
+          // }
+          const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+          updatedData = { ...data, ...response }
+        }
+      } catch (e) {
+        console.log(e)
+        updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined }
       }
       const { smallBlind, bigBlind, tableId } = data
 
