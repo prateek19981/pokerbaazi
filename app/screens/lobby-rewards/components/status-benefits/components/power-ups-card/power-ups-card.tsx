@@ -1,11 +1,10 @@
 import React from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
-import { images } from '@utils'
+import { getDateInUTC, images } from '@utils'
 import { useStores } from '@models'
 
 import Timer from './timer'
@@ -73,10 +72,10 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                       <Text style={styles.PowerUPSTotalDetailText2}>{`${powerUpUsed || 0} / ${powerUpEligible || 0}`}</Text>
                     </View>
                     {
-                      lastPowerUpEndTime || (moment(expiry) > moment())
+                      lastPowerUpEndTime || (getDateInUTC(expiry) > getDateInUTC())
                         ? <View style={[styles.SubContainer, styles.PowerUpTimer]}>
                           <CustomImage source={images['image_alarm_clock']} style={styles.AlarmClock}/>
-                          <Timer time={expiry ? moment(expiry) : moment()} />
+                          <Timer time={expiry ? getDateInUTC(expiry) : getDateInUTC()} />
                         </View>
                         : null
                     }
@@ -89,11 +88,11 @@ export const PowerUpsCard: React.FunctionComponent<PowerUpsCardProps> = observer
                 </View>
                 <CustomTouchableOpacity
                   style={styles.PowerUPSButton}
-                  disabled={claimedForCurrentWeek || (moment(expiry) > moment())}
+                  disabled={claimedForCurrentWeek || (getDateInUTC(expiry) > getDateInUTC())}
                   onPress={handleActivatePowerUps}
                 >
                   <Text style={styles.PowerUPSButtonText}>
-                    {moment(expiry) > moment() ? 'Powerup Activated' : 'Activate Power Ups'}
+                    {getDateInUTC(expiry) > getDateInUTC() ? 'Powerup Activated' : 'Activate Power Ups'}
                   </Text>
                   {/* <PowerUpButton /> */}
                 </CustomTouchableOpacity>

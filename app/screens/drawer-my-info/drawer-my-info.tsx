@@ -1,7 +1,6 @@
 import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'react'
 import { InteractionManager, ScrollView, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import {
   CardView,
@@ -13,7 +12,7 @@ import {
   OtpView,
   CustomTouchableOpacity,
 } from '@components'
-import { Device } from '@utils'
+import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
@@ -407,7 +406,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 label={'DATE OF BIRTH'}
                 value={
                   personalInformation.dateOfBirth
-                    ? (personalInformation.dateOfBirth !== '0000-00-00' ? moment(personalInformation.dateOfBirth).format('ll') : '')
+                    ? (personalInformation.dateOfBirth !== '0000-00-00' ? formatDate(personalInformation.dateOfBirth, DATE_FORMAT.L_L) : '')
                     : ''}
               />
             }

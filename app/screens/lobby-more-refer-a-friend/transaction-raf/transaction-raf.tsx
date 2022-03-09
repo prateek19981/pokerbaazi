@@ -5,8 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-import { images } from '@utils'
-import moment from 'moment'
+import { DATE_FORMAT, formatDate, images } from '@utils'
 import { translate } from '@translate'
 
 import { styles } from './transaction-raf.styles'
@@ -129,7 +128,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
           <View style={styles.CardContent}>
             <View style={styles.Flex}>
               <Text style={styles.LeftText}>{item.bonusType}</Text>
-              <Text style={styles.RightText}>{moment(item.date).format('Do MMM, YYYY HH:mm:ss')}</Text>
+              <Text style={styles.RightText}>{formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY_HH_mm_ss)}</Text>
             </View>
 
             <View style={styles.CashBalanceValue}>

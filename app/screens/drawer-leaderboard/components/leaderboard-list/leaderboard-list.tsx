@@ -1,10 +1,21 @@
 import React, { useCallback, useRef } from 'react'
 import { FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import { CardView, CustomGradient, CustomImage, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images } from '@utils'
+import {
+  checkDateInBetween,
+  checkIsAfter,
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  formatDate,
+  getCountDownTime,
+  getDateDifference,
+  getDateInUTC,
+  getFormattedDate,
+  images,
+  TIME_HANDS,
+} from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, Icon, useTheme } from '@theme'
@@ -37,20 +48,20 @@ enum BUTTON_TEXT {
 const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
 const getLeaderboardDetails = (item, isDark) => {
-  const currentTime = moment(moment().format('HH:mm:ss'), 'HH:mm:ss')
-  const currentDate = moment(new Date()).utc(true)
-  const startDate = moment(new Date(`${item.startDate} ${item.startTime}`))
-  const isAfterStartTime = currentDate.isAfter(startDate)
-  const endDate = moment(new Date(`${item.endDate} ${item.endTime}`))
-  const isAfterEndTime = currentDate.isAfter(endDate)
+  const currentTime =  getDateInUTC(formatDate(null, DATE_FORMAT.HH_mm_ss), false, DATE_FORMAT.HH_mm_ss)
+  const currentDate = getDateInUTC( new Date(), true)
+  const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`))
+  const isAfterStartTime = checkIsAfter(currentDate, startDate)
+  const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`))
+  const isAfterEndTime = checkIsAfter(currentDate, endDate)
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
   const intervalInfo =
     item?.intervals.map(i => {
-      const _startTime = moment(i.startTime, 'HH:mm:ss')
-      const _endTime = moment(i.endTime, 'HH:mm:ss')
-      const inBetweenInterval = currentTime.isBetween(_startTime, _endTime)
-      const diff = _startTime.diff(currentTime, 'seconds')
+      const _startTime = getDateInUTC(i.startTime, false, DATE_FORMAT.HH_mm_ss)
+      const _endTime = getDateInUTC(i.endTime, false, DATE_FORMAT.HH_mm_ss)
+      const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
+      const diff =  getDateDifference( _startTime, currentTime, TIME_HANDS.SECONDS )
       const isActive =
         !(isAfterEndTime) &&
         isAfterStartTime &&
@@ -87,7 +98,7 @@ const getLeaderboardDetails = (item, isDark) => {
     if (new Date(item?.startDate) < new Date()) {
       const leaderboardStartTime =
         startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
-      const startTime = moment(leaderboardStartTime, 'HH:mm:ss')
+      const startTime = getDateInUTC(leaderboardStartTime, false, DATE_FORMAT.HH_mm_ss)
       const _time = startTime.diff(currentTime, 'hours')
       if (_time === 0) {
         const timeInMin = startTime.diff(currentTime, 'minutes')

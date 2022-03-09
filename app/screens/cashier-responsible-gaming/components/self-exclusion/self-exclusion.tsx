@@ -1,12 +1,11 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
-import { Device } from '@utils'
+import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
 
 import { makeStyles } from './self-exclusion.styles'
 
@@ -14,8 +13,8 @@ const CUSTOM = 'c'
 
 const DEFAULT_OPTION = { label: 'Duration', value: 'default', color: colors.palette.grey57 }
 
-const dateFormatToShown = (date) => (moment(date).format('DD MMMM YYYY'))
-const dateFormatToSave = (date) => (moment(date).format('YYYY-MM-DD'))
+const dateFormatToShown = (date) => formatDate(date, DATE_FORMAT.DD_MMMM_YYYY)
+const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
 interface SelfExclusionProps {}
 
@@ -82,7 +81,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
       const [amount, unit] = selectedOption.label.split(' ')
-      tillDate = moment().add(amount, unit).format('YYYY-MM-DD')
+      tillDate = addWithDate( null, amount, unit, DATE_FORMAT.YYYY_MM_DD )
     } else if (isDatePicked) {
       tillDate = dateFormatToShown(date)
     }

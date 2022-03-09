@@ -2,10 +2,9 @@ import * as React from 'react'
 import { useState, useRef, useEffect } from 'react'
 import { View, Text, FlatList, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CardView, CustomImage, GenericErrorLottie, LoadProgress } from '@components'
-import { images } from '@utils'
+import { DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
@@ -99,14 +98,14 @@ export const History: React.FunctionComponent<HistoryProps> = observer((props) =
     switch (item.txnType) {
       case 'diamond_rewards':
       case 'tournament_fee_waiver':
-        return <Text style={styles.DateText}>{moment(item.month, 'MM/yyyy').format('MMMM, yyyy')}</Text>
+        return <Text style={styles.DateText}>{formatDate(item.month, DATE_FORMAT.MMMM_yyyy ,DATE_FORMAT.MM_yyyy)}</Text>
       case 'weekly_bonus':
         return <View style={styles.WeeklyBonusData}>
-          <Text style={styles.DateText}>{moment(item.weekStart, 'DD/MM/yyyy').format('MMM DD, YYYY')} - </Text>
-          <Text style={styles.DateText}>{moment(item.weekEnd, 'DD/MM/yyyy').format('MMM DD, YYYY')}</Text>
+          <Text style={styles.DateText}>{formatDate(item.weekStart, DATE_FORMAT.MMM_DD_YYYY,   DATE_FORMAT.DD_MM_yyyy)} - </Text>
+          <Text style={styles.DateText}>{formatDate(item.weekEnd, DATE_FORMAT.MMM_DD_YYYY,   DATE_FORMAT.DD_MM_yyyy)}</Text>
         </View>
       default:
-        return <Text style={styles.DateText}>{moment(item.dateTime).format('MMMM D, yyyy hh:mmA')}</Text>
+        return <Text style={styles.DateText}>{formatDate(item.dateTime, DATE_FORMAT.MMMM_D_yyyy_hh_mm_A)}</Text>
     }
   }
 
