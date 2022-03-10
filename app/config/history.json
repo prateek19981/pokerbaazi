@@ -1,5 +1,13 @@
 [
   {
+    "time": "2022-03-10T10:02:03.823Z",
+    "version": "2.1.122+staging-test.soft",
+    "changes": [
+      "Splash screen updated",
+      "Emoji updated"
+    ]
+  },
+  {
     "time": "2022-03-03T04:16:23.064Z",
     "version": "2.1.121+staging-prod.soft",
     "changes": [
