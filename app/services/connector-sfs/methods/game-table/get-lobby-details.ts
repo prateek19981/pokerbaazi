@@ -18,8 +18,13 @@ async function getLobbyDetails(this: SfsConnector, lobbyId) {
 }
 
 async function processLobbyDetails(this: SfsConnector, params) {
+  const zoomData = params.mainLobbyZoomSharedData['11']
+  let zoomList = []
+  for (const id in zoomData) {
+    zoomList = [...zoomList, ...zoomData[id]]
+  }
   const data = {
-    list: [...params.mainLobbyZoomSharedData['11']['1']],
+    list: zoomList,
     serverAddress: params.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
   }
 
