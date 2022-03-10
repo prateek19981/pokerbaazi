@@ -140,7 +140,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
 
         if (params.isZoomGame && params.isTableShifted) {
-          if (!table.c?.gameStarted && params.userSeats.length > 1) {
+          if (!table.c?.seatConfirmEventReceived && params.userSeats.length > 1) {
             // Set player seat rotation.
             const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
             points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
@@ -197,9 +197,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
-        Logger.addLog(`Game started - ${table.c?.gameStarted} - ${params.isZoomGame}`)
+        Logger.addLog(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
         if (params.isZoomGame) {
-          if (!table.c?.gameStarted) {
+          if (!table.c?.seatConfirmEventReceived) {
             blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
           }
         } else {
