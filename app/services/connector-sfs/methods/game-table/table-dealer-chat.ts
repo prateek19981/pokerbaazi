@@ -7,9 +7,11 @@ function processDealerChat(this: RoomHandler, response) {
     // Using this event ensures that client has received the final game.seatInfo event
     // And after this we can place users on the table
     // Preventing the flicker which is caused by change in seat ids of user before game has started
+
+    // Sending fromInit - true so as to prevent them from getting cleared in eventQueue
     Logger.addLog('Game Start Dealer Chat')
     const findingOpponents = { timestamp: null }
-    const handId = { timestamp: null, message: '' }
+    const handId = { timestamp: null, message: '', fromInit: true }
     handId.message = response.dealerMessage.trim()
     this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
