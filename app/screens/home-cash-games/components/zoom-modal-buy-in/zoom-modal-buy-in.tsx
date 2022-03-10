@@ -88,12 +88,7 @@ const ZoomModalBuyInComponent = memo(
     }).current
 
     const setBalance = useRef((balance: number) => {
-      if (balance) {
-        addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: 'flex' })
-        balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-      } else {
-        addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: 'none' })
-      }
+      balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
     }).current
 
     const setSliderValue = (value: number) => {
@@ -359,7 +354,13 @@ export const ZoomModalBuyIn = observer(
     }, [])
 
     const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
-      if (balance < minBuyIn) {
+      if (maxBuyIn && minBuyIn && maxBuyIn < minBuyIn) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+        zoomGameBuyIn.current &&
+        zoomGameBuyIn.current.setTopUpMessageRef(`Invalid Config. Maximum Buy In(${convertNumberToCommasKLC(maxBuyIn)}) is less than Minimum Buy In(${convertNumberToCommasKLC(minBuyIn)})`)
+      }
+      else if (balance < minBuyIn) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
         zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
         zoomGameBuyIn.current &&
@@ -392,6 +393,10 @@ export const ZoomModalBuyIn = observer(
 
       if (balance < maxBuyIn && balance > minBuyIn) {
         roundedMaxBuyIn = Math.floor(balance)
+      }
+
+      if (maxBuyIn < minBuyIn) {
+        return
       }
 
       zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
