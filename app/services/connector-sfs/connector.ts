@@ -926,6 +926,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLoginError(evtParams: any) {
     this.connected = false
+    this.isConnectionInProgress = false
     this.isLoginInProgress = false
     this.emit('login_failure', evtParams)
     // Error code 2 indicates user already login in server

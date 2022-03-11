@@ -633,9 +633,10 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       }
     }
 
-    const showMultiple = (time, users, userNotes) => {
+    const showMultiple = (time, users, userNotes, isZoom) => {
       const animArray = []
-      if (blocksCommonValues.values.currentUserSeated || blocksCommonValues.values.isTourney || blocksCommonValues.values.isZoomGame) {
+      // For zoom always setEmpty
+      if (isZoom) {
         setEmpty(true)
       }
       users.forEach(user => {
