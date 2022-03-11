@@ -11,8 +11,6 @@ export class GameLogin implements BaseApiHandler {
    * @param payload
    */
   async invoke(): Promise<DefaultResult> {
-    console.log('baseURL', config.AUTH_URL)
-    console.log('apiPath', API_PATH.GET_LOGIN_TOKEN)
     const gameLoginParams = await getGameLoginParams()
     const response = await ApiService.getInstance().post(
       `${API_PATH.GET_LOGIN_TOKEN}`,
@@ -27,9 +25,9 @@ export class GameLogin implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    console.log('res', res)
+    // TODO - remove console log
+    console.log('game-login response', JSON.stringify(res))
     if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
-      console.log('res.response', res.data?.response)
       return res.data?.response
     }
     return res
