@@ -201,12 +201,16 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         if (params.isZoomGame) {
           if (!table.c?.seatConfirmEventReceived) {
             blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+            // Case - Events coming between 'Table Ready' and 'table-init event'
+            // some of them getting overwritten with functions in 'table-init'
+            // TODO - Refactor and Discuss the above scenario
+            blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
           }
         } else {
           blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+          blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
         }
         blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
-        blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
         blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
         blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
         blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
@@ -312,7 +316,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
 
         const _seats = seats.filter(user => user.seatId !== params.userSeatId)
-        blocks.player.current && blocks.player.current.showMultiple(time, _seats, gameState.state.userNotes)
+        blocks.player.current && blocks.player.current.showMultiple(time, _seats, gameState.state.userNotes, true)
 
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
