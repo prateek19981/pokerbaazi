@@ -97,10 +97,10 @@ const pokerTableModelHooks = (self) => ({
       self.room.removeListener('auto_quit_table', self.quitTableListener)
       self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
       self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
-      self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
-        'login_success',
-        self.zoomLobbyConnectedListener,
-      )
+      // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
+      //   'login_success',
+      //   self.zoomLobbyConnectedListener,
+      // )
     } catch (e) {
       Logger.addLog(`Error while detaching ${self.roomId} : ${e}`)
     }
@@ -122,18 +122,18 @@ const pokerTableModelHooks = (self) => ({
     self.room.on('auto_quit_table', self.quitTableListener)
   }),
 
-  zoomLobbyConnectedListener: () => {
-    if (isAlive(self)) {
-      // In case of session expiration adding main lobby listener again
-      if (self.rootStore.sfsLobbyConnector &&
-        !self.rootStore.sfsLobbyConnector.listeners('disconnected').includes(self.lobbyDisconnectedListener)) {
-        self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
-        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
-      }
-      // Reconnecting table once zoom lobby is connected
-      !self.connector.sfs.isConnected && self.connect()
-    }
-  },
+  // zoomLobbyConnectedListener: () => {
+  //   if (isAlive(self)) {
+  //     // In case of session expiration adding main lobby listener again
+  //     if (self.rootStore.sfsLobbyConnector &&
+  //       !self.rootStore.sfsLobbyConnector.listeners('disconnected').includes(self.lobbyDisconnectedListener)) {
+  //       self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+  //       self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+  //     }
+  //     // Reconnecting table once zoom lobby is connected
+  //     !self.connector.sfs.isConnected && self.connect()
+  //   }
+  // },
 
   lobbyDisconnectedListener: () => {
     if (isAlive(self)) {
@@ -158,12 +158,8 @@ const pokerTableModelHooks = (self) => ({
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
       if (!self.rootStore.isAppMinimized && self.rootStore.isSfsLobbyConnected) {
-        if (self.serverAddress && self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
-          // Wait for the zoom lobby to get connected if it is not connected
-          self.connect()
-        } else {
-          self.connect()
-        }
+        // Wait for the main lobby to get connected if it is not connected
+        self.connect()
       }
     }
   },
@@ -180,10 +176,10 @@ const pokerTableModelHooks = (self) => ({
         const zoomLobbyData = joinedZoomLobby.get(data.configId)
         if (zoomLobbyData && zoomLobbyData.lobbyAddress) {
           self.zoomLobbyAddress = zoomLobbyData.lobbyAddress
-          self.rootStore.zoomLobbyConnector[zoomLobbyData.lobbyAddress].on(
-            'login_success',
-            self.zoomLobbyConnectedListener,
-          )
+          // self.rootStore.zoomLobbyConnector[zoomLobbyData.lobbyAddress].on(
+          //   'login_success',
+          //   self.zoomLobbyConnectedListener,
+          // )
         }
       }
     }
@@ -307,15 +303,15 @@ const pokerTableModelHooks = (self) => ({
       if (configId) {
         const newZoomLobbyData = joinedZoomLobby.get(configId)
         if (newZoomLobbyData.lobbyAddress !== self.zoomLobbyAddress) {
-          self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].removeListener(
-            'login_success',
-            self.zoomLobbyConnectedListener,
-          )
+          // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].removeListener(
+          //   'login_success',
+          //   self.zoomLobbyConnectedListener,
+          // )
           self.zoomLobbyAddress = newZoomLobbyData.lobbyAddress
-          self.rootStore.zoomLobbyConnector[newZoomLobbyData.lobbyAddress].on(
-            'login_success',
-            self.zoomLobbyConnectedListener,
-          )
+          // self.rootStore.zoomLobbyConnector[newZoomLobbyData.lobbyAddress].on(
+          //   'login_success',
+          //   self.zoomLobbyConnectedListener,
+          // )
         }
       }
     }
@@ -484,10 +480,10 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
-      'login_success',
-      self.zoomLobbyConnectedListener,
-    )
+    // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
+    //   'login_success',
+    //   self.zoomLobbyConnectedListener,
+    // )
     self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
     self.c.destroy()
