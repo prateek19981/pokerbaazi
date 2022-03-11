@@ -3,6 +3,16 @@ import { Sentry } from '../../../sentry'
 import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
+import { Logger } from '../../../logger'
+import * as SFS2X from 'sfs2x-api'
+
+async function tableInitRequest(this:RoomHandler) {
+  try {
+    this.sfs.send(new SFS2X.ExtensionRequest(TABLE_INIT_REQUEST, null, this.room))
+  } catch (err) {
+    console.error(err)
+  }
+}
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -162,21 +172,31 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
-    console.log(`GameInitResponse data`, params.gameInitResponseData)
-    console.log(`Init user list`, params.seatInfoRsponseData.seatResponseDataList)
+    Logger.addLog(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
+    Logger.addLog(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
     }
+
     userList.forEach((user) => {
-      const state =
+      let state =
         flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
           ? 'none'
           : user.caption.toLowerCase()
+      if (params.gameInitResponseData && flopState === 'preFlop') {
+        if (user.seatId - 1 === params.gameInitResponseData.smallBlindSeatId - 1) {
+          state = 'sb'
+        }
+
+        if (user.seatId - 1 === params.gameInitResponseData.bigBlindSeatId - 1) {
+          state = 'bb'
+        }
+      }
       let cards = []
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
-          console.log('Previous user seat id set')
+          Logger.addLog('Previous user seat id set')
           this.previousUserSeatId = user.seatId - 1
         }
       } else {
@@ -568,6 +588,7 @@ function getJoinSimilarData(this:RoomHandler) {
 }
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
+  Logger.addLog('Table Init')
   try {
     const gameState: any = { }
     const dealerState: any = { }
@@ -735,12 +756,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     userSeatedState.timestamp = params.timestamp
 
     findingOpponents.timestamp = params.timestamp
-
+    this.setInit(true)
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
-    this.fireAnimationEvent('table-init', { isGameStarted: this.gameStarted, ...gameState })
+    this.fireAnimationEvent('table-init', gameState)
+    this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
     // Update table tabs game id
@@ -880,7 +902,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if (currentUser && userSeats.seats.length === 1) {
+    if (currentUser && userSeats.seats.length === 1 && !this.seatConfirmEventReceived) {
       this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
     } else {
       this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
@@ -894,6 +916,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 }
 
 export default {
+  requestMethod: tableInitRequest,
   responseHandlers: [{
     triggerAction: TABLE_INIT_REQUEST,
     processMethod: processTableInit

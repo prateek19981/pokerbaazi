@@ -1,9 +1,8 @@
 import React from 'react'
 import { ImageBackground, Linking, Text, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
-import moment from 'moment'
 
-import { generateBranchObjectLink, images } from '@utils'
+import { DATE_FORMAT, formatDate, generateBranchObjectLink, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
@@ -119,7 +118,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
                     ? cardColorStyles[membershipInfo.currentLevel.levelName]
                     : {}
                 ]}>
-                {`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? moment(membershipInfo.currentLevel.levelExpiry).format('MMM DD, YYYY') : moment().format('MMM DD, YYYY')}`}
+                {`Valid till ${membershipInfo && membershipInfo.currentLevel && membershipInfo.currentLevel.levelExpiry ? formatDate(membershipInfo.currentLevel.levelExpiry, DATE_FORMAT.MMM_DD_YYYY) : formatDate(null, DATE_FORMAT.MMM_DD_YYYY)}`}
               </Text>
             </View>
             <View style={[

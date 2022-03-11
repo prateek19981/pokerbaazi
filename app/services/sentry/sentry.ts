@@ -2,6 +2,7 @@ import * as SentryService from '@sentry/react-native'
 import { CaptureContext, Event, Severity } from '@sentry/types'
 import { config } from '@config'
 import { Device } from '../../utils/device'
+import { Logger } from '../logger'
 
 interface UserInfo {
   id: string
@@ -20,7 +21,7 @@ export const Sentry = {
 
   log: (message: string, captureContext?: CaptureContext | Severity) => {
     if (Device.isDebug) {
-      console.log(message, captureContext)
+      Logger.addLog(message)
     } else {
       SentryService.captureMessage(message, captureContext)
     }

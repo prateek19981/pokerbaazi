@@ -14,7 +14,7 @@ async function setStraddle(this:RoomHandler, straddle) {
     })
     data.putUtfString('data', params)
     const response: any = await this.emitAsync(
-      TOPUP_LOAD_REQUEST, data, [{
+      STRADDLE_REQUEST, data, [{
         triggerAction: STRADDLE_REQUEST,
         processMethod: processStraddle,
       }],

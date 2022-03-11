@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { View, Text } from 'react-native'
 import { styles } from './power-ups-card.styles'
 import moment from 'moment'
+import { getDateInUTC } from '@utils'
 
 interface TimerProps {
   time: any
@@ -35,7 +36,7 @@ const Timer: React.FunctionComponent<TimerProps> = (props) => {
   }, [expiry])
 
   useEffect(() => {
-    if (moment() <= moment(expiry)) {
+    if (getDateInUTC() <= getDateInUTC(expiry)) {
       calculateTimer()
     }
   }, [timer])

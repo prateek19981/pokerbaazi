@@ -44,7 +44,7 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
-import { errCodes } from '../../services/firebase-oauth'
+import { Logger } from '../../services/logger'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -274,7 +274,7 @@ const authSessionActions = (self) => ({
                     // Wrong password due to session expiry
                     Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
                     await self.clearUserSession()
-                    sfsConnector && sfsConnector.disconnect()
+                    // sfsConnector && sfsConnector.disconnect()
                     if (autoLogin) {
                       // Auto login on 'Invalid Session' error and 'Transport Error'
                       self.reset()
@@ -312,32 +312,33 @@ const authSessionActions = (self) => ({
                 sfsConnector.once('disconnected', disconnected)
                 sfsConnector.once('connection_failed', connectionFailed)
                 sfsConnector.once('room_join_error', lobbyRoomFailed)
-                // try {
-                //   sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-                //   const sfsLoginData = yield sfsLoginPromise
-                //   if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
-                //     sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
-                //       const zoomLobbyConnector = self.env.getSfsConnector(address)
-                //       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
-                //       if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
-                //         let resolver
-                //         const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-                //         const loginSuccess = data => {
-                //           resolver(data)
-                //         }
-                //         zoomLobbyConnector.once('login_success', loginSuccess)
-                //         zoomLobbyConnector.initSFS()
-                //         await zoomLobbyLogin
-                //         zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
-                //         zoomLobbyConnector.off('login_success', loginSuccess)
-                //       }
-                //     })
+                try {
+                  sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                  const sfsLoginData = yield sfsLoginPromise
+                  if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                    Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
+                    sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
+                      const zoomLobbyConnector = self.env.getSfsConnector(address)
+                      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+                      if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
+                        let resolver
+                        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
+                        const loginSuccess = data => {
+                          resolver(data)
+                        }
+                        zoomLobbyConnector.once('login_success', loginSuccess)
+                        zoomLobbyConnector.initSFS()
+                        await zoomLobbyLogin
+                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
+                        zoomLobbyConnector.off('login_success', loginSuccess)
+                      }
+                    })
 
-                //   }
-                // } catch (e) {
-                //   Sentry.addBreadcrumb(`Connection to smartfox unsuccessful - ${JSON.stringify(e)}`)
-                //   // sfsConnector.removeAllSfsListeners()
-                // }
+                  }
+                } catch (e) {
+                  Sentry.addBreadcrumb(`Error smartfox - ${e}`)
+                  // sfsConnector.removeAllSfsListeners()
+                }
                 sfsConnector.off('login_success', loginSuccess)
                 sfsConnector.off('disconnected', disconnected)
                 sfsConnector.off('connection_failed', connectionFailed)
@@ -448,6 +449,21 @@ const authSessionActions = (self) => ({
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
       return yield self.checkPokerSession(force, autoLogin)
+    }
+  }),
+
+  getOnlineUsers: flow(function*() {
+    const lobbyConnector = self.env.lobbyConnector
+    try {
+      const userInfo = yield lobbyConnector.getUserInfo(4, self.sessionId, 2, 1, self.sessionId, 1)
+      if (userInfo.success) {
+        self.totalPlayers = userInfo.totalPlayers
+        Sentry.addBreadcrumb(`Got total online players : ${self.totalPlayers}, response : ${self.totalPlayers} `)
+      } else {
+        Sentry.log(`Got total online players failed for user: ${self.userId}, error: Failed to fetch total online players`)
+      }
+    } catch (error) {
+      Sentry.log(`Get total online players failed for user: ${self.userId}, error: ${error}`)
     }
   }),
 

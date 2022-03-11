@@ -2,12 +2,11 @@ import React, { useCallback } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import moment from 'moment'
 
 import { CustomImage, CardView, Header, IconAvatar, LoadProgress, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { Icon, useTheme } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
@@ -117,7 +116,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                 Since </Text>
-              <Text style={styles.UserHistoryInfo}>{dataName.regDate ? moment(dataName.regDate).format('MMM, yyyy') : 'N/A'}</Text>
+              <Text style={styles.UserHistoryInfo}>{dataName.regDate ? formatDate(dataName.regDate, DATE_FORMAT.MMM_yyyy) : 'N/A'}</Text>
             </View>
           </View>
         </CardView>

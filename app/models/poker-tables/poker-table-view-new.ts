@@ -6,6 +6,7 @@ import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
 import unset from 'lodash/unset'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { Logger } from '../../services/logger'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -86,21 +87,22 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function* () {
     try {
-      console.log(Date.now(), 'PokerTableViewNew::beforeDetach, roomId: ', self.roomId)
+      Logger.addLog(`${Date.now()} PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       self.connector.removeListener('connected', self.connectedListener)
       self.connector.removeListener('disconnected', self.disconnectedListener)
+      self.connector.removeListener('connection_failed', self.disconnectedListener)
       self.connector.removeListener('login_success', self.loginSuccessListener)
       self.connector.removeListener('room_joined', self.roomJoinListener)
       self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
       self.room.removeListener('auto_quit_table', self.quitTableListener)
-      self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+      self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
       self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
       self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
         'login_success',
         self.zoomLobbyConnectedListener,
       )
     } catch (e) {
-      console.error(`Error while detaching ${self.roomId} :`, e)
+      Logger.addLog(`Error while detaching ${self.roomId} : ${e}`)
     }
   }),
 
@@ -110,9 +112,10 @@ const pokerTableModelHooks = (self) => ({
     self.connector.joinedRoom[self.roomId] = new RoomHandler()
     self.room = self.connector.joinedRoom[self.roomId]
     self.connector.on('zoom-lobby-restored', self.zoomLobbyRestored)
-    self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+    self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
+    self.connector.on('connection_failed', self.disconnectedListener)
     self.connector.on('login_success', self.loginSuccessListener)
     self.connector.on('room_joined', self.roomJoinListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
@@ -121,6 +124,12 @@ const pokerTableModelHooks = (self) => ({
 
   zoomLobbyConnectedListener: () => {
     if (isAlive(self)) {
+      // In case of session expiration adding main lobby listener again
+      if (self.rootStore.sfsLobbyConnector &&
+        !self.rootStore.sfsLobbyConnector.listeners('disconnected').includes(self.lobbyDisconnectedListener)) {
+        self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+      }
       // Reconnecting table once zoom lobby is connected
       !self.connector.sfs.isConnected && self.connect()
     }
@@ -128,7 +137,7 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyDisconnectedListener: () => {
     if (isAlive(self)) {
-      self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
+      self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
     }
   },
 
@@ -148,8 +157,13 @@ const pokerTableModelHooks = (self) => ({
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
-      if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress] && !self.rootStore.isAppMinimized) {
-        self.connect()
+      if (!self.rootStore.isAppMinimized && self.rootStore.isSfsLobbyConnected) {
+        if (self.serverAddress && self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
+          // Wait for the zoom lobby to get connected if it is not connected
+          self.connect()
+        } else {
+          self.connect()
+        }
       }
     }
   },
@@ -181,6 +195,12 @@ const pokerTableModelHooks = (self) => ({
         // If room doesn't exist remove the table
         self.autoExitTable()
       }
+
+      if (data.errorCode === 19) {
+        if (!self.initialized) {
+          self.room.initRequest()
+        }
+      }
     }
   },
 
@@ -190,88 +210,93 @@ const pokerTableModelHooks = (self) => ({
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
       // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
-      if (data.isSuccess) {
-        if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
-          const currentUserName = self.room.sfs.mySelf._name
-          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-            seatIds: self.room.userList
-              .filter((users) => users.username !== currentUserName)
-              .map((users) => users.seatId),
-            userWasSeated: false,
-            timestamp: Date.now(),
-          })
-          const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-          const zoomBuyIn = {
-            smallBlind: self.room.roomProperties.smallBlind,
-            bigBlind: self.room.roomProperties.bigBlind,
-            tableId: self.id,
-            maxBuyIn: self.room.roomProperties.maxBuyIn,
-            minBuyIn: self.room.roomProperties.minBuyIn,
-            roomName: zoomLobbyProperties.lobbyName,
-            serverAddress: self.zoomLobbyAddress,
-            burstedOut: true
-          }
-          const gameState: any = {}
+      try {
+        if (data.isSuccess) {
+          if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
+            self.room.setInit(false)
+            const currentUserName = SfsConnector.username
+            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+              seatIds: self.room.userList
+                .filter((users) => users.username !== currentUserName)
+                .map((users) => users.seatId),
+              userWasSeated: false,
+              timestamp: Date.now(),
+            })
+            const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+            const zoomBuyIn = {
+              smallBlind: self.room.roomProperties.smallBlind,
+              bigBlind: self.room.roomProperties.bigBlind,
+              tableId: self.id,
+              maxBuyIn: self.room.roomProperties.maxBuyIn,
+              minBuyIn: self.room.roomProperties.minBuyIn,
+              roomName: zoomLobbyProperties.lobbyName,
+              serverAddress: self.zoomLobbyAddress,
+              burstedOut: true,
+            }
+            const gameState: any = {}
 
-          gameState.gameTableMessagesDetails = {
-            id: 299,
-            message: 'You need to add more chips to the table in order to continue.',
-            timestamp: null
-          }
-          gameState.zoomBuyIn = zoomBuyIn
-          // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
+            gameState.gameTableMessagesDetails = {
+              id: 299,
+              message: 'You need to add more chips to the table in order to continue.',
+              timestamp: null,
+            }
+            gameState.zoomBuyIn = zoomBuyIn
+            // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
 
-          // Show no balance message
-          self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
-          self.setUserBustOut(true)
-          const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-          self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-          self.connector.joinedRoom[self.roomId] = undefined
-          unset(self.connector.joinedRoom, self.roomId)
-          // useGameState is not a React hook
-          // eslint-disable-next-line react-hooks/rules-of-hooks
-          const tableGameState = useGameState(self.roomId)
-          tableGameState.resetGameState(self.roomId)
-          self.roomId = `Zoom-buy-in-${tableIndex}`
+            // Show no balance message
+            self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+            self.setUserBustOut(true)
+            const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
+            self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
+            self.connector.joinedRoom[self.roomId] = undefined
+            unset(self.connector.joinedRoom, self.roomId)
+            // useGameState is not a React hook
+            // eslint-disable-next-line react-hooks/rules-of-hooks
+            const tableGameState = useGameState(self.roomId)
+            tableGameState.resetGameState(self.roomId)
+            self.roomId = `Zoom-buy-in-${tableIndex}`
 
-        } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
-          const currentUserName = self.room.sfs.mySelf._name
-          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-            seatIds: self.room.userList
-              .filter((users) => users.username !== currentUserName)
-              .map((users) => users.seatId),
-            userWasSeated: false,
-            timestamp: Date.now(),
-          })
-          self.room.setUserList(self.room.userList
-            .filter((users) => users.username === currentUserName))
-          self.eventQueueManager.emit('model', 'table-reset', {
-            timestamp: null,
-          })
-        } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
-          const currentUserName = self.room.sfs.mySelf._name
-          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-            seatIds: self.room.userList
-              .filter((users) => users.username !== currentUserName)
-              .map((users) => users.seatId),
-            userWasSeated: false,
-            timestamp: Date.now(),
-          })
-        } else {
-          if (self.rootStore.PokerTables.openTables.length === 1) {
-            self.eventQueueManager.emit('model', 'table-zoom-exit', {
+          } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
+            const currentUserName = SfsConnector.username
+            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+              seatIds: self.room.userList
+                .filter((users) => users.username !== currentUserName)
+                .map((users) => users.seatId),
+              userWasSeated: false,
+              timestamp: Date.now(),
+            })
+            self.room.setUserList(self.room.userList
+              .filter((users) => users.username === currentUserName))
+            self.eventQueueManager.emit('model', 'table-reset', {
               timestamp: null,
             })
+          } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
+            const currentUserName = SfsConnector.username
+            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+              seatIds: self.room.userList
+                .filter((users) => users.username !== currentUserName)
+                .map((users) => users.seatId),
+              userWasSeated: false,
+              timestamp: Date.now(),
+            })
+          } else {
+            if (self.rootStore.PokerTables.openTables.length === 1) {
+              self.eventQueueManager.emit('model', 'table-zoom-exit', {
+                timestamp: null,
+              })
+            }
+            self.autoExitTable()
+            self.room.setUserList([])
           }
-          self.autoExitTable()
-          self.room.setUserList([])
+          self.rootStore.sfsLobbyConnector?.setReconnectedAfterJoiningTable(false)
+          // self.room.setUserList([])
+          self.room.setPlayersChanged(false)
+          if (self.rootStore.PokerTables.openTables.length === 0) {
+            self.rootStore.PokerTables.setJoinSimilarInProgress(false)
+          }
         }
-        self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-        // self.room.setUserList([])
-        self.room.setPlayersChanged(false)
-        if(self.rootStore.PokerTables.openTables.length === 0){
-          self.rootStore.PokerTables.setJoinSimilarInProgress(false)
-        }
+      } catch (e) {
+        Logger.addLog(`Error in auto quit - ${e}`)
       }
     }
   },
@@ -297,36 +322,41 @@ const pokerTableModelHooks = (self) => ({
   },
 
   changeToNewTable: flow(function* (data) {
-    self.setUserBustOut(false)
-    if (data.serverAddress !== self.serverAddress) {
-      const prevSeatId = self.room.previousUserSeatId
-      self.destroyConnector()
-      const gameState = useGameState(self.roomId)
-      gameState.resetGameState(self.roomId)
-      useGameState(data.tableName)
-      self.roomId = data.tableName
-      self.serverAddress = data.serverAddress
-      self.initializeConnector()
-      self.room?.setTableShifted(true)
-      self.room.previousUserSeatId = prevSeatId
-      if (self.connector.connected && self.connector.sfs.isConnected) {
-        yield self.connector.joinRoomRequest(self.roomId)
-      } else {
-        yield self.connect()
-      }
-    } else {
-      // Sometimes previousTable is same as current table
-      if (data.tableName !== self.roomId) {
+    try {
+      self.setUserBustOut(false)
+      if (data.serverAddress !== self.serverAddress) {
+        self.room.setInit(false)
+        const prevSeatId = self.room.previousUserSeatId
+        self.destroyConnector()
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
         useGameState(data.tableName)
-        self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
-        self.connector.joinedRoom[self.roomId] = undefined
-        unset(self.connector.joinedRoom, self.roomId)
         self.roomId = data.tableName
+        self.serverAddress = data.serverAddress
+        self.initializeConnector()
+        self.room?.setTableShifted(false)
+        self.room.previousUserSeatId = prevSeatId
+        if (self.connector.connected && self.connector.sfs.isConnected) {
+          yield self.connector.joinRoomRequest(self.roomId)
+        } else {
+          yield self.connect()
+        }
+      } else {
+        // Sometimes previousTable is same as current table
+        if (data.tableName !== self.roomId) {
+          const gameState = useGameState(self.roomId)
+          gameState.resetGameState(self.roomId)
+          useGameState(data.tableName)
+          self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
+          self.connector.joinedRoom[self.roomId] = undefined
+          unset(self.connector.joinedRoom, self.roomId)
+          self.roomId = data.tableName
+        }
+        self.room.setTableShifted(true)
+        yield self.connector.joinRoomRequest(self.roomId)
       }
-      self.room.setTableShifted(true)
-      yield self.connector.joinRoomRequest(self.roomId)
+    } catch (e) {
+      Logger.addLog(`Error in change to new table - ${e}`)
     }
   }),
 
@@ -352,8 +382,10 @@ const pokerTableModelHooks = (self) => ({
 
   initialize: flow(function* () {
     if (!self.connector.isLoginInProgress) {
-      // Checking if table availability after reconnection
+      // Checking table availability after reconnection
+      Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
       if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
+        Logger.addLog(`Current table - ${self.roomId} included - ${self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)}`)
         if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)
@@ -447,6 +479,7 @@ const pokerTableModelHooks = (self) => ({
   destroyConnector: flow(function* () {
     self.connector.removeListener('connected', self.connectedListener)
     self.connector.removeListener('disconnected', self.disconnectedListener)
+    self.connector.removeListener('connection_failed', self.disconnectedListener)
     self.connector.removeListener('login_success', self.loginSuccessListener)
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)

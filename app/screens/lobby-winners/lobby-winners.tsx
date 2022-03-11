@@ -5,8 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import moment from 'moment'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
@@ -88,7 +87,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
         <View>
           <View style={styles.TourneyDetailContainer}>
             <Text style={styles.TourneyName} ellipsizeMode={'tail'} numberOfLines={1}>{item.tournamentName}</Text>
-            <Text style={styles.TourneyDate}>{moment(item.date).format('Do MMM')}</Text>
+            <Text style={styles.TourneyDate}>{formatDate(item.date, DATE_FORMAT.Do_MMM)}</Text>
           </View>
 
           <View style={styles.BreakLine} />

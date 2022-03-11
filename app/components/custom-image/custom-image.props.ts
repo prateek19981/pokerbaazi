@@ -6,7 +6,7 @@ export interface CustomImageRef {
 }
 
 export interface CustomImageProps extends FastImageProps {
-  source : { uri: string, isLocal?: boolean }
+  source : CustomImageSourceType
   style? : ImageStyle | StyleProp<any>
   height? : number
   width? : number

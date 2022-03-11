@@ -6,7 +6,7 @@ buildscript {
         minSdkVersion = 24
         compileSdkVersion = 30
         targetSdkVersion = 30
-        hyperSDKVersion = "2.0.3-rc.44"
+        hyperSDKVersion = "2.0.4-rc.13"
         kotlinVersion = '1.5.0'
         androidXBrowser = '1.3.0'
     }

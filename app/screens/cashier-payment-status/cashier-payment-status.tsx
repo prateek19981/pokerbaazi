@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -110,6 +110,13 @@ export const CashierPaymentStatus = observer(() => {
   useEffect(() => {
     if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
       trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
+      trackCustomEvent(TRACK_EVENTS.ADD_CASH_SUCCESSFUL, store.AuthStore, {
+        clicked_item_text: '',
+        selected_amount: amount,
+        amount_deposited: paymentStatusInfo.amount || '',
+        deposit_transaction_id: paymentParameters.txnid || '',
+        deposit_code: depositCode || ''
+      })
       if (fppBonus) {
         navigation.dispatch(StackActions.popToTop())
         navigation.navigate('FTDBonusDetails')

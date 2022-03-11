@@ -169,21 +169,42 @@ export const HomeCashGamesGroupsListModel = types
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
         zoomLobbyConnector.initSFS()
-        let resolver
-        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-        const loginListener = async (data) => {
+        let resolver, _reject
+        const zoomLobbyLogin = new Promise((resolve, reject) => { resolver = resolve; _reject = reject })
+        const loginListener = async () => {
           await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-          resolver(data)
+          resolver('Connected successfully')
         }
         const zoomLobbyListener = (type, data, event) => {
           if (event === 'zoom-go-to-table') {
             self.setZoomTableData(data)
           }
         }
+        const failure = () => {
+          _reject('Error while connecting to the server')
+        }
+        const removeListener = () => {
+          zoomLobbyConnector.off('login_success', loginListener)
+          zoomLobbyConnector.off('login_failure', failure)
+          zoomLobbyConnector.off('disconnected', failure)
+          zoomLobbyConnector.off('connection_failed', failure)
+        }
+
         zoomLobbyConnector.once('login_success', loginListener)
         zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
+        zoomLobbyConnector.once('login_failure', failure)
+        zoomLobbyConnector.once('disconnected', failure)
+        zoomLobbyConnector.once('connection_failed', failure)
 
-        yield zoomLobbyLogin
+        try {
+          const data = yield zoomLobbyLogin
+          removeListener()
+          return data
+        } catch (e) {
+          removeListener()
+          throw e
+        }
+
       } else {
         yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
       }

@@ -53,6 +53,7 @@ import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
 import lobbyDetails from './methods/game-table/get-lobby-details'
+import setTableSettings from './methods/game-table/set-table-settings'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -165,7 +166,16 @@ export class RoomHandler extends SfSBaseConnector {
   protected isTableShifted = false
   protected bustOutShown = false
   protected findingOpponentTimeout = null
-  protected gameStarted = false
+  protected isInit = false
+  /**
+   * seatConfirmEventReceived is set to true only when we have received game.dealer_chat event
+   * with the params of this format {"dealerMessage":"\nNew Hand: #XXXXXXXX"}
+   * this ensures that client has the latest seat info
+   * preventing the flicker when seat info changes before the hand starts
+   * @type {boolean}
+   * @protected
+   */
+  protected seatConfirmEventReceived = false
   protected previousUserSeatId = null
 
   reserveSeatRequest = reserveSeat.requestMethod
@@ -197,6 +207,7 @@ export class RoomHandler extends SfSBaseConnector {
   setStraddle = straddle.requestMethod
   joinSimilar = joinSimilar.requestMethod
   getUserBalanceInfo = tableGameBalance.requestMethod
+  initRequest = tableInit.requestMethod
 
   processExtensionResponse() {
     return {
@@ -242,7 +253,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   onConnection() {
-    console.log('Connected to room')
+    // console.log('Connected to room')
   }
 
   onConnectionLost() {
@@ -283,15 +294,21 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
+  setInit(init:boolean) {
+    if (this.isInit !== init) {
+      this.isInit = init
+    }
+  }
+
   setBustOutShown(shown: boolean) {
     if (this.bustOutShown !== shown) {
       this.bustOutShown = shown
     }
   }
 
-  setGameStarted(start:boolean) {
-    if (this.gameStarted !== start) {
-      this.gameStarted = start
+  setSeatEventReceived(received:boolean) {
+    if (this.seatConfirmEventReceived !== received) {
+      this.seatConfirmEventReceived = received
     }
   }
 
@@ -499,6 +516,7 @@ export class SfsConnector extends SfSBaseConnector {
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
   getUserBalanceInfo = userBalanceInfo.requestMethod
+  setTableSettings = setTableSettings.requestMethod
 
   userTablesWithAddress : UserTablesData = {}
   userJoinedTables:Array<string> = []
@@ -541,10 +559,10 @@ export class SfsConnector extends SfSBaseConnector {
       SfsConnector.setFirebaseToken(firebaseToken)
     }
 
-    console.log(
+    Logger.addLog(
       `InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
     )
-    console.log(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
+    Logger.addLog(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
 
     if (this.sfs?.isConnected) {
       return
@@ -598,45 +616,50 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby
+      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [CONSTANTS.THEME_ENGINE]: setTableSettings
     }
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
-      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
-    }
+    try {
+      if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
+        Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
+      }
 
-    if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
-      this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
-    }
+      if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
+        this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
+      }
 
-    if (
-      evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
+      if (
+        evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
       JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
-    ) {
-      this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
-    } else {
-      if (this.joinedRoom[evtParams?.room?._name]) {
-        this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+      ) {
+        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
-        const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
-        const eventName = evtParams.cmd
-        const autoResponseModules = this.processExtensionResponse()
-        const handlerMethod = autoResponseModules[eventName]
-        if (this._pendingResponses[eventName]) {
-          this.emit(eventName, parsedResult)
-        }
-        else {
-          if (handlerMethod && handlerMethod.responseHandlers) {
-            for (const handler of handlerMethod.responseHandlers) {
-              if (eventName === handler.triggerAction) {
-                handler.processMethod && handler.processMethod.call(this, parsedResult)
+        if (this.joinedRoom[evtParams?.room?._name]) {
+          this.joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+        } else {
+          const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
+          const eventName = evtParams.cmd
+          const autoResponseModules = this.processExtensionResponse()
+          const handlerMethod = autoResponseModules[eventName]
+          if (this._pendingResponses[eventName]) {
+            this.emit(eventName, parsedResult)
+          }
+          else {
+            if (handlerMethod && handlerMethod.responseHandlers) {
+              for (const handler of handlerMethod.responseHandlers) {
+                if (eventName === handler.triggerAction) {
+                  handler.processMethod && handler.processMethod.call(this, parsedResult)
+                }
               }
             }
           }
         }
       }
+    } catch (e) {
+      console.error('Error in handleExtensionResponse', e)
     }
   }
 
@@ -660,7 +683,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.connected = false
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
-    console.log(`Disconnected ${reason} address - ${this.address}`)
+    Logger.addLog(`Disconnected ${reason} address - ${this.address}`)
 
     this.emit('disconnected', reason)
 
@@ -675,7 +698,7 @@ export class SfsConnector extends SfSBaseConnector {
         console.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
       }
     } else {
-      console.log(`Disconnected from ${this.address}`)
+      Logger.addLog(`Disconnected from ${this.address}`)
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
         SfsConnector.setSessionId(null)
       }
@@ -699,12 +722,12 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
       }
-      console.info(`Connected to SmartFoxServer 2X! - ${this.address}`)
+      Logger.addLog(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
       this.connected = false
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
-      console.info(`Connection failed. Is the server running at all? - ${this.address}`)
+      Logger.addLog(`Connection failed. Is the server running at all? - ${this.address}`)
       ++this.reconnectAttemptCount
       this.emit('connection_failed')
       if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
@@ -714,7 +737,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogin(evtParams: any) {
-    console.info('Login successful! for' + this.address)
+    Logger.addLog(`Login successful! for ${this.address}`)
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
@@ -752,7 +775,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogout() {
-    console.log(`Logout from ${this.address}`)
+    Logger.addLog(`Logout from ${this.address}`)
     this.connected = false
   }
 
@@ -911,12 +934,12 @@ export class SfsConnector extends SfSBaseConnector {
     if (evtParams.errorCode === 2 || evtParams.errorCode === 7) {
       this.disconnect()
     }
-    console.info('Login failure: ' + evtParams.errorMessage + 'address' + this.address)
+    Logger.addLog(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
   }
 
   onRoomJoined(evtParams: any) {
     try {
-      console.info('onRoomJoined called ', evtParams.room._name, this.address)
+      Logger.addLog(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
         let configId = null
         if (evtParams.room.getVariable('GameRoomProperties')) {
@@ -954,32 +977,35 @@ export class SfsConnector extends SfSBaseConnector {
       this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
-      console.log(e, 'onRoomJoined err')
+      Logger.addLog(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
     }
   }
 
   onRoomJoinError(evtParams: any) {
-    console.info('join room failure!', evtParams, 'address', this.address)
+    Logger.addLog(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
     this.emit('room_join_error', evtParams)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
 
   onUserExitRoom(evtParams: any) {
-    console.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    Logger.addLog('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
     this.removeEventListeners(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 
   onReconnect() {
-    console.log('Reconnecting')
-    this.removeAllSfsListeners()
-    // when reconnecting we want to get the latest session id from main lobby
-    if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
-      SfsConnector.setSessionId(null)
+    Logger.addLog(`Reconnecting - ${this.address}`)
+    Logger.addLog(`isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    if (!this.isConnectionInProgress || !this.isLoginInProgress) {
+      this.removeAllSfsListeners()
+      // when reconnecting we want to get the latest session id from main lobby
+      if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
+        SfsConnector.setSessionId(null)
+      }
+      this.connected = false
+      this.initSFS()
+      this.emit('reconnected')
     }
-    this.connected = false
-    this.initSFS()
-    this.emit('reconnected')
   }
 
   setReconnectedAfterJoiningTable(value: boolean) {

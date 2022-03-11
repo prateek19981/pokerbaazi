@@ -8,6 +8,8 @@ import { colors } from '@theme'
 import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 import { CustomImage } from '../custom-image'
 
+const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
+
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {
     const {
@@ -267,8 +269,10 @@ export const RangeSlider = React.memo(
       }
     }
 
-    const onMinRangeGestureStateChange = ({ nativeEvent: { oldState, translationX, translationY } }) => {
-      if (oldState === State.ACTIVE) {
+    const onMinRangeGestureStateChange = ({ nativeEvent }) => {
+      const { translationX, translationY, state } = nativeEvent
+
+      if (GESTURE_INACTIVE_STATES.includes(state)) {
         isGestureActive.current = false
         if (horizontal) {
           currentOffsetMin.current += translationX

@@ -349,7 +349,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         titleColor={colors.palette.black}
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
-        centerContainerStyle={styles.HeaderCenterContainer}
         rightComponent={getRightComponent()}
       />
       {

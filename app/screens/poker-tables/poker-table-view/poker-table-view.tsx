@@ -22,6 +22,7 @@ import { TableHandHistoryButton } from './components/table-hand-history-button/t
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
+import { Logger } from '../../../services/logger'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -47,11 +48,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
-    console.log(Date.now(), 'PokerTableView - MOUNT')
+    Logger.addLog(`${Date.now()} PokerTableView - MOUNT`)
 
     return () => {
 
-      console.log(Date.now(), 'PokerTableView - UNMOUNT')
+      Logger.addLog(`${Date.now()} PokerTableView - UNMOUNT`)
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
@@ -100,6 +101,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       if (event === 'table-init') {
         table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+      }
+      // Adding the below events in eventQueue to show the latest seat info for Zoom
+      // Can not rely on seat info from 'game.game_alldata' even if client gets this event
+      // after the 'game.dealer_chat params - {"dealerMessage":"\nNew Hand: #XXXXXXXX"}'
+      // for the final seat info if game has not started
+      if (['table-hide-finding-opponents', 'table-zoom-shift-seats', 'table-zoom-players-show'].includes(event) && !table.initialized) {
+        table.eventQueueManager.addEventToQueue(event, params)
       }
 
       // Ignore any events before table-init is received.
@@ -191,14 +199,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (table.isReconnecting) {
         table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
-        console.log(Date.now(), 'PokerTableView - 00 - isReconnecting - do nothing, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 
       }
 
       // 01 - Connecting game table socket
       else if (!table.connected && !table.initialized) {
 
-        console.log(Date.now(), 'PokerTableView - 01 - Connecting game table socket, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
 
         await table.connect()
 
@@ -207,7 +215,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 02 - Initializing game table
       else if (table.connected && !table.initialized) {
 
-        console.log(Date.now(), 'PokerTableView - 02 - Initializing game table, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
 
         await table.initialize()
 
@@ -216,7 +224,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 03 - Initializing game points
       else if (table.connected && table.initialized && !table.pointsReady) {
 
-        console.log(Date.now(), 'PokerTableView - 03 - Initializing game points, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
 
         // Initialize points and blocks.
         points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
@@ -245,7 +253,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 04 - Everything's ready...
       else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
 
-        console.log(Date.now(), 'PokerTableView - 04 - Everything\'s ready, roomId: ', table.roomId)
+        Logger.addLog(`${Date.now()} PokerTableView - 04 - Everything's ready, roomId:  ${table.roomId}`)
 
         table.setHideBlocker(true)
         let eventName

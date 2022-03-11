@@ -20,10 +20,12 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
     status: 'none',
     gameHandId: null,
     timestamp: 0,
+    isFolded: false
   }
 
   result.seatId = this.parseInt(params.seatId) - 1
   result.status = params.caption === 'Sitout' ? 'sitOut' : this.parseString(params.caption).toLowerCase()
+  result.isFolded = result.status === 'fold'
   result.gameHandId = this.parseInt(params.gameHandId)
   result.timestamp = params.timestamp
 

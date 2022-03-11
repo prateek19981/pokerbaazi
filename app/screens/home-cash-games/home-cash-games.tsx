@@ -62,7 +62,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     cashGameList,
     zoomGameList,
     fetchZoomList,
-    setBuyInModal,
     leaveZoomLobby,
     joinZoomGameRequest,
     zoomTableData,
@@ -101,11 +100,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
+      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
       setZoomTableData({})
-      setOpeningTable(false)
     }
-  }, [zoomTableData])
+
+  }, [zoomTableData, zoomGameItem])
 
   useEffect(() => {
     if (Object.keys(openSelectedTable).length) {
@@ -215,10 +214,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
       InteractionManager.runAfterInteractions(() => {
         // For preventing crash when opening table using active badge in android
-        setTimeout(() => {
-          const popAction = StackActions.pop(1)
-          navigation.dispatch(popAction)
-        }, 200)
+        // setTimeout(() => {
+        //   const popAction = StackActions.pop(1)
+        //   navigation.dispatch(popAction)
+        // }, 200)
       })
     } else {
       navigation.setParams({ from: null } as never)

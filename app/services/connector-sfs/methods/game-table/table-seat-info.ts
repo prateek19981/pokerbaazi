@@ -205,7 +205,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   this.setUserList(result.seats)
 
-  if (!this.gameStarted) {
+  if (!this.seatConfirmEventReceived) {
     return
   }
 

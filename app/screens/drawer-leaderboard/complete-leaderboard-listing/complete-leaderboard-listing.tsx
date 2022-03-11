@@ -2,11 +2,10 @@ import React, { FunctionComponent, useCallback, useEffect, useState } from 'reac
 import { FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import moment from 'moment'
 
 import { CardView, CustomImage, FilterButtons, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { colors, useTheme } from '@theme'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -129,9 +128,9 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
     const { id, name, startDate, endDate } = item
     store.LeaderboardStore.setHeaderOnClick(id)
 
-    const startTime = moment(new Date(moment(startDate)), 'HH:mm:ss').format('hh:mm A')
-    const endTime = moment(new Date(moment(endDate)), 'HH:mm:ss').format('hh:mm A')
-    const desc = `${moment(startDate).format('DD-MM-yyyy')} (${startTime} to ${endTime})`
+    const startTime = formatDate(startDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss )
+    const endTime = formatDate(endDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss )
+    const desc = `${formatDate(startDate, DATE_FORMAT.DD_MM_yyyy_DASH )} (${startTime} to ${endTime})`
 
     navigation.navigate('LeaderboardInfo', {
       gameType: "cash",
