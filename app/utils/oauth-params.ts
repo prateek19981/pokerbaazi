@@ -7,7 +7,6 @@ import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
-import { loadFirebaseMessagingTokenFromAsync } from './track-events'
 
 const getScreenSize = (): string => {
   try {
@@ -152,9 +151,9 @@ const getGameLoginParams = async () => {
     app_version_info: { build_version: getBuildVersion(), pack_version: getPackVersion() },
     device_identifiers: { device_ad_identifier: await getDeviceAdId(), device_fingerprint: getDeviceFingerprintId(), device_unique_id: getDeviceId() },
     device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() },
-    firebase_messaging_token: await loadFirebaseMessagingTokenFromAsync(),
     user_id_game: await Shield.getSessionId()
   }
+  // TODO - remove console when finalized
   console.log('gameLoginParams', gameLoginParams)
   return gameLoginParams
 }
@@ -171,6 +170,7 @@ const getGameLoginLocationCheckParams = async (loginRefNo) => {
     login_ref_no: loginRefNo,
     organization_name: 'POKERBAAZI'
   }
+  // TODO - remove console when finalized
   console.log('gameLoginLocationCheckParams', gameLoginLocationCheckParams)
   return gameLoginLocationCheckParams
 }

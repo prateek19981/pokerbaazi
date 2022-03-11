@@ -11,9 +11,6 @@ export class GameLoginLocationCheck implements BaseApiHandler {
    * @param payload
    */
   async invoke(loginRefNo): Promise<DefaultResult> {
-    console.log('baseURL', config.AUTH_LOCATION_CHECK_URL)
-    console.log('apiPath', API_PATH.LOCATION_CHECK)
-    console.log('loginRefNo', loginRefNo)
     const params = await getGameLoginLocationCheckParams(loginRefNo)
     const response = await ApiService.getInstance().post(
       `${API_PATH.LOCATION_CHECK}`,
@@ -28,9 +25,7 @@ export class GameLoginLocationCheck implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    console.log('res', res)
     if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
-      console.log('res.response', res.data?.response)
       return res.data?.response
     }
     return res

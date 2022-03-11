@@ -791,5 +791,14 @@
   "ftdBonus": {
     "unlocked": "Total amount that has been unlocked out of the total bonus claimed.",
     "totalClaimed": "Total bonus availed after using FTD bonus code."
+  },
+
+  "blockedMessages" : {
+    "locationBlockedTitle": "Access Restricted",
+    "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
+    "deviceParamsBlockedTitle": "Access Restricted",
+    "deviceParamBlockedMessage": "Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.",
+    "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
+
   }
 }
