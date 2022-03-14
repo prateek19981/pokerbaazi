@@ -339,7 +339,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
     return () => {
       if (store.sfsLobbyConnector) {
         store.sfsLobbyConnector.off('login_success', show)
-        // store.sfsLobbyConnector.off('disconnected', showLoaderForSFS)
+        store.sfsLobbyConnector.off('disconnected', showLoaderForSFS)
         store.sfsLobbyConnector.off('login_failure', hideOnFullServer)
       }
     }

@@ -147,7 +147,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     Logger.addLog(`AppMinimized - ${store.isAppMinimized}, MainLobbyConnected - ${store.isSfsLobbyConnected}`)
-    if (!store.isAppMinimized && !store.isSfsLobbyConnected) {
+    if (!store.isAppMinimized && !store.isSfsLobbyConnected && store.sfsLobbyConnector.userJoinedRooms) {
       store.sfsLobbyConnector && store.sfsLobbyConnector.initSFS()
     }
   }, [store.isAppMinimized])

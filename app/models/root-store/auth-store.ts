@@ -221,8 +221,6 @@ const authSessionActions = (self) => ({
             }
 
             if (gameAuthToken) {
-              // const response = yield Api.getUserJoinedRooms()
-              // console.log("RESPONSE", response)
               const lobbyConnector = self.env.getLobbyConnector({
                 SESSION_ID: gameAuthToken,
                 USER_ID: Number(gameUserId),
@@ -313,27 +311,44 @@ const authSessionActions = (self) => ({
                 sfsConnector.once('connection_failed', connectionFailed)
                 sfsConnector.once('room_join_error', lobbyRoomFailed)
                 try {
-                  sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-                  const sfsLoginData = yield sfsLoginPromise
-                  if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
-                    Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
-                    sfsLoginData.zoomLobbyServerAddress.forEach(async address => {
-                      const zoomLobbyConnector = self.env.getSfsConnector(address)
-                      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
-                      if (!zoomLobbyConnector[address]?.sfs?.isConnected || !zoomLobbyConnector[address]?.isConnected) {
-                        let resolver
-                        const zoomLobbyLogin = new Promise((resolve) => { resolver = resolve })
-                        const loginSuccess = data => {
-                          resolver(data)
-                        }
-                        zoomLobbyConnector.once('login_success', loginSuccess)
-                        zoomLobbyConnector.initSFS()
-                        await zoomLobbyLogin
-                        zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
-                        zoomLobbyConnector.off('login_success', loginSuccess)
-                      }
-                    })
+                  const response = yield Api.getUserJoinedRooms()
+                  const { msg } = response
+                  let userJoinedRooms = false
+                  Object.values(msg.serverRoomSetMap).forEach((values: []) => {
+                    if(values.length){
+                      userJoinedRooms = true
+                      sfsConnector.setUserJoinedRooms(true)
+                    }
+                  })
 
+                  // Not making connection with sfs if user has not joined any rooms
+                  if (userJoinedRooms) {
+                    sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                    const sfsLoginData = yield sfsLoginPromise
+                    if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
+                      Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
+                      sfsLoginData.zoomLobbyServerAddress.forEach(async (address) => {
+                        const zoomLobbyConnector = self.env.getSfsConnector(address)
+                        self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+                        if (
+                          !zoomLobbyConnector[address]?.sfs?.isConnected ||
+                          !zoomLobbyConnector[address]?.isConnected
+                        ) {
+                          let resolver
+                          const zoomLobbyLogin = new Promise((resolve) => {
+                            resolver = resolve
+                          })
+                          const loginSuccess = (data) => {
+                            resolver(data)
+                          }
+                          zoomLobbyConnector.once('login_success', loginSuccess)
+                          zoomLobbyConnector.initSFS()
+                          await zoomLobbyLogin
+                          zoomLobbyConnector.setZoomLobbyData(sfsLoginData.userTablesWithAddress[address])
+                          zoomLobbyConnector.off('login_success', loginSuccess)
+                        }
+                      })
+                    }
                   }
                 } catch (e) {
                   Sentry.addBreadcrumb(`Error smartfox - ${e}`)

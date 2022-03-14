@@ -52,7 +52,6 @@ import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
-import lobbyDetails from './methods/game-table/get-lobby-details'
 import setTableSettings from './methods/game-table/set-table-settings'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
@@ -511,7 +510,6 @@ export class SfsConnector extends SfSBaseConnector {
   isLoginInProgress = false
   isConnectionInProgress = false
   loginRequest = loginRequest
-  getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
@@ -524,6 +522,7 @@ export class SfsConnector extends SfSBaseConnector {
   autoOpenTableData : UserTablesData = {}
   zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
+  userJoinedRooms = false
 
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
@@ -612,7 +611,6 @@ export class SfsConnector extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
       [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
@@ -1013,5 +1011,9 @@ export class SfsConnector extends SfSBaseConnector {
     if (value !== this.isReconnectedAfterJoiningTable) {
       this.isReconnectedAfterJoiningTable = value
     }
+  }
+
+  setUserJoinedRooms(status: boolean) {
+    this.userJoinedRooms = status
   }
 }
