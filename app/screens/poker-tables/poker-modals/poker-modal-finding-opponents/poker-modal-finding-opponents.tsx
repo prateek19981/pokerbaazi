@@ -18,7 +18,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
       if (!waitingTimer.current) {
         waitingTimer.current = setTimeout(() => {
           waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 1 })
-        }, 30000)
+        }, 3000)
       }
     }).current
 
@@ -44,14 +44,14 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           source={findingOpponents}
           style={styles.FindingLottie}
         />
-        <Text style={styles.Heading}>Gathering Players</Text>
-        <Text style={styles.SubHeading}>Be Patient</Text>
+        <Text style={styles.Heading}>Searching...</Text>
+        <Text style={styles.SubHeading}>Please wait while other players finish their hands</Text>
         <TextInput
           ref={waitingTextRef}
           editable={false}
           style={styles.WaitingTextStyle}
           underlineColorAndroid={null}
-          defaultValue={'It may take few more minutes'}
+          defaultValue={'Still searching...'}
         />
       </View>
         {(Device.isDebug || Device.isStaging) && <TextInput
