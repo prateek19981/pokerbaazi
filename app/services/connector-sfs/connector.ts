@@ -167,7 +167,15 @@ export class RoomHandler extends SfSBaseConnector {
   protected bustOutShown = false
   protected findingOpponentTimeout = null
   protected isInit = false
-  protected gameStarted = false
+  /**
+   * seatConfirmEventReceived is set to true only when we have received game.dealer_chat event
+   * with the params of this format {"dealerMessage":"\nNew Hand: #XXXXXXXX"}
+   * this ensures that client has the latest seat info
+   * preventing the flicker when seat info changes before the hand starts
+   * @type {boolean}
+   * @protected
+   */
+  protected seatConfirmEventReceived = false
   protected previousUserSeatId = null
 
   reserveSeatRequest = reserveSeat.requestMethod
@@ -298,9 +306,9 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  setGameStarted(start:boolean) {
-    if (this.gameStarted !== start) {
-      this.gameStarted = start
+  setSeatEventReceived(received:boolean) {
+    if (this.seatConfirmEventReceived !== received) {
+      this.seatConfirmEventReceived = received
     }
   }
 
@@ -918,6 +926,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLoginError(evtParams: any) {
     this.connected = false
+    this.isConnectionInProgress = false
     this.isLoginInProgress = false
     this.emit('login_failure', evtParams)
     // Error code 2 indicates user already login in server

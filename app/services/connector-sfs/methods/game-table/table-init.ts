@@ -176,9 +176,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     Logger.addLog(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
-    } else {
-      this.setInit(true)
     }
+
     userList.forEach((user) => {
       let state =
         flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
@@ -589,6 +588,7 @@ function getJoinSimilarData(this:RoomHandler) {
 }
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
+  Logger.addLog('Table Init')
   try {
     const gameState: any = { }
     const dealerState: any = { }
@@ -756,12 +756,12 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     userSeatedState.timestamp = params.timestamp
 
     findingOpponents.timestamp = params.timestamp
-
+    this.setInit(true)
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
-    this.fireAnimationEvent('table-init', { isInit: this.isInit, ...gameState })
+    this.fireAnimationEvent('table-init', gameState)
     this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
@@ -902,7 +902,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if (currentUser && userSeats.seats.length === 1) {
+    if (currentUser && userSeats.seats.length === 1 && !this.seatConfirmEventReceived) {
       this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
     } else {
       this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
