@@ -57,6 +57,7 @@ export const HomeCashGamesGroupsListModel = types
     },
     clearList: () => {
       self.list = []
+      self.zoomList = []
     },
     setLoader: function (loading) {
       self.isZoomLoading = loading
@@ -146,12 +147,14 @@ export const HomeCashGamesGroupsListModel = types
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
-      let resolver, rejector
-      const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
 
-      // connect to sfs if its not connected while checking PokerSession
-      if (!sfsConnector.connected) {
-        sfsConnector.removeAllListeners('login_failure')
+      const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      console.log(sfsConnector.sfs?.isConnected, !sfsConnector.isConnected, 'as')
+      // connect to sfs if it's not connected while checking PokerSession
+      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+        let resolver, rejector
+        // sfsConnector.removeAllListeners('login_failure')
         const user = yield getFirebaseUser()
         const firebaseIdToken = yield user.getIdToken(false)
         const sfsLoginPromise = new Promise((resolve, reject) => {
@@ -161,12 +164,21 @@ export const HomeCashGamesGroupsListModel = types
         const loginSuccess = (data) => {
           resolver(data)
         }
+        const failure = () => {
+          rejector('Error while connecting to the server')
+        }
+        const removeListener = () => {
+          sfsConnector.off('login_success', loginSuccess)
+          sfsConnector.off('login_failure', failure)
+          sfsConnector.off('disconnected', failure)
+          sfsConnector.off('connection_failed', failure)
+        }
         sfsConnector.once('login_success', loginSuccess)
         sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
         const sfsLoginData = yield sfsLoginPromise
         console.log('Login successfull :', sfsLoginData)
       }
-      
+
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {

@@ -226,9 +226,6 @@ const authSessionActions = (self) => ({
                 USER_ID: Number(gameUserId),
               })
 
-              const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
-              self.rootStore.setSfsLobbyConnector(sfsConnector)
-
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')
@@ -252,77 +249,87 @@ const authSessionActions = (self) => ({
 
               lobbyConnector.detachEventHandler()
               lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+              let userJoinedRooms = false
 
-              if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-                sfsConnector.removeAllListeners('login_failure')
-                let resolver, rejector
-                const sfsLoginPromise = new Promise((resolve, reject) => { resolver = resolve; rejector = reject })
-                const loginSuccess = data => {
-                  resolver(data)
-                }
-                sfsConnector.once('login_success', loginSuccess)
-                const loginFailure = async data => {
-                  self.rootStore.ToasterStore.showSnackbar({
-                    status: SnackbarStatus.ERROR,
-                    error: data.errorMessage,
-                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
-                  if (data.errorCode === 7) {
-                    self.rootStore.setZoomServerFull(true)
-                  } else if (data.errorCode === 3 || data.errorCode === 21) {
-                    // Wrong password due to session expiry
-                    Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
-                    await self.clearUserSession()
-                    // sfsConnector && sfsConnector.disconnect()
-                    if (autoLogin) {
-                      // Auto login on 'Invalid Session' error and 'Transport Error'
-                      self.reset()
-                      self.check()
-
-                    } else {
-                      self.reset(true, false)
-                      await signOutFirebase()
-                    }
+              const response = yield Api.getUserJoinedRooms()
+              try {
+                const { msg } = response
+                Object.values(msg.serverRoomSetMap).forEach((values: []) => {
+                  if (values.length) {
+                    userJoinedRooms = true
                   }
-                  rejector(data)
-                }
-                const disconnected = data => {
-                  self.rootStore.ToasterStore.showSnackbar({
-                    status: SnackbarStatus.ERROR,
-                    error: `Disconnected from SmartFox reason - ${data ?? 'unkown'}`,
-                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
-                  rejector(data)
-                }
-                const connectionFailed = () => {
-                  self.rootStore.ToasterStore.showSnackbar({
-                    status: SnackbarStatus.ERROR,
-                    error: `Not able to connect to Game Engine Server`,
-                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
-                  rejector()
-                }
-                const lobbyRoomFailed = (data) => {
-                  self.rootStore.ToasterStore.showSnackbar({
-                    status: SnackbarStatus.ERROR,
-                    error: `Lobby Room join failed - ${data.errorMessage}`,
-                  }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
-                  rejector(data)
-                }
-                sfsConnector.on('login_failure', loginFailure)
-                sfsConnector.once('disconnected', disconnected)
-                sfsConnector.once('connection_failed', connectionFailed)
-                sfsConnector.once('room_join_error', lobbyRoomFailed)
-                try {
-                  const response = yield Api.getUserJoinedRooms()
-                  const { msg } = response
-                  let userJoinedRooms = false
-                  Object.values(msg.serverRoomSetMap).forEach((values: []) => {
-                    if(values.length){
-                      userJoinedRooms = true
-                      sfsConnector.setUserJoinedRooms(true)
-                    }
-                  })
+                })
+              } catch (e) {
+                Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
+              }
+              if (userJoinedRooms) {
+                const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+                self.rootStore.setSfsLobbyConnector(sfsConnector)
+                sfsConnector.setUserJoinedRooms(true)
 
-                  // Not making connection with sfs if user has not joined any rooms
-                  if (userJoinedRooms) {
+                if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+                  sfsConnector.removeAllListeners('login_failure')
+                  let resolver, rejector
+                  const sfsLoginPromise = new Promise((resolve, reject) => {
+                    resolver = resolve
+                    rejector = reject
+                  })
+                  const loginSuccess = data => {
+                    resolver(data)
+                  }
+                  sfsConnector.once('login_success', loginSuccess)
+                  const loginFailure = async data => {
+                    self.rootStore.ToasterStore.showSnackbar({
+                      status: SnackbarStatus.ERROR,
+                      error: data.errorMessage,
+                    }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                    if (data.errorCode === 7) {
+                      self.rootStore.setZoomServerFull(true)
+                    } else if (data.errorCode === 3 || data.errorCode === 21) {
+                      // Wrong password due to session expiry
+                      Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
+                      await self.clearUserSession()
+                      // sfsConnector && sfsConnector.disconnect()
+                      if (autoLogin) {
+                        // Auto login on 'Invalid Session' error and 'Transport Error'
+                        self.reset()
+                        self.check()
+
+                      } else {
+                        self.reset(true, false)
+                        await signOutFirebase()
+                      }
+                    }
+                    rejector(data)
+                  }
+                  const disconnected = data => {
+                    self.rootStore.ToasterStore.showSnackbar({
+                      status: SnackbarStatus.ERROR,
+                      error: `Disconnected from SmartFox reason - ${data ?? 'unkown'}`,
+                    }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                    rejector(data)
+                  }
+                  const connectionFailed = () => {
+                    self.rootStore.ToasterStore.showSnackbar({
+                      status: SnackbarStatus.ERROR,
+                      error: `Not able to connect to Game Engine Server`,
+                    }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                    rejector()
+                  }
+                  const lobbyRoomFailed = (data) => {
+                    self.rootStore.ToasterStore.showSnackbar({
+                      status: SnackbarStatus.ERROR,
+                      error: `Lobby Room join failed - ${data.errorMessage}`,
+                    }, { translate: false, priority: ToasterPriority.HIGH, duration: SnackbarDuration.LONG })
+                    rejector(data)
+                  }
+                  sfsConnector.on('login_failure', loginFailure)
+                  sfsConnector.once('disconnected', disconnected)
+                  sfsConnector.once('connection_failed', connectionFailed)
+                  sfsConnector.once('room_join_error', lobbyRoomFailed)
+                  try {
+
+                    // Not making connection with sfs if user has not joined any rooms
                     sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
                     const sfsLoginData = yield sfsLoginPromise
                     if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
@@ -349,17 +356,16 @@ const authSessionActions = (self) => ({
                         }
                       })
                     }
+                  } catch (e) {
+                    Sentry.addBreadcrumb(`Error smartfox - ${e}`)
+                    // sfsConnector.removeAllSfsListeners()
                   }
-                } catch (e) {
-                  Sentry.addBreadcrumb(`Error smartfox - ${e}`)
-                  // sfsConnector.removeAllSfsListeners()
+                  sfsConnector.off('login_success', loginSuccess)
+                  sfsConnector.off('disconnected', disconnected)
+                  sfsConnector.off('connection_failed', connectionFailed)
+                  sfsConnector.off('room_join_error', lobbyRoomFailed)
                 }
-                sfsConnector.off('login_success', loginSuccess)
-                sfsConnector.off('disconnected', disconnected)
-                sfsConnector.off('connection_failed', connectionFailed)
-                sfsConnector.off('room_join_error', lobbyRoomFailed)
               }
-
               try {
 
                 // Now we're using an update token check on the server side (when client tries to

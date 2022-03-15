@@ -997,8 +997,8 @@ export class SfsConnector extends SfSBaseConnector {
 
   onReconnect() {
     Logger.addLog(`Reconnecting - ${this.address}`)
-    Logger.addLog(`isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
-    if (!this.isConnectionInProgress || !this.isLoginInProgress) {
+    Logger.addLog(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    if ((!this.isConnectionInProgress || !this.isLoginInProgress) && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
