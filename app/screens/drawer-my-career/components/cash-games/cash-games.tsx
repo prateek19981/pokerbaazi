@@ -11,6 +11,7 @@ import { DIALOG_STATE } from '@constants'
 import { CircleProgress, HorizontalProgress, StackedProgress } from '../progress/progress'
 
 import { makeStyles } from './cash-games-style'
+import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 
 const ScreenId = 'MyCareer.CashGame'
 const filters = [
@@ -113,22 +114,30 @@ export const CashGames = observer(() => {
     {
       progress: `${threeBet}%`,
       text: '3-Bet',
-      onInfoIconPress: openThreeBetModal
+      onInfoIconPress: openThreeBetModal,
+      color: colors.palette.yellowFFD,
+      backgroundColor: colors.palette.blue26
     },
     {
       progress: `${foldToThreeBet}%`,
       text: 'Fold to 3-Bet',
-      onInfoIconPress: openFoldToThreeBetModal
+      onInfoIconPress: openFoldToThreeBetModal,
+      color: colors.palette.blue4F,
+      backgroundColor: colors.palette.blue1E
     },
     {
       progress: `${cbet}%`,
       text: 'C-Bet',
-      onInfoIconPress: openCBetModal
+      onInfoIconPress: openCBetModal,
+      color: colors.palette.redE0,
+      backgroundColor: colors.palette.blue3D
     },
     {
       progress: `${foldToCbet}%`,
       text: 'Fold to C-Bet',
-      onInfoIconPress: openFoldToCModal
+      onInfoIconPress: openFoldToCModal,
+      color: colors.palette.blue77,
+      backgroundColor: colors.palette.green36F
     },
   ]
 
@@ -227,7 +236,7 @@ export const CashGames = observer(() => {
                 />
               </CardView>
             </View>
-            <CardView style={styles.InfoContainer}>
+            {/* <CardView style={styles.InfoContainer}>
               {BetInfo.map((item, index) => {
                 return (
                   <View key={index} style={[styles.Center, index !== 0 && styles.LeftBorder]}>
@@ -236,7 +245,8 @@ export const CashGames = observer(() => {
                   </View>
                 )
               })}
-            </CardView>
+            </CardView> */}
+            <UserHandStats data = {BetInfo}/>
           </View>
         </>
       )}

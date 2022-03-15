@@ -14,6 +14,7 @@ import Trophy from '../../assets/trophy.svg'
 import Medal from '../../assets/medal.svg'
 
 import { makeStyles } from './tournaments.styles'
+import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 
 const ScreenId = 'MyCareer.Tournament'
 const filters = [
@@ -120,22 +121,30 @@ export const Tournaments = observer(() => {
     {
       progress: `${threeBet}%`,
       text: '3-Bet',
-      onInfoIconPress: openThreeBetModal
+      onInfoIconPress: openThreeBetModal,
+      color: colors.palette.yellowFFD,
+      backgroundColor: colors.palette.blue26
     },
     {
       progress: `${foldToThreeBet}%`,
       text: 'Fold to 3-Bet',
-      onInfoIconPress: openFoldToThreeBetModal
+      onInfoIconPress: openFoldToThreeBetModal,
+      color: colors.palette.blue4F,
+      backgroundColor: colors.palette.blue1E
     },
     {
       progress: `${cbet}%`,
       text: 'C-Bet',
-      onInfoIconPress: openCBetModal
+      onInfoIconPress: openCBetModal,
+      color: colors.palette.redE0,
+      backgroundColor: colors.palette.blue3D
     },
     {
       progress: `${foldToCbet}%`,
       text: 'Fold to C-Bet',
-      onInfoIconPress: openFoldToCModal
+      onInfoIconPress: openFoldToCModal,
+      color: colors.palette.blue77,
+      backgroundColor: colors.palette.green36F
     },
   ]
 
@@ -245,7 +254,7 @@ export const Tournaments = observer(() => {
                 />
               </CardView>
             </View>
-            <CardView style={styles.InfoContainer}>
+            {/* <CardView style={styles.InfoContainer}>
               {BetInfo.map((item, index) => {
                 return (
                   <View key={index} style={[styles.Center, index !== 0 && styles.LeftBorder]}>
@@ -254,7 +263,8 @@ export const Tournaments = observer(() => {
                   </View>
                 )
               })}
-            </CardView>
+            </CardView> */}
+            <UserHandStats data = {BetInfo}/>
             <CardView style={styles.InfoDataContainer}>
               {statsInfo.map((row, rowIndex) => {
                 return (

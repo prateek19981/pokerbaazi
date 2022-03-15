@@ -1,4 +1,4 @@
-import { colors, Icon, useTheme } from '@theme'
+import { colors, Icon } from '@theme'
 import * as React from 'react'
 import { Text, View } from 'react-native'
 import { styles } from './cylindrical-progress-bar.styles'
@@ -6,34 +6,38 @@ import { styles } from './cylindrical-progress-bar.styles'
 interface CylindricalProgressBarProps {
     height?: number
     width?: number
-    percentage: string
+    progress: number
     orientation?: boolean
     showPercentage?: boolean
     backgroundColor?: string
 }
 
 export const CylindricalProgressBar: React.FunctionComponent<CylindricalProgressBarProps> = (props) => {
-    const { percentage, width = 26, height = 300, orientation, showPercentage = false, backgroundColor = colors.palette.blue3D } = props
+    const { progress, width = 26, height = 300, orientation, showPercentage = false, backgroundColor = colors.palette.blue3D } = props
+
+    const ellipse = (progress/16) < 1 ? true : false
+    const percentage = `${progress}%`
 
     return (
-        <View style = {styles.Wrapper}>
-            <View style={[styles.Container, orientation && styles.HorizontalProgress]}>
-                {showPercentage && <Text style={[styles.PercentageText, orientation && styles.PercentageTextOrientation]}>
-                    {percentage}
-                </Text>}
-                <View style={[styles.ContentContainer, {width, height}]}>
-                    <View style={[styles.ProgressBackgroundTopCircle, {width}]}>
+        <View style={[styles.Container, { flexDirection: orientation ? 'row' : 'column' }]}>
+            {!orientation && showPercentage && <Text style={[styles.PercentageText]}>
+                {percentage}
+            </Text>}
+            <View style={[styles.ContentContainer, orientation ? { width: height } : { width: width }, orientation ? { height: width } : {height : height} ]}>
+                <View style={[styles.ProgressBackgroundEllipse, orientation ? styles.ProgressBackgroundEllipseRowOrientation : styles.TopAlign]}>
+                    <Icon name='ellipse' color={backgroundColor} size={17}/>
+                </View>
+                <View style={[styles.ProgressBackground, orientation ? { ...styles.FullWidth, height: width } : { ...styles.FullHeight }, { backgroundColor }]}/>
+                <View style={[ styles.ProgressBarContainer, orientation ? { width: percentage, justifyContent: 'center' } : { height : percentage }, orientation ? { height: width } : { width }, orientation ? styles.LeftAlign : styles.BottomAlign]}>
+                    <View style={[styles.ProgressBar, ellipse ? {opacity: 0} : {opacity: 0.5}, orientation ? {...styles.FullWidth, height: width} : {...styles.FullHeight, width}, { backgroundColor }, orientation ? styles.LeftAlign : styles.BottomAlign]}></View>
+                    <View style={[styles.ProgressBarEllipse, orientation ? styles.ProgressBarEllipseOrientation : ellipse ? styles.BottomAlign : styles.TopAlign ]}>
                         <Icon name='ellipse' color={backgroundColor} size={17}/>
-                    </View>
-                    <View style={[styles.ProgressBackground, { backgroundColor }]}/>
-                    <View style={[ styles.ProgressBarContainer, { height: percentage, width }]}>
-                        <View style={[styles.ProgressBar, { width, backgroundColor }]}></View>
-                        <View style={[styles.ProgressBarCircle]}>
-                            <Icon name='ellipse' color={backgroundColor} size={17}/>
-                        </View>
                     </View>
                 </View>
             </View>
+            {orientation && showPercentage && <Text style={[styles.PercentageText]}>
+                {percentage}
+            </Text>}
         </View>
     )
 }
