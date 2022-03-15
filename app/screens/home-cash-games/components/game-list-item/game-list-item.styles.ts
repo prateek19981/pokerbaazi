@@ -38,6 +38,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
+  ZoomBadgeContainer: {
+    position: 'absolute',
+    top: 2,
+    left: 50,
+    // overflow: 'hidden',
+    elevation: 1000,
+  } as ViewStyle,
+
   ZoomGameTypeBadge: {
     position: 'absolute',
     top: 2,
@@ -149,12 +157,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   RITBlock: {
-    borderTopWidth: 1,
-    borderColor: colors.palette.greyEB,
+    position: 'absolute',
+    top: -10,
+    right: 8,
+    borderRadius: 4,
+    borderWidth: 1,
+    borderColor: colors.palette.greyCC,
+    backgroundColor: colors.palette.whiteEA,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 3
+    paddingVertical: 4,
+    paddingHorizontal: 12,
   } as ViewStyle,
 
   RITText: {
