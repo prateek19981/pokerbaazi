@@ -3,6 +3,11 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
+const BLOCK_WIDTH = Device.screenWidth > 300 ? 300 : Device.screenWidth
+const BLOCK_LEFT = (Device.screenWidth - BLOCK_WIDTH) / 2
+const BLOCK_HEIGHT = 200
+const BLOCK_TOP = (Device.screenHeight - BLOCK_HEIGHT) / 2
+
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -11,11 +16,14 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     justifyContent: "center",
     alignItems: 'center',
+    backgroundColor: colors.palette.black75,
+    borderRadius: 16,
     zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
-    height: Device.tableHeight / 2,
-    width: Device.tableWidth,
+    height: BLOCK_HEIGHT,
+    width: BLOCK_WIDTH,
+    left: BLOCK_LEFT,
     position: 'relative',
-    top: Device.tableHeight / 3
+    top: BLOCK_TOP
   } as ViewStyle,
 
   FindingLottie: { height: 50, width: 50, marginBottom: 15 },
@@ -29,7 +37,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SubHeading: {
-    marginTop: 5,
+    marginTop: 10,
     textAlign: 'center',
     fontSize: 12 * Device.tableScale,
     lineHeight: 16 * Device.tableScale,
