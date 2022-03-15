@@ -153,7 +153,7 @@ export const HomeCashGamesGroupsListModel = types
       // connect to sfs if it's not connected while checking PokerSession
       if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
         let resolver, rejector
-        // sfsConnector.removeAllListeners('login_failure')
+        sfsConnector.removeAllListeners('login_failure')
         const user = yield getFirebaseUser()
         const firebaseIdToken = yield user.getIdToken(false)
         const sfsLoginPromise = new Promise((resolve, reject) => {
@@ -166,13 +166,24 @@ export const HomeCashGamesGroupsListModel = types
         const failure = () => {
           rejector('Error while connecting to the server')
         }
+        const loginFailure = async (data) => {
+          if (data.errorCode === 3 || data.errorCode === 21) {
+            sfsConnector && sfsConnector.disconnect(true)
+            const user = await getFirebaseUser()
+            const firebaseIdToken = await user?.getIdToken(false)
+            sfsConnector.initSFS(user?.displayName, null, firebaseIdToken)
+          }
+        }
         const removeListener = () => {
           sfsConnector.off('login_success', loginSuccess)
-          sfsConnector.off('login_failure', failure)
           sfsConnector.off('disconnected', failure)
           sfsConnector.off('connection_failed', failure)
         }
         sfsConnector.once('login_success', loginSuccess)
+        sfsConnector.once('disconnected', failure)
+        sfsConnector.once('connection_failed', failure)
+        sfsConnector.on('login_failure', loginFailure)
+
         sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
         try {
           yield sfsLoginPromise

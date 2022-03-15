@@ -525,6 +525,7 @@ export class SfsConnector extends SfSBaseConnector {
   zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
   userJoinedRooms = false
+  willReconnect = false
 
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
@@ -602,7 +603,8 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  disconnect() {
+  disconnect(willReconnect = false) {
+    this.willReconnect = willReconnect
     this.sfs.disconnect()
   }
 
@@ -703,7 +705,9 @@ export class SfsConnector extends SfSBaseConnector {
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
         SfsConnector.setSessionId(null)
       }
-      this.removeAllListeners()
+      if (!this.willReconnect) {
+        this.removeAllListeners()
+      }
       this.removeAllSfsListeners()
     }
   }
@@ -739,6 +743,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     Logger.addLog(`Login successful! for ${this.address}`)
+    this.willReconnect = false
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
