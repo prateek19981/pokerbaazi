@@ -59,18 +59,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     // borderWidth: 1
   } as TextStyle,
 
+  StealProgressContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
   ProgressText: {
-    fontSize: 16,
-    lineHeight: 23,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    fontSize: 18,
+    lineHeight: 36,
+    fontFamily: fonts.bold,
+    color: colors.palette.black00
   } as ViewStyle,
 
   StealText: {
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: colors.palette.grayCB,
     marginRight: 4
   } as ViewStyle,
 
@@ -129,12 +135,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HorizontalProgress: {
-    height: 7
+    flex: 1,
+    height: 6,
+    marginLeft: 6,
+    borderRadius: 8
   } as ViewStyle,
 
   RowProgressContainer: {
     paddingVertical: 12,
-    paddingHorizontal: 7,
+    paddingHorizontal: 24,
     flex: 1
   } as ViewStyle,
 

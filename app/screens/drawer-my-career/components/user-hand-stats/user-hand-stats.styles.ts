@@ -5,7 +5,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     Container: {
       height: 198,
       borderRadius: 16,
-      backgroundColor: colors.palette.black19,
+      backgroundColor: colors.palette.white,
       marginTop: 16,
       paddingLeft: 27,
       paddingRight: 20,
@@ -25,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
     Progress: {
         flex: 1,
-        color: colors.palette.white,
+        color: colors.palette.grey92,
         fontWeight: '500',
         fontFamily: fonts.medium,
         fontSize: 14,
@@ -46,13 +46,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     } as ViewStyle,
 
     BetType: {
-        color: colors.palette.white,
+        color: colors.palette.grey92,
         fontWeight: '400',
         fontFamily: fonts.regular,
         fontSize: 12,
         lineHeight: 15,
         opacity: 0.6,
-        marginLeft: 2
+        marginLeft: 10
     } as TextStyle,
 
     BetProgressContainer: {

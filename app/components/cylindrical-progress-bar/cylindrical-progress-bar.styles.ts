@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
         textAlign: 'center',
         fontWeight: '400',
         lineHeight: 20,
-        color: colors.palette.white,
+        color: colors.palette.black00,
         opacity: 0.6
     } as TextStyle,
 

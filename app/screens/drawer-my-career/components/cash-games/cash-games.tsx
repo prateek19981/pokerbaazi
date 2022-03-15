@@ -24,15 +24,15 @@ const filters = [
 const gameType = 'cash'
 const miniGameType = ['0', '1', '2', '17', '20']
 
-const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right' }) => {
+const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
-      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
       <Text numberOfLines={1} style={textStyle}>{text}</Text>
-      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={9} />}
+      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
     </CustomTouchableOpacity>
   )
 }
@@ -116,28 +116,28 @@ export const CashGames = observer(() => {
       text: '3-Bet',
       onInfoIconPress: openThreeBetModal,
       color: colors.palette.yellowFFD,
-      backgroundColor: colors.palette.blue26
+      backgroundColor: colors.palette.redFF5
     },
     {
       progress: `${foldToThreeBet}%`,
       text: 'Fold to 3-Bet',
       onInfoIconPress: openFoldToThreeBetModal,
-      color: colors.palette.blue4F,
-      backgroundColor: colors.palette.blue1E
-    },
-    {
-      progress: `${cbet}%`,
-      text: 'C-Bet',
-      onInfoIconPress: openCBetModal,
-      color: colors.palette.redE0,
-      backgroundColor: colors.palette.blue3D
+      color: colors.palette.orangeFF,
+      backgroundColor: colors.palette.orangeFF70
     },
     {
       progress: `${foldToCbet}%`,
       text: 'Fold to C-Bet',
       onInfoIconPress: openFoldToCModal,
-      color: colors.palette.blue77,
-      backgroundColor: colors.palette.green36F
+      color: colors.palette.redE0,
+      backgroundColor: colors.palette.yellowFFB
+    },
+    {
+      progress: `${cbet}%`,
+      text: 'C-Bet',
+      onInfoIconPress: openCBetModal,
+      color: colors.palette.green1D,
+      backgroundColor: colors.palette.green1D
     },
   ]
 
@@ -212,28 +212,32 @@ export const CashGames = observer(() => {
             <View style={styles.RaiseProgressWrapper}>
               <CardView style={styles.RowProgressContainer}>
                 <View style={styles.SpaceBetweenRow}>
-                  <Text style={styles.ProgressText}>{steal}%</Text>
-                  <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal}/>
+                  <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>
                 </View>
-                <HorizontalProgress
-                  inactiveProgressColor={colors.palette.grey3E3}
-                  progressColor={colors.palette.blue67}
-                  progress={steal}
-                  style={styles.HorizontalProgress}
-                />
+                <View style={styles.StealProgressContainer}>
+                  <Text style={styles.ProgressText}>{steal}%</Text>
+                  <HorizontalProgress
+                    inactiveProgressColor={colors.palette.black08}
+                    progressColor={colors.palette.orangeFF9}
+                    progress={steal}
+                    style={styles.HorizontalProgress}
+                  />
+                </View>
               </CardView>
               <View style={styles.MarginBetweenRow}/>
               <CardView style={styles.RowProgressContainer}>
                 <View style={styles.SpaceBetweenRow}>
-                  <Text style={styles.ProgressText}>{checkRaise}%</Text>
-                  <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal}/>
+                  <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>
                 </View>
-                <HorizontalProgress
-                  inactiveProgressColor={colors.palette.grey3E3}
-                  progressColor={colors.palette.blue67}
-                  progress={checkRaise}
-                  style={styles.HorizontalProgress}
-                />
+                <View style={styles.StealProgressContainer}>
+                  <Text style={styles.ProgressText}>{checkRaise}%</Text>
+                  <HorizontalProgress
+                    inactiveProgressColor={colors.palette.black08}
+                    progressColor={colors.palette.orangeFF9}
+                    progress={checkRaise}
+                    style={styles.HorizontalProgress}
+                  />
+                </View>
               </CardView>
             </View>
             {/* <CardView style={styles.InfoContainer}>
