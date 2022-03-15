@@ -100,61 +100,63 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else if (gameState.state?.isZoomGame) {
-        const response = await store.PokerTables.activeTable.getUserBalanceInfo()
-        const currentTableConfigId = store.PokerTables.activeTable.c.roomProperties.configId
-        const currentConfigIdArr = store.PokerTables.openTables.filter(table => table.c.configId === currentTableConfigId)
-        if (gameState.state?.isJoinSimilarTableAllowed && gameState?.state.maxTablesPerUser > currentConfigIdArr.length) {
-          store.PokerTables.setJoinSimilarInProgress(true)
-          navigation.navigate('ZoomTableStub', {
-            ...response
-          })
+        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
 
-        } else {
-          Alert.alert(
-            'Information',
-            'No similar table found!',
-            [
-              {
-                text: "Cancel",
-                style: "cancel"
-              },
-              {
-                text: "Lobby",
-                style: "default",
-                onPress: () => { navigation.navigate('HomeCashGames') }
-              }
-            ]
-          )
-        }
-      }
-      else {
-        store.PokerTables.setJoinSimilarInProgress(true)
-        const table = await store.PokerTables.joinTable()
-        if (!table) {
-          store.PokerTables.setJoinSimilarInProgress(false)
-          Alert.alert(
-            'Information',
-            'No similar table found!',
-            [
-              {
-                text: "Cancel",
-                style: "cancel"
-              },
-              {
-                text: "Lobby",
-                style: "default",
-                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
-              }
-            ]
-          )
-        } else {
-          if (blockerRef?.current) {
-            await blockerRef.current.show(200, 'Joining a table...', 'cash')
-          }
-          store.PokerTables.setJoinSimilarInProgress(false)
-          store.PokerTables.setActiveTable(table)
-          navigation.navigate(table.id, { disableAnimation: true })
-        }
+      //   const response = await store.PokerTables.activeTable.getUserBalanceInfo()
+      //   const currentTableConfigId = store.PokerTables.activeTable.c.roomProperties.configId
+      //   const currentConfigIdArr = store.PokerTables.openTables.filter(table => table.c.configId === currentTableConfigId)
+      //   if (gameState.state?.isJoinSimilarTableAllowed && gameState?.state.maxTablesPerUser > currentConfigIdArr.length) {
+      //     store.PokerTables.setJoinSimilarInProgress(true)
+      //     navigation.navigate('ZoomTableStub', {
+      //       ...response
+      //     })
+      //
+      //   } else {
+      //     Alert.alert(
+      //       'Information',
+      //       'No similar table found!',
+      //       [
+      //         {
+      //           text: "Cancel",
+      //           style: "cancel"
+      //         },
+      //         {
+      //           text: "Lobby",
+      //           style: "default",
+      //           onPress: () => { navigation.navigate('HomeCashGames') }
+      //         }
+      //       ]
+      //     )
+      //   }
+      // }
+      // else {
+      //   store.PokerTables.setJoinSimilarInProgress(true)
+      //   const table = await store.PokerTables.joinTable()
+      //   if (!table) {
+      //     store.PokerTables.setJoinSimilarInProgress(false)
+      //     Alert.alert(
+      //       'Information',
+      //       'No similar table found!',
+      //       [
+      //         {
+      //           text: "Cancel",
+      //           style: "cancel"
+      //         },
+      //         {
+      //           text: "Lobby",
+      //           style: "default",
+      //           onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+      //         }
+      //       ]
+      //     )
+      //   } else {
+      //     if (blockerRef?.current) {
+      //       await blockerRef.current.show(200, 'Joining a table...', 'cash')
+      //     }
+      //     store.PokerTables.setJoinSimilarInProgress(false)
+      //     store.PokerTables.setActiveTable(table)
+      //     navigation.navigate(table.id, { disableAnimation: true })
+      //   }
       }
       trackCustomEvent(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore,
         {
