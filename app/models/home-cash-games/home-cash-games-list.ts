@@ -150,7 +150,6 @@ export const HomeCashGamesGroupsListModel = types
 
       const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
       self.rootStore.setSfsLobbyConnector(sfsConnector)
-      console.log(sfsConnector.sfs?.isConnected, !sfsConnector.isConnected, 'as')
       // connect to sfs if it's not connected while checking PokerSession
       if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
         let resolver, rejector
@@ -162,7 +161,7 @@ export const HomeCashGamesGroupsListModel = types
           rejector = reject
         })
         const loginSuccess = (data) => {
-          resolver(data)
+          resolver('Connected Successfully')
         }
         const failure = () => {
           rejector('Error while connecting to the server')
@@ -175,10 +174,14 @@ export const HomeCashGamesGroupsListModel = types
         }
         sfsConnector.once('login_success', loginSuccess)
         sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-        const sfsLoginData = yield sfsLoginPromise
-        console.log('Login successfull :', sfsLoginData)
+        try {
+          yield sfsLoginPromise
+          removeListener()
+        } catch (e) {
+          removeListener()
+          throw e
+        }
       }
-
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
