@@ -8,15 +8,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Wrapper: {
-    paddingHorizontal: 15
+    padding: 15
   } as ViewStyle,
 
   CircularProgressContainer: {
-    paddingTop: 12,
-    paddingBottom: 14,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 15,
+    height: 174,
+    width: 164,
+    borderRadius: 16,
   } as ViewStyle,
 
   CircleProgressInfoContainer: {
@@ -62,7 +63,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   StealProgressContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
   } as ViewStyle,
 
   ProgressText: {
@@ -138,13 +138,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     height: 6,
     marginLeft: 6,
-    borderRadius: 8
+    borderRadius: 100,
   } as ViewStyle,
 
   RowProgressContainer: {
     paddingVertical: 12,
     paddingHorizontal: 24,
-    flex: 1
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderRadius: 16
   } as ViewStyle,
 
   MarginBetweenRow: {
@@ -185,4 +188,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67,
     marginRight: 4
   } as TextStyle,
+
+  FilterButton: {
+    borderRadius: 50
+  } as ViewStyle,
+  MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+  HorizontalProgressContentContainer: {width: 130},
+  ProgressContainer: { marginLeft: 6 }
 })

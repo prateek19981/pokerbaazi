@@ -91,3 +91,18 @@ export const HorizontalProgress = (props) => {
     />
   )
 }
+
+const BAR_WIDTH  = 87
+
+export   const ProgressBar = ({ progress = 0, barWidth = BAR_WIDTH , containerStyle }) => (
+  <View style={containerStyle ? containerStyle : {}}>
+    <View style={[
+      styles.EmptyProgress,
+      { width: BAR_WIDTH}
+    ]} />
+    <View style={[
+      styles.ProgressContainer,
+      { width: progress ? (progress * 100) / BAR_WIDTH : 0 }
+    ]} />
+  </View>
+)

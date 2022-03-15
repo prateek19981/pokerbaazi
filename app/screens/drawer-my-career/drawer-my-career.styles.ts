@@ -29,6 +29,36 @@ export const styles = StyleSheet.create({
   Flex: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorLow,
+  },
+  HeaderContainer: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    zIndex: 10,
+    backgroundColor: 'black',
+  },
+  ContentContainer: {
+    height: 40,
+    flexDirection: 'row',
+    backgroundColor: 'black',
+    zIndex: 1
+  },
+  TabContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'black'
+  },
+  TabTitle: {
+    fontSize: 14,
+    lineHeight: 16.8,
+  },
+  ActiveTabIndicator: {
+    height: 2,
+    backgroundColor: 'white',
+    width: 82,
+    bottom: 0,
+    position: 'absolute',
   }
-
 })
