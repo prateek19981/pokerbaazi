@@ -112,7 +112,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {item.isRit && isZoomGame &&
           <View style={styles.RITBlock}>
             <CustomImage source={images['rit-icon']} height={10} width={27}/>
-            <Text style={styles.RITText}>Run It Twice</Text>
+            {/*<Text style={styles.RITText}>Run It Twice</Text>*/}
           </View>
         }
         {showCustomPracticeBadge && (
@@ -130,7 +130,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         </View>
       )}
       {isZoomGame && (
-        <>
+        <View style={styles.ZoomBadgeContainer}>
           <View style={styles.ZoomGameTypeBadge}>
             <ZoomIcon />
           </View>
@@ -138,9 +138,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
             <Badge width={132} height={20} />
           </View>
           <View style={styles.ZoomBadgeText}>
-            <Text style={styles.GameTypeBadgeText}>Fast play with zoom</Text>
+            <Text style={styles.GameTypeBadgeText}>Fast play with RAPID</Text>
           </View>
-        </>
+        </View>
       )}
     </View>
   )
