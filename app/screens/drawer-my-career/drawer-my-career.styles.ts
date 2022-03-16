@@ -36,19 +36,20 @@ export const styles = StyleSheet.create({
     left: 0,
     right: 0,
     zIndex: 10,
-    backgroundColor: 'black',
+    backgroundColor: colors.palette.black00,
   },
   ContentContainer: {
     height: 40,
     flexDirection: 'row',
-    backgroundColor: 'black',
-    zIndex: 1
+    backgroundColor: colors.palette.black00,
+    zIndex: 1,
   },
   TabContainer: {
-    flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'black'
+    backgroundColor: colors.palette.black00,
+    width: Device.screenWidth / 3,
+    height: 40
   },
   TabTitle: {
     fontSize: 14,
@@ -56,9 +57,10 @@ export const styles = StyleSheet.create({
   },
   ActiveTabIndicator: {
     height: 2,
-    backgroundColor: 'white',
+    backgroundColor: colors.palette.white,
     width: 82,
     bottom: 0,
     position: 'absolute',
-  }
+  },
+  ScrollContainer: { backgroundColor: 'transparent', zIndex: -1 }
 })

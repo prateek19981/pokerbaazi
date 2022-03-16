@@ -4,22 +4,21 @@ import React from 'react'
 import { View, Text } from 'react-native'
 import { makeStyles } from './user-hand-stats.styles'
 
-
 interface UserHandStatsProps {
     data: Array<any>
     orientation?: boolean
 }
 
 export const UserHandStats: React.FunctionComponent<UserHandStatsProps> = (props) => {
-    const { orientation, data } = props
-    const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark)
+  const { orientation, data } = props
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-    return (
+  return (
         <CardView style={styles.Container}>
             <View style={styles.BetInfoContainer}>
-                {data.map((item,index) => {
-                    return (
+                {data.map((item, index) => {
+                  return (
                         <View key = {index} style={styles.BetInfo}>
                             {/* <Text style={styles.Progress}>{item.progress}</Text> */}
                             <View style={styles.BulletContainer}>
@@ -27,17 +26,17 @@ export const UserHandStats: React.FunctionComponent<UserHandStatsProps> = (props
                                 <Text style={styles.BetType}>{item.text}</Text>
                             </View>
                         </View>
-                    )}
+                  ) }
                 )}
             </View>
             <View style={[styles.BetProgressContainer, { flexDirection: orientation ? 'column' : 'row' }]}>
-                {data.map((item,index) => {
-                    const progress = item.progress.split('%')[0]
-                    return (
+                {data.map((item, index) => {
+                  const progress = item.progress.split('%')[0]
+                  return (
                         <CylindricalProgressBar key = {index} progress={progress} height={132} backgroundColor={item.backgroundColor} showPercentage={true} orientation={orientation}/>
-                    )}
+                  ) }
                 )}
             </View>
         </CardView>
-    )
+  )
 }

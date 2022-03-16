@@ -235,7 +235,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FilterButton: {
     borderRadius: 50
   } as ViewStyle,
-  MeterContainer: {flexDirection: 'row', justifyContent: 'space-between'} as ViewStyle,
-  HorizontalProgressContentContainer: {width: 130} as ViewStyle,
+  MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+  HorizontalProgressContentContainer: { width: 130 } as ViewStyle,
   ProgressContainer: { marginLeft: 6 }
 })

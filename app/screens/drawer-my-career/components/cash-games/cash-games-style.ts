@@ -193,6 +193,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 50
   } as ViewStyle,
   MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
-  HorizontalProgressContentContainer: {width: 130},
+  HorizontalProgressContentContainer: { width: 130 },
   ProgressContainer: { marginLeft: 6 }
 })

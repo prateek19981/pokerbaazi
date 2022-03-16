@@ -56,7 +56,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
 
-  ImageIcon : {
+  ImageIcon: {
     width: 32,
     height: 40
   },
@@ -68,7 +68,7 @@ export const styles = StyleSheet.create({
     marginLeft: 7
   },
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
-  ClockContainer: {marginTop: 12, paddingLeft: 16},
+  ClockContainer: { marginTop: 12, paddingLeft: 16 },
   ListItemContainer: {
     width: 270,
     height: 69,

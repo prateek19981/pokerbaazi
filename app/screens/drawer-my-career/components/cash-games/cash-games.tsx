@@ -25,7 +25,6 @@ const gameType = 'cash'
 const miniGameType = ['0', '1', '2', '17', '20']
 const BAR_WIDTH = 87
 
-
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -210,7 +209,7 @@ export const CashGames = observer(() => {
               </CardView>
             </View>
             <View style={styles.RaiseProgressWrapper}>
-              <CardView style={[styles.RowProgressContainer]}>
+              <CardView style={styles.RowProgressContainer}>
                 <View style={styles.HorizontalProgressContentContainer}>
                   <View style={styles.SpaceBetweenRow}>
                     <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>

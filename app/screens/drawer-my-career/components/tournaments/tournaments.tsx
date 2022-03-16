@@ -161,9 +161,6 @@ export const Tournaments = observer(() => {
     ],
   ]
 
-
-  console.log(" checkRaise====> ", checkRaise)
-
   return (
     <View style={styles.Container}>
       {(isStatsLoading[gameType] || isLoading) ? (
@@ -231,7 +228,7 @@ export const Tournaments = observer(() => {
               </CardView>
             </View>
             <View style={styles.RaiseProgressWrapper}>
-              <CardView style={[styles.RowProgressContainer]}>
+              <CardView style={styles.RowProgressContainer}>
                 <View style={styles.HorizontalProgressContentContainer}>
                   <View style={styles.SpaceBetweenRow}>
                     <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>

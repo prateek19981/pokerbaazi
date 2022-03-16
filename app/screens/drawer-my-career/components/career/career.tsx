@@ -10,7 +10,7 @@ import Medal from '../../assets/medal.svg'
 import Trophy from '../../assets/trophy.svg'
 import Cup from '../../assets/cup.svg'
 
-export const Career = observer( () => {
+export const Career = observer(() => {
   const store = useStores()
   const { userData, isLoading } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
@@ -26,10 +26,12 @@ export const Career = observer( () => {
     ],
   ]
 
-  const itemSeparator = useRef(() => <View style={{width: 24}} />).current
+  const itemSeparator = useRef(() => <View style={{ width: 24 }} />).current
+  const topScoresKeyExtractor = ({ item, index }) => `top-scores-${index}`
+  const recentlyPlayedKeyExtractor = ({ item, index }) => `recently-played-${index}`
 
-  const renderItem = useRef(({item}) => {
-    return(
+  const renderItem = useRef(({ item }) => {
+    return (
       <CardView style={styles.ListItemContainer}>
         <View style={styles.RankContainer}>
           <Text style={styles.RankText}>
@@ -49,7 +51,7 @@ export const Career = observer( () => {
             </Text>
             <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
             <Text style={styles.Prize}>
-              {'\u20B9'}{convertNumberToCommasKLC(item.prize, false , true)}
+              {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
             </Text>
           </View>
         </View>
@@ -62,12 +64,11 @@ export const Career = observer( () => {
     )
   }).current
 
-  if ( isLoading ) {
-    return  <View style={styles.Container}><LoadProgress visible={true}/></View>
+  if (isLoading) {
+    return <View style={styles.Container}><LoadProgress visible={true}/></View>
   }
 
-
-  return(
+  return (
     <ScrollView style={styles.Container}>
       <View style={styles.StatsContainer}>
         {statsInfo.map((row, rowIndex) => {
@@ -105,10 +106,10 @@ export const Career = observer( () => {
               horizontal={true}
               ItemSeparatorComponent={itemSeparator}
               showsHorizontalScrollIndicator={false}
+              keyExtractor={topScoresKeyExtractor}
             />
           </View>
-          :
-          null
+          : null
       }
       {
         recentActivities?.length ? <View style={styles.ClockContainer}>
@@ -124,6 +125,7 @@ export const Career = observer( () => {
             horizontal={true}
             ItemSeparatorComponent={itemSeparator}
             showsHorizontalScrollIndicator={false}
+            keyExtractor={recentlyPlayedKeyExtractor}
           />
         </View> : null
       }
