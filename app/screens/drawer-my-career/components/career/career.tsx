@@ -44,7 +44,7 @@ export const Career = observer(() => {
           </View>
           <View style={styles.NameContainer}>
             <Text style={styles.TournamentName} numberOfLines={1}>
-              {item.tournamentName} sdjhsdj sdjhsds skdskd
+              {item.tournamentName}
             </Text>
             <View style={styles.PrizeContainer}>
               <Text style={styles.PrizeLabel}>Prize:</Text>

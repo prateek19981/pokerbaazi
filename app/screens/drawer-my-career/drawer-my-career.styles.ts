@@ -28,7 +28,7 @@ export const styles = StyleSheet.create({
 
   Flex: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   },
   HeaderContainer: {
     position: 'absolute',

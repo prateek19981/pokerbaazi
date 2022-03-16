@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
     paddingBottom: 24

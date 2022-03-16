@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useMemo } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
 import { CardView, CustomTouchableOpacity, Filter, LoadProgress } from '@components'
@@ -13,6 +13,7 @@ import { CircleProgress, CircleProgressLabelValue, ProgressBar } from '../progre
 import { makeStyles } from './game-stats.styles'
 import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 import { GameStatsProps } from './game-stats.props'
+import { styles } from '../../../cashier-add-card/cashier-add-card.styles'
 
 const filters = [
   { name: 'All', id: 0 },
@@ -63,7 +64,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     foldToCbet = 0
   } = data?.[gameType]?.[userId]?.[filter[gameType]] || {}
 
-  useEffect(() => {
+  useMemo(() => {
     store.MyCareerStore.setFilter(gameType, 0)
     store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
     return () => {
@@ -149,7 +150,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   return (
     <View style={styles.Container}>
       {isStatsLoading[gameType] ? (
-        <LoadProgress visible={true}/>
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true}/>
+        </View>
       ) : (
         <>
           <Filter
@@ -199,7 +202,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                 </View>
                 <View style={styles.HorizontalProgressContentContainer}>
                   <View style={styles.SpaceBetweenRow}>
-                    <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>
+                    <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal} infoIconColor={colors.palette.grey777} infoIconSize={13}/>
                   </View>
                   <View style={styles.StealProgressContainer}>
                     <Text style={styles.ProgressText}>{checkRaise}%</Text>
@@ -209,7 +212,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               </CardView>
               <View style={styles.MarginBetweenRow}/>
             </View>
-            <UserHandStats data = {BetInfo}/>
+            <UserHandStats data={BetInfo}/>
           </ScrollView>
         </>
       )}

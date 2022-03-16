@@ -1,11 +1,15 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  AbsoluteCenter: {
+
   } as ViewStyle,
 
   Wrapper: {
@@ -78,7 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.grayCB,
+    color: colors.palette.grey777,
     marginRight: 4
   } as ViewStyle,
 
@@ -192,7 +196,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   FilterButton: {
-    borderRadius: 50
+    borderRadius: 4
   } as ViewStyle,
   MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
   HorizontalProgressContentContainer: { width: 130 },

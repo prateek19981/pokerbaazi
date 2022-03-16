@@ -40,18 +40,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Bullet: {
-    width: 7,
-    height: 7,
-    borderRadius: 7
+    width: 14,
+    height: 14,
+    borderRadius: 14
   } as ViewStyle,
 
   BetType: {
-    color: colors.palette.grey92,
+    color: colors.palette.grey777,
     fontWeight: '400',
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 15,
-    opacity: 0.6,
     marginLeft: 10
   } as TextStyle,
 
