@@ -1,6 +1,7 @@
 import { GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
+  roomName?: string
   isRit?: boolean
   id?: number,
   listType?: string,
