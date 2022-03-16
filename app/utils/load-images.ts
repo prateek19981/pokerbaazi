@@ -795,6 +795,10 @@ export const images = {
   'ftd-home-bg': getSource(require('../screens/lobby-home/components/ftd-bonus-tile-view/assets/ftd-bg.png')),
   'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
   'image-ftd-release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
+  'my-career-score': getSource(require('../screens/drawer-my-career/assets/score.png')),
+  'my-career-clock': getSource(require('../screens/drawer-my-career/assets/clock.png')),
+  'my-career-header-bg-image': getSource(require('../screens/drawer-my-career/assets/header-bg-image.png')),
+
 }
 
 export const initImages = () => {

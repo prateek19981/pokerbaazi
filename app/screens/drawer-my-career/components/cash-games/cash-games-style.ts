@@ -8,15 +8,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Wrapper: {
-    paddingHorizontal: 15
+    padding: 15
   } as ViewStyle,
 
   CircularProgressContainer: {
-    paddingTop: 12,
-    paddingBottom: 14,
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 15,
+    height: 174,
+    width: 164,
+    borderRadius: 16,
   } as ViewStyle,
 
   CircleProgressInfoContainer: {
@@ -59,18 +60,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     // borderWidth: 1
   } as TextStyle,
 
+  StealProgressContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
   ProgressText: {
-    fontSize: 16,
-    lineHeight: 23,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    fontSize: 18,
+    lineHeight: 36,
+    fontFamily: fonts.bold,
+    color: colors.palette.black00
   } as ViewStyle,
 
   StealText: {
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: colors.palette.grayCB,
     marginRight: 4
   } as ViewStyle,
 
@@ -129,13 +135,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HorizontalProgress: {
-    height: 7
+    flex: 1,
+    height: 6,
+    marginLeft: 6,
+    borderRadius: 100,
   } as ViewStyle,
 
   RowProgressContainer: {
     paddingVertical: 12,
-    paddingHorizontal: 7,
-    flex: 1
+    paddingHorizontal: 24,
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderRadius: 16
   } as ViewStyle,
 
   MarginBetweenRow: {
@@ -176,4 +188,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67,
     marginRight: 4
   } as TextStyle,
+
+  FilterButton: {
+    borderRadius: 50
+  } as ViewStyle,
+  MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+  HorizontalProgressContentContainer: { width: 130 },
+  ProgressContainer: { marginLeft: 6 }
 })

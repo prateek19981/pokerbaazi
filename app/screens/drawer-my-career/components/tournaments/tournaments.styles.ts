@@ -8,16 +8,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   scroll: {
-    paddingHorizontal: 15,
-    paddingBottom: 15
+    padding: 15
   },
 
   CircularProgressContainer: {
-    paddingTop: 12,
-    paddingBottom: 14,
     marginTop: 15,
     justifyContent: 'center',
     alignItems: 'center',
+    borderRadius: 16,
+    width: 164,
+    height: 174
   } as ViewStyle,
 
   CircleProgressInfoContainer: {
@@ -61,17 +61,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ProgressText: {
-    fontSize: 16,
-    lineHeight: 23,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    fontSize: 18,
+    lineHeight: 36,
+    fontFamily: fonts.bold,
+    color: colors.palette.black00
+  } as ViewStyle,
+
+  StealProgressContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    // justifyContent: 'space-between',
   } as ViewStyle,
 
   StealText: {
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: colors.palette.grayCB,
     marginRight: 4
   } as ViewStyle,
 
@@ -126,17 +132,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RaiseProgressWrapper: {
     flexDirection: 'row',
-    marginTop: 15
+    marginTop: 15,
   } as ViewStyle,
 
   HorizontalProgress: {
-    height: 7
+    flex: 1,
+    height: 4,
+    marginLeft: 6,
+    borderRadius: 100,
   } as ViewStyle,
 
   RowProgressContainer: {
-    paddingVertical: 12,
-    paddingHorizontal: 7,
-    flex: 1
+    paddingVertical: 14,
+    paddingHorizontal: 24,
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderRadius: 16
   } as ViewStyle,
 
   MarginBetweenRow: {
@@ -218,5 +231,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.palette.black2EE6
-  } as ViewStyle
+  } as ViewStyle,
+  FilterButton: {
+    borderRadius: 50
+  } as ViewStyle,
+  MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+  HorizontalProgressContentContainer: { width: 130 } as ViewStyle,
+  ProgressContainer: { marginLeft: 6 }
 })

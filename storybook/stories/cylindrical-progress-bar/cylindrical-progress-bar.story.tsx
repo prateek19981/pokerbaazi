@@ -8,10 +8,10 @@ storiesOf('Cylindrical Progress Bar', module).add('Cylindrical Progress Bar', ()
   return (
     <Story>
       <UseCase text="Cylindrical Vertical Progress Bar">
-      <CylindricalProgressBar percentage={'65%'} orientation = {false} showPercentage={true}/>
+      <CylindricalProgressBar progress={65} orientation = {false} showPercentage={true}/>
       </UseCase>
       <UseCase text="Cylindrical Horizontal Progress Bar">
-      <CylindricalProgressBar percentage={'65%'} orientation = {true} showPercentage={true}/>
+      <CylindricalProgressBar progress={65} orientation = {true} showPercentage={true}/>
       </UseCase>
     </Story>
   )
