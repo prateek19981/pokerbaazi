@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useMemo, useRef } from 'react'
 import { View, Text, ScrollView, FlatList } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -10,10 +10,19 @@ import Medal from '../../assets/medal.svg'
 import Trophy from '../../assets/trophy.svg'
 import Cup from '../../assets/cup.svg'
 
-export const Career = observer(() => {
+interface CareerProps {
+  userId: number
+}
+
+export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
+  const { userId } = props
   const store = useStores()
-  const { userData, isLoading } = store.WinnersStore
+  const { userData, isUserDetailLoading, fetchUserDetails } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
+
+  useMemo(() => {
+    fetchUserDetails('LobbyWinnersModal', userId)
+  }, [userId])
 
   const statsInfo = [
     [
@@ -32,7 +41,6 @@ export const Career = observer(() => {
 
   const renderItem = useRef(({ item }) => {
     return (
-      <View>
         <CardView style={styles.ListItemContainer}>
           <View style={styles.RankContainer}>
             <Text style={[styles.RankText, item.rank.toString().length > 2 && styles.RankTextSmall]}>
@@ -54,17 +62,16 @@ export const Career = observer(() => {
               </Text>
             </View>
           </View>
+          <View style={styles.DateContainer}>
+            <Text style={styles.Date}>
+              {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
+            </Text>
+          </View>
         </CardView>
-        <View style={styles.DateContainer}>
-          <Text style={styles.Date}>
-            {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
-          </Text>
-        </View>
-      </View>
     )
   }).current
 
-  if (isLoading) {
+  if (isUserDetailLoading) {
     return <View style={styles.Container}><LoadProgress visible={true}/></View>
   }
 
@@ -101,14 +108,23 @@ export const Career = observer(() => {
                   Top Scores <Text style={styles.ScoreSubText}>(Lifetime)</Text>
                 </Text>
               </View>
-              <FlatList
-                data={topScores}
-                renderItem={renderItem}
-                horizontal={true}
-                ItemSeparatorComponent={itemSeparator}
-                showsHorizontalScrollIndicator={false}
-                keyExtractor={topScoresKeyExtractor}
-              />
+              {
+                topScores.map((item, index) => {
+                  return (
+                    <View style={{ }} key={`top-scores-${String(index)}`}>
+                      {renderItem({ item })}
+                    </View>
+                  )
+                })
+              }
+              {/*<FlatList*/}
+              {/*  data={topScores}*/}
+              {/*  renderItem={renderItem}*/}
+              {/*  horizontal={false}*/}
+              {/*  ItemSeparatorComponent={itemSeparator}*/}
+              {/*  showsHorizontalScrollIndicator={false}*/}
+              {/*  keyExtractor={topScoresKeyExtractor}*/}
+              {/*/>*/}
             </View>
           : null
       }
@@ -116,18 +132,25 @@ export const Career = observer(() => {
         recentActivities?.length ? <View style={styles.ClockContainer}>
           <View style={styles.ScoreTitleContainer}>
             <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
-            <Text style={styles.ScoreTitle}>
-              Recently Played Tournaments
-            </Text>
+            <Text style={styles.ScoreTitle}>Recently Played Tournaments</Text>
           </View>
-          <FlatList
-            data={recentActivities}
-            renderItem={renderItem}
-            horizontal={true}
-            ItemSeparatorComponent={itemSeparator}
-            showsHorizontalScrollIndicator={false}
-            keyExtractor={recentlyPlayedKeyExtractor}
-          />
+          {
+            recentActivities.map((item, index) => {
+              return (
+                <View style={{ }} key={`recent-scores-${String(index)}`}>
+                  {renderItem({ item })}
+                </View>
+              )
+            })
+          }
+          {/*<FlatList*/}
+          {/*  data={recentActivities}*/}
+          {/*  renderItem={renderItem}*/}
+          {/*  horizontal={false}*/}
+          {/*  ItemSeparatorComponent={itemSeparator}*/}
+          {/*  showsHorizontalScrollIndicator={false}*/}
+          {/*  keyExtractor={recentlyPlayedKeyExtractor}*/}
+          {/*/>*/}
         </View> : null
       }
     </ScrollView>

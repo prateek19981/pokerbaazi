@@ -105,8 +105,8 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                   <CardView key={i}
                     style={styles.InnerCard}
                     isTouchable={true}
-                    onPress={() => navigation.navigate('LobbyWinnersModal', {
-                      winnerId: item.winnerId,
+                    onPress={() => navigation.navigate('DrawerMyCareer', {
+                      userId: item.winnerId,
                       userName: item.userName,
                     })}>
                     <View style={styles.RankContainer}>

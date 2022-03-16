@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { Animated, ScrollView, View, Text } from 'react-native'
+import { Animated, ScrollView, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
 import { styles } from './drawer-my-career.styles'
@@ -8,19 +8,30 @@ import { CashGames } from './components/cash-games/cash-games'
 import { Tournaments } from './components/tournaments/tournaments'
 import { Career } from './components/career/career'
 import { colors } from '@theme'
-import { GameStats } from './components/game-stats/game-stats'
+import { observer } from 'mobx-react-lite'
+import { CareerProps } from './drawer-my-career.props'
+import { useStores } from '@models'
 
 const HEADER_MAX_HEIGHT = 255
 const HEADER_MIN_HEIGHT = 66 + 30
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
-const tabs: any[] = [
-  { name: 'Cash Games', component: <CashGames /> },
-  { name: 'Tournaments', component: <Tournaments /> },
-  { name: 'Career ', component: <Career /> },
-]
+export const DrawerMyCareer: React.FunctionComponent<CareerProps> = observer(({ route }) => {
 
-export const DrawerMyCareer = () => {
+  const store = useStores()
+
+  const userId = route?.params?.userId || store.AuthStore.userId
+  const userName = route?.params?.userName || store.AuthStore.userNickname
+
+  console.log('userId', userId)
+  console.log('userName', userName)
+
+  const tabs: any[] = [
+    { name: 'Cash Games', component: <CashGames userId={userId}/> },
+    { name: 'Tournaments', component: <Tournaments userId={userId}/> },
+    { name: 'Career ', component: <Career userId={userId} /> },
+  ]
+
   const [activeTab, setActiveTab] = useState(0)
 
   const scrollY = useRef(new Animated.Value(0)).current
@@ -48,6 +59,7 @@ export const DrawerMyCareer = () => {
           offset={scrollY}
           headerMaxHeight={HEADER_MAX_HEIGHT}
           headerScrollDistance={HEADER_SCROLL_DISTANCE}
+          userName={userName}
         />
         <View style={styles.ContentContainer}>
           {
@@ -69,4 +81,4 @@ export const DrawerMyCareer = () => {
       </Animated.View>
     </View>
   )
-}
+})

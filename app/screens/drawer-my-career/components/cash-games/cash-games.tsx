@@ -2,8 +2,13 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 import { GameStats } from '../game-stats/game-stats'
 
-export const CashGames = observer(() => {
+interface CashGamesProps {
+  userId: number
+}
+
+export const CashGames: React.FunctionComponent<CashGamesProps> = observer((props) => {
+  const { userId } = props
   return (
-    <GameStats gameType={'cash'} ScreenId={'MyCareer.CashGame'} />
+    <GameStats userId={userId} gameType={'cash'} ScreenId={'MyCareer.CashGame'} />
   )
 })

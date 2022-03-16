@@ -24,7 +24,7 @@ export const styles = StyleSheet.create({
   CardQuantity: {
     fontSize: 24,
     lineHeight: 24,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.regular,
     marginBottom: 2,
   } as TextStyle,
 
@@ -54,7 +54,7 @@ export const styles = StyleSheet.create({
 
   ScoreContainer: {
     marginVertical: 36,
-    paddingLeft: 16
+    marginHorizontal: 16,
   } as ViewStyle,
 
   ScoreTitleContainer: {
@@ -75,11 +75,13 @@ export const styles = StyleSheet.create({
     marginLeft: 7
   },
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
-  ClockContainer: { marginTop: 12, paddingLeft: 16 },
+  ClockContainer: { marginTop: 12, marginHorizontal: 16 },
   ListItemContainer: {
-    width: 280,
+    flex: 1,
+    // width: 280,
     // height: 69,
     marginVertical: 10,
+    // marginHorizontal: 16,
     borderRadius: 10,
     flexDirection: 'row',
     alignContent: 'center'
@@ -125,11 +127,11 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 14.4,
     fontFamily: fonts.medium,
-    width: 200,
+    width: 300,
   },
   PrizeContainer: {
     flexDirection: 'row',
-    marginTop: 6,
+    marginTop: 10,
     alignContent: 'center',
     alignItems: 'flex-start',
     justifyContent: 'center',
@@ -156,7 +158,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue04,
     position: 'absolute',
     right: 0,
-    bottom: 10,
+    bottom: 0,
     borderBottomRightRadius: 10,
     borderTopLeftRadius: 10,
     justifyContent: 'center',

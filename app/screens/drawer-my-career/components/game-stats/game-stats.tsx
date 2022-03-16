@@ -45,10 +45,10 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
 
   const {
     gameType,
-    ScreenId
+    ScreenId,
+    userId
   } = props
 
-  const { userId } = store.AuthStore
   const { isStatsLoading, data, filter } = store.MyCareerStore
 
   const {
@@ -70,7 +70,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     return () => {
       store.MyCareerStore.setStatsLoading(gameType, true)
     }
-  }, [])
+  }, [userId])
 
   const openDialog = (header, message) => {
     store.ToasterStore.showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })

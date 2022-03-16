@@ -15,10 +15,11 @@ interface DrawerMyCareerHeaderProps {
   offset?: any
   headerMaxHeight?: any
   headerScrollDistance?: any
+  userName: string
 }
 
 export const DrawerMyCareerHeader: React.FunctionComponent<DrawerMyCareerHeaderProps> = (props) => {
-  const { offset, headerHeight, headerMaxHeight: HEADER_MAX_HEIGHT, headerScrollDistance: HEADER_SCROLL_DISTANCE } = props
+  const { offset, headerHeight, headerMaxHeight: HEADER_MAX_HEIGHT, headerScrollDistance: HEADER_SCROLL_DISTANCE, userName } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -61,7 +62,7 @@ export const DrawerMyCareerHeader: React.FunctionComponent<DrawerMyCareerHeaderP
               opacity: Animated.add(0.5, Animated.multiply(offset, 0.1))
             }]} />
             <View style={styles.UserNamePhoneDetails}>
-              <Text style={styles.UserName}>{store.AuthStore.userNickname}</Text>
+              <Text style={styles.UserName}>{userName}</Text>
               <View style={styles.PhoneNoContainer}><MobileIcon/><Text style={styles.PhoneNo}>{personalInformation?.mobile}</Text></View>
             </View>
             <View style={styles.UserLocationPlayingStatus}>
