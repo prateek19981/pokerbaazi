@@ -32,35 +32,35 @@ export const Career = observer(() => {
 
   const renderItem = useRef(({ item }) => {
     return (
-      <CardView style={styles.ListItemContainer}>
-        <View style={styles.RankContainer}>
-          <Text style={styles.RankText}>
-            {item.rank}
-          </Text>
-          <Text style={styles.RankLabel}>
-            Rank
-          </Text>
-        </View>
-        <View style={styles.NameContainer}>
-          <Text style={styles.TournamentName}>
-            {item.tournamentName}
-          </Text>
-          <View style={styles.PrizeContainer}>
-            <Text style={styles.PrizeLabel}>
-              Prize:
+      <View>
+        <CardView style={styles.ListItemContainer}>
+          <View style={styles.RankContainer}>
+            <Text style={[styles.RankText, item.rank.toString().length > 2 && styles.RankTextSmall]}>
+              {item.rank}
             </Text>
-            <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-            <Text style={styles.Prize}>
-              {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
+            <Text style={styles.RankLabel}>
+              Rank
             </Text>
           </View>
-        </View>
+          <View style={styles.NameContainer}>
+            <Text style={styles.TournamentName} numberOfLines={1}>
+              {item.tournamentName} sdjhsdj sdjhsds skdskd
+            </Text>
+            <View style={styles.PrizeContainer}>
+              <Text style={styles.PrizeLabel}>Prize:</Text>
+              <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
+              <Text style={styles.Prize}>
+                {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
+              </Text>
+            </View>
+          </View>
+        </CardView>
         <View style={styles.DateContainer}>
           <Text style={styles.Date}>
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
           </Text>
         </View>
-      </CardView>
+      </View>
     )
   }).current
 
@@ -79,7 +79,7 @@ export const Career = observer(() => {
                 return (
                   <CardView key={index} style={styles.CardContentContainer} >
                     <View>
-                      {item.svg ? <Path/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
+                      {item.svg ? <Path width={32} height={32}/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
                     </View>
                     <View style={styles.CardTextContainer}>
                       <Text style={styles.CardQuantity}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</Text>
@@ -93,22 +93,23 @@ export const Career = observer(() => {
         })}
       </View>
       {
-        topScores?.length ? <View style={styles.ScoreContainer}>
-            <View style={styles.ScoreTitleContainer}>
-            <CustomImage source={images['my-career-score']} style={styles.ImageIcon} />
-            <Text style={styles.ScoreTitle}>
-              Top Scores <Text style={styles.ScoreSubText}>(Lifetime)</Text>
-            </Text>
-          </View>
-            <FlatList
-              data={topScores}
-              renderItem={renderItem}
-              horizontal={true}
-              ItemSeparatorComponent={itemSeparator}
-              showsHorizontalScrollIndicator={false}
-              keyExtractor={topScoresKeyExtractor}
-            />
-          </View>
+        topScores?.length
+          ? <View style={styles.ScoreContainer}>
+              <View style={styles.ScoreTitleContainer}>
+                <CustomImage source={images['my-career-score']} style={styles.ImageIcon} />
+                <Text style={styles.ScoreTitle}>
+                  Top Scores <Text style={styles.ScoreSubText}>(Lifetime)</Text>
+                </Text>
+              </View>
+              <FlatList
+                data={topScores}
+                renderItem={renderItem}
+                horizontal={true}
+                ItemSeparatorComponent={itemSeparator}
+                showsHorizontalScrollIndicator={false}
+                keyExtractor={topScoresKeyExtractor}
+              />
+            </View>
           : null
       }
       {

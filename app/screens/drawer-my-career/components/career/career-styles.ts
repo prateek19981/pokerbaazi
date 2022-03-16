@@ -1,49 +1,55 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
+    height: '100%',
     paddingBottom: 24
   } as ViewStyle,
 
   StatusIcon: {
-    height: 30,
-    width: 30,
+    height: 34,
+    width: 34,
   } as ImageStyle,
 
   CardTitle: {
-    fontSize: 12,
-    lineHeight: 14.4,
+    fontSize: 13,
+    lineHeight: 16,
     color: colors.palette.grey92
   } as TextStyle,
 
   CardQuantity: {
-    fontSize: 16,
-    lineHeight: 19.2,
-    fontFamily: fonts.semibold
+    fontSize: 24,
+    lineHeight: 24,
+    fontFamily: fonts.semibold,
+    marginBottom: 2,
   } as TextStyle,
 
   CardContentContainer: {
-    width: 166,
-    height: 56,
+    width: (Device.screenWidth - 48) / 2,
+    // height: 56,
     flexDirection: 'row',
     borderRadius: 10,
     marginBottom: 12,
-    padding: 10
+    marginRight: 16,
+    paddingHorizontal: 6,
+    paddingLeft: 12,
+    paddingVertical: 20,
+    alignItems: 'center'
   } as ViewStyle,
 
   CardTextContainer: {
-    marginLeft: 5,
-    width: 116
+    marginLeft: 8,
   } as ViewStyle,
 
   CardContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 16
+    marginHorizontal: 16,
   } as ViewStyle,
 
   ScoreContainer: {
@@ -53,7 +59,8 @@ export const styles = StyleSheet.create({
 
   ScoreTitleContainer: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
+    marginBottom: 10,
   },
 
   ImageIcon: {
@@ -70,49 +77,65 @@ export const styles = StyleSheet.create({
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
   ClockContainer: { marginTop: 12, paddingLeft: 16 },
   ListItemContainer: {
-    width: 270,
-    height: 69,
+    width: 280,
+    // height: 69,
     marginVertical: 10,
     borderRadius: 10,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignContent: 'center'
   },
   RankContainer: {
-    width: 55,
+    width: 66,
     backgroundColor: colors.palette.black27,
     padding: 10,
-    height: 69,
+    // height: 69,
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
     justifyContent: 'center',
-    alignItems: 'center'
-  },
+    alignItems: 'center',
+    paddingVertical: 20,
+  } as ViewStyle,
+
+  RankTextSmall: {
+    fontSize: 25,
+  } as TextStyle,
+
   RankText: {
     fontSize: 34,
     lineHeight: 33.6,
     color: colors.palette.yellowFE,
     fontFamily: fonts.medium,
     top: 6
-  },
+  } as TextStyle,
+
   RankLabel: {
     fontSize: 12,
     lineHeight: 14.4,
-    color: colors.palette.greyC8
+    color: colors.palette.greyC8,
+    marginTop: 4,
   },
   NameContainer: {
     paddingHorizontal: 10,
-    paddingVertical: 16
+    // paddingVertical: 16,
+    alignContent: 'center',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
   },
   TournamentName: {
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 14.4,
     fontFamily: fonts.medium,
+    width: 200,
   },
   PrizeContainer: {
     flexDirection: 'row',
     marginTop: 6,
+    alignContent: 'center',
+    alignItems: 'flex-start',
+    justifyContent: 'center',
   },
   PrizeLabel: {
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 14.4,
     color: colors.palette.grey92
   },
@@ -124,27 +147,29 @@ export const styles = StyleSheet.create({
   Prize: {
     marginLeft: 2,
     fontFamily: fonts.semibold,
-    fontSize: 14,
+    fontSize: 16,
     lineHeight: 16.8
   },
   DateContainer: {
-    width: 86,
-    height: 16,
+    width: 100,
+    height: 24,
     backgroundColor: colors.palette.blue04,
     position: 'absolute',
     right: 0,
-    bottom: 0,
+    bottom: 10,
     borderBottomRightRadius: 10,
     borderTopLeftRadius: 10,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    alignContent: 'center'
   },
   Date: {
-    fontSize: 10,
+    fontSize: 12,
     lineHeight: 12,
     color: colors.palette.white
   },
   StatsContainer: {
+    flex: 1,
     marginTop: 24
   }
 })

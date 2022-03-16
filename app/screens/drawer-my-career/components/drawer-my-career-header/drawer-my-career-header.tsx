@@ -61,7 +61,7 @@ export const DrawerMyCareerHeader: React.FunctionComponent<DrawerMyCareerHeaderP
               opacity: Animated.add(0.5, Animated.multiply(offset, 0.1))
             }]} />
             <View style={styles.UserNamePhoneDetails}>
-              <Text style={styles.UserName}>{personalInformation?.firstName}</Text>
+              <Text style={styles.UserName}>{store.AuthStore.userNickname}</Text>
               <View style={styles.PhoneNoContainer}><MobileIcon/><Text style={styles.PhoneNo}>{personalInformation?.mobile}</Text></View>
             </View>
             <View style={styles.UserLocationPlayingStatus}>

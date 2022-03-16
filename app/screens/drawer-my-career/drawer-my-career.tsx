@@ -16,7 +16,7 @@ const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 const tabs: any[] = [
   { name: 'Cash Games', component: <CashGames /> },
   { name: 'Tournaments', component: <Tournaments /> },
-  { name: 'Career ', component: <Career /> }
+  { name: 'Career ', component: <Career /> },
 ]
 
 export const DrawerMyCareer = () => {
