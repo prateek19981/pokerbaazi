@@ -440,7 +440,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
                 isRealMoney={true}
                 onInfoIconPress={openLockedAmountModal}
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
-                titlePng={'releasable-deposit'}
+                titlePng={'releasable_deposit'}
               />
           }
           {
@@ -452,7 +452,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
               isRealMoney={true}
               onInfoIconPress={openLockedBonusModal}
               onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
-              titlePng={'releasable-bonus'}
+              titlePng={'releasable_bonus'}
             />
           }
         </CardView>

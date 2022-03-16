@@ -189,19 +189,19 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isStraddle && (<CustomImage source={images['straddle-icon']} height={16} width={16}/>)}
+              {isStraddle && (<CustomImage source={images['straddle_icon']} height={16} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isRIT && (<CustomImage source={images['rit-icon']} height={13} width={32}/>)}
+              {isRIT && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
             </View>
             <Text style={styles.TableDetailsValuesRit}>{isRIT ? 'Run it Twice' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isAnonymous && (<CustomImage source={images['anonymous-available-icon']} height={17} width={16}/>)}
+              {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} height={17} width={16}/>)}
             </View>
             <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
           </View>
@@ -335,7 +335,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContainer}>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['blinds-icon']} height={18} width={18}/>
+                <CustomImage source={images['blinds_icon']} height={18} width={18}/>
                 <Text style={styles.ContentValue}>
                   {item && convertNumberToCommasKLC(item.smallBlind, true, false, false, false)}/{item && convertNumberToCommasKLC(item.bigBlind, true, false, false, false)}
                 </Text>
@@ -344,7 +344,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['player-logo-icon']} height={18} width={18} />
+                <CustomImage source={images['player_logo_icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>
                   {item && item.playersCount}
                   {item && item.playersCount > 0}
@@ -354,7 +354,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             </View>
             <View style={styles.ModalHeaderContent}>
               <View style={styles.ModalHeaderContentValues}>
-                <CustomImage source={images['stakes-icon']} height={18} width={18} />
+                <CustomImage source={images['stakes_icon']} height={18} width={18} />
                 <Text style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</Text>
               </View>
               <Text style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</Text>

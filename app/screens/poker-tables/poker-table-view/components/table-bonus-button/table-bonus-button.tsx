@@ -33,7 +33,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
   if (ftdBonusAmount && isAllowedGameType) {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
-        <CustomImage source={images['released-bonus']} style={styles.BonusIcon} />
+        <CustomImage source={images['released_bonus']} style={styles.BonusIcon} />
       </CustomTouchableOpacity>
     )
   }

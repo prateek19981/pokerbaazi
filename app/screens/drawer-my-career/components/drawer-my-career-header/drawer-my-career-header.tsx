@@ -79,7 +79,7 @@ export const DrawerMyCareerHeader: React.FunctionComponent<DrawerMyCareerHeaderP
           </Animated.View>
           <Animated.Image
             resizeMode={'stretch'}
-            source={images['my-career-header-bg-image']}
+            source={images['my_career_header_bg_image']}
             style={[
               styles.BgImage,
               { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)), zIndex: -1 },
