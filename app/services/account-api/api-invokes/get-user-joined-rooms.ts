@@ -6,19 +6,19 @@ import { config } from '@config'
 
 export class GetUserJoinedRooms implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch zoom game listing
+   * Function to invoke GET API to fetch user joined rooms
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_JOINED_ROOMS}`, {
+    const result = await ApiService.getInstance().get(API_PATH.ZOOM_GAME_JOINED_ROOMS, {
       baseURL: config.ZOOM_GAME_BASE_URL,
       extras: {
         timeout: config.APP_REMOTE_CONFIG.timeout
       }
     })
-    console.log("RESULT", result)
+
     const { data = {}, kind = '' } = result
     if (kind === API_OK) {
-      return { kind, msg: data }
+      return { kind, msg: data.data }
     } else {
       throw new Error(result)
     }

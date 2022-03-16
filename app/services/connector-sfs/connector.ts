@@ -52,8 +52,8 @@ import restoreZoomLobby from './methods/game-table/restore-zoom-lobby'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
-import lobbyDetails from './methods/game-table/get-lobby-details'
 import setTableSettings from './methods/game-table/set-table-settings'
+import lobbyDetails from './methods/game-table/get-lobby-details'
 import { Buffer } from 'buffer'
 import { hash } from '@utils'
 import EventEmitter from 'events'
@@ -524,6 +524,8 @@ export class SfsConnector extends SfSBaseConnector {
   autoOpenTableData : UserTablesData = {}
   zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
+  userJoinedRooms = false
+  willReconnect = false
 
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
@@ -601,7 +603,8 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  disconnect() {
+  disconnect(willReconnect = false) {
+    this.willReconnect = willReconnect
     this.sfs.disconnect()
   }
 
@@ -702,7 +705,9 @@ export class SfsConnector extends SfSBaseConnector {
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
         SfsConnector.setSessionId(null)
       }
-      this.removeAllListeners()
+      if (!this.willReconnect) {
+        this.removeAllListeners()
+      }
       this.removeAllSfsListeners()
     }
   }
@@ -738,6 +743,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     Logger.addLog(`Login successful! for ${this.address}`)
+    this.willReconnect = false
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
@@ -996,8 +1002,8 @@ export class SfsConnector extends SfSBaseConnector {
 
   onReconnect() {
     Logger.addLog(`Reconnecting - ${this.address}`)
-    Logger.addLog(`isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
-    if (!this.isConnectionInProgress || !this.isLoginInProgress) {
+    Logger.addLog(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    if ((!this.isConnectionInProgress || !this.isLoginInProgress) && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
@@ -1013,5 +1019,9 @@ export class SfsConnector extends SfSBaseConnector {
     if (value !== this.isReconnectedAfterJoiningTable) {
       this.isReconnectedAfterJoiningTable = value
     }
+  }
+
+  setUserJoinedRooms(status: boolean) {
+    this.userJoinedRooms = status
   }
 }

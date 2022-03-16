@@ -89,16 +89,16 @@ export const coreEnv = {
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
-
-  SFS_SERVER: {
-    address: 'zoomain.alphabetabox.com:8080',
-    useSSL: false,
-    zone: 'PokerGame'
-  }
-
+  //
   // SFS_SERVER: {
-  //   address: '3.6.194.29:8080',
+  //   address: 'zoomain.alphabetabox.com:8080',
   //   useSSL: false,
   //   zone: 'PokerGame'
   // }
+
+  SFS_SERVER: {
+    address: '3.6.194.29:8080',
+    useSSL: false,
+    zone: 'PokerGame'
+  }
 }

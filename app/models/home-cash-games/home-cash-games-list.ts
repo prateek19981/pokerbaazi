@@ -1,6 +1,8 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { withEnvironment } from '../extensions/with-environment'
+import { Api } from '@services'
+import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { config } from '@config'
@@ -55,6 +57,7 @@ export const HomeCashGamesGroupsListModel = types
     },
     clearList: () => {
       self.list = []
+      self.zoomList = []
     },
     setLoader: function (loading) {
       self.isZoomLoading = loading
@@ -124,31 +127,81 @@ export const HomeCashGamesGroupsListModel = types
         self.setLoader(false)
         return
       }
-      const zoomDataListener = (type, event, data) => {
-        if (event === 'zoom-games') {
-          self.setZoomList(self.convertZoomList(data.list))
-          self.setLoader(false)
-        }
+      try {
+        const response = yield Api.getZoomLobbyList()
+        const { msg } = response
+        self.setZoomList(self.convertZoomList(msg.list))
+      } catch (e) {
+        console.log('Error in fetching lobby list - ', e)
       }
-      self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
 
-      yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
-      // try {
-      //   const response = yield Api.getZoomLobbyList()
-      //   const { msg } = response
-      //   self.setZoomList(self.convertZoomList(msg.list))
-      // } catch (e) {
-      //   console.log('Error in fetching lobby list - ', e)
-      // }
+      // const zoomDataListener = (type, event, data) => {
+      //   if (event === 'zoom-games') {
+      //     self.setZoomList(self.convertZoomList(data.list))
+      //     self.setLoader(false)
+      //   }
+
+      // self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
+      // yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
+
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+
+      const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      // connect to sfs if it's not connected while checking PokerSession
+      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+        let resolver, rejector
+        sfsConnector.removeAllListeners('login_failure')
+        const user = yield getFirebaseUser()
+        const firebaseIdToken = yield user.getIdToken(false)
+        const sfsLoginPromise = new Promise((resolve, reject) => {
+          resolver = resolve
+          rejector = reject
+        })
+        const loginSuccess = (data) => {
+          resolver('Connected Successfully')
+        }
+        const failure = () => {
+          rejector('Error while connecting to the server')
+        }
+        const loginFailure = async (data) => {
+          if (data.errorCode === 3 || data.errorCode === 21) {
+            sfsConnector && sfsConnector.disconnect(true)
+            const user = await getFirebaseUser()
+            const firebaseIdToken = await user?.getIdToken(false)
+            sfsConnector.initSFS(user?.displayName, null, firebaseIdToken)
+          }
+        }
+        const removeListener = () => {
+          sfsConnector.off('login_success', loginSuccess)
+          sfsConnector.off('disconnected', failure)
+          sfsConnector.off('connection_failed', failure)
+        }
+        sfsConnector.once('login_success', loginSuccess)
+        sfsConnector.once('disconnected', failure)
+        sfsConnector.once('connection_failed', failure)
+        sfsConnector.on('login_failure', loginFailure)
+
+        sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+        try {
+          yield sfsLoginPromise
+          removeListener()
+        } catch (e) {
+          removeListener()
+          throw e
+        }
+      }
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
         zoomLobbyConnector.initSFS()
         let resolver, _reject
-        const zoomLobbyLogin = new Promise((resolve, reject) => { resolver = resolve; _reject = reject })
+        const zoomLobbyLogin = new Promise((resolve, reject) => {
+          resolver = resolve
+          _reject = reject
+        })
         const loginListener = async () => {
           await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
           resolver('Connected successfully')
@@ -208,7 +261,6 @@ export const HomeCashGamesGroupsListModel = types
           }
           self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
           yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
-
         }
       } catch (e) {
         console.log(e, 'Error in Joining game')

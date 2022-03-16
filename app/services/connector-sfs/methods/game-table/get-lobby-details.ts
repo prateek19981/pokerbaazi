@@ -8,9 +8,7 @@ async function getLobbyDetails(this: SfsConnector, lobbyId) {
     const params = JSON.stringify({
       lobbyId,
     })
-
     data.putUtfString('data', params)
-
     this.sfs.send(new SFS2X.ExtensionRequest(LOBBY_DETAILS_REQUEST, data))
   } catch (err) {
     console.error(err)
@@ -27,7 +25,6 @@ async function processLobbyDetails(this: SfsConnector, params) {
     list: zoomList,
     serverAddress: params.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
   }
-
   this.fireDataEvent('zoom-games', data)
 }
 
