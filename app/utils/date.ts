@@ -44,7 +44,7 @@ export const DATE_FORMAT = {
   // 24th January
   Do_MMMM: 'Do MMMM',
 
-  Do_MMM : 'Do MMM',
+  Do_MMM: 'Do MMM',
 
   // 20220124 08:47:24
   YYYYMMDD_hh_mm_ss: 'YYYYMMDD hh:mm:ss',
@@ -88,7 +88,7 @@ export const DATE_FORMAT = {
 
   DD_MM_yyyy_hh_mm_A_TO_hh_mm_A: 'DD-MM-yyyy (hh:mm A to hh:mm A)',
 
-  DD_MM_yyyy_DASH : 'DD-MM-yyyy',
+  DD_MM_yyyy_DASH: 'DD-MM-yyyy',
 
   hh_mm_A_PIPE_DD_MM_YYYY_DASH: 'hh:mm A | DD-MM-YYYY',
 
@@ -99,7 +99,11 @@ export const DATE_FORMAT = {
   MMM_D_yyyy: 'MMM D, yyyy',
 
   // '2022-03-04T15:03:35.3535+05:30'
-  YYYY_MM_DD_T_HH_mm_ss_sssZ: 'YYYY-MM-DDTHH:mm:ss.sssZ'
+  YYYY_MM_DD_T_HH_mm_ss_sssZ: 'YYYY-MM-DDTHH:mm:ss.sssZ',
+
+  Do_MMM_YYYY: 'Do MMM, YYYY',
+
+  MMM_YY: 'MMM YY'
 }
 
 export enum TIME_HANDS {
@@ -114,12 +118,12 @@ export enum DATE_OPERATION_METHODS {
   SUBTRACT = 'subtract'
 }
 
-export const getDateInUTC = ( inputDate = null,  utc = null, inputDateFormat = null ) => {
-  let outputDate = inputDate? moment(inputDate) : moment()
-  if( inputDateFormat ) {
+export const getDateInUTC = (inputDate = null, utc = null, inputDateFormat = null) => {
+  let outputDate = inputDate ? moment(inputDate) : moment()
+  if (inputDateFormat) {
     outputDate = moment(outputDate, inputDateFormat)
   }
-  if( utc ){
+  if (utc) {
     return outputDate.utc(true)
   }
   return outputDate
@@ -260,7 +264,7 @@ export const getCountDownTime = (date, format = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
 }
 
 export const subtractFromDate = (inputDate: any, quantity, unit = TIME_HANDS.DAYS, format = null, toISO = false) => {
-  let date: any = inputDate ? moment(inputDate).subtract(quantity, unit) : moment().subtract(quantity, unit)
+  const date: any = inputDate ? moment(inputDate).subtract(quantity, unit) : moment().subtract(quantity, unit)
   if (toISO) {
     date.toISOString()
   }
@@ -271,7 +275,7 @@ export const subtractFromDate = (inputDate: any, quantity, unit = TIME_HANDS.DAY
 }
 
 export const addWithDate = (inputDate: any, quantity, unit = TIME_HANDS.DAYS, format = null, toISO = false) => {
-  let date: any = inputDate ? moment(inputDate).add(quantity, unit) : moment().add(quantity, unit)
+  const date: any = inputDate ? moment(inputDate).add(quantity, unit) : moment().add(quantity, unit)
   if (toISO) {
     date.toISOString()
   }
@@ -281,22 +285,22 @@ export const addWithDate = (inputDate: any, quantity, unit = TIME_HANDS.DAYS, fo
   return date
 }
 
-export const getDateDifference = (date1, date2 = null, differenceUnit = TIME_HANDS.DAYS) => date2 ? date1.diff(date2 , differenceUnit) : date1.diff(moment(), differenceUnit)
+export const getDateDifference = (date1, date2 = null, differenceUnit = TIME_HANDS.DAYS) => date2 ? date1.diff(date2, differenceUnit) : date1.diff(moment(), differenceUnit)
 
 export const checkIsAfter = (startDate, endDate) : boolean => !!moment(startDate).isAfter(endDate)
 
 export const checkDateInBetween = (startDate, endDate, dateToCheck): boolean => !!moment(dateToCheck).isBetween(moment(startDate), moment(endDate))
 
-export const getDuration = ( quantity: number, unit: TIME_HANDS = TIME_HANDS.MINUTES, conversionUnit: TIME_HANDS = TIME_HANDS.MINUTES ) => {
+export const getDuration = (quantity: number, unit: TIME_HANDS = TIME_HANDS.MINUTES, conversionUnit: TIME_HANDS = TIME_HANDS.MINUTES) => {
   let outputDate: any = ''
-  switch ( conversionUnit ) {
-    case TIME_HANDS.DAYS:  outputDate = moment.duration(quantity, unit).asDays()
+  switch (conversionUnit) {
+    case TIME_HANDS.DAYS: outputDate = moment.duration(quantity, unit).asDays()
       break
     case TIME_HANDS.HOURS: outputDate = moment.duration(quantity, unit).asHours()
       break
     case TIME_HANDS.MINUTES: outputDate = moment.duration(quantity, unit).asMinutes()
       break
-    case TIME_HANDS.SECONDS: outputDate =  moment.duration(quantity, unit).asSeconds()
+    case TIME_HANDS.SECONDS: outputDate = moment.duration(quantity, unit).asSeconds()
       break
   }
   return outputDate

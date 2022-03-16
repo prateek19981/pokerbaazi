@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, CustomImage } from '@components'
-import { images, trackCustomEvent, TRACK_EVENTS, validate, getAppInstanceId } from '@utils'
+import { images, trackCustomEvent, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
@@ -116,7 +116,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: accountNumber,
       ifsc_code: ifscNumber,
       bank_name: bankName,
-      ga_client_id: await getAppInstanceId()
+      app_instance_id: await getAppInstanceId(),
+      app_type: Device.appType
     }
     setIsLoading(true)
     trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
@@ -154,7 +155,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       acc_no: formState.inputValues.accountNumber,
       ifsc_code: formState.inputValues.ifscNumber,
       bank_name: formState.inputValues.bankName,
-      ga_client_id: await getAppInstanceId()
+      app_instance_id: await getAppInstanceId(),
+      app_type: Device.appType
     }
 
     setIsLoading(true)

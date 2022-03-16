@@ -27,18 +27,18 @@ export const addKLCToNumber = (value) => {
   const len = value.toString().length
   if (len === 4 || len === 5) {
     res = (Math.abs(Number(value)) / 1.0e3).toFixed(2)
-    res = (Math.round(res * 100) / 100) + "K"
+    res = (Math.round(res * 100) / 100) + 'K'
   } else if (len === 6 || len === 7) {
     res = (Math.abs(Number(value)) / 1.0e5).toFixed(2)
-    res = (Math.round(res * 100) / 100) + "L"
+    res = (Math.round(res * 100) / 100) + 'L'
   } else {
     res = (Math.abs(Number(value)) / 1.0e7).toFixed(2)
-    res = (Math.round(res * 100) / 100) + "Cr"
+    res = (Math.round(res * 100) / 100) + 'Cr'
   }
-  if (res === "100K" || res === "100.00K") {
-    res = "1L"
-  } else if (res === "100L" || res === "100.00L") {
-    res = "1Cr"
+  if (res === '100K' || res === '100.00K') {
+    res = '1L'
+  } else if (res === '100L' || res === '100.00L') {
+    res = '1Cr'
   }
   return res
 }
@@ -51,7 +51,7 @@ export const fixedToDecimal = (number, decimalPlaces, isToDecimal) => {
   return isToDecimal ? (Math.floor(number) === number ? number.toFixed(0) : number.toFixed(decimalPlaces)) : number.toFixed(decimalPlaces)
 }
 
-export const convertNumberToCommasKLC = (value: number|string, forceKLC = false, forceComma = false, forceRound = false, allowTrailingZeros = true) => {
+export const convertNumberToCommasKLC = (value: number | string, forceKLC = false, forceComma = false, forceRound = false, allowTrailingZeros = true) => {
   try {
     if (!isNumber(value)) {
       return value
@@ -67,7 +67,7 @@ export const convertNumberToCommasKLC = (value: number|string, forceKLC = false,
 
     if (forceRound) value = Math.floor(value)
 
-    let finalValue: number|string
+    let finalValue: number | string
 
     if (value % 1 === 0) {
       value = Math.round(value)
@@ -95,7 +95,7 @@ export const convertNumberToCommasKLC = (value: number|string, forceKLC = false,
 
     }
 
-    return (isNegative ? "-" : "") + finalValue
+    return (isNegative ? '-' : '') + finalValue
 
   } catch (e) {
     return value
@@ -103,8 +103,8 @@ export const convertNumberToCommasKLC = (value: number|string, forceKLC = false,
 }
 
 const monthNames = [
-  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
-  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ]
 
 const NUMBER_OF_SESSION = 4
@@ -133,7 +133,8 @@ export const yearlyQuarters = [
 
 export const convertToLocalTimestamp = (timestamp) => {
   const _timestamp = new Date(timestamp)
-  return new Date(_timestamp.getTime() + _timestamp.getTimezoneOffset() * 60000) }
+  return new Date(_timestamp.getTime() + _timestamp.getTimezoneOffset() * 60000)
+}
 
 export const getDate = (timestamp, convertToLocal = false) => {
   let _timestamp = new Date(timestamp)
@@ -189,6 +190,7 @@ export const getQueryString = params => {
 export const modifyCardsValue = (cards) => {
   const cardRanks = [null, '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
   return cards.map((card) => {
+    if (card === 'folded') return card
     const [suit, rank] = card.split('_')
     const suitValue = suit.substr(0, 1).toUpperCase()
     return `${cardRanks[+rank - 1]}${suitValue}`

@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
 import { LayoutProvider, RecyclerView } from '@components'
 import { translate } from '@translate'
-import { Device } from '@utils'
+import { AudioPlayer, Device } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { SngListItem } from '../sng-list-item/sng-list-item'
@@ -52,6 +52,7 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
     ) : null
 
   const onTourneyPress = useRef(tourney => {
+    AudioPlayer.playClickSound()
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,

@@ -3,7 +3,7 @@ import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
@@ -46,6 +46,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
           item?.imageUri
             ? <CustomTouchableOpacity
               onPress={() => {
+                AudioPlayer.playClickSound()
                 deeplinkNavigate(navigation, item, true)
                 trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {

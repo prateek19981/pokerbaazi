@@ -33,12 +33,12 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       height = 40,
       width = 150,
       backgroundColor = '#617080',
-      onClose = () => {},
-      onOpen = () => {},
       ModalComponent = Modal,
       closeOnlyOnBackdropPress = false,
       pointerColor,
       containerStyle = {},
+      onClose,
+      onOpen,
     } = props
 
     const Triangle = ({ style, isDown }) => (
@@ -58,7 +58,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
             // To prevent flickering of tooltip
             if ((elementWidth > 0 || elementHeight > 0) && check) {
               if (isVisible) {
-                onClose && onClose()
+                onClose?.()
               }
               setIsVisible(!isVisible)
             }
@@ -241,6 +241,12 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
     useImperativeHandle(ref, () => ({
       toggleTooltip,
     }))
+
+    const onRequestClose = () => {
+      setIsVisible(false)
+      onClose?.()
+    }
+
     return (
       <View collapsable={false} ref={renderedElement}>
         {renderContent(false)}
@@ -251,7 +257,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
             transparent
             onDismiss={onClose}
             onShow={onOpen}
-            onRequestClose={onClose}
+            onRequestClose={onRequestClose}
           >
             {renderModalContent()}
           </ModalComponent>
