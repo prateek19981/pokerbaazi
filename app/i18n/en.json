@@ -359,7 +359,7 @@
     "finalLevelRebuysBlindsUp": "Blinds Up (Final level for rebuys)",
     "multiDayLastLevel": "Last Level. Survivors will continue with remaining stack in Flight 2",
     "multiDayPlayersRemaining": "Players left: __PLAYERS_LEFT__. Flight ends when __PLAYERS_THRESHOLD__ players remain",
-    "breakStarting": "Break will start when hands on all tables are finished",
+    "breakStarting": "Break will start when hands on all tables finish",
     "tournamentFinished": "Tournament finished",
     "handForHand": "Hand for Hand",
     "handForHandInfoTitle": "Hand for Hand",

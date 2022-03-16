@@ -12,7 +12,8 @@ interface FilterProps {
   onChange: any
   filterList: { name: string, id?: number }[]
   filterKey?: string
-  icon?: string
+  icon?: string,
+  filterButtonStyle?: any
 }
 
 export const Filter = (props: FilterProps) => {
@@ -28,7 +29,11 @@ export const Filter = (props: FilterProps) => {
           <CustomTouchableOpacity
             key={filter.name}
             onPress={() => onChange(filter)}
-            style={[styles.FilterButton, index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter]}
+            style={[
+              styles.FilterButton,
+              props.filterButtonStyle ? props.filterButtonStyle : {},
+              index !== 0 && styles.FilterBetweenSpace, isSelected && styles.SelectedFilter
+            ]}
           >
             <Text style={[styles.FilterText, isSelected && styles.SelectedFilterText]}>{filter.name}</Text>
             {isSelected && (

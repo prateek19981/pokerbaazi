@@ -1,35 +1,35 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
-  scroll: {
-    paddingHorizontal: 15,
-    paddingBottom: 15
-  },
+  AbsoluteCenter: {
+
+  } as ViewStyle,
+
+  Wrapper: {
+    padding: 15
+  } as ViewStyle,
 
   CircularProgressContainer: {
-    paddingTop: 12,
-    paddingBottom: 14,
-    marginTop: 15,
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 15,
+    // height: 174,
+    width: (Device.screenWidth - 48) / 2,
+    borderRadius: 16,
+    paddingVertical: 10,
   } as ViewStyle,
 
   CircleProgressInfoContainer: {
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingBottom: 10
-  } as ViewStyle,
-
-  CenteredRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    marginHorizontal: 0
   } as ViewStyle,
 
   CircleProgressUpperText: {
@@ -39,11 +39,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67
   } as TextStyle,
 
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 0
+  } as ViewStyle,
+
   CircleProgressUpperTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -57,21 +62,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
+    marginRight: 4,
+    // borderWidth: 1
   } as TextStyle,
 
+  StealProgressContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
   ProgressText: {
-    fontSize: 16,
-    lineHeight: 23,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue67
+    fontSize: 18,
+    lineHeight: 36,
+    fontFamily: fonts.bold,
+    color: colors.palette.black00
   } as ViewStyle,
 
   StealText: {
-    fontSize: 11,
+    fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
+    color: colors.palette.grey777,
     marginRight: 4
   } as ViewStyle,
 
@@ -130,13 +141,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HorizontalProgress: {
-    height: 7
+    flex: 1,
+    height: 6,
+    marginLeft: 6,
+    borderRadius: 100,
   } as ViewStyle,
 
   RowProgressContainer: {
     paddingVertical: 12,
-    paddingHorizontal: 7,
-    flex: 1
+    paddingHorizontal: 24,
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    borderRadius: 16
   } as ViewStyle,
 
   MarginBetweenRow: {
@@ -163,11 +180,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftWidth: 1
   } as ViewStyle,
 
-  TopBorder: {
-    borderTopColor: colors.palette.greyEDE,
-    borderTopWidth: 1
-  } as ViewStyle,
-
   InfoPercentageText: {
     fontSize: 18,
     lineHeight: 25,
@@ -183,40 +195,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 4
   } as TextStyle,
 
-  InfoDataContainer: {
-    paddingHorizontal: 4,
-    paddingVertical: 3,
-    marginTop: 15
+  FilterButton: {
+    borderRadius: 4
   } as ViewStyle,
+  MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
+  HorizontalProgressContentContainer: { width: 130 },
+  ProgressContainer: { marginLeft: 6 },
 
-  InfoDataRowWrapper: {
-    height: 110,
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  DataItemContainer: {
+  CircleProgressLabelContainer: {
     flex: 1,
+    flexDirection: 'row',
+    marginTop: -40,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    alignContent: 'center'
   } as ViewStyle,
-
-  StatusIcon: {
-    height: 30,
-    width: 30,
-  } as ImageStyle,
-
-  InfoValueText: {
-    fontSize: 16,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.palette.black00,
-    marginTop: 4
-  } as TextStyle,
-
-  InfoTitleText: {
-    fontSize: 14,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.palette.black2EE6
-  } as ViewStyle
 })

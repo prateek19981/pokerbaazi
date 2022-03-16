@@ -1,7 +1,7 @@
 import React from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { makeStyles } from './header-add-cash-button.style'
-import { Device, convertNumberToCommasKLC, images } from '@utils'
+import { Device, convertNumberToCommasKLC, images, AudioPlayer } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -32,6 +32,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     addIconWrapper = {},
     addIconSize = 12,
     onPressAddCash = () => {
+      AudioPlayer.playClickSound()
       navigation.navigate('CashierAddCash')
     }
   } = props || {}
@@ -49,7 +50,10 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       <IconHeader
         icon="header-wallet"
         color={colors.palette.white}
-        onPress={() => navigation.navigate('Cashier')}
+        onPress={() => {
+          AudioPlayer.playClickSound()
+          navigation.navigate('Cashier')
+        }}
         size={24}
         style={[styles.TableRoundButton, styles.IconWallet]}
       />

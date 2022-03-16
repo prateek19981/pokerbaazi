@@ -2,7 +2,7 @@ import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
 
 import Presets from './game-list-item.presets'
@@ -43,10 +43,15 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     }
   }
 
+  const onItemPress = (item) => {
+    AudioPlayer.playClickSound()
+    onPress(item)
+  }
+
   return (
     <View style={styles.Container}>
       <CardView
-        isTouchable={true} shadowRatio={0.1} onPress={() => onPress(item)}
+        isTouchable={true} shadowRatio={0.1} onPress={() => onItemPress(item)}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice]}
       >
         {isZoomGame && (
@@ -112,7 +117,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {item.isRit && isZoomGame &&
           <View style={styles.RITBlock}>
             <CustomImage source={images['rit-icon']} height={10} width={27}/>
-            {/*<Text style={styles.RITText}>Run It Twice</Text>*/}
+            {/* <Text style={styles.RITText}>Run It Twice</Text> */}
           </View>
         }
         {showCustomPracticeBadge && (
