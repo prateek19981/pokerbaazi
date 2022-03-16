@@ -174,8 +174,8 @@ const rootAppStateActions = (self) => {
           self.sfsLobbyConnector.on('disconnected', (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.addLog(`Main Lobby Disconnected - ${reason}`)
-            if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
-              Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
+            if (reason !== SFS_MANUAL_DISCONNECTION_MSG || reason !== SFS_USER_KICK_MSG) {
+              Logger.addLog(`Trying to reconnect main lobby sfs`)
               self.sfsLobbyConnector.onReconnect()
             } else {
               self.setSfsLobbyConnector(null)

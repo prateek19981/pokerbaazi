@@ -252,18 +252,6 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  onConnection() {
-    // console.log('Connected to room')
-  }
-
-  onConnectionLost() {
-    console.log('not connected to room')
-  }
-
-  onRoomJoin(evt) {
-    console.log('room joined', evt, 'Roomhandler')
-  }
-
   setUserList(userList) {
     this.userList = userList
   }
@@ -524,7 +512,6 @@ export class SfsConnector extends SfSBaseConnector {
   autoOpenTableData : UserTablesData = {}
   zoomLobbyServerAddress:Array<string> = []
   reconnectAttemptCount = 0
-  userJoinedRooms = false
   willReconnect = false
 
   protected _pendingResponses = {}
@@ -677,7 +664,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.enableLagMonitor(false)
   }
 
-  removeEventListeners(eventName, listenerName) {
+  removeSfsEventListener(eventName, listenerName) {
     this.sfs.removeEventListener(eventName, listenerName)
   }
 
@@ -981,8 +968,8 @@ export class SfsConnector extends SfSBaseConnector {
           })
         }, 100)
       }
-      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-      this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
       Logger.addLog(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
     }
@@ -991,13 +978,13 @@ export class SfsConnector extends SfSBaseConnector {
   onRoomJoinError(evtParams: any) {
     Logger.addLog(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
     this.emit('room_join_error', evtParams)
-    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
-    this.removeEventListeners(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+    this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
+    this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
 
   onUserExitRoom(evtParams: any) {
     Logger.addLog('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
-    this.removeEventListeners(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
+    this.removeSfsEventListener(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 
   onReconnect() {
@@ -1021,7 +1008,4 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  setUserJoinedRooms(status: boolean) {
-    this.userJoinedRooms = status
-  }
 }

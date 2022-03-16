@@ -157,7 +157,7 @@ const pokerTableModelHooks = (self) => ({
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
-      if (!self.rootStore.isAppMinimized && self.rootStore.isSfsLobbyConnected) {
+      if (self.rootStore.isSfsLobbyConnected) {
         // Wait for the main lobby to get connected if it is not connected
         self.connect()
       }
