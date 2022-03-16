@@ -24,4 +24,5 @@ export interface RecyclerViewProps {
   ListFooterComponent?: () => JSX.Element
 
   containerStyle?: ViewStyle
+  onEndReached?: () => void
 }

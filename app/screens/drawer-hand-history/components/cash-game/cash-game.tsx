@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, FlatList, InteractionManager, Text, View } from 'react-native'
+import React, { useCallback, useEffect, useMemo, useState } from 'react'
+import { ActivityIndicator, Dimensions, FlatList, InteractionManager, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, Filter, GenericErrorLottie, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { CardView, CustomImage, Filter, GenericErrorLottie, LayoutProvider, LoadProgress, RecyclerView } from '@components'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -141,6 +141,20 @@ export const CashGameHandHistory = observer(() => {
     store.GamingHistoryStore.getTableHistory(screenId, GAME_TYPES.CASH)
   }
 
+  const layoutProvider = useMemo(
+    () =>
+      new LayoutProvider(
+        index => {
+          return 1
+        },
+        (type, dim) => {
+          dim.width = Device.screenWidth
+          dim.height = ITEM_HEIGHT
+        }
+      ),
+    [cashGameTableHistoryList],
+  )
+
   const getItemLayout = (data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
   }
@@ -163,7 +177,18 @@ export const CashGameHandHistory = observer(() => {
         <LoadProgress visible={true}/>
       ) : (
         <>
-          <FlatList
+          <RecyclerView
+            isLoading={isPullToRefresh}
+            data={cashGameTableHistoryList}
+            layoutProvider={layoutProvider}
+            renderItem={renderItem}
+            isRefreshing={isPullToRefresh}
+            onRefresh={onPullToRefresh}
+            onEndReached={onEndReached}
+            emptyListTitle={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+            emptyListMessage={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+          />
+          {/* <FlatList
             contentContainerStyle={styles.FlatListContainer}
             data={cashGameTableHistoryList}
             renderItem={renderItem}
@@ -185,7 +210,7 @@ export const CashGameHandHistory = observer(() => {
                   />)
                 : null
             }
-          />
+          /> */}
         </>
       )}
     </View>
