@@ -3,7 +3,7 @@ import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-g
 import { withEnvironment } from '../extensions/with-environment'
 import { Api } from '@services'
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, LOBBY_TYPE, SnackbarStatus, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { config } from '@config'
 
@@ -133,6 +133,10 @@ export const HomeCashGamesGroupsListModel = types
         self.setZoomList(self.convertZoomList(msg.list))
       } catch (e) {
         console.log('Error in fetching lobby list - ', e)
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SnackbarStatus.ERROR,
+          error: 'accountApi.zoomListingFailed',
+        }, { priority: ToasterPriority.HIGH })
       }
 
       // const zoomDataListener = (type, event, data) => {

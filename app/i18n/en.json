@@ -280,7 +280,8 @@
     "digiLockerUrlError": "We are facing some technical issues, please try again later or contact support",
     "dailyLimitExhaustHeading": "Your Withdrawal Will Not Be Instant",
     "warning": "Oops!",
-    "allTablesOccupied": "All Swift tables are occupied. Please try again in a minute."
+    "allTablesOccupied": "All Swift tables are occupied. Please try again in a minute.",
+    "zoomListingFailed": "Failed to fetch Swift Tables"
   },
 
   "authApi": {
