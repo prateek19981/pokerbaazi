@@ -109,7 +109,6 @@ export const CashierPaymentStatus = observer(() => {
 
   useEffect(() => {
     if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
-      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
       trackCustomEvent(TRACK_EVENTS.ADD_CASH_SUCCESSFUL, store.AuthStore, {
         clicked_item_text: '',
         selected_amount: amount,
@@ -117,6 +116,12 @@ export const CashierPaymentStatus = observer(() => {
         deposit_transaction_id: paymentParameters.txnid || '',
         deposit_code: depositCode || ''
       })
+    }
+  }, [paymentStatus])
+
+  useEffect(() => {
+    if (paymentStatus === PAYMENT_STATUS.SUCCESS) {
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
       if (fppBonus) {
         navigation.dispatch(StackActions.popToTop())
         navigation.navigate('FTDBonusDetails')
