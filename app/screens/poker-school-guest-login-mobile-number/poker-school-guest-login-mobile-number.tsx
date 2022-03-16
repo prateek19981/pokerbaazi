@@ -91,7 +91,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<PokerSch
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ScreenContainer}>
             <View style={styles.PokerSchoolLogoTextContainer}>
-              <CustomImage style={styles.PokerSchoolLogo} source={images['poker-school-logo']} />
+              <CustomImage style={styles.PokerSchoolLogo} source={images['poker_school_logo']} />
               <View style={styles.PokerSchoolTextContainer}>
                 <Text style={styles.PokerSchoolText}>Poker School:</Text>
                 <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
@@ -147,10 +147,10 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<PokerSch
           </View>
           <CustomImage resizeMode={'contain'}
             style={styles.TopLeftBGImage}
-            source={images['poker-school-heart-image']} />
+            source={images['poker_school_heart_image']} />
           <CustomImage resizeMode={'contain'}
             style={styles.BottomRightBGImage}
-            source={images['poker-school-coin-card']} />
+            source={images['poker_school_coin_card']} />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

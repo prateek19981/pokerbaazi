@@ -175,7 +175,7 @@ const CardDeal: FunctionComponent<DealCardProps> = memo(props => {
           activeOpacity={1}
         >
           <IconCard ref={cardRef} card={face.current || 'CB'} supportDim supportHighlight={false} style={styles.Card} />
-          <CustomImage ref={showCardIconRef} source={images['show-card-icon']} style={styles.ShowCardIcon}/>
+          <CustomImage ref={showCardIconRef} source={images['show_card_icon']} style={styles.ShowCardIcon}/>
         </CustomTouchableOpacity>
       </Animated.View>
     </>

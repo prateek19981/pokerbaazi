@@ -96,7 +96,7 @@ export const Career = observer(() => {
         topScores?.length
           ? <View style={styles.ScoreContainer}>
               <View style={styles.ScoreTitleContainer}>
-                <CustomImage source={images['my-career-score']} style={styles.ImageIcon} />
+                <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
                 <Text style={styles.ScoreTitle}>
                   Top Scores <Text style={styles.ScoreSubText}>(Lifetime)</Text>
                 </Text>
@@ -115,7 +115,7 @@ export const Career = observer(() => {
       {
         recentActivities?.length ? <View style={styles.ClockContainer}>
           <View style={styles.ScoreTitleContainer}>
-            <CustomImage source={images['my-career-clock']} style={styles.ImageIcon} />
+            <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
             <Text style={styles.ScoreTitle}>
               Recently Played Tournaments
             </Text>
