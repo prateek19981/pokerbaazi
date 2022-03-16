@@ -1,5 +1,6 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -7,29 +8,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
-  scroll: {
+  Wrapper: {
     padding: 15
-  },
+  } as ViewStyle,
 
   CircularProgressContainer: {
-    marginTop: 15,
     justifyContent: 'center',
     alignItems: 'center',
+    marginTop: 15,
+    // height: 174,
+    width: (Device.screenWidth - 48) / 2,
     borderRadius: 16,
-    width: 164,
-    height: 174
+    paddingVertical: 10,
   } as ViewStyle,
 
   CircleProgressInfoContainer: {
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingBottom: 10
-  } as ViewStyle,
-
-  CenteredRow: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    marginHorizontal: 0
   } as ViewStyle,
 
   CircleProgressUpperText: {
@@ -39,11 +35,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67
   } as TextStyle,
 
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 0
+  } as ViewStyle,
+
   CircleProgressUpperTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -57,20 +58,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
-    marginRight: 4
+    marginRight: 4,
+    // borderWidth: 1
   } as TextStyle,
+
+  StealProgressContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
 
   ProgressText: {
     fontSize: 18,
     lineHeight: 36,
     fontFamily: fonts.bold,
     color: colors.palette.black00
-  } as ViewStyle,
-
-  StealProgressContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    // justifyContent: 'space-between',
   } as ViewStyle,
 
   StealText: {
@@ -132,23 +133,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RaiseProgressWrapper: {
     flexDirection: 'row',
-    marginTop: 15,
+    marginTop: 15
   } as ViewStyle,
 
   HorizontalProgress: {
     flex: 1,
-    height: 4,
+    height: 6,
     marginLeft: 6,
     borderRadius: 100,
   } as ViewStyle,
 
   RowProgressContainer: {
-    paddingVertical: 14,
+    paddingVertical: 12,
     paddingHorizontal: 24,
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
     borderRadius: 16
   } as ViewStyle,
 
@@ -176,11 +176,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderLeftWidth: 1
   } as ViewStyle,
 
-  TopBorder: {
-    borderTopColor: colors.palette.greyEDE,
-    borderTopWidth: 1
-  } as ViewStyle,
-
   InfoPercentageText: {
     fontSize: 18,
     lineHeight: 25,
@@ -196,46 +191,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 4
   } as TextStyle,
 
-  InfoDataContainer: {
-    paddingHorizontal: 4,
-    paddingVertical: 3,
-    marginTop: 15
-  } as ViewStyle,
-
-  InfoDataRowWrapper: {
-    height: 110,
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  DataItemContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  StatusIcon: {
-    height: 30,
-    width: 30,
-  } as ImageStyle,
-
-  InfoValueText: {
-    fontSize: 16,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.palette.black00,
-    marginTop: 4
-  } as TextStyle,
-
-  InfoTitleText: {
-    fontSize: 14,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
-    color: colors.palette.black2EE6
-  } as ViewStyle,
   FilterButton: {
     borderRadius: 50
   } as ViewStyle,
   MeterContainer: { flexDirection: 'row', justifyContent: 'space-between' } as ViewStyle,
-  HorizontalProgressContentContainer: { width: 130 } as ViewStyle,
-  ProgressContainer: { marginLeft: 6 }
+  HorizontalProgressContentContainer: { width: 130 },
+  ProgressContainer: { marginLeft: 6 },
+
+  CircleProgressLabelContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    marginTop: -40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center'
+  } as ViewStyle,
 })

@@ -1,17 +1,19 @@
-import { StyleSheet, View } from 'react-native'
+import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { styles } from './progress.styles'
 import { Device } from '@utils'
-import { CustomSvgCharts, RNProgress } from '@components'
+import { CustomSvgCharts, CustomTouchableOpacity, RNProgress } from '@components'
+import { colors, Icon, useTheme } from '@theme'
+import { makeStyles } from '../game-stats/game-stats.styles'
 
 export const CircleProgress = (props) => {
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
   return (
     <View>
       <CustomSvgCharts.ProgressCircle
-        startAngle={Math.PI * -0.75}
-        endAngle={Math.PI * 0.75}
-        strokeWidth={7}
+        startAngle={Math.PI * -0.5}
+        endAngle={Math.PI * 0.5}
+        strokeWidth={10}
         style={styles.CircleProgressContainer}
         progress={vpip / 100}
         progressColor={PFRProgressColor}
@@ -19,9 +21,9 @@ export const CircleProgress = (props) => {
       />
       <View style={StyleSheet.absoluteFill}>
         <CustomSvgCharts.ProgressCircle
-          startAngle={Math.PI * -0.75}
-          endAngle={Math.PI * 0.75}
-          strokeWidth={7}
+          startAngle={Math.PI * -0.5}
+          endAngle={Math.PI * 0.5}
+          strokeWidth={10}
           style={styles.CircleProgressContainer}
           progress={pfr / 100}
           progressColor={VPIPProgressColor}
@@ -30,6 +32,38 @@ export const CircleProgress = (props) => {
         />
       </View>
       <View style={styles.ProgressDataContainer}>{children}</View>
+    </View>
+  )
+}
+
+const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
+      {align === 'left' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
+      <Text numberOfLines={1} style={textStyle}>{text}</Text>
+      {align === 'right' && <Icon name={'info-icon-big'} color={infoIconColor} size={infoIconSize} />}
+    </CustomTouchableOpacity>
+  )
+}
+
+export const CircleProgressLabelValue = (props) => {
+  const { onPress, value, label, infoIconColor, color } = props
+  return (
+    <View style={styles.CircleProgressInfoContainer}>
+      <View style={styles.CircleProgressLabelContainer}>
+        <View style={[styles.CircleProgressIndicator, { backgroundColor: color }]}/>
+        <InfoIconTextWrapper
+          text={label}
+          textStyle={styles.CircleProgressUpperTitle}
+          onPress={onPress}
+          infoIconColor={infoIconColor}
+          infoIconSize={12}
+        />
+      </View>
+      <Text style={styles.CircleProgressUpperText}>{value}%</Text>
     </View>
   )
 }

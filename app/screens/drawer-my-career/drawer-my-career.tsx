@@ -8,6 +8,7 @@ import { CashGames } from './components/cash-games/cash-games'
 import { Tournaments } from './components/tournaments/tournaments'
 import { Career } from './components/career/career'
 import { colors } from '@theme'
+import { GameStats } from './components/game-stats/game-stats'
 
 const HEADER_MAX_HEIGHT = 255
 const HEADER_MIN_HEIGHT = 66 + 30
