@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -152,6 +152,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const navigateTo = (data, sectionName = "") => {
+    AudioPlayer.playClickSound()
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     trackCustomEvent(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
       {
@@ -163,7 +164,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
-  const navigateToNotifications = () => { navigation.navigate('UserNotifications') }
+  const navigateToNotifications = () => {
+    AudioPlayer.playClickSound()
+    navigation.navigate('UserNotifications')
+  }
 
   const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
 
@@ -503,14 +507,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
         case "DAILY_WINNING":
           return (
-            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
 
         case "FTD_HOME_TILE":
           return (
-            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
+            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
               <FTDBonusTileView />
             </Animated.View>
           )

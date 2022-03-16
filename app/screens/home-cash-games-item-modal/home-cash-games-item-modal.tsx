@@ -4,7 +4,15 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, Header, IconHighlightActiveTable } from '@components'
-import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import {
+  AudioPlayer,
+  convertNumberToCommasKLC,
+  Device,
+  images,
+  TRACK_EVENTS,
+  trackCustomEvent,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -61,6 +69,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const navigateToTableNavigator = (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise, it's it will display over the game table!
+    AudioPlayer.playClickSound()
     if (item) {
       trackCustomEvent(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {

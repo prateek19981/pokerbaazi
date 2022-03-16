@@ -3,7 +3,7 @@ import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -52,6 +52,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
+    AudioPlayer.playClickSound()
     trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
@@ -81,7 +82,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getCenterComponent = () => (
     <CustomTouchableOpacity disabled={Device.isFree}
       style={styles.CenterContainer}
-      onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
+      onPress={() => {
+        AudioPlayer.playClickSound()
+        navigation.navigate('HomeNavigationModal', { activeRoute: title })
+      }}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>

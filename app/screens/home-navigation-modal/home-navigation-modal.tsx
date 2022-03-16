@@ -8,6 +8,7 @@ import { colors, Icon } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { styles } from './home-navigation-modal.styles'
+import { AudioPlayer } from '@utils'
 
 export interface ModalProps {
   activeRoute?: string
@@ -28,6 +29,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const { activeRoute = 'GuestLoginMobileNumber' } = props.route?.params || {}
 
   const handleNavigate = (item) => {
+    AudioPlayer.playClickSound()
     if (item.routeName === 'Home') {
       navigation.navigate(item.navigateTo)
     } else {
