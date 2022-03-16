@@ -288,17 +288,7 @@ const authSessionActions = (self) => ({
                     } else if (data.errorCode === 3 || data.errorCode === 21) {
                       // Wrong password due to session expiry
                       Sentry.addBreadcrumb({ autoLogin, errorCode: data.errorCode })
-                      await self.clearUserSession()
-                      // sfsConnector && sfsConnector.disconnect()
-                      if (autoLogin) {
-                        // Auto login on 'Invalid Session' error and 'Transport Error'
-                        self.reset()
-                        self.check()
-
-                      } else {
-                        self.reset(true, false)
-                        await signOutFirebase()
-                      }
+                      sfsConnector && sfsConnector.disconnect(true)
                     }
                     rejector(data)
                   }

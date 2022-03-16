@@ -197,7 +197,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
       // 00 - If isReconnecting is false, do nothing
       if (table.isReconnecting) {
-        table.newGameEngine && store.isSfsLobbyConnected && table.connect()
+        // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
         Logger.addLog(`${Date.now()} PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 

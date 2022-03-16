@@ -54,6 +54,7 @@ import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
 import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 import { Logger } from '../../services/logger'
+import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -171,10 +172,15 @@ const rootAppStateActions = (self) => {
           //     self.setZoomServerFull(true)
           //   }
           // })
-          self.sfsLobbyConnector.on('disconnected', (reason) => {
+          self.sfsLobbyConnector.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.addLog(`Main Lobby Disconnected - ${reason}`)
-            if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
+            if (reason === 'reconnect') {
+              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
+              if (firebaseIdToken) {
+                self.sfsLobbyConnector.initSFS(self.AuthStore.userNickname, null, firebaseIdToken)
+              }
+            } else if (reason !== SFS_MANUAL_DISCONNECTION_MSG || reason !== SFS_USER_KICK_MSG) {
               Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsLobbyConnector.onReconnect()
             } else {

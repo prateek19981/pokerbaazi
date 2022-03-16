@@ -173,9 +173,8 @@ export const HomeCashGamesGroupsListModel = types
         const loginFailure = async (data) => {
           if (data.errorCode === 3 || data.errorCode === 21) {
             sfsConnector && sfsConnector.disconnect(true)
-            const user = await getFirebaseUser()
-            const firebaseIdToken = await user?.getIdToken(false)
-            sfsConnector.initSFS(user?.displayName, null, firebaseIdToken)
+          } else if (data.errorCode === 7) {
+            self.rootStore.setZoomServerFull(true)
           }
         }
         const removeListener = () => {

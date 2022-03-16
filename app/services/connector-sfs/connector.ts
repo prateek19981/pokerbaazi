@@ -688,7 +688,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.isConnectionInProgress = false
     Logger.addLog(`Disconnected ${reason} address - ${this.address}`)
 
-    this.emit('disconnected', reason)
+    this.emit('disconnected', this.willReconnect ? 'reconnect' : reason)
 
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
