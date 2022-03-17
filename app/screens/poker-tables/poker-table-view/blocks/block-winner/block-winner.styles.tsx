@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
     left: (-winTheButtonLottieWidth / 2) * Device.tableScale + Device.tableWidth / 2,
-    top: (-winnerLottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
+    top: (-winTheButtonLottieHeight / 2) * Device.tableScale + Device.tableHeight / 2,
     width: winTheButtonLottieWidth * Device.tableScale,
     height: winTheButtonLottieHeight * Device.tableScale,
   } as ViewStyle

@@ -208,7 +208,7 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<PokerSchoo
               <View style={styles.PokerSchoolLogoTextContainer}>
                 <CustomImage style={styles.PokerSchoolLogo}
                   resizeMode={'contain'}
-                  source={images['poker-school-otp-image']} />
+                  source={images['poker_school_otp_image']} />
                 <View style={styles.OtpNumber}>
                   <Text>{`OTP sent to ${phoneNo}`}</Text>
                 </View>
@@ -236,10 +236,10 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<PokerSchoo
             </View>
             <CustomImage resizeMode={'contain'}
               style={styles.TopLeftBGImage}
-              source={images['poker-school-heart-image']} />
+              source={images['poker_school_heart_image']} />
             <CustomImage resizeMode={'contain'}
               style={styles.BottomRightBGImage}
-              source={images['poker-school-coin-card']} />
+              source={images['poker_school_coin_card']} />
           </ScrollView>
         )}
       </KeyboardAvoidingView>

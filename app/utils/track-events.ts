@@ -113,6 +113,7 @@ export const TRACK_EVENTS = {
   PAYMENT_MODE_SELECTED: 'payment_mode_selected',
   PROCEED_TO_PAYMENT_CLICK: 'proceed_to_payment_click',
   ADD_CASH_REQUESTED: 'add_cash_requested',
+  ADD_CASH_SUCCESSFUL: 'add_cash_successful',
   WITHDRAW_AMOUNT_ENTERED: 'withdraw_amount_entered',
   WITHDRAW_POPUP_CONTINUE: 'withdraw_popup_continue',
   WITHDRAW_POPUP_CANCEL: 'withdraw_popup_cancel',
@@ -134,10 +135,15 @@ export const TRACK_EVENTS = {
   // POKER SCHOOL EVENTS
   POKER_SCHOOL_LANGUAGE_CHOICE: "language_choice",
   POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
+  POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
 }
 
 const parseString = (value:any) => {
   return String(value ?? '')
+}
+
+export const getAppInstanceId = async () => {
+  return await analytics().getAppInstanceId()
 }
 
 const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
@@ -418,7 +424,7 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
   try {
     const data = {
       ...eventData,
-      app_instance_id: await analytics().getAppInstanceId(),
+      app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),
       user_registration_status: parseString(!!authDetails.isLoggedIn),

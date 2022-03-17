@@ -55,7 +55,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isLoading, submitSignUpDetails, validationErrors } = useRegisterHook()
+  const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
   const { registerScreen } = store.AppStaticConfigStore
@@ -131,7 +131,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
   }
 
   React.useEffect(() => {
-    if (mobile && username && !isLoading && Object.keys(validationErrors).length === 0) {
+    if (isSuccessful === true) {
       trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
@@ -141,7 +141,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
         }
       )
     }
-  }, [Object.keys(validationErrors).length])
+  }, [isSuccessful])
 
   // edges={Device.isIOS ? ['bottom'] : []}
   return (
@@ -151,7 +151,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ScreenContainer}>
             <View style={styles.PokerSchoolLogoTextContainer}>
-              <CustomImage style={styles.PokerSchoolLogo} source={images['poker-school-logo-register']} />
+              <CustomImage style={styles.PokerSchoolLogo} source={images['poker_school_logo_register']} />
               <View style={styles.PokerSchoolTextContainer}>
                 <Text style={styles.PokerSchoolText}>Poker School:</Text>
                 <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
@@ -214,10 +214,10 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
           </View>
           <CustomImage resizeMode={'contain'}
             style={styles.TopLeftBGImage}
-            source={images['poker-school-heart-image']} />
+            source={images['poker_school_heart_image']} />
           <CustomImage resizeMode={'contain'}
             style={styles.BottomRightBGImage}
-            source={images['poker-school-coin-card']} />
+            source={images['poker_school_coin_card']} />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

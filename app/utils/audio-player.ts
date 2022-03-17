@@ -19,6 +19,7 @@ export const sounds = {
   raiseBar: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
 
   specialThemeAnthem: { file: require('../screens/lobby-home/sounds/nps-anthem.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
+  buttonClick: { file: require('../screens/lobby-home/sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
@@ -183,6 +184,10 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
   }
 }
 
+export const playClickSound = async () => {
+  playSound('buttonClick', false)
+}
+
 export const getAudioManager = (id: SoundType): Sound => {
   return assets[id] as Sound
 }
@@ -202,6 +207,7 @@ export const releaseSounds = async () => {
 export const AudioPlayer = {
   initSounds,
   playSound,
+  playClickSound,
   getAudioManager,
   releaseSounds,
 }
