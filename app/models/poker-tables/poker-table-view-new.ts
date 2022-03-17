@@ -143,6 +143,7 @@ const pokerTableModelHooks = (self) => ({
 
   connectedListener: () => {
     if (isAlive(self)) {
+      Logger.addLog(`Connected listener`)
       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
@@ -151,9 +152,12 @@ const pokerTableModelHooks = (self) => ({
 
   disconnectedListener: () => {
     if (isAlive(self)) {
+      Logger.addLog(`Disconnected listener`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       self.setInitialized(false)
-      self.connector.removeAllSfsListeners()
+      if (!self.connector.isConnectionInProgress && !self.connector.isLoginInProgress) {
+        self.connector.removeAllSfsListeners()
+      }
       self.connector.connected = false
       self.connector.setReconnectedAfterJoiningTable(true)
       self.room.setTableShifted(false)
@@ -166,6 +170,7 @@ const pokerTableModelHooks = (self) => ({
 
   loginSuccessListener: () => {
     if (isAlive(self)) {
+      console.log(`Logininitialize`)
       self.initialize()
     }
   },
@@ -187,6 +192,7 @@ const pokerTableModelHooks = (self) => ({
 
   roomJoinFailureListener: (data) => {
     if (isAlive(self)) {
+      Logger.addLog(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
       if (data.errorMessage === 'Requested Room does not exist') {
         // If room doesn't exist remove the table
         self.autoExitTable()
@@ -447,13 +453,13 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   reconnectTable: flow(function* () {
-    self.setInitialized(false)
-    self.connectStatus = -1
-    self.destroyConnector()
-    if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
-      self.initializeConnector()
-      yield self.connect()
-    }
+    // self.setInitialized(false)
+    // self.connectStatus = -1
+    // self.destroyConnector()
+    // if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
+    //   self.initializeConnector()
+    //   yield self.connect()
+    // }
   }),
 
   exit: flow(function* () {
@@ -492,11 +498,13 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableSetActions = (self) => ({
   setConnectStatus: (value: number) => {
+    console.log('setConnectStatus', value)
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
   setInitialized: (value: boolean) => {
+    console.log('setInitialize', value)
     if (self.initialized !== value) self.initialized = value
   },
 

@@ -667,6 +667,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   removeAllSfsListeners() {
+    Logger.addLog(`Removing smartfox listener - ${this.address}`)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
