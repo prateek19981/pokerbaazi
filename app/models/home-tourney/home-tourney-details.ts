@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { Sentry } from '@services'
+import { Api, Sentry } from '@services'
 import { translate } from '@translate'
 
 const initialState = {
@@ -103,8 +103,15 @@ export const HomeTourneyDetailsModel = types
 
         self.env.getTourneyConnector(tourneyId, serverId, serverUrl)
 
-        const mainTourneyDetailsListener = (type, event, data) => {
+        const mainTourneyDetailsListener = async (type, event, data) => {
           if (event === 'tourney-main-tourney-details') {
+            if (data.isOffline && data.tourneyStatus === 4) {
+              // TODO - get status from offline tournament API
+              const showLateRegButton = await Api.getOfflineTournamentRegStatus(tourneyId)
+              if (!showLateRegButton) {
+                data.tourneyStatus = 7
+              }
+            }
             self.setData(data)
             self.setLoading(false)
           } else if (event === 'tourney-stake-details') {
