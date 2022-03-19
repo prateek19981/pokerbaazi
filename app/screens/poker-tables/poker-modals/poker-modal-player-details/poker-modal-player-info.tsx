@@ -82,7 +82,23 @@ const tournamentStats = [
   ],
 ]
 
-const tabs = ['Game Stats', 'Tournament Stats']
+const tabs = ['Game Stats', 'Career Stats', 'Top Scores', 'Recent Scores']
+
+const sampleTournamentScoreRef = { ref: { current: null } }
+const tournamentStatsRowRef = {
+  'tournamentName': sampleTournamentScoreRef,
+  'date': sampleTournamentScoreRef,
+  'rank': sampleTournamentScoreRef,
+  'prize': sampleTournamentScoreRef
+}
+
+const topScoresStats = [
+  tournamentStatsRowRef,
+  tournamentStatsRowRef,
+  tournamentStatsRowRef,
+  tournamentStatsRowRef,
+  tournamentStatsRowRef
+]
 
 interface ProgressBarProps { }
 
@@ -157,9 +173,16 @@ export const PlayerInfo = memo(
     const wonShowDownStatRef = useRef(null)
     const wentToShowDownStatRef = useRef(null)
     const showDownProgressRef = useRef(null)
-    const tabRef = [useRef(null), useRef(null)]
+    const tabRef = [
+      useRef(null),
+      useRef(null),
+      useRef(null),
+      useRef(null)
+    ]
     const gameStatTabRef = useRef(null)
     const tournamentStatTabRef = useRef(null)
+    const tournamentTopScoresTabRef = useRef(null)
+    const tournamentRecentsTabRef = useRef(null)
     const tabBarRef = useRef(null)
 
     const navigation = useNavigation()
@@ -219,21 +242,52 @@ export const PlayerInfo = memo(
 
     const onTabChange = useRef((index) => {
       if (index === 0) {
+        tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
         tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
         tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
         gameStatTabRef.current.setNativeProps({ display: 'flex' })
         tournamentStatTabRef.current.setNativeProps({ display: 'none' })
-      } else {
+        tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
+        tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
+      } else if (index === 1) {
+        tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
         tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
         tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
         gameStatTabRef.current.setNativeProps({ display: 'none' })
+        tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
+        tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
         tournamentStatTabRef.current.setNativeProps({ display: 'flex' })
+      } else if (index === 2) {
+        tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+        tournamentTopScoresTabRef.current.setNativeProps({ display: 'flex' })
+        gameStatTabRef.current.setNativeProps({ display: 'none' })
+        tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
+        tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      } else if (index === 3) {
+        tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+        tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
+        tournamentRecentsTabRef.current.setNativeProps({ display: 'flex' })
+        gameStatTabRef.current.setNativeProps({ display: 'none' })
+        tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
+        tournamentStatTabRef.current.setNativeProps({ display: 'none' })
       }
     }).current
 
     const setStatisticsData = useRef((stats) => {
       if (stats) {
+        console.log('stats', stats)
         const { careerStats, tourneyStats } = stats
+        const recentActivities = tourneyStats?.recentActivities || null
+        const topScores = tourneyStats?.topScores || null
+        console.log('recentActivities', recentActivities)
+        console.log('topScores', topScores)
         const _formatStatsData = formatStatsData(careerStats)
         statsData.forEach(item => {
           item.ref.current.setNativeProps({ text: _formatStatsData(item.label) })
@@ -245,6 +299,19 @@ export const PlayerInfo = memo(
               const text = `${item.preFix}${convertNumberToCommasKLC(tourneyStats[item.label] || 0, false, true)}`
               item.ref.current.setNativeProps({ text })
             })
+          })
+          topScores.forEach((topScore, index) => {
+            console.log('topScore', topScore)
+            const tournamentName = topScore?.tournamentName || ''
+            const rank = topScore?.rank || ''
+            const date = topScore?.date || ''
+            const prize = topScore?.prize || ''
+            topScoresStats[index].tournamentName.ref.current.setNativeProps({ text: tournamentName })
+            topScoresStats[index].rank.ref.current.setNativeProps({ text: rank })
+            topScoresStats[index].date.ref.current.setNativeProps({ text: date })
+            topScoresStats[index].prize.ref.current.setNativeProps({ text: prize })
+
+            console.log('index', index, topScoresStats[index])
           })
         } else {
           tabBarRef.current.setNativeProps({ display: 'none' })
@@ -283,6 +350,8 @@ export const PlayerInfo = memo(
       stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
       tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
+      tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
       if (infoData.isTourney) {
         tabBarRef.current.setNativeProps({ display: 'flex' })
       } else {
@@ -394,6 +463,106 @@ export const PlayerInfo = memo(
               })
             }
           </View>
+          <ScrollView ref={tournamentTopScoresTabRef} style={styles.TournamentTopScoresContainer}>
+            {
+              topScoresStats.map((row, rowIndex) => {
+                console.log('row', row)
+                console.log('row.tournamentName', row.tournamentName)
+                return (
+                  <View style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
+                    <View style={styles.TournamentScoreNameDateContainer}>
+                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.tournamentName.ref} editable={false}
+                        underlineColorAndroid={null}
+                        defaultValue={'-'}/>
+                      <TextInput style={styles.TournamentDateText} ref={row.date.ref} editable={false}
+                        underlineColorAndroid={null}
+                        defaultValue={'-'}/>
+                    </View>
+                    <View style={styles.TournamentScorePrizeContainer}>
+                      <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                      <Text style={styles.TournamentPrizeText} ref={row.prize.ref} />
+                    </View>
+                    <View style={styles.TournamentRankContainer}>
+                      <Text style={styles.TournamentRankValueText} ref={row.rank.ref} />
+                      <Text style={styles.TournamentRankLabelText}>Rank</Text>
+                    </View>
+                  </View>
+                )
+              })
+            }
+          </ScrollView>
+          <ScrollView ref={tournamentRecentsTabRef} style={styles.TournamentRecentScoresContainer}>
+            <View style={styles.TournamentScoreContainer}>
+              <View style={styles.TournamentScoreNameDateContainer}>
+                <Text style={styles.TournamentNameText} numberOfLines={1}>The Summit 25 LAC GTD RE fdfd dfdkkdf djfdfd dfdf </Text>
+                <Text style={styles.TournamentDateText}>13th May 2021</Text>
+              </View>
+              <View style={styles.TournamentScorePrizeContainer}>
+                <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                <Text style={styles.TournamentPrizeText}>1.54L</Text>
+              </View>
+              <View style={styles.TournamentRankContainer}>
+                <Text style={styles.TournamentRankValueText}>12</Text>
+                <Text style={styles.TournamentRankLabelText}>Rank</Text>
+              </View>
+            </View>
+            <View style={styles.TournamentScoreContainer}>
+              <View style={styles.TournamentScoreNameDateContainer}>
+                <Text style={styles.TournamentNameText} numberOfLines={1}>The Summit 25 LAC GTD RE fdfd dfdkkdf djfdfd dfdf </Text>
+                <Text style={styles.TournamentDateText}>13th May 2021</Text>
+              </View>
+              <View style={styles.TournamentScorePrizeContainer}>
+                <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                <Text style={styles.TournamentPrizeText}>1.54L</Text>
+              </View>
+              <View style={styles.TournamentRankContainer}>
+                <Text style={styles.TournamentRankValueText}>12</Text>
+                <Text style={styles.TournamentRankLabelText}>Rank</Text>
+              </View>
+            </View>
+            <View style={styles.TournamentScoreContainer}>
+              <View style={styles.TournamentScoreNameDateContainer}>
+                <Text style={styles.TournamentNameText} numberOfLines={1}>The Summit 25 LAC GTD RE fdfd dfdkkdf djfdfd dfdf </Text>
+                <Text style={styles.TournamentDateText}>13th May 2021</Text>
+              </View>
+              <View style={styles.TournamentScorePrizeContainer}>
+                <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                <Text style={styles.TournamentPrizeText}>1.54L</Text>
+              </View>
+              <View style={styles.TournamentRankContainer}>
+                <Text style={styles.TournamentRankValueText}>12</Text>
+                <Text style={styles.TournamentRankLabelText}>Rank</Text>
+              </View>
+            </View>
+            <View style={styles.TournamentScoreContainer}>
+              <View style={styles.TournamentScoreNameDateContainer}>
+                <Text style={styles.TournamentNameText} numberOfLines={1}>The Summit 25 LAC GTD RE fdfd dfdkkdf djfdfd dfdf </Text>
+                <Text style={styles.TournamentDateText}>13th May 2021</Text>
+              </View>
+              <View style={styles.TournamentScorePrizeContainer}>
+                <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                <Text style={styles.TournamentPrizeText}>1.54L</Text>
+              </View>
+              <View style={styles.TournamentRankContainer}>
+                <Text style={styles.TournamentRankValueText}>12</Text>
+                <Text style={styles.TournamentRankLabelText}>Rank</Text>
+              </View>
+            </View>
+            <View style={styles.TournamentScoreContainer}>
+              <View style={styles.TournamentScoreNameDateContainer}>
+                <Text style={styles.TournamentNameText} numberOfLines={1}>The Summit 25 LAC GTD RE fdfd dfdkkdf djfdfd dfdf </Text>
+                <Text style={styles.TournamentDateText}>13th May 2021</Text>
+              </View>
+              <View style={styles.TournamentScorePrizeContainer}>
+                <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                <Text style={styles.TournamentPrizeText}>1.54L</Text>
+              </View>
+              <View style={styles.TournamentRankContainer}>
+                <Text style={styles.TournamentRankValueText}>12</Text>
+                <Text style={styles.TournamentRankLabelText}>Rank</Text>
+              </View>
+            </View>
+          </ScrollView>
         </>
       )
     }).current
