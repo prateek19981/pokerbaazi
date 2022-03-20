@@ -50,8 +50,8 @@ export const PokerSetTables = observer(
         receivedOpenTable.current[data.engineType] = true
         openTableList.current.push(...data.openTableList)
         if (
-          receivedOpenTable.current.newGameEngine &&
-          (receivedOpenTable.current.currentGameEngine || store.isNewServerFull) &&
+          (receivedOpenTable.current.newGameEngine || store.isNewServerFull || !store.isSfsLobbyConnected) &&
+          receivedOpenTable.current.currentGameEngine &&
           openTableList.current.length > 0
         ) {
           RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current, disableAnimation: true })
