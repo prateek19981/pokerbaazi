@@ -139,8 +139,9 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyConnectedListener: () => {
     if (isAlive(self)) {
-      console.log("Lobby connected listener")
-      if (!self.connected) {
+      Logger.addLog("Lobby connected listener")
+      const [address] = self.serverAddress.split(';')
+      if (!self.connected && !self.rootStore.zoomLobbyConnector[address]) {
         self.connect()
       }
     }
