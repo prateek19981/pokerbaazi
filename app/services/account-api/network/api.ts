@@ -133,6 +133,7 @@ import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
 import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
 import { GetPokerSchoolBadgeInfo } from '../api-invokes/get-school-badge-info'
+import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournament-reg-status'
 
 /**
  * Manages all requests to the API.
@@ -1086,5 +1087,12 @@ export class Api {
    */
   static async getFTDBonusOverview(): Promise<Types.DefaultResult> {
     return new GetFtdBonusOverview().invoke()
+  }
+
+  /**
+   * Game login
+   */
+  static async getOfflineTournamentRegStatus(params) {
+    return new OfflineTournamentRegStatus().invoke(params)
   }
 }
