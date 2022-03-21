@@ -259,6 +259,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
       }
 
+      // Setting blank Career stats before fetching the career stats
+      playerInfoModalRef.current.setStatisticsData(statsData)
+
       const gameType = isTourney ? 'tournament' : 'cash'
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
       getPlayerNote()

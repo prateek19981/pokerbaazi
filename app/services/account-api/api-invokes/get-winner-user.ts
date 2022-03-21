@@ -38,7 +38,6 @@ export class GetWinnersUser implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
-    console.log('data', data)
     const winnerUserData = {
       userName: data.username,
       fullName: data.full_name,
