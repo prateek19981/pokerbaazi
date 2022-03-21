@@ -1,39 +1,32 @@
+import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { getQueryString } from '@utils'
 
-import { API_PATH } from '../network/api-constants'
-import { config } from '@config'
+import { API_PATH, API_OK } from '../network/api-constants'
 
 export class OfflineTournamentRegStatus implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch game token
-   * @param payload
+   * Function to invoke GET API to fetch step progress
+   * @param params
    */
-  async invoke(tournamentId): Promise<DefaultResult> {
+  async invoke(params: []): Promise<APIResult> {
+    // TODO: define request type.
+    const queryString = getQueryString(params)
+    const result = await ApiService.getInstance().get(`${API_PATH.OFFLINE_IS_REBUY_ALLOWED}?${queryString}`, {
+      transformResponse: this.transformResponse
+    })
 
-    const response = await ApiService.getInstance().post(
-      `${API_PATH.GET_LOGIN_TOKEN}`,
-      { tournamentId },
-      {
-        baseURL: config.API_BASE_URL,
-        transformResponse: this.transformResponse,
-        transformRequest: this.transformRequest,
-      },
-    )
-    return { kind: response.kind, msg: response.data }
-  }
-
-  transformResponse = (res) => {
-    if (res.status === 'success' && res.response) {
-      return false
+    const { data = {}, kind = '' } = result
+    if (kind === API_OK) {
+      return { kind, msg: data }
+    } else {
+      throw new Error(result)
     }
-    return res
   }
 
-  transformRequest = (data, headers) => {
-    // No need to pass authorization header in game token api
-    headers.common.Authorization && delete headers.common.Authorization
-    headers.Authorization && delete headers.Authorization
-    return data
+  transformResponse = ({ response }) => {
+    const { data } = response
+    const { rebuy_allowed: rebuyAllowed = false } = data
+    return { rebuyAllowed }
   }
 }

@@ -1092,8 +1092,7 @@ export class Api {
   /**
    * Game login
    */
-  static async getOfflineTournamentRegStatus(tournamentId) {
-    return true
-    // return new OfflineTournamentRegStatus().invoke(tournamentId)
+  static async getOfflineTournamentRegStatus(params) {
+    return new OfflineTournamentRegStatus().invoke(params)
   }
 }

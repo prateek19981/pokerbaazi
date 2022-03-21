@@ -106,8 +106,11 @@ export const HomeTourneyDetailsModel = types
         const mainTourneyDetailsListener = async (type, event, data) => {
           if (event === 'tourney-main-tourney-details') {
             if (data.isOffline && data.tourneyStatus === 4) {
-              // TODO - get status from offline tournament API
-              const showLateRegButton = await Api.getOfflineTournamentRegStatus(tourneyId)
+              const params = [
+                { key: 'tournament_id', value: tourneyId },
+              ]
+              const { msg } = await Api.getOfflineTournamentRegStatus(params)
+              const showLateRegButton = msg?.rebuyAllowed || false
               if (!showLateRegButton) {
                 data.tourneyStatus = 7
               }
