@@ -1,5 +1,5 @@
 import { CardView, CylindricalProgressBar } from '@components'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import React from 'react'
 import { View, Text } from 'react-native'
 import { makeStyles } from './user-hand-stats.styles'
@@ -20,7 +20,6 @@ export const UserHandStats: React.FunctionComponent<UserHandStatsProps> = (props
                 {data.map((item, index) => {
                   return (
                         <View key = {index} style={styles.BetInfo}>
-                            {/* <Text style={styles.Progress}>{item.progress}</Text> */}
                             <View style={styles.BulletContainer}>
                                 <View style={[styles.Bullet, { backgroundColor: item.color }]}></View>
                                 <Text style={styles.BetType}>{item.text}</Text>

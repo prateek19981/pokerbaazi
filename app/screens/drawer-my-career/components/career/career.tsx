@@ -17,11 +17,12 @@ interface CareerProps {
 export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
   const { userId } = props
   const store = useStores()
-  const { userData, isUserDetailLoading, fetchUserDetails } = store.WinnersStore
+  const { userData, isUserDetailLoading, fetchUserDetails, resetWinnerUserData } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
 
   useMemo(() => {
     fetchUserDetails('LobbyWinnersModal', userId)
+    return () => resetWinnerUserData()
   }, [userId])
 
   const statsInfo = [
@@ -34,10 +35,6 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
       { value: tournamentsPlayed, title: 'Tournaments played', svg: Cup }
     ],
   ]
-
-  const itemSeparator = useRef(() => <View style={{ width: 24 }} />).current
-  const topScoresKeyExtractor = ({ item, index }) => `top-scores-${index}`
-  const recentlyPlayedKeyExtractor = ({ item, index }) => `recently-played-${index}`
 
   const renderItem = useRef(({ item }) => {
     return (
@@ -72,7 +69,7 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
   }).current
 
   if (isUserDetailLoading) {
-    return <View style={styles.Container}><LoadProgress visible={true}/></View>
+    return <View style={styles.AbsoluteCenter}><LoadProgress visible={true}/></View>
   }
 
   return (
@@ -117,14 +114,6 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
                   )
                 })
               }
-              {/*<FlatList*/}
-              {/*  data={topScores}*/}
-              {/*  renderItem={renderItem}*/}
-              {/*  horizontal={false}*/}
-              {/*  ItemSeparatorComponent={itemSeparator}*/}
-              {/*  showsHorizontalScrollIndicator={false}*/}
-              {/*  keyExtractor={topScoresKeyExtractor}*/}
-              {/*/>*/}
             </View>
           : null
       }
@@ -143,14 +132,6 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
               )
             })
           }
-          {/*<FlatList*/}
-          {/*  data={recentActivities}*/}
-          {/*  renderItem={renderItem}*/}
-          {/*  horizontal={false}*/}
-          {/*  ItemSeparatorComponent={itemSeparator}*/}
-          {/*  showsHorizontalScrollIndicator={false}*/}
-          {/*  keyExtractor={recentlyPlayedKeyExtractor}*/}
-          {/*/>*/}
         </View> : null
       }
     </ScrollView>

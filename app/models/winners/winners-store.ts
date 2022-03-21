@@ -36,6 +36,21 @@ export const WinnersModel = types
     updateWinnerUserData: (data) => {
       self.userData = data
     },
+    resetWinnerUserData: () => {
+      self.userData = {
+        userName: '',
+        fullName: '',
+        image: 0,
+        mobile: '',
+        location: '',
+        regDate: '',
+        totalWinnings: 0,
+        tournamentsWon: 0,
+        tournamentsCashed: 0,
+        tournamentsPlayed: 0,
+        recentActivities: []
+      }
+    }
   }))
   .actions(self => ({
 
