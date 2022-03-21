@@ -13,7 +13,6 @@ import { CircleProgress, CircleProgressLabelValue, ProgressBar } from '../progre
 import { makeStyles } from './game-stats.styles'
 import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 import { GameStatsProps } from './game-stats.props'
-import { styles } from '../../../cashier-add-card/cashier-add-card.styles'
 
 const filters = [
   { name: 'All', id: 0 },
@@ -49,7 +48,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     userId
   } = props
 
-  const { isStatsLoading, data, filter } = store.MyCareerStore
+  const { data, filter, statsLoadingUsers } = store.MyCareerStore
 
   const {
     vpip = 0,
@@ -67,9 +66,6 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   useMemo(() => {
     store.MyCareerStore.setFilter(gameType, 0)
     store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
-    return () => {
-      store.MyCareerStore.setStatsLoading(gameType, true)
-    }
   }, [userId])
 
   const openDialog = (header, message) => {
@@ -149,11 +145,11 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
 
   return (
     <View style={styles.Container}>
-      {isStatsLoading[gameType] ? (
+       {!statsLoadingUsers?.[userId]?.[gameType] ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
-      ) : (
+       ) : (
         <>
           <Filter
             filterKey={'id'}
@@ -184,8 +180,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                   pfr={wsd}
                 />
                 <View style={styles.CircleProgressLabelContainer}>
-                  <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openWTSDModal} value={wtsd} label={'WTSD'} infoIconColor={colors.palette.grey777}/>
-                  <CircleProgressLabelValue color={colors.palette.green1D} onPress={openWSDModal} value={wsd} label={'WSD'} infoIconColor={colors.palette.grey777}/>
+                   <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openWTSDModal} value={wtsd} label={'WTSD'} infoIconColor={colors.palette.grey777}/>
+                   <CircleProgressLabelValue color={colors.palette.green1D} onPress={openWSDModal} value={wsd} label={'WSD'} infoIconColor={colors.palette.grey777}/>
                 </View>
               </CardView>
             </View>
@@ -206,7 +202,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                   </View>
                   <View style={styles.StealProgressContainer}>
                     <Text style={styles.ProgressText}>{checkRaise}%</Text>
-                    <ProgressBar progress={steal} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
+                    <ProgressBar progress={checkRaise} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
                   </View>
                 </View>
               </CardView>
@@ -215,7 +211,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             <UserHandStats data={BetInfo}/>
           </ScrollView>
         </>
-      )}
+       )}
     </View>
   )
 })

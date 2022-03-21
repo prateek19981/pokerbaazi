@@ -28,7 +28,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end',
     alignItems: 'center',
     paddingBottom: 10,
-    marginRight: 16,
   } as ViewStyle,
 
   CircleProgressUpperText: {

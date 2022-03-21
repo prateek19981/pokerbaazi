@@ -23,9 +23,6 @@ export const DrawerMyCareer: React.FunctionComponent<CareerProps> = observer(({ 
   const userId = route?.params?.userId || store.AuthStore.userId
   const userName = route?.params?.userName || store.AuthStore.userNickname
 
-  console.log('userId', userId)
-  console.log('userName', userName)
-
   const tabs: any[] = [
     { name: 'Cash Games', component: <CashGames userId={userId}/> },
     { name: 'Tournaments', component: <Tournaments userId={userId}/> },

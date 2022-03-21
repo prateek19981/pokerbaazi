@@ -57,6 +57,14 @@ export const styles = StyleSheet.create({
     height: 186,
   } as ViewStyle,
 
+  TournamentTopScoresContainer: {
+    height: 186,
+  } as ViewStyle,
+
+  TournamentRecentScoresContainer: {
+    height: 186,
+  } as ViewStyle,
+
   InfoDataRowWrapper: {
     height: 92,
     flexDirection: 'row'
@@ -479,6 +487,74 @@ export const styles = StyleSheet.create({
 
   Flex: {
     flex: 1
-  }
+  },
+
+  TournamentScoreContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    height: 60,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    justifyContent: 'center',
+    borderBottomWidth: 0.5,
+    borderBottomColor: colors.palette.black45,
+  } as ViewStyle,
+
+  TournamentScoreNameDateContainer: {
+    flexDirection: 'column',
+    width: '60%',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    alignContent: 'flex-start',
+  } as ViewStyle,
+
+  TournamentScorePrizeContainer: {
+    flexDirection: 'row',
+    width: '20%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  TournamentRankContainer: {
+    flexDirection: 'column',
+    width: '20%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
+
+  TournamentNameText: {
+    color: colors.palette.white,
+    width: '100%',
+    fontSize: 14,
+  } as TextStyle,
+
+  TournamentDateText: {
+    color: colors.palette.greyB3,
+    fontSize: 12,
+    marginTop: 2,
+  } as TextStyle,
+
+  TournamentPrizeText: {
+    color: colors.palette.white,
+    fontSize: 15,
+    marginLeft: 3,
+  } as TextStyle,
+
+  TournamentRankValueText: {
+    color: colors.palette.white,
+    fontSize: 15,
+  } as TextStyle,
+
+  TournamentRankLabelText: {
+    color: colors.palette.greyB3,
+    fontSize: 12,
+  } as TextStyle,
+
+  TournamentPrizeImage: {
+    width: 20,
+    height: 20,
+  } as ImageStyle,
 
 })

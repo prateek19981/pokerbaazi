@@ -9,7 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AbsoluteCenter: {
-
+    top: Device.screenHeight / 6
   } as ViewStyle,
 
   Wrapper: {
@@ -206,8 +206,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     marginTop: -40,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    alignContent: 'center'
+    alignContent: 'center',
+    width: 140,
   } as ViewStyle,
 })

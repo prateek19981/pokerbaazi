@@ -53,7 +53,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Card',
       selected_amount: amount,
-      deposit_code: appliedDepositCode
+      deposit_code: appliedDepositCode || ''
     })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspay) {

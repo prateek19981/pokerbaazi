@@ -11,38 +11,39 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StatusIcon: {
-    height: 34,
-    width: 34,
+    height: 32,
+    width: 32,
   } as ImageStyle,
 
   CardTitle: {
-    fontSize: 13,
-    lineHeight: 16,
-    color: colors.palette.grey92
+    fontSize: 12,
+    lineHeight: 14.4,
+    color: colors.palette.grey92,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CardQuantity: {
-    fontSize: 24,
+    fontSize: 22,
     lineHeight: 24,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.semibold,
     marginBottom: 2,
   } as TextStyle,
 
   CardContentContainer: {
     width: (Device.screenWidth - 48) / 2,
-    // height: 56,
+    height: 56,
     flexDirection: 'row',
     borderRadius: 10,
     marginBottom: 12,
-    marginRight: 16,
-    paddingHorizontal: 6,
-    paddingLeft: 12,
-    paddingVertical: 20,
-    alignItems: 'center'
+    paddingHorizontal: 10,
+    paddingLeft: 9,
+    paddingVertical: 10,
+    alignItems: 'center',
   } as ViewStyle,
 
   CardTextContainer: {
-    marginLeft: 8,
+    marginLeft: 5,
+    width: 116
   } as ViewStyle,
 
   CardContainer: {
@@ -79,7 +80,7 @@ export const styles = StyleSheet.create({
   ListItemContainer: {
     flex: 1,
     // width: 280,
-    // height: 69,
+    height: 69,
     marginVertical: 10,
     // marginHorizontal: 16,
     borderRadius: 10,
@@ -150,7 +151,7 @@ export const styles = StyleSheet.create({
     marginLeft: 2,
     fontFamily: fonts.semibold,
     fontSize: 16,
-    lineHeight: 16.8
+    lineHeight: 19.2
   },
   DateContainer: {
     width: 100,
@@ -173,5 +174,8 @@ export const styles = StyleSheet.create({
   StatsContainer: {
     flex: 1,
     marginTop: 24
-  }
+  },
+  AbsoluteCenter: {
+    top: Device.screenHeight / 6
+  } as ViewStyle,
 })

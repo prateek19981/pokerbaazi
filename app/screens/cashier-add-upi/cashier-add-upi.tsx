@@ -34,7 +34,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
-      deposit_code: appliedDepositCode
+      deposit_code: appliedDepositCode || ''
     })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
