@@ -33,7 +33,16 @@ const HoleCards = (props) => {
   const cards = []
   for (let i = 0; i < holeCards.length; i++) {
     cards.push(
-      <IconCard deck={'tab'} key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: overlap ? (i * 25) : (i * 32) }]} />
+      <IconCard
+        deck={'tab'}
+        key={`key${i}`}
+        card={holeCards[i]}
+        style={[
+          styles.cardIcon,
+          { marginRight: overlap ? 0 : 3 },
+          { left: overlap ? (-i * 5) : 0 }
+        ]}
+      />
     )
   }
   return (
@@ -177,7 +186,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     }
   }
 
-  const renderItem = useRef(({ item }) => {
+  const renderItem = ({ item }) => {
     const playerCards = item.playerCards
     const tableCards = item.tableCards
     const flop = tableCards.split(",").slice(0, 3)
@@ -195,7 +204,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
               <Text style={styles.BlindAmountText}>{getContentValue(item.smallBlind, item.bigBlind)}</Text>
             </View>
-            <Text style={styles.LabelText}>Blinds</Text>
+            <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
           </View>
         </View>
         <View style={styles.CardsContainer}>
@@ -228,7 +237,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         </View>
       </CardView>
     )
-  }).current
+  }
 
   return (
     <View style={styles.Container}>
@@ -300,7 +309,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               showCashTopScores && topScoresCash?.length
                 ? <View style={styles.ScoreContainer}>
                     <View style={styles.ScoreTitleContainer}>
-                      <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
+                      <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
                       <Text style={styles.ScoreTitle}>
                         Top 5 Hands <Text style={styles.ScoreSubText}>(Last 6 Months)</Text>
                       </Text>

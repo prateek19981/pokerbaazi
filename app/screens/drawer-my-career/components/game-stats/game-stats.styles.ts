@@ -241,38 +241,27 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
 
   ListItemContainer: {
-    flex: 1,
     height: 150,
     marginVertical: 10,
     borderRadius: 10,
-    flexDirection: 'column',
-    alignContent: 'center',
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 10,
+    width: 344,
   } as ViewStyle,
 
   AmountBlindContainer: {
-    flex: 1,
     flexDirection: 'row',
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    height: '50%',
-    borderColor: colors.palette.red4E,
-    borderWidth: 1,
+    paddingTop: 20,
   } as ViewStyle,
 
   CardsContainer: {
-    flex: 1,
     flexDirection: 'row',
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
-    height: '50%',
-    borderColor: colors.palette.green22,
-    borderWidth: 1,
+    paddingVertical: 14,
+    paddingHorizontal: 10,
   } as ViewStyle,
 
   WinAmountContainer: {
@@ -281,6 +270,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
+    height: 40,
+    width: 64
   } as ViewStyle,
 
   BlindsContainer: {
@@ -289,42 +280,49 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
+    height: 40,
+    width: 64
   } as ViewStyle,
 
   WinAmountText: {
     fontSize: 18,
     fontFamily: fonts.medium,
     color: colors.palette.green04,
+    lineHeight: 21.6
   } as TextStyle,
 
   LabelText: {
     fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
+    lineHeight: 12,
+    marginTop: 3,
+    textAlign: 'center',
   } as TextStyle,
 
   BlindIconValueContainer: {
     flex: 1,
     flexDirection: 'row',
-    // height: 20,
     alignContent: 'center',
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
 
   BlindAmountText: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.black00,
+    lineHeight: 16.8,
+    marginLeft: 4
   } as TextStyle,
 
   BlindIcon: {
-    width: 20,
-    height: 20
+    width: 12,
+    height: 12
   } as ImageStyle,
 
   DateContainer: {
-    width: 100,
+    width: 86,
     backgroundColor: colors.palette.blue04,
     position: 'absolute',
     right: 0,
@@ -334,25 +332,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignContent: 'center',
-    height: '15%',
+    height: 16,
   },
   Date: {
-    fontSize: 12,
+    fontSize: 10,
     lineHeight: 12,
-    color: colors.palette.white
+    color: colors.palette.white,
+    fontFamily: fonts.regular
   },
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    marginTop: 7,
     backgroundColor: colors.palette.transparent,
+    paddingLeft: 14
   } as ViewStyle,
 
   cardIcon: {
-    width: CARD_WIDTH,
-    height: CARD_HEIGHT,
-    borderRadius: CARD_BORDER_RADIUS,
-    marginRight: 2
+    width: 24,
+    height: 33,
+    borderRadius: 2,
   } as ViewStyle,
 
   AbsolutePosition: {
@@ -362,6 +360,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelfCardsContainer: {
     flex: 1,
     flexDirection: 'column',
+    justifyContent: 'center',
   } as ViewStyle,
 
   CommunityCardsContainer: {
@@ -385,12 +384,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   GameTypeBadge: {
-    minWidth: 64,
-    minHeight: 20,
+    minWidth: 62,
+    minHeight: 16,
     position: 'absolute',
     top: -6,
     left: 28,
-    borderRadius: 2,
+    borderRadius: 4,
     overflow: 'hidden',
     elevation: 1000,
   } as ViewStyle,
@@ -402,4 +401,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  BlindsLabelText: {
+    marginTop: 4
+  }
 })

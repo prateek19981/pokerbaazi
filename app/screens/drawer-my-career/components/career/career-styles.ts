@@ -153,6 +153,12 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 19.2
   },
+  PrizeTicket: {
+    marginLeft: 3,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    lineHeight: 16.8,
+  },
   DateContainer: {
     width: 100,
     height: 24,
