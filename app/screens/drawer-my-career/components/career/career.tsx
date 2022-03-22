@@ -38,6 +38,16 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
     ],
   ]
 
+  const TicketPrize = () => (
+    <View style={styles.PrizeContainer}>
+      <Text style={styles.PrizeLabel}>Prize:</Text>
+      <CustomImage source={images['image_ticket_icon']} style={styles.PrizeImage} />
+      <Text style={styles.PrizeTicket}>
+        Ticket
+      </Text>
+    </View>
+  )
+
   const renderItem = useRef(({ item }) => {
     return (
         <CardView style={styles.ListItemContainer}>
@@ -53,13 +63,17 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
             <Text style={styles.TournamentName} numberOfLines={1}>
               {item.tournamentName}
             </Text>
-            <View style={styles.PrizeContainer}>
-              <Text style={styles.PrizeLabel}>Prize:</Text>
-              <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-              <Text style={styles.Prize}>
-                {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
-              </Text>
-            </View>
+            {
+              item.prizeCoinTypeId === 8
+                ? <TicketPrize />
+                : <View style={styles.PrizeContainer}>
+                  <Text style={styles.PrizeLabel}>Prize:</Text>
+                  <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
+                  <Text style={styles.Prize}>
+                    {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}{}
+                  </Text>
+                </View>
+            }
           </View>
           <View style={styles.DateContainer}>
             <Text style={styles.Date}>

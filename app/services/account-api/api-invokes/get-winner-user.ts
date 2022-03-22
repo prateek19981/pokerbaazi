@@ -55,6 +55,7 @@ export class GetWinnersUser implements BaseApiHandler {
           prize: item.prize,
           rank: item.rank,
           tournamentName: item.tournament_name,
+          prizeCoinTypeId: item.prize_coin_type_id
         }
       }),
       topScores: data.top_scores?.map((item) => {
