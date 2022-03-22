@@ -100,10 +100,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     color: 'white',
     lineHeight: 24,
-    left: 120,
     marginTop: 4,
     position: 'absolute',
-    top: 52
+    top: 52,
+    left: 0,
+    right: 0,
+    textAlign: 'center'
   } as TextStyle,
 
   BgImage: {

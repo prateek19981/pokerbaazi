@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { View, Text, ScrollView, FlatList } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -20,9 +20,11 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
   const { userData, isUserDetailLoading, fetchUserDetails, resetWinnerUserData } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
 
-  useMemo(() => {
+  useEffect(() => {
     fetchUserDetails('LobbyWinnersModal', userId)
-    return () => resetWinnerUserData()
+    return () => {
+      resetWinnerUserData()
+    }
   }, [userId])
 
   const statsInfo = [

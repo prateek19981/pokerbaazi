@@ -50,6 +50,11 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
 
   const { data, filter, statsLoadingUsers } = store.MyCareerStore
 
+  useEffect(() => {
+    store.MyCareerStore.setFilter(gameType, 0)
+    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+  }, [userId])
+
   const {
     vpip = 0,
     pfr = 0,
@@ -62,11 +67,6 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     cbet = 0,
     foldToCbet = 0
   } = data?.[gameType]?.[userId]?.[filter[gameType]] || {}
-
-  useMemo(() => {
-    store.MyCareerStore.setFilter(gameType, 0)
-    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
-  }, [userId])
 
   const openDialog = (header, message) => {
     store.ToasterStore.showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
