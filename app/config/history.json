@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-03-22T05:26:59.820Z",
+    "version": "2.1.130+staging-test.soft",
+    "changes": [
+      "Splash Updated"
+    ]
+  },
+  {
     "time": "2022-03-21T14:39:45.677Z",
     "version": "2.1.129+staging-prod.hard",
     "changes": [
