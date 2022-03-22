@@ -55,7 +55,7 @@ export class GetWinnersUser implements BaseApiHandler {
           prize: item.prize,
           rank: item.rank,
           tournamentName: item.tournament_name,
-          prizeCoinTypeId: item.prize_coin_type_id
+          prizeCoinTypeId: item.prize_coin_type_id || 1
         }
       }),
       topScores: data.top_scores?.map((item) => {
@@ -64,6 +64,7 @@ export class GetWinnersUser implements BaseApiHandler {
           prize: item.prize,
           rank: item.rank,
           tournamentName: item.tournament_name,
+          prizeCoinTypeId: item.prize_coin_type_id || 1
         }
       }) || [],
       topScoresCash: data.top_scores_cash?.map((item) => {
