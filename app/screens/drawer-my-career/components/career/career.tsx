@@ -17,12 +17,14 @@ interface CareerProps {
 export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
   const { userId } = props
   const store = useStores()
-  const { userData, isUserDetailLoading, fetchUserDetails, resetWinnerUserData } = store.WinnersStore
+  const { userData, isUserDetailLoading } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
 
   useMemo(() => {
-    fetchUserDetails('LobbyWinnersModal', userId)
-    return () => resetWinnerUserData()
+    store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+    return () => {
+      store.WinnersStore.resetWinnerUserData()
+    }
   }, [userId])
 
   const statsInfo = [
@@ -35,6 +37,16 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
       { value: tournamentsPlayed, title: 'Tournaments played', svg: Cup }
     ],
   ]
+
+  const TicketPrize = () => (
+    <View style={styles.PrizeContainer}>
+      <Text style={styles.PrizeLabel}>Prize:</Text>
+      <CustomImage source={images['image_ticket_icon']} style={styles.PrizeImage} />
+      <Text style={styles.PrizeTicket}>
+        Ticket
+      </Text>
+    </View>
+  )
 
   const renderItem = useRef(({ item }) => {
     return (
@@ -51,13 +63,17 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
             <Text style={styles.TournamentName} numberOfLines={1}>
               {item.tournamentName}
             </Text>
-            <View style={styles.PrizeContainer}>
-              <Text style={styles.PrizeLabel}>Prize:</Text>
-              <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-              <Text style={styles.Prize}>
-                {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
-              </Text>
-            </View>
+            {
+              item.prizeCoinTypeId === 8
+                ? <TicketPrize />
+                : <View style={styles.PrizeContainer}>
+                  <Text style={styles.PrizeLabel}>Prize:</Text>
+                  <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
+                  <Text style={styles.Prize}>
+                    {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}{}
+                  </Text>
+                </View>
+            }
           </View>
           <View style={styles.DateContainer}>
             <Text style={styles.Date}>

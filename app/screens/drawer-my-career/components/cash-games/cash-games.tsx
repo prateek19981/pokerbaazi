@@ -9,6 +9,6 @@ interface CashGamesProps {
 export const CashGames: React.FunctionComponent<CashGamesProps> = observer((props) => {
   const { userId } = props
   return (
-    <GameStats userId={userId} gameType={'cash'} ScreenId={'MyCareer.CashGame'} />
+    <GameStats showCashTopScores={true} userId={userId} gameType={'cash'} ScreenId={'MyCareer.CashGame'} />
   )
 })

@@ -3,7 +3,7 @@ import { ScrollView, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, Device, FlatList, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 
@@ -76,6 +76,7 @@ const tournamentScoreRow = [
   { title: 'tournamentRank', label: 'tournamentRank' },
   { title: 'tournamentDate', label: 'tournamentDate' },
   { title: 'tournamentPrize', label: 'tournamentPrize' },
+  { title: 'tournamentPrizeImage', label: 'tournamentPrizeImage' },
 ]
 
 const tournamentStats = [
@@ -389,11 +390,16 @@ export const PlayerInfo = memo(
               const tournamentTopScore = [
                 topScore?.tournamentName.toString() || '',
                 topScore?.rank.toString() || '',
-                topScore?.date.toString() || '',
-                convertNumberToCommasKLC(topScore?.prize || 0, true, false, true).toString()
+                topScore?.date ? formatDate(topScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
+                topScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(topScore?.prize || 0, true, false, true).toString(),
+                topScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
               ]
               tournamentTopScores[topScoreIndex].forEach((item, itemIndex) => {
-                item.ref.current.setNativeProps({ text: tournamentTopScore[itemIndex] })
+                if (itemIndex <= 3) {
+                  item.ref.current.setNativeProps({ text: tournamentTopScore[itemIndex] })
+                } else if (itemIndex === 4) {
+                  item.ref.current.setNativeProps({ source: tournamentTopScore[itemIndex] })
+                }
               })
             })
           }
@@ -402,11 +408,16 @@ export const PlayerInfo = memo(
               const tournamentRecentScore = [
                 recentScore?.tournamentName.toString() || '',
                 recentScore?.rank.toString() || '',
-                recentScore?.date.toString() || '',
-                convertNumberToCommasKLC(recentScore?.prize || 0, true, false, true).toString()
+                recentScore?.date ? formatDate(recentScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
+                recentScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(recentScore?.prize || 0, true, false, true).toString(),
+                recentScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
               ]
               tournamentRecentScores[recentScoreIndex].forEach((item, itemIndex) => {
-                item.ref.current.setNativeProps({ text: tournamentRecentScore[itemIndex] })
+                if (itemIndex <= 3) {
+                  item.ref.current.setNativeProps({ text: tournamentRecentScore[itemIndex] })
+                } else if (itemIndex === 4) {
+                  item.ref.current.setNativeProps({ source: tournamentRecentScore[itemIndex] })
+                }
               })
             })
           }
@@ -574,7 +585,7 @@ export const PlayerInfo = memo(
                         defaultValue={'-'}/>
                     </View>
                     <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                      <CustomImage ref={row[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
                       <TextInput style={styles.TournamentPrizeText} ref={row[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                     </View>
                     <View style={styles.TournamentRankContainer}>
@@ -600,7 +611,7 @@ export const PlayerInfo = memo(
                         defaultValue={'-'}/>
                     </View>
                     <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                      <CustomImage ref={row[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
                       <TextInput style={styles.TournamentPrizeText} ref={row[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                     </View>
                     <View style={styles.TournamentRankContainer}>

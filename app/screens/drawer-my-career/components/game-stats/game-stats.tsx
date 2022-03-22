@@ -1,18 +1,20 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useMemo, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
-import { CardView, CustomTouchableOpacity, Filter, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, Filter, IconCard, LoadProgress } from '@components'
 import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, GameVariants } from '@constants'
 
 import { CircleProgress, CircleProgressLabelValue, ProgressBar } from '../progress/progress'
 
 import { makeStyles } from './game-stats.styles'
 import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 import { GameStatsProps } from './game-stats.props'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
 
 const filters = [
   { name: 'All', id: 0 },
@@ -23,6 +25,32 @@ const filters = [
 ]
 const miniGameType = ['0', '1', '2', '17', '20']
 const BAR_WIDTH = 87
+
+const HoleCards = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { holeCards, overlap = true, cardType = "" } = props
+  const cards = []
+  for (let i = 0; i < holeCards.length; i++) {
+    cards.push(
+      <IconCard
+        deck={'tab'}
+        key={`key${i}`}
+        card={holeCards[i]}
+        style={[
+          styles.cardIcon,
+          { marginRight: overlap ? 0 : 3 },
+          { left: overlap ? (-i * 5) : 0 }
+        ]}
+      />
+    )
+  }
+  return (
+    <View style={styles.HoleCardsContainer} >
+      {cards}
+    </View>
+  )
+}
 
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
   const { colors, isDark } = useTheme()
@@ -45,10 +73,22 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const {
     gameType,
     ScreenId,
-    userId
+    userId,
+    showCashTopScores = false
   } = props
 
   const { data, filter, statsLoadingUsers } = store.MyCareerStore
+  const { userData, isUserDetailLoading } = store.WinnersStore
+  const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
+
+  useMemo(() => {
+    store.MyCareerStore.setFilter(gameType, 0)
+    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+    showCashTopScores && store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores_cash'])
+    return () => {
+      store.WinnersStore.resetWinnerUserData()
+    }
+  }, [userId])
 
   const {
     vpip = 0,
@@ -62,11 +102,6 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     cbet = 0,
     foldToCbet = 0
   } = data?.[gameType]?.[userId]?.[filter[gameType]] || {}
-
-  useMemo(() => {
-    store.MyCareerStore.setFilter(gameType, 0)
-    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
-  }, [userId])
 
   const openDialog = (header, message) => {
     store.ToasterStore.showDialog({ id: ScreenId, status: DIALOG_STATE.NONE, header, message })
@@ -143,9 +178,70 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     },
   ]
 
+  const getContentValue = (smallBlind, bigBlind) => {
+    if (smallBlind && bigBlind) {
+      return (`${convertNumberToCommasKLC(smallBlind, true, false, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false, false)}`)
+    } else {
+      return 0
+    }
+  }
+
+  const renderItem = useRef(({ item }) => {
+    const playerCards = item.playerCards
+    const tableCards = item.tableCards
+    const flop = [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"]
+    const turn = [tableCards[3] || "card_back"]
+    const river = [tableCards[4] || "card_back"]
+    return (
+      <CardView style={styles.ListItemContainer}>
+        <View style={styles.AmountBlindContainer}>
+          <View style={styles.WinAmountContainer}>
+            <Text style={styles.WinAmountText}>{convertNumberToCommasKLC(item.win, true, false, false, false)}</Text>
+            <Text style={styles.LabelText}>Winnings</Text>
+          </View>
+          <View style={styles.BlindsContainer}>
+            <View style={styles.BlindIconValueContainer}>
+              <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
+              <Text style={styles.BlindAmountText}>{getContentValue(item.smallBlind, item.bigBlind)}</Text>
+            </View>
+            <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
+          </View>
+        </View>
+        <View style={styles.CardsContainer}>
+          <View style={styles.SelfCardsContainer}>
+            <HoleCards overlap={true} holeCards={playerCards}/>
+            <Text style={styles.LabelText}>Hole Cards</Text>
+          </View>
+          <View style={styles.CommunityCardsContainer}>
+            <View style={styles.FlopContainer}>
+              <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
+              <Text style={styles.LabelText}>Flop</Text>
+            </View>
+            <View style={styles.TurnContainer}>
+              <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
+              <Text style={styles.LabelText}>Turn</Text>
+            </View>
+            <View style={styles.RiverContainer}>
+              <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
+              <Text style={styles.LabelText}>River</Text>
+            </View>
+          </View>
+        </View>
+        <View style={styles.DateContainer}>
+          <Text style={styles.Date}>
+            {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
+          </Text>
+        </View>
+        <View style={[styles.GameTypeBadge, Presets[item.miniGamesTypeId]]}>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[item.miniGamesTypeId] ? GameVariants[item.miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
+        </View>
+      </CardView>
+    )
+  }).current
+
   return (
     <View style={styles.Container}>
-       {!statsLoadingUsers?.[userId]?.[gameType] ? (
+       {(!statsLoadingUsers?.[userId]?.[gameType] || (showCashTopScores && isUserDetailLoading)) ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
@@ -209,6 +305,27 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               <View style={styles.MarginBetweenRow}/>
             </View>
             <UserHandStats data={BetInfo}/>
+            {
+              showCashTopScores && topScoresCash?.length
+                ? <View style={styles.ScoreContainer}>
+                    <View style={styles.ScoreTitleContainer}>
+                      <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
+                      <Text style={styles.ScoreTitle}>
+                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 6 Months)</Text>
+                      </Text>
+                    </View>
+                  {
+                    topScoresCash.map((item, index) => {
+                      return (
+                        <View style={{ }} key={`top-scores-${String(index)}`}>
+                          {renderItem({ item })}
+                        </View>
+                      )
+                    })
+                  }
+                </View>
+                : null
+            }
           </ScrollView>
         </>
        )}
