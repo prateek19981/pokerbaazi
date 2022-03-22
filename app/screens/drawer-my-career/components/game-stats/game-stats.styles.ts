@@ -218,6 +218,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScoreContainer: {
+    flex: 1,
     marginVertical: 36,
   } as ViewStyle,
 
@@ -297,7 +298,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey777,
     lineHeight: 12,
     marginTop: 3,
-    textAlign: 'center',
   } as TextStyle,
 
   BlindIconValueContainer: {
@@ -360,8 +360,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelfCardsContainer: {
     flex: 1,
     flexDirection: 'column',
-    justifyContent: 'center',
-    alignItems: 'center',
+    paddingLeft: 10
   } as ViewStyle,
 
   CommunityCardsContainer: {
