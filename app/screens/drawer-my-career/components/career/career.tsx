@@ -17,12 +17,14 @@ interface CareerProps {
 export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
   const { userId } = props
   const store = useStores()
-  const { userData, isUserDetailLoading, fetchUserDetails, resetWinnerUserData } = store.WinnersStore
+  const { userData, isUserDetailLoading } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
 
   useMemo(() => {
-    fetchUserDetails('LobbyWinnersModal', userId)
-    return () => resetWinnerUserData()
+    store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+    return () => {
+      store.WinnersStore.resetWinnerUserData()
+    }
   }, [userId])
 
   const statsInfo = [

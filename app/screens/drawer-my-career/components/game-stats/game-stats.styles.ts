@@ -1,6 +1,10 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+
+const CARD_WIDTH = 30
+const CARD_HEIGHT = 86 / 58 * CARD_WIDTH
+const CARD_BORDER_RADIUS = 5
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -13,7 +17,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Wrapper: {
-    padding: 15
+    padding: 15,
+    paddingBottom: 40,
   } as ViewStyle,
 
   CircularProgressContainer: {
@@ -211,4 +216,190 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     width: 140,
   } as ViewStyle,
+
+  ScoreContainer: {
+    marginVertical: 36,
+  } as ViewStyle,
+
+  ScoreTitleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  } as ViewStyle,
+
+  ImageIcon: {
+    width: 32,
+    height: 40
+  } as ImageStyle,
+
+  ScoreTitle: {
+    fontSize: 16,
+    lineHeight: 19.2,
+    fontFamily: fonts.semibold,
+    marginLeft: 7
+  },
+  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
+
+  ListItemContainer: {
+    flex: 1,
+    height: 150,
+    marginVertical: 10,
+    borderRadius: 10,
+    flexDirection: 'column',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  AmountBlindContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '50%',
+    borderColor: colors.palette.red4E,
+    borderWidth: 1,
+  } as ViewStyle,
+
+  CardsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: '50%',
+    borderColor: colors.palette.green22,
+    borderWidth: 1,
+  } as ViewStyle,
+
+  WinAmountContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  BlindsContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  WinAmountText: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+    color: colors.palette.green04,
+  } as TextStyle,
+
+  LabelText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey777,
+  } as TextStyle,
+
+  BlindIconValueContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    // height: 20,
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  BlindAmountText: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+  } as TextStyle,
+
+  BlindIcon: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
+
+  DateContainer: {
+    width: 100,
+    backgroundColor: colors.palette.blue04,
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    borderBottomRightRadius: 10,
+    borderTopLeftRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+    height: '15%',
+  },
+  Date: {
+    fontSize: 12,
+    lineHeight: 12,
+    color: colors.palette.white
+  },
+
+  HoleCardsContainer: {
+    flexDirection: 'row',
+    marginTop: 7,
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  cardIcon: {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderRadius: CARD_BORDER_RADIUS,
+    marginRight: 2
+  } as ViewStyle,
+
+  AbsolutePosition: {
+    position: 'absolute',
+  } as ViewStyle,
+
+  SelfCardsContainer: {
+    flex: 1,
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  CommunityCardsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  FlopContainer: {
+    flex: 1,
+    flexDirection: 'column'
+  } as ViewStyle,
+
+  TurnContainer: {
+    flex: 1,
+    flexDirection: 'column'
+  } as ViewStyle,
+
+  RiverContainer: {
+    flex: 1,
+    flexDirection: 'column'
+  } as ViewStyle,
+
+  GameTypeBadge: {
+    minWidth: 64,
+    minHeight: 20,
+    position: 'absolute',
+    top: -6,
+    left: 28,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+  } as ViewStyle,
+
+  GameTypeBadgeText: {
+    lineHeight: 19,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 })

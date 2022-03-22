@@ -45,11 +45,11 @@ export class GetWinnersUser implements BaseApiHandler {
       location: data.location,
       mobile: data.mobile,
       regDate: data.reg_date,
-      totalWinnings: data.total_winnings,
-      tournamentsWon: data.tournament_won,
-      tournamentsCashed: data.tournament_cashed,
-      tournamentsPlayed: data.tournament_played,
-      recentActivities: data.recent_activities.map((item) => {
+      totalWinnings: data.total_winnings || 0,
+      tournamentsWon: data.tournament_won || 0,
+      tournamentsCashed: data.tournament_cashed || 0,
+      tournamentsPlayed: data.tournament_played || 0,
+      recentActivities: data.recent_activities?.map((item) => {
         return {
           date: item.date,
           prize: item.prize,
@@ -57,12 +57,28 @@ export class GetWinnersUser implements BaseApiHandler {
           tournamentName: item.tournament_name,
         }
       }),
-      topScores: data.top_scores.map((item) => {
+      topScores: data.top_scores?.map((item) => {
         return {
           date: item.date,
           prize: item.prize,
           rank: item.rank,
           tournamentName: item.tournament_name,
+        }
+      }) || [],
+      topScoresCash: data.top_scores_cash?.map((item) => {
+        return {
+          miniGamesTypeId: item.mini_game_type_id,
+          smallBlind: item.small_blind,
+          bigBlind: item.big_blind,
+          potAmount: item.pot_amount,
+          stake: item.stake,
+          win: item.win,
+          profit: item.profit,
+          tableCards: item.table_cards,
+          playerCards: item.player_cards,
+          winType: item.win_type,
+          winResultType: item.win_result_type,
+          date: item.created_at,
         }
       }) || []
     }
