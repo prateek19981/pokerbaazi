@@ -186,7 +186,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
     }
   }
 
-  const renderItem = ({ item }) => {
+  const renderItem = useRef(({ item }) => {
     const playerCards = item.playerCards
     const tableCards = item.tableCards
     const flop = [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"]
@@ -237,7 +237,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         </View>
       </CardView>
     )
-  }
+  }).current
 
   return (
     <View style={styles.Container}>

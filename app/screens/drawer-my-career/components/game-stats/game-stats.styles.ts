@@ -344,7 +344,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HoleCardsContainer: {
     flexDirection: 'row',
     backgroundColor: colors.palette.transparent,
-    paddingLeft: 14
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   cardIcon: {
@@ -361,6 +361,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'column',
     justifyContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   CommunityCardsContainer: {
@@ -369,18 +370,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlopContainer: {
-    flex: 1,
-    flexDirection: 'column'
+    flex: 3,
+    flexDirection: 'column',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   TurnContainer: {
     flex: 1,
-    flexDirection: 'column'
+    flexDirection: 'column',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   RiverContainer: {
     flex: 1,
-    flexDirection: 'column'
+    flexDirection: 'column',
+    alignItems: 'flex-start'
   } as ViewStyle,
 
   GameTypeBadge: {
