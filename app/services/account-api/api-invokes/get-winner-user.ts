@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarIcon, getQueryString } from '@utils'
+import { getAvatarIcon, getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -68,6 +68,8 @@ export class GetWinnersUser implements BaseApiHandler {
         }
       }) || [],
       topScoresCash: data.top_scores_cash?.map((item) => {
+        const playerCards = item.player_cards ? item.player_cards.split(",") : []
+        const tableCards = item.table_cards ? item.table_cards.split(",") : []
         return {
           miniGamesTypeId: item.mini_game_type_id,
           smallBlind: item.small_blind,
@@ -76,8 +78,8 @@ export class GetWinnersUser implements BaseApiHandler {
           stake: item.stake,
           win: item.win,
           profit: item.profit,
-          tableCards: item.table_cards,
-          playerCards: item.player_cards,
+          tableCards: modifyCardsValue(tableCards),
+          playerCards: modifyCardsValue(playerCards),
           winType: item.win_type,
           winResultType: item.win_result_type,
           date: item.created_at,

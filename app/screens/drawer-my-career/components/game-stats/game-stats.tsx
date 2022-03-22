@@ -189,9 +189,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const renderItem = ({ item }) => {
     const playerCards = item.playerCards
     const tableCards = item.tableCards
-    const flop = tableCards.split(",").slice(0, 3)
-    const turn = [tableCards.split(",")[3]] || [""]
-    const river = [tableCards.split(",")[4]] || [""]
+    const flop = [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"]
+    const turn = [tableCards[3] || "card_back"]
+    const river = [tableCards[4] || "card_back"]
     return (
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
@@ -209,7 +209,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         </View>
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
-            <HoleCards overlap={true} holeCards={playerCards.split(",")}/>
+            <HoleCards overlap={true} holeCards={playerCards}/>
             <Text style={styles.LabelText}>Hole Cards</Text>
           </View>
           <View style={styles.CommunityCardsContainer}>
