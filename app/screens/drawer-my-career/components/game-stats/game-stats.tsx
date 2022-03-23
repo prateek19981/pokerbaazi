@@ -1,17 +1,25 @@
 import React, { useMemo, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity, Filter, IconCard, LoadProgress } from '@components'
+import {
+  CardView,
+  CareerProgressBar,
+  CircleProgress,
+  CircleProgressLabelValue,
+  CustomImage,
+  CustomTouchableOpacity,
+  Filter,
+  IconCard,
+  LoadProgress,
+  UserHandStats,
+} from '@components'
 import { colors, Icon, useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { DIALOG_STATE, GameVariants } from '@constants'
 
-import { CircleProgress, CircleProgressLabelValue, ProgressBar } from '../progress/progress'
-
 import { makeStyles } from './game-stats.styles'
-import { UserHandStats } from '../user-hand-stats/user-hand-stats'
 import { GameStatsProps } from './game-stats.props'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
@@ -264,8 +272,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                   pfr={pfr}
                 />
                 <View style={styles.CircleProgressLabelContainer}>
-                  <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openVPIPModal} value={vpip} label={'VPIP'} infoIconColor={colors.palette.grey777}/>
-                  <CircleProgressLabelValue color={colors.palette.green1D} onPress={openPFRModal} value={pfr} label={'PFR'} infoIconColor={colors.palette.grey777}/>
+                  <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openVPIPModal} value={vpip} label={'VPIP'} infoIconColor={colors.palette.grey92}/>
+                  <CircleProgressLabelValue color={colors.palette.green1D} onPress={openPFRModal} value={pfr} label={'PFR'} infoIconColor={colors.palette.grey92}/>
                 </View>
               </CardView>
               <CardView style={styles.CircularProgressContainer}>
@@ -273,11 +281,11 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                   VPIPProgressColor={colors.palette.green1D}
                   PFRProgressColor={colors.palette.yellowFFD}
                   vpip={wtsd}
-                  pfr={wsd}
+                  pfr={(wsd * wtsd / 100)}
                 />
                 <View style={styles.CircleProgressLabelContainer}>
-                   <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openWTSDModal} value={wtsd} label={'WTSD'} infoIconColor={colors.palette.grey777}/>
-                   <CircleProgressLabelValue color={colors.palette.green1D} onPress={openWSDModal} value={wsd} label={'WSD'} infoIconColor={colors.palette.grey777}/>
+                   <CircleProgressLabelValue color={colors.palette.yellowFFD} onPress={openWTSDModal} value={wtsd} label={'WTSD'} infoIconColor={colors.palette.grey92}/>
+                   <CircleProgressLabelValue color={colors.palette.green1D} onPress={openWSDModal} value={wsd} label={'WSD'} infoIconColor={colors.palette.grey92}/>
                 </View>
               </CardView>
             </View>
@@ -285,20 +293,20 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               <CardView style={styles.RowProgressContainer}>
                 <View style={styles.HorizontalProgressContentContainer}>
                   <View style={styles.SpaceBetweenRow}>
-                    <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grayCB} infoIconSize={13}/>
+                    <InfoIconTextWrapper text={'Steal'} textStyle={styles.StealText} onPress={openStealModal} infoIconColor={colors.palette.grey92} infoIconSize={13}/>
                   </View>
                   <View style={styles.StealProgressContainer}>
                     <Text style={styles.ProgressText}>{steal}%</Text>
-                    <ProgressBar progress={steal} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
+                    <CareerProgressBar progress={steal} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
                   </View>
                 </View>
                 <View style={styles.HorizontalProgressContentContainer}>
                   <View style={styles.SpaceBetweenRow}>
-                    <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal} infoIconColor={colors.palette.grey777} infoIconSize={13}/>
+                    <InfoIconTextWrapper text={'Check Raise'} textStyle={styles.StealText} onPress={openCheckRaiseModal} infoIconColor={colors.palette.grey92} infoIconSize={13}/>
                   </View>
                   <View style={styles.StealProgressContainer}>
                     <Text style={styles.ProgressText}>{checkRaise}%</Text>
-                    <ProgressBar progress={checkRaise} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
+                    <CareerProgressBar progress={checkRaise} barWidth={BAR_WIDTH} containerStyle={styles.ProgressContainer} />
                   </View>
                 </View>
               </CardView>

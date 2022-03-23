@@ -1,13 +1,10 @@
-import { CardView, CylindricalProgressBar } from '@components'
+import { CardView } from '../../card-view'
+import { CylindricalProgressBar } from '../../cylindrical-progress-bar'
 import { useTheme } from '@theme'
 import React from 'react'
 import { View, Text } from 'react-native'
 import { makeStyles } from './user-hand-stats.styles'
-
-interface UserHandStatsProps {
-    data: Array<any>
-    orientation?: boolean
-}
+import { UserHandStatsProps } from './user-hand-stats.props'
 
 export const UserHandStats: React.FunctionComponent<UserHandStatsProps> = (props) => {
   const { orientation, data } = props

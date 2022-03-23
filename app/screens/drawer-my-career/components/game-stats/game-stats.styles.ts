@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const CARD_WIDTH = 26
@@ -53,7 +53,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CircleProgressUpperTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -66,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CircleProgressLowerTitle: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     marginRight: 4,
     // borderWidth: 1
   } as TextStyle,
@@ -80,14 +80,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 18,
     lineHeight: 36,
     fontFamily: fonts.bold,
-    color: colors.palette.black00
+    color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   StealText: {
     fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     marginRight: 4
   } as ViewStyle,
 
@@ -295,7 +295,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LabelText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     lineHeight: 12,
     marginTop: 3,
   } as TextStyle,
@@ -354,8 +354,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
       width: 0,
       height: 0,
     },
-    shadowOpacity: 0.7,
-    shadowRadius: 2,
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
     elevation: 4,
   } as ViewStyle,
 

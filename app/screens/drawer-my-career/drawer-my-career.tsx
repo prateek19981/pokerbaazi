@@ -2,12 +2,12 @@ import React, { useRef, useState } from 'react'
 import { Animated, ScrollView, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
-import { styles } from './drawer-my-career.styles'
+import { makeStyles } from './drawer-my-career.styles'
 import { DrawerMyCareerHeader } from './components/drawer-my-career-header/drawer-my-career-header'
 import { CashGames } from './components/cash-games/cash-games'
 import { Tournaments } from './components/tournaments/tournaments'
 import { Career } from './components/career/career'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { CareerProps } from './drawer-my-career.props'
 import { useStores } from '@models'
@@ -17,6 +17,8 @@ const HEADER_MIN_HEIGHT = 66 + 30
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
 export const DrawerMyCareer: React.FunctionComponent<CareerProps> = observer(({ route }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
 

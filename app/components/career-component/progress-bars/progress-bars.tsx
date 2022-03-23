@@ -1,12 +1,26 @@
 import { StyleSheet, Text, View } from 'react-native'
 import React from 'react'
-import { styles } from './progress.styles'
+import { makeStyles } from './progress-bars.styles'
 import { Device } from '@utils'
-import { CustomSvgCharts, CustomTouchableOpacity, RNProgress } from '@components'
-import { colors, Icon, useTheme } from '@theme'
-import { makeStyles } from '../game-stats/game-stats.styles'
+import { CustomSvgCharts } from '../../custom-svg-charts'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
+import { RNProgress } from '../../rn-progress'
+import { Icon, useTheme } from '@theme'
+import {
+  CareerProgressBarProps,
+  CircleProgressLabelValueProps,
+  CircleProgressProps,
+  HorizontalProgressProps,
+  InfoIconTextWrapperProps,
+  StackedProgressProps,
+} from './progress-bars.props'
 
-export const CircleProgress = (props) => {
+export const CircleProgress: React.FunctionComponent<CircleProgressProps> = (
+  props,
+) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { VPIPProgressColor, PFRProgressColor, vpip, pfr, children } = props
   return (
     <View>
@@ -18,6 +32,7 @@ export const CircleProgress = (props) => {
         progress={vpip / 100}
         progressColor={PFRProgressColor}
         cornerRadius={0}
+        backgroundColor={isDark ? colors.palette.black08 : colors.palette.whiteEA}
       />
       <View style={StyleSheet.absoluteFill}>
         <CustomSvgCharts.ProgressCircle
@@ -36,9 +51,13 @@ export const CircleProgress = (props) => {
   )
 }
 
-const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
+export const InfoIconTextWrapper: React.FunctionComponent<InfoIconTextWrapperProps> = (
+  props,
+) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 } = props
 
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.CenteredRow}>
@@ -49,7 +68,12 @@ const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.
   )
 }
 
-export const CircleProgressLabelValue = (props) => {
+export const CircleProgressLabelValue: React.FunctionComponent<CircleProgressLabelValueProps> = (
+  props,
+) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { onPress, value, label, infoIconColor, color } = props
   return (
     <View style={styles.CircleProgressInfoContainer}>
@@ -68,7 +92,12 @@ export const CircleProgressLabelValue = (props) => {
   )
 }
 
-export const StackedProgress = (props) => {
+export const StackedProgress: React.FunctionComponent<StackedProgressProps> = (
+  props,
+) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { inactiveProgressColor, WTSDProgressColor, WSDProgressColor, WTSDProgress, WSDProgress } = props
 
   const progressWidth = Device.horizontalScale(325)
@@ -97,7 +126,9 @@ export const StackedProgress = (props) => {
   )
 }
 
-export const HorizontalProgress = (props) => {
+export const HorizontalProgress: React.FunctionComponent<HorizontalProgressProps> = (
+  props,
+) => {
   const {
     inactiveProgressColor,
     progressColor,
@@ -126,17 +157,28 @@ export const HorizontalProgress = (props) => {
   )
 }
 
-const BAR_WIDTH = 87
+export const CareerProgressBar: React.FunctionComponent<CareerProgressBarProps> = (
+  props,
+) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-export const ProgressBar = ({ progress = 0, barWidth = BAR_WIDTH, containerStyle }) => (
-  <View style={containerStyle || {}}>
-    <View style={[
-      styles.EmptyProgress,
-      { width: BAR_WIDTH }
-    ]} />
-    <View style={[
-      styles.ProgressContainer,
-      { width: progress ? (progress * 100) / BAR_WIDTH : 0 }
-    ]} />
-  </View>
-)
+  const {
+    progress = 0,
+    barWidth = 87,
+    containerStyle
+  } = props
+
+  return (
+    <View style={containerStyle || {}}>
+      <View style={[
+        styles.EmptyProgress,
+        { width: barWidth }
+      ]} />
+      <View style={[
+        styles.ProgressContainer,
+        { width: progress ? (progress * 100) / barWidth : 0 }
+      ]} />
+    </View>
+  )
+}
