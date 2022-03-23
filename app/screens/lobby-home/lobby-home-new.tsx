@@ -261,7 +261,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
       </CustomTouchableOpacity>
     )
-  }, [])
+  }, [isDark])
 
   const indicators = useRef({}).current
   const [wholeWidth, setWholeWidth] = useState({})
@@ -429,6 +429,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const renderSectionHeader = (section) => {
     const animatedButtonScale = new Animated.Value(1)
 
+    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
+
+    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
+
+
+
     const onPressIn = () => {
       AudioPlayer.playClickSound()
       Animated.timing(animatedButtonScale, {
@@ -456,26 +464,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           <View style={styles.SectionHeaderTextContainer}>
             {
               !(section.mainTitle === "") &&
-              <Text
-                style={[
-                  styles.SectionMainTitle,
-                  section.mainTitleStyle
-                    ? section.mainTitleStyle
-                    : homeConfigTheme.mainTitleStyle
-                ]}
-              >
+              <Text style={headerMainTitleStyle}>
                 {section.mainTitle}
               </Text>
             }
             {
               !(section.subTitle === "") &&
-              <Text
-                style={[
-                  styles.SectionSubTitle,
-                  section.subTitleStyle
-                    ? section.subTitleStyle
-                    : homeConfigTheme.subTitleStyle
-                ]}>
+              <Text style={headerSubTitleStyle}>
                 {section.subTitle}
               </Text>
             }
