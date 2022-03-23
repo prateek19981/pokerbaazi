@@ -8,6 +8,7 @@ import {
 } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab/tournament-leaderboard-tab'
 
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
+import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -26,6 +27,10 @@ export const LeaderboardsTopNavigator: FunctionComponent<LeaderboardsTopNavigato
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />
