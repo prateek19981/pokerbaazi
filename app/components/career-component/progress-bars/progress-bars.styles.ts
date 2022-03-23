@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CircleProgressContainer: { width: 140, height: 140 } as ViewStyle,
   ProgressDataContainer: { position: 'absolute', left: 0, right: 0, top: 17 } as ViewStyle,
   OverlappedProgressView: {
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
     fontSize: 20,
     lineHeight: 20,
     fontFamily: fonts.medium,
-    color: colors.palette.black00
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   CircleProgressUpperTitle: {
@@ -58,5 +58,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     alignContent: 'center',
     marginBottom: 6,
-  } as ViewStyle
+  } as ViewStyle,
+
+  CenteredRow: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    marginHorizontal: 0
+  } as ViewStyle,
 })

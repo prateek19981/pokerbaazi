@@ -24,6 +24,9 @@ import { ListItem } from './components/list-item/list-item'
 import { makeStyles } from './home-private-games.style'
 import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
+import CreateIcon from './assets/create.svg'
+import JoinIcon from './assets/join.svg'
+
 export interface HomePrivateGamesProps {
   navigation: any
   route: {
@@ -241,7 +244,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           style={styles.DropDownItem}
           onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }
         >
-          <Icon name={IconName} size={16} />
+          <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </CustomTouchableOpacity>
       ))}
@@ -255,7 +258,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.palette.white}
+        backgroundColor={colors.inverseWhiteBlackColor}
         overlayColor={colors.palette.transparent}
         popover={renderPopover()}
         height={customProps.dropDownHeight}
@@ -298,13 +301,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
           <Text style={styles.ButtonText}>Create Private Table</Text>
           <View style={styles.IconContainer}>
-            <CustomImage source={images['image_create']} style={styles.Icon} />
+            <CreateIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={18} width={18} />
           </View>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity onPress={() => { navigation.navigate('HomePrivateGamesJoinTableModal') }} style={styles.ActionButton}>
           <Text style={styles.ButtonText}>{translate(`privateTable.joinPrivateTableTitle`)}</Text>
           <View style={styles.IconContainer}>
-            <CustomImage source={images['image_join']} style={styles.Icon} />
+            <JoinIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={16} width={16} />
           </View>
         </CustomTouchableOpacity>
       </View>

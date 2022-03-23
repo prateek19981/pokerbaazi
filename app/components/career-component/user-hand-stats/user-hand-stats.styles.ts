@@ -5,7 +5,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     height: 198,
     borderRadius: 16,
-    backgroundColor: colors.palette.white,
     marginTop: 16,
     paddingLeft: 27,
     paddingRight: 20,
@@ -46,7 +45,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BetType: {
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     fontWeight: '400',
     fontFamily: fonts.regular,
     fontSize: 14,

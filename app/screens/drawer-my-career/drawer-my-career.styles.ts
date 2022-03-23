@@ -1,12 +1,12 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const TAB_WIDTH = Device.screenWidth / 2
 const TAB_INDICATOR_WIDTH = 80
 const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   IndicatorStyle: {
     backgroundColor: colors.palette.blue04,

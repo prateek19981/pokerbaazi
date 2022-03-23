@@ -1,7 +1,7 @@
-import { colors, fonts } from "@theme"
-import { StyleSheet, TextStyle, ViewStyle } from "react-native"
+import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     alignItems: 'center'
   } as ViewStyle,
@@ -12,8 +12,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontWeight: '400',
     lineHeight: 20,
-    color: colors.palette.black00,
-    opacity: 0.6
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ContentContainer: {
@@ -22,7 +21,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PercentageTextOrientation: {
-    transform: [{ rotate: '-90deg' }]
+    transform: [{rotate: '-90deg'}]
   } as TextStyle,
 
   ProgressBackgroundEllipse: {
@@ -32,7 +31,7 @@ export const styles = StyleSheet.create({
 
   ProgressBackgroundEllipseRowOrientation: {
     right: -5,
-    transform: [{ rotate: '90deg' }],
+    transform: [{rotate: '90deg'}],
     justifyContent: 'center'
   } as ViewStyle,
 
@@ -71,7 +70,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.palette.blue26,
     borderRadius: 11,
-    opacity: 0.5,
+    opacity:0.5,
   } as ViewStyle,
 
   ProgressBarEllipse: {
@@ -80,7 +79,7 @@ export const styles = StyleSheet.create({
 
   ProgressBarEllipseOrientation: {
     right: -5,
-    transform: [{ rotate: '90deg' }]
+    transform: [{rotate: '90deg'}]
   } as ViewStyle,
 
   ProgressBackgroundBottomCircle: {
@@ -88,10 +87,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HorizontalProgress: {
-    transform: [{ rotate: '90deg' }]
+    transform: [{rotate: '90deg'}]
   } as ViewStyle,
 
   VerticalProgress: {
-    transform: [{ rotate: '0deg' }]
-  } as ViewStyle
+    transform: [{rotate: '0deg'}]
+  } as ViewStyle,
 })

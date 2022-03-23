@@ -1,7 +1,8 @@
 import React from 'react'
 import { View, Text } from 'react-native'
 
-import { styles } from './transaction-status-breakup.styles'
+import { makeStyles } from './transaction-status-breakup.styles'
+import { useTheme } from '@theme'
 
 type ViewStatusProps = {
   data: any
@@ -9,10 +10,16 @@ type ViewStatusProps = {
 }
 
 const Dashes = ({ count }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   return <>{new Array(count).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.DashedLine} />)}</>
 }
 
 export const TransactionStatusBreakup = (props: ViewStatusProps) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { data, transaction } = props
 
   if (!data?.dropDownList) return null

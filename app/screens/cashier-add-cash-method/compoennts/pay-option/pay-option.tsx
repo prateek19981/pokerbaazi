@@ -3,9 +3,9 @@ import { Text, View } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images, payOptionImageName } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
-import { styles } from './pay-option.styles'
+import { makeStyles } from './pay-option.styles'
 
 interface PayOptionProps {
   onMorePress: () => void
@@ -25,6 +25,9 @@ const getBlockedOptionText = (options) => {
 }
 
 export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { onMorePress = () => {}, optionList = null, onOptionPress = () => {}, type = '', blockedOption } = props
   const singularCheck = ([...blockedOption] || [])?.length > 1 ? 'are' : 'is'
   const blockedOptionText = getBlockedOptionText(blockedOption)
