@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BankImageConatiner: {
     alignItems: 'center',
     minWidth: 36,
@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   NetBankingContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingTop: 12,
     paddingLeft: 20,
     paddingRight: 15,
@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   BanksWraper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    borderBottomColor: colors.palette.greyEB,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     borderBottomWidth: 1,
     paddingRight: 5,
   } as ViewStyle,
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
-    color: colors.palette.blue67
+    color: isDark ? colors.palette.white : colors.palette.blue67
   } as TextStyle,
 
   NoteContainer: {

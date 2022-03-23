@@ -363,26 +363,26 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       </>
     )
   }
-
+  const flag = false
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
-      {isLoading ? (
+      {flag ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
       ) : (
         <>
-          {depositInProcess && (
+          {flag && (
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true}/>
             </View>
           )}
+          <View style={styles.AddAmountContainer}>
+            <Text style={styles.AddAmountText}>Amount to be added</Text>
+            <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
+          </View>
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-            <View style={styles.AddAmountContainer}>
-              <Text style={styles.AddAmountText}>Amount to be added</Text>
-              <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
-            </View>
             {Device.isAndroid && (isPaytmAppExist || paytmWallet) && (recommendedSection())}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
             <Text style={styles.SectionTitleText}>UPI</Text>

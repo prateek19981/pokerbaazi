@@ -4,11 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
-import { colors, Icon } from '@theme'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
 
-import { styles } from './cashier-wallet-list.styles'
+import { makeStyles } from './cashier-wallet-list.styles'
 import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.WalletsList'
@@ -16,6 +16,9 @@ const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}
 
 export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const [depositInProcess, setDepositProcessStatus] = useState(false)
   const { amount, paymentMethods, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = rootStore.PaymentStore
@@ -63,7 +66,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onWalletPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <Text>{name}</Text>
+          <Text style={styles.NameContainer}>{name}</Text>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
         {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (

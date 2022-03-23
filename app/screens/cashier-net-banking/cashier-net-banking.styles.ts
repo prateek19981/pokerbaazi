@@ -1,11 +1,11 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   FullFlex: {
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SearchBoxContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     marginVertical: 20,
     marginHorizontal: 12,
     padding: 10,
@@ -21,15 +21,16 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SearchInput: {
-    flex: 1
+    flex: 1,
+    color: colors.inverseBlackWhiteColor,
   } as ViewStyle,
 
   BankNameContainer: {
     paddingHorizontal: 20,
     paddingVertical: 15,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
   } as ViewStyle,
 
   BankLabelContainer: {
@@ -37,6 +38,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
+
+  NameContainer: {
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
 
   AbsoluteCenter: {
     justifyContent: 'center',
@@ -51,7 +56,7 @@ export const styles = StyleSheet.create({
 
   AddAmountContainer: {
     height: 50,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.headerColor,
     flexDirection: 'row',
     paddingHorizontal: 16,
     justifyContent: 'space-between',
@@ -62,21 +67,21 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   NoteContainer: {
     flexDirection: 'row',
     paddingHorizontal: 5,
     marginTop: 7,
-    backgroundColor: colors.palette.greyF1,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.greyF1,
     borderLeftWidth: 2,
     borderLeftColor: colors.palette.goldFB,
     borderRadius: 2,
@@ -87,14 +92,14 @@ export const styles = StyleSheet.create({
   NoteBold: {
     fontFamily: fonts.medium,
     fontSize: 10,
-    color: colors.palette.greyD4D,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
     paddingHorizontal: 5
   } as TextStyle,
 
   Note: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    color: colors.palette.greyD4D,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
     marginRight: 15,
     paddingRight: 16
   } as TextStyle
