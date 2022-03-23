@@ -542,7 +542,7 @@ export const images = {
   'image_cash_emoji': getSource(require('../components/generic-error-lottie/assets/cash-emoji.png')),
   'image_offer': getSource(require('../screens/poker-special-series/offers/assets/offer.png')),
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
-  'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
+  'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.webp')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
   'progress_drag_icon': getSource(require('../components/linear-progress/assets/slider-drag-arrow.png')),
 
