@@ -363,17 +363,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       </>
     )
   }
-  const flag = false
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
-      {flag ? (
+      {isLoading ? (
         <View style={styles.AbsoluteCenter}>
           <LoadProgress visible={true}/>
         </View>
       ) : (
         <>
-          {flag && (
+          {depositInProcess && (
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true}/>
             </View>
