@@ -63,7 +63,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OnlinePlayerCountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'flex-start'
   } as ViewStyle,
 
   OnlinePlayerCount: {

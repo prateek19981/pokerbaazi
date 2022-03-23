@@ -1,10 +1,8 @@
 import React from 'react'
-import { Text } from 'react-native'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { Device } from '@utils'
-import { colors, fonts, useTheme } from '@theme'
-import { config } from '@config'
+import { useTheme } from '@theme'
 
 import { TabCurrentTickets } from '../../screens/drawer-my-tickets/components/tab-current-tickets/tab-current-tickets'
 import { TabPastTickets } from '../../screens/drawer-my-tickets/components/tab-past-tickets/tab-past-tickets'
@@ -25,12 +23,13 @@ export const DrawerMyTicketsTopNavigator: React.FunctionComponent<DrawerMyTicket
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
 
-  const width = Device.screenWidth
-
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
-      initialLayout={{ width: width, height: 100 }}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
     >
       {tabs.map(route => (
         <Tab.Screen

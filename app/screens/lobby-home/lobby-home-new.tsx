@@ -444,8 +444,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
     const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
-
-
     const onPressIn = () => {
       AudioPlayer.playClickSound()
       Animated.timing(animatedButtonScale, {
@@ -593,8 +591,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           centerComponent={getCenterComponent()}
           avatarImage={avatarImage}
           containerStyle={styles.HeaderContainer}
-          showUsername={!specialThemeAnthemConfig?.enabled}
           totalOnlinePlayers={totalPlayers}
+          showUsername={!specialThemeAnthemConfig?.enabled}
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
           barStyle={'light-content'}
         />
