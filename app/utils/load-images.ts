@@ -510,8 +510,6 @@ export const images = {
   'image_right_arrow': getSource(require('../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/right-arrow.png')),
   'image_up_arrow': getSource(require('../screens/drawer-hand-history-item-modal/assets/up-arrow.png')),
   'image_down_arrow': getSource(require('../screens/drawer-hand-history-item-modal/assets/down-arrow.png')),
-  'image_create': getSource(require('../screens/home-private-games/assets/create.png')),
-  'image_join': getSource(require('../screens/home-private-games/assets/join.png')),
   'image_share': getSource(require('../screens/home-private-games/assets/share.png')),
   'image_timer_left': getSource(require('../screens/home-private-games/assets/time-left.png')),
   'image_red_delete': getSource(require('../screens/home-private-games/assets/red-delete.png')),
