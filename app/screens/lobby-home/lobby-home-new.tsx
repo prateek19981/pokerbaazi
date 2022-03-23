@@ -44,7 +44,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const { recentlyPlayedCashGames } = store.PokerTables
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, totalPlayers } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -74,6 +74,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     (async () => {
       if (isFocused && store.isLobbyConnected) {
         await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+        store.AuthStore.getOnlineUsers()
       }
     })()
   }, [store.isLobbyConnected, isFocused])
@@ -584,6 +585,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           centerComponent={getCenterComponent()}
           avatarImage={avatarImage}
           containerStyle={styles.HeaderContainer}
+          totalOnlinePlayers={totalPlayers}
           showUsername={!specialThemeAnthemConfig?.enabled}
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
           barStyle={'light-content'}
