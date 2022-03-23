@@ -240,6 +240,7 @@ export const palette = {
   greyBDB: '#BDBDBE',
   greyA6A: '#A6A7A9',
   grey6B: '#6B6464',
+  grey646: '#646668',
   greyC8: '#C8C8C8',
 
   orange: '#FBA928',
@@ -308,6 +309,7 @@ export const palette = {
   green35C: '#35C759',
   greenA1: '#15A112',
   green44A: '#44A527',
+  green00E: '#00E168',
   green36F: '#36F097',
   green1D: '#1DBF7E',
 
