@@ -1,27 +1,34 @@
 import React, { useMemo, useRef } from 'react'
-import { View, Text, ScrollView, FlatList } from 'react-native'
+import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { CardView, CustomImage, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { CardView, CustomImage, LoadProgress, TournamentScore } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
 
-import { styles } from './career-styles'
+import { makeStyles } from './career.styles'
 import Medal from '../../assets/medal.svg'
 import Trophy from '../../assets/trophy.svg'
 import Cup from '../../assets/cup.svg'
+import { useTheme } from '@theme'
 
 interface CareerProps {
   userId: number
 }
 
 export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { userId } = props
   const store = useStores()
-  const { userData, isUserDetailLoading, fetchUserDetails } = store.WinnersStore
+  const { userData, isUserDetailLoading } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
 
   useMemo(() => {
-    fetchUserDetails('LobbyWinnersModal', userId)
+    store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+    return () => {
+      store.WinnersStore.resetWinnerUserData()
+    }
   }, [userId])
 
   const statsInfo = [
@@ -35,44 +42,20 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
     ],
   ]
 
-  const itemSeparator = useRef(() => <View style={{ width: 24 }} />).current
-  const topScoresKeyExtractor = ({ item, index }) => `top-scores-${index}`
-  const recentlyPlayedKeyExtractor = ({ item, index }) => `recently-played-${index}`
-
   const renderItem = useRef(({ item }) => {
     return (
-        <CardView style={styles.ListItemContainer}>
-          <View style={styles.RankContainer}>
-            <Text style={[styles.RankText, item.rank.toString().length > 2 && styles.RankTextSmall]}>
-              {item.rank}
-            </Text>
-            <Text style={styles.RankLabel}>
-              Rank
-            </Text>
-          </View>
-          <View style={styles.NameContainer}>
-            <Text style={styles.TournamentName} numberOfLines={1}>
-              {item.tournamentName}
-            </Text>
-            <View style={styles.PrizeContainer}>
-              <Text style={styles.PrizeLabel}>Prize:</Text>
-              <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-              <Text style={styles.Prize}>
-                {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}
-              </Text>
-            </View>
-          </View>
-          <View style={styles.DateContainer}>
-            <Text style={styles.Date}>
-              {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
-            </Text>
-          </View>
-        </CardView>
+        <TournamentScore
+          rank={item.rank}
+          tournamentName={item.tournamentName}
+          prizeCoinTypeId={item.prizeCoinTypeId}
+          prize={item.prize}
+          date={item.date}
+        />
     )
   }).current
 
   if (isUserDetailLoading) {
-    return <View style={styles.Container}><LoadProgress visible={true}/></View>
+    return <View style={styles.AbsoluteCenter}><LoadProgress visible={true}/></View>
   }
 
   return (
@@ -117,14 +100,6 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
                   )
                 })
               }
-              {/* <FlatList */}
-              {/*  data={topScores} */}
-              {/*  renderItem={renderItem} */}
-              {/*  horizontal={false} */}
-              {/*  ItemSeparatorComponent={itemSeparator} */}
-              {/*  showsHorizontalScrollIndicator={false} */}
-              {/*  keyExtractor={topScoresKeyExtractor} */}
-              {/* /> */}
             </View>
           : null
       }
@@ -143,14 +118,6 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
               )
             })
           }
-          {/* <FlatList */}
-          {/*  data={recentActivities} */}
-          {/*  renderItem={renderItem} */}
-          {/*  horizontal={false} */}
-          {/*  ItemSeparatorComponent={itemSeparator} */}
-          {/*  showsHorizontalScrollIndicator={false} */}
-          {/*  keyExtractor={recentlyPlayedKeyExtractor} */}
-          {/* /> */}
         </View> : null
       }
     </ScrollView>

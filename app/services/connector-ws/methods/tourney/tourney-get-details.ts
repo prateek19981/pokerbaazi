@@ -34,6 +34,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
 
   if (mainTourneyDetails) {
 
+    data.isOffline = this.parseBool(this.parseInt(mainTourneyDetails.BPT) || 0) || false
     data.description = this.parseString(mainTourneyDetails.tournmentDesc)
     data.prizeAmount = this.parseFloat(mainTourneyDetails.tournmentPrize)
     data.reEntries = this.parseInt(mainTourneyDetails.tournmentRebuyInCount)

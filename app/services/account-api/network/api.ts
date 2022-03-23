@@ -135,6 +135,7 @@ import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
 import { GetPokerSchoolBadgeInfo } from '../api-invokes/get-school-badge-info'
+import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournament-reg-status'
 
 /**
  * Manages all requests to the API.
@@ -1102,5 +1103,12 @@ export class Api {
   */
   static async getUserJoinedRooms(): Promise<Types.APIResult> {
     return new GetUserJoinedRooms().invoke()
+  }
+
+  /**
+   * Game login
+   */
+  static async getOfflineTournamentRegStatus(params) {
+    return new OfflineTournamentRegStatus().invoke(params)
   }
 }

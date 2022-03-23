@@ -20,7 +20,9 @@ export const WinnersModel = types
       tournamentsWon: 0,
       tournamentsCashed: 0,
       tournamentsPlayed: 0,
-      recentActivities: []
+      recentActivities: [],
+      topScores: [],
+      topScoresCash: []
     },
     totalRecords: 0,
     isUserDetailLoading: true,
@@ -36,6 +38,23 @@ export const WinnersModel = types
     updateWinnerUserData: (data) => {
       self.userData = data
     },
+    resetWinnerUserData: () => {
+      self.userData = {
+        userName: '',
+        fullName: '',
+        image: 0,
+        mobile: '',
+        location: '',
+        regDate: '',
+        totalWinnings: 0,
+        tournamentsWon: 0,
+        tournamentsCashed: 0,
+        tournamentsPlayed: 0,
+        recentActivities: [],
+        topScores: [],
+        topScoresCash: []
+      }
+    }
   }))
   .actions(self => ({
 
@@ -62,10 +81,13 @@ export const WinnersModel = types
       }
     }),
 
-    fetchUserDetails: flow(function* (screenId: string, winnerId: number, noToaster = false) {
+    fetchUserDetails: flow(function* (screenId: string, winnerId: number, noToaster = false, infoParams = []) {
       const params = [
         { key: 'winner_id', value: winnerId },
       ]
+      if (infoParams.length) {
+        params.push({ key: 'info_params', value: infoParams })
+      }
       try {
         self.isUserDetailLoading = true
         const { msg } = yield Api.getWinnersUser(params)

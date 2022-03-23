@@ -242,6 +242,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                                   ref={ref => {
                                     imagesRef[item.key][i] = ref }}
                                   source={images['image_blue_tick']}
+                                  tintColor={isDark ? colors.palette.white : colors.palette.blue04}
                                   style={[
                                     styles.CheckedIcon,
                                     option.selected ? styles.Active : styles.InActive

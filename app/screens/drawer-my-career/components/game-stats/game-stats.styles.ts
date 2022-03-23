@@ -1,6 +1,10 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 import { Device } from '@utils'
+
+const CARD_WIDTH = 26
+const CARD_HEIGHT = 86 / 58 * CARD_WIDTH
+const CARD_BORDER_RADIUS = 5
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -9,11 +13,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AbsoluteCenter: {
-
+    top: Device.screenHeight / 6
   } as ViewStyle,
 
   Wrapper: {
-    padding: 15
+    padding: 15,
+    paddingBottom: 40,
   } as ViewStyle,
 
   CircularProgressContainer: {
@@ -48,7 +53,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CircleProgressUpperTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
   } as TextStyle,
 
   CircleProgressLowerText: {
@@ -61,7 +66,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CircleProgressLowerTitle: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     marginRight: 4,
     // borderWidth: 1
   } as TextStyle,
@@ -75,14 +80,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 18,
     lineHeight: 36,
     fontFamily: fonts.bold,
-    color: colors.palette.black00
+    color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   StealText: {
     fontSize: 14,
     lineHeight: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.grey777,
+    color: colors.palette.grey92,
     marginRight: 4
   } as ViewStyle,
 
@@ -206,8 +211,213 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     marginTop: -40,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    alignContent: 'center',
+    width: 140,
+  } as ViewStyle,
+
+  ScoreContainer: {
+    flex: 1,
+    marginVertical: 36,
+  } as ViewStyle,
+
+  ScoreTitleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  } as ViewStyle,
+
+  ImageIcon: {
+    width: 32,
+    height: 40
+  } as ImageStyle,
+
+  ScoreTitle: {
+    fontSize: 16,
+    lineHeight: 19.2,
+    fontFamily: fonts.semibold,
+    marginLeft: 7
+  },
+  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
+
+  ListItemContainer: {
+    height: 170,
+    marginVertical: 10,
+    borderRadius: 10,
+    // width: 344,
+  } as ViewStyle,
+
+  AmountBlindContainer: {
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 20,
+  } as ViewStyle,
+
+  CardsContainer: {
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    paddingHorizontal: 10,
+  } as ViewStyle,
+
+  WinAmountContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 40,
+    width: 64
+  } as ViewStyle,
+
+  BlindsContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 40,
+    width: 64
+  } as ViewStyle,
+
+  WinAmountText: {
+    fontSize: 20,
+    fontFamily: fonts.medium,
+    color: colors.palette.green04,
+    lineHeight: 22
+  } as TextStyle,
+
+  LabelText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey92,
+    lineHeight: 12,
+    marginTop: 3,
+  } as TextStyle,
+
+  LabelTextCards: {
+    marginTop: 6,
+  } as TextStyle,
+
+  BlindIconValueContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  BlindAmountText: {
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.black00,
+    lineHeight: 18,
+    marginLeft: 4
+  } as TextStyle,
+
+  BlindIcon: {
+    width: 20,
+    height: 20
+  } as ImageStyle,
+
+  DateContainer: {
+    width: 86,
+    backgroundColor: colors.palette.blue04,
+    position: 'absolute',
+    right: 0,
+    bottom: 0,
+    borderBottomRightRadius: 10,
+    borderTopLeftRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
-    alignContent: 'center'
+    alignContent: 'center',
+    height: 16,
+  },
+  Date: {
+    fontSize: 10,
+    lineHeight: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular
+  },
+
+  HoleCardsContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.transparent,
+    justifyContent: 'flex-start',
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 3,
+    elevation: 4,
   } as ViewStyle,
+
+  cardIcon: {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderRadius: 2,
+  } as ViewStyle,
+
+  AbsolutePosition: {
+    position: 'absolute',
+  } as ViewStyle,
+
+  SelfCardsContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    paddingLeft: 10
+  } as ViewStyle,
+
+  CommunityCardsContainer: {
+    flex: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  FlopContainer: {
+    flex: 3,
+    flexDirection: 'column',
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
+  TurnContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
+  RiverContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'flex-start'
+  } as ViewStyle,
+
+  GameTypeBadge: {
+    minWidth: 62,
+    minHeight: 16,
+    position: 'absolute',
+    top: -6,
+    left: 28,
+    borderRadius: 4,
+    overflow: 'hidden',
+    elevation: 1000,
+  } as ViewStyle,
+
+  GameTypeBadgeText: {
+    lineHeight: 19,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  BlindsLabelText: {
+    marginTop: 4
+  }
 })

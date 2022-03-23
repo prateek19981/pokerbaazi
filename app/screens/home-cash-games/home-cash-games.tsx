@@ -259,7 +259,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
-          <Icon name={IconName} size={16} />
+          <Icon style={styles.IconStyle} name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </CustomTouchableOpacity>
       ))}
@@ -273,7 +273,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.palette.white}
+        backgroundColor={colors.inverseWhiteBlackColor}
         overlayColor={colors.palette.transparent}
         popover={renderPopover()}
         height={customProps.dropDownHeight}
