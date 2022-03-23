@@ -67,12 +67,12 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
               item.prizeCoinTypeId === 8
                 ? <TicketPrize />
                 : <View style={styles.PrizeContainer}>
-                  <Text style={styles.PrizeLabel}>Prize:</Text>
-                  <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
-                  <Text style={styles.Prize}>
-                    {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}{}
-                  </Text>
-                </View>
+                    <Text style={styles.PrizeLabel}>Prize:</Text>
+                    <CustomImage source={images['image_cash']} style={styles.PrizeImage} />
+                    <Text style={styles.Prize}>
+                      {'\u20B9'}{convertNumberToCommasKLC(item.prize, false, true)}{}
+                    </Text>
+                  </View>
             }
           </View>
           <View style={styles.DateContainer}>

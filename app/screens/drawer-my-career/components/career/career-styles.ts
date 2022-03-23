@@ -125,21 +125,21 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   TournamentName: {
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 14.4,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     width: 300,
   },
   PrizeContainer: {
     flexDirection: 'row',
     marginTop: 10,
     alignContent: 'center',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     justifyContent: 'center',
   },
   PrizeLabel: {
     fontSize: 14,
-    lineHeight: 14.4,
+    lineHeight: 17,
     color: colors.palette.grey92
   },
   PrizeImage: {
@@ -148,10 +148,10 @@ export const styles = StyleSheet.create({
     marginLeft: 10
   },
   Prize: {
-    marginLeft: 2,
+    marginLeft: 4,
     fontFamily: fonts.semibold,
-    fontSize: 16,
-    lineHeight: 19.2
+    fontSize: 18,
+    lineHeight: 20,
   },
   PrizeTicket: {
     marginLeft: 3,
