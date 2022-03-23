@@ -5,7 +5,7 @@ import { useStores } from '@models'
 import { CardView, CustomImage, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 
-import { styles } from './career-styles'
+import { styles } from './career.styles'
 import Medal from '../../assets/medal.svg'
 import Trophy from '../../assets/trophy.svg'
 import Cup from '../../assets/cup.svg'

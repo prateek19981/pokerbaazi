@@ -79,8 +79,7 @@ export const styles = StyleSheet.create({
   ClockContainer: { marginTop: 12, marginHorizontal: 16 },
   ListItemContainer: {
     flex: 1,
-    // width: 280,
-    height: 69,
+    height: 80,
     marginVertical: 10,
     // marginHorizontal: 16,
     borderRadius: 10,
