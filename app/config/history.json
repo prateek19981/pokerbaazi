@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-03-23T05:17:06.365Z",
+    "version": "2.1.134+staging-test.soft",
+    "changes": [
+      "Splash Changes, Theme Changes and Offline Tournament Changes"
+    ]
+  },
+  {
     "time": "2022-03-11T02:05:54.681Z",
     "version": "2.1.123+release.soft.force",
     "changes": [
