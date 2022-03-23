@@ -5,6 +5,7 @@ import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles
 import { observer } from 'mobx-react-lite'
 import { Summary } from '../../screens/drawer-hand-history-item-modal/components/summary/summary'
 import { Detail } from '../../screens/drawer-hand-history-item-modal/components/detail/detail'
+import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -22,6 +23,10 @@ export const DrawerHandHistoryItemModalTopNavigator: FunctionComponent<DrawerHan
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

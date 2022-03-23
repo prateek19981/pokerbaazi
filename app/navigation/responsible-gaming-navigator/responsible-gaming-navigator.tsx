@@ -6,6 +6,7 @@ import { DepositLimit } from '../../screens/cashier-responsible-gaming/component
 import { OFCLimit } from '../../screens/cashier-responsible-gaming/components/ofc-limit/ofc-limit'
 import { SelfExclusion } from '../../screens/cashier-responsible-gaming/components/self-exclusion/self-exclusion'
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
+import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -25,6 +26,10 @@ export const ResponsibleGamingTopNavigator: React.FunctionComponent<ResponsibleG
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />
