@@ -4,6 +4,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useTheme } from '@theme'
 import { TransactionType } from '@constants'
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
+import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -41,7 +42,14 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
   const { tab } = route?.params || {}
 
   return (
-    <Tab.Navigator initialRouteName={tab} screenOptions={topTabBarScreenOptions}>
+    <Tab.Navigator
+      initialRouteName={tab}
+      screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
+    >
       {
         tabs.map(({ name, transactionType }) => {
           return (

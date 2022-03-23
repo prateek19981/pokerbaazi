@@ -8,6 +8,7 @@ import { CashGameHandHistory } from '../../screens/drawer-hand-history/component
 import { TournamentHandHistory } from '../../screens/drawer-hand-history/components/tournaments/tournaments'
 
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
+import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -25,6 +26,10 @@ export const DrawerHandHistoryTopNavigator: React.FunctionComponent<DrawerHandHi
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
+      }}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

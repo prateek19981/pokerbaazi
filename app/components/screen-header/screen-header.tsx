@@ -66,12 +66,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
       {showUsername && <View style={styles.UserNameContainer}>
-        <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
-        <View style={styles.OnlinePlayerCountContainer}>
-          <View style={styles.OnlineIcon}/>
-          <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} online</Text>
-        </View>
-      </View>}
+              <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
+               <View style={styles.OnlinePlayerCountContainer}>
+                  <View style={styles.OnlineIcon}/>
+                 <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} online</Text>
+              </View>
+          </View>}
     </CustomTouchableOpacity>
   )
 

@@ -237,9 +237,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     lineHeight: 19.2,
     fontFamily: fonts.semibold,
-    marginLeft: 7
+    marginLeft: 7,
+    color: colors.inverseBlackWhiteColor
   },
-  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
+  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light, color: colors.inverseBlackWhiteColor },
 
   ListItemContainer: {
     height: 170,
@@ -315,7 +316,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BlindAmountText: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     lineHeight: 18,
     marginLeft: 4
   } as TextStyle,
