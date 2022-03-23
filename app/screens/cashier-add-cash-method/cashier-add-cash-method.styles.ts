@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddAmountContainer: {
     height: 50,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.headerColor,
     flexDirection: 'row',
     paddingHorizontal: 16,
     justifyContent: 'space-between',
@@ -114,20 +114,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   SectionTitleText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey67,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 15,
     marginVertical: 13
   } as TextStyle,

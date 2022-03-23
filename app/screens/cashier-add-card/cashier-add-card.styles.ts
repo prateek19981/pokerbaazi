@@ -1,10 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
-export const styles = StyleSheet.create({
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddAmountContainer: {
     height: 50,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.headerColor,
     flexDirection: 'row',
     paddingHorizontal: 16,
     justifyContent: 'space-between',
@@ -15,14 +16,14 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AbsoluteCenter: {
@@ -38,7 +39,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   ContentContainer: {
@@ -90,7 +91,7 @@ export const styles = StyleSheet.create({
     marginHorizontal: 10,
     marginTop: 9,
     marginBottom: 22,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     borderRadius: 5,
     height: 50,
     justifyContent: 'center',

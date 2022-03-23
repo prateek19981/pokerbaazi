@@ -49,7 +49,7 @@ const DropDownArrow = ({ label, isVisible, isStatusDetailVisible, onPress }) => 
     return (
       <CustomTouchableOpacity style={styles.ViewStatusButton} onPress={onPress}>
         <Text style={styles.ViewStatusText}>{label}</Text>
-        {isStatusDetailVisible ? <ArrowUp /> : <ArrowDown />}
+        {isStatusDetailVisible ? <ArrowUp fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} /> : <ArrowDown fill={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
       </CustomTouchableOpacity>
     )
   } else {

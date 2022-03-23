@@ -1,7 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ViewStatusInnerContainer: {
     marginTop: 14,
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
     height: 10,
     width: 10,
     borderRadius: 5,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
@@ -42,7 +41,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StatusCircleActive: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     height: 6,
     width: 6,
     borderRadius: 3
@@ -67,19 +66,19 @@ export const styles = StyleSheet.create({
 
   LabelText: {
     fontSize: 14,
-    color: colors.palette.black,
+    color: colors.palette.inverseBlackWhiteColor,
     top: -5
   } as ViewStyle,
 
   LabelTextActive: {
     fontSize: 14,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     top: -5
   } as ViewStyle,
 
   SubLabelText: {
     fontSize: 12,
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
     top: -5
   } as ViewStyle,
 })

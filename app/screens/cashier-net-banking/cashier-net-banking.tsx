@@ -5,10 +5,10 @@ import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
 
-import { styles } from './cashier-net-banking.styles'
+import { makeStyles } from './cashier-net-banking.styles'
 import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.NetBanking'
@@ -16,6 +16,9 @@ const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
 export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
@@ -62,7 +65,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <Text>{label}</Text>
+          <Text style={styles.NameContainer}>{label}</Text>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
         {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (

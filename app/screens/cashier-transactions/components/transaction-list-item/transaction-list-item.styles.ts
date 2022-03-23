@@ -46,7 +46,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeftTextType: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   LeftTextStatusContainer: {
@@ -124,7 +124,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ViewStatusText: {
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.medium,
