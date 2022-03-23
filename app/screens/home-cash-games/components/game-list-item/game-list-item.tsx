@@ -116,7 +116,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         </View>
         {item.isRit && isZoomGame &&
           <View style={styles.RITBlock}>
-            <CustomImage source={images['rit-icon']} height={10} width={27}/>
+            <CustomImage source={images['rit_icon']} height={10} width={27}/>
             {/* <Text style={styles.RITText}>Run It Twice</Text> */}
           </View>
         }
