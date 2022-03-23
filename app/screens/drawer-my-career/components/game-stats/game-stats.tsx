@@ -40,15 +40,15 @@ const HoleCards = (props) => {
         style={[
           styles.cardIcon,
           { marginRight: overlap ? 0 : 3 },
-          { left: overlap ? (-i * 5) : 0 }
+          { left: overlap ? (-i * 3) : 0 }
         ]}
       />
     )
   }
   return (
-    <View style={styles.HoleCardsContainer} >
+    <CardView style={styles.HoleCardsContainer} >
       {cards}
-    </View>
+    </CardView>
   )
 }
 
@@ -210,20 +210,20 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
             <HoleCards overlap={true} holeCards={playerCards}/>
-            <Text style={styles.LabelText}>Hole Cards</Text>
+            <Text style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</Text>
           </View>
           <View style={styles.CommunityCardsContainer}>
             <View style={styles.FlopContainer}>
               <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
-              <Text style={styles.LabelText}>Flop</Text>
+              <Text style={[styles.LabelText, styles.LabelTextCards]}>Flop</Text>
             </View>
             <View style={styles.TurnContainer}>
               <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
-              <Text style={styles.LabelText}>Turn</Text>
+              <Text style={[styles.LabelText, styles.LabelTextCards]}>Turn</Text>
             </View>
             <View style={styles.RiverContainer}>
               <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
-              <Text style={styles.LabelText}>River</Text>
+              <Text style={[styles.LabelText, styles.LabelTextCards]}>River</Text>
             </View>
           </View>
         </View>
@@ -309,7 +309,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
               showCashTopScores && topScoresCash?.length
                 ? <View style={styles.ScoreContainer}>
                     <View style={styles.ScoreTitleContainer}>
-                      <CustomImage source={images['my_career_clock']} style={styles.ImageIcon} />
+                      <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
                       <Text style={styles.ScoreTitle}>
                         Top 5 Hands <Text style={styles.ScoreSubText}>(Last 6 Months)</Text>
                       </Text>

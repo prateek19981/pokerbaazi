@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-const CARD_WIDTH = 30
+const CARD_WIDTH = 26
 const CARD_HEIGHT = 86 / 58 * CARD_WIDTH
 const CARD_BORDER_RADIUS = 5
 
@@ -242,10 +242,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light },
 
   ListItemContainer: {
-    height: 150,
+    height: 170,
     marginVertical: 10,
     borderRadius: 10,
-    width: 344,
+    // width: 344,
   } as ViewStyle,
 
   AmountBlindContainer: {
@@ -260,7 +260,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignContent: 'center',
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     paddingVertical: 14,
     paddingHorizontal: 10,
   } as ViewStyle,
@@ -286,10 +286,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   WinAmountText: {
-    fontSize: 18,
+    fontSize: 20,
     fontFamily: fonts.medium,
     color: colors.palette.green04,
-    lineHeight: 21.6
+    lineHeight: 22
   } as TextStyle,
 
   LabelText: {
@@ -298,6 +298,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey777,
     lineHeight: 12,
     marginTop: 3,
+  } as TextStyle,
+
+  LabelTextCards: {
+    marginTop: 6,
   } as TextStyle,
 
   BlindIconValueContainer: {
@@ -309,16 +313,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BlindAmountText: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.black00,
-    lineHeight: 16.8,
+    lineHeight: 18,
     marginLeft: 4
   } as TextStyle,
 
   BlindIcon: {
-    width: 12,
-    height: 12
+    width: 20,
+    height: 20
   } as ImageStyle,
 
   DateContainer: {
@@ -344,12 +348,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HoleCardsContainer: {
     flexDirection: 'row',
     backgroundColor: colors.palette.transparent,
-    justifyContent: 'flex-start'
+    justifyContent: 'flex-start',
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.7,
+    shadowRadius: 2,
+    elevation: 4,
   } as ViewStyle,
 
   cardIcon: {
-    width: 24,
-    height: 33,
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
     borderRadius: 2,
   } as ViewStyle,
 
