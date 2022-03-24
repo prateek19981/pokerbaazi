@@ -498,6 +498,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     borderBottomWidth: 0.5,
     borderBottomColor: colors.palette.black45,
+    display: 'none',
   } as ViewStyle,
 
   TournamentScoreNameDateContainer: {

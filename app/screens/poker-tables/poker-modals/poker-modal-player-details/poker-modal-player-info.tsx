@@ -202,97 +202,127 @@ export const PlayerInfo = memo(
 
     const tournamentTopScores = [
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current
     ]
 
     const tournamentRecentScores = [
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current,
       useRef(
-        tournamentScoreRow.map((item, index) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
+        {
+          ref: { current: null },
+          data: tournamentScoreRow.map((item, index) => {
+            return {
+              title: item.title,
+              label: item.label,
+              ref: { current: null },
+            }
+          })
+        }
       ).current
     ]
 
@@ -386,6 +416,9 @@ export const PlayerInfo = memo(
             })
           })
           if (topScores) {
+            tournamentTopScores.forEach((item, itemIndex) => {
+              item.ref.current.setNativeProps({ display: 'none' })
+            })
             topScores.forEach((topScore, topScoreIndex) => {
               const tournamentTopScore = [
                 topScore?.tournamentName.toString() || '',
@@ -394,16 +427,24 @@ export const PlayerInfo = memo(
                 topScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(topScore?.prize || 0, true, false, true).toString(),
                 topScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
               ]
-              tournamentTopScores[topScoreIndex].forEach((item, itemIndex) => {
+              tournamentTopScores[topScoreIndex].data.forEach((item, itemIndex) => {
                 if (itemIndex <= 3) {
                   item.ref.current.setNativeProps({ text: tournamentTopScore[itemIndex] })
                 } else if (itemIndex === 4) {
                   item.ref.current.setNativeProps({ source: tournamentTopScore[itemIndex] })
                 }
               })
+              tournamentTopScores[topScoreIndex].ref.current.setNativeProps({ display: 'flex' })
+            })
+          } else {
+            tournamentTopScores.forEach((item, itemIndex) => {
+              item.ref.current.setNativeProps({ display: 'none' })
             })
           }
           if (recentActivities) {
+            tournamentRecentScores.forEach((item, itemIndex) => {
+              item.ref.current.setNativeProps({ display: 'none' })
+            })
             recentActivities.forEach((recentScore, recentScoreIndex) => {
               const tournamentRecentScore = [
                 recentScore?.tournamentName.toString() || '',
@@ -412,13 +453,18 @@ export const PlayerInfo = memo(
                 recentScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(recentScore?.prize || 0, true, false, true).toString(),
                 recentScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
               ]
-              tournamentRecentScores[recentScoreIndex].forEach((item, itemIndex) => {
+              tournamentRecentScores[recentScoreIndex].data.forEach((item, itemIndex) => {
                 if (itemIndex <= 3) {
                   item.ref.current.setNativeProps({ text: tournamentRecentScore[itemIndex] })
                 } else if (itemIndex === 4) {
                   item.ref.current.setNativeProps({ source: tournamentRecentScore[itemIndex] })
                 }
               })
+              tournamentRecentScores[recentScoreIndex].ref.current.setNativeProps({ display: 'flex' })
+            })
+          } else {
+            tournamentRecentScores.forEach((item, itemIndex) => {
+              item.ref.current.setNativeProps({ display: 'none' })
             })
           }
         } else {
@@ -575,21 +621,21 @@ export const PlayerInfo = memo(
             {
               tournamentTopScores.map((row, rowIndex) => {
                 return (
-                  <View style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
+                  <View ref={row.ref} style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
                     <View style={styles.TournamentScoreNameDateContainer}>
-                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row[0].ref} editable={false}
+                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
                         underlineColorAndroid={null}
                         defaultValue={'-'}/>
-                      <TextInput style={styles.TournamentDateText} ref={row[2].ref} editable={false}
+                      <TextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
                         underlineColorAndroid={null}
                         defaultValue={'-'}/>
                     </View>
                     <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage ref={row[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                      <TextInput style={styles.TournamentPrizeText} ref={row[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                      <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                      <TextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                     </View>
                     <View style={styles.TournamentRankContainer}>
-                      <TextInput style={styles.TournamentRankValueText} ref={row[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                      <TextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                       <Text style={styles.TournamentRankLabelText}>Rank</Text>
                     </View>
                   </View>
@@ -601,21 +647,21 @@ export const PlayerInfo = memo(
             {
               tournamentRecentScores.map((row, rowIndex) => {
                 return (
-                  <View style={styles.TournamentScoreContainer} key={`recent-score${rowIndex}`}>
+                  <View ref={row.ref} style={styles.TournamentScoreContainer} key={`recent-score${rowIndex}`}>
                     <View style={styles.TournamentScoreNameDateContainer}>
-                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row[0].ref} editable={false}
+                      <TextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
                         underlineColorAndroid={null}
                         defaultValue={'-'}/>
-                      <TextInput style={styles.TournamentDateText} ref={row[2].ref} editable={false}
+                      <TextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
                         underlineColorAndroid={null}
                         defaultValue={'-'}/>
                     </View>
                     <View style={styles.TournamentScorePrizeContainer}>
-                      <CustomImage ref={row[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                      <TextInput style={styles.TournamentPrizeText} ref={row[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                      <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
+                      <TextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                     </View>
                     <View style={styles.TournamentRankContainer}>
-                      <TextInput style={styles.TournamentRankValueText} ref={row[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
+                      <TextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
                       <Text style={styles.TournamentRankLabelText}>Rank</Text>
                     </View>
                   </View>
