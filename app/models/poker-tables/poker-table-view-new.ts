@@ -182,7 +182,6 @@ const pokerTableModelHooks = (self) => ({
 
   loginSuccessListener: () => {
     if (isAlive(self)) {
-      console.log(`Logininitialize`)
       self.initialize()
     }
   },
@@ -511,13 +510,11 @@ const pokerTableModelHooks = (self) => ({
 
 const pokerTableSetActions = (self) => ({
   setConnectStatus: (value: number) => {
-    console.log('setConnectStatus', value)
     if (self.connectStatus !== value) self.connectStatus = value
     self.setConnected(value === CONNECT_STATUS.CONNECTED)
   },
 
   setInitialized: (value: boolean) => {
-    console.log('setInitialize', value)
     if (self.initialized !== value) self.initialized = value
   },
 
