@@ -1,6 +1,6 @@
 import { FileLogger, LogLevel } from 'react-native-file-logger'
 import * as RNFS from 'react-native-fs'
-import { Device } from '@utils'
+import { Device } from '../../utils/device'
 
 export const Logger = {
   init: () => {
