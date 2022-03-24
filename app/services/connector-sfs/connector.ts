@@ -145,12 +145,12 @@ interface UserList {
   cards: any
   seatId: number
   stake: number
-  username: string,
-  state: string,
-  userId: number,
-  avatarId: number,
-  level: string,
-  device: string,
+  username: string
+  state: string
+  userId: number
+  avatarId: number
+  level: string
+  device: string
   location: string
 }
 
@@ -282,7 +282,7 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  setInit(init:boolean) {
+  setInit(init: boolean) {
     if (this.isInit !== init) {
       this.isInit = init
     }
@@ -294,7 +294,7 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  setSeatEventReceived(received:boolean) {
+  setSeatEventReceived(received: boolean) {
     if (this.seatConfirmEventReceived !== received) {
       this.seatConfirmEventReceived = received
     }
@@ -479,11 +479,11 @@ export class RoomHandler extends SfSBaseConnector {
   }
 }
 interface JoinedRooms {
-  [name: string] : RoomHandler
+  [name: string]: RoomHandler
 }
 
 interface UserTablesData {
-  [name: string] : Array<string>
+  [name: string]: Array<string>
 }
 
 export class SfsConnector extends SfSBaseConnector {
@@ -506,11 +506,11 @@ export class SfsConnector extends SfSBaseConnector {
   getUserBalanceInfo = userBalanceInfo.requestMethod
   setTableSettings = setTableSettings.requestMethod
 
-  userTablesWithAddress : UserTablesData = {}
-  userJoinedTables:Array<string> = []
-  joinedRoom : JoinedRooms = {}
-  autoOpenTableData : UserTablesData = {}
-  zoomLobbyServerAddress:Array<string> = []
+  userTablesWithAddress: UserTablesData = {}
+  userJoinedTables: Array<string> = []
+  joinedRoom: JoinedRooms = {}
+  autoOpenTableData: UserTablesData = {}
+  zoomLobbyServerAddress: Array<string> = []
   reconnectAttemptCount = 0
   willReconnect = false
 
@@ -607,23 +607,35 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
-      [CONSTANTS.THEME_ENGINE]: setTableSettings
     }
   }
 
   handleExtensionResponse(evtParams: any) {
     try {
-      if (evtParams.cmd !== 'lobby.lobby_details' && evtParams.cmd !== 'lobby.dummy' && evtParams.cmd !== 'lobby.lobby_menu') {
-        Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}}`)
+      if (
+        evtParams.cmd !== 'lobby.lobby_details' &&
+        evtParams.cmd !== 'lobby.dummy' &&
+        evtParams.cmd !== 'lobby.lobby_menu'
+      ) {
+        Logger.addLog(
+          `Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${
+            this.address
+          } Table Name - ${evtParams?.room?._name} params - ${
+            JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}
+          }`,
+        )
       }
 
-      if (evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE && JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS) {
+      if (
+        evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE &&
+        JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS
+      ) {
         this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
       }
 
       if (
         evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
-      JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
+        JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
       ) {
         this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
@@ -636,8 +648,7 @@ export class SfsConnector extends SfSBaseConnector {
           const handlerMethod = autoResponseModules[eventName]
           if (this._pendingResponses[eventName]) {
             this.emit(eventName, parsedResult)
-          }
-          else {
+          } else {
             if (handlerMethod && handlerMethod.responseHandlers) {
               for (const handler of handlerMethod.responseHandlers) {
                 if (eventName === handler.triggerAction) {
@@ -816,7 +827,12 @@ export class SfsConnector extends SfSBaseConnector {
           maxPlayersPerUser: maxTablesPerUser,
           configId,
         } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
-        joinedZoomLobby.set(configId, { isJoinSimilarTableAllowed, maxTablesPerUser, lobbyName: room._name, lobbyAddress: this.address })
+        joinedZoomLobby.set(configId, {
+          isJoinSimilarTableAllowed,
+          maxTablesPerUser,
+          lobbyName: room._name,
+          lobbyAddress: this.address,
+        })
       }
     })
 
@@ -990,7 +1006,9 @@ export class SfsConnector extends SfSBaseConnector {
 
   onReconnect() {
     Logger.addLog(`Reconnecting - ${this.address}`)
-    Logger.addLog(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    Logger.addLog(
+      `Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
+    )
     if ((!this.isConnectionInProgress || !this.isLoginInProgress) && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
