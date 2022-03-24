@@ -47,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserNicknameText: {
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 14.4,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
@@ -57,26 +57,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   UserNameContainer: {
-    marginLeft: 6
+    marginLeft: 6,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+    alignContent: 'center'
   } as ViewStyle,
 
   OnlinePlayerCountContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-start'
+    justifyContent: 'center',
+    alignContent: 'center',
+    marginTop: 2,
   } as ViewStyle,
 
   OnlinePlayerCount: {
-    fontSize: 10,
-    lineHeight: 12,
-    color: colors.palette.grey646
+    fontSize: 12,
+    lineHeight: 14,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey646
   } as ViewStyle,
 
   OnlineIcon: {
-    height: 4,
-    width: 4,
+    height: 6,
+    width: 6,
     borderRadius: 100,
     backgroundColor: colors.palette.green00E,
-    marginRight: 2
+    marginRight: 4
   } as ViewStyle,
 })
