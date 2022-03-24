@@ -197,6 +197,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const renderItem = useRef(({ item }) => {
     const playerCards = item.playerCards
     const tableCards = item.tableCards
+    const plusSign = item.win >= 0 ? "+" : ""
     const flop = [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"]
     const turn = [tableCards[3] || "card_back"]
     const river = [tableCards[4] || "card_back"]
@@ -204,7 +205,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
           <View style={styles.WinAmountContainer}>
-            <Text style={styles.WinAmountText}>{convertNumberToCommasKLC(item.win, true, false, false, false)}</Text>
+            <Text style={[styles.WinAmountText, (item.win < 0) && styles.LossAmountText]}>{`${plusSign}${convertNumberToCommasKLC(item.win, true, false, false, false)}`}</Text>
             <Text style={styles.LabelText}>Winnings</Text>
           </View>
           <View style={styles.BlindsContainer}>
