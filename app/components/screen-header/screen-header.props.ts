@@ -11,5 +11,4 @@ export interface ScreenHeaderProps extends HeaderProps {
   backButtonColor?: string
   titleColor?: string
   barStyle?: any
-  totalOnlinePlayers?: number
 }
