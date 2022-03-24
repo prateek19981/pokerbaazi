@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-03-24T09:57:23.528Z",
+    "version": "2.1.140+staging-test.soft",
+    "changes": [
+      "Zoom listing showing through api",
+      "Design changes for searching players and RIT tag for Zoom",
+      "Other bug fixes and improvement"
+    ]
+  },
+  {
     "time": "2022-03-23T18:42:31.485Z",
     "version": "2.1.139+staging-prod.soft",
     "changes": [
