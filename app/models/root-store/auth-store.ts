@@ -158,15 +158,9 @@ const authSessionActions = (self) => ({
 
   }),
 
-  updateTotalPlayersCount: flow(function* (
-    totalPlayersData = {
-      totalPlayers: 0,
-      totalTables: 0,
-      totalTournaments: 0
-    }
-  ) {
-    if (totalPlayersData.totalPlayers) {
-      self.totalPlayers = totalPlayersData.totalPlayers
+  updateTotalPlayersCount: flow(function* (totalPlayersData) {
+    if (totalPlayersData?.totalPlayers) {
+      self.totalPlayers = totalPlayersData?.totalPlayers
     }
   }),
 
