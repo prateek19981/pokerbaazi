@@ -293,6 +293,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 22
   } as TextStyle,
 
+  LossAmountText: {
+    color: colors.palette.redAE,
+  } as TextStyle,
+
   LabelText: {
     fontSize: 10,
     fontFamily: fonts.regular,

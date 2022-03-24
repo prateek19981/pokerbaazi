@@ -8,7 +8,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { TinyCarousel } from '@components'
-import { makeTopTabBarScreenOptions } from '@navigation'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 export interface HomePracticeGamesTopNavigatorProps {
   route: {
