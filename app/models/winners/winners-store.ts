@@ -1,7 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
-import { Sentry } from '@services'
 import { userData as defaultUserData } from './winners-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -26,6 +25,7 @@ export const WinnersModel = types
     },
     totalRecords: 0,
     isUserDetailLoading: true,
+    isBasicUserDetailLoading: true,
   }))
   .actions(self => ({
     updateWinnerListData: (data, reset) => {
@@ -34,6 +34,9 @@ export const WinnersModel = types
       } else {
         self.winnersList.push(...data)
       }
+    },
+    setBasicUserDetailLoading: (value) => {
+      self.isBasicUserDetailLoading = value
     },
     updateWinnerUserData: (data) => {
       self.userData = data
@@ -82,6 +85,7 @@ export const WinnersModel = types
     }),
 
     fetchUserDetails: flow(function* (screenId: string, winnerId: number, noToaster = false, infoParams = []) {
+      self.isUserDetailLoading = true
       const params = [
         { key: 'winner_id', value: winnerId },
       ]
@@ -89,7 +93,6 @@ export const WinnersModel = types
         params.push({ key: 'info_params', value: infoParams })
       }
       try {
-        self.isUserDetailLoading = true
         const { msg } = yield Api.getWinnersUser(params)
         const { winnerUserData } = msg
         if (msg) {

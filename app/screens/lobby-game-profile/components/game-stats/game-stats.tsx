@@ -99,7 +99,6 @@ const HoleCards = (props) => {
       return null
     }
   }
-  return null
 }
 
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
@@ -134,10 +133,6 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   useMemo(() => {
     store.MyCareerStore.setFilter(gameType, 0)
     store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
-    showCashTopScores && store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores_cash'])
-    return () => {
-      store.WinnersStore.resetWinnerUserData()
-    }
   }, [userId])
 
   const {

@@ -793,9 +793,9 @@ export const images = {
   'ftd_home_bg': getSource(require('../screens/lobby-home/components/ftd-bonus-tile-view/assets/ftd-bg.png')),
   'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
   'image_ftd_release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
-  'my_career_score': getSource(require('../screens/drawer-my-career/assets/score.png')),
-  'my_career_clock': getSource(require('../screens/drawer-my-career/assets/clock.png')),
-  'my_career_header_bg_image': getSource(require('../screens/drawer-my-career/assets/header-bg-image.png')),
+  'my_career_score': getSource(require('../screens/lobby-game-profile/assets/score.png')),
+  'my_career_clock': getSource(require('../screens/lobby-game-profile/assets/clock.png')),
+  'my_career_header_bg_image': getSource(require('../screens/lobby-game-profile/assets/header-bg-image.png')),
 }
 
 export const initImages = () => {

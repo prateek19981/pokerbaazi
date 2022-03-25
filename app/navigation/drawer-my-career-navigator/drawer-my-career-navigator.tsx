@@ -1,8 +1,8 @@
 import React from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
-import { CashGames } from '../../screens/drawer-my-career/components/cash-games/cash-games'
-import { Tournaments } from '../../screens/drawer-my-career/components/tournaments/tournaments'
-import { Career } from '../../screens/drawer-my-career/components/career/career'
+import { CashGames } from '../../screens/lobby-game-profile/components/cash-games/cash-games'
+import { Tournaments } from '../../screens/lobby-game-profile/components/tournaments/tournaments'
+import { Career } from '../../screens/lobby-game-profile/components/career/career'
 import { makeMyCareerTopTabBarScreenOptions } from './my-career-top-tab-navigation-bar-styles'
 
 const Tab = createMaterialTopTabNavigator()

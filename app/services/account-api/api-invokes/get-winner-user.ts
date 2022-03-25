@@ -38,13 +38,15 @@ export class GetWinnersUser implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
+    let mobile = data.mobile || "99xxxxxx71"
+    if (mobile === "xxxxxx") mobile = "99xxxxxx71"
     const winnerUserData = {
       userName: data.username,
       fullName: data.full_name,
-      image: getAvatarIcon(data.image),
-      location: data.location,
-      mobile: data.mobile,
-      regDate: data.reg_date,
+      image: getAvatarIcon(data.image || 0),
+      location: data.location || "-",
+      mobile: mobile,
+      regDate: data.reg_date || "-",
       totalWinnings: data.total_winnings || 0,
       tournamentsWon: data.tournament_won || 0,
       tournamentsCashed: data.tournament_cashed || 0,
@@ -57,7 +59,7 @@ export class GetWinnersUser implements BaseApiHandler {
           tournamentName: item.tournament_name,
           prizeCoinTypeId: item.prize_coin_type_id || 1
         }
-      }),
+      }) || [],
       topScores: data.top_scores?.map((item) => {
         return {
           date: item.date,
