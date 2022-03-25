@@ -69,7 +69,9 @@ export class GetWinnersUser implements BaseApiHandler {
       }) || [],
       topScoresCash: data.top_scores_cash?.map((item) => {
         const playerCards = item.player_cards ? item.player_cards.split(",") : []
-        const tableCards = item.table_cards ? item.table_cards.split(",") : []
+        const tableCards = item.table_cards && item.table_cards[0] ? item.table_cards[0].split(",") : []
+        const tableCardsRIT = item.table_cards && item.table_cards[1] ? item.table_cards[1].split(",") : []
+
         return {
           miniGamesTypeId: item.mini_game_type_id,
           smallBlind: item.small_blind,
@@ -79,6 +81,8 @@ export class GetWinnersUser implements BaseApiHandler {
           win: item.win,
           profit: item.profit,
           tableCards: modifyCardsValue(tableCards),
+          tableCardsRIT: modifyCardsValue(tableCardsRIT),
+          isRIT: item.is_rit_game || false,
           playerCards: modifyCardsValue(playerCards),
           winType: item.win_type,
           winResultType: item.win_result_type,
