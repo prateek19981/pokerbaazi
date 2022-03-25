@@ -56,9 +56,9 @@ const HoleCards = (props) => {
       )
     }
     return (
-      <CardView style={styles.HoleCardsContainer} >
+      <View style={styles.HoleCardsContainer} >
         {cards}
-      </CardView>
+      </View>
     )
   } else {
     if (holeCards.isRIT) {
@@ -91,9 +91,9 @@ const HoleCards = (props) => {
         )
       }
       return (
-        <CardView style={styles.HoleCardsContainer} >
+        <View style={styles.HoleCardsContainer} >
           {cards}
-        </CardView>
+        </View>
       )
     } else {
       return null

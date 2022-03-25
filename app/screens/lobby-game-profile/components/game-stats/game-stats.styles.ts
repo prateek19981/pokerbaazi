@@ -349,16 +349,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-start',
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
-    elevation: 4,
   } as ViewStyle,
 
   cardIcon: {
