@@ -147,6 +147,17 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
       </View>
 
       {
+        promotionEarnings?.cashRoyale ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.cashRoyale.label || 'Cash Royale'}
+            amount={promotionEarnings.cashRoyale.earnings || '0'}
+            isActive={promotionEarnings.cashRoyale.isActive}
+            imageSource={promotionEarnings.cashRoyale.imageUrl }
+            promotionType={'cash'}
+          />
+        ) : null
+      }
+      {
         promotionEarnings?.cashSmash ? (
           <LeaderboardGroupItem
             title={promotionEarnings.cashSmash.label || 'Cash Smash'}
