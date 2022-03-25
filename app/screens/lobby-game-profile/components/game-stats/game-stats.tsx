@@ -131,8 +131,13 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
 
   useMemo(() => {
-    store.MyCareerStore.setFilter(gameType, 0)
-    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+    (async () => {
+      store.MyCareerStore.setFilter(gameType, 0)
+      store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      store.WinnersStore.setBasicUserDetailLoading(true)
+      showCashTopScores && await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
+      store.WinnersStore.setBasicUserDetailLoading(false)
+    })()
   }, [userId])
 
   const {

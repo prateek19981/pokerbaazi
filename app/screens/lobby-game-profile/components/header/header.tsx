@@ -27,14 +27,6 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     userId
   } = props
 
-  useMemo(() => {
-    (async () => {
-      store.WinnersStore.setBasicUserDetailLoading(true)
-      await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
-      store.WinnersStore.setBasicUserDetailLoading(false)
-    })()
-  }, [userId])
-
   useEffect(() => {
     return () => {
       store.WinnersStore.resetWinnerUserData()
