@@ -4,16 +4,25 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { CustomSafeAreaView, CheckBox, Header, CustomTouchableOpacity } from '@components'
+import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
-import { MENU_ITEM_HEIGHT, styles } from './home-tourney-filter-modal.styles'
+import { makeStyles, MENU_ITEM_HEIGHT } from './home-tourney-filter-modal.styles'
 import { HomeTourneyFilterModalProps } from './home-tourney-filter-modal.props'
-import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues } from './home-tourney-filter-modal.presets'
+import {
+  categoryFilterValues,
+  filterOptions,
+  formatFilterValues,
+  gameTypeFilterValues,
+  sortByValues,
+} from './home-tourney-filter-modal.presets'
 
 export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalProps> = observer(() => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
   const store = useStores()
@@ -87,10 +96,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               <CheckBox
                 title={el.label}
                 textStyle={styles.SelectionTitle}
-                checkedIcon={<Icon name={'radio-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={colors.palette.blue04} />}
-                checkedColor={colors.palette.blue04}
-                uncheckedColor={colors.palette.blue04}
+                checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checkedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
+                uncheckedColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
                 checked={el.value === form.sortBy}
                 containerStyle={styles.CheckBoxContainerStyle}
                 onPress={() => updateValue('sortBy', el.value)}
@@ -116,8 +125,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('format', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('format', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -145,8 +154,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('gameType', !isSelected, key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('gameType', !isSelected, key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -229,8 +238,8 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
               onPress={() => updateValue('category', !isSelected, item.key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.blue04} />}
+                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
                 checked={isSelected}
                 onPress={() => updateValue('category', !isSelected, item.key)}
                 containerStyle={styles.CheckBoxContainerStyle}
@@ -336,7 +345,7 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
                     style={[
                       styles.FilterTitle,
                       {
-                        color: isCurrentSection ? colors.palette.black24 : colors.palette.grey70,
+                        color: isCurrentSection ? (colors.inverseBlackWhiteColor) : (isDark ? colors.palette.greyA2 : colors.palette.grey70),
                       },
                     ]}
                   >
