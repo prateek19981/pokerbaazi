@@ -28,7 +28,7 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       currentWeekEarnings: 0,
       currentMonthEarnings: 0,
       earningSince: '',
-      promotionEarnings: { cashSmash: null, lic: null },
+      promotionEarnings: { cashSmash: null, lic: null, cashRoyale: null },
     }
 
     const data = response?.data
@@ -40,6 +40,14 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       result.currentMonthEarnings = data?.current_month_earnings || 0
       result.earningSince = data?.earning_since || ''
       const promotionWiseEarnings = data?.promotion_wise_earnings
+      if (promotionWiseEarnings?.cashroyale) {
+        result.promotionEarnings.cashRoyale = {
+          label: promotionWiseEarnings.cashroyale.label || '',
+          earnings: promotionWiseEarnings.cashroyale.earnings || 0,
+          isActive: !!promotionWiseEarnings.cashroyale.is_active,
+          imageUrl: promotionWiseEarnings.cashroyale.icon_url?.['3x'] || ''
+        }
+      }
       if (promotionWiseEarnings?.cashsmash) {
         result.promotionEarnings.cashSmash = {
           label: promotionWiseEarnings.cashsmash.label || '',
