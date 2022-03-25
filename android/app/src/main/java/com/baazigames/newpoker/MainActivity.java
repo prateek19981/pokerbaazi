@@ -13,6 +13,7 @@ import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
 import io.branch.rnbranch.RNBranchModule;
+import android.content.res.Configuration;
 
 public class MainActivity extends ReactActivity {
   @Override
@@ -99,5 +100,15 @@ public class MainActivity extends ReactActivity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
       }
+    }
+
+    /*
+    On Android, the current behavior of the hook is to provide us with the correct color scheme at launch time, but it doesn’t react to the updates.
+    Adding below so that android can react to real time updates to app's color scheme (light or dark)
+     */
+    @Override
+    public void onConfigurationChanged(Configuration newConfig) {
+      super.onConfigurationChanged(newConfig);
+      getReactInstanceManager().onConfigurationChanged(this,newConfig);
     }
 }
