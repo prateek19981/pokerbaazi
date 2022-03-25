@@ -261,6 +261,23 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         [tableCardsRIT[4] || "card_back"]
       ]
     }
+
+    let smallBlind = Number(item.bigBlind) / 2
+    if (Number(item.bigBlind) === 5) {
+      smallBlind = 2
+    } else if (Number(item.bigBlind) === 25) {
+      smallBlind = 10
+    }
+
+    let miniGamesTypeId = 1
+    if (item.playerCards.length === 4) {
+      miniGamesTypeId = 2
+    } else if (item.playerCards.length === 5) {
+      miniGamesTypeId = 17
+    } else if (item.playerCards.length === 6) {
+      miniGamesTypeId = 20
+    }
+
     return (
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
@@ -271,7 +288,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
           <View style={styles.BlindsContainer}>
             <View style={styles.BlindIconValueContainer}>
               <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
-              <Text style={styles.BlindAmountText}>{getContentValue(item.smallBlind, item.bigBlind)}</Text>
+              <Text style={styles.BlindAmountText}>{getContentValue(smallBlind, item.bigBlind)}</Text>
             </View>
             <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
           </View>
@@ -301,8 +318,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
           </Text>
         </View>
-        <View style={[styles.GameTypeBadge, Presets[item.miniGamesTypeId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[item.miniGamesTypeId] ? GameVariants[item.miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
+        <View style={[styles.GameTypeBadge, Presets[miniGamesTypeId]]}>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
         </View>
       </CardView>
     )
