@@ -25,7 +25,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginTop: 15,
-    // height: 174,
     width: (Device.screenWidth - 48) / 2,
     borderRadius: 16,
     paddingVertical: 10,
@@ -68,7 +67,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.palette.grey92,
     marginRight: 4,
-    // borderWidth: 1
   } as TextStyle,
 
   StealProgressContainer: {
@@ -243,10 +241,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light, color: colors.inverseBlackWhiteColor },
 
   ListItemContainer: {
-    height: 170,
     marginVertical: 10,
     borderRadius: 10,
-    // width: 344,
+    paddingBottom: 10,
   } as ViewStyle,
 
   AmountBlindContainer: {
@@ -293,10 +290,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 22
   } as TextStyle,
 
+  LossAmountText: {
+    color: colors.palette.redAE,
+  } as TextStyle,
+
   LabelText: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
-    color: colors.palette.grey92,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey92,
     lineHeight: 12,
     marginTop: 3,
   } as TextStyle,
@@ -337,7 +338,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignContent: 'center',
-    height: 16,
+    height: 20,
   },
   Date: {
     fontSize: 10,
@@ -348,19 +349,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HoleCardsContainer: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.transparent,
     justifyContent: 'flex-start',
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 0,
-    },
-    shadowOpacity: 0.3,
-    shadowRadius: 3,
-    elevation: 4,
   } as ViewStyle,
 
   cardIcon: {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderRadius: 2,
+  } as ViewStyle,
+
+  cardIconRIT: {
     width: CARD_WIDTH,
     height: CARD_HEIGHT,
     borderRadius: 2,
@@ -384,19 +382,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FlopContainer: {
     flex: 3,
     flexDirection: 'column',
-    alignItems: 'flex-start'
+    alignItems: 'center'
   } as ViewStyle,
 
   TurnContainer: {
     flex: 1,
     flexDirection: 'column',
-    alignItems: 'flex-start'
+    alignItems: 'center'
   } as ViewStyle,
 
   RiverContainer: {
     flex: 1,
     flexDirection: 'column',
-    alignItems: 'flex-start'
+    alignItems: 'center'
   } as ViewStyle,
 
   GameTypeBadge: {

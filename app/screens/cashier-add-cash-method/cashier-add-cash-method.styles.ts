@@ -68,7 +68,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
+    borderColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     height: 50
   } as ViewStyle,
 
@@ -159,7 +159,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   RecommendedContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingRight: 15,
     paddingLeft: 16,
   } as ViewStyle,
@@ -173,7 +173,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   QuickPayButton: {
     height: 30,
     marginLeft: 14,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     width: Device.horizontalScale(60),

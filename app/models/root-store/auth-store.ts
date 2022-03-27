@@ -160,6 +160,12 @@ const authSessionActions = (self) => ({
 
   }),
 
+  updateTotalPlayersCount: flow(function* (totalPlayersData) {
+    if (totalPlayersData?.totalPlayers) {
+      self.totalPlayers = totalPlayersData?.totalPlayers
+    }
+  }),
+
   checkPokerSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
@@ -248,7 +254,15 @@ const authSessionActions = (self) => ({
               })
 
               lobbyConnector.detachEventHandler()
-              lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+              lobbyConnector.attachEventHandler((type, event, data) => {
+                if (event === 'lobby-auto-logout') {
+                  self.eject()
+                } else if (event === 'update-total-players-count') {
+                  if (data) {
+                    self.updateTotalPlayersCount(data)
+                  }
+                }
+              })
               let userJoinedRooms = false
 
               const response = yield Api.getUserJoinedRooms()
@@ -443,21 +457,6 @@ const authSessionActions = (self) => ({
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
       return yield self.checkPokerSession(force, autoLogin)
-    }
-  }),
-
-  getOnlineUsers: flow(function*() {
-    const lobbyConnector = self.env.lobbyConnector
-    try {
-      const userInfo = yield lobbyConnector.getUserInfo(4, self.sessionId, 2, 1, self.sessionId, 1)
-      if (userInfo.success) {
-        self.totalPlayers = userInfo.totalPlayers
-        Sentry.addBreadcrumb(`Got total online players : ${self.totalPlayers}, response : ${self.totalPlayers} `)
-      } else {
-        Sentry.log(`Got total online players failed for user: ${self.userId}, error: Failed to fetch total online players`)
-      }
-    } catch (error) {
-      Sentry.log(`Get total online players failed for user: ${self.userId}, error: ${error}`)
     }
   }),
 

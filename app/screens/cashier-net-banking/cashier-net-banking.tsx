@@ -99,7 +99,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} onChangeText={onChangeText} />
+        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70}  onChangeText={onChangeText} />
         <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>

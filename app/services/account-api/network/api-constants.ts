@@ -154,7 +154,7 @@ export const API_PATH = {
 }
 
 // Axios config
-export const API_DEFAULT_TIME_OUT = 5000
+export const API_DEFAULT_TIME_OUT = 10000
 export const API_TIMEOUT = 10000
 export const AUTH_API_TIMEOUT = 15000
 export const KYC_INIT_API_TIMEOUT = 30000

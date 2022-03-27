@@ -1,10 +1,10 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const MENU_ITEM_HEIGHT = 48
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Flex: {
     flex: 1
   },
@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   EnabledTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     marginHorizontal: 4,
     lineHeight: 14,
     marginVertical: -2.7,
@@ -74,14 +74,14 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     justifyContent: 'flex-end',
     margin: 0,
   } as ViewStyle,
 
   ContentContainer: {
     height: '100%',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.screenBackgroundColorLow,
     borderTopLeftRadius: 32,
     borderTopRightRadius: 32,
   } as ViewStyle,
@@ -90,6 +90,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.headerColor,
     paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
     height: Device.isAndroid ? (50 + Device.insetTop) : 60,
+    borderWidth: 0,
+    borderColor: colors.palette.transparent,
+    borderBottomColor: colors.palette.transparent
   } as ViewStyle,
 
   BackDropContainer: {
@@ -124,8 +127,6 @@ export const styles = StyleSheet.create({
 
   FilterCategory: {
     flexDirection: 'row',
-    borderTopWidth: 1,
-    borderColor: colors.palette.grey9E,
     flex: 1,
   } as ViewStyle,
 
@@ -139,9 +140,9 @@ export const styles = StyleSheet.create({
 
   FilterCategoryIndicator: {
     position: 'absolute',
-    borderLeftColor: colors.palette.blue04,
+    borderLeftColor: isDark ? colors.palette.white : colors.palette.blue04,
     borderLeftWidth: 4,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     height: MENU_ITEM_HEIGHT,
     left: 0,
     top: 0,
@@ -160,13 +161,13 @@ export const styles = StyleSheet.create({
 
   FilterOptions: {
     flex: 3,
-    backgroundColor: colors.palette.greyFA,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   FilterTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
     marginHorizontal: 5,
   } as TextStyle,
   FilterTitleUnchecked: {
@@ -176,7 +177,7 @@ export const styles = StyleSheet.create({
   SelectedFilterValue: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.greyCC : colors.palette.blue04,
     marginHorizontal: 5,
   } as TextStyle,
 
@@ -211,7 +212,7 @@ export const styles = StyleSheet.create({
   FilterOptionsTab: {
     flex: 4,
     borderLeftWidth: 1,
-    borderColor: colors.palette.grey9E,
+    borderColor: isDark ? colors.palette.grey21 : colors.palette.grey9E,
   } as ViewStyle,
 
   ModalButtonContainer: {
@@ -220,13 +221,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderColor: colors.palette.grey9E,
+    borderColor: isDark ? colors.palette.grey21 : colors.palette.grey9E,
   } as ViewStyle,
 
   SelectionTitle: {
     fontSize: 12,
     fontFamily: fonts.regular,
     lineHeight: 16,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
   } as TextStyle,
 
   SelectionContainer: {
@@ -240,7 +242,7 @@ export const styles = StyleSheet.create({
     height: 16,
     width: 16,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
   } as ViewStyle,
 
   PlayersFilterContainer: ({
@@ -258,7 +260,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RadioButtonTitleSelected: {
-    color: colors.palette.grey70,
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
   } as TextStyle,
 
   RadioButtonUncheckedIcon: {
@@ -292,7 +294,7 @@ export const styles = StyleSheet.create({
     height: 15,
     width: 15,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.whiteEA : colors.palette.blue04,
   } as ViewStyle,
 
   ClearAllButton: {

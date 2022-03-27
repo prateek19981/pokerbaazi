@@ -4,6 +4,32 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = { success: true, list: [] }
 
+  const totalPlayersData = {
+    totalPlayers: 0,
+    totalTables: 0,
+    totalTournaments: 0
+  }
+  let updateTotalPlayersData = false
+
+  if (source?.totalPlayers) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalPlayers = source.totalPlayers
+  }
+
+  if (source?.totalTables) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTables = source.totalTables
+  }
+
+  if (source?.totalTournaments) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTournaments = source.totalTournaments
+  }
+
+  if (updateTotalPlayersData) {
+    this.fireDataEvent('update-total-players-count', totalPlayersData)
+  }
+
   if (source.cashGameGroupingDetails) {
     const data = source.cashGameGroupingDetails
     for (const coinType of Object.keys(data)) {
@@ -37,6 +63,33 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = { success: true, list: [] }
+
+  const totalPlayersData = {
+    totalPlayers: 0,
+    totalTables: 0,
+    totalTournaments: 0
+  }
+  let updateTotalPlayersData = false
+
+  if (source?.totalPlayers) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalPlayers = source.totalPlayers
+  }
+
+  if (source?.totalTables) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTables = source.totalTables
+  }
+
+  if (source?.totalTournaments) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTournaments = source.totalTournaments
+  }
+
+  if (updateTotalPlayersData) {
+    this.fireDataEvent('update-total-players-count', totalPlayersData)
+  }
+
   if (source.tournamentGroupingDetails) {
     const data = source.tournamentGroupingDetails
     Object.values(data).forEach((tourneyList: any[]) => {
@@ -86,6 +139,32 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
 function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = { success: true, list: [] }
+
+  const totalPlayersData = {
+    totalPlayers: 0,
+    totalTables: 0,
+    totalTournaments: 0
+  }
+  let updateTotalPlayersData = false
+
+  if (source?.totalPlayers) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalPlayers = source.totalPlayers
+  }
+
+  if (source?.totalTables) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTables = source.totalTables
+  }
+
+  if (source?.totalTournaments) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTournaments = source.totalTournaments
+  }
+
+  if (updateTotalPlayersData) {
+    this.fireDataEvent('update-total-players-count', totalPlayersData)
+  }
 
   if (source.tournamentGroupingDetails) {
     const data = source.lobbyDetailsMap
@@ -183,6 +262,32 @@ function parseSitAndGoGroupListData(this: LobbyConnector, response: any) {
 function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) {
   const source = response.classObj
   const result = { success: true, list: [] }
+
+  const totalPlayersData = {
+    totalPlayers: 0,
+    totalTables: 0,
+    totalTournaments: 0
+  }
+  let updateTotalPlayersData = false
+
+  if (source?.totalPlayers) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalPlayers = source.totalPlayers
+  }
+
+  if (source?.totalTables) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTables = source.totalTables
+  }
+
+  if (source?.totalTournaments) {
+    updateTotalPlayersData = true
+    totalPlayersData.totalTournaments = source.totalTournaments
+  }
+
+  if (updateTotalPlayersData) {
+    this.fireDataEvent('update-total-players-count', totalPlayersData)
+  }
 
   if (source.freerollGroupingDetails) {
     const data = source.freerollGroupingDetails

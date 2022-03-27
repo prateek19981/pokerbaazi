@@ -1,4 +1,4 @@
-export interface CareerProps {
+export interface LobbyGameProfilePropsProps {
   route: {
     params: {
       userId: number

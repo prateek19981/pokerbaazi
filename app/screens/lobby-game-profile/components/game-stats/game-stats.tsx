@@ -39,25 +39,66 @@ const HoleCards = (props) => {
   const styles = makeStyles(colors, isDark)
   const { holeCards, overlap = true, cardType = "" } = props
   const cards = []
-  for (let i = 0; i < holeCards.length; i++) {
-    cards.push(
-      <IconCard
-        deck={'tab'}
-        key={`key${i}`}
-        card={holeCards[i]}
-        style={[
-          styles.cardIcon,
-          { marginRight: overlap ? 0 : 3 },
-          { left: overlap ? (-i * 3) : 0 }
-        ]}
-      />
+  if (cardType === 'HOLE' || !holeCards.isRIT) {
+    const renderCards = holeCards.data[0]
+    for (let i = 0; i < renderCards.length; i++) {
+      cards.push(
+        <IconCard
+          deck={'tab'}
+          key={`key${i}`}
+          card={renderCards[i]}
+          style={[
+            styles.cardIcon,
+            { marginRight: overlap ? 0 : 3 },
+            { left: overlap ? (-i * 3) : 0 }
+          ]}
+        />
+      )
+    }
+    return (
+      <View style={styles.HoleCardsContainer} >
+        {cards}
+      </View>
     )
+  } else {
+    if (holeCards.isRIT) {
+      const renderCardsFirstRow = holeCards.data[0]
+      const renderCardsSecondRow = holeCards.data[1]
+      for (let i = 0; i < renderCardsFirstRow.length; i++) {
+        cards.push(
+          <View style={{ flexDirection: 'column' }}>
+            <IconCard
+              deck={'tab'}
+              key={`key-rit-first-${i}`}
+              card={renderCardsFirstRow[i]}
+              style={[
+                styles.cardIcon,
+                { marginRight: overlap ? 0 : 3 },
+                { left: overlap ? (-i * 3) : 0 }
+              ]}
+            />
+            <IconCard
+              deck={'tab'}
+              key={`key-rit-second-${i}`}
+              card={renderCardsSecondRow[i]}
+              style={[
+                styles.cardIconRIT,
+                { marginRight: overlap ? 0 : 3 },
+                { left: overlap ? (-i * 3) : 0 }
+              ]}
+            />
+          </View>
+        )
+      }
+      return (
+        <View style={styles.HoleCardsContainer} >
+          {cards}
+        </View>
+      )
+    } else {
+      return null
+    }
   }
-  return (
-    <CardView style={styles.HoleCardsContainer} >
-      {cards}
-    </CardView>
-  )
 }
 
 const InfoIconTextWrapper = ({ text, textStyle, onPress, infoIconColor = colors.palette.blue67, align = 'right', infoIconSize = 9 }) => {
@@ -90,12 +131,13 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
 
   useMemo(() => {
-    store.MyCareerStore.setFilter(gameType, 0)
-    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
-    showCashTopScores && store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores_cash'])
-    return () => {
-      store.WinnersStore.resetWinnerUserData()
-    }
+    (async () => {
+      store.MyCareerStore.setFilter(gameType, 0)
+      store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      store.WinnersStore.setBasicUserDetailLoading(true)
+      showCashTopScores && await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
+      store.WinnersStore.setBasicUserDetailLoading(false)
+    })()
   }, [userId])
 
   const {
@@ -195,29 +237,70 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   }
 
   const renderItem = useRef(({ item }) => {
-    const playerCards = item.playerCards
+    const isRIT = item.isRIT
+    const playerCards = {
+      isRIT: isRIT,
+      data: [item.playerCards]
+    }
     const tableCards = item.tableCards
-    const flop = [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"]
-    const turn = [tableCards[3] || "card_back"]
-    const river = [tableCards[4] || "card_back"]
+    const tableCardsRIT = item.tableCardsRIT
+    const plusSign = item.win >= 0 ? "+" : ""
+    const flop = {
+      isRIT: isRIT && tableCards[0] !== tableCardsRIT[0],
+      data: [
+        [tableCards[0] || "card_back", tableCards[1] || "card_back", tableCards[2] || "card_back"],
+        [tableCardsRIT[0] || "card_back", tableCardsRIT[1] || "card_back", tableCardsRIT[2] || "card_back"]
+      ]
+    }
+    const turn = {
+      isRIT: isRIT && tableCards[3] !== tableCardsRIT[3],
+      data: [
+        [tableCards[3] || "card_back"],
+        [tableCardsRIT[3] || "card_back"]
+      ]
+    }
+    const river = {
+      isRIT: isRIT && tableCards[4] !== tableCardsRIT[4],
+      data: [
+        [tableCards[4] || "card_back"],
+        [tableCardsRIT[4] || "card_back"]
+      ]
+    }
+
+    let smallBlind = Number(item.bigBlind) / 2
+    if (Number(item.bigBlind) === 5) {
+      smallBlind = 2
+    } else if (Number(item.bigBlind) === 25) {
+      smallBlind = 10
+    }
+
+    let miniGamesTypeId = 1
+    if (item.playerCards.length === 4) {
+      miniGamesTypeId = 2
+    } else if (item.playerCards.length === 5) {
+      miniGamesTypeId = 17
+    } else if (item.playerCards.length === 6) {
+      miniGamesTypeId = 20
+    }
+
     return (
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
           <View style={styles.WinAmountContainer}>
-            <Text style={styles.WinAmountText}>{convertNumberToCommasKLC(item.win, true, false, false, false)}</Text>
+            <Text style={[styles.WinAmountText, (item.win < 0) && styles.LossAmountText]}>{`${plusSign}${convertNumberToCommasKLC(item.win, true, false, false, false)}`}</Text>
             <Text style={styles.LabelText}>Winnings</Text>
           </View>
           <View style={styles.BlindsContainer}>
             <View style={styles.BlindIconValueContainer}>
               <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
-              <Text style={styles.BlindAmountText}>{getContentValue(item.smallBlind, item.bigBlind)}</Text>
+              <Text style={styles.BlindAmountText}>{getContentValue(smallBlind, item.bigBlind)}</Text>
             </View>
             <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
           </View>
         </View>
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
-            <HoleCards overlap={true} holeCards={playerCards}/>
+            <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
             <Text style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</Text>
           </View>
           <View style={styles.CommunityCardsContainer}>
@@ -240,8 +323,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
           </Text>
         </View>
-        <View style={[styles.GameTypeBadge, Presets[item.miniGamesTypeId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[item.miniGamesTypeId] ? GameVariants[item.miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
+        <View style={[styles.GameTypeBadge, Presets[miniGamesTypeId]]}>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
         </View>
       </CardView>
     )

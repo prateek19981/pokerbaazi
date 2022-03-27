@@ -30,7 +30,10 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer(() 
   const currentUser = playerEntriesList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef(item => {
-    navigation.navigate('LobbyWinnersModal', { winnerId: item.userId, userName: item.userName })
+    navigation.navigate('DrawerMyCareer', {
+      userId: item.userId,
+      userName: item.userName,
+    })
   }).current
 
   const renderItem = useRef(({ item }) => {

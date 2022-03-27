@@ -70,7 +70,6 @@ import {
   Referral,
   TourneySatelliteListing,
   LeaderboardUserModal,
-  LobbyWinnersModal,
   LobbyHome,
   LobbyHomeNew,
   LobbyDrawer,
@@ -86,7 +85,7 @@ import {
   DrawerHandHistory,
   DrawerHandHistorySession,
   DrawerHandHistoryItemModal,
-  DrawerMyCareer,
+  LobbyGameProfile,
   DrawerAddEmail,
   HomePrivateGames,
   HomePrivateGamesJoinTableModal,
@@ -389,7 +388,6 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='LeaderboardUserModal' component={LeaderboardUserModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='LobbyWinnersModal' component={LobbyWinnersModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='FTDBonusDetails' component={FTDBonusDetails} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
@@ -405,7 +403,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='DrawerHandHistory' component={DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistorySession' component={DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='DrawerMyCareer' component={DrawerMyCareer} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='DrawerMyCareer' component={LobbyGameProfile} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerAddEmail' component={DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierPaymentStatus' component={CashierPaymentStatus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierNetBanking' component={CashierNetBanking} options={styles.mainScreenConfig}/>

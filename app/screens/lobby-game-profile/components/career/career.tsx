@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -18,18 +18,16 @@ interface CareerProps {
 export const Career: React.FunctionComponent<CareerProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const { userId } = props
-  const store = useStores()
+
+  useEffect(() => {
+    store.WinnersStore.fetchUserDetails('LobbyGameProfileCareer', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+  }, [userId])
+
   const { userData, isUserDetailLoading } = store.WinnersStore
   const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
-
-  useMemo(() => {
-    store.WinnersStore.fetchUserDetails('LobbyWinnersModal', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
-    return () => {
-      store.WinnersStore.resetWinnerUserData()
-    }
-  }, [userId])
 
   const statsInfo = [
     [

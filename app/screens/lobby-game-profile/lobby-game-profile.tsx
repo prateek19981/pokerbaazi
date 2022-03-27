@@ -2,21 +2,21 @@ import React, { useRef, useState } from 'react'
 import { Animated, ScrollView, Text, View } from 'react-native'
 import { TouchableOpacity } from 'react-native-gesture-handler'
 
-import { makeStyles } from './drawer-my-career.styles'
-import { DrawerMyCareerHeader } from './components/drawer-my-career-header/drawer-my-career-header'
+import { makeStyles } from './lobby-game-profile.styles'
+import { Header } from './components/header/header'
 import { CashGames } from './components/cash-games/cash-games'
 import { Tournaments } from './components/tournaments/tournaments'
 import { Career } from './components/career/career'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
-import { CareerProps } from './drawer-my-career.props'
+import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { useStores } from '@models'
 
 const HEADER_MAX_HEIGHT = 255
 const HEADER_MIN_HEIGHT = 66 + 30
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
-export const DrawerMyCareer: React.FunctionComponent<CareerProps> = observer(({ route }) => {
+export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProps> = observer(({ route }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -53,12 +53,13 @@ export const DrawerMyCareer: React.FunctionComponent<CareerProps> = observer(({ 
         </View>
       </ScrollView>
       <Animated.View style={[styles.HeaderContainer, { height: headerHeight }]}>
-        <DrawerMyCareerHeader
+        <Header
           headerHeight={headerHeight}
           offset={scrollY}
           headerMaxHeight={HEADER_MAX_HEIGHT}
           headerScrollDistance={HEADER_SCROLL_DISTANCE}
           userName={userName}
+          userId={userId}
         />
         <View style={styles.ContentContainer}>
           {

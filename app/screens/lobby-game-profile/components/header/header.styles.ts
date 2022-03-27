@@ -64,6 +64,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 6
   } as TextStyle,
 
+  LoadingDetails: {
+    color: colors.palette.white,
+    marginLeft: 10,
+    height: 14,
+    width: 14,
+  } as ViewStyle,
+
   UserLocationPlayingStatus: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -85,6 +92,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PlayingStatusContainer: {
     flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center'
   } as ViewStyle,
 
   PlayingStatus: {

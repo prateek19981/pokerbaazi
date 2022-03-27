@@ -31,7 +31,7 @@ export * from './drawer-leaderboard/complete-leaderboard-listing/complete-leader
 export * from './drawer-leaderboard/leaderboard-user-stats/leaderboard-user-stats'
 export * from './drawer-my-tickets/drawer-my-tickets'
 export * from './drawer-my-tickets-details/drawer-my-tickets-details'
-export * from './drawer-my-career/drawer-my-career'
+export * from './lobby-game-profile/lobby-game-profile'
 export * from './drawer-kyc/drawer-kyc'
 export * from './drawer-kyc-details-modal/drawer-kyc-details-modal'
 export * from './drawer-account-security/drawer-account-security'

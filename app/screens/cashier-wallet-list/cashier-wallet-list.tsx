@@ -100,7 +100,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={walletStore.searchedText} style={styles.SearchInput} placeholder={'Search for Wallet'} onChangeText={onChangeText} />
+        <TextInput value={walletStore.searchedText} style={styles.SearchInput} placeholder={'Search for Wallet'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
         <CustomTouchableOpacity onPress={walletStore.clearWalletSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>
