@@ -75,13 +75,8 @@ export class GetWinnersUser implements BaseApiHandler {
         const tableCardsRIT = item.table_cards && item.table_cards[1] ? item.table_cards[1].split(",") : []
 
         return {
-          miniGamesTypeId: item.mini_game_type_id,
-          smallBlind: item.small_blind,
           bigBlind: item.big_blind,
-          potAmount: item.pot_amount,
-          stake: item.stake,
           win: item.win,
-          profit: item.profit,
           tableCards: modifyCardsValue(tableCards),
           tableCardsRIT: modifyCardsValue(tableCardsRIT),
           isRIT: item.is_rit_game || false,

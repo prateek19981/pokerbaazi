@@ -1,6 +1,7 @@
 import React, { ReactElement, useRef } from 'react'
 import { Animated, PanResponder, View } from 'react-native'
-import { styles } from './scrollable-item.style'
+import { makeStyles } from './scrollable-item.style'
+import { useTheme } from '@theme'
 
 interface ScrollableItemProps {
   children: ReactElement
@@ -10,6 +11,9 @@ interface ScrollableItemProps {
 }
 
 export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { maxScrollWidth = 100 } = props
   const isSwiped = useRef(false)
   const translateX = useRef(new Animated.Value(0)).current
