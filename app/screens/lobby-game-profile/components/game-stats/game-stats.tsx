@@ -66,7 +66,7 @@ const HoleCards = (props) => {
       const renderCardsSecondRow = holeCards.data[1]
       for (let i = 0; i < renderCardsFirstRow.length; i++) {
         cards.push(
-          <View style={{ flexDirection: 'column' }}>
+          <View key={`key-rit-${i}`} style={{ flexDirection: 'column' }}>
             <IconCard
               deck={'tab'}
               key={`key-rit-first-${i}`}
@@ -417,6 +417,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                 </View>
                 : null
             }
+            <View style={styles.PoweredByContainer}>
+              <Text style={styles.PoweredByText}>Powered By PokerShots</Text>
+            </View>
           </ScrollView>
         </>
        )}

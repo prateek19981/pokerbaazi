@@ -106,7 +106,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
         </View>
       </Animated.View>
       <Animated.Image
-        resizeMode={'stretch'}
+        resizeMode={'cover'}
         source={images['my_career_header_bg_image']}
         style={[
           styles.BgImage,

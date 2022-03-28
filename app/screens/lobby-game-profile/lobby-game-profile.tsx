@@ -12,7 +12,7 @@ import { observer } from 'mobx-react-lite'
 import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { useStores } from '@models'
 
-const HEADER_MAX_HEIGHT = 254
+const HEADER_MAX_HEIGHT = 244
 const HEADER_MIN_HEIGHT = 66 + 30
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 

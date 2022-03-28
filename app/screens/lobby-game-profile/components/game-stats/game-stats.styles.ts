@@ -218,7 +218,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScoreContainer: {
     flex: 1,
-    marginVertical: 36,
+    marginTop: 18,
   } as ViewStyle,
 
   ScoreTitleContainer: {
@@ -424,5 +424,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BlindsLabelText: {
     marginTop: 4
-  }
+  },
+
+  PoweredByContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 20,
+  } as ViewStyle,
+
+  PoweredByText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    color: isDark ? colors.palette.grey70 : colors.palette.greyCC,
+  } as TextStyle,
 })
