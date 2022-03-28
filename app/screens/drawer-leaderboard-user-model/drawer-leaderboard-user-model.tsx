@@ -53,19 +53,19 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
 
   const getCenterComponent = () => (
     <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{dataName.username}</Text>
+      <Text style={styles.TitleText}>{dataName?.username}</Text>
     </View>
   )
 
   const statInfo = [
     [
       {
-        value: dataName.points ?? '-',
+        value: dataName?.points ?? '-',
         title: (leaderboardTypeDetails.pointCriteria?.slice(0, 1).toUpperCase() || '') + (leaderboardTypeDetails.pointCriteria?.slice(1) || ''),
         svg: cashPromotionType === 'lic' ? Score : TotalPoints,
       },
       {
-        value: dataName.prize || '0',
+        value: dataName?.prize || '0',
         title: 'Prize',
         svg: Prize,
         isAmount: true,
@@ -73,19 +73,19 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
     ],
     gameType !== 'cash' && (
       [
-        { value: isPodium ? dataName.tournamentsPlayed : dataName.totalWinnings ?? '-', title: isPodium ? 'Tournaments Played' : 'Total Winnings', [isPodium ? 'svg' : 'img']: isPodium ? TournamentsPlayed : images['image_total_winnings'], isAmount: !isPodium },
-        { value: dataName.tournamentsWon ?? '-', title: isPodium ? 'NPS Gold Finish' : 'Tournaments Won', [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_one'] : TournamentsWon },
+        { value: isPodium ? dataName?.tournamentsPlayed : dataName?.totalWinnings ?? '-', title: isPodium ? 'Tournaments Played' : 'Total Winnings', [isPodium ? 'svg' : 'img']: isPodium ? TournamentsPlayed : images['image_total_winnings'], isAmount: !isPodium },
+        { value: dataName?.tournamentsWon ?? '-', title: isPodium ? 'NPS Gold Finish' : 'Tournaments Won', [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_one'] : TournamentsWon },
       ]
     ),
     gameType !== 'cash' && (
       [
         {
-          value: isPodium ? dataName.npsSilver : dataName.tournamentsCashed ?? '-',
+          value: isPodium ? dataName?.npsSilver : dataName?.tournamentsCashed ?? '-',
           title: isPodium ? 'NPS Silver Finish' : 'Tournaments Cashed',
           [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_two'] : TournamentCashedAmount,
         },
         {
-          value: isPodium ? dataName.npsBronze : dataName.tournamentsPlayed ?? '-',
+          value: isPodium ? dataName?.npsBronze : dataName?.tournamentsPlayed ?? '-',
           title: isPodium ? 'NPS Bronze Finish' : 'Tournaments Played',
           [isPodium ? 'img' : 'svg']: isPodium ? images['image_leaderboard_badge_three'] : TournamentsPlayed,
         },
@@ -98,12 +98,12 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
           <View style={styles.UserInfoMainView}>
-            <IconAvatar icon={'avatar-' + dataName.img} style={styles.Avatar} />
+            <IconAvatar icon={'avatar-' + dataName?.img} style={styles.Avatar} />
             <View style={styles.Flx}>
-              {dataName.username === null ? <Text style={styles.UserName}>- -</Text>
-                : <Text style={styles.UserName}>{dataName.username}</Text>}
+              {dataName?.username === null ? <Text style={styles.UserName}>- -</Text>
+                : <Text style={styles.UserName}>{dataName?.username}</Text>}
               <Text style={styles.UserPhone}>Phone
-                Number: {dataName.mobile || 'N/A'}</Text>
+                Number: {dataName?.mobile || 'N/A'}</Text>
             </View>
 
           </View>
@@ -111,23 +111,23 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
           <View style={styles.UserOtherInfoMain}>
             <View style={styles.UserHistoryView}>
               <Icon size={14} name={'location-icon'} color={colors.palette.greyA2} />
-              <Text style={styles.UserHistoryInfo}>{dataName.location || 'N/A'}</Text>
+              <Text style={styles.UserHistoryInfo}>{dataName?.location || 'N/A'}</Text>
             </View>
             <View style={styles.Row}>
               <Icon size={14} name={'watch'} color={colors.palette.greyA2} />
               <Text style={[styles.UserHistoryInfo, styles.FF]}>Playing
                 Since </Text>
-              <Text style={styles.UserHistoryInfo}>{dataName.regDate ? moment(dataName.regDate).format('MMM, yyyy') : 'N/A'}</Text>
+              <Text style={styles.UserHistoryInfo}>{dataName?.regDate ? moment(dataName?.regDate).format('MMM, yyyy') : 'N/A'}</Text>
             </View>
           </View>
         </CardView>
 
         <View style={styles.InnerHeadingView}>
           <Text style={styles.LeaderboardName}>
-            {dataName.gameName}
+            {dataName?.gameName}
           </Text>
           <Text style={styles.UserRank}>
-            Rank: {dataName.rank ?? 'N/R'}
+            Rank: {dataName?.rank ?? 'N/R'}
           </Text>
         </View>
 
