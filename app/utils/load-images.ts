@@ -3,6 +3,9 @@ import { Image } from 'react-native'
 import { Device } from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
+const getRemoteSource = (image) => ({ uri: image })
+
+const baseUrl = `https://mobile.${Device.isProd ? 'pokerbaazi' : 'alphabetabox'}.com/config`
 
 const getSplashImage = () => {
   if (Device.isFree) {
@@ -795,7 +798,7 @@ export const images = {
   'image_ftd_release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
   'my_career_score': getSource(require('../screens/lobby-game-profile/assets/score.png')),
   'my_career_clock': getSource(require('../screens/lobby-game-profile/assets/clock.png')),
-  'my_career_header_bg_image': getSource(require('../screens/lobby-game-profile/assets/header-bg-image.png')),
+  'my_career_header_bg_image': getRemoteSource(`${baseUrl}/assets/game-profile/career-header-image.webp`),
 }
 
 export const initImages = () => {

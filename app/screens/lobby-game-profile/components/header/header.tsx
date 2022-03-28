@@ -1,7 +1,7 @@
 import { IconHeader } from '@components'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { ActivityIndicator, Animated, Text, View } from 'react-native'
 import { makeStyles } from './header.styles'
 import LocationIcon from '../../assets/location.svg'
