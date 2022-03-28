@@ -57,11 +57,12 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
         color={'white'}
         style={styles.IconBack}
       />
-      <Animated.Text style={[
-        styles.HeaderTitle,
-        { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }]}>
-        My Game Profile
-      </Animated.Text>
+      <Animated.Text
+        style={[
+          styles.HeaderTitle,
+          { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }
+        ]}
+      >Game Career</Animated.Text>
       <Animated.View style={[
         styles.HeaderUserDetails,
         { marginTop: headerHeight || 0, zIndex: 1 },
