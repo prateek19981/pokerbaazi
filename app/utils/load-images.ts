@@ -3,6 +3,9 @@ import { Image } from 'react-native'
 import { Device } from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
+const getRemoteSource = (image) => ({ uri: image })
+
+const baseUrl = `https://mobile.${Device.isProd ? 'pokerbaazi' : 'alphabetabox'}.com/config`
 
 const getSplashImage = () => {
   if (Device.isFree) {
@@ -540,7 +543,7 @@ export const images = {
   'image_cash_emoji': getSource(require('../components/generic-error-lottie/assets/cash-emoji.png')),
   'image_offer': getSource(require('../screens/poker-special-series/offers/assets/offer.png')),
   'image_offer_active': getSource(require('../screens/poker-special-series/offers/assets/offer-active.png')),
-  'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.webp')),
+  'cash_background': getSource(require('../screens/home-cash-games/assets/cash-background.png')),
   'image_coupon': getSource(require('../screens/poker-special-series/offers/assets/coupon.png')),
   'progress_drag_icon': getSource(require('../components/linear-progress/assets/slider-drag-arrow.png')),
 
@@ -795,7 +798,7 @@ export const images = {
   'image_ftd_release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
   'my_career_score': getSource(require('../screens/lobby-game-profile/assets/score.png')),
   'my_career_clock': getSource(require('../screens/lobby-game-profile/assets/clock.png')),
-  'my_career_header_bg_image': getSource(require('../screens/lobby-game-profile/assets/header-bg-image.png')),
+  'my_career_header_bg_image': getRemoteSource(`${baseUrl}/assets/game-profile/career-header-image.webp`),
 }
 
 export const initImages = () => {

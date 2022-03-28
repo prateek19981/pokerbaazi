@@ -5,11 +5,11 @@ import { observer } from 'mobx-react-lite'
 
 import { AppHaptics, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { styles } from './active-table-badge.style'
+import { makeStyles } from './active-table-badge.style'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -28,6 +28,9 @@ const NormalScreens = [
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const navigation = useNavigation()

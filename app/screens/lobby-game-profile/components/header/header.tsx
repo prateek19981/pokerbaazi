@@ -1,7 +1,7 @@
 import { IconHeader } from '@components'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { ActivityIndicator, Animated, Text, View } from 'react-native'
 import { makeStyles } from './header.styles'
 import LocationIcon from '../../assets/location.svg'
@@ -26,14 +26,6 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     userName,
     userId
   } = props
-
-  useMemo(() => {
-    (async () => {
-      store.WinnersStore.setBasicUserDetailLoading(true)
-      await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
-      store.WinnersStore.setBasicUserDetailLoading(false)
-    })()
-  }, [userId])
 
   useEffect(() => {
     return () => {
@@ -65,11 +57,12 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
         color={'white'}
         style={styles.IconBack}
       />
-      <Animated.Text style={[
-        styles.HeaderTitle,
-        { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }]}>
-        My Game Profile
-      </Animated.Text>
+      <Animated.Text
+        style={[
+          styles.HeaderTitle,
+          { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }
+        ]}
+      >Game Career</Animated.Text>
       <Animated.View style={[
         styles.HeaderUserDetails,
         { marginTop: headerHeight || 0, zIndex: 1 },
@@ -83,7 +76,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <MobileIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails}/>
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
                 : <Text style={styles.PhoneNo}>{mobile || "99xxxxxx71"}</Text>
             }
           </View>
@@ -93,7 +86,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <LocationIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.Location}>{location || "-"}</Text>
             }
           </View>
@@ -101,7 +94,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <TimeIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.PlayingStatus}>{`Playing Since ${formatDate(regDate, DATE_FORMAT.MMM_YYYY)}`}</Text>
             }
           </View>

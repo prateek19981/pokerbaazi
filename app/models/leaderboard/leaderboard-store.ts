@@ -218,8 +218,8 @@ export const LeaderboardModel = types
 
         self.isErrorUserList = false
         self.lastFilter = filter
-        if (self.selectedCashPromotion?.promotionType === 'lic') {
-          params.push('lic')
+        if (self.selectedCashPromotion?.promotionType === 'lic' || self.selectedCashPromotion?.promotionType === 'cash' || self.selectedCashPromotion?.promotionType === 'cash_royale') {
+          params.push('cash')
         }
         const { msg } = yield Api.getLeaderboardUsers(params)
         const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg

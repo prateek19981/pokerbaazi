@@ -23,7 +23,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Prize: {
     marginLeft: 4,
     fontFamily: fonts.semibold,
-    fontSize: 18,
+    fontSize: 16,
     lineHeight: 20,
     color: colors.inverseBlackWhiteColor,
   },

@@ -131,8 +131,13 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
 
   useMemo(() => {
-    store.MyCareerStore.setFilter(gameType, 0)
-    store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+    (async () => {
+      store.MyCareerStore.setFilter(gameType, 0)
+      store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      store.WinnersStore.setBasicUserDetailLoading(true)
+      showCashTopScores && await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
+      store.WinnersStore.setBasicUserDetailLoading(false)
+    })()
   }, [userId])
 
   const {
@@ -261,6 +266,23 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         [tableCardsRIT[4] || "card_back"]
       ]
     }
+
+    let smallBlind = Number(item.bigBlind) / 2
+    if (Number(item.bigBlind) === 5) {
+      smallBlind = 2
+    } else if (Number(item.bigBlind) === 25) {
+      smallBlind = 10
+    }
+
+    let miniGamesTypeId = 1
+    if (item.playerCards.length === 4) {
+      miniGamesTypeId = 2
+    } else if (item.playerCards.length === 5) {
+      miniGamesTypeId = 17
+    } else if (item.playerCards.length === 6) {
+      miniGamesTypeId = 20
+    }
+
     return (
       <CardView style={styles.ListItemContainer}>
         <View style={styles.AmountBlindContainer}>
@@ -271,28 +293,28 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
           <View style={styles.BlindsContainer}>
             <View style={styles.BlindIconValueContainer}>
               <CustomImage source={images['image_cash_games_blinds_icon']} style={styles.BlindIcon} />
-              <Text style={styles.BlindAmountText}>{getContentValue(item.smallBlind, item.bigBlind)}</Text>
+              <Text style={styles.BlindAmountText}>{getContentValue(smallBlind, item.bigBlind)}</Text>
             </View>
             <Text style={[styles.LabelText, styles.BlindsLabelText]}>Blinds</Text>
           </View>
         </View>
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
-            <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
             <Text style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</Text>
+            <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
           </View>
           <View style={styles.CommunityCardsContainer}>
             <View style={styles.FlopContainer}>
-              <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>Flop</Text>
+              <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
             </View>
             <View style={styles.TurnContainer}>
-              <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>Turn</Text>
+              <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
             </View>
             <View style={styles.RiverContainer}>
-              <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>River</Text>
+              <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
             </View>
           </View>
         </View>
@@ -301,8 +323,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             {formatDate(item.date, DATE_FORMAT.Do_MMM_YYYY)}
           </Text>
         </View>
-        <View style={[styles.GameTypeBadge, Presets[item.miniGamesTypeId]]}>
-          <Text style={styles.GameTypeBadgeText}>{GameVariants[item.miniGamesTypeId] ? GameVariants[item.miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
+        <View style={[styles.GameTypeBadge, Presets[miniGamesTypeId]]}>
+          <Text style={styles.GameTypeBadgeText}>{GameVariants[miniGamesTypeId] ? GameVariants[miniGamesTypeId].toUpperCase() : GameVariants[1].toUpperCase()}</Text>
         </View>
       </CardView>
     )
@@ -380,7 +402,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                     <View style={styles.ScoreTitleContainer}>
                       <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
                       <Text style={styles.ScoreTitle}>
-                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 6 Months)</Text>
+                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 3 Months)</Text>
                       </Text>
                     </View>
                   {
