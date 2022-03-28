@@ -402,7 +402,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                     <View style={styles.ScoreTitleContainer}>
                       <CustomImage source={images['my_career_score']} style={styles.ImageIcon} />
                       <Text style={styles.ScoreTitle}>
-                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 6 Months)</Text>
+                        Top 5 Hands <Text style={styles.ScoreSubText}>(Last 3 Months)</Text>
                       </Text>
                     </View>
                   {
