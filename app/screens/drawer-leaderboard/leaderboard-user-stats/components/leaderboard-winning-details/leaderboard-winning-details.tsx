@@ -153,7 +153,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashRoyale.earnings || '0'}
             isActive={promotionEarnings.cashRoyale.isActive}
             imageSource={promotionEarnings.cashRoyale.imageUrl }
-            promotionType={'cash'}
+            promotionType={'cash_royale'}
           />
         ) : null
       }
