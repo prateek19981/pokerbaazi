@@ -35,6 +35,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
 
   const { userData, isBasicUserDetailLoading } = store.WinnersStore
   const { location = '-', regDate = '', mobile = '-' } = userData
+  const { personalInformation } = store.UserStore
 
   const imageOpacity = offset.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
@@ -48,6 +49,10 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     extrapolate: 'clamp',
   })
 
+  let finalMobile = mobile
+  if (userId === store.AuthStore.userId && personalInformation?.mobile) {
+    finalMobile = personalInformation?.mobile
+  }
   return (
     <>
       <IconHeader
@@ -77,7 +82,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             {
               isBasicUserDetailLoading
                 ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
-                : <Text style={styles.PhoneNo}>{mobile || "99xxxxxx71"}</Text>
+                : <Text style={styles.PhoneNo}>{finalMobile || "99xxxxxx71"}</Text>
             }
           </View>
         </View>
