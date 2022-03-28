@@ -23,7 +23,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardQuantity: {
-    fontSize: 22,
+    fontSize: 20,
     lineHeight: 24,
     fontFamily: fonts.semibold,
     marginBottom: 2,

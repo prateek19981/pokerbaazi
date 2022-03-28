@@ -300,21 +300,21 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
         </View>
         <View style={styles.CardsContainer}>
           <View style={styles.SelfCardsContainer}>
-            <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
             <Text style={[styles.LabelText, styles.LabelTextCards]}>Hole Cards</Text>
+            <HoleCards cardType={"HOLE"} overlap={true} holeCards={playerCards}/>
           </View>
           <View style={styles.CommunityCardsContainer}>
             <View style={styles.FlopContainer}>
-              <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>Flop</Text>
+              <HoleCards cardType={"FLOP"} overlap={false} holeCards={flop}/>
             </View>
             <View style={styles.TurnContainer}>
-              <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>Turn</Text>
+              <HoleCards cardType={"TURN"} overlap={false} holeCards={turn}/>
             </View>
             <View style={styles.RiverContainer}>
-              <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
               <Text style={[styles.LabelText, styles.LabelTextCards]}>River</Text>
+              <HoleCards cardType={"RIVER"} overlap={false} holeCards={river}/>
             </View>
           </View>
         </View>
