@@ -13,7 +13,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AbsoluteCenter: {
-    top: Device.screenHeight / 6
+    ...Device.isAndroid && ({ height: Device.screenHeight / 2 }),
+    top: Device.isIOS ? Device.screenHeight / 6 : 0
   } as ViewStyle,
 
   Wrapper: {

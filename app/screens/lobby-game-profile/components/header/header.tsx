@@ -75,7 +75,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <MobileIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails}/>
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
                 : <Text style={styles.PhoneNo}>{mobile || "99xxxxxx71"}</Text>
             }
           </View>
@@ -85,7 +85,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <LocationIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.Location}>{location || "-"}</Text>
             }
           </View>
@@ -93,7 +93,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <TimeIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.PlayingStatus}>{`Playing Since ${formatDate(regDate, DATE_FORMAT.MMM_YYYY)}`}</Text>
             }
           </View>
