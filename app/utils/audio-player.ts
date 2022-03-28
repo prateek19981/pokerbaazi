@@ -188,7 +188,8 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
 }
 
 export const playClickSound = async () => {
-  playSound('buttonClick', false)
+  // TODO - Avneet - Commenting below as sound synchronization with click is not very accurate
+  // playSound('buttonClick', false)
 }
 
 export const getAudioManager = (id: SoundType): Sound => {
