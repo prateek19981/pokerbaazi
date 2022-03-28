@@ -1,5 +1,6 @@
 import { fonts } from "@theme"
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from "react-native"
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -123,7 +124,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     left: 0,
     right: 0,
-    width: null,
+    width: Device.screenWidth,
   } as ImageStyle,
 
   OverlayView: {

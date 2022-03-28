@@ -417,6 +417,9 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
                 </View>
                 : null
             }
+            <View style={styles.PoweredByContainer}>
+              <Text style={styles.PoweredByText}>Powered By PokerShots</Text>
+            </View>
           </ScrollView>
         </>
        )}
