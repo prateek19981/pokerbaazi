@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-03-28T13:10:01.506Z",
+    "version": "2.1.145+staging-test.soft",
+    "changes": [
+      "Leaderboard fixes"
+    ]
+  },
+  {
     "time": "2022-03-27T18:41:37.468Z",
     "version": "2.1.144+staging-test.soft",
     "changes": [
