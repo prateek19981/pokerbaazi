@@ -28,12 +28,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const handleNavigate = useRef((item) => {
-    if (item.key === 'app-appearance' && item.disabled) {
-      Alert.alert(
-        'Love Dark Mode ? 😉',
-        'Coming soon to your favourite poker app'
-      )
-    } else if (item.key === 'helpdesk') {
+    if (item.key === 'helpdesk') {
       const { getProfileQueryString } = store.UserStore
       const queryString = getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }

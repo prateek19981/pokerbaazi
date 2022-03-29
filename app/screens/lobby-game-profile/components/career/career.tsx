@@ -118,6 +118,9 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
           }
         </View> : null
       }
+      <View style={styles.PoweredByContainer}>
+        <Text style={styles.PoweredByText}>Powered By PokerShots</Text>
+      </View>
     </ScrollView>
   )
 })

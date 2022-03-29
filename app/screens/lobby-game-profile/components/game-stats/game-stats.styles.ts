@@ -13,7 +13,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AbsoluteCenter: {
-    top: Device.screenHeight / 6
+    ...Device.isAndroid && ({ height: Device.screenHeight / 2 }),
+    top: Device.isIOS ? Device.screenHeight / 6 : 0
   } as ViewStyle,
 
   Wrapper: {
@@ -217,7 +218,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScoreContainer: {
     flex: 1,
-    marginVertical: 36,
+    marginTop: 18,
   } as ViewStyle,
 
   ScoreTitleContainer: {
@@ -257,10 +258,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardsContainer: {
     flexDirection: 'row',
     alignContent: 'center',
-    alignItems: 'center',
-    justifyContent: 'space-between',
     paddingVertical: 14,
     paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
+    marginBottom: 6,
   } as ViewStyle,
 
   WinAmountContainer: {
@@ -303,7 +305,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LabelTextCards: {
-    marginTop: 6,
+    marginBottom: 6,
   } as TextStyle,
 
   BlindIconValueContainer: {
@@ -371,12 +373,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelfCardsContainer: {
     flex: 1,
     flexDirection: 'column',
-    paddingLeft: 10
+    paddingLeft: 10,
+    justifyContent: 'center',
+    alignItems: 'flex-start',
   } as ViewStyle,
 
   CommunityCardsContainer: {
     flex: 1,
     flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'flex-start',
   } as ViewStyle,
 
   FlopContainer: {
@@ -418,5 +424,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BlindsLabelText: {
     marginTop: 4
-  }
+  },
+
+  PoweredByContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 20,
+  } as ViewStyle,
+
+  PoweredByText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    color: isDark ? colors.palette.grey70 : colors.palette.greyCC,
+  } as TextStyle,
 })

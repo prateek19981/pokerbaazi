@@ -23,7 +23,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardQuantity: {
-    fontSize: 22,
+    fontSize: 20,
     lineHeight: 24,
     fontFamily: fonts.semibold,
     marginBottom: 2,
@@ -87,4 +87,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AbsoluteCenter: {
     top: Device.screenHeight / 6
   } as ViewStyle,
+
+  PoweredByContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginVertical: 20,
+  } as ViewStyle,
+
+  PoweredByText: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 18,
+    color: isDark ? colors.palette.grey70 : colors.palette.greyCC,
+  } as TextStyle,
 })

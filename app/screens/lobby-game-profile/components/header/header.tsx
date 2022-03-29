@@ -1,7 +1,7 @@
 import { IconHeader } from '@components'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect } from 'react'
 import { ActivityIndicator, Animated, Text, View } from 'react-native'
 import { makeStyles } from './header.styles'
 import LocationIcon from '../../assets/location.svg'
@@ -35,6 +35,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
 
   const { userData, isBasicUserDetailLoading } = store.WinnersStore
   const { location = '-', regDate = '', mobile = '-' } = userData
+  const { personalInformation } = store.UserStore
 
   const imageOpacity = offset.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
@@ -48,6 +49,10 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     extrapolate: 'clamp',
   })
 
+  let finalMobile = mobile
+  if (userId === store.AuthStore.userId && personalInformation?.mobile) {
+    finalMobile = personalInformation?.mobile
+  }
   return (
     <>
       <IconHeader
@@ -57,11 +62,12 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
         color={'white'}
         style={styles.IconBack}
       />
-      <Animated.Text style={[
-        styles.HeaderTitle,
-        { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }]}>
-        My Game Profile
-      </Animated.Text>
+      <Animated.Text
+        style={[
+          styles.HeaderTitle,
+          { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }
+        ]}
+      >Game Career</Animated.Text>
       <Animated.View style={[
         styles.HeaderUserDetails,
         { marginTop: headerHeight || 0, zIndex: 1 },
@@ -75,8 +81,8 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <MobileIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails}/>
-                : <Text style={styles.PhoneNo}>{mobile || "99xxxxxx71"}</Text>
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails}/>
+                : <Text style={styles.PhoneNo}>{finalMobile || "99xxxxxx71"}</Text>
             }
           </View>
         </View>
@@ -85,7 +91,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <LocationIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.Location}>{location || "-"}</Text>
             }
           </View>
@@ -93,14 +99,14 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
             <TimeIcon/>
             {
               isBasicUserDetailLoading
-                ? <ActivityIndicator style={styles.LoadingDetails} />
+                ? <ActivityIndicator color={colors.palette.white} style={styles.LoadingDetails} />
                 : <Text style={styles.PlayingStatus}>{`Playing Since ${formatDate(regDate, DATE_FORMAT.MMM_YYYY)}`}</Text>
             }
           </View>
         </View>
       </Animated.View>
       <Animated.Image
-        resizeMode={'stretch'}
+        resizeMode={'cover'}
         source={images['my_career_header_bg_image']}
         style={[
           styles.BgImage,
