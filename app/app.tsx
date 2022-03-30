@@ -161,12 +161,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     const prevIsLoggedIn = isLoggedIn
     const { isBiometricEnabled } = store.BiometricsStore
-    console.log('store isBiometricEnabled', isBiometricEnabled)
 
     if (isBiometricEnabled) {
-      console.log('biometrics is enabled')
       const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
-      console.log('biometricsResponse', biometricsResponse)
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
         // When we reopen/reload the app
         // if the user session is no longer valid,
@@ -180,10 +177,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           await appResetSession()
         }
       } else {
+        store.BiometricsStore.toggleBiometrics(false)
         await appResetSession()
       }
     } else {
-      console.log('biometrics not enabled')
       await appResetSession()
     }
 

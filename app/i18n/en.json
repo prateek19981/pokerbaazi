@@ -791,5 +791,9 @@
   "ftdBonus": {
     "unlocked": "Total amount that has been unlocked out of the total bonus claimed.",
     "totalClaimed": "Total bonus availed after using FTD bonus code."
+  },
+  "biometrics": {
+    "activated": "Biometric login has been activated",
+    "deactivated": "Biometric login has been deactivated"
   }
 }

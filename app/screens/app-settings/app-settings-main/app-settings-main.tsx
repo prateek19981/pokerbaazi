@@ -21,7 +21,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
 
   const { isBiometricEnabled } = store.BiometricsStore
-  console.log('isBiometricEnabled in store', isBiometricEnabled)
 
   const { avatarImage, userNickname } = store.AuthStore
   const moreConfig = store.AppStaticConfigStore.getMoreOptions()
@@ -44,12 +43,9 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }).current
 
   const onToggleBiometrics = async (value: boolean) => {
-    console.log(`Turning ${value ? 'ON' : 'OFF'} biometrics`)
     const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
-    console.log('biometrics response', biometricsResponse)
     if (biometricsResponse.available) {
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
-        console.log('successful biometrics provided, changing store value')
         store.BiometricsStore.toggleBiometrics(value)
         biometricsSwitchRef.current.setValue(value)
       }

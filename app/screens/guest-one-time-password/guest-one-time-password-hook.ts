@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, MfaType } from '@utils'
+import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, MfaType, enableBiometricsOnLogin } from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -57,6 +57,10 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
   const rootStore = useStores()
 
   const { sendOTP, signInWithOTP, update, handleSubmit } = useOauthHook(flowType)
+
+  const onEnableBiometrics = async () => {
+    rootStore.BiometricsStore.onEnableBiometrics()
+  }
 
   const addAuthEventTracker = () => {
     switch (flowType) {
@@ -123,6 +127,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
+        enableBiometricsOnLogin(onEnableBiometrics)
       } else {
         navigation.goBack()
       }

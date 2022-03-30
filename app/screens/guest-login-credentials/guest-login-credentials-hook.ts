@@ -1,13 +1,17 @@
 import { useState } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, Device, FlowType, getSignInParams, isEmail, MfaType } from '@utils'
+import { addLoginEvent, Device, FlowType, getSignInParams, isEmail, MfaType, enableBiometricsOnLogin } from '@utils'
 import { ActivateLegacy } from '../../services/firebase-oauth/types/legacy-user/acitvate-legacy'
 
 export const useLoginCredentials = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const store = useStores()
   const navigation = useNavigation()
+
+  const onEnableBiometrics = async () => {
+    store.BiometricsStore.onEnableBiometrics()
+  }
 
   const submitLoginDetails = async (emailUsername: string, password: string) => {
     setLoading(true)
@@ -33,6 +37,7 @@ export const useLoginCredentials = () => {
         if (isLoginSuccess) {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+          enableBiometricsOnLogin(onEnableBiometrics)
         } else {
           setLoading(false)
         }
