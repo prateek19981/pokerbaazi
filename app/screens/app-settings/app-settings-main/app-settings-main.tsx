@@ -44,11 +44,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }).current
 
   const onToggleBiometrics = async (value: boolean) => {
-    if (value) {
-      console.log('Turning ON biometrics')
-    } else {
-      console.log('Turning OFF biometrics')
-    }
+    console.log(`Turning ${value ? 'ON' : 'OFF'} biometrics`)
     const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
     console.log('biometrics response', biometricsResponse)
     if (biometricsResponse.available) {
