@@ -6,10 +6,9 @@ import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, Ico
 import { Icon, palette, useTheme } from '@theme'
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
-import { images } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import ReactNativeBiometrics from 'react-native-biometrics'
 
 interface AppSettingsMainProps {}
 
@@ -39,7 +38,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       const queryString = getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
-    } else {
+    } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
   }).current
@@ -50,23 +49,14 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     } else {
       console.log('Turning OFF biometrics')
     }
-    const { biometryType, available, error } = await ReactNativeBiometrics.isSensorAvailable()
-    console.log('biometrics response', biometryType, available, error)
-    if (available) {
-      ReactNativeBiometrics.simplePrompt({ promptMessage: 'Confirm biometrics' })
-        .then((resultObject) => {
-          const { success } = resultObject
-          if (success) {
-            console.log('successful biometrics provided, changing store value')
-            store.BiometricsStore.toggleBiometrics(value)
-            biometricsSwitchRef.current.setValue(value)
-          } else {
-            console.log('user cancelled biometric prompt')
-          }
-        })
-        .catch((reason) => {
-          console.log('biometrics failed', reason)
-        })
+    const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+    console.log('biometrics response', biometricsResponse)
+    if (biometricsResponse.available) {
+      if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
+        console.log('successful biometrics provided, changing store value')
+        store.BiometricsStore.toggleBiometrics(value)
+        biometricsSwitchRef.current.setValue(value)
+      }
     } else {
       Alert.alert(
         "Authentication Failed",
