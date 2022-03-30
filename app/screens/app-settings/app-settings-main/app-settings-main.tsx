@@ -21,6 +21,9 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
 
+  const { isBiometricEnabled } = store.BiometricsStore
+  console.log('isBiometricEnabled in store', isBiometricEnabled)
+
   const { avatarImage, userNickname } = store.AuthStore
   const moreConfig = store.AppStaticConfigStore.getMoreOptions()
 
@@ -41,40 +44,40 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     }
   }).current
 
+  const onToggleBiometrics = async (value: boolean) => {
+    if (value) {
+      console.log('Turning ON biometrics')
+    } else {
+      console.log('Turning OFF biometrics')
+    }
+    const { biometryType, available, error } = await ReactNativeBiometrics.isSensorAvailable()
+    console.log('biometrics response', biometryType, available, error)
+    if (available) {
+      ReactNativeBiometrics.simplePrompt({ promptMessage: 'Confirm biometrics' })
+        .then((resultObject) => {
+          const { success } = resultObject
+          if (success) {
+            console.log('successful biometrics provided, changing store value')
+            store.BiometricsStore.toggleBiometrics(value)
+            biometricsSwitchRef.current.setValue(value)
+          } else {
+            console.log('user cancelled biometric prompt')
+          }
+        })
+        .catch((reason) => {
+          console.log('biometrics failed', reason)
+        })
+    } else {
+      Alert.alert(
+        "Authentication Failed",
+        "Your device does not support biometrics"
+      )
+    }
+  }
+
   const onToggleSwitchHandler = async (value, item) => {
     if (item.key === 'play-app-music') {
       store.AudioPlayerStore.setPlayOnLaunch(value)
-    } else if (item.key === 'biometrics') {
-      if (value) {
-        console.log('Turning ON biometrics')
-      } else {
-        console.log('Turning OFF biometrics')
-      }
-      const { biometryType, available, error } = await ReactNativeBiometrics.isSensorAvailable()
-      console.log('biometrics', biometryType, available, error)
-      if (available) {
-        ReactNativeBiometrics.simplePrompt({ promptMessage: 'Confirm biometrics' })
-          .then((resultObject) => {
-            const { success } = resultObject
-            if (success) {
-              console.log('successful biometrics provided')
-              store.BiometricsStore.toggleBiometrics(value)
-              // biometricsSwitchRef.current.setValue(store.BiometricsStore.isBiometricEnabled)
-            } else {
-              // biometricsSwitchRef.current.setValue(store.BiometricsStore.isBiometricEnabled)
-              console.log('user cancelled biometric prompt')
-            }
-          })
-          .catch(() => {
-            // biometricsSwitchRef.current.setValue(store.BiometricsStore.isBiometricEnabled)
-            console.log('biometrics failed')
-          })
-      } else {
-        Alert.alert(
-          "Authentication Failed",
-          "Your device does not support biometrics"
-        )
-      }
     }
   }
 
@@ -114,10 +117,12 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       case 'biometrics':
         return (
           <CustomTouchableOpacity
+            onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }
           >
             <Switch
-              ref={biometricsSwitchRef}
-              onValueChange={(value) => onToggleSwitchHandler(value, item)}
+              disabled={true}
+              ref={ref => { biometricsSwitchRef.current = ref }}
+              value={isBiometricEnabled}
             />
           </CustomTouchableOpacity>
         )

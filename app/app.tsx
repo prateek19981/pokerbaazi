@@ -22,6 +22,8 @@ import {
   setRootNavigation,
   Storage,
   useBackButtonHandler,
+  checkBiometrics,
+  BIOMETRICS_RESPONSE,
 } from '@utils'
 import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } from '@services'
 
@@ -157,16 +159,30 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appCheckSession = async () => {
 
     const prevIsLoggedIn = isLoggedIn
+    const { isBiometricEnabled } = store.BiometricsStore
+    console.log('store isBiometricEnabled', isBiometricEnabled)
 
-    // When we reopen/reload the app
-    // if the user session is no longer valid,
-    // we reset user session.
-    const checkSession = await store.AuthStore.check(true)
-    if (checkSession.networkError) {
-      return false
-    }
+    if (isBiometricEnabled) {
+      console.log('biometrics is enabled')
+      const biometricsResponse = await checkBiometrics()
+      console.log('biometricsResponse', biometricsResponse)
+      if (biometricsResponse === BIOMETRICS_RESPONSE.SUCCESS) {
+        // When we reopen/reload the app
+        // if the user session is no longer valid,
+        // we reset user session.
+        const checkSession = await store.AuthStore.check(true)
+        if (checkSession.networkError) {
+          return false
+        }
 
-    if (checkSession.success !== prevIsLoggedIn) {
+        if (checkSession.success !== prevIsLoggedIn) {
+          await appResetSession()
+        }
+      } else {
+        await appResetSession()
+      }
+    } else {
+      console.log('biometrics not enabled')
       await appResetSession()
     }
 
