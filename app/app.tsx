@@ -160,10 +160,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appCheckSession = async () => {
 
     const prevIsLoggedIn = isLoggedIn
-    const { isBiometricEnabled } = store.BiometricsStore
+    let shouldCheckBiometrics = false
+    try {
+      const { isBiometricEnabled } = store.BiometricsStore
+      shouldCheckBiometrics = isBiometricEnabled
+    } catch (err) {
+      console.error('BIOMETRICS_ERROR', err)
+      Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
+    }
 
-    if (isBiometricEnabled) {
+    if (shouldCheckBiometrics) {
+      starterRef.current?.updateInitStatus('Authenticating Biometrics')
       const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+      starterRef.current?.updateInitStatus('Logging you in')
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
         // When we reopen/reload the app
         // if the user session is no longer valid,
@@ -177,7 +186,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           await appResetSession()
         }
       } else {
-        store.BiometricsStore.toggleBiometrics(false)
+        try {
+          store.BiometricsStore.toggleBiometrics(false, false)
+        } catch (err) {
+          console.error('BIOMETRICS_ERROR', err)
+          Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
+        }
         await appResetSession()
       }
     } else {

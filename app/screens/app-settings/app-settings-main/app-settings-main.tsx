@@ -46,7 +46,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
     if (biometricsResponse.available) {
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
-        store.BiometricsStore.toggleBiometrics(value)
+        store.BiometricsStore.toggleBiometrics(value, true)
         biometricsSwitchRef.current.setValue(value)
       }
     } else {

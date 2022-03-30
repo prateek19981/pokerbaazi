@@ -9,18 +9,18 @@ export const BiometricsModel = types
   })
   .extend(withRootStore)
   .actions((self) => ({
-    toggleBiometrics: flow(function* (value: boolean) {
+    toggleBiometrics: flow(function* (value: boolean, showSnackbar = false) {
       self.isBiometricEnabled = value
-      self.rootStore.ToasterStore.showSnackbar({ status: value ? SnackbarStatus.SUCCESS : SnackbarStatus.ERROR, error: value ? 'biometrics.activated' : 'biometrics.deactivated' })
+      showSnackbar && self.rootStore.ToasterStore.showSnackbar({ status: value ? SnackbarStatus.SUCCESS : SnackbarStatus.ERROR, error: value ? 'biometrics.activated' : 'biometrics.deactivated' })
     }),
   }))
   .actions((self) => ({
     onEnableBiometrics: flow(function* () {
       const biometricsResponse: BIOMETRICS_RESPONSE = yield checkBiometrics()
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
-        self.toggleBiometrics(true)
+        self.toggleBiometrics(true, true)
       } else {
-        self.toggleBiometrics(false)
+        self.toggleBiometrics(false, true)
       }
     })
   }))
