@@ -159,6 +159,12 @@ const authSessionActions = (self) => ({
 
   }),
 
+  updateTotalPlayersCount: flow(function* (totalPlayersData) {
+    if (totalPlayersData?.totalPlayers) {
+      self.totalPlayers = totalPlayersData?.totalPlayers
+    }
+  }),
+
   checkPokerSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
@@ -235,7 +241,15 @@ const authSessionActions = (self) => ({
               })
 
               lobbyConnector.detachEventHandler()
-              lobbyConnector.attachEventHandler((type, event) => event === 'lobby-auto-logout' && self.eject())
+              lobbyConnector.attachEventHandler((type, event, data) => {
+                if (event === 'lobby-auto-logout') {
+                  self.eject()
+                } else if (event === 'update-total-players-count') {
+                  if (data) {
+                    self.updateTotalPlayersCount(data)
+                  }
+                }
+              })
 
               try {
 

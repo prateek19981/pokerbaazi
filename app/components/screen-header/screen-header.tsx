@@ -30,12 +30,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     onUserAvatarPress,
     backButtonColor = palette.white,
     titleColor = palette.white,
-    barStyle = 'light-content'
+    barStyle = 'light-content',
   } = props
 
   const navigation = useNavigation()
   const store = useStores()
-  const { userNickname } = store.AuthStore
+  const { userNickname, totalPlayers } = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
   const { colors, isDark } = useTheme()
@@ -64,7 +64,15 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getUserAvatarComponent = () => (
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
-      {showUsername && <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>}
+      {showUsername &&
+        <View style={styles.UserNameContainer}>
+          <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
+          <View style={styles.OnlinePlayerCountContainer}>
+            <View style={styles.OnlineIcon}/>
+            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</Text>
+        </View>
+        </View>
+      }
     </CustomTouchableOpacity>
   )
 

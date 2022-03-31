@@ -162,7 +162,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
         <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}>
-          <Icon name={IconName} size={16} />
+          <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
           <Text style={styles.DropDownText}>{title}</Text>
         </CustomTouchableOpacity>
       ))}
@@ -176,7 +176,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
         skipAndroidStatusBar={true}
         ref={tooltipRef}
         containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.palette.white}
+        backgroundColor={colors.inverseWhiteBlackColor}
         overlayColor={colors.palette.transparent}
         popover={renderPopover()}
         height={customProps.dropDownHeight}

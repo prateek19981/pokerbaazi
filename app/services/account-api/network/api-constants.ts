@@ -88,6 +88,7 @@ export const API_PATH = {
   PENDING_BONUS: '/user/cashier/pending-bonus',
   RETRIEVE_USER_TICKETS: '/user/tickets',
   RETRIEVE_WINNERS: '/tournament/winners',
+  OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
   RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail',
   RETRIEVE_COINS_SUMMARY: '/user/coin',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
@@ -151,7 +152,7 @@ export const API_PATH = {
 }
 
 // Axios config
-export const API_DEFAULT_TIME_OUT = 5000
+export const API_DEFAULT_TIME_OUT = 10000
 export const API_TIMEOUT = 10000
 export const AUTH_API_TIMEOUT = 15000
 export const KYC_INIT_API_TIMEOUT = 30000

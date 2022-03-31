@@ -88,6 +88,9 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 
+import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
+import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
+
 export const RESPONSE_TIMEOUT = 15000
 
 export const DEBOUNCE_TIME = 100
@@ -506,6 +509,8 @@ export class LobbyConnector extends BaseConnector {
 
   getAutoResponseModules() {
     return {
+      'RoomRefreshResponse': lobbyRefreshCashGameList,
+      'TournamentRoomRefreshResponse': lobbyTourneyRefreshList,
       'BalanceRefreshResponse': lobbyRefreshBalance,
       'CashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,

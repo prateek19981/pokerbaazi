@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { Juspay } from '@services'
@@ -12,7 +12,7 @@ import { Juspay } from '@services'
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
 
-import { styles } from './cashier-add-card.styles'
+import { makeStyles } from './cashier-add-card.styles'
 
 const MAX_CARD_NUMBER_LENGTH = 23
 
@@ -30,6 +30,9 @@ export interface AddCardProps {
 }
 
 export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const juspay = Juspay.getInstance()
 
@@ -53,7 +56,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Card',
       selected_amount: amount,
-      deposit_code: appliedDepositCode
+      deposit_code: appliedDepositCode || ''
     })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspay) {

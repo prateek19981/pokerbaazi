@@ -13,9 +13,10 @@ import paymentSuccess from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
 import PaymentReceipt from './assets/payment-transfer-failed.svg'
 
-import { styles } from './cashier-payment-status.styles'
+import { makeStyles } from './cashier-payment-status.styles'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
+import { useTheme } from '@theme'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -40,6 +41,9 @@ const getLottieSource = (status) => {
 }
 
 export const CashierPaymentStatus = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
   const {

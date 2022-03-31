@@ -5,10 +5,10 @@ import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors, Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
 
-import { styles } from './cashier-net-banking.styles'
+import { makeStyles } from './cashier-net-banking.styles'
 import { TransactionSuccessRate } from '@constants'
 
 const ScreenId = 'Cashier.NetBanking'
@@ -16,6 +16,9 @@ const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
 export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
@@ -31,7 +34,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
-      deposit_code: appliedDepositCode
+      deposit_code: appliedDepositCode || ''
     })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
@@ -62,7 +65,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <Text>{label}</Text>
+          <Text style={styles.NameContainer}>{label}</Text>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
         {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
@@ -96,7 +99,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} onChangeText={onChangeText} />
+        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70}  onChangeText={onChangeText} />
         <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>

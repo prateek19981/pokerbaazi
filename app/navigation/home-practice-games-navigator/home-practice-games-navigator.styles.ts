@@ -5,7 +5,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InitialLayout: {
     width: Device.screenWidth,
     height: 100,
-  } as ViewStyle,
+  },
 
   LabelStyle: {
     fontSize: 12,

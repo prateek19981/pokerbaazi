@@ -4,13 +4,14 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 
 import { Device } from '@utils'
 import { config } from '@config'
-import { fonts } from '@theme'
+import { fonts, useTheme } from '@theme'
 
 import { AddressProof } from '../../screens/drawer-kyc-pb/components/address-proof/address-proof'
 import { BankAccount } from '../../screens/drawer-kyc-pb/components/bank-account/bank-account'
 import { Pan } from '../../screens/drawer-kyc-pb/components/pan/pan'
 
 import { styles } from './drawer-kyc-pb.styles'
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -23,23 +24,22 @@ const tabs: any = [
 export interface DrawerKycPbTopNavigatorProps {}
 
 export const DrawerKycPbTopNavigator: React.FunctionComponent<DrawerKycPbTopNavigatorProps> = () => {
-  const width = Device.screenWidth
 
   const getTextStyle = (focused) => ({
     fontFamily: focused ? fonts.medium : fonts.regular,
     opacity: focused ? 1 : 0.5
   })
 
+  const { colors, isDark } = useTheme()
+  const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2)
+
   return (
     <Tab.Navigator
-      screenOptions={{
-        lazy: true,
-        tabBarStyle: styles.TabBarStyle,
-        tabBarIndicatorStyle: styles.IndicatorStyle,
-        tabBarLabelStyle: styles.LabelStyle,
-        tabBarPressOpacity: config.BUTTON_ACTIVE_OPACITY,
+      screenOptions={topTabBarScreenOptions}
+      initialLayout={{ width: Device.screenWidth, height: 100 }}
+      sceneContainerStyle={{
+        backgroundColor: colors.screenBackgroundColorLow
       }}
-      initialLayout={{ width: width, height: 100 }}
     >
       {tabs.map(route => (
         <Tab.Screen

@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.screenBackgroundColorHigh,
     justifyContent: 'flex-start',
     margin: 0,
   } as ViewStyle,
@@ -18,7 +18,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalContainer: {
     height: '100%',
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   BlindStructure: {
@@ -85,7 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TableItemContainer: {
     flexDirection: 'row',
-    borderBottomColor: colors.palette.greyE6,
+    borderBottomColor: isDark ? colors.palette.grey36 : colors.palette.greyE6,
     borderBottomWidth: 1,
     height: 50
   } as ViewStyle,

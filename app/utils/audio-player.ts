@@ -3,6 +3,7 @@ import { config } from '@config'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../services/sentry'
+import { Device } from './device'
 export const sounds = {
   check: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
   fold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
@@ -19,7 +20,9 @@ export const sounds = {
   raiseBar: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
 
   specialThemeAnthem: { file: require('../screens/lobby-home/sounds/nps-anthem.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
-  buttonClick: { file: require('../screens/lobby-home/sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
+  // Temporary fix for click sound not working in android emulator
+  // Unable to resolve click.mp3 file
+  buttonClick: { file: Device.isDebug ? require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3') : require('../screens/lobby-home/sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
@@ -185,7 +188,8 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
 }
 
 export const playClickSound = async () => {
-  playSound('buttonClick', false)
+  // TODO - Avneet - Commenting below as sound synchronization with click is not very accurate
+  // playSound('buttonClick', false)
 }
 
 export const getAudioManager = (id: SoundType): Sound => {

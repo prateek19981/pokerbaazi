@@ -1,9 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddedCardCVVContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -50,11 +50,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   AddedCardContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingVertical: 16,
     marginLeft: 14,
     paddingRight: 18,
-    borderBottomColor: colors.palette.greyEB,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     borderBottomWidth: 1
   } as ViewStyle,
 
@@ -83,7 +83,7 @@ export const styles = StyleSheet.create({
   CardNumberText: {
     fontSize: 14,
     fontFamily: fonts.medium,
-    color: colors.palette.black153,
+    color: colors.inverseBlackWhiteColor,
     lineHeight: 20,
   } as TextStyle,
 

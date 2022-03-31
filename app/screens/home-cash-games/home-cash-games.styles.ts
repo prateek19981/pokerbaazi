@@ -99,7 +99,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // ----------- DropDown
   DropDownContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     shadowColor: colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
@@ -123,10 +123,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 12,
   } as ViewStyle,
 
+  IconStyle: {
+    color: colors.inverseBlackWhiteColor,
+  },
+
   DropDownText: {
     fontSize: 12,
     marginLeft: 10,
     fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   HeaderRightComponentContainer: {

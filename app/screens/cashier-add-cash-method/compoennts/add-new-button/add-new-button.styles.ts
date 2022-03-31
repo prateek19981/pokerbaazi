@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddNewCardContainer: {
     paddingLeft: 16,
     paddingRight: 15,
@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: colors.palette.white
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   AddNewCardWrapper: {
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
     width: 26,
     borderRadius: 2,
     borderWidth: 1,
-    borderColor: colors.palette.blue04,
+    borderColor: isDark ? colors.palette.white : colors.palette.blue04,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 15
@@ -33,7 +33,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.blue67
+    color: isDark ? colors.palette.white : colors.palette.blue67
   } as TextStyle,
 
   AddNewCardDescriptionText: {

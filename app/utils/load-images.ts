@@ -3,6 +3,9 @@ import { Image } from 'react-native'
 import { Device } from './device'
 
 const getSource = (image) => ({ uri: Image.resolveAssetSource(image).uri, isLocal: true })
+const getRemoteSource = (image) => ({ uri: image })
+
+const baseUrl = `https://mobile.${Device.isProd ? 'pokerbaazi' : 'alphabetabox'}.com/config`
 
 const getSplashImage = () => {
   if (Device.isFree) {
@@ -510,8 +513,6 @@ export const images = {
   'image_right_arrow': getSource(require('../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/right-arrow.png')),
   'image_up_arrow': getSource(require('../screens/drawer-hand-history-item-modal/assets/up-arrow.png')),
   'image_down_arrow': getSource(require('../screens/drawer-hand-history-item-modal/assets/down-arrow.png')),
-  'image_create': getSource(require('../screens/home-private-games/assets/create.png')),
-  'image_join': getSource(require('../screens/home-private-games/assets/join.png')),
   'image_share': getSource(require('../screens/home-private-games/assets/share.png')),
   'image_timer_left': getSource(require('../screens/home-private-games/assets/time-left.png')),
   'image_red_delete': getSource(require('../screens/home-private-games/assets/red-delete.png')),
@@ -795,9 +796,9 @@ export const images = {
   'ftd_home_bg': getSource(require('../screens/lobby-home/components/ftd-bonus-tile-view/assets/ftd-bg.png')),
   'released': getSource(require('../screens/ftd-bonus-details/assets/released.png')),
   'image_ftd_release': getSource(require('../components/how-to-card/assets/image-ftd-release.png')),
-  'my_career_score': getSource(require('../screens/drawer-my-career/assets/score.png')),
-  'my_career_clock': getSource(require('../screens/drawer-my-career/assets/clock.png')),
-  'my_career_header_bg_image': getSource(require('../screens/drawer-my-career/assets/header-bg-image.png')),
+  'my_career_score': getSource(require('../screens/lobby-game-profile/assets/score.png')),
+  'my_career_clock': getSource(require('../screens/lobby-game-profile/assets/clock.png')),
+  'my_career_header_bg_image': getRemoteSource(`${baseUrl}/assets/game-profile/career-header-image.webp`),
 }
 
 export const initImages = () => {
