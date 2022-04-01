@@ -19,11 +19,9 @@ export const PokerSetTables = observer(() => {
       if (sessionId && sessionId !== '') {
         const locationResult = await Api.gameLoginLocationCheck(sessionId)
         if (locationResult?.kind === 'ok') {
-          const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'])
+          const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'] || true)
           if (!isLocationAllowed) {
             store.AuthStore.setLocationAllowed(false)
-          } else {
-            store.AuthStore.setLocationAllowed(true)
           }
         }
       }

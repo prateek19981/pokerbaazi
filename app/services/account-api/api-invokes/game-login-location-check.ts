@@ -1,7 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, API_SUCCESS } from '../network/api-constants'
+import { API_PATH, API_SUCCESS, LOCATION_CHECK_API_TIMEOUT } from '../network/api-constants'
 import { config } from '@config'
 import { getGameLoginLocationCheckParams } from '@utils'
 
@@ -17,6 +17,9 @@ export class GameLoginLocationCheck implements BaseApiHandler {
       params,
       {
         baseURL: config.AUTH_LOCATION_CHECK_URL,
+        extras: {
+          timeout: LOCATION_CHECK_API_TIMEOUT
+        },
         transformResponse: this.transformResponse,
         transformRequest: this.transformRequest,
       },
@@ -25,6 +28,7 @@ export class GameLoginLocationCheck implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
+    console.log('game-location-check response', JSON.stringify(res))
     if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
       return res.data?.response
     }

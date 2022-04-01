@@ -464,6 +464,9 @@ const gameLoginActions = (self) => ({
   setLocationAllowed: (isLocationAllowed: boolean) => {
     self.isLocationAllowed = isLocationAllowed
   },
+  setDeviceParamsAllowed: (isDeviceParamsAllowed: boolean) => {
+    self.isDeviceParamsAllowed = isDeviceParamsAllowed
+  },
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
