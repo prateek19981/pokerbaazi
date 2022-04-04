@@ -3,8 +3,7 @@ import { RAF_COMPONENT_HEIGHT } from '@constants'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ActiveTab: {
-    display: 'flex',
-    height: RAF_COMPONENT_HEIGHT
+    flex: 1,
   } as ViewStyle,
 
   InactiveTab: {
@@ -13,7 +12,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow
+    flexGrow: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle
 
 })

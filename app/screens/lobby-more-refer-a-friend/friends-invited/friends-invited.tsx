@@ -6,7 +6,7 @@ import moment from 'moment'
 import { CardView, CustomImage, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 
@@ -25,10 +25,12 @@ import { ReferralTopNavigator } from '../../../navigation/lobby-more-refer-a-fri
 import FilterButtons from '../components/filter-buttons/filter-buttons'
 import NotEligibleForInvite from '../components/not-eligible-for-invite/not-eligible-for-invite'
 import { FriendsInvitedProps } from './friends-invited.props'
-import { styles } from './friends-invited.styles'
+import { makeStyles } from './friends-invited.styles'
 
 const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const [isLoading, setIsLoading] = useState(true)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
@@ -37,7 +39,6 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
   const headerComponentData = [
     { section: 'topBanner' },
     { section: 'tabs' },
-    { section: 'filters' },
     { section: 'loader' },
     { section: 'emptyList' },
   ]
@@ -54,8 +55,8 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
 
   useEffect(() => {
     if (activeTab === 'Friends') {
-      setPageToInitialNum()
-      ;(async () => {
+      setPageToInitialNum();
+      (async () => {
         setIsLoading(true)
         await fetchReferralList(
           translate('inviteAndEarn.friendsInvited.screenId'),
@@ -127,7 +128,8 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
         color={colors.palette.blue04}
         size="large"
       />
-    ) : null
+    ) : (referralList?.length
+      ? <View style={styles.BlankView}/> : null)
 
   const getItemLayout = (data, index) => {
     return { length: FRIENDS_INVITED_ITEM_HEIGHT, offset: FRIENDS_INVITED_ITEM_HEIGHT * index, index }
@@ -175,16 +177,15 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       return <InviteBanner />
     } else if (item.section === 'tabs') {
       return (
-        <ReferralTopNavigator
+        <View>
+          <ReferralTopNavigator
           {...props}
           setActiveTab={(tab) => setActiveTab(tab)}
           activeTab={activeTab}
-        />
-      )
-    } else if (item.section === 'filters') {
-      return (
-        <View style={styles.FilterView}>
-          <FilterButtons filters={getFilters()} onPress={onPressFilterButtons} filterApplied={friendsSelectedFilter}/>
+        />{referralList?.length
+          ? <View style={styles.FilterView}>
+              <FilterButtons filters={getFilters()} onPress={onPressFilterButtons} filterApplied={friendsSelectedFilter}/>
+            </View> : null}
         </View>
       )
     } else if (item.section === 'loader') {
@@ -301,7 +302,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
           </CardView>
         )
       })
-      return <ListItem />
+      return <View style={styles.ListView}><ListItem /></View>
     }
   }
 
