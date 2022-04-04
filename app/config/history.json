@@ -11,75 +11,10 @@
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.0.apk"
   },
   {
-    "time": "2022-03-28T14:04:38.905Z",
-    "version": "2.1.146+staging-prod.soft",
-    "changes": [
-      "Bug fix & Improvements"
-    ]
-  },
-  {
-    "time": "2022-03-28T13:10:01.506Z",
-    "version": "2.1.145+staging-test.soft",
-    "changes": [
-      "Leaderboard fixes"
-    ]
-  },
-  {
-    "time": "2022-03-27T18:41:37.468Z",
-    "version": "2.1.144+staging-test.soft",
-    "changes": [
-      "Leaderboard Changes",
-      "Bug fix & Improvements"
-    ]
-  },
-  {
     "time": "2022-03-25T09:40:51.379Z",
     "version": "2.1.143+staging-prod.soft",
     "changes": [
       "BUg fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-03-25T08:55:24.489Z",
-    "version": "2.1.142+staging-test.soft",
-    "changes": [
-      "Bug fixes & Improvements"
-    ]
-  },
-  {
-    "time": "2022-03-23T18:42:31.485Z",
-    "version": "2.1.139+staging-prod.soft",
-    "changes": [
-      "Bug fix & Improvements"
-    ]
-  },
-  {
-    "time": "2022-03-23T14:28:36.859Z",
-    "version": "2.1.138+staging-test.soft",
-    "changes": [
-      "Bug fixes & Improvements"
-    ]
-  },
-  {
-    "time": "2022-03-23T13:17:52.404Z",
-    "version": "2.1.137+staging-test.soft",
-    "changes": [
-      "Dark mode fixes",
-      "Active players in header"
-    ]
-  },
-  {
-    "time": "2022-03-22T13:59:28.704Z",
-    "version": "2.1.133+staging-test.soft",
-    "changes": [
-      "Updated table themes"
-    ]
-  },
-  {
-    "time": "2022-03-22T12:53:59.092Z",
-    "version": "2.1.132+staging-prod.soft",
-    "changes": [
-      "Updated Table Themes"
     ]
   },
   {
@@ -92,13 +27,6 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.131.apk"
   },
   {
-    "time": "2022-03-22T05:26:59.820Z",
-    "version": "2.1.130+staging-test.soft",
-    "changes": [
-      "Splash Updated"
-    ]
-  },
-  {
     "time": "2022-03-21T14:39:45.677Z",
     "version": "2.1.129+staging-prod.hard",
     "changes": [
@@ -106,32 +34,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.129.apk"
-  },
-  {
-    "time": "2022-03-16T12:11:53.705Z",
-    "version": "2.1.126+staging-test.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.126.apk"
-  },
-  {
-    "time": "2022-03-16T11:34:16.574Z",
-    "version": "2.1.125+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-03-16T06:38:18.293Z",
-    "version": "2.1.124+staging-test.hard",
-    "changes": [
-      "Player profile screen implemented",
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.124.apk"
   },
   {
     "time": "2022-03-23T09:14:32.456Z",
@@ -144,33 +46,11 @@
     ]
   },
   {
-    "time": "2022-03-23T06:58:06.078Z",
-    "version": "2.1.135+staging-prod.soft",
-    "changes": [
-      "Splash Changes, Theme changes and Offline Tournament Changes"
-    ]
-  },
-  {
-    "time": "2022-03-23T05:17:06.365Z",
-    "version": "2.1.134+staging-test.soft",
-    "changes": [
-      "Splash Changes, Theme Changes and Offline Tournament Changes"
-    ]
-  },
-  {
     "time": "2022-03-11T02:05:54.681Z",
     "version": "2.1.123+release.soft.force",
     "changes": [
       "Meet Gaurav Sood🏅, India's Biggest Poker Player in our splash this week!",
       "New emoji alert📣: Hit your mates with the donkey🐐 emoji!"
-    ]
-  },
-  {
-    "time": "2022-03-10T10:02:03.823Z",
-    "version": "2.1.122+staging-test.soft",
-    "changes": [
-      "Splash screen updated",
-      "Emoji updated"
     ]
   },
   {
@@ -180,20 +60,6 @@
       "Meet Romit Advani🏅, gold winner in the NPS 2021 Double Jump in our splash this week!",
       "One step to the ladder🤩: Watch out for the new all new leaderboard card on the lobby",
       "New emoji alert: Say no to gadhe vaali harkatein🤥 and use the donkey🐐 emoji!"
-    ]
-  },
-  {
-    "time": "2022-03-03T04:16:23.064Z",
-    "version": "2.1.121+staging-prod.soft",
-    "changes": [
-      "Bug fixes & improvements"
-    ]
-  },
-  {
-    "time": "2022-03-03T03:24:08.805Z",
-    "version": "2.1.120+staging-test.soft",
-    "changes": [
-      "Bug fixes & improvements"
     ]
   },
   {
@@ -210,15 +76,6 @@
     ]
   },
   {
-    "time": "2022-02-14T06:28:59.807Z",
-    "version": "2.1.103+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.1.103.apk"
-  },
-  {
     "time": "2022-02-05T09:01:29.352Z",
     "version": "2.1.101+release.hard.force",
     "changes": [
@@ -233,15 +90,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.101.apk"
-  },
-  {
-    "time": "2022-02-05T08:16:58.930Z",
-    "version": "2.1.100+staging-test.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.1.100.apk"
   },
   {
     "time": "2022-01-31T10:41:09.590Z",
@@ -272,119 +120,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.72.apk"
-  },
-  {
-    "time": "2022-01-04T06:36:03.213Z",
-    "version": "2.1.61+release.hard.force",
-    "changes": [
-      "Bug Fixes and Performance Improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.61.apk"
-  },
-  {
-    "time": "2021-12-31T15:35:05.065Z",
-    "version": "2.1.59+release.hard",
-    "changes": [
-      "Wish you a very Happy New Year!!",
-      " ",
-      "Improvements:",
-      "We have made the withdrawal process more seemless so that you can transfer your winnings to your bank accounts with ease",
-      "Don't understand the various types of satty tournaments? We've got you covered, just click on the bottom ticker on any satty tournament screen to get all the details"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.59.apk"
-  },
-  {
-    "time": "2021-12-17T09:46:40.380Z",
-    "version": "2.1.42+release.soft.force",
-    "changes": [
-      "Bug Fixes and Performance Improvements"
-    ]
-  },
-  {
-    "time": "2021-12-14T14:49:18.386Z",
-    "version": "2.1.38+release.hard.force",
-    "changes": [
-      "❄️🎄 Wishing you a Merry Christmas in Advance! 🎄❄️",
-      "We come bearing gifts for you 🎁🎅",
-      "Celebrate the Christmas spirit with new table themes and emoticons"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.38.apk"
-  },
-  {
-    "time": "2021-12-06T13:21:43.494Z",
-    "version": "2.1.33+release.hard.force",
-    "changes": [
-      "General bug fixes and performance improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.33.apk"
-  },
-  {
-    "time": "2021-12-03T05:57:32.528Z",
-    "version": "2.1.31+release.soft.force",
-    "changes": [
-      "This new year, return to retro with PB Classics 5 CR. Play our 9 biggest hits between 2 - 9 Jan '22!"
-    ]
-  },
-  {
-    "time": "2021-12-02T07:01:37.743Z",
-    "version": "2.1.28+release.soft.force",
-    "changes": [
-      "Your game just got a whole lot more interactive! Express yourself at the tables with the brand new Throwables feature!",
-      "All player information including stats, device and location info on anonymous tables is now invisible",
-      "Kickstart the new year with a bang by playing in the PB Classics this January"
-    ]
-  },
-  {
-    "time": "2021-11-24T14:39:11.468Z",
-    "version": "2.1.18+release.soft.force",
-    "changes": [
-      "General bug fixes and performance improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.18.apk"
-  },
-  {
-    "time": "2021-11-16T11:07:35.921Z",
-    "version": "2.1.16+release.soft.force",
-    "changes": [
-      "10 mein 10 Lakhpati is Live with 18 Qualifiers. Don't miss it!",
-      "General Bugs and performance improvements"
-    ]
-  },
-  {
-    "time": "2021-11-12T11:33:13.559Z",
-    "version": "2.1.12+release.soft",
-    "changes": [
-      "Rs.10 Mein 10 Lakhpati is here! Take your chance to win 1 LAC with a buy-in of just Rs. 10. We're giving you 18 chances to qualify every week!"
-    ]
-  },
-  {
-    "time": "2021-11-02T13:34:49.641Z",
-    "version": "2.1.7+release.hard.force",
-    "changes": [
-      "This month's cash game leaderboard (Cash Smash 8.0) starts on 5th. All the best!!",
-      "New and enhanced design for Cash leaderboards",
-      "It is now easier to login with your mobile number",
-      "Document uploading issue on OnePlus devices is now fixed"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.7.apk"
-  },
-  {
-    "time": "2021-10-27T14:24:38.234Z",
-    "version": "2.1.0+release.hard.force",
-    "changes": [
-      "Wishing you all a very happy and prosperous Diwali!",
-      " ",
-      "Improvements:",
-      "Now you can change your mobile number and your bank details in the app",
-      "All bonuses will now be released with a single step process of verifying your Adhaar Card"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.0.apk"
   }
 ]
