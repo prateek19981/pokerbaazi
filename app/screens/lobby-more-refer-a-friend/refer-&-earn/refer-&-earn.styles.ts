@@ -9,6 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     paddingHorizontal: 16,
     paddingTop: 22,
+    paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
   LoaderContainer: {

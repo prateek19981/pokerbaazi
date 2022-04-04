@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 const SCREEN_HEIGHT = Device.screenHeight
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LoaderContainer: {
     flex: 1,
     height: SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.5)
@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BalanceText: {
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.medium,
@@ -88,4 +88,12 @@ export const styles = StyleSheet.create({
   ActivityIndicator: {
     marginVertical: 20
   } as ViewStyle,
+
+  BlankView: {
+    height: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 23
+  } as ViewStyle,
+
+  ListView: {
+    zIndex: 1
+  } as ViewStyle
 })

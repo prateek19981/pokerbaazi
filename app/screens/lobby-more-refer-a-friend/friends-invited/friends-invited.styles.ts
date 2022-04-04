@@ -4,10 +4,12 @@ import { Device } from '@utils'
 
 const SCREEN_HEIGHT = Device.screenHeight
 
-export const styles = StyleSheet.create({
+const BOTTOM_PADDING = Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 23
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LoaderContainer: {
     flex: 1,
-    height:  SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.3)
+    height: SCREEN_HEIGHT - (SCREEN_HEIGHT / 1.3)
   } as ViewStyle,
 
   FriendReferralStage: {
@@ -47,7 +49,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'left',
     fontFamily: fonts.medium,
-    color: colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
   } as TextStyle,
 
   ContentText: {
@@ -86,8 +88,9 @@ export const styles = StyleSheet.create({
   },
 
   FilterView: {
-    marginTop: 10,
-    marginBottom: 6,
+    backgroundColor: colors.screenBackgroundColorLow,
+    paddingTop: 10,
+    paddingBottom: 6,
     paddingLeft: 10,
     paddingRight: 20
   },
@@ -105,6 +108,15 @@ export const styles = StyleSheet.create({
   },
 
   ActivityIndicator: {
-    marginVertical: 20
+    marginVertical: 20,
+    paddingBottom: BOTTOM_PADDING
   } as ViewStyle,
+
+  BlankView: {
+    height: BOTTOM_PADDING
+  } as ViewStyle,
+
+  ListView: {
+    zIndex: 1
+  } as ViewStyle
 })

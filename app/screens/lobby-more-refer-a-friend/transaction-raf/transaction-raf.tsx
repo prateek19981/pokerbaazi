@@ -3,12 +3,12 @@ import { ActivityIndicator, FlatList, RefreshControl, Text, View } from 'react-n
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress } from '@components'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { translate } from '@translate'
 
-import { styles } from './transaction-raf.styles'
+import { makeStyles } from './transaction-raf.styles'
 import { TransactionsProps } from './transaction-raf.props'
 import { TRANSACTION_FILTERS, TRANSACTION_ITEM_HEIGHT, TRANSACTION_LIMIT, TRANS_INITIAL_PAGE_NUM } from '@constants'
 import InviteBanner from '../invite-banner/invite-banner'
@@ -18,6 +18,8 @@ import NotEligibleForInvite from '../components/not-eligible-for-invite/not-elig
 
 const Transactions: React.FunctionComponent<TransactionsProps> = observer((props) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const [isLoading, setIsLoading] = useState(true)
   const [pageRefresh, setPageRefresh] = useState(false)
   const [pageNum, setPageNum] = useState(TRANS_INITIAL_PAGE_NUM)
@@ -32,7 +34,6 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
   const headerComponentData = [
     { section: 'topBanner' },
     { section: 'tabs' },
-    { section: 'filters' },
     { section: 'loader' },
     { section: 'emptyList' },
   ]
@@ -105,7 +106,8 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
         color={colors.palette.blue04}
         size="large"
       />
-    ) : null
+    ) : (referralTransaction?.length
+      ? <View style={styles.BlankView}/> : null)
 
   const renderButton = (title, onPress) => {
     return (
@@ -182,9 +184,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     if (item.section === 'topBanner') {
       return <InviteBanner />
     } else if (item.section === 'tabs') {
-      return <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
-    } else if (item.section === 'filters') {
-      return referralTransaction.length ? (
+      return <View><ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />{referralTransaction.length ? (
         <View style={styles.FilterContainer}>
           <FilterButtons
             filters={getFilters()}
@@ -192,7 +192,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
             filterApplied={transactionSelectedFilter}
           />
         </View>
-      ) : null
+      ) : null}</View>
     } else if (item.section === 'loader') {
       return isLoading && !pageRefresh ? (
         <View style={styles.LoaderContainer}>
@@ -202,7 +202,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
     } else if (item.section === 'emptyList') {
       return <EmptyListComponent />
     } else {
-      return <ListItem item={item} />
+      return <View style={styles.ListView}><ListItem item={item} /></View>
     }
   }
 

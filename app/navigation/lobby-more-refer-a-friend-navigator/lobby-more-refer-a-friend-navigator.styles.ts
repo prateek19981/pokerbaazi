@@ -45,7 +45,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TabBarContentContainerStyle: {
     paddingVertical: 10,
-
   } as ViewStyle,
 
   ActiveLabelStyle: {
