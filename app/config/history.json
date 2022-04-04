@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-03-30T07:08:15.034Z",
+    "version": "2.2.0+release.hard.force",
+    "changes": [
+      "What’s New?",
+      "If PB seems bright 🕶️to you, you’ll love this one. Introducing the New Dark theme. Our beloved lovers of the dark, change the theme from the App Appearance tab. ⚙️",
+      "We revamped your poker career, or at least its UI 😛! My Career screen gets a facelift with new stats and figures such as Total Hands Played, Tournament Stats, Top Tournament Scores, Recently Played Tournaments and User Playing Since. 🎉"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.0.apk"
+  },
+  {
     "time": "2022-03-28T14:04:38.905Z",
     "version": "2.1.146+staging-prod.soft",
     "changes": [
