@@ -1,9 +1,9 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
@@ -346,6 +346,17 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const showSuccessScreen = (releaseDocument === BonusReleaseDocType.AADHAR && KycDocStatus.SUCCESS === documentStatus) ? documentSubType === BonusReleaseDocType.AADHAR : KycDocStatus.SUCCESS === documentStatus
 
+  const ButtonDisabler = (isAadhaarSelected && !isManualKycMethod) ? (
+    !isAadhaarSelected
+  ) : (
+    !formState.inputValues.documentType ||
+    !formState.inputValues.documentNumber ||
+    !formState.inputValues.frontImageName ||
+    !formState.inputValues.backImageName ||
+    !formState.inputValues.stateName ||
+    isLoading
+  )
+
   return (
     <>
       <ScrollView style={styles.Container}>
@@ -468,27 +479,17 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                   ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
                   : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
                 }
-                <Button
-                  title={buttonText}
-                  type="solid"
-                  raised={true}
-                  disabled={
-                    (isAadhaarSelected && !isManualKycMethod) ? (
-                      !isAadhaarSelected
-                    ) : (
-                      !formState.inputValues.documentType ||
-                      !formState.inputValues.documentNumber ||
-                      !formState.inputValues.frontImageName ||
-                      !formState.inputValues.backImageName ||
-                      !formState.inputValues.stateName ||
-                      isLoading
-                    )
-                  }
-                  buttonStyle={styles.NextButtonContainer}
-                  titleStyle={styles.VerificationButtonTitle}
+                <CustomTouchableOpacity
+                  disabled={ButtonDisabler}
                   onPress={onSubmit}
-                  loading={isLoading}
-                />
+                  style={ ButtonDisabler ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
+                >
+                  {isLoading
+                    ? <ActivityIndicator size={'small'} />
+                    : <Text style={ButtonDisabler ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}>
+                      {buttonText}
+                    </Text>}
+                </CustomTouchableOpacity>
               </View>
             </CardView>
           )}
