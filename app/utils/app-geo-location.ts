@@ -48,7 +48,6 @@ const getGeoCoordinates = async () : Promise<LocationParams> => {
             return resolve(latLong)
           },
           (error) => {
-            Sentry.log(`errorCallback in fetching location: ${JSON.stringify(error)}`)
             return resolve(latLong)
           },
           {
