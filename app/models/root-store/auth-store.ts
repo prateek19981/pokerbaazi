@@ -8,6 +8,7 @@ import {
   addLoginEvent,
   getAvatarIcon,
   AppGeoLocation,
+  parseBool,
 } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
@@ -51,6 +52,7 @@ const authProps = {
 const authInstance = () => ({
   isVerified: false,
   isLoggedIn: false,
+  isGameLoggedIn: false,
   autoLogout: false,
   userNickname: '',
   userBalance: 0,
@@ -108,14 +110,15 @@ const authSessionActions = (self) => ({
         const firebaseIdToken = yield user.getIdToken(force)
         ApiService.getInstance(firebaseIdToken) // Initialize ApiService
 
-        const params = { key: 'info_params', value: ['personal_info'] }
-        const profileResponse = yield Api.getProfileDetails(params)
-        self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
+        // const params = { key: 'info_params', value: ['personal_info'] }
+        // const profileResponse = yield Api.getProfileDetails(params)
+        // self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
 
         if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
         self.userId = Number(user.uid)
         self.userNickname = user.displayName
         self.isLoggedIn = true
+        self.isGameLoggedIn = false
         self.autoLogout = false
         self.isVerified = true
 
@@ -165,6 +168,16 @@ const authSessionActions = (self) => ({
     }
   }),
 
+  checkUserLocation: flow(function* (sessionId) {
+    const locationResult = yield Api.gameLoginLocationCheck(sessionId)
+    if (locationResult?.kind === 'ok') {
+      const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'] || true)
+      if (!isLocationAllowed) {
+        self.isLocationAllowed = isLocationAllowed
+      }
+    }
+  }),
+
   checkPokerSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
@@ -197,6 +210,8 @@ const authSessionActions = (self) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
                 self.isLoggedIn = true
+                self.isGameLoggedIn = true
+                self.checkUserLocation(gameAuthToken)
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.rootStore.ToasterStore.showSnackbar({
@@ -204,6 +219,7 @@ const authSessionActions = (self) => ({
                   error: 'authApi.getGameTokenNotPresent',
                 }, { priority: ToasterPriority.HIGH })
                 self.isLoggedIn = false
+                self.isGameLoggedIn = false
                 yield self.clearUserSession()
                 yield self.reset(true, false)
                 yield signOutFirebase()
@@ -211,6 +227,7 @@ const authSessionActions = (self) => ({
               }
             } else {
               self.isLoggedIn = true
+              self.isGameLoggedIn = true
             }
 
             if (gameAuthToken) {
@@ -354,7 +371,7 @@ const authSessionActions = (self) => ({
     if (Device.isSchool) {
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
-      return yield self.checkPokerSession(force, autoLogin)
+      return yield self.checkPokerSchoolSession(force, autoLogin)
     }
   }),
 
@@ -383,6 +400,7 @@ const authSessionActions = (self) => ({
   onLoginError: flow(function* () {
     self.isLoginError = false
     self.isLoggedIn = false
+    self.isGameLoggedIn = false
   }),
 
   logout: flow(function* () {
@@ -425,6 +443,7 @@ const authSessionActions = (self) => ({
       self.sessionId = null
       self.userId = null
       self.isLoggedIn = false
+      self.isGameLoggedIn = false
       self.autoLogout = autoLogout
       self.isVerified = true
       self.avatarId = 1

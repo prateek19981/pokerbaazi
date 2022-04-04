@@ -3,30 +3,22 @@ import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { parseBool, RootNavigation } from '@utils'
+import { RootNavigation } from '@utils'
 import { translate } from '@translate'
 
 import { MAX_OPEN_TABLES } from '@constants'
-import { Api } from '@services'
 
 export const PokerSetTables = observer(() => {
   const store = useStores()
   const tourneyTables = useRef(null)
-  const sessionId = store.AuthStore.sessionId
 
   useEffect(() => {
     (async() => {
-      if (sessionId && sessionId !== '') {
-        const locationResult = await Api.gameLoginLocationCheck(sessionId)
-        if (locationResult?.kind === 'ok') {
-          const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'] || true)
-          if (!isLocationAllowed) {
-            store.AuthStore.setLocationAllowed(false)
-          }
-        }
+      if (!store.AuthStore.isGameLoggedIn) {
+        const checkSession = await store.AuthStore.checkPokerSession(true, true)
       }
     })()
-  }, [sessionId])
+  }, [store.AuthStore.isGameLoggedIn])
 
   const showTourneyStartAlert = useCallback(
     table => {
@@ -62,7 +54,7 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async() => {
-      if (store.AuthStore.isLoggedIn && store.isLobbyConnected) {
+      if (store.AuthStore.isLoggedIn && store.isLobbyConnected && store.AuthStore.isGameLoggedIn) {
         // Upon receiving this event, we should display a prompt asking
         // user whether he wants to join tournament, which is starting.
         store.lobbyConnector.on('connector', handleTourneyStarting)
@@ -73,7 +65,7 @@ export const PokerSetTables = observer(() => {
       }
     })()
 
-  }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
+  }, [store.AuthStore.isLoggedIn, store.isLobbyConnected, store.AuthStore.isGameLoggedIn])
 
   useEffect(() => {
     (async() => {
