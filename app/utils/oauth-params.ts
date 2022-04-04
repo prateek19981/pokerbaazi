@@ -43,7 +43,6 @@ const getDeviceAdId = async () => {
     const getAdvertisingId = await RNAdvertisingId.getAdvertisingId()
     return getAdvertisingId?.advertisingId || "NOT_FOUND"
   } catch (e) {
-    Sentry.log(`getDeviceAdId: NOT_FOUND`)
     return "NOT_FOUND"
   }
 }
