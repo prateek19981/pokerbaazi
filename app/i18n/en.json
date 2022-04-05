@@ -349,7 +349,8 @@
     "noHandHistoryDrawerActionText": "GAME LOBBY",
     "noTicketsAvailableHeading": "No tickets found",
     "noTicketsAvailableText": "Checkout exciting new offers and tickets",
-    "noTicketsAvailableActionText": "VIEW OFFERS"
+    "noTicketsAvailableActionText": "VIEW OFFERS",
+    "noInternetAvailable2": "Could not connect to the internet. Please check your network and try again"
   },
 
   "tableTourneyMessages": {
