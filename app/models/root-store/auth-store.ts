@@ -211,7 +211,6 @@ const authSessionActions = (self) => ({
                 gameAuthToken = userSessionData['game_auth_token']
                 self.isLoggedIn = true
                 self.isGameLoggedIn = true
-                self.checkUserLocation(gameAuthToken)
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.rootStore.ToasterStore.showSnackbar({

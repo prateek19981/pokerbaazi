@@ -12,14 +12,6 @@ export const PokerSetTables = observer(() => {
   const store = useStores()
   const tourneyTables = useRef(null)
 
-  useEffect(() => {
-    (async() => {
-      if (!store.AuthStore.isGameLoggedIn) {
-        const checkSession = await store.AuthStore.checkPokerSession(true, true)
-      }
-    })()
-  }, [store.AuthStore.isGameLoggedIn])
-
   const showTourneyStartAlert = useCallback(
     table => {
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
@@ -54,7 +46,7 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async() => {
-      if (store.AuthStore.isLoggedIn && store.isLobbyConnected && store.AuthStore.isGameLoggedIn) {
+      if (store.isLobbyConnected) {
         // Upon receiving this event, we should display a prompt asking
         // user whether he wants to join tournament, which is starting.
         store.lobbyConnector.on('connector', handleTourneyStarting)
@@ -65,7 +57,7 @@ export const PokerSetTables = observer(() => {
       }
     })()
 
-  }, [store.AuthStore.isLoggedIn, store.isLobbyConnected, store.AuthStore.isGameLoggedIn])
+  }, [store.isLobbyConnected])
 
   useEffect(() => {
     (async() => {

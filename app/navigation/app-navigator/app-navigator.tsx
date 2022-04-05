@@ -97,6 +97,7 @@ import {
   LeaderboardUserStats,
   SpecialSeries,
   PokerSetTables,
+  AuthorizationGame,
   SpecialSeriesLeaderboardDetails,
   CashierTdsCertificate,
   CashierTdsCertificatePreviewModal,
@@ -400,6 +401,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
       <BonusModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
+      <AuthorizationGame />
     </>
   )
 })
@@ -429,6 +431,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <ActiveTableBadge/>
       <PokerSchoolWelcomeModal/>
       <PokerSetTables />
+      <AuthorizationGame />
     </>
   )
 })
