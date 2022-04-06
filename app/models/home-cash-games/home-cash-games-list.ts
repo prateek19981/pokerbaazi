@@ -119,35 +119,23 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     fetchZoomList: flow(function* () {
-      self.setLoader(true)
-      self.isZoomFailed = false
-      const { zoomDisabled } = self.rootStore.AppStaticConfigStore
+      if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
 
-      if (zoomDisabled) {
-        self.setLoader(false)
-        return
+        self.setLoader(true)
+        self.isZoomFailed = false
+        try {
+          const response = yield Api.getZoomLobbyList()
+          const { msg } = response
+          self.setZoomList(self.convertZoomList(msg.list))
+        } catch (e) {
+          console.log('Error in fetching lobby list - ', e)
+          self.rootStore.ToasterStore.showSnackbar({
+            status: SnackbarStatus.ERROR,
+            error: 'accountApi.zoomListingFailed',
+          }, { priority: ToasterPriority.HIGH })
+        }
+
       }
-      try {
-        const response = yield Api.getZoomLobbyList()
-        const { msg } = response
-        self.setZoomList(self.convertZoomList(msg.list))
-      } catch (e) {
-        console.log('Error in fetching lobby list - ', e)
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SnackbarStatus.ERROR,
-          error: 'accountApi.zoomListingFailed',
-        }, { priority: ToasterPriority.HIGH })
-      }
-
-      // const zoomDataListener = (type, event, data) => {
-      //   if (event === 'zoom-games') {
-      //     self.setZoomList(self.convertZoomList(data.list))
-      //     self.setLoader(false)
-      //   }
-
-      // self.env.sfsConnector[config.SFS_SERVER.address].once('sfsConnector', zoomDataListener)
-      // yield self.env.sfsConnector[config.SFS_SERVER.address].getLobbyDetails(11)
-
       self.setLoader(false)
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {

@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -8,48 +8,43 @@ import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
-import { HomeCashGamesFilterModalProps } from './home-cash-games-filter-modal.props'
 import { Device } from '@utils'
 import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
 
-const _gameTypeFilterValues = [
+const allGameTypeFilters = [
+  { title: 'Texas', key: 'gameTypeTexas' },
+  { title: 'PLO', key: 'gameTypePlo' },
+  { title: 'Zoom', key: 'zoom' }
+]
+const withoutZoomGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
 ]
-const _zoomFilter = [
-  { title: 'Zoom', key: 'Zoom' }
-]
-const _blindsFilterValues = [
+const blindsFilterValues = [
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
   { title: 'High', key: 'blindsHigh' }
 ]
-const _sortByValues = [
+const sortByValues = [
   { label: 'Players: Low to High', value: 0 },
   { label: 'Players: High to Low', value: 1 },
   { label: 'Stakes: Low to High', value: 2 },
   { label: 'Stakes: High to Low', value: 3 },
 ]
-const _filterOptions = [
+const filterOptions = [
   'Sort By',
   'Blinds',
   'Game Type',
 ]
 
-export const HomeCashGamesFilterModal: FunctionComponent<HomeCashGamesFilterModalProps> = observer(props => {
+export const HomeCashGamesFilterModal = observer(() => {
   const store = useStores()
-  const { zoomDisabled } = store.AppStaticConfigStore
-  const {
-    blindsFilterValues = _blindsFilterValues,
-    gameTypeFilterValues = zoomDisabled ? _gameTypeFilterValues : [..._gameTypeFilterValues, ..._zoomFilter],
-    sortByValues = _sortByValues,
-    filterOptions = _filterOptions,
-  } = props
-
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.enabled ? allGameTypeFilters : withoutZoomGameTypeFilters
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter

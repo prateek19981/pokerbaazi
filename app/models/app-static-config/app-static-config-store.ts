@@ -18,7 +18,8 @@ import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
-import { zoomDisabled } from './static-disable-zoom'
+import { zoomGameConfig } from './static-zoom-game-config'
+import { rewardsConfig } from './static-rewards-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -37,14 +38,15 @@ export const AppStaticConfigData = {
   moreConfig,
   leaderboardConfig,
   ftdHomeTileConfig,
-  zoomDisabled
+  zoomGameConfig,
+  rewardsConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
   key: types.string,
   title: types.string,
   imageUrl: types.string,
-  redirectionUrl: types.string
+  redirectionUrl: types.string,
 })
 
 export enum AppTheme {
@@ -61,7 +63,7 @@ export const AppStaticConfigModel = types
     suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
     registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
-    rewardsEnabled: types.optional(types.boolean, false),
+    rewardsConfig: types.frozen<any>(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
@@ -74,12 +76,15 @@ export const AppStaticConfigModel = types
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
-    zoomDisabled: types.frozen<any>(AppStaticConfigData.zoomDisabled),
+    zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
   })
   .actions((self) => ({
     toggleRewards: () => {
-      self.rewardsEnabled = !self.rewardsEnabled
-    }
+      self.rewardsConfig = { enabled: !self.rewardsConfig.enabled }
+    },
+    toggleZoomGame: () => {
+      self.zoomGameConfig = { enabled: !self.zoomGameConfig.enabled }
+    },
   }))
   .actions((self) => ({
     toggleDarkTheme: () => {
@@ -87,7 +92,7 @@ export const AppStaticConfigModel = types
     },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
-    }
+    },
   }))
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
@@ -95,64 +100,65 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig, ftdHomeTileConfig, zoomDisabled } = data
+          const { chatConfig, cashierConfig, socialLinkConfig, homeConfig } = data
+
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
-          self.mainBanners = mainBannersConfig
-          self.registerScreen = registerScreenConfig
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
-          self.kycConfig = kycConfig
 
-          if (satelliteDescriptionConfig) {
-            self.satelliteDescriptionDialog = satelliteDescriptionConfig
-          }
+          self.kycConfig = data.kycConfig || self.kycConfig
+          self.registerScreen = data.registerScreenConfig || self.registerScreen
+          self.mainBanners = data.mainBannersConfig || self.mainBanners
+          self.satelliteDescriptionDialog = data.satelliteDescriptionConfig || self.satelliteDescriptionDialog
+          self.leaderboardConfig = data.leaderboardConfig || self.leaderboardConfig
+          self.ftdHomeTileConfig = data.ftdHomeTileConfig || self.ftdHomeTileConfig
+          self.specialThemeAnthemConfig = data.specialThemeAnthemConfig || self.specialThemeAnthemConfig
+          self.rewardsConfig = data.rewardsConfig || self.rewardsConfig
+          self.zoomGameConfig = data.zoomGameConfig || { enabled: false } || self.zoomGameConfig
 
-          if (leaderboardConfig) {
-            self.leaderboardConfig = leaderboardConfig
-          }
-
-          if (ftdHomeTileConfig) {
-            self.ftdHomeTileConfig = ftdHomeTileConfig
-          }
-
-          self.specialThemeAnthemConfig = specialThemeAnthemConfig
-          self.rewardsEnabled = !!rewardsConfig?.enabled
           if (homeConfig) {
             const sections = [...homeConfig.sections]
             if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.leaderboardConfig.homeBannerOrder, key: AppStaticConfigData.leaderboardConfig.key })
+              sections.push({
+                order: AppStaticConfigData.leaderboardConfig.homeBannerOrder,
+                key: AppStaticConfigData.leaderboardConfig.key,
+              })
             }
             if (AppStaticConfigData.ftdHomeTileConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.ftdHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.ftdHomeTileConfig.key })
+              sections.push({
+                order: AppStaticConfigData.ftdHomeTileConfig.homeBannerOrder,
+                key: AppStaticConfigData.ftdHomeTileConfig.key,
+              })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }
           self.loaderConfig = data.loaderConfig || loaderConfig
-          self.zoomDisabled = !!zoomDisabled
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)
       }
     }),
 
-    getErrorText: function(error, defaultErrorMessage = '') {
+    getErrorText: function (error, defaultErrorMessage = '') {
       const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
       const errorCode = error?.code + ''
       const message = camelCase(errorMessage)
       const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
-      const errorJson = isCodeExistInJson ? self.apiErrorMessages[errorCode] : self.apiErrorMessages['defaultErrorMessages']
+      const errorJson = isCodeExistInJson
+        ? self.apiErrorMessages[errorCode]
+        : self.apiErrorMessages['defaultErrorMessages']
       return (
         isCodeExistInJson
-          ? (errorJson?.[message] || errorJson?.['fallbackMessage'] || '')
-          : (errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || '')
-      ).replace("__SUPPORT_MAIL__", config.SUPPORT_CONFIG.EMAIL_ID)
+          ? errorJson?.[message] || errorJson?.['fallbackMessage'] || ''
+          : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || ''
+      ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
     },
 
-    getMoreOptions: function() {
+    getMoreOptions: function () {
       self.moreConfig = moreConfig
       return self.moreConfig
     },

@@ -42,8 +42,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { zoomDisabled } = store.AppStaticConfigStore
-  const filters = zoomDisabled ? zoomDisabledFilters : allFilters
+  const filters = store.AppStaticConfigStore.zoomGameConfig.enabled ? allFilters : zoomDisabledFilters
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current

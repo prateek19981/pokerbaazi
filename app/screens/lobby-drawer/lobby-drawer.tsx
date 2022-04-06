@@ -23,7 +23,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsEnabled, socialMedia } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -86,7 +86,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </CustomTouchableOpacity>
         )}
-        {Device.isFull && rewardsEnabled && (
+        {Device.isFull && rewardsConfig.enabled && (
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
             <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
@@ -170,7 +170,13 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {!Device.isRelease && (
           <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
             <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+            <Text style={styles.MenuItemText}>{rewardsConfig.enabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+          </CustomTouchableOpacity>
+        )}
+        {!Device.isRelease && (
+          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
+            <Text style={styles.MenuItemText}>{zoomGameConfig.enabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
           </CustomTouchableOpacity>
         )}
         {!Device.isRelease && (
