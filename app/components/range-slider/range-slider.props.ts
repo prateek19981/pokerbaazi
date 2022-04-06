@@ -137,4 +137,9 @@ export interface RangeSliderProps {
   debounceDelay?: number,
 
   isDebounce?: boolean,
+
+  /**
+   * To disable the slider
+   */
+  disabled?: boolean,
 }

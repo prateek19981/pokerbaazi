@@ -99,6 +99,10 @@ const ZoomModalBuyInComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
+      if(isLoading){
+        validateBuyInAmount(false)
+        return
+      }
       value = value.replace(/[^0-9]/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '') {
@@ -274,6 +278,7 @@ const ZoomModalBuyInComponent = memo(
                     debounceDelay={0}
                     sliderMax={buyInData.maxBuyIn}
                     sliderMin={buyInData.minBuyIn}
+                    disabled={isLoading}
                   />
                 </View>
                 <View style={styles.BuyInLabelContainer}>

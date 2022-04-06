@@ -17,29 +17,28 @@ function getCardRank(this: RoomHandler, rank: string) {
 function getFormattedCards(this: RoomHandler, cards: any) {
   const result = []
 
-  if (cards) {
-    cards.forEach((card) => {
+  cards.forEach((card) => {
       const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
       const cardName = card.slice(cardNo.length, cardNo.length + 1)
       result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
     })
-  }
 
   return result
 }
 
-function getHoleCards(this: RoomHandler, cards: any) {
-  const cardsNotAvailable = cards?.some((card) => !card)
-  
-  if(cardsNotAvailable){
-    return Array(cards?.length).fill('CB')
+function getHoleCards(this: RoomHandler, cards: any, numberOfHoleCards: number) {
+  if (!cards) {
+    return []
   }
-  else{
+
+  if (!cards?.length) {
+    return Array(numberOfHoleCards).fill('CB')
+  } else {
     return getFormattedCards.call(this, cards)
   }
 }
 
-function getPlayerDetails(this: RoomHandler, playerDetails: any) {
+function getPlayerDetails(this: RoomHandler, playerDetails: any, numberOfHoleCards: number) {
   const result = []
 
   if (playerDetails) {
@@ -50,7 +49,7 @@ function getPlayerDetails(this: RoomHandler, playerDetails: any) {
         winType: this.parseString(player.winType),
         cardFlip: this.parseBool(player.isCardFlip),
         userPosition: this.parseString(player.playerPosition),
-        holeCards: getHoleCards.call(this, player.holeCards),
+        holeCards: getHoleCards.call(this, player.holeCards, numberOfHoleCards),
         isFold: this.parseBool(player.isFold),
         isMuck: this.parseBool(player.isMuck),
         handRank: player.handRankList.map((item) => ({ rank: item.handRank, isWin: item.isWin })),
@@ -122,7 +121,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
           this.parseBool(hand.hasRit) && hand?.communityRITCards && hand?.communityRITCards.length === 0
             ? Array(5).fill('CB')
             : getFormattedCards.call(this, hand.communityRITCards),
-        playerDetails: getPlayerDetails.call(this, hand.playerDetailsData),
+        playerDetails: getPlayerDetails.call(this, hand.playerDetailsData, hand.numberOfHoleCards),
         roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
         totalPot: this.parseFloat(hand.totalPot),
       })
@@ -133,12 +132,12 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
 
 async function getGameHandHistory(this: RoomHandler) {
   try {
-    const response: any = await this.emitAsync(
-      GAME_HAND_HISTORY, null, [{
+    const response: any = await this.emitAsync(GAME_HAND_HISTORY, null, [
+      {
         triggerAction: GAME_HAND_HISTORY,
         processMethod: processGameHandHistoryDetails,
-      }],
-    )
+      },
+    ])
     return response[GAME_HAND_HISTORY]
   } catch {
     return { success: false, handHistory: [] }

@@ -317,7 +317,7 @@ const authSessionActions = (self) => ({
                   try {
 
                     // Not making connection with sfs if user has not joined any rooms
-                    sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
+                    sfsConnector.initSFS(user.displayName, firebaseIdToken)
                     const sfsLoginData = yield sfsLoginPromise
                     if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
                       Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)

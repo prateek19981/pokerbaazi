@@ -142,90 +142,20 @@ export const HomeCashGamesGroupsListModel = types
 
       const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
       self.rootStore.setSfsLobbyConnector(sfsConnector)
-      // connect to sfs if it's not connected while checking PokerSession
+      // Connecting to Main lobby if it's not connected
       if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-        let resolver, rejector
-        sfsConnector.removeAllListeners('login_failure')
         const user = yield getFirebaseUser()
         const firebaseIdToken = yield user.getIdToken(false)
-        const sfsLoginPromise = new Promise((resolve, reject) => {
-          resolver = resolve
-          rejector = reject
-        })
-        const loginSuccess = (data) => {
-          resolver('Connected Successfully')
-        }
-        const failure = () => {
-          rejector('Error while connecting to the server')
-        }
-        const loginFailure = async (data) => {
-          if (data.errorCode === 3 || data.errorCode === 21) {
-            sfsConnector && sfsConnector.disconnect(true)
-          } else if (data.errorCode === 7) {
-            self.rootStore.setZoomServerFull(true)
-          }
-        }
-        const removeListener = () => {
-          sfsConnector.off('login_success', loginSuccess)
-          sfsConnector.off('disconnected', failure)
-          sfsConnector.off('connection_failed', failure)
-        }
-        sfsConnector.once('login_success', loginSuccess)
-        sfsConnector.once('disconnected', failure)
-        sfsConnector.once('connection_failed', failure)
-        sfsConnector.on('login_failure', loginFailure)
-
-        sfsConnector.initSFS(user.displayName, null, firebaseIdToken)
-        try {
-          yield sfsLoginPromise
-          removeListener()
-        } catch (e) {
-          removeListener()
-          throw e
-        }
+        yield sfsConnector.makeConnectionToServer(user.displayName, firebaseIdToken)
       }
+
       const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
-        zoomLobbyConnector.initSFS()
-        let resolver, _reject
-        const zoomLobbyLogin = new Promise((resolve, reject) => {
-          resolver = resolve
-          _reject = reject
-        })
-        const loginListener = async () => {
+        const loginSuccessListener = async () => {
           await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-          resolver('Connected successfully')
         }
-        const zoomLobbyListener = (type, data, event) => {
-          if (event === 'zoom-go-to-table') {
-            self.setZoomTableData(data)
-          }
-        }
-        const failure = () => {
-          _reject('Error while connecting to the server')
-        }
-        const removeListener = () => {
-          zoomLobbyConnector.off('login_success', loginListener)
-          zoomLobbyConnector.off('login_failure', failure)
-          zoomLobbyConnector.off('disconnected', failure)
-          zoomLobbyConnector.off('connection_failed', failure)
-        }
-
-        zoomLobbyConnector.once('login_success', loginListener)
-        zoomLobbyConnector.once('sfsConnector', zoomLobbyListener)
-        zoomLobbyConnector.once('login_failure', failure)
-        zoomLobbyConnector.once('disconnected', failure)
-        zoomLobbyConnector.once('connection_failed', failure)
-
-        try {
-          const data = yield zoomLobbyLogin
-          removeListener()
-          return data
-        } catch (e) {
-          removeListener()
-          throw e
-        }
+        yield zoomLobbyConnector.makeConnectionToServer(null, null, loginSuccessListener)
 
       } else {
         yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)

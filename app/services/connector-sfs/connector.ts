@@ -539,10 +539,8 @@ export class SfsConnector extends SfSBaseConnector {
     return this.connected
   }
 
-  async initSFS(username?, password?, firebaseToken?) {
-    if (username && password) {
-      SfsConnector.setCredential(username, password)
-    }
+  async initSFS(username?, firebaseToken?) {
+
     if (firebaseToken && username) {
       SfsConnector.setCredential(username, null)
       SfsConnector.setFirebaseToken(firebaseToken)
@@ -587,6 +585,47 @@ export class SfsConnector extends SfSBaseConnector {
 
       // Connect to SFS2X
       this.sfs.connect()
+    }
+  }
+
+  async makeConnectionToServer(username, firebaseToken, loginSuccessListener?) {
+    let resolver, rejector
+    const promise = new Promise((resolve, reject) => {
+      resolver = resolve
+      rejector = reject
+    })
+    const loginSuccess = (data) => {
+      if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+        loginSuccessListener && loginSuccessListener()
+      }
+      resolver(data)
+    }
+    const failure = () => {
+      rejector('Error while connecting to the server')
+    }
+
+    const removeListener = () => {
+      this.off('login_success', loginSuccess)
+      this.off('disconnected', failure)
+      this.off('connection_failed', failure)
+      if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+        this.off('login_failure', failure)
+      }
+    }
+    this.once('login_success', loginSuccess)
+    this.once('disconnected', failure)
+    this.once('connection_failed', failure)
+    if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+      this.once('login_failure', failure)
+    }
+
+    this.initSFS(username, firebaseToken)
+    try {
+      await promise
+      removeListener()
+    } catch (e) {
+      removeListener()
+      throw e
     }
   }
 
@@ -942,9 +981,10 @@ export class SfsConnector extends SfSBaseConnector {
     // Error code 2 indicates user already login in server
     // Error code 3 wrong password
     // Error code 7 server full
-    if (evtParams.errorCode === 2 || evtParams.errorCode === 7) {
-      this.disconnect()
-    }
+    // Error code 21 session expire
+    const willReconnect = [3, 21].includes(evtParams.errorCode)
+    this.disconnect(willReconnect)
+
     Logger.addLog(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
   }
 

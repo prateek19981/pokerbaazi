@@ -34,10 +34,10 @@ export const RangeSlider = React.memo(
       onValueChange,
       onSelectedRangeChange,
       debounceDelay,
+      disabled = false
     } = props
 
-    const [_disabled, setDisabled] = useState(false)
-
+    const [_disabled, setDisabled] = useState(disabled)
     const _step = useRef(1)
     const _sliderMin = useRef(0)
     const _sliderMax = useRef(1)
@@ -321,9 +321,16 @@ export const RangeSlider = React.memo(
       if (sliderMax === 0 && sliderMin === 0) {
         return
       }
-      const disabled = sliderMin === sliderMax
-      setDisabled(disabled)
-      _sliderMin.current = (sliderMin ? (disabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
+      const sliderDisabled = sliderMin === sliderMax
+      if(sliderDisabled){
+        setDisabled(sliderDisabled)
+          animatedRangeMinX.setOffset(maxAnimationValue.current)
+          animatedRangeMinY.setOffset(-maxAnimationValue.current)
+      }
+      else  {
+        setDisabled(disabled)
+      }
+      _sliderMin.current = (sliderMin ? (sliderDisabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
       _sliderMax.current = sliderMax || _sliderMin.current + 1
 
       _step.current = step || 1
@@ -335,6 +342,12 @@ export const RangeSlider = React.memo(
         setSnapStep(snapStep)
       }
     }, [sliderMin, sliderMax, step, snapping])
+
+    useEffect(() => {
+      if (disabled !== _disabled) {
+        setDisabled(!!disabled)
+      }
+    }, [disabled])
 
     useEffect(() => {
       if (type === 'range') {
@@ -444,10 +457,10 @@ export const RangeSlider = React.memo(
         : [maxSliderMinOffset > -0.1 ? -0.1 : maxSliderMinOffset, 0],
       extrapolate: 'clamp',
     }
-    if (_disabled) {
-      animatedRangeMinX.setOffset(maxAnimationValue.current)
-      animatedRangeMinY.setOffset(-maxAnimationValue.current)
-    }
+    // if (_disabled) {
+    //   animatedRangeMinX.setOffset(maxAnimationValue.current)
+    //   animatedRangeMinY.setOffset(-maxAnimationValue.current)
+    // }
 
     return (
       <View
