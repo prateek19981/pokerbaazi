@@ -1,6 +1,7 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { actionBottomPlacement } from './../constants';
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
@@ -8,7 +9,7 @@ export const styles = StyleSheet.create({
     display: 'none',
     width: Device.screenWidth,
     position: 'relative',
-    bottom: Device.insetBottom + Device.verticalScale(6),
+    bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',

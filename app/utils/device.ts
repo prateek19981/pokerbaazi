@@ -28,7 +28,7 @@ if (windowHeight < windowWidth) {
   [windowHeight, windowWidth] = [windowWidth, windowHeight]
 }
 
-const baseTableWidth = 375
+const baseTableWidth = windowWidth / windowHeight > 0.5 ? 435 : 375
 const baseTableHeight = 553
 const baseTableRatio = baseTableWidth / baseTableHeight
 const verticalScreenRatio = screenHeight / baseTableHeight

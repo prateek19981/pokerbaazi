@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle } from 'react-native'
-import { Device } from '@utils'
+import { actionBottomPlacement } from './../constants'
 import { colors } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-start',
     position: 'absolute',
     display: 'none',
-    bottom: Device.insetBottom + Device.verticalScale(6),
+    bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_POST_BLINDS,
   },
 
