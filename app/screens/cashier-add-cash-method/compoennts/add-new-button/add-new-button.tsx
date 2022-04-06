@@ -1,10 +1,10 @@
 import { Text, View } from 'react-native'
-import { styles } from './add-new-button.styles'
+import { makeStyles } from './add-new-button.styles'
 import AddCardIcon from '../../assets/add-card.svg'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 import React from 'react'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 interface AddNewButtonProps {
   onPress: () => void
@@ -14,12 +14,15 @@ interface AddNewButtonProps {
 }
 
 export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { onPress = () => {}, title = '', subTitle = '', iconList = [] } = props
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.AddNewCardContainer}>
       <View style={styles.AddNewCardWrapper}>
         <View style={styles.AddCardIconContainer}>
-          <AddCardIcon height={12} width={12} />
+          <AddCardIcon fill={isDark ? colors.palette.white : colors.palette.blue04} height={12} width={12} />
         </View>
         <View style={styles.Flex}>
           <Text style={styles.AddNewCardTittleText}>{title}</Text>

@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -163,7 +163,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
   }
 
-  const navigateToNotifications = () => { navigation.navigate('UserNotifications') }
+  const navigateToNotifications = () => {
+    AudioPlayer.playClickSound()
+    navigation.navigate('UserNotifications')
+  }
 
   const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
 
@@ -201,6 +204,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     const animatedButtonScale = new Animated.Value(1)
 
     const onPressIn = () => {
+      AudioPlayer.playClickSound()
       Animated.timing(animatedButtonScale, {
         toValue: 0.95,
         useNativeDriver: true,
@@ -257,7 +261,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
       </CustomTouchableOpacity>
     )
-  }, [])
+  }, [isDark])
 
   const indicators = useRef({}).current
   const [wholeWidth, setWholeWidth] = useState({})
@@ -423,40 +427,63 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const renderSectionHeader = (section) => {
+    const animatedButtonScale = new Animated.Value(1)
+
+    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
+
+    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
+
+
+
+    const onPressIn = () => {
+      AudioPlayer.playClickSound()
+      Animated.timing(animatedButtonScale, {
+        toValue: 0.95,
+        useNativeDriver: true,
+        duration: 150,
+      }).start()
+    }
+
+    const onPressOut = () => {
+      Animated.timing(animatedButtonScale, {
+        toValue: 1,
+        useNativeDriver: true,
+        duration: 100,
+      }).start()
+    }
+
+    const animatedScaleStyle = {
+      transform: [{ scale: animatedButtonScale }]
+    }
+
     return (
       <>
         <View style={styles.SectionHeader}>
           <View style={styles.SectionHeaderTextContainer}>
             {
               !(section.mainTitle === "") &&
-              <Text
-                style={[
-                  styles.SectionMainTitle,
-                  section.mainTitleStyle
-                    ? section.mainTitleStyle
-                    : homeConfigTheme.mainTitleStyle
-                ]}
-              >
+              <Text style={headerMainTitleStyle}>
                 {section.mainTitle}
               </Text>
             }
             {
               !(section.subTitle === "") &&
-              <Text
-                style={[
-                  styles.SectionSubTitle,
-                  section.subTitleStyle
-                    ? section.subTitleStyle
-                    : homeConfigTheme.subTitleStyle
-                ]}>
+              <Text style={headerSubTitleStyle}>
                 {section.subTitle}
               </Text>
             }
           </View>
           {section.sectionRedirection?.redirectionAvailable &&
-            <CustomTouchableOpacity onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}>
-              <View
+            <CustomTouchableOpacity
+              onPressIn={onPressIn}
+              onPressOut={onPressOut}
+              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
+            >
+              <Animated.View
                 style={[
+                  animatedScaleStyle,
                   styles.SectionHeaderRedirectionContainer,
                   section.sectionRedirection.redirectionContainerStyle
                     ? section.sectionRedirection.redirectionContainerStyle
@@ -479,7 +506,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                 <SectionRedirection
                   fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
                   width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
-              </View>
+              </Animated.View>
             </CustomTouchableOpacity>
           }
         </View>
@@ -503,14 +530,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
         case "DAILY_WINNING":
           return (
-            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
 
         case "FTD_HOME_TILE":
           return (
-            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]}>
+            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
               <FTDBonusTileView />
             </Animated.View>
           )

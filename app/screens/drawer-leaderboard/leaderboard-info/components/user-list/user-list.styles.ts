@@ -212,6 +212,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 20,
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
+    paddingVertical: 2,
+    paddingHorizontal: 10,
+    backgroundColor: isDark ? colors.palette.black41 : colors.palette.transparent,
   } as TextStyle,
 
   TopWinnerPoints: {
@@ -268,6 +271,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     paddingBottom: 34,
     marginBottom: 10,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
   } as ViewStyle,
 
   PodiumContainer: {
@@ -280,10 +284,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PodiumPoint: {
     textAlign: 'right',
     alignSelf: 'center',
-    color: colors.palette.black,
-    fontFamily: fonts.regular,
-    fontSize: 10,
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.medium,
+    fontSize: 12,
     lineHeight: 15,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 20,
+    backgroundColor: colors.inverseWhiteBlackColor
   } as TextStyle,
 
   PodiumMedal: {

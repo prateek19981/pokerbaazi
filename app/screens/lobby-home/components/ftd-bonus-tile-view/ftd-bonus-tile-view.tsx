@@ -88,7 +88,7 @@ export const FTDBonusTileView = observer(() => {
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
       <ImageBackground
-        source={images['ftd-home-bg']}
+        source={images['ftd_home_bg']}
         style={styles.ImageBgStyle}
         imageStyle={styles.ImageBgImageStyle}
       >

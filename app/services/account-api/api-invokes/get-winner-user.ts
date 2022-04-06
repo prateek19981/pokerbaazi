@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarIcon, getQueryString } from '@utils'
+import { getAvatarIcon, getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -38,25 +38,54 @@ export class GetWinnersUser implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
+    let mobile = data.mobile || "99xxxxxx71"
+    if (mobile === "xxxxxx") mobile = "99xxxxxx71"
     const winnerUserData = {
       userName: data.username,
       fullName: data.full_name,
-      image: getAvatarIcon(data.image),
-      location: data.location,
-      mobile: data.mobile,
-      regDate: data.reg_date,
-      totalWinnings: data.total_winnings,
-      tournamentsWon: data.tournament_won,
-      tournamentsCashed: data.tournament_cashed,
-      tournamentsPlayed: data.tournament_played,
-      recentActivities: data.recent_activities.map((item) => {
+      image: getAvatarIcon(data.image || 0),
+      location: data.location || "-",
+      mobile: mobile,
+      regDate: data.reg_date || "-",
+      totalWinnings: data.total_winnings || 0,
+      tournamentsWon: data.tournament_won || 0,
+      tournamentsCashed: data.tournament_cashed || 0,
+      tournamentsPlayed: data.tournament_played || 0,
+      recentActivities: data.recent_activities?.map((item) => {
         return {
           date: item.date,
           prize: item.prize,
           rank: item.rank,
           tournamentName: item.tournament_name,
+          prizeCoinTypeId: item.prize_coin_type_id || 1
         }
-      }),
+      }) || [],
+      topScores: data.top_scores?.map((item) => {
+        return {
+          date: item.date,
+          prize: item.prize,
+          rank: item.rank,
+          tournamentName: item.tournament_name,
+          prizeCoinTypeId: item.prize_coin_type_id || 1
+        }
+      }) || [],
+      topScoresCash: data.top_scores_cash?.map((item) => {
+        const playerCards = item.player_cards ? item.player_cards.split(",") : []
+        const tableCards = item.table_cards && item.table_cards[0] ? item.table_cards[0].split(",") : []
+        const tableCardsRIT = item.table_cards && item.table_cards[1] ? item.table_cards[1].split(",") : []
+
+        return {
+          bigBlind: item.big_blind,
+          win: item.win,
+          tableCards: modifyCardsValue(tableCards),
+          tableCardsRIT: modifyCardsValue(tableCardsRIT),
+          isRIT: item.is_rit_game || false,
+          playerCards: modifyCardsValue(playerCards),
+          winType: item.win_type,
+          winResultType: item.win_result_type,
+          date: item.created_at,
+        }
+      }) || []
     }
     return { winnerUserData }
   }

@@ -3,13 +3,13 @@ import { Animated, Easing, Text, TextInput, View } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity, ScrollableItem } from '@components'
 import { getCardType, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 
 import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
 
-import { styles } from './added-card-list.styles'
+import { makeStyles } from './added-card-list.styles'
 
 const cardTypeImage = (type) => {
   switch (type) {
@@ -26,6 +26,9 @@ const cardTypeImage = (type) => {
 }
 
 const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const animatedValue = useRef(new Animated.Value(0)).current
   const [cvv, setCvv] = useState('')
   const rootStore = useStores()
@@ -76,6 +79,9 @@ interface AddedCardListProps {
 }
 
 export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
   const expendedCard = useRef('')
@@ -114,7 +120,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                   style={[
                     styles.RadioButton,
                     {
-                      backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'white'],
+                      backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'transparent'],
                       borderColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'greyBB'],
                     }
                   ]}

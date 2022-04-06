@@ -3,7 +3,7 @@ import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -30,12 +30,12 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     onUserAvatarPress,
     backButtonColor = palette.white,
     titleColor = palette.white,
-    barStyle = 'light-content'
+    barStyle = 'light-content',
   } = props
 
   const navigation = useNavigation()
   const store = useStores()
-  const { userNickname } = store.AuthStore
+  const { userNickname, totalPlayers } = store.AuthStore
   const openDrawer = DrawerActions.toggleDrawer()
 
   const { colors, isDark } = useTheme()
@@ -52,6 +52,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   )
 
   const onAvatarPress = async () => {
+    AudioPlayer.playClickSound()
     trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
@@ -63,7 +64,15 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getUserAvatarComponent = () => (
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
-      {showUsername && <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>}
+      {showUsername &&
+        <View style={styles.UserNameContainer}>
+          <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
+          <View style={styles.OnlinePlayerCountContainer}>
+            <View style={styles.OnlineIcon}/>
+            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</Text>
+        </View>
+        </View>
+      }
     </CustomTouchableOpacity>
   )
 
@@ -81,7 +90,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getCenterComponent = () => (
     <CustomTouchableOpacity disabled={Device.isFree}
       style={styles.CenterContainer}
-      onPress={() => navigation.navigate('HomeNavigationModal', { activeRoute: title })}>
+      onPress={() => {
+        AudioPlayer.playClickSound()
+        navigation.navigate('HomeNavigationModal', { activeRoute: title })
+      }}>
       <Text style={commonStyles.HeaderTitle}>{title}</Text>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>

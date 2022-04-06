@@ -47,12 +47,41 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserNicknameText: {
-    marginLeft: 6,
-    fontSize: 16,
+    fontSize: 14,
+    lineHeight: 14.4,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   HeaderTitleWidth: {
     width: Device.screenWidth * 0.7,
-  }
+  },
+
+  UserNameContainer: {
+    marginLeft: 6,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+    alignContent: 'center'
+  } as ViewStyle,
+
+  OnlinePlayerCountContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    marginTop: 2,
+  } as ViewStyle,
+
+  OnlinePlayerCount: {
+    fontSize: 12,
+    lineHeight: 14,
+    color: isDark ? colors.palette.greyCC : colors.palette.grey646
+  } as ViewStyle,
+
+  OnlineIcon: {
+    height: 6,
+    width: 6,
+    borderRadius: 100,
+    backgroundColor: colors.palette.green00E,
+    marginRight: 4
+  } as ViewStyle,
 })

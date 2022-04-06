@@ -1,8 +1,8 @@
-import { colors, fonts } from '@theme'
-import { StyleSheet, ViewStyle, TextStyle } from 'react-native'
+import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OpenTable: {
     position: 'absolute',
     flexDirection: 'row',
@@ -10,14 +10,16 @@ export const styles = StyleSheet.create({
     borderRadius: 20 * Device.tableScale,
     alignSelf: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.black1F,
-    shadowColor: colors.palette.black004D,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.black1F,
+    shadowColor: isDark ? colors.palette.blue2AT : colors.palette.black004D,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 1,
     shadowRadius: 20,
     elevation: 4.5,
     zIndex: 10,
     bottom: 25 + Device.insetBottom / 2,
+    borderColor: isDark ? colors.palette.blue2A : colors.palette.black1F,
+    borderWidth: 1,
   } as ViewStyle,
 
   OpenTableText: {

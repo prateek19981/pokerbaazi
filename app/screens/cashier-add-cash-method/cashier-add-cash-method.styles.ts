@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddAmountContainer: {
     height: 50,
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.headerColor,
     flexDirection: 'row',
     paddingHorizontal: 16,
     justifyContent: 'space-between',
@@ -68,7 +68,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
+    borderColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
     height: 50
   } as ViewStyle,
 
@@ -114,20 +114,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   AddAmountValue: {
     fontSize: 18,
     lineHeight: 25,
     fontFamily: fonts.regular,
-    color: colors.palette.black153
+    color: colors.headerTitleColor
   } as TextStyle,
 
   SectionTitleText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey67,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
     marginLeft: 15,
     marginVertical: 13
   } as TextStyle,
@@ -159,7 +159,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   RecommendedContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingRight: 15,
     paddingLeft: 16,
   } as ViewStyle,
@@ -173,7 +173,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   QuickPayButton: {
     height: 30,
     marginLeft: 14,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     width: Device.horizontalScale(60),

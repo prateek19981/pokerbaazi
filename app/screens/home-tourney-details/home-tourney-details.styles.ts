@@ -136,6 +136,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ButtonTriggerTableContainer: {
     backgroundColor: colors.palette.redD5,
     height: 35,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   ButtonTriggerTable: {
@@ -155,11 +156,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TicketAvailableContainer: {
     flex: 1,
-    alignSelf: 'flex-start',
-    alignContent: 'flex-start',
     flexDirection: 'row',
-    paddingHorizontal: 2,
-    justifyContent: 'flex-start',
     alignItems: 'center',
   } as TextStyle,
 

@@ -75,7 +75,13 @@ export const AnimatedButton: FunctionComponent<AnimatedButtonProps> = (props) =>
                   },
                 ]}
               >
-                <LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon} />
+                {/*<LobbyFilterIcon height={10} width={10} style={styles.FilterOverlayIcon} />*/}
+                <LobbyFilterIcon
+                  height={10}
+                  width={10}
+                  style={styles.FilterOverlayIcon}
+                  fill={colors.filterInactiveBorderColor}
+                />
               </Animated.View>
             </>
           )}

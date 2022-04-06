@@ -10,6 +10,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MainContainer: {
     flexGrow: 1,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   NotificationContainer: {

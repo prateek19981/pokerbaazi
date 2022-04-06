@@ -7,8 +7,9 @@ import { convertNumberToCommasKLC, Device, images, payOptionImageName, trackCust
 import { useStores } from '@models'
 import { Juspay } from '@services'
 
-import { styles } from '../cashier-add-card/cashier-add-card.styles'
+import { makeStyles } from '../cashier-add-card/cashier-add-card.styles'
 import { PaymentMethods } from '@constants'
+import { useTheme } from '@theme'
 
 export interface AddUpiProps {
   route?: any
@@ -17,6 +18,9 @@ export interface AddUpiProps {
 const ScreenId = 'Cashier.AddUpi'
 
 export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const rootStore = useStores()
   const juspay = Juspay.getInstance()
 
@@ -34,7 +38,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
     trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
-      deposit_code: appliedDepositCode
+      deposit_code: appliedDepositCode || ''
     })
     const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {

@@ -2,7 +2,7 @@ import React, { memo } from 'react'
 import { Text, View } from 'react-native'
 
 import { CardView, CustomImage } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { AudioPlayer, convertNumberToCommasKLC, images } from '@utils'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import Presets from './game-list-item.presets'
@@ -34,10 +34,15 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     }
   }
 
+  const onItemPress = (item) => {
+    AudioPlayer.playClickSound()
+    onPress(item)
+  }
+
   return (
     <View style={styles.Container}>
       <CardView
-        isTouchable={true} shadowRatio={0.1} onPress={() => onPress(item)}
+        isTouchable={true} shadowRatio={0.1} onPress={() => onItemPress(item)}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice]}
       >
         <View style={{ flexDirection: 'row' }}>

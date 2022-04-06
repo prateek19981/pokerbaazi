@@ -25,7 +25,7 @@ export const LedgerHeader = ({ withColumnHeader }) => {
     <View style={styles.Container}>
       <View style={styles.TitleContentContainer}>
         <View style={styles.TitleContainer}>
-          <CustomImage source={images['bonus-ledger-header-icon']} style={styles.HeaderImage} />
+          <CustomImage source={images['bonus_ledger_header_icon']} style={styles.HeaderImage} />
           <Text style={styles.HeaderTitle}>Bonus Ledger</Text>
         </View>
         <Tooltip
@@ -50,7 +50,7 @@ export const LedgerHeader = ({ withColumnHeader }) => {
           <View style={styles.LedgerHeaderContainer}>
             <View style={styles.HeaderGameTypeContainer}>
               <View style={styles.GameTypeContentContainer}>
-                <CustomImage source={images['casino-chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
+                <CustomImage source={images['casino_chip']} style={styles.LedgerHeaderImage} resizeMode={'contain'} />
                 <Text style={styles.LedgerHeaderText}>Game Type</Text>
               </View>
             </View>
