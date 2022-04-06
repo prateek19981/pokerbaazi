@@ -176,7 +176,6 @@ export const CashierModel = types
         }
       } catch (error) {
         if (error.code === 422095) {
-          Sentry.log(`Claim practice chips: ${error}`)
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,

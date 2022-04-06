@@ -98,6 +98,7 @@ export const apiErrorMessages = {
   },
   '422078': {
     'fallbackMessage': 'Bank IFSC code Validation',
+    'weDontAcceptPayTmBankDetails': 'We don\'t accept PayTM bank details. We request you to share any alternate bank details'
   },
   '422070': {
     'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
