@@ -8,13 +8,13 @@ import {
   checkIsAfter,
   convertNumberToCommasKLC,
   DATE_FORMAT,
-  formatDate,
   getCountDownTime,
   getDateDifference,
+  getDateFromTime,
   getDateInUTC,
   getFormattedDate,
   images,
-  TIME_HANDS,
+  TIME_HANDS
 } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -48,8 +48,8 @@ enum BUTTON_TEXT {
 const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
 const getLeaderboardDetails = (item, isDark) => {
-  const currentTime =  getDateInUTC(formatDate(null, DATE_FORMAT.HH_mm_ss), false, DATE_FORMAT.HH_mm_ss)
-  const currentDate = getDateInUTC( new Date(), true)
+  const currentTime = getDateFromTime(null, DATE_FORMAT.HH_mm_ss)
+  const currentDate = getDateInUTC(new Date(), true)
   const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`))
   const isAfterStartTime = checkIsAfter(currentDate, startDate)
   const endDate = getDateInUTC(new Date(`${item.endDate} ${item.endTime}`))
@@ -58,10 +58,10 @@ const getLeaderboardDetails = (item, isDark) => {
   // for handling multiple interval scenario
   const intervalInfo =
     item?.intervals.map(i => {
-      const _startTime = getDateInUTC(i.startTime, false, DATE_FORMAT.HH_mm_ss)
-      const _endTime = getDateInUTC(i.endTime, false, DATE_FORMAT.HH_mm_ss)
+      const _startTime = getDateFromTime(i.startTime, DATE_FORMAT.HH_mm_ss)
+      const _endTime = getDateFromTime(i.endTime, DATE_FORMAT.HH_mm_ss)
       const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
-      const diff =  getDateDifference( _startTime, currentTime, TIME_HANDS.SECONDS )
+      const diff = getDateDifference(_startTime, currentTime, TIME_HANDS.SECONDS)
       const isActive =
         !(isAfterEndTime) &&
         isAfterStartTime &&
@@ -98,7 +98,7 @@ const getLeaderboardDetails = (item, isDark) => {
     if (new Date(item?.startDate) < new Date()) {
       const leaderboardStartTime =
         startTimeForNextInterval?.startTime || (item.intervals?.[0]?.startTime ?? item.startTime)
-      const startTime = getDateInUTC(leaderboardStartTime, false, DATE_FORMAT.HH_mm_ss)
+      const startTime = getDateFromTime(leaderboardStartTime, DATE_FORMAT.HH_mm_ss)
       const _time = startTime.diff(currentTime, 'hours')
       if (_time === 0) {
         const timeInMin = startTime.diff(currentTime, 'minutes')

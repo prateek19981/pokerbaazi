@@ -305,3 +305,15 @@ export const getDuration = (quantity: number, unit: TIME_HANDS = TIME_HANDS.MINU
   }
   return outputDate
 }
+
+export const getDateFromTime = (inputDate = null, inputDateFormat: string = null) => {
+  let outputDate
+  if (inputDateFormat && inputDate) {
+    outputDate = moment(inputDate, inputDateFormat)
+  } else if (inputDateFormat) {
+    outputDate = moment(moment(), inputDateFormat)
+  } else {
+    outputDate = moment()
+  }
+  return outputDate
+}
