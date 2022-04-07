@@ -94,14 +94,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  ComingSoonText: {
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    textAlign: 'center',
-  } as TextStyle,
-
-  ComingSoonContainer: {
+  ItemTagContainer: {
     width: 90,
     marginLeft: 16,
     paddingVertical: 3,
@@ -110,6 +103,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     justifyContent: 'center',
     borderRadius: 4,
+  } as TextStyle,
+
+  ItemTagText: {
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
   } as TextStyle,
 
   HelpContainer: {

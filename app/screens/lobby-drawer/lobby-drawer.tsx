@@ -96,6 +96,9 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
+            <View style={styles.ItemTagContainer}>
+              <Text style={styles.ItemTagText}>New</Text>
+            </View>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
