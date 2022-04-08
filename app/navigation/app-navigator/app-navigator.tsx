@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal } from '@components'
+import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal, AppBlockModal } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
@@ -97,6 +97,7 @@ import {
   LeaderboardUserStats,
   SpecialSeries,
   PokerSetTables,
+  AuthorizationGame,
   SpecialSeriesLeaderboardDetails,
   CashierTdsCertificate,
   CashierTdsCertificatePreviewModal,
@@ -427,10 +428,12 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name={'ZoomTableStub'} component={ZoomTableStub} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
+      <AppBlockModal />
       <BannerModal />
       <BonusModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
+      <AuthorizationGame />
     </>
   )
 })
@@ -460,6 +463,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <ActiveTableBadge/>
       <PokerSchoolWelcomeModal/>
       <PokerSetTables />
+      <AuthorizationGame />
     </>
   )
 })

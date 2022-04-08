@@ -1,15 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import {
-  Device,
-  Storage,
-  loadFirebaseMessagingTokenFromAsync,
-  getCommonParams,
-  addLoginEvent,
-  getAvatarIcon,
-  AppGeoLocation,
-} from '@utils'
+import { addLoginEvent, AppGeoLocation, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry, SfsConnector } from '@services'
 
@@ -54,6 +46,7 @@ const authProps = {
 const authInstance = () => ({
   isVerified: false,
   isLoggedIn: false,
+  isGameLoggedIn: false,
   autoLogout: false,
   userNickname: '',
   userBalance: 0,
@@ -63,6 +56,8 @@ const authInstance = () => ({
   totalTournaments: 0,
   userPromoBalance: 0,
   isLoginError: false,
+  isLocationAllowed: true,
+  isDeviceParamsAllowed: true
 })
 
 const authViews = (self) => ({
@@ -109,14 +104,15 @@ const authSessionActions = (self) => ({
         const firebaseIdToken = yield user.getIdToken(force)
         ApiService.getInstance(firebaseIdToken) // Initialize ApiService
 
-        const params = { key: 'info_params', value: ['personal_info'] }
-        const profileResponse = yield Api.getProfileDetails(params)
-        self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
+        // const params = { key: 'info_params', value: ['personal_info'] }
+        // const profileResponse = yield Api.getProfileDetails(params)
+        // self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
 
         if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
         self.userId = Number(user.uid)
         self.userNickname = user.displayName
         self.isLoggedIn = true
+        self.isGameLoggedIn = false
         self.autoLogout = false
         self.isVerified = true
 
@@ -166,6 +162,17 @@ const authSessionActions = (self) => ({
     }
   }),
 
+  checkUserLocation: flow(function* (sessionId) {
+    const locationResult = yield Api.gameLoginLocationCheck(sessionId)
+    console.log('locationResult', locationResult)
+    if (locationResult?.kind === 'ok') {
+      const isLocationAllowed = locationResult?.msg?.isLocationAllowed
+      const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
+      self.isLocationAllowed = isLocationAllowed
+      self.isDeviceParamsAllowed = isDeviceParamsAllowed
+    }
+  }),
+
   checkPokerSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
     if (!self.isVerified || force) {
@@ -192,24 +199,13 @@ const authSessionActions = (self) => ({
             }
 
             if (!gameAuthToken) {
-              const firebaseMessagingToken = yield loadFirebaseMessagingTokenFromAsync()
-              const deviceParams = yield getCommonParams()
-              const location = yield AppGeoLocation.getGeoCoordinates()
-              const gameLoginParams: any = {
-                'firebase_id_token': firebaseIdToken,
-                'user_id': gameUserId,
-                'firebase_messaging_token': firebaseMessagingToken,
-                'location': location
-              }
-              const gameTokenResponse = yield Api.gameLogin({
-                ...deviceParams,
-                ...gameLoginParams,
-              })
+              const gameTokenResponse = yield Api.gameLogin()
               if (gameTokenResponse?.kind === 'ok' && gameTokenResponse?.msg?.['game_auth_token']) {
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
                 self.isLoggedIn = true
+                self.isGameLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.rootStore.ToasterStore.showSnackbar({
@@ -217,6 +213,7 @@ const authSessionActions = (self) => ({
                   error: 'authApi.getGameTokenNotPresent',
                 }, { priority: ToasterPriority.HIGH })
                 self.isLoggedIn = false
+                self.isGameLoggedIn = false
                 yield self.clearUserSession()
                 yield self.reset(true, false)
                 yield signOutFirebase()
@@ -224,6 +221,7 @@ const authSessionActions = (self) => ({
               }
             } else {
               self.isLoggedIn = true
+              self.isGameLoggedIn = true
             }
 
             if (gameAuthToken) {
@@ -456,7 +454,7 @@ const authSessionActions = (self) => ({
     if (Device.isSchool) {
       return yield self.checkPokerSchoolSession(force, autoLogin)
     } else {
-      return yield self.checkPokerSession(force, autoLogin)
+      return yield self.checkPokerSchoolSession(force, autoLogin)
     }
   }),
 
@@ -485,6 +483,7 @@ const authSessionActions = (self) => ({
   onLoginError: flow(function* () {
     self.isLoginError = false
     self.isLoggedIn = false
+    self.isGameLoggedIn = false
   }),
 
   logout: flow(function* () {
@@ -544,6 +543,7 @@ const authSessionActions = (self) => ({
       self.sessionId = null
       self.userId = null
       self.isLoggedIn = false
+      self.isGameLoggedIn = false
       self.autoLogout = autoLogout
       self.isVerified = true
       self.avatarId = 1
@@ -577,6 +577,15 @@ const authSessionActions = (self) => ({
       'firebase_token': data.firebaseToken
     })
   })
+})
+
+const gameLoginActions = (self) => ({
+  setLocationAllowed: (isLocationAllowed: boolean) => {
+    self.isLocationAllowed = isLocationAllowed
+  },
+  setDeviceParamsAllowed: (isDeviceParamsAllowed: boolean) => {
+    self.isDeviceParamsAllowed = isDeviceParamsAllowed
+  },
 })
 
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
@@ -1213,6 +1222,7 @@ export const AuthStoreModel = types
   .views(authViews)
   .actions(authSessionActions)
   .actions(authUserDataActions)
+  .actions(gameLoginActions)
   .actions(authUtil)
   .actions(authSignupInCreds)
   .actions(userPassword)

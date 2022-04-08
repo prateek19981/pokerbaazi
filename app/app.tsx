@@ -6,7 +6,14 @@ import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
 import { initFonts, initIcons, initTheme } from '@theme'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
+import {
+  AppBlockModal,
+  AudioPlayerComponent,
+  CustomSafeAreaAssets,
+  CustomThemeProvider,
+  ScreenshotShareModal,
+  Toaster,
+} from '@components'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -50,7 +57,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
-  // const appBlockModalRef = useRef(null)
   const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)

@@ -1,25 +1,22 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { BaseApiHandler, DefaultResult, GameLoginApiRequest } from '../network/api-types'
 
-import { API_PATH } from '../network/api-constants'
+import { API_PATH, API_SUCCESS } from '../network/api-constants'
 import { config } from '@config'
-import { getSignInParams } from '@utils'
+import { getGameLoginParams } from '@utils'
 
 export class GameLogin implements BaseApiHandler {
   /**
    * Function to invoke GET API to fetch game token
    * @param payload
    */
-  async invoke(params): Promise<DefaultResult> {
-
-    const signInParams = await getSignInParams()
-    const payload = { ...params, ...signInParams }
-
+  async invoke(): Promise<DefaultResult> {
+    const gameLoginParams: GameLoginApiRequest = await getGameLoginParams()
     const response = await ApiService.getInstance().post(
       `${API_PATH.GET_LOGIN_TOKEN}`,
-      payload,
+      gameLoginParams,
       {
-        baseURL: config.API_BASE_URL,
+        baseURL: config.AUTH_URL,
         transformResponse: this.transformResponse,
         transformRequest: this.transformRequest,
       },
@@ -28,16 +25,15 @@ export class GameLogin implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    if (res.status === 'success' && res.response) {
-      return res.response[0]
+    // TODO - remove console log
+    console.log('game-login response', JSON.stringify(res))
+    if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
+      return res.data?.response
     }
     return res
   }
 
   transformRequest = (data, headers) => {
-    // No need to pass authorization header in game token api
-    headers.common.Authorization && delete headers.common.Authorization
-    headers.Authorization && delete headers.Authorization
     return data
   }
 }

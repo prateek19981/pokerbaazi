@@ -113,7 +113,8 @@ export const API_PATH = {
   FTD_BONUS_LEDGER: '/user/locked-bonus/ledger',
 
   /* Uses game api endpoint */
-  GET_LOGIN_TOKEN: '/v2/login-token',
+  GET_LOGIN_TOKEN: '/gameAuth/game-login',
+  LOCATION_CHECK: '/lc/check-loc',
   GAME_LOGOUT: '/logout',
 
   /* Uses txn api endpoint */
@@ -158,6 +159,7 @@ export const API_DEFAULT_TIME_OUT = 10000
 export const API_TIMEOUT = 10000
 export const AUTH_API_TIMEOUT = 15000
 export const KYC_INIT_API_TIMEOUT = 30000
+export const LOCATION_CHECK_API_TIMEOUT = 20000
 
 export const API_CONFIG = {
   timeout: API_DEFAULT_TIME_OUT,

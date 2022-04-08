@@ -6,6 +6,7 @@ import { AppGeoLocation } from './app-geo-location'
 import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
+import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
 
 const getScreenSize = (): string => {
   try {
@@ -143,4 +144,34 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
-export { getSignInParams, getSignUpParams, getCommonParams }
+const getGameLoginParams = async () => {
+  const gameLoginParams: GameLoginApiRequest = {
+    app_type_info: { app_type: Device.appType, device_type: 2 },
+    app_version_info: { build_version: getBuildVersion(), pack_version: getPackVersion() },
+    device_identifiers: { device_ad_identifier: await getDeviceAdId(), device_fingerprint: getDeviceFingerprintId(), device_unique_id: getDeviceId() },
+    device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() }
+  }
+  // TODO - remove console when finalized
+  console.log('gameLoginParams', gameLoginParams)
+  return gameLoginParams
+}
+
+const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
+  const geoLocation = await AppGeoLocation.getGeoCoordinates()
+  const gameLoginLocationCheckParams: BaaziLocationCheck = {
+    app_type: Device.appType,
+    geo_location: {
+      hasPermission: geoLocation.hasPermission,
+      latitude: geoLocation.latitude,
+      longitude: geoLocation.longitude
+    },
+    login_ref_no: loginRefNo,
+    organization_name: 'POKERBAAZI',
+    user_id_game: await Shield.getSessionId(),
+  }
+  // TODO - remove console when finalized
+  console.log('gameLoginLocationCheckParams', gameLoginLocationCheckParams)
+  return gameLoginLocationCheckParams
+}
+
+export { getSignInParams, getSignUpParams, getCommonParams, getGameLoginParams, getGameLoginLocationCheckParams }
