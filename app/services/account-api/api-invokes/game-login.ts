@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { BaseApiHandler, DefaultResult, GameLoginApiRequest } from '../network/api-types'
 
 import { API_PATH, API_SUCCESS } from '../network/api-constants'
 import { config } from '@config'
@@ -11,7 +11,7 @@ export class GameLogin implements BaseApiHandler {
    * @param payload
    */
   async invoke(): Promise<DefaultResult> {
-    const gameLoginParams = await getGameLoginParams()
+    const gameLoginParams: GameLoginApiRequest = await getGameLoginParams()
     const response = await ApiService.getInstance().post(
       `${API_PATH.GET_LOGIN_TOKEN}`,
       gameLoginParams,

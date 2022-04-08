@@ -1,15 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import {
-  Device,
-  Storage,
-  getCommonParams,
-  addLoginEvent,
-  getAvatarIcon,
-  AppGeoLocation,
-  parseBool,
-} from '@utils'
+import { addLoginEvent, AppGeoLocation, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
 
@@ -170,11 +162,12 @@ const authSessionActions = (self) => ({
 
   checkUserLocation: flow(function* (sessionId) {
     const locationResult = yield Api.gameLoginLocationCheck(sessionId)
+    console.log('locationResult', locationResult)
     if (locationResult?.kind === 'ok') {
-      const isLocationAllowed = parseBool(locationResult?.msg?.['is_location_allowed'] || true)
-      if (!isLocationAllowed) {
-        self.isLocationAllowed = isLocationAllowed
-      }
+      const isLocationAllowed = locationResult?.msg?.isLocationAllowed
+      const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
+      self.isLocationAllowed = isLocationAllowed
+      self.isDeviceParamsAllowed = isDeviceParamsAllowed
     }
   }),
 

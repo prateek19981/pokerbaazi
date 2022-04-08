@@ -4,6 +4,7 @@ import { BaseApiHandler, DefaultResult } from '../network/api-types'
 import { API_PATH, API_SUCCESS, LOCATION_CHECK_API_TIMEOUT } from '../network/api-constants'
 import { config } from '@config'
 import { getGameLoginLocationCheckParams } from '@utils'
+import { Sentry } from '@services'
 
 export class GameLoginLocationCheck implements BaseApiHandler {
   /**
@@ -28,14 +29,23 @@ export class GameLoginLocationCheck implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    console.log('game-location-check response', JSON.stringify(res))
-    if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
-      return res.data?.response
+    const result = {
+      isLocationAllowed: false,
+      isDeviceParamsAllowed: false
     }
-    return res
+    try {
+      if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
+        const response = res.data.response
+        result.isLocationAllowed = response.is_location_allowed
+        result.isDeviceParamsAllowed = response.is_device_params_allowed
+      }
+    } catch (e) {
+      Sentry.log(`Game Login API error: ${e}`)
+    }
+    return result
   }
 
-  transformRequest = (data, headers) => {
+  transformRequest = (data) => {
     return data
   }
 }

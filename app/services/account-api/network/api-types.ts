@@ -180,10 +180,6 @@ export interface GameLoginApiRequest {
     screen_size: string;
     [k: string]: unknown;
   };
-  /**
-   * Shield Session ID
-   */
-  user_id_game: string;
   [k: string]: unknown;
 }
 

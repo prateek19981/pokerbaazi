@@ -149,8 +149,7 @@ const getGameLoginParams = async () => {
     app_type_info: { app_type: Device.appType, device_type: 2 },
     app_version_info: { build_version: getBuildVersion(), pack_version: getPackVersion() },
     device_identifiers: { device_ad_identifier: await getDeviceAdId(), device_fingerprint: getDeviceFingerprintId(), device_unique_id: getDeviceId() },
-    device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() },
-    user_id_game: await Shield.getSessionId()
+    device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() }
   }
   // TODO - remove console when finalized
   console.log('gameLoginParams', gameLoginParams)
