@@ -6,7 +6,7 @@ import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, Ico
 import { Icon, palette, useTheme } from '@theme'
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
-import { images } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
@@ -17,6 +17,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
+
+  const { isBiometricEnabled } = store.BiometricsStore
 
   const { avatarImage, userNickname } = store.AuthStore
   const moreConfig = store.AppStaticConfigStore.getMoreOptions()
@@ -33,12 +37,27 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       const queryString = getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
-    } else {
+    } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
   }).current
 
-  const onToggleSwitchHandler = (value, item) => {
+  const onToggleBiometrics = async (value: boolean) => {
+    const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+    if (biometricsResponse.available) {
+      if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
+        store.BiometricsStore.toggleBiometrics(value, true)
+        biometricsSwitchRef.current.setValue(value)
+      }
+    } else {
+      Alert.alert(
+        "Authentication Failed",
+        "Your device does not support biometrics"
+      )
+    }
+  }
+
+  const onToggleSwitchHandler = async (value, item) => {
     if (item.key === 'play-app-music') {
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
@@ -76,6 +95,18 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
             value={store.AudioPlayerStore.playOnLaunch}
             onValueChange={(value) => onToggleSwitchHandler(value, item)}
           />
+        )
+      case 'biometrics':
+        return (
+          <CustomTouchableOpacity
+            onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }
+          >
+            <Switch
+              disabled={true}
+              ref={ref => { biometricsSwitchRef.current = ref }}
+              value={isBiometricEnabled}
+            />
+          </CustomTouchableOpacity>
         )
       default:
         return (

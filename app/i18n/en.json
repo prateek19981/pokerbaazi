@@ -805,5 +805,9 @@
     "deviceParamBlockedMessage": "Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.",
     "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
 
+  },
+  "biometrics": {
+    "activated": "Biometric login has been activated",
+    "deactivated": "Biometric login has been deactivated"
   }
 }

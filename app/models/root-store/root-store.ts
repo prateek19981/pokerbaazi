@@ -46,6 +46,7 @@ import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config/
 import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
+import { BiometricsModel } from '../biometrics/biometrics'
 import { OtpModel } from '../otp'
 import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
@@ -63,6 +64,7 @@ const rootStoreProps = {
   AppStaticConfigStore: types.optional(AppStaticConfigModel, AppStaticConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
+  BiometricsStore: types.optional(BiometricsModel, {}),
 
   AuthStore: types.optional(AuthStoreModel, {}),
   UserStore: types.optional(UserModel, UserStoreData),
