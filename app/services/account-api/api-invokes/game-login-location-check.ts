@@ -1,5 +1,5 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, DefaultResult } from '../network/api-types'
+import { BaaziLocationCheck, BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH, API_SUCCESS, LOCATION_CHECK_API_TIMEOUT } from '../network/api-constants'
 import { config } from '@config'
@@ -12,7 +12,7 @@ export class GameLoginLocationCheck implements BaseApiHandler {
    * @param payload
    */
   async invoke(loginRefNo): Promise<DefaultResult> {
-    const params = await getGameLoginLocationCheckParams(loginRefNo)
+    const params: BaaziLocationCheck = await getGameLoginLocationCheckParams(loginRefNo)
     const response = await ApiService.getInstance().post(
       `${API_PATH.LOCATION_CHECK}`,
       params,

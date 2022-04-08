@@ -156,7 +156,7 @@ const getGameLoginParams = async () => {
   return gameLoginParams
 }
 
-const getGameLoginLocationCheckParams = async (loginRefNo) => {
+const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
   const geoLocation = await AppGeoLocation.getGeoCoordinates()
   const gameLoginLocationCheckParams: BaaziLocationCheck = {
     app_type: Device.appType,
@@ -166,7 +166,8 @@ const getGameLoginLocationCheckParams = async (loginRefNo) => {
       longitude: geoLocation.longitude
     },
     login_ref_no: loginRefNo,
-    organization_name: 'POKERBAAZI'
+    organization_name: 'POKERBAAZI',
+    user_id_game: await Shield.getSessionId(),
   }
   // TODO - remove console when finalized
   console.log('gameLoginLocationCheckParams', gameLoginLocationCheckParams)

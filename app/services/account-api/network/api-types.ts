@@ -187,6 +187,7 @@ export interface BaaziLocationCheck {
   app_type: number;
   organization_name: string;
   login_ref_no: string;
+  user_id_game?: string;
   geo_location?: {
     latitude: number;
     longitude: number;
