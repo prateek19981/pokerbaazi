@@ -6,13 +6,13 @@ import { BenefitsCarousel } from './components/benefits-carousel/benefits-carous
 
 const blackStatusBenefits = [
   {
-    imgSrc: require('../../assets/banner-1-benefits.png'),
+    imgSrc: require('../../assets/banner-1-benefits.webp'),
   },
   {
-    imgSrc: require('../../assets/banner-1-benefits.png'),
+    imgSrc: require('../../assets/banner-1-benefits.webp'),
   },
   {
-    imgSrc: require('../../assets/banner-1-benefits.png'),
+    imgSrc: require('../../assets/banner-1-benefits.webp'),
   },
 ]
 
