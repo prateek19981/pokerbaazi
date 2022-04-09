@@ -1,0 +1,67 @@
+import FastImage from 'react-native-fast-image'
+import { Device } from '../device'
+const defaultImagePack = require('./images.pokerbaazi')
+
+const getFinalImageBundle = (partnerImagePack?) => {
+  const finalImagePack = {
+    remoteImages: defaultImagePack.remoteImages,
+    images: defaultImagePack.images
+  }
+
+  if (partnerImagePack?.remoteImages) {
+    finalImagePack.remoteImages = { ...finalImagePack.remoteImages, ...partnerImagePack.remoteImages }
+  }
+
+  if (partnerImagePack?.images) {
+    finalImagePack.images = { ...finalImagePack.images, ...partnerImagePack.images }
+
+  }
+
+  return finalImagePack
+}
+
+const getImages = () => {
+  if (Device.isFree) {
+    return getFinalImageBundle(require('./images.pokerbaazi'))
+  } else if (Device.isSchool) {
+    return getFinalImageBundle(require('./images.pokerbaazi'))
+  } else {
+    return getFinalImageBundle(require('./images.pokerbaazi'))
+  }
+}
+
+export const images = getImages().images
+
+export const initImages = () => {
+  let imagesToPreload = getImages().remoteImages
+  if (Device.isIOS) {
+    imagesToPreload = images
+  }
+  return new Promise((resolve) => {
+    try {
+      FastImage.preload(Object.values(imagesToPreload),
+        () => { }, // onProgress
+        (urls, loaded, skipped) => { // onComplete
+          if (skipped > 0) {
+            console.warn(`${skipped} images are not successfully preloaded.`)
+          }
+          resolve(true)
+        })
+    } catch (error) {
+      resolve(true)
+    }
+  })
+}
+
+export const getAvatarIcon = avatarId => {
+  avatarId = parseInt(avatarId)
+  if (avatarId) {
+    if (avatarId > 0 && avatarId <= 25) {
+      return avatarId
+    } else {
+      return 1
+    }
+  } else {
+    return 1
+  }
+}

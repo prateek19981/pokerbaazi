@@ -39,6 +39,7 @@ import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { translate } from '@translate'
 import { LoginErrorModal } from './components/error-login'
 import { Logger } from './services/logger'
+import { checkRemoteAssetsUpdate } from './services/remote-assets-updater'
 
 ReactScreens.enableScreens()
 
@@ -126,7 +127,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (currentAppVersion !== previousAppVersion) {
         await AndroidUtils.clearCache()
         await Storage.saveString(APP_VERSION_KEY, currentAppVersion, Device.isRelease)
+      } else {
+        await checkRemoteAssetsUpdate()
       }
+    } else {
+      await checkRemoteAssetsUpdate()
     }
 
     await Promise.all([

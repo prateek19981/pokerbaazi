@@ -74,6 +74,7 @@ import { GetAppStaticConfig } from '../api-invokes/get-app-static-config'
 import { GetAppSpecialSeries } from '../api-invokes/get-app-special-series'
 import { GetAppMaintenanceStatus } from '../api-invokes/get-app-maintenance-status'
 import { GetAppInfo } from '../api-invokes/get-app-info'
+import { GetRemoteAssetsConfig } from '../api-invokes/get-remote-assets-config'
 import { GetMyRewardsStoreCategories } from '../api-invokes/get-my-rewards-store-categories'
 import { GetMyRewardsStoreProducts } from '../api-invokes/get-my-rewards-store-products'
 import { GetMyRewardsHistoryCategories } from '../api-invokes/get-my-rewards-history-categories'
@@ -782,6 +783,13 @@ export class Api {
    */
   static async getAppMaintenanceStatus() {
     return new GetAppMaintenanceStatus().invoke()
+  }
+
+  /**
+   * Get Remote Assets Config
+   */
+  static async getRemoteAssetsConfig() {
+    return new GetRemoteAssetsConfig().invoke()
   }
 
   /**

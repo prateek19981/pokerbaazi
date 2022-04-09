@@ -26,6 +26,9 @@ export const coreEnv = {
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
 
+  // Remote Assets URL
+  REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/config',
+
   // Sentry configuration
   SENTRY_CONFIG: {
     environment: 'test',
@@ -53,7 +56,12 @@ export const coreEnv = {
     configFileName: 'app-static-config.json?V=10',
     timeout: 5000,
   },
-
+  APP_REMOTE_ASSETS_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-assets-config.json',
+    timeout: 5000,
+    assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
+  },
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
     maxTimesBannerShouldShow: 3,
