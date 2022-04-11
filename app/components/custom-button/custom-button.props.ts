@@ -1,5 +1,9 @@
-import { TouchableOpacityProps } from 'react-native'
+import { ColorValue, TextStyle, TouchableOpacityProps, ViewStyle } from 'react-native'
 
 export interface CustomButtonProps extends TouchableOpacityProps{
-  label: string
+  title: string
+  isLoading?: boolean
+  loaderColor?: ColorValue
+  titleStyle?: TextStyle
+  containerStyle?: ViewStyle
 }

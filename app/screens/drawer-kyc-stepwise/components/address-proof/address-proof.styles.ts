@@ -105,6 +105,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 0,
+    width: '100%'
   } as ViewStyle,
 
   NextButtonDisabledContainer: {
@@ -113,6 +115,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.grayE3,
     justifyContent: 'center',
     alignItems: 'center',
+    borderWidth: 0,
+    width: '100%'
   } as ViewStyle,
 
   VerificationButtonTitle: {

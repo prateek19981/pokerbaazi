@@ -3,7 +3,7 @@ import { Keyboard, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, CustomImage } from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
 import { images, trackCustomEvent, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
@@ -225,6 +225,8 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     return flag
   }
 
+  const buttonDisabled = disableSubmit()
+
   return (
     <View style={styles.Container}>
       <View style={styles.Container}>
@@ -295,15 +297,13 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
                 ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
                 : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
               }
-              <Button
+              <CustomButton
                 title={buttonText}
-                type='solid'
-                raised={true}
-                disabled={disableSubmit()}
-                buttonStyle={styles.NextButtonContainer}
-                titleStyle={styles.SubmitText}
+                isLoading={isLoading}
+                disabled={buttonDisabled}
+                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
+                titleStyle={buttonDisabled ? styles.SubmitTextDisabled : styles.SubmitText}
                 onPress={isEditable ? onEditSubmit : onSubmit}
-                loading={isLoading}
               />
             </View>
 
