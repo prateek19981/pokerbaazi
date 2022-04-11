@@ -19,7 +19,7 @@ export const sounds = {
   river: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
   raiseBar: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
 
-  specialThemeAnthem: { file: require('../screens/lobby-home/sounds/nps-anthem.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
+  specialThemeAnthem: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
   // Temporary fix for click sound not working in android emulator
   // Unable to resolve click.mp3 file
   buttonClick: { file: Device.isDebug ? require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3') : require('../screens/lobby-home/sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
