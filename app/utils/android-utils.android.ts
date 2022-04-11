@@ -1,4 +1,6 @@
 import { NativeModules, PermissionsAndroid } from 'react-native'
+import { Sentry } from '../services/sentry'
+import { Device } from './device'
 
 export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
@@ -16,5 +18,25 @@ export const AndroidUtils = {
 
   clearCache: async () => {
     return await NativeModules.AndroidUtils.clearAndroidCache()
+  },
+
+  getApps: async () => {
+    const getAppsResponse = {
+      success: false,
+      installedApps: ""
+    }
+    try {
+      if (Device.isAndroid) {
+        const response = await NativeModules.AndroidUtils.getApps()
+        const installedApps = JSON.parse(response || "")?.installedApps || ""
+        if (installedApps) {
+          getAppsResponse.success = true
+          getAppsResponse.installedApps = installedApps
+        }
+      }
+    } catch (error) {
+      Sentry.log(`'[ANDROID_GET_APPS_ERROR]': ${error}`)
+    }
+    return getAppsResponse
   }
 }
