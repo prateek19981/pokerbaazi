@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-04-11T02:16:27.220Z",
+    "version": "2.2.2+staging-test.soft.force",
+    "changes": [
+      "Splash screen updated",
+      "Tourney table theme 2 & 4 updated",
+      "Analytics events added for Dark Mode",
+      "New tag added for My Career in drawer"
+    ]
+  },
+  {
     "time": "2022-03-30T07:08:15.034Z",
     "version": "2.2.0+release.hard.force",
     "changes": [
