@@ -94,23 +94,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  ItemTagContainer: {
-    width: 90,
-    marginLeft: 16,
-    paddingVertical: 3,
-    backgroundColor: colors.palette.green8B,
-    alignItems: 'center',
-    alignContent: 'center',
-    justifyContent: 'center',
-    borderRadius: 4,
-  } as TextStyle,
-
-  ItemTagText: {
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    textAlign: 'center',
-  } as TextStyle,
+  LottieNewTag: {
+    position: 'absolute',
+    height: 80,
+    left: 24,
+  } as ViewStyle,
 
   HelpContainer: {
     justifyContent: 'flex-end',
