@@ -1,12 +1,13 @@
 [
   {
-    "time": "2022-04-07T03:38:14.385Z",
-    "version": "2.2.1+staging-test.hard",
+    "time": "2022-04-11T06:13:05.427Z",
+    "version": "2.2.3+staging-test.soft",
     "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.1.apk"
+      "Splash screen updated",
+      "Tourney table theme 2 & 4 updated",
+      "Analytics events added for Dark Mode",
+      "New tag added for My Career in drawer"
+    ]
   },
   {
     "time": "2022-03-30T07:08:15.034Z",
