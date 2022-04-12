@@ -77,10 +77,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Button: {
     flexDirection: 'row',
     marginLeft: 24,
-    marginTop: 16,
-    marginBottom: 16,
     justifyContent: 'flex-start',
     alignItems: 'center',
+    height: 45,
+    overflow: 'hidden'
   } as ViewStyle,
 
   MenuIconColor: {
@@ -94,23 +94,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  ItemTagContainer: {
-    width: 90,
-    marginLeft: 16,
-    paddingVertical: 3,
-    backgroundColor: colors.palette.green8B,
-    alignItems: 'center',
-    alignContent: 'center',
-    justifyContent: 'center',
-    borderRadius: 4,
-  } as TextStyle,
-
-  ItemTagText: {
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    textAlign: 'center',
-  } as TextStyle,
+  LottieNewTag: {
+    height: 80,
+  } as ViewStyle,
 
   HelpContainer: {
     justifyContent: 'flex-end',

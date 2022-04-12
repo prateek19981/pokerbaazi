@@ -113,7 +113,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             (statusConfig.showRevert && !transaction.isFraud) &&
             <CustomButton
               onPress={() => onRevertPress(transaction.transId)}
-              label={'Revert'}
+              title={'Revert'}
             />
           }
         </View>

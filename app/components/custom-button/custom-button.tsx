@@ -1,5 +1,5 @@
 import React, { FunctionComponent } from 'react'
-import { Text } from 'react-native'
+import { ActivityIndicator, Text } from 'react-native'
 
 import { useTheme } from '@theme'
 
@@ -11,8 +11,11 @@ import { makeStyles } from './custom-button.style'
 export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
 
   const {
-    label,
-    style,
+    title,
+    isLoading,
+    containerStyle,
+    titleStyle,
+    loaderColor,
     ...restProps
   } = props
 
@@ -20,8 +23,12 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
   const styles = makeStyles(colors)
 
   return (
-    <CustomTouchableOpacity style={[styles.CustomButtonContainer, style]} {...restProps}>
-      <Text style={styles.CustomButtonLabel}>{label}</Text>
+    <CustomTouchableOpacity style={[styles.CustomButtonContainer, containerStyle]} {...restProps}>
+      {
+        isLoading
+          ? <ActivityIndicator size={'small'} color={loaderColor || colors.loaderColor}/>
+          : <Text style={[styles.CustomButtonLabel, titleStyle]}>{title}</Text>
+      }
     </CustomTouchableOpacity>
   )
 }

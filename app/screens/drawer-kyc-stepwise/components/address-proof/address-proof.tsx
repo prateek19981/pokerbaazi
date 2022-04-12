@@ -1,9 +1,9 @@
 import React, { useEffect, useReducer, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
+import { Animated, Easing, Keyboard, Platform, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton } from '@components'
 import { useStores } from '@models'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
@@ -346,7 +346,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const showSuccessScreen = (releaseDocument === BonusReleaseDocType.AADHAR && KycDocStatus.SUCCESS === documentStatus) ? documentSubType === BonusReleaseDocType.AADHAR : KycDocStatus.SUCCESS === documentStatus
 
-  const ButtonDisabler = (isAadhaarSelected && !isManualKycMethod) ? (
+  const buttonDisabled = (isAadhaarSelected && !isManualKycMethod) ? (
     !isAadhaarSelected
   ) : (
     !formState.inputValues.documentType ||
@@ -479,17 +479,14 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
                   ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
                   : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
                 }
-                <CustomTouchableOpacity
-                  disabled={ButtonDisabler}
+                <CustomButton
+                  title={buttonText}
+                  isLoading={isLoading}
+                  disabled={buttonDisabled}
+                  containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
+                  titleStyle={buttonDisabled ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}
                   onPress={onSubmit}
-                  style={ ButtonDisabler ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-                >
-                  {isLoading
-                    ? <ActivityIndicator size={'small'} />
-                    : <Text style={ButtonDisabler ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}>
-                      {buttonText}
-                    </Text>}
-                </CustomTouchableOpacity>
+                />
               </View>
             </CardView>
           )}
