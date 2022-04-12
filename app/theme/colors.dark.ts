@@ -129,4 +129,7 @@ export const darkColors = {
 
   tournamentSectionHeaderTextColor: palette.white,
   tournamentSectionHeaderIconColor: palette.white,
+
+  loaderColor: palette.black
+
 }

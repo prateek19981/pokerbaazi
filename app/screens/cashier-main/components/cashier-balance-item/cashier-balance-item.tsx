@@ -47,9 +47,9 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
             {
               !!actionButtonLabel && (
                 <CustomButton
-                  style={isActionButtonDisabled && styles.DisabledButton}
+                  containerStyle={isActionButtonDisabled && styles.DisabledButton}
                   onPress={onActionButtonPress}
-                  label={actionButtonLabel}
+                  title={actionButtonLabel}
                 />
               )
             }
