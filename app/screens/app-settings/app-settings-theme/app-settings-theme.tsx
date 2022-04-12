@@ -1,11 +1,12 @@
-import React, { FunctionComponent } from 'react'
+import React, { FunctionComponent, useEffect } from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { images } from '@utils'
+import { CleverTap } from '@services'
+import { images, trackCustomEvent, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { AppTheme } from '../../../models/app-static-config/app-static-config-store'
 import { makeStyles } from './app-settings-theme.styles'
@@ -19,8 +20,16 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
 
   const userAppTheme = store.AppStaticConfigStore.appTheme
 
+  useEffect(()=>{
+    CleverTap.profileSet({ appAppearanceScreenOpen: true })
+  },[])
+
   const onPressAppThemeChange = (appTheme: AppTheme) => {
     store.AppStaticConfigStore.setAppTheme(appTheme)
+    // Clevertap Event
+    trackEventCleverTap(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
+    // Firebase Event
+    trackCustomEvent(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
   }
 
   const renderAppTheme = (text, appTheme: AppTheme) => {

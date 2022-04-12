@@ -1,6 +1,10 @@
 package com.baazigames.newpoker.utils;
 
 import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 
 import androidx.annotation.NonNull;
 
@@ -11,8 +15,13 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.WritableMap;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
 import java.util.Date;
+import java.util.List;
 
 public class UtilsModule extends ReactContextBaseJavaModule {
 
@@ -20,6 +29,10 @@ public class UtilsModule extends ReactContextBaseJavaModule {
   UtilsModule(ReactApplicationContext context) {
     super(context);
     appContext = context;
+  }
+
+  private boolean isSystemPackage(ResolveInfo resolveInfo) {
+    return ((resolveInfo.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
   }
 
   private static boolean deleteFile(File file) {
@@ -81,6 +94,34 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     } catch (Exception exception){
       promise.reject("CLEAR_CACHE_FAILED", exception);
     }
+  }
+
+  @ReactMethod
+  public void getApps(Promise promise) throws JSONException {
+    final JSONObject allInstalledAppsJson= new JSONObject();
+
+    PackageManager pm = appContext.getPackageManager();
+    Intent intent = new Intent(Intent.ACTION_MAIN, null);
+    intent.addCategory(Intent.CATEGORY_LAUNCHER);
+    List<ResolveInfo> apps = pm.queryIntentActivities(intent, PackageManager.GET_META_DATA);
+
+    final JSONArray allInstalledAppsJsonArray = new JSONArray();
+    for (ResolveInfo app : apps) {
+      JSONObject installedApp = new JSONObject();
+      installedApp.put("isSystem", isSystemPackage(app));
+      String packageName = app.activityInfo.packageName;
+      installedApp.put("packageName", packageName);
+      String appName = "NOT_FOUND";
+      try {
+        appName = (String) pm.getApplicationLabel(pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA));
+      } catch (PackageManager.NameNotFoundException e) {
+
+      }
+      installedApp.put("appName", appName);
+      allInstalledAppsJsonArray.put(installedApp);
+    }
+    allInstalledAppsJson.put("installedApps", allInstalledAppsJsonArray);
+    promise.resolve(allInstalledAppsJson.toString());
   }
 
   @NonNull
