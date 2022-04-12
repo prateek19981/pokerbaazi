@@ -95,7 +95,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LottieNewTag: {
-    height: 80,
+    marginLeft: 4,
+    height: 40,
   } as ViewStyle,
 
   HelpContainer: {
