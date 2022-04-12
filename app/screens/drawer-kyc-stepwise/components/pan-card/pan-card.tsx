@@ -1,9 +1,9 @@
 import React, { useReducer, useState } from 'react'
-import { ActivityIndicator, Platform, ScrollView, Text, View } from 'react-native'
+import { Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
 import { useStores } from '@models'
 import { images, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
 import {
@@ -168,7 +168,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     )
   }
 
-  const ButtonDisabler = !formState.inputValues.panNumber ||
+  const buttonDisabled = !formState.inputValues.panNumber ||
     !formState.inputValues.frontImageName ||
     isLoading
 
@@ -214,17 +214,14 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
                 ? !errorText ? null : <Text style={styles.ErrorCommentText}>{errorText}</Text>
                 : <Text style={styles.ErrorCommentText}>{documentComment}</Text>
               }
-              <CustomTouchableOpacity
-                disabled={ButtonDisabler}
+              <CustomButton
+                title={buttonText}
+                isLoading={isLoading}
+                disabled={buttonDisabled}
+                containerStyle={buttonDisabled ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
+                titleStyle={buttonDisabled ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}
                 onPress={onSubmit}
-                style={ ButtonDisabler ? styles.NextButtonDisabledContainer : styles.NextButtonContainer}
-              >
-                {isLoading
-                  ? <ActivityIndicator size={'small'} />
-                  : <Text style={ButtonDisabler ? styles.VerificationDisabledButtonTitle : styles.VerificationButtonTitle}>
-                    {buttonText}
-                </Text>}
-              </CustomTouchableOpacity>
+              />
             </View>
           </CardView>
         )}

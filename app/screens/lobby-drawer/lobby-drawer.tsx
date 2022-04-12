@@ -1,9 +1,10 @@
-import React, { useCallback, FunctionComponent } from 'react'
+import React, { useCallback, FunctionComponent, useEffect, useRef } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { useDrawerStatus } from '@react-navigation/drawer'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -14,6 +15,7 @@ import SettingsIcon from './assets/settings-icon.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
+import NewLottie from './assets/new-lottie.json'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -28,6 +30,13 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
   }, [])
+
+  const newRef = useRef(null)
+  const isDrawerOpen = useDrawerStatus() === 'open'
+
+  useEffect(() => {
+    isDrawerOpen && newRef && newRef.current && newRef.current.play()
+  }, [isDrawerOpen])
 
   const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
@@ -96,9 +105,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
-            <View style={styles.ItemTagContainer}>
-              <Text style={styles.ItemTagText}>New</Text>
-            </View>
+            <LottieView style={styles.LottieNewTag} source={NewLottie} autoPlay loop={false} ref={newRef}/>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (

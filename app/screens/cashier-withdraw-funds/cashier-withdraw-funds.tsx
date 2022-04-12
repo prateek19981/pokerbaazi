@@ -54,7 +54,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     dailyTransactionAmountLimitUsed,
     withdrawLimits,
     withdrawProcessedBy,
-    lastWithdrawTxnId
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -436,7 +435,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <Text style={styles.TotalCashText}>{title}</Text>
             {onInfo && <Icon name={'info-icon-cashier'} color={colors.palette.greyA2} size={14} />}
           </CustomTouchableOpacity>
-          {onDetail && <CustomButton onPress={onDetail} label={'Details'} />}
+          {onDetail && <CustomButton onPress={onDetail} title={'Details'} />}
         </View>
         <Text style={styles.TotalCashBalanceText}>₹{convertNumberToCommasKLC(value, false, true)}</Text>
       </View>
