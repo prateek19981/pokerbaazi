@@ -182,9 +182,14 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
     }
 
-    if (shouldCheckBiometrics) {
+    if (shouldCheckBiometrics || Device.isDebug) {
       starterRef.current?.updateInitStatus('Authenticating Biometrics')
-      const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+      const biometricsResponse: BIOMETRICS_RESPONSE = Device.isDebug ? {
+        status: BIOMETRICS_STATUS.SUCCESS,
+        biometryType: "",
+        available: true,
+        error: "",
+      } : await checkBiometrics()
       starterRef.current?.updateInitStatus('Logging you in')
       if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
         // When we reopen/reload the app
