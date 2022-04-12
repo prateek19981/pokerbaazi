@@ -47,6 +47,7 @@ import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
 import { BiometricsModel } from '../biometrics/biometrics'
+import { InstalledAppsModel } from '../installed-apps/installed-apps'
 import { OtpModel } from '../otp'
 import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
 import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
@@ -65,6 +66,7 @@ const rootStoreProps = {
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
   BiometricsStore: types.optional(BiometricsModel, {}),
+  InstalledAppsStore: types.optional(InstalledAppsModel, {}),
 
   AuthStore: types.optional(AuthStoreModel, {}),
   UserStore: types.optional(UserModel, UserStoreData),
