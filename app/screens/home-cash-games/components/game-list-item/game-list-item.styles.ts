@@ -73,8 +73,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 2,
     overflow: 'hidden',
     elevation: 1000,
-    zIndex: 100
-
+    zIndex: 100,
+    flexDirection: 'row',
   } as TextStyle,
 
   CardView: {
@@ -110,6 +110,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   GameTypeBadgeText: {
     lineHeight: 19,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  FlashBadgeText: {
+    // marginLeft: 4,
+    lineHeight: 18,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,

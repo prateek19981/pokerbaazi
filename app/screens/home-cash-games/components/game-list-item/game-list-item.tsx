@@ -140,10 +140,11 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
             <ZoomIcon />
           </View>
           <View style={styles.Badge}>
-            <Badge width={132} height={20} />
+            <Badge width={136} height={20} />
           </View>
           <View style={styles.ZoomBadgeText}>
-            <Text style={styles.GameTypeBadgeText}>Fast play with RAPID</Text>
+            <Text style={styles.GameTypeBadgeText}>Fast play with </Text>
+            <Text style={styles.FlashBadgeText}>FLASH</Text>
           </View>
         </View>
       )}
