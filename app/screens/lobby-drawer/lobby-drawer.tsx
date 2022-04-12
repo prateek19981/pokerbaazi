@@ -35,7 +35,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const isDrawerOpen = useDrawerStatus() === 'open'
 
   useEffect(() => {
-    isDrawerOpen && newRef && newRef.current && newRef.current.play()
+    if (isDrawerOpen) {
+      newRef && newRef.current && newRef.current.play()
+    } else {
+      newRef && newRef.current && newRef.current.pause()
+    }
   }, [isDrawerOpen])
 
   const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
@@ -105,7 +109,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
-            <LottieView style={styles.LottieNewTag} source={NewLottie} autoPlay loop={false} ref={newRef}/>
+            <LottieView style={styles.LottieNewTag} source={NewLottie} autoPlay={false} loop={true} ref={newRef}/>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
