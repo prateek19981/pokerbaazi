@@ -77,10 +77,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Button: {
     flexDirection: 'row',
     marginLeft: 24,
-    marginTop: 16,
-    marginBottom: 16,
     justifyContent: 'flex-start',
     alignItems: 'center',
+    height: 45,
+    overflow: 'hidden'
   } as ViewStyle,
 
   MenuIconColor: {
@@ -95,9 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LottieNewTag: {
-    position: 'absolute',
     height: 80,
-    left: 24,
   } as ViewStyle,
 
   HelpContainer: {

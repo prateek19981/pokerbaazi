@@ -2,7 +2,7 @@ import React, { useCallback, FunctionComponent, useEffect, useRef } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useDrawerStatus } from '@react-navigation/drawer';
+import { useDrawerStatus } from '@react-navigation/drawer'
 
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { useStores } from '@models'
@@ -33,6 +33,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const newRef = useRef(null)
   const isDrawerOpen = useDrawerStatus() === 'open'
+
   useEffect(() => {
     isDrawerOpen && newRef && newRef.current && newRef.current.play()
   }, [isDrawerOpen])
