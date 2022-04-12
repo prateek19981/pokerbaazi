@@ -7,6 +7,7 @@ import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
+import { AndroidUtils } from './android-utils.android'
 
 const getScreenSize = (): string => {
   try {
@@ -168,6 +169,7 @@ const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocatio
     login_ref_no: loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
+    installed_apps: await AndroidUtils.getApps()
   }
   // TODO - remove console when finalized
   console.log('gameLoginLocationCheckParams', gameLoginLocationCheckParams)

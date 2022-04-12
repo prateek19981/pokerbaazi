@@ -1,8 +1,11 @@
 package com.baazigames.newpoker.utils;
 
+import static com.facebook.common.internal.Objects.firstNonNull;
+
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 
@@ -20,6 +23,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.lang.reflect.Field;
 import java.util.Date;
 import java.util.List;
 
@@ -33,6 +37,41 @@ public class UtilsModule extends ReactContextBaseJavaModule {
 
   private boolean isSystemPackage(ResolveInfo resolveInfo) {
     return ((resolveInfo.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
+  }
+
+  private Date installTimeFromPackageManager(PackageManager packageManager, String packageName) {
+    // API level 9 and above have the "firstInstallTime" field.
+    // Check for it with reflection and return if present.
+    try {
+      PackageInfo info = packageManager.getPackageInfo(packageName, 0);
+      Field field = PackageInfo.class.getField("firstInstallTime");
+      long timestamp = field.getLong(info);
+      return new Date(timestamp);
+    } catch (PackageManager.NameNotFoundException e) {
+      return null; // package not found
+    } catch (IllegalAccessException e) {
+    } catch (NoSuchFieldException e) {
+    } catch (IllegalArgumentException e) {
+    } catch (SecurityException e) {
+    }
+    // field wasn't found
+    return null;
+  }
+
+  private Date apkUpdateTime(PackageManager pm, String packageName) {
+    try {
+      ApplicationInfo info = pm.getApplicationInfo(packageName, 0);
+      File apkFile = new File(info.sourceDir);
+      return apkFile.exists() ? new Date(apkFile.lastModified()) : null;
+    } catch (PackageManager.NameNotFoundException e) {
+      return null; // package not found
+    }
+  }
+
+  private Date getInstallTime(PackageManager pm, String packageName) {
+    return firstNonNull(
+      installTimeFromPackageManager(pm, packageName),
+      apkUpdateTime(pm, packageName));
   }
 
   private static boolean deleteFile(File file) {
@@ -111,6 +150,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       installedApp.put("isSystem", isSystemPackage(app));
       String packageName = app.activityInfo.packageName;
       installedApp.put("packageName", packageName);
+
       String appName = "NOT_FOUND";
       try {
         appName = (String) pm.getApplicationLabel(pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA));
@@ -118,6 +158,16 @@ public class UtilsModule extends ReactContextBaseJavaModule {
 
       }
       installedApp.put("appName", appName);
+
+      String appInstallTime = "NOT_FOUND";
+      try {
+        Date installTime = getInstallTime(pm, packageName);
+        appInstallTime = installTime.toString();
+      } catch (Exception e) {
+
+      }
+      installedApp.put("appInstallTime", appInstallTime);
+
       allInstalledAppsJsonArray.put(installedApp);
     }
     allInstalledAppsJson.put("installedApps", allInstalledAppsJsonArray);

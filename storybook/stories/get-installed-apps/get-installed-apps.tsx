@@ -26,11 +26,12 @@ export const GetInstalledApps: React.FunctionComponent = observer(() => {
     })()
   }, [])
 
-  const renderInstalledApps = useCallback(({ item, index = 0 }) => {
+  const renderInstalledApps = useCallback(({ item }) => {
     return (
       <CardView style={styles.CardViewStyle}>
         <View>
           <Text style={styles.AppNameTextStyle}>{item.appName}</Text>
+          <Text style={styles.PackageNameTextStyle}>{`Installed on: ${item.appInstallTime}`}</Text>
           <Text style={styles.PackageNameTextStyle}>{item.packageName}</Text>
         </View>
         <View>
@@ -47,7 +48,7 @@ export const GetInstalledApps: React.FunctionComponent = observer(() => {
   return (
     <SafeAreaView style={styles.Container}>
       <StatusBar barStyle={'light-content'} translucent={true} backgroundColor={'transparent'} />
-      <View style={{ flex: 1 }}>
+      <View>
         {
           isLoading
             ? <ActivityIndicator color={'#000'} size={'large'}/>
