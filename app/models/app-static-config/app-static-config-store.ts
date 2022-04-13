@@ -117,7 +117,7 @@ export const AppStaticConfigModel = types
           self.ftdHomeTileConfig = data.ftdHomeTileConfig || self.ftdHomeTileConfig
           self.specialThemeAnthemConfig = data.specialThemeAnthemConfig || self.specialThemeAnthemConfig
           self.rewardsConfig = data.rewardsConfig || self.rewardsConfig
-          self.zoomGameConfig = data.zoomGameConfig || { enabled: false } || self.zoomGameConfig
+          self.zoomGameConfig = data.zoomGameConfig || self.zoomGameConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
