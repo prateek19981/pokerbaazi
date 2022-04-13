@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-04-13T06:42:00.150Z",
+    "version": "2.2.6+staging-test.soft",
+    "changes": [
+      "Table theme updated"
+    ]
+  },
+  {
     "time": "2022-04-12T08:46:47.007Z",
     "version": "2.2.5+staging-test.soft",
     "changes": [
