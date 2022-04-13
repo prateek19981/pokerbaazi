@@ -262,17 +262,18 @@ const authSessionActions = (self) => ({
                 }
               })
               let userJoinedRooms = false
-
-              const response = yield Api.getUserJoinedRooms()
-              try {
-                const { msg } = response
-                Object.values(msg.serverRoomSetMap).forEach((values: []) => {
-                  if (values.length) {
-                    userJoinedRooms = true
-                  }
-                })
-              } catch (e) {
-                Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
+              if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
+                try {
+                  const response = yield Api.getUserJoinedRooms()
+                  const { msg } = response
+                  Object.values(msg.serverRoomSetMap).forEach((values: []) => {
+                    if (values.length) {
+                      userJoinedRooms = true
+                    }
+                  })
+                } catch (e) {
+                  Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
+                }
               }
               if (userJoinedRooms) {
                 const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
