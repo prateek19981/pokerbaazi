@@ -12,21 +12,28 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     const waitingTextRef = useRef<TextInput>(null)
     const waitingTimer = useRef(null)
     const handIdRef = useRef(null)
+    const isVisible = useRef(false)
 
     const show = useRef(() => {
-      containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      if (!waitingTimer.current) {
-        waitingTimer.current = setTimeout(() => {
-          waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 1 })
-        }, 3000)
+      if (!isVisible.current) {
+        isVisible.current = true
+        containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        if (!waitingTimer.current) {
+          waitingTimer.current = setTimeout(() => {
+            waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 1 })
+          }, 3000)
+        }
       }
     }).current
 
     const hide = useRef(() => {
-      containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      clearTimeout(waitingTimer.current)
-      waitingTimer.current = null
-      waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 0 })
+      if (isVisible.current) {
+        isVisible.current = false
+        containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+        clearTimeout(waitingTimer.current)
+        waitingTimer.current = null
+        waitingTextRef.current && waitingTextRef.current.setNativeProps({ opacity: 0 })
+      }
     }).current
 
     const updateHandId = useRef((text:string) => {

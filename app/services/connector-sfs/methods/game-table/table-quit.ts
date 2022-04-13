@@ -36,7 +36,7 @@ function processQuitTable(this: RoomHandler, response) {
 
   this.emit('auto_quit_table', response)
   // Show finding opponents only for table shuffling and fold
-  if (code === 2 && code === 3) {
+  if (code === 2 || code === 3) {
     this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
   }
 }

@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, SfsConnector } from '@services'
+import { joinedZoomLobby, RoomHandler, SfsConnector, joinedRoom } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -26,6 +26,8 @@ enum TABLE_QUIT {
   DUE_TO_FOLD,
   DUE_TO_SHUFFLING,
   DUE_TO_PLAYER_REQUEST,
+  DUE_TO_DISCONNECTION,
+  DUE_TO_SITOUT
 }
 
 const pokerTableProps = {
@@ -57,7 +59,9 @@ const pokerTableInitState = () => ({
   newGameEngine: true,
 
   zoomLobbyAddress: null,
-  currentUserBustOut: false
+  currentUserBustOut: false,
+
+  amount: null
 })
 
 const pokerTableGameState = (self) => ({
@@ -95,6 +99,7 @@ const pokerTableModelHooks = (self) => ({
       self.connector.removeListener('room_joined', self.roomJoinListener)
       self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
       self.room.removeListener('auto_quit_table', self.quitTableListener)
+      self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
       self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
       self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
       self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
@@ -110,8 +115,8 @@ const pokerTableModelHooks = (self) => ({
   initializeConnector: flow(function* () {
     const [address] = self.serverAddress.split(';')
     self.connector = self.env.getSfsConnector(address)
-    self.connector.joinedRoom[self.roomId] = new RoomHandler()
-    self.room = self.connector.joinedRoom[self.roomId]
+    joinedRoom[self.roomId] = new RoomHandler()
+    self.room = joinedRoom[self.roomId]
     self.connector.on('zoom-lobby-restored', self.zoomLobbyRestored)
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('login_success', self.lobbyConnectedListener)
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
@@ -122,6 +127,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('room_joined', self.roomJoinListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
     self.room.on('auto_quit_table', self.quitTableListener)
+    self.room.on('zoom-lobby-player-status', self.sitOutListener)
   }),
 
   // zoomLobbyConnectedListener: () => {
@@ -223,9 +229,12 @@ const pokerTableModelHooks = (self) => ({
       // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
       // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
       // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
+      // Code = 5 -> QUIT_TABLE_DUE_TO_DISCONNECTION
+      // Code = 6 -> QUIT_TABLE_DUE_TO_SITOUT
+
       try {
         if (data.isSuccess) {
-          if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT) {
+          if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT || data.code === TABLE_QUIT.DUE_TO_SITOUT) {
             self.room.setInit(false)
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
@@ -235,40 +244,6 @@ const pokerTableModelHooks = (self) => ({
               userWasSeated: false,
               timestamp: Date.now(),
             })
-            const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-            const zoomBuyIn = {
-              smallBlind: self.room.roomProperties.smallBlind,
-              bigBlind: self.room.roomProperties.bigBlind,
-              tableId: self.id,
-              maxBuyIn: self.room.roomProperties.maxBuyIn,
-              minBuyIn: self.room.roomProperties.minBuyIn,
-              roomName: zoomLobbyProperties.lobbyName,
-              serverAddress: self.zoomLobbyAddress,
-              burstedOut: true,
-            }
-            const gameState: any = {}
-
-            gameState.gameTableMessagesDetails = {
-              id: 299,
-              message: 'You need to add more chips to the table in order to continue.',
-              timestamp: null,
-            }
-            gameState.zoomBuyIn = zoomBuyIn
-            // gameState.gameHandId = this.parseInt(response.classObj.playGroupId)
-
-            // Show no balance message
-            self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
-            self.setUserBustOut(true)
-            const tableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === self.roomId)
-            self.connector.joinedRoom[`Zoom-buy-in-${tableIndex}`] = self.connector.joinedRoom[self.roomId]
-            self.connector.joinedRoom[self.roomId] = undefined
-            unset(self.connector.joinedRoom, self.roomId)
-            // useGameState is not a React hook
-            // eslint-disable-next-line react-hooks/rules-of-hooks
-            const tableGameState = useGameState(self.roomId)
-            tableGameState.resetGameState(self.roomId)
-            self.roomId = `Zoom-buy-in-${tableIndex}`
-
           } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
@@ -292,7 +267,7 @@ const pokerTableModelHooks = (self) => ({
               userWasSeated: false,
               timestamp: Date.now(),
             })
-          } else {
+          } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST) {
             if (self.rootStore.PokerTables.openTables.length === 1) {
               self.eventQueueManager.emit('model', 'table-zoom-exit', {
                 timestamp: null,
@@ -307,9 +282,80 @@ const pokerTableModelHooks = (self) => ({
           if (self.rootStore.PokerTables.openTables.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
+
         }
       } catch (e) {
         Logger.addLog(`Error in auto quit - ${e}`)
+      }
+    }
+  },
+
+  sitOutListener: (data) => {
+    if (isAlive(self)) {
+      const currentUserName = SfsConnector.username
+      const currentUser = data.respList.find(user => user.playerName === currentUserName)
+      if (currentUser) {
+        const seatId = self.room.userList.find(user => user.username === currentUserName).seatId
+        if (currentUser.caption === 'Sitout') {
+          const reJoin = { isAutoSitout: false }
+          const result: any = {
+            status: 'sitOut',
+            seatId,
+            timestamp: null,
+          }
+          self.eventQueueManager.emit('model', 'table-player-status', result)
+
+          self.amount = currentUser.playerChips
+          if (currentUser.playerChips === 0) {
+            reJoin.isAutoSitout = true
+            self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', reJoin)
+            const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+            const zoomBuyIn = {
+              smallBlind: self.room.roomProperties.smallBlind,
+              bigBlind: self.room.roomProperties.bigBlind,
+              tableId: self.id,
+              maxBuyIn: self.room.roomProperties.maxBuyIn,
+              minBuyIn: self.room.roomProperties.minBuyIn,
+              roomName: zoomLobbyProperties.lobbyName,
+              serverAddress: self.zoomLobbyAddress,
+              bustOut: true,
+            }
+            const gameState: any = {}
+
+            gameState.gameTableMessagesDetails = {
+              id: 299,
+              message: 'You need to add more chips to the table in order to continue.',
+              timestamp: null,
+            }
+            gameState.zoomBuyIn = zoomBuyIn
+            // gameState.gameHandId = this.parseInt(this.gameHandId)
+
+            // Show no balance message
+            self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+          }
+          self.eventQueueManager.emit('model', 'table-rejoin-show', reJoin)
+
+        } else if (currentUser.caption === "Active") {
+          const playerStatus: any = {
+            status: 'none',
+            seatId,
+            timestamp: null,
+          }
+          const gameState = { timestamp: null }
+          const sitOutState = { isAutoSitout: false }
+          const userBalanceDetails = { betChipsInfo: [], timestamp: null }
+
+          userBalanceDetails.betChipsInfo = [{
+            balance: currentUser.playerChips,
+            seatId,
+          }]
+          self.eventQueueManager.emit('model', 'table-player-status', playerStatus)
+          self.eventQueueManager.emit('model', 'table-player-balance', userBalanceDetails)
+          self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', sitOutState)
+          self.eventQueueManager.emit('model', 'table-rejoin-hide', gameState)
+          self.eventQueueManager.emit('model', 'table-show-finding-opponents', gameState)
+
+        }
       }
     }
   },
@@ -320,15 +366,7 @@ const pokerTableModelHooks = (self) => ({
       if (configId) {
         const newZoomLobbyData = joinedZoomLobby.get(configId)
         if (newZoomLobbyData.lobbyAddress !== self.zoomLobbyAddress) {
-          // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].removeListener(
-          //   'login_success',
-          //   self.zoomLobbyConnectedListener,
-          // )
           self.zoomLobbyAddress = newZoomLobbyData.lobbyAddress
-          // self.rootStore.zoomLobbyConnector[newZoomLobbyData.lobbyAddress].on(
-          //   'login_success',
-          //   self.zoomLobbyConnectedListener,
-          // )
         }
       }
     }
@@ -360,9 +398,9 @@ const pokerTableModelHooks = (self) => ({
           const gameState = useGameState(self.roomId)
           gameState.resetGameState(self.roomId)
           useGameState(data.tableName)
-          self.connector.joinedRoom[data.tableName] = self.connector.joinedRoom[self.roomId]
-          self.connector.joinedRoom[self.roomId] = undefined
-          unset(self.connector.joinedRoom, self.roomId)
+          joinedRoom[data.tableName] = joinedRoom[self.roomId]
+          joinedRoom[self.roomId] = undefined
+          unset(joinedRoom, self.roomId)
           self.roomId = data.tableName
         }
         self.room.setTableShifted(true)
@@ -463,14 +501,18 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
+  resetTable: flow(function*() {
+    self.setInitialized(false)
+    self.connectStatus = -1
+    self.destroyConnector()
+  }),
+
   reconnectTable: flow(function* () {
     // self.setInitialized(false)
     // self.connectStatus = -1
     // self.destroyConnector()
-    // if (self.rootStore.isZoomLobbyConnected[self.zoomLobbyAddress]) {
-    //   self.initializeConnector()
-    //   yield self.connect()
-    // }
+    // self.initializeConnector()
+    // yield self.connect()
   }),
 
   exit: flow(function* () {
@@ -485,7 +527,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   destroy: flow(function* () {
-    unset(self.connector.joinedRoom, self.roomId)
+    unset(joinedRoom, self.roomId)
     destroy(self)
   }),
 
@@ -497,6 +539,7 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_joined', self.roomJoinListener)
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
+    self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
     // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
     //   'login_success',
     //   self.zoomLobbyConnectedListener,
@@ -599,16 +642,8 @@ const pokerTableEventActions = (self) => ({
   },
 
   openZoomTableBuyIn() {
-    const gameState: any = {}
-    gameState.gameTableMessagesDetails = {
-      id: 299,
-      message: 'You need to add more chips to the table in order to continue.',
-      timestamp: null,
-    }
-    gameState.gameHandId = self.room.gameHandId
-
-    // Show no balance message
-    self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+    const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].joinZoomGameRequest(self.amount, zoomLobbyProperties.lobbyName, true)
   },
 })
 

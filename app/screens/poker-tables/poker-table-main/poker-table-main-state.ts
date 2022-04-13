@@ -179,8 +179,8 @@ export function useGameState (roomId?: number | string) {
 
     setState(roomId, params)
 
-    console.log(`Data events - ${event}`, JSON.stringify(params))
-    console.log(`Game state for room - ${roomId}`, JSON.stringify(params))
+    // console.log(`Data events - ${event}`, JSON.stringify(params))
+    // console.log(`Game state for room - ${roomId}`, JSON.stringify(params))
 
     if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {

@@ -186,7 +186,7 @@ const pokerTableMainActions = (self) => ({
           roomId: tableData.tableName,
           serverAddress: tableData.serverAddress,
           newGameEngine: true,
-          gameId: self.activeTable.c.roomProperties.miniGameTypeId,
+          gameId: tableData.miniGameTypeId,
           id: tableData.tableName.replaceAll(' ', '-') + uuid(),
           lobbyId: 11
         }
@@ -299,7 +299,7 @@ const pokerTableMainActions = (self) => ({
   },
 
   reconnectTables: () => {
-    self.openTables.forEach(table => table.reconnectTable())
+    self.openTables.forEach(table => !table.newGameEngine && table.reconnectTable())
   },
 
   disconnectTables: () => {

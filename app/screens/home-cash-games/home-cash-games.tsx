@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, Text, View } from 'react-native'
-import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
@@ -59,8 +59,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     isZoomFailed,
     filteredList,
     filterDetails,
-    cashGameList,
-    zoomGameList,
     fetchZoomList,
     leaveZoomLobby,
     joinZoomGameRequest,
@@ -163,8 +161,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       }
       const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
 
-      if (isOpenTableIndex === -1) {
-        // await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
+      if (isOpenTableIndex === -1 && activeTable) {
+        await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
       } else {
         setOpenSelectedTable({ ...tables[isOpenTableIndex] })
         if (isOpenTableIndex > -1) {
@@ -287,7 +285,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  const keyExtractor = useRef((item, index) => item.id).current
+  const keyExtractor = useRef((item) => item.id).current
 
   return (
     <View style={styles.Container}>

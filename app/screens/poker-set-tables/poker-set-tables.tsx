@@ -67,6 +67,8 @@ export const PokerSetTables = observer(
           // }
           const buyInTable = store.PokerTables.openTables.find((table) => typeof table.roomId === 'string' && table.roomId.includes?.('Zoom-buy-in'))
           const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
+          Logger.addLog(`buyIntable - ${!!buyInTable}`)
+          Logger.addLog(`prevTable - ${JSON.stringify(prevTable)}`)
           if (buyInTable) {
             buyInTable.changeToNewTable(data)
           } else if (prevTable) {
@@ -80,7 +82,7 @@ export const PokerSetTables = observer(
                     roomId: data.tableName,
                     serverAddress: data.serverAddress,
                     newGameEngine: true,
-                    gameId: 1,
+                    gameId: data.miniGameTypeId,
                     id: data.tableName.replaceAll(' ', '-') + uuid(),
                     lobbyId: 11,
                   },

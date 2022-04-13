@@ -219,43 +219,6 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     })
   }
 
-  // if (source.spectators && source.spectators.details) {
-  //   const userInfo: any[] = Object.values(source.spectators.details)
-  //   for (const user of userInfo) {
-  //     const seatId = this.parseInt(user.tableIndex)
-  //
-  //     if (seatId === -1) continue
-  //
-  //     let userCards = this.parseString(user.playersCards)
-  //     if (this.parseInt(user.userId) === session.USER_ID) {
-  //       userCards = source.playerCards ? this.parseString(source.playerCards) : ''
-  //     }
-  //
-  //     const cards = getFormattedCards.call(this, userCards)
-  //
-  //     const userState = getUserCaption.call(this, user, flopState)
-  //     const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
-  //
-  //     const location = user.state && user.state !== 'none'
-  //       ? this.parseString(user.state)
-  //       : ''
-  //
-  //     result.seats.push({
-  //       seatId,
-  //       userId: this.parseInt(user.userId),
-  //       avatarId: this.parseInt(user.avatarNumber),
-  //       username: this.parseString(user.userName)?.trim() || 'Anon',
-  //       stake: this.parseFloat(user.tempBetBalance),
-  //       level: this.parseString(user.tierLevelName),
-  //       device: this.parseString(user.deviceType),
-  //       isOnFire: this.parseBool(user.isOnFire),
-  //       location,
-  //       state,
-  //       cards
-  //     })
-  //   }
-  // }
-
   result.timestamp = params.timestamp
 
   // Saving userList info in room
@@ -718,10 +681,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
     gameState.tableThemeId = isZoomGame && 'Zoom'
-    // gameState.finalTableThemeId = tableThemeInfo.finalTableThemeId
-    // gameState.isDealMaking = dealMakingInfo.isDealMaking
-    // gameState.isSng = sngDetail.isSng
-    // gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
 
     gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
     gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
@@ -765,9 +724,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
-    // Update table tabs game id
-    this.fireAnimationEvent('table-update-game-id', { gameId: gameState.gameId })
-
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }
@@ -794,21 +750,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-status', extraTimeSeat)
     }
 
-    // Show/Hide deal
-    // if (this.isTourney) {
-    //   if (dealMakingInfo.isDealMaking) {
-    //     this.fireAnimationEvent('table-deal-making-action-show', dealMakingInfo)
-    //   } else {
-    //     this.fireAnimationEvent('table-deal-making-action-hide', dealMakingInfo)
-    //   }
-    // }
-
-    // Show/hide bounty in tourneys
-    // if (this.isTourney) {
-    //   this.fireAnimationEvent('table-bounty-show', bountyDetails)
-    //   this.fireAnimationEvent('table-details-set-data', timerDetails)
-    // }
-
     // Show/Hide user action
     if (userInGame && !isFolded && !isSitOut && userTurnOptions) {
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
@@ -833,30 +774,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     } else {
       this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
     }
-
-    // Show/Hide tourney message
-    // if (tourneyMessage.showTableMessages) {
-    //   this.fireAnimationEvent('table-tourney-message-show', tourneyMessage)
-    // } else {
-    //   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessage)
-    // }
-
-    // Show/Hide tourney timer
-    // if (tourneyMessage.showTourneyBreak) {
-    //   this.fireAnimationEvent('table-tourney-break-show', tourneyMessage)
-    // } else {
-    //   this.fireAnimationEvent('table-tourney-break-hide', hideMessageState)
-    // }
-
-    // Set tourney timer
-    // if (tourneyMessage.showTourneyBreak && tourneyMessage.tourneyBreakTimer) {
-    //   this.fireAnimationEvent('table-tourney-break-timer-set', tourneyMessage)
-    // }
-
-    // Show/Hide tourney winner
-    // if (tourneyMessage.showTourneyWinner) {
-    //   this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
-    // }
 
     // Show/Hide addOn button
     if (gameAddOn) {

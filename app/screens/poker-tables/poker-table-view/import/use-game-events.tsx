@@ -140,20 +140,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
 
         if (params.isZoomGame && params.isTableShifted) {
-          if (!table.c?.seatConfirmEventReceived && params.userSeats.length > 1) {
-            // Set player seat rotation.
-            const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
-            points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
-
-            const seats = params.userSeats.map(user => {
-              const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-              return { ...user, stake }
-            })
-            blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
-          }
-
           return
-
         }
 
         // Set player seat rotation.
@@ -198,18 +185,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
         Logger.addLog(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
-        if (params.isZoomGame) {
-          if (!table.c?.seatConfirmEventReceived) {
-            blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
-            // Case - Events coming between 'Table Ready' and 'table-init event'
-            // some of them getting overwritten with functions in 'table-init'
-            // TODO - Refactor and Discuss the above scenario
-            blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
-          }
-        } else {
-          blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
-          blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
-        }
+
+        blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+        blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
         blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
         blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
         blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
@@ -241,7 +219,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.timing.current && blocks.timing.current.hide()
         blocks.timing.current && blocks.timing.current.hideExtraTimer()
         modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
-        modals.advanceAction.current && modals.advanceAction.current.reset()
+        modals.advanceAction.current && modals.advanceAction.current.hide()
 
         if (prvHandId) {
           gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
@@ -311,7 +289,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           return { ...user, stake }
         })
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
-        if (currentUserData) {
+
+        if (params.previousUserSeatId !== null) {
+          blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
+          points.shiftSeats(params.userSeatId, 0, true, true)
           blocks.player.current && blocks.player.current.show(null, currentUserData, gameState.state.userNotes)
         }
 
@@ -443,10 +424,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       } else if (event === 'table-shift-seats') {
         points.shiftSeats(params.userSeatId, DURATION_BLOCKS.SHIFT_SEATS)
-      } else if (event === 'table-zoom-shift-seats') {
-        blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
-        points.shiftSeats(params.userSeatId, 0, true, true)
-        blocks.player.current && blocks.player.current.show(null, params.currentUserData, gameState.state.userNotes)
       } else if (event === 'table-player-hand-strength-show') {
         blocks.handStrength.current && blocks.handStrength.current.show(params.handStrength)
       } else if (event === 'table-player-hand-strength-hide') {
@@ -731,9 +708,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           status: SNACKBAR_STATUS.ERROR,
           error: `${params.message}`,
         }, { translate: false })
-      } else if (event === 'table-update-game-id') {
-        table?.newGameEngine && table?.setGameId(params.gameId)
-        sharedComponents.tabs.current && sharedComponents.tabs.current.updateGameId(currentTableIndex.current, params.gameId)
       } else if (event === 'table-zoom-exit') {
         sharedComponents.menu.current && sharedComponents.menu.current.exitZoomTable()
       } else if (event === 'table-show-finding-opponents') {

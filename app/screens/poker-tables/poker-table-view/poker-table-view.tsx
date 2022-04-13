@@ -98,16 +98,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.setInitialized(true)
 
     } else if (type === 'animation') {
-
       if (event === 'table-init') {
         table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
-      }
-      // Adding the below events in eventQueue to show the latest seat info for Zoom
-      // Can not rely on seat info from 'game.game_alldata' even if client gets this event
-      // after the 'game.dealer_chat params - {"dealerMessage":"\nNew Hand: #XXXXXXXX"}'
-      // for the final seat info if game has not started
-      if (['table-hide-finding-opponents', 'table-zoom-shift-seats', 'table-zoom-players-show'].includes(event) && !table.initialized) {
-        table.eventQueueManager.addEventToQueue(event, params)
       }
 
       // Ignore any events before table-init is received.

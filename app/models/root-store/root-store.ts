@@ -184,7 +184,7 @@ const rootAppStateActions = (self) => {
               if (firebaseIdToken) {
                 self.sfsLobbyConnector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
-            } else if (reason !== SFS_MANUAL_DISCONNECTION_MSG || reason !== SFS_USER_KICK_MSG) {
+            } else if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
               Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsLobbyConnector.onReconnect()
             } else {

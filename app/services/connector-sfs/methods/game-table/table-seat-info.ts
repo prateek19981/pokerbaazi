@@ -1,6 +1,7 @@
 import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
+import { Logger } from '../../../logger'
 
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Inuse') {
@@ -48,13 +49,19 @@ function getUserData(this: RoomHandler, username) {
 
 // TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
-  const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null, currentUserData: null }
+  const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null }
   const findingOpponents = { timestamp: null }
 
   // TODO - Confirm leave seat use case
+  if (!params.isGameStarted) {
+    return
+  } else {
+    this.setSeatEventReceived(true)
+    this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
+    this.clearFindingOpponentTimeout()
+  }
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === SfsConnector.username)
-  console.log(currentUser, 'currentUser')
 
   if (currentUser && params.seatResponseDataList.length === 1) {
     this.setFindingOpponentTimeout(
@@ -66,7 +73,6 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   if (!currentUser) {
     const currentUserLeft = this.userList.find((users) => users.username === SfsConnector.username)
-    console.log(currentUserLeft, 'left user')
     if (currentUserLeft) {
       // If current user is leaving remove other players in case of zoom
       const otherUsers = this.userList.filter((users) => users.username !== SfsConnector.username)
@@ -147,7 +153,6 @@ async function processSeatInfo(this: RoomHandler, params) {
     const sitOutUsers = this.userList.filter(
       ({ username: id1 }) => params.seatResponseDataList.some(({ userName: id2, caption }) => id2 === id1 && caption === 'Sitout'),
     )
-    console.log(sitOutUsers, 'sitoutusers')
     // Removing reference for sit out players
     const removeUsers = [...leftUsers]
     const foldedUsers = {
@@ -182,7 +187,7 @@ async function processSeatInfo(this: RoomHandler, params) {
   }
 
   // Not showing sit out players
-  params.seatResponseDataList.filter(user => user.caption !== 'Sitout').forEach((user) => {
+  params.seatResponseDataList.forEach((user) => {
     const state = getUserCaption.call(this, user)
     const userData = getUserData.call(this, user.userName)
     result.seats.push({
@@ -205,16 +210,22 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   this.setUserList(result.seats)
 
-  if (!this.seatConfirmEventReceived) {
-    return
-  }
-
   const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
   result.userSeatId = _currentUser?.seatId ?? -1
-
   if (this.playersChanged) {
     // after scale out animation use table-player-init
     this.fireAnimationEvent('table-player-init', result)
+  } else {
+    if (_currentUser?.seatId >= 0 && this.previousUserSeatId !== _currentUser?.seatId) {
+      result.timestamp = null
+      // when user has not been placed in table_init
+      result.previousUserSeatId = this.previousUserSeatId ?? _currentUser.seatId
+      this.previousUserSeatId = _currentUser.seatId
+    }
+    result.timestamp = params.timestamp
+
+    this.fireAnimationEvent('table-zoom-players-show', result)
+    this.setPlayersChanged(true)
   }
 
   // Disabling sit out

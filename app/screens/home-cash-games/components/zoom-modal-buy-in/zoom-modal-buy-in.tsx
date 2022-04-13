@@ -38,6 +38,7 @@ const ZoomModalBuyInComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
     const zoomLobbyName = useRef(null)
     const zoomLobbyAddress = useRef(null)
+    const bustOut = useRef(false)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -77,6 +78,10 @@ const ZoomModalBuyInComponent = memo(
       zoomLobbyAddress.current = value
     }).current
 
+    const setBustOut = useRef((value) => {
+      bustOut.current = value
+    }).current
+
     const toggleAddCash = useRef((value : 'flex' | 'none') => {
       addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: value })
     }).current
@@ -98,8 +103,25 @@ const ZoomModalBuyInComponent = memo(
       }
     }
 
+    const validateBuyInAmount = (changeSliderValue = true) => {
+      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+        handleBuyInData({
+          sliderContent: String(buyInData.minBuyIn),
+        })
+      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+        handleBuyInData({
+          sliderContent: String(buyInData.maxBuyIn),
+        })
+      }
+
+      setBuyInInput(buyInData.sliderContent)
+      if (changeSliderValue) {
+        sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+      }
+    }
+
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if(isLoading){
+      if (isLoading) {
         validateBuyInAmount(false)
         return
       }
@@ -119,23 +141,6 @@ const ZoomModalBuyInComponent = memo(
       }
 
       setBuyInInput(value)
-    }
-
-    const validateBuyInAmount = (changeSliderValue = true) => {
-      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
-        handleBuyInData({
-          sliderContent: String(buyInData.minBuyIn),
-        })
-      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
-        handleBuyInData({
-          sliderContent: String(buyInData.maxBuyIn),
-        })
-      }
-
-      setBuyInInput(buyInData.sliderContent)
-      if (changeSliderValue) {
-        sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
-      }
     }
 
     const closeModal = useRef(() => {
@@ -165,6 +170,7 @@ const ZoomModalBuyInComponent = memo(
           parseInt(buyInData.sliderContent),
           zoomLobbyName.current,
           zoomLobbyAddress.current,
+          bustOut.current
         )
         onModalHide(false)
         setBuyInInput(buyInData.maxBuyIn)
@@ -197,7 +203,8 @@ const ZoomModalBuyInComponent = memo(
       setErrorTrueRef,
       toggleAddCash,
       setZoomLobbyName,
-      setZoomLobbyAddress
+      setZoomLobbyAddress,
+      setBustOut
     }))
 
     return (
@@ -418,6 +425,11 @@ export const ZoomModalBuyIn = observer(
 
       if (data.serverAddress) {
         zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
+      }
+
+      if (data.bustOut !== undefined) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOut(data.bustOut)
+
       }
 
     }).current

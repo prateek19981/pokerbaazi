@@ -321,6 +321,14 @@ const authSessionActions = (self) => ({
                     if (sfsLoginData.zoomLobbyServerAddress.length > 0) {
                       Logger.addLog(`Auto open tables - ${JSON.stringify(sfsLoginData.userTablesWithAddress)}`)
                       sfsLoginData.zoomLobbyServerAddress.forEach(async (address) => {
+                        sfsLoginData.userTablesWithAddress[address].forEach(table => {
+                          if (!table.includes('Lobby_ZOOM_')) {
+                            const findTable = self.rootStore.PokerTables.openTables.find(t => t.roomId === table)
+                            if (findTable) {
+                              findTable.resetTable()
+                            }
+                          }
+                        })
                         const zoomLobbyConnector = self.env.getSfsConnector(address)
                         self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
                         if (
