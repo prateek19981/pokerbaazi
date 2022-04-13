@@ -53,7 +53,7 @@ async function processSeatInfo(this: RoomHandler, params) {
   const findingOpponents = { timestamp: null }
 
   // TODO - Confirm leave seat use case
-  if (!params.isGameStarted) {
+  if (!params.isGameStarted || params.seatResponseDataList.length === 0) {
     return
   } else {
     this.setSeatEventReceived(true)

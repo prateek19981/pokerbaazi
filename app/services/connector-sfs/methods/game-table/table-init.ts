@@ -819,7 +819,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideUserCards)
     }
 
-    if (currentUser && userSeats.seats.length === 1 && !this.seatConfirmEventReceived) {
+    if (currentUser && userSeats.seats.length === 1) {
       this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
     } else {
       this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
