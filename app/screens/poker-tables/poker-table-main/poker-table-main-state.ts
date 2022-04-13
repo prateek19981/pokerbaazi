@@ -248,6 +248,17 @@ export function useGameState (roomId?: number | string) {
       gameState[roomId].isAutoSitout = params.isAutoSitout
     }
 
+    else if (event === 'table-update-seat') {
+      if (params.seats) {
+        params.seats.forEach(user => {
+          const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
+          if (userIndex >= 0) {
+            gameState[roomId].userSeats[userIndex].stake = user.balance
+          }
+        })
+      }
+    }
+
   }
 
   if (roomId && !gameState[roomId]) {
