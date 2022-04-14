@@ -37,7 +37,8 @@ export const useLoginCredentials = () => {
         if (isLoginSuccess) {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
-          enableBiometricsOnLogin(onEnableBiometrics)
+          const { biometricsConfig } = store.AppStaticConfigStore
+          biometricsConfig?.enabled && enableBiometricsOnLogin(onEnableBiometrics)
         } else {
           setLoading(false)
         }

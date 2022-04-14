@@ -127,7 +127,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
-        enableBiometricsOnLogin(onEnableBiometrics)
+        const { biometricsConfig } = rootStore.AppStaticConfigStore
+        biometricsConfig?.enabled && enableBiometricsOnLogin(onEnableBiometrics)
       } else {
         navigation.goBack()
       }
