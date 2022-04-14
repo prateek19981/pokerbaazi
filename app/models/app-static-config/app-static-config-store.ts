@@ -22,6 +22,7 @@ import { zoomGameConfig } from './static-zoom-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
 import { Device } from '@utils'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -82,6 +83,7 @@ export const AppStaticConfigModel = types
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
   })
+  .extend(withRootStore)
   .actions((self) => ({
     toggleRewards: () => {
       self.rewardsConfig = { enabled: !self.rewardsConfig.enabled }
@@ -93,6 +95,9 @@ export const AppStaticConfigModel = types
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
         force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force
+      }
+      if (!self.biometricsConfig.enabled) {
+        self.rootStore.BiometricsStore.toggleBiometrics(false, false)
       }
     },
     toggleForceBiometrics: () => {

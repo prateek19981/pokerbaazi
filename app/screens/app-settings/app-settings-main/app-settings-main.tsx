@@ -24,6 +24,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const { avatarImage, userNickname } = store.AuthStore
   const moreConfig = store.AppStaticConfigStore.getMoreOptions()
+  const { biometricsConfig } = store.AppStaticConfigStore
 
   const { personalInformation } = store.UserStore
   let helperText1 = personalInformation?.mobile
@@ -97,17 +98,19 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
           />
         )
       case 'biometrics':
-        return (
-          <CustomTouchableOpacity
-            onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }
-          >
-            <Switch
-              disabled={true}
-              ref={ref => { biometricsSwitchRef.current = ref }}
-              value={isBiometricEnabled}
-            />
-          </CustomTouchableOpacity>
-        )
+        return !biometricsConfig?.enabled
+          ? <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
+          : (
+              <CustomTouchableOpacity
+                onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }
+              >
+                <Switch
+                  disabled={true}
+                  ref={ref => { biometricsSwitchRef.current = ref }}
+                  value={isBiometricEnabled}
+                />
+              </CustomTouchableOpacity>
+            )
       default:
         return (
           <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
@@ -116,16 +119,20 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const RenderSettingsRow = ({ item, index, optionsLength }) => {
+    let disabled = item.disabled
+    if (item.key === 'biometrics' && !biometricsConfig.enabled) {
+      disabled = true
+    }
     return (
       <CustomTouchableOpacity
         style={[
           styles.SettingsContentContainer,
-          item.disabled && styles.SettingsContentContainerDisabled,
-          item.disabled && index === 0 && { borderTopLeftRadius: BORDER_RADIUS, borderTopRightRadius: BORDER_RADIUS },
-          item.disabled && index === (optionsLength - 1) && { borderBottomLeftRadius: BORDER_RADIUS, borderBottomRightRadius: BORDER_RADIUS }
+          disabled && styles.SettingsContentContainerDisabled,
+          disabled && index === 0 && { borderTopLeftRadius: BORDER_RADIUS, borderTopRightRadius: BORDER_RADIUS },
+          disabled && index === (optionsLength - 1) && { borderBottomLeftRadius: BORDER_RADIUS, borderBottomRightRadius: BORDER_RADIUS }
         ]}
         onPress={() => handleNavigate(item)}
-        activeOpacity={item.disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
+        activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
         key={item.key}
       >
         <View style={styles.SettingsItemContainer}>
