@@ -101,9 +101,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         return !biometricsConfig?.enabled
           ? <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
           : (
-              <CustomTouchableOpacity
-                onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }
-              >
+              <CustomTouchableOpacity onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }>
                 <Switch
                   disabled={true}
                   ref={ref => { biometricsSwitchRef.current = ref }}
