@@ -173,46 +173,58 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const appCheckSession = async () => {
 
     const prevIsLoggedIn = isLoggedIn
-    let shouldCheckBiometrics = false
+    let isBiometricsEnabledForUser = false
+    let isBiometricsEnabled = false
+    let forceCheckBiometrics = false
     try {
-      const { isBiometricEnabled } = store.BiometricsStore
-      shouldCheckBiometrics = isBiometricEnabled
+      const { biometricsConfig } = store.AppStaticConfigStore
+      isBiometricsEnabled = biometricsConfig?.enabled
+      forceCheckBiometrics = biometricsConfig?.force
+
+      if (isBiometricsEnabled) {
+        const { isBiometricEnabled } = store.BiometricsStore
+        isBiometricsEnabledForUser = isBiometricEnabled
+      }
     } catch (err) {
       console.error('BIOMETRICS_ERROR', err)
       Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
     }
 
-    if (shouldCheckBiometrics || Device.isDebug) {
+    let allowAutoLogin: boolean
+    if (!isBiometricsEnabled) {
+      allowAutoLogin = true
+    } else if (isBiometricsEnabledForUser) {
       starterRef.current?.updateInitStatus('Authenticating Biometrics')
-      const biometricsResponse: BIOMETRICS_RESPONSE = Device.isDebug ? {
-        status: BIOMETRICS_STATUS.SUCCESS,
-        biometryType: "",
-        available: true,
-        error: "",
-      } : await checkBiometrics()
-      starterRef.current?.updateInitStatus('Logging you in')
-      if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
-        // When we reopen/reload the app
-        // if the user session is no longer valid,
-        // we reset user session.
-        const checkSession = await store.AuthStore.check(true)
-        if (checkSession.networkError) {
-          return false
-        }
+      try {
+        const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
+        allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
+      } catch (err) {
+        allowAutoLogin = false
+        console.error('BIOMETRICS_ERROR', err)
+        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
+      }
+    } else {
+      allowAutoLogin = !forceCheckBiometrics
+    }
 
-        if (checkSession.success !== prevIsLoggedIn) {
-          await appResetSession()
-        }
-      } else {
-        try {
-          store.BiometricsStore.toggleBiometrics(false, false)
-        } catch (err) {
-          console.error('BIOMETRICS_ERROR', err)
-          Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-        }
+    if (allowAutoLogin) {
+      starterRef.current?.updateInitStatus('Logging you in')
+      // When we reopen/reload the app, if the user session is no longer valid, we reset user session.
+      const checkSession = await store.AuthStore.check(true)
+      if (checkSession.networkError) {
+        return false
+      }
+
+      if (checkSession.success !== prevIsLoggedIn) {
         await appResetSession()
       }
     } else {
+      try {
+        store.BiometricsStore.toggleBiometrics(false, false)
+      } catch (err) {
+        console.error('BIOMETRICS_ERROR', err)
+        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
+      }
       await appResetSession()
     }
 

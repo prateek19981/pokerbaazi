@@ -25,7 +25,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsConfig, zoomGameConfig, socialMedia } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, socialMedia, biometricsConfig } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -191,6 +191,18 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
             <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>{zoomGameConfig.enabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
+          </CustomTouchableOpacity>
+        )}
+        {!Device.isRelease && (
+          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
+            <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
+          </CustomTouchableOpacity>
+        )}
+        {!Device.isRelease && (
+          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
+            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
+            <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
           </CustomTouchableOpacity>
         )}
         {!Device.isRelease && (

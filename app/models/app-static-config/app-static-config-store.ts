@@ -20,6 +20,8 @@ import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
 import { rewardsConfig } from './static-rewards-config'
+import { biometricsConfig } from './static-biometrics-config'
+import { Device } from '@utils'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -40,6 +42,7 @@ export const AppStaticConfigData = {
   ftdHomeTileConfig,
   zoomGameConfig,
   rewardsConfig,
+  biometricsConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -77,6 +80,7 @@ export const AppStaticConfigModel = types
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
+    biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
   })
   .actions((self) => ({
     toggleRewards: () => {
@@ -84,6 +88,18 @@ export const AppStaticConfigModel = types
     },
     toggleZoomGame: () => {
       self.zoomGameConfig = { enabled: !self.zoomGameConfig.enabled }
+    },
+    toggleBiometrics: () => {
+      self.biometricsConfig = {
+        enabled: !self.biometricsConfig.enabled,
+        force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force
+      }
+    },
+    toggleForceBiometrics: () => {
+      self.biometricsConfig = {
+        enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
+        force: !self.biometricsConfig.force
+      }
     },
   }))
   .actions((self) => ({
@@ -118,6 +134,9 @@ export const AppStaticConfigModel = types
           self.specialThemeAnthemConfig = data.specialThemeAnthemConfig || self.specialThemeAnthemConfig
           self.rewardsConfig = data.rewardsConfig || self.rewardsConfig
           self.zoomGameConfig = data.zoomGameConfig || { enabled: false } || self.zoomGameConfig
+          if (Device.isProd && data.biometricsConfig) {
+            self.biometricsConfig = data.biometricsConfig
+          }
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
