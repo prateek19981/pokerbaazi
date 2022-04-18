@@ -1,4 +1,4 @@
-import { AndroidUtils } from './android-utils.android'
+import { AndroidUtils } from './device-native-utils.android'
 import { Device } from './device'
 import { NativeEventEmitter, NativeModules } from 'react-native'
 

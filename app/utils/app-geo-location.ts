@@ -1,6 +1,6 @@
 import Geolocation from 'react-native-geolocation-service'
 import Geocoder from 'react-native-geocoding'
-import { AndroidUtils } from './android-utils.android'
+import { AndroidUtils } from './device-native-utils.android'
 import { Device } from './device'
 import { Sentry } from '../services/sentry'
 

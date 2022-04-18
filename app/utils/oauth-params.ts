@@ -7,7 +7,7 @@ import { Sentry } from '../services/sentry'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
-import { AndroidUtils } from './android-utils.android'
+import { AndroidUtils } from './device-native-utils.android'
 
 const getScreenSize = (): string => {
   try {

@@ -7,7 +7,6 @@ import { AppearanceProvider } from 'react-native-appearance'
 import { initFonts, initIcons, initTheme } from '@theme'
 
 import {
-  AppBlockModal,
   AudioPlayerComponent,
   CustomSafeAreaAssets,
   CustomThemeProvider,
@@ -23,7 +22,7 @@ import {
   deeplinkNavigate,
   Device,
   getPackVersion,
-  initImages,
+  initRemoteImages,
   initSounds,
   ScreenshotDetector,
   setRootNavigation,
@@ -134,11 +133,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       await checkRemoteAssetsUpdate()
     }
 
+    initRemoteImages()
+    initSounds()
     await Promise.all([
       initFonts(),
       initIcons(),
-      initSounds(),
-      initImages(),
     ])
 
     rootTheme = rootThemeRef.current = await initTheme()

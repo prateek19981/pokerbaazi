@@ -53,6 +53,23 @@ export const initImages = () => {
   })
 }
 
+export const initRemoteImages = () => {
+  return new Promise((resolve) => {
+    try {
+      FastImage.preload(Object.values(getImages().remoteImages),
+        () => { }, // onProgress
+        (urls, loaded, skipped) => { // onComplete
+          if (skipped > 0) {
+            console.warn(`${skipped} images are not successfully preloaded.`)
+          }
+          resolve(true)
+        })
+    } catch (error) {
+      resolve(true)
+    }
+  })
+}
+
 export const getAvatarIcon = avatarId => {
   avatarId = parseInt(avatarId)
   if (avatarId) {
