@@ -130,5 +130,6 @@ export const colors = {
   tournamentSectionHeaderTextColor: palette.grey50,
   tournamentSectionHeaderIconColor: palette.gray52,
 
-  loaderColor: palette.white
+  loaderColor: palette.white,
+  paginationDotsColor: palette.black,
 }
