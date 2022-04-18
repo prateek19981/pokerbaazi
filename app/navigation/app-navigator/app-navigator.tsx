@@ -144,7 +144,6 @@ import * as styles from './app-navigator.styles'
 import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 import { useTheme } from '@theme'
 import { BlurView } from '@react-native-community/blur'
-import { SFS_MANUAL_DISCONNECTION_MSG } from '@services'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -296,25 +295,13 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
     blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
   }, [blockerRef])
 
-  const showLoaderForSFS = useCallback((reason) => {
-    if (reason !== SFS_MANUAL_DISCONNECTION_MSG) {
-      blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
-    }
-  }, [blockerRef])
-
   const hide = useCallback(() => {
     blockerRef.current && blockerRef.current.hide(200)
   }, [blockerRef])
 
-  const hideOnFullServer = useCallback((data) => {
-    if (data.errorCode === 7) {
-      blockerRef.current && blockerRef.current.hide(200)
-    }
-  }, [])
-
   useEffect(() => {
     if (store.lobbyConnector) {
-      store.lobbyConnector.on('connected', () => { (store.isSfsLobbyConnected || store.isNewServerFull) && hide() })
+      store.lobbyConnector.on('connected', hide)
       store.lobbyConnector.on('disconnect', show)
       store.lobbyConnector.isConnected && hide()
     }
@@ -328,23 +315,6 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
-  useEffect(() => {
-    if (store.sfsLobbyConnector) {
-      store.sfsLobbyConnector.on('login_success', () => { store.isLobbyConnected && hide() })
-      store.sfsLobbyConnector.on('disconnected', showLoaderForSFS)
-      store.sfsLobbyConnector.on('login_failure', hideOnFullServer)
-      store.sfsLobbyConnector.isConnected && hide()
-    }
-
-    return () => {
-      if (store.sfsLobbyConnector) {
-        store.sfsLobbyConnector.off('login_success', show)
-        store.sfsLobbyConnector.off('disconnected', showLoaderForSFS)
-        store.sfsLobbyConnector.off('login_failure', hideOnFullServer)
-      }
-    }
-
-  }, [store.sfsLobbyConnector])
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
