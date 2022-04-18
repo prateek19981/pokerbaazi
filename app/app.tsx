@@ -4,6 +4,7 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
+
 import { initFonts, initIcons, initTheme } from '@theme'
 
 import {
@@ -32,13 +33,11 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS
 } from '@utils'
-import { CleverTap, initFirebaseMessaging, Sentry, Shield, ShieldEventsName } from '@services'
-
-import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, ShieldEventsName, checkRemoteAssetsUpdate } from '@services'
 import { translate } from '@translate'
+
 import { LoginErrorModal } from './components/error-login'
-import { Logger } from './services/logger'
-import { checkRemoteAssetsUpdate } from './services/remote-assets-updater'
+import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 
 ReactScreens.enableScreens()
 
@@ -91,7 +90,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const attachScreenshotListener = useRef(async () => {
-    if (screenshotListenerRef.current === null) {
+    if (screenshotListenerRef.current === null && Device.isIOS) {
       screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
     }
   }).current
