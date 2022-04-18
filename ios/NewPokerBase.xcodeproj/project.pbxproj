@@ -23,6 +23,7 @@
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
 		96905EF65AED1B983A6B3ABC /* libPods-NewPokerBase.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 58EEBF8E8E6FB1BC6CAF49B5 /* libPods-NewPokerBase.a */; };
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
+		BBC67AF728085CB600B9C6A0 /* IOSUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = BBC67AF628085CB600B9C6A0 /* IOSUtils.m */; };
 		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -93,6 +94,8 @@
 		AEA5B14E93346D2EB0972315 /* Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		B8692EADE9F1858710473177 /* Pods-NewPokerBase-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		BB7BE2842664A29800DDE3EF /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
+		BBC67AF528085C8800B9C6A0 /* IOSUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IOSUtils.h; sourceTree = "<group>"; };
+		BBC67AF628085CB600B9C6A0 /* IOSUtils.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IOSUtils.m; sourceTree = "<group>"; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		D01ED953C768AEAAD32E331B /* Pods-NewPokerBase.testing.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.testing.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.testing.xcconfig"; sourceTree = "<group>"; };
 		E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.staging.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.staging.xcconfig"; sourceTree = "<group>"; };
@@ -178,6 +181,8 @@
 			isa = PBXGroup;
 			children = (
 				21EF353026727A6000E3193A /* DetectorModule.h */,
+				BBC67AF528085C8800B9C6A0 /* IOSUtils.h */,
+				BBC67AF628085CB600B9C6A0 /* IOSUtils.m */,
 				21EF353126727A8D00E3193A /* DetectorModule.m */,
 				84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */,
 				84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */,
@@ -762,6 +767,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */,
+				BBC67AF728085CB600B9C6A0 /* IOSUtils.m in Sources */,
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				37E334872586364A00268BED /* generate-bridging-header.swift in Sources */,
