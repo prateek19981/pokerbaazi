@@ -88,7 +88,7 @@ const authSessionActions = (self) => ({
     return true
   }),
 
-  checkPokerSchoolSession: flow(function* (force = false, autoLogin = true) {
+  checkFirebaseSession: flow(function* (force = false, autoLogin = true) {
     const user = yield getFirebaseUser()
 
     if (!user) {
@@ -242,7 +242,7 @@ const authSessionActions = (self) => ({
                   if (autoLogin && (includes(data, 'Invalid Session'))) {
                     // Auto login on 'Invalid Session' error and 'Transport Error'
                     self.reset()
-                    self.check()
+                    self.checkPokerSession(false, true)
 
                   } else {
                     self.reset(true, false)
@@ -460,11 +460,7 @@ const authSessionActions = (self) => ({
   }),
 
   check: flow(function* (force = false, autoLogin = true) {
-    if (Device.isSchool) {
-      return yield self.checkPokerSchoolSession(force, autoLogin)
-    } else {
-      return yield self.checkPokerSchoolSession(force, autoLogin)
-    }
+    return yield self.checkFirebaseSession(force, autoLogin)
   }),
 
   getUserBalance: flow(function* () {
