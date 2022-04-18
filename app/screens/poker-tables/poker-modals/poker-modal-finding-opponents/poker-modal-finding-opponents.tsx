@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text, TextInput, View } from 'react-native'
 import { styles } from './poker-modal-finding-opponents.style'
-import { LottieView } from '@components'
+import { CustomImage, LottieView } from '@components'
 import findingOpponents from './finding-opponent-lottie.json'
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
-import { Device } from '@utils'
+import { Device, images } from '@utils'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
   forwardRef((props, ref) => {
@@ -51,8 +51,11 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           source={findingOpponents}
           style={styles.FindingLottie}
         />
-        <Text style={styles.Heading}>Searching...</Text>
-        <Text style={styles.SubHeading}>Please wait while other players finish their hands</Text>
+        <View style={styles.ZoomLogoView}>
+          <CustomImage source={images['zoom_logo']} style={styles.ZoomLogo}/>
+          <Text style={styles.Heading}>forwarding</Text>
+        </View>
+        <Text style={styles.SubHeading}>Searching for players...</Text>
         <TextInput
           ref={waitingTextRef}
           editable={false}

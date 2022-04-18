@@ -1,5 +1,5 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
@@ -26,7 +26,20 @@ export const styles = StyleSheet.create({
     top: BLOCK_TOP
   } as ViewStyle,
 
-  FindingLottie: { height: 50, width: 50, marginBottom: 15 },
+  FindingLottie: { height: 75, width: 75, marginBottom: 15 },
+
+  ZoomLogoView: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  ZoomLogo: {
+    width: 46,
+    height: 30,
+    marginRight: 6,
+  } as ImageStyle,
 
   Heading: {
     textAlign: 'center',
