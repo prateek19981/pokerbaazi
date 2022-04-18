@@ -3,13 +3,15 @@ import { View, Animated } from 'react-native'
 
 import { PaginationProps } from './pagination.props'
 import { styles } from './pagination.styles'
+import { useTheme } from '@theme'
 
 export const Pagination = memo((props: PaginationProps) => {
   const {
     total,
     animatedIndex,
-    theme = 'dark',
   } = props
+
+  const { colors, isDark } = useTheme()
 
   const dots = useMemo(() => {
     const dotsList = []
@@ -23,7 +25,7 @@ export const Pagination = memo((props: PaginationProps) => {
       const additionalStyle = {
         opacity,
         marginLeft: i === 0 ? 0 : 8,
-        backgroundColor: theme === 'dark' ? '#000' : '#fff',
+        backgroundColor: colors.paginationDotsColor,
       }
 
       dotsList.push((
@@ -37,7 +39,7 @@ export const Pagination = memo((props: PaginationProps) => {
       ))
     }
     return dotsList
-  }, [animatedIndex, theme, total])
+  }, [animatedIndex, isDark, total])
 
   return (
     <View
