@@ -9,7 +9,7 @@ export const checkRemoteAssetsUpdate = async () => {
     const response = await Api.getRemoteAssetsConfig()
     const assetsUpdatedTimestamp = response.msg?.assetsUpdatedTimestamp
     const assetsLastUpdatedTimestamp = await Storage.loadString(config.APP_REMOTE_ASSETS_CONFIG.assetsTimestampStorageKey, Device.isRelease)
-    if (String(assetsUpdatedTimestamp) === String(assetsLastUpdatedTimestamp)) {
+    if (String(assetsUpdatedTimestamp) !== String(assetsLastUpdatedTimestamp)) {
       console.log('checkRemoteAssetsUpdate NOT MATCHING clearing cache')
       if (Device.isAndroid) {
         await AndroidUtils.clearCache()
