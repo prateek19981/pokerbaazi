@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-04-19T10:42:49.812Z",
+    "version": "2.2.12+release.soft.force",
+    "changes": [
+      "Fixed deposit issue. Now add money without any hiccup"
+    ]
+  },
+  {
     "time": "2022-04-19T08:31:21.613Z",
     "version": "2.2.11+staging-prod.hard",
     "changes": [
