@@ -173,7 +173,7 @@ export const styles = StyleSheet.create({
   },
   Themes: {
     marginTop: 6,
-    marginHorizontal: 12,
+    marginHorizontal: 8,
     borderRadius: 6,
     width: 60,
     justifyContent: 'center',

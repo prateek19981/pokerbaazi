@@ -17,6 +17,7 @@ const tabPreviews = {
   retro: images['image_table_preview_4'],
   theme5: images['image_table_preview_5'],
   theme6: images['image_table_preview_6'],
+  theme7: images['image_table_preview_7'],
 }
 
 const tabThumbs = {
@@ -26,6 +27,7 @@ const tabThumbs = {
   retro: images['image_table_thumb_4'],
   theme5: images['image_table_thumb_5'],
   theme6: images['image_table_thumb_6'],
+  theme7: images['image_table_thumb_7'],
 }
 
 const tabItems = [
@@ -41,6 +43,7 @@ const themeTabItems = [
   { key: 'retro', name: 'Modern', isActive: false },
   { key: 'theme5', name: 'Space', isActive: false },
   { key: 'theme6', name: 'PB LIVE', isActive: false },
+  { key: 'theme7', name: 'Retro', isActive: false },
 ]
 
 const cardsTabItems = [
