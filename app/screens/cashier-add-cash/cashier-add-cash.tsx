@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleve
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
+import { config } from '@config'
 
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
@@ -359,11 +360,22 @@ const AddCashView = observer(({ amount }: any) => {
 })
 
 export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = observer(({ route }) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
   const store = useStores()
+
+  // TODO - Needs to be refactored
+  if (Device.isIOS) {
+    navigation.replace('BrowserView', {
+      uri: `${config.AADHAAR_RETURN_URL}/home/add-money?gameLogin=true&gameToken=${store.AuthStore.sessionId}&userId=${store.AuthStore.userId}`,
+      title: 'Add Cash',
+      showHeader: true,
+    })
+  }
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [isLoading, setLoadingStatus] = useState(false)
 
   const { isValidateDepositAmountLoading, lastTransaction } = store.PaymentStore
