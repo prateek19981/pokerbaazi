@@ -16,17 +16,17 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     justifyContent: "center",
     alignItems: 'center',
-    backgroundColor: colors.palette.black75,
+    backgroundColor: colors.palette.transparent,
     borderRadius: 16,
     zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
     height: BLOCK_HEIGHT,
     width: BLOCK_WIDTH,
     left: BLOCK_LEFT,
     position: 'relative',
-    top: BLOCK_TOP
+    top: BLOCK_TOP,
   } as ViewStyle,
 
-  FindingLottie: { height: 75, width: 75, marginBottom: 15 },
+  FindingLottie: { height: 125, width: 125, marginBottom: 15 },
 
   ZoomLogoView: {
     flexDirection: 'row',

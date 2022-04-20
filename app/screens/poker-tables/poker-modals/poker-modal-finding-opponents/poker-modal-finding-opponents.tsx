@@ -51,17 +51,17 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           source={findingOpponents}
           style={styles.FindingLottie}
         />
-        <View style={styles.ZoomLogoView}>
-          <CustomImage source={images['zoom_logo']} style={styles.ZoomLogo}/>
-          <Text style={styles.Heading}>forwarding</Text>
-        </View>
-        <Text style={styles.SubHeading}>Searching for players...</Text>
+        {/*<View style={styles.ZoomLogoView}>*/}
+        {/*  <CustomImage source={images['zoom_logo']} style={styles.ZoomLogo}/>*/}
+        {/*  <Text style={styles.Heading}>forwarding</Text>*/}
+        {/*</View>*/}
+        {/*<Text style={styles.SubHeading}>Searching for players...</Text>*/}
         <TextInput
           ref={waitingTextRef}
           editable={false}
           style={styles.WaitingTextStyle}
           underlineColorAndroid={null}
-          defaultValue={'Still searching...'}
+          defaultValue={''}
         />
       </View>
         {(Device.isDebug || Device.isStaging) && <TextInput
