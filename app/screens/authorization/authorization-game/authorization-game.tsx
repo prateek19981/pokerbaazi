@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { CustomTouchableOpacity, GenericErrorLottie, SwipeModal } from '@components'
+import { CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { ActivityIndicator, Text, View } from 'react-native'
 import { images } from '@utils'
 import { useTheme } from '@theme'
@@ -55,7 +55,7 @@ export const AuthorizationGame = observer(() => {
     } else if (checkSession.success) {
       setErrorMessage(".")
       setGameLoginNetworkError(false)
-      store.AuthStore.checkUserLocation(store.AuthStore.sessionId)
+      store.AuthStore.checkUserLocation()
     } else {
       setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
       setGameLoginNetworkError(true)
@@ -86,17 +86,7 @@ export const AuthorizationGame = observer(() => {
   }
 
   return (
-    // <SwipeModal
-    //   isVisible={true}
-    //   inOutAnimation={'slide'}
-    //   onBackdropPress={null}
-    //   onModalHide={null}
-    //   showHeader={false}
-    //   animationOffset={500}
-    //   enableSwipe={false}
-    // >
     <AuthorizationErrorModal onLogout={onLogout} onRetry={onRetry} isRetrying={isRetrying} errorMessage={errorMessage} />
-    // </SwipeModal>
   )
 
 })
