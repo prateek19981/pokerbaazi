@@ -167,16 +167,16 @@ export const HomeCashGamesGroupsListModel = types
       }
       self.setZoomLobby('', '')
     }),
-    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false) {
+    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, refId = 0) {
       try {
         const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
         if (currentRoom?._isJoined) {
-          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin)
+          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
         } else {
           // Join the Zoom lobby before sending the request for game table in case of bust out
           const onRoomJoined = ({ roomName }) => {
             if (roomName === zoomLobbyName) {
-              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin)
+              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
             }
           }
           self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
