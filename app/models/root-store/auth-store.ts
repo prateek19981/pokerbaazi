@@ -505,7 +505,7 @@ const authSessionActions = (self) => ({
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
-    yield self.env.lobbyConnector.logout()
+    self?.env?.lobbyConnector && self.env.lobbyConnector.logout()
     Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
       connector.logout()
     })

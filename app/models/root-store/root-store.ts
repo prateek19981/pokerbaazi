@@ -293,6 +293,10 @@ const rootNavStateActions = (self) => {
       }
     }),
 
+    logout: flow(function* () {
+      yield self.AuthStore.logout()
+    }),
+
     validateNavState: flow(function* () {
       if (self.NavigationState.state) {
         let stack

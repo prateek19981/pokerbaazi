@@ -164,6 +164,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   }
 
+  const logout = async () => {
+    await store.logout()
+  }
+
   const appResetSession = async () => {
     await store.appResetSession()
   }
@@ -219,11 +223,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     } else {
       try {
         store.BiometricsStore.toggleBiometrics(false, false)
+        await logout()
       } catch (err) {
         console.error('BIOMETRICS_ERROR', err)
         Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
       }
-      await appResetSession()
     }
 
     return true

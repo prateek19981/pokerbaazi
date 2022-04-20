@@ -4,7 +4,7 @@ import { BaaziLocationCheck, BaseApiHandler, DefaultResult } from '../network/ap
 import { API_PATH, API_SUCCESS, LOCATION_CHECK_API_TIMEOUT } from '../network/api-constants'
 import { config } from '@config'
 import { getGameLoginLocationCheckParams } from '@utils'
-import { Sentry } from '@services'
+import { Sentry } from '../../sentry'
 
 export class GameLoginLocationCheck implements BaseApiHandler {
   /**
