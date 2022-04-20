@@ -481,7 +481,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </CustomTouchableOpacity>
         ) : null}
 
-        {gameState?.state?.userSeated && !gameState?.state?.isZoomGame ? (
+        {gameState?.state?.userSeated ? (
           <>
             <CustomTouchableOpacity onPress={updateStepAwayData} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
