@@ -5,6 +5,7 @@ import { Api } from '@services'
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { COIN_TYPE, GAME_ID, LOBBY_TYPE, SnackbarStatus, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -148,7 +149,10 @@ export const HomeCashGamesGroupsListModel = types
         yield sfsConnector.makeConnectionToServer(user.displayName, firebaseIdToken)
       }
 
-      const zoomLobbyConnector = self.env.getSfsConnector(zoomLobbyAddress)
+      const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
+      if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
+        self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
+      }
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
       if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
         const loginSuccessListener = async () => {
@@ -167,16 +171,16 @@ export const HomeCashGamesGroupsListModel = types
       }
       self.setZoomLobby('', '')
     }),
-    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false) {
+    joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, refId = 0) {
       try {
         const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
         if (currentRoom?._isJoined) {
-          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin)
+          yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
         } else {
           // Join the Zoom lobby before sending the request for game table in case of bust out
           const onRoomJoined = ({ roomName }) => {
             if (roomName === zoomLobbyName) {
-              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin)
+              self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
             }
           }
           self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)

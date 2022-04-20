@@ -65,12 +65,12 @@ export const PokerSetTables = observer(
           // if (alreadyExistingTable) {
           //   return
           // }
-          const buyInTable = store.PokerTables.openTables.find((table) => typeof table.roomId === 'string' && table.roomId.includes?.('Zoom-buy-in'))
+          const dummyTable = store.PokerTables.openTables.find(table => table.roomId === data.uniquePlayerId)
           const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
-          Logger.addLog(`buyIntable - ${!!buyInTable}`)
+          Logger.addLog(`buyIntable - ${!!dummyTable}`)
           Logger.addLog(`prevTable - ${JSON.stringify(prevTable)}`)
-          if (buyInTable) {
-            buyInTable.changeToNewTable(data)
+          if (dummyTable) {
+            dummyTable.changeToNewTable(data)
           } else if (prevTable) {
             prevTable.changeToNewTable(data)
           } else {
@@ -99,7 +99,25 @@ export const PokerSetTables = observer(
         }
       }
       else if (event === 'join-zoom-game') {
-        if (!data.isSuccess) {
+        if (data.isSuccess) {
+          RootNavigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: [
+                {
+                  roomId: data.uniquePlayerId,
+                  serverAddress: null,
+                  newGameEngine: true,
+                  gameId: 2,
+                  id: data.uniquePlayerId + uuid(),
+                  lobbyId: 11,
+                },
+              ],
+              disableAnimation: true,
+            }
+          })
+        }
+        else {
           const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
           if (!store.PokerTables.isFocused) {
             Alert.alert(

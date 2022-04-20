@@ -94,21 +94,21 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test',
 
-  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm-uat',
-  // ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm'
+  // ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm-uat',
+  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  SFS_SERVER: {
-    address: 'zoomain.alphabetabox.com:8080',
-    useSSL: false,
-    zone: 'PokerGame'
-  }
-
   // SFS_SERVER: {
-  //   address: '3.6.194.29:8080',
+  //   address: 'zoomain.alphabetabox.com:8080',
   //   useSSL: false,
   //   zone: 'PokerGame'
   // }
+
+  SFS_SERVER: {
+    address: '3.6.194.29:8080',
+    useSSL: false,
+    zone: 'PokerGame'
+  }
 }
