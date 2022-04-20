@@ -7,6 +7,7 @@ import { Api } from '../../services/account-api/network/api'
 import unset from 'lodash/unset'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '../../services/logger'
+import { config } from '@config'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -111,7 +112,10 @@ const pokerTableModelHooks = (self) => ({
 
   initializeConnector: flow(function* () {
     const [address] = self.serverAddress.split(';')
-    self.connector = self.env.getSfsConnector(address)
+    self.connector = config.SFS_SERVER.address === address ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(address)
+    if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
+      self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
+    }
     joinedRoom[self.roomId] = new RoomHandler()
     self.room = joinedRoom[self.roomId]
     self.connector.on('zoom-lobby-restored', self.zoomLobbyRestored)

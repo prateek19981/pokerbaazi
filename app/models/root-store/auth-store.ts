@@ -35,6 +35,7 @@ import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-o
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { config } from '@config'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -223,8 +224,10 @@ const authSessionActions = (self) => ({
                   }
                 }
               })
-              const zoomLobbyConnector = self.env.getSfsConnector(address)
-              self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+              const zoomLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
+              if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
+                self.env.sfsConnector[address] = sfsConnector
+              }
               if (
                 !zoomLobbyConnector[address]?.sfs?.isConnected ||
                 !zoomLobbyConnector[address]?.isConnected
