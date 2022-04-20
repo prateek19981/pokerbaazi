@@ -7,7 +7,7 @@ import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { v4 as uuid } from 'uuid'
 import { Sentry } from '@services'
-import { config } from '@config'
+
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
@@ -133,6 +133,7 @@ const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try {
+      self.env.sfsLobbyConnector?.autoOpenTables()
       yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
       console.warn('Could not fetch auto-open table info: ', err)
@@ -476,7 +477,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.env.sfsConnector[config.SFS_SERVER.address].setTableSettings(
+    self.env.sfsLobbyConnector.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,

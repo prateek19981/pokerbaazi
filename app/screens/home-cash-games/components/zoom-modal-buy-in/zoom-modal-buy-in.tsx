@@ -38,7 +38,7 @@ const ZoomModalBuyInComponent = memo(
     const maxBuyInText = useRef<TextInput>(null)
     const zoomLobbyName = useRef(null)
     const zoomLobbyAddress = useRef(null)
-    const bustOut = useRef(false)
+    const bustOutRefId = useRef(null)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -78,8 +78,8 @@ const ZoomModalBuyInComponent = memo(
       zoomLobbyAddress.current = value
     }).current
 
-    const setBustOut = useRef((value) => {
-      bustOut.current = value
+    const setBustOutRefId = useRef(value => {
+      bustOutRefId.current = value
     }).current
 
     const toggleAddCash = useRef((value : 'flex' | 'none') => {
@@ -170,8 +170,10 @@ const ZoomModalBuyInComponent = memo(
           parseInt(buyInData.sliderContent),
           zoomLobbyName.current,
           zoomLobbyAddress.current,
-          bustOut.current
+          !!bustOutRefId.current,
+          bustOutRefId.current
         )
+        setBustOutRefId(null)
         onModalHide(false)
         setBuyInInput(buyInData.maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -204,7 +206,7 @@ const ZoomModalBuyInComponent = memo(
       toggleAddCash,
       setZoomLobbyName,
       setZoomLobbyAddress,
-      setBustOut
+      setBustOutRefId
     }))
 
     return (
@@ -427,9 +429,8 @@ export const ZoomModalBuyIn = observer(
         zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
       }
 
-      if (data.bustOut !== undefined) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOut(data.bustOut)
-
+      if (data.sitOutRefId) {
+        zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOutRefId(data.sitOutRefId)
       }
 
     }).current

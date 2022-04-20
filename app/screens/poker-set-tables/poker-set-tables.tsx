@@ -126,10 +126,8 @@ export const PokerSetTables = observer(
               }
             })
           }
-          store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
-          store.sfsLobbyConnector.autoOpenTables()
+
         } else {
-          store.sfsLobbyConnector && store.sfsLobbyConnector.removeListener('connector', handleTourneyStarting)
           if (Object.keys(store.zoomLobbyConnector).length > 0) {
             Object.keys(store.zoomLobbyConnector).forEach((address) => {
               store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
@@ -139,6 +137,14 @@ export const PokerSetTables = observer(
 
       })()
     }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected, store.zoomLobbyCount])
+
+    useEffect(() => {
+      if (store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
+        store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
+      } else {
+        store.sfsLobbyConnector && store.sfsLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
+      }
+    }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected])
 
     useEffect(() => {
       (async () => {

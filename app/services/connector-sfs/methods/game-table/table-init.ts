@@ -715,13 +715,12 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     userSeatedState.timestamp = params.timestamp
 
     findingOpponents.timestamp = params.timestamp
-    this.setInit(true)
+
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
 
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
-    this.setInit(true)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
 
     if (showCards.userCards?.length) {

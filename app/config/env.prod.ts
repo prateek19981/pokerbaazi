@@ -101,10 +101,6 @@ export const coreEnv = {
   NEW_ZONE: 'PokerGame',
   NEW_DEBUG: false,
 
-  // Sfs Port
-  // SFS_ADDRESS: '3.6.194.29:8080',
-  SFS_ADDRESS: 'zoomain.alphabetabox.com:8443',
-
   SFS_SERVER: {
     address: 'zoomain.alphabetabox.com:8443',
     useSSL: true,

@@ -18,7 +18,7 @@ async function processResetData(this:RoomHandler, params) {
   this.fireDataEvent('table-reset', result)
 
   this.setSeatEventReceived(false)
-  this.setPlayersChanged(false)
+  this.setSeatAnimShown(false)
   // Animation events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
   this.fireAnimationEvent('table-player-tab-timer-hide', hideState)

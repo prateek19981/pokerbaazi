@@ -163,11 +163,10 @@ export class RoomHandler extends SfSBaseConnector {
   protected gameHandId: number
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
-  protected playersChanged = false
+  protected seatAnimShown = false
   protected isTableShifted = false
   protected bustOutShown = false
   protected findingOpponentTimeout = null
-  protected isInit = false
   /**
    * seatConfirmEventReceived is set to true only when
    * we have received isGameStarted as true in game.seatInfo event
@@ -272,19 +271,13 @@ export class RoomHandler extends SfSBaseConnector {
     }
   }
 
-  setPlayersChanged(arePlayersChanged: boolean) {
-    this.playersChanged = arePlayersChanged
+  setSeatAnimShown(seatAnimShown: boolean) {
+    this.seatAnimShown = seatAnimShown
   }
 
   setTableShifted(isTableShifted: boolean) {
     if (this.isTableShifted !== isTableShifted) {
       this.isTableShifted = isTableShifted
-    }
-  }
-
-  setInit(init: boolean) {
-    if (this.isInit !== init) {
-      this.isInit = init
     }
   }
 
@@ -492,17 +485,21 @@ interface AutoOpenTablesData {
 export const joinedRoom: JoinedRooms = {}
 
 export class SfsConnector extends SfSBaseConnector {
+
   private readonly address: string
+  protected connected = false
+  protected isReconnectedAfterJoiningTable = false
+  protected isLoginInProgress = false
+  protected isConnectionInProgress = false
+  private reconnectAttemptCount = 0
+  private willReconnect = false
+  sfs = null
+
   constructor(address) {
     super()
     this.address = address
   }
 
-  sfs = null
-  connected = false
-  isReconnectedAfterJoiningTable = false
-  isLoginInProgress = false
-  isConnectionInProgress = false
   loginRequest = loginRequest
   getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
@@ -513,30 +510,22 @@ export class SfsConnector extends SfSBaseConnector {
 
   userTablesWithAddress: UserTablesData = {}
   userJoinedTables: Array<string> = []
-  // joinedRoom: JoinedRooms = {}
   autoOpenTableData: AutoOpenTablesData = {}
   zoomLobbyServerAddress: Array<string> = []
-  reconnectAttemptCount = 0
-  willReconnect = false
 
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
 
   static sessionId = null
   static username = null
-  static password = null
   static firebaseToken = null
 
   static setSessionId(sessionId) {
     this.sessionId = sessionId
   }
 
-  static setCredential(username, password) {
+  static setCredential(username, firebaseToken) {
     this.username = username
-    this.password = password
-  }
-
-  static setFirebaseToken(firebaseToken) {
     this.firebaseToken = firebaseToken
   }
 
@@ -547,8 +536,7 @@ export class SfsConnector extends SfSBaseConnector {
   async initSFS(username?, firebaseToken?) {
 
     if (firebaseToken && username) {
-      SfsConnector.setCredential(username, null)
-      SfsConnector.setFirebaseToken(firebaseToken)
+      SfsConnector.setCredential(username, firebaseToken)
     }
 
     Logger.addLog(
@@ -580,7 +568,6 @@ export class SfsConnector extends SfSBaseConnector {
       }
       // Create SmartFox client instance
       this.sfs = new SFS2X.SmartFox(configuration)
-      // this.sfs = address
 
       // Add event listeners
       this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
@@ -593,7 +580,7 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  async makeConnectionToServer(username, firebaseToken, loginSuccessListener?) {
+  async makeConnectionToServer(username = null, firebaseToken = null, loginSuccessListener?) {
     let resolver, rejector
     const promise = new Promise((resolve, reject) => {
       resolver = resolve
@@ -777,12 +764,11 @@ export class SfsConnector extends SfSBaseConnector {
       if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
         this.loginRequest(
           SfsConnector.username,
-          SfsConnector.password,
           SfsConnector.sessionId,
           SfsConnector.firebaseToken,
         )
       } else {
-        this.loginRequest(SfsConnector.username, SfsConnector.password, null, SfsConnector.firebaseToken)
+        this.loginRequest(SfsConnector.username, null, SfsConnector.firebaseToken)
       }
       Logger.addLog(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {

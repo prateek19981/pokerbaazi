@@ -145,31 +145,32 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }
 
   const handleJoinZoomLobby = async (item) => {
+    if (!store.PokerTables.canJoinTables) {
+      return showAlert()
+    }
     setZoomLobby(item.roomName, item.serverAddress)
     setZoomGameItem(item)
-    if (store.isZoomLobbyConnected[item.serverAddress]) {
-      const tables = store.PokerTables.openTables
-      const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
 
-      const activeTable = joinedRooms.find((table) => {
-        const values = table.getVariable('GameRoomProperties')?._value
-        return values && JSON.parse(values).configId === item.configId
-      })
-
-      if (!store.PokerTables.canJoinTables && !activeTable) {
-        return showAlert()
-      }
-      const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
-
-      if (isOpenTableIndex === -1 && activeTable) {
-        await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
-      } else {
-        setOpenSelectedTable({ ...tables[isOpenTableIndex] })
-        if (isOpenTableIndex > -1) {
-          return
-        }
-      }
-    }
+    // if (store.isZoomLobbyConnected[item.serverAddress]) {
+    //   const tables = store.PokerTables.openTables
+    //   const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
+    //
+    //   const activeTable = joinedRooms.find((table) => {
+    //     const values = table.getVariable('GameRoomProperties')?._value
+    //     return values && JSON.parse(values).configId === item.configId
+    //   })
+    //
+    //   const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
+    //
+    //   if (isOpenTableIndex === -1 && activeTable) {
+    //     await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
+    //   } else {
+    //     setOpenSelectedTable({ ...tables[isOpenTableIndex] })
+    //     if (isOpenTableIndex > -1) {
+    //       return
+    //     }
+    //   }
+    // }
     zoomGameBuyIn.current.show(item)
   }
 

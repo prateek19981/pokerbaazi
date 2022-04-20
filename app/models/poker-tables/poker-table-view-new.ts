@@ -61,7 +61,8 @@ const pokerTableInitState = () => ({
   zoomLobbyAddress: null,
   currentUserBustOut: false,
 
-  amount: null
+  sitOutAmount: null,
+  sitOutRefId: null
 })
 
 const pokerTableGameState = (self) => ({
@@ -103,10 +104,6 @@ const pokerTableModelHooks = (self) => ({
       self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
       self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
       self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
-      // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
-      //   'login_success',
-      //   self.zoomLobbyConnectedListener,
-      // )
     } catch (e) {
       Logger.addLog(`Error while detaching ${self.roomId} : ${e}`)
     }
@@ -129,19 +126,6 @@ const pokerTableModelHooks = (self) => ({
     self.room.on('auto_quit_table', self.quitTableListener)
     self.room.on('zoom-lobby-player-status', self.sitOutListener)
   }),
-
-  // zoomLobbyConnectedListener: () => {
-  //   if (isAlive(self)) {
-  //     // In case of session expiration adding main lobby listener again
-  //     if (self.rootStore.sfsLobbyConnector &&
-  //       !self.rootStore.sfsLobbyConnector.listeners('disconnected').includes(self.lobbyDisconnectedListener)) {
-  //       self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
-  //       self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(true)
-  //     }
-  //     // Reconnecting table once zoom lobby is connected
-  //     !self.connector.sfs.isConnected && self.connect()
-  //   }
-  // },
 
   lobbyConnectedListener: () => {
     if (isAlive(self)) {
@@ -198,10 +182,6 @@ const pokerTableModelHooks = (self) => ({
         const zoomLobbyData = joinedZoomLobby.get(data.configId)
         if (zoomLobbyData && zoomLobbyData.lobbyAddress) {
           self.zoomLobbyAddress = zoomLobbyData.lobbyAddress
-          // self.rootStore.zoomLobbyConnector[zoomLobbyData.lobbyAddress].on(
-          //   'login_success',
-          //   self.zoomLobbyConnectedListener,
-          // )
         }
       }
     }
@@ -235,7 +215,6 @@ const pokerTableModelHooks = (self) => ({
       try {
         if (data.isSuccess) {
           if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT || data.code === TABLE_QUIT.DUE_TO_SITOUT) {
-            self.room.setInit(false)
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
               seatIds: self.room.userList
@@ -278,7 +257,7 @@ const pokerTableModelHooks = (self) => ({
           }
           self.rootStore.sfsLobbyConnector?.setReconnectedAfterJoiningTable(false)
           // self.room.setUserList([])
-          self.room.setPlayersChanged(false)
+          self.room.setSeatAnimShown(false)
           if (self.rootStore.PokerTables.openTables.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
@@ -295,6 +274,7 @@ const pokerTableModelHooks = (self) => ({
       const currentUserName = SfsConnector.username
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
+        self.sitOutRefId = currentUser.id
         const seatId = self.room.userList.find(user => user.username === currentUserName).seatId
         if (currentUser.caption === 'Sitout') {
           const reJoin = { isAutoSitout: false }
@@ -305,7 +285,7 @@ const pokerTableModelHooks = (self) => ({
           }
           self.eventQueueManager.emit('model', 'table-player-status', result)
 
-          self.amount = currentUser.playerChips
+          self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
             reJoin.isAutoSitout = true
             self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', reJoin)
@@ -318,7 +298,7 @@ const pokerTableModelHooks = (self) => ({
               minBuyIn: self.room.roomProperties.minBuyIn,
               roomName: zoomLobbyProperties.lobbyName,
               serverAddress: self.zoomLobbyAddress,
-              bustOut: true,
+              sitOutRefId: self.sitOutRefId
             }
             const gameState: any = {}
 
@@ -332,6 +312,7 @@ const pokerTableModelHooks = (self) => ({
 
             // Show no balance message
             self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+            self.sitOutRefId = null
           }
           self.eventQueueManager.emit('model', 'table-rejoin-show', reJoin)
 
@@ -376,7 +357,6 @@ const pokerTableModelHooks = (self) => ({
     try {
       self.setUserBustOut(false)
       if (data.serverAddress !== self.serverAddress) {
-        self.room.setInit(false)
         const prevSeatId = self.room.previousUserSeatId
         self.destroyConnector()
         const gameState = useGameState(self.roomId)
@@ -540,10 +520,6 @@ const pokerTableModelHooks = (self) => ({
     self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
     self.room.removeListener('auto_quit_table', self.quitTableListener)
     self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
-    // self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress]?.removeListener(
-    //   'login_success',
-    //   self.zoomLobbyConnectedListener,
-    // )
     self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
     self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     self.connector.removeListener('zoom-lobby-restored', self.zoomLobbyRestored)
@@ -641,9 +617,10 @@ const pokerTableEventActions = (self) => ({
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
 
-  openZoomTableBuyIn() {
+  reJoinZoomTable() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
-    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].joinZoomGameRequest(self.amount, zoomLobbyProperties.lobbyName, true)
+    self.rootStore.zoomLobbyConnector[self.zoomLobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
+    self.sitOutRefId = null
   },
 })
 

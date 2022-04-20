@@ -5,7 +5,6 @@ import { Api } from '@services'
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { COIN_TYPE, GAME_ID, LOBBY_TYPE, SnackbarStatus, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { config } from '@config'
 
 export const HomeCashGamesGroupsListModel = types
   .model('HomeCashGamesGroupsListModel')
@@ -140,7 +139,7 @@ export const HomeCashGamesGroupsListModel = types
     }),
     joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
 
-      const sfsConnector = self.env.getSfsConnector(config.SFS_SERVER.address)
+      const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsLobbyConnector(sfsConnector)
       // Connecting to Main lobby if it's not connected
       if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {

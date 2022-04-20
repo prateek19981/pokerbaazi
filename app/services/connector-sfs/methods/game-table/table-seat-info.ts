@@ -212,7 +212,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
   result.userSeatId = _currentUser?.seatId ?? -1
-  if (this.playersChanged) {
+  if (this.seatAnimShown) {
     // after scale out animation use table-player-init
     this.fireAnimationEvent('table-player-init', result)
   } else {
@@ -225,7 +225,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     result.timestamp = params.timestamp
 
     this.fireAnimationEvent('table-zoom-players-show', result)
-    this.setPlayersChanged(true)
+    this.setSeatAnimShown(true)
   }
 
   // Disabling sit out

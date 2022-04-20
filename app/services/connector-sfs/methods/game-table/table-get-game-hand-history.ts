@@ -18,10 +18,10 @@ function getFormattedCards(this: RoomHandler, cards: any) {
   const result = []
 
   cards.forEach((card) => {
-      const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
-      const cardName = card.slice(cardNo.length, cardNo.length + 1)
-      result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
-    })
+    const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
+    const cardName = card.slice(cardNo.length, cardNo.length + 1)
+    result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
+  })
 
   return result
 }
