@@ -1,5 +1,39 @@
 [
   {
+    "time": "2022-04-20T11:05:52.642Z",
+    "version": "2.2.14+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.14.apk"
+  },
+  {
+    "time": "2022-04-19T11:44:28.080Z",
+    "version": "2.2.13+staging-prod.hard",
+    "changes": [
+      "Juspay sdk updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.13.apk"
+  },
+  {
+    "time": "2022-04-19T10:42:49.812Z",
+    "version": "2.2.12+release.soft.force",
+    "changes": [
+      "Fixed deposit issue. Now add money without any hiccup"
+    ]
+  },
+  {
+    "time": "2022-04-19T08:31:21.613Z",
+    "version": "2.2.11+staging-prod.hard",
+    "changes": [
+      "Add cash issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.11.apk"
+  },
+  {
     "time": "2022-04-18T06:50:40.305Z",
     "version": "2.2.10+staging-test.hard",
     "changes": [

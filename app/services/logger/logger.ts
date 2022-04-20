@@ -13,7 +13,20 @@ export const Logger = {
     )
   },
 
-  addLog: (msg, logLevel:LogLevel = LogLevel.Info) => {
-    Device.isDebug ? console.log(msg) : FileLogger.write(logLevel, msg)
-  }
+  addLog: (message, logLevel:LogLevel = LogLevel.Info) => {
+    Device.isDebug ? console.log(message) : FileLogger.write(logLevel, message)
+  },
+
+  log: (...messages: any[]) => {
+    Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
+  },
+
+  error: (messages: any[]) => {
+    Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, JSON.stringify(messages))
+  },
+
+  warn: (messages: any[]) => {
+    Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
+  },
+
 }
