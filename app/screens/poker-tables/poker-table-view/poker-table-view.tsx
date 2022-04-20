@@ -128,8 +128,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         table.eventQueueManager.executeEventQueue(true)
       }
 
+      // Case - When game started event comes after Table is Ready and before executing Event queue
+      // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
+      // in event queue if event queue is not executed
       if (
         (!table.isReady ||
+          (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
           (table.isEventQueueEnabled &&
             (!table.isActive || !table.blocksVisible || store.PokerTables.isTableExitInProgress || store.PokerTables.isJoinSimilarInProgress) &&
             params.timestamp))

@@ -21,6 +21,10 @@ export class EventQueueManager {
     this.events.emit(type, event, params)
   }
 
+  checkInitEvent = () => {
+    return this.eventQueue.findIndex(event => event.type === 'table-init') >= 0
+  }
+
   addEventToQueue = (type: string, params?: any) => {
     // Remove previous spinner show and hide event because only latest spinner will be required
     if (type === 'table-spinner-timing-show' || type === 'table-spinner-timing-hide') {
