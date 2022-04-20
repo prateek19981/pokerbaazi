@@ -1,5 +1,5 @@
-import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StatusBar, StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
@@ -8,10 +8,6 @@ export const styles = StyleSheet.create({
     height: '100%',
     backgroundColor: colors.palette.black1A,
   } as ViewStyle,
-
-  TabSceneContainerStyle: {
-    backgroundColor: colors.palette.black1A,
-  },
 
   TableTopMenuButtonMenu: {
     height: 40 * Device.tableScale,
@@ -42,46 +38,5 @@ export const styles = StyleSheet.create({
     right: 10 * Device.tableScale,
     zIndex: 1,
   },
-
-  TableBackground: {
-    position: 'absolute',
-    width: Device.tableWidth,
-    height: Device.tableHeight,
-    marginTop: Device.tableShift,
-  } as ImageStyle,
-
-  TableContentContainer: {
-    color: colors.palette.white,
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    left: 0,
-    right: 0,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  TableText: {
-    color: colors.palette.white,
-    fontSize: 16,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  TableButton: {
-    fontSize: 14,
-    fontFamily: fonts.regular,
-    borderWidth: 1,
-    backgroundColor: colors.palette.transparent,
-    borderColor: colors.palette.white,
-    padding: 10,
-    borderRadius: 5,
-    marginTop: 20
-  } as ViewStyle,
-
-  TableButtonText: {
-    fontSize: 13,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-  } as TextStyle
 
 })
