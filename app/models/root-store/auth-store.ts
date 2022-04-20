@@ -228,6 +228,7 @@ const authSessionActions = (self) => ({
               if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
                 self.env.sfsConnector[address] = sfsConnector
               }
+              self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
               if (
                 !zoomLobbyConnector[address]?.sfs?.isConnected ||
                 !zoomLobbyConnector[address]?.isConnected
