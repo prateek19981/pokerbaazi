@@ -40,6 +40,8 @@ const styles = StyleSheet.create({
 
 })
 
+let userSeatId = 0
+
 export const useGameTests = (table: PokerTableView, points, blocks, modals, sharedComponents, tableIndex) => {
   const themeId = useRef(0)
 
@@ -94,13 +96,86 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-throw-objects-show', params)
   }
 
+  const testPlayerShifting = () => {
+    const params = {
+      "seats": [
+        {
+          "seatId": 0,
+          "userId": 10781,
+          "avatarId": 5,
+          "username": "user781",
+          "stake": 396,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 1,
+          "userId": 10461,
+          "avatarId": 24,
+          "username": "user461",
+          "stake": 303.62,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 2,
+          "userId": 10442,
+          "avatarId": 24,
+          "username": "user442",
+          "stake": 125.38,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 3,
+          "userId": 10423,
+          "avatarId": 4,
+          "username": "user423",
+          "stake": 310.14,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        },
+        {
+          "seatId": 4,
+          "userId": 10471,
+          "avatarId": 1,
+          "username": "user471",
+          "stake": 406.45,
+          "level": "1",
+          "device": "",
+          "location": "",
+          "state": "none",
+          "cards": []
+        }
+      ],
+      "timestamp": 1650454256091,
+      "userSeatId": (userSeatId + 1) % points.numberOfSeats,
+      "previousUserSeatId": userSeatId
+    }
+    userSeatId = params.userSeatId
+    table.c.fireAnimationEvent('table-zoom-players-show', params)
+  }
+
   const handleTest = useCallback(async () => {
     // points.shiftSeats(0, 0, 0)
     // table.c.fireAnimationEvent('table-shift-players', { roomId: table.roomId + 1 })
-    testTourneyWinner('refund')
+    // testTourneyWinner('refund')
     // testTableThemes()
     // testTabCards()
     // throwObjects()
+    testPlayerShifting()
   }, [])
 
   const renderButtons = useCallback(() => {

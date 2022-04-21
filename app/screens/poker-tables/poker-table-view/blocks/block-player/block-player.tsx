@@ -74,11 +74,6 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
   const { seatId, onPress, point, status, visible, blockOpacity, playerRef, isZoom } = props
 
   const anim = useMemo(() => {
-    Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))
-    Animated.multiply(45 * Device.tableScale,
-      Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
-    )
-
     const _scaleAvatar = isZoom ? 0 : scaleAvatar
     return {
       container: {
@@ -229,7 +224,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         avatarRef: { current: null },
         userStatusImageRef: { current: null }, // Status image on user avatar
         seatStatusImageRef: { current: null }, // Status image on empty seat
-        nameRef: { current: null }, // User name in badge
+        nameRef: { current: null }, // Username in badge
         balanceRef: { current: null }, // User's balance in badge
         containerRef: { current: null }, // Badge container
         noteIndicatorRef: { current: null }, // User badge notes indicator
@@ -423,7 +418,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
               current && current.setValue(time / duration.PLAYER_BADGE_HIDE)
             }
 
-            Animated.timing(current, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+            Animated.timing(current, {
+              // This animation has one another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
               toValue: 0,
               duration: (duration.PLAYER_BADGE_HIDE - time) / 2,
               easing: Easing.linear,
@@ -447,9 +443,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             meta.setBadgeStatus(userBadgeStatus, statusName)
             current && current.setValue(1)
           }
-        } else {
-          // Uncomment this to debug, if some status is missing
-          // console.warn('User status not found', statusName)
         }
 
         // Finding user status for image
@@ -464,13 +457,13 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           userImageStatus = 'userStatusImage'
         }
 
-        meta.status.statusName = statusName
-        meta.status.statusType = userImageStatus
-
         if (userImageStatus) {
 
           const currentStatus = meta.status[userImageStatus]
           const prvStatus = meta.status[meta.status.statusType]
+
+          meta.status.statusName = statusName
+          meta.status.statusType = userImageStatus
 
           if (isNumber(time) && time < duration.PLAYER_IMAGE_STATUS) {
 
@@ -482,7 +475,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
               prvStatus && prvStatus.setValue(time / duration.PLAYER_IMAGE_STATUS)
             }
 
-            meta.statusAnimated = prvStatus && Animated.timing(prvStatus, { // This animation have an another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
+            meta.statusAnimated = prvStatus && Animated.timing(prvStatus, {
+              // This animation has one another animation in its callback, to attain badge opacity from 1 to 0 then from 0 to 1
               toValue: 0,
               duration: (duration.PLAYER_IMAGE_STATUS - time) / 2,
               easing: Easing.linear,
@@ -490,7 +484,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             }).start(({ finished }) => {
 
               if (finished) {
-                // Setting empty seat if user is seating or game is tourney
+              // Setting empty seat if user is seating or game is tourney
                 meta.setImageStatus(statusName)
               }
               meta.statusAnimated = null
@@ -509,9 +503,6 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             prvStatus && prvStatus.setValue(0) // Hide previous status
             currentStatus && currentStatus.setValue(1) // Show current status
           }
-        } else {
-          // Uncomment this to debug, if some status is missing
-          // console.warn('User status not found', statusName)
         }
       }
     }

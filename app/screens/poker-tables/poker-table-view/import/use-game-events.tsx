@@ -291,8 +291,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
         if (params.previousUserSeatId !== null) {
-          blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
           points.shiftSeats(params.userSeatId, 0, true, true)
+          blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
           blocks.player.current && blocks.player.current.show(null, currentUserData, gameState.state.userNotes)
         }
 
@@ -718,7 +718,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.findingOpponents.current && modals.findingOpponents.current.updateHandId(params.message)
       }
     } catch (e) {
-      Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ e })}`)
+      Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])
 

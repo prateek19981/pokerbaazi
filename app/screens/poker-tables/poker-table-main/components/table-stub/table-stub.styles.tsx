@@ -2,7 +2,6 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-console.log('Device.tableShift', Device.tableShift)
 export const styles = StyleSheet.create({
   Container: {
     width: Device.screenWidth,

@@ -68,12 +68,15 @@ export const ChatBubble: React.FunctionComponent<any> = memo(
               Animated.diffClamp(bubblePoint.x, -28 * Device.tableScale, 0),
               Animated.multiply(Animated.diffClamp(bubblePoint.x, 0, 1), -65 * Device.tableScale)
             )),
+        },
+        {
           translateY: bubblePoint.y
-        }],
-        arrowTransform: [{
-          translateX: bubblePoint.x,
-          translateY: bubblePoint.y
-        }]
+        }
+        ],
+        arrowTransform: [
+          { translateX: bubblePoint.x },
+          { translateY: bubblePoint.y }
+        ]
       }
     }, [bubblePoint])
 

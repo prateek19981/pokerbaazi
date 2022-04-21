@@ -95,6 +95,8 @@ export const RESPONSE_TIMEOUT = 15000
 
 export const DEBOUNCE_TIME = 100
 
+export const LOGS_ENABLED = false
+
 export interface ConnectorConfig {
   OLD_LOBBY: string
   OLD_TABLE: string
@@ -160,13 +162,13 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
         this._socket = socket
 
-        socket.on('connect', data => { this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
-        socket.on('connect_error', data => { this.emit('connect_error', data); reject(data) })
-        socket.on('reconnect_attempt', data => { this.emit('reconnect_attempt', data) })
-        socket.on('reconnect_failed', data => { this.emit('reconnect_failed', data) })
-        socket.on('disconnect', data => { this.clearResponseTimers(); this.emit('disconnect', data) })
-        socket.on('error', data => { this.clearResponseTimers(); this.emit('error', data) })
-        socket.on('response', data => { this.handleAutoResponse(data) })
+        socket.on('connect', data => { this.log('connect', data); this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
+        socket.on('connect_error', data => { this.log('connect_error', data); this.emit('connect_error', data); reject(data) })
+        socket.on('reconnect_attempt', data => { this.log('reconnect_attempt', data); this.emit('reconnect_attempt', data) })
+        socket.on('reconnect_failed', data => { this.log('reconnect_failed', data); this.emit('reconnect_failed', data) })
+        socket.on('disconnect', data => { this.log('disconnect', data); this.clearResponseTimers(); this.emit('disconnect', data) })
+        socket.on('error', data => { this.log('error', data); this.clearResponseTimers(); this.emit('error', data) })
+        socket.on('response', data => { this.log('response', data); this.handleAutoResponse(data) })
 
       } else if (!this._socket.connected) {
         this._socket.connect()
@@ -466,18 +468,11 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  // private logRequestResponse(url: string, requestData: any, responseData: any, duration = 0, status = 200) {
-  //   if (Device.isDebug) {
-  //     const method = this.getTag()
-  //     const headers = ''
-  //     const request = { url: url || 'EmptyRequest', method, headers, data: requestData || {} }
-  //     const response = { status, headers, body: responseData || {} }
-  //     try {
-  //       console.tron.apiResponse(request, response, duration)
-  //     } catch (error) {
-  //     }
-  //   }
-  // }
+  private log(message?: any, ...optionalParams: any[]) {
+    if (Device.isDebug && LOGS_ENABLED) {
+      console.log(this.getTag(), Date.now(), message, ...optionalParams)
+    }
+  }
 
   public abstract getTag(): string
 
