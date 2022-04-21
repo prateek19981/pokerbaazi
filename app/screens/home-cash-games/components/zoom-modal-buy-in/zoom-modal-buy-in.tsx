@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState, useCallback } from 'react'
-import { Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
 
 import { CustomImage, RangeSlider, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -310,9 +310,11 @@ const ZoomModalBuyInComponent = memo(
                   onPress={onPressBuyIn}
                   disabled={isLoading}
                 >
-                  <Text style={styles.BuyInButtonText}>
-                    {isLoading ? 'Opening Table..' : translate('pokerTable.buyIn')}
-                  </Text>
+                  {
+                    isLoading
+                      ? <ActivityIndicator size={'small'} color={colors.palette.white}/>
+                      : <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
+                  }
                 </TouchableOpacity>
               </View>
               <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>

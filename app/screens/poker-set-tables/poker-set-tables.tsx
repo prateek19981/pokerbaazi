@@ -61,30 +61,13 @@ export const PokerSetTables = observer(
         Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
         store.HomeCashGamesGroupsStore.setZoomTableData(data)
         try {
-          const dummyTable = store.PokerTables.openTables.find(table => table.roomId === data.uniquePlayerId)
+          const dummyTable = store.PokerTables.openTables.find(table => table.roomId === `Dummy_${data.uniquePlayerId}`)
           const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
           Logger.addLog(`prevTable - ${JSON.stringify(prevTable)}`)
           if (dummyTable) {
-            dummyTable.changeToNewTable(data)
+            dummyTable.replaceDummyTable(data)
           } else if (prevTable) {
             prevTable.changeToNewTable(data)
-          } else {
-            RootNavigation.navigate('SwitchTabs', {
-              screen: 'PokerTableMain',
-              params: {
-                openTableIds: [
-                  {
-                    roomId: data.tableName,
-                    serverAddress: data.serverAddress,
-                    newGameEngine: true,
-                    gameId: data.miniGameTypeId,
-                    id: data.tableName.replaceAll(' ', '-') + uuid(),
-                    lobbyId: 11,
-                  },
-                ],
-                disableAnimation: true,
-              }
-            })
           }
         } catch (e) {
           if (openingTable) {
@@ -94,7 +77,30 @@ export const PokerSetTables = observer(
         }
       }
       else if (event === 'join-zoom-game') {
-        if (!data.success) {
+        if (data.isSuccess) {
+          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+          if (alreadyOpenTable) {
+            return
+          }
+          RootNavigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: [
+                {
+                  roomId: `Dummy_${data.uniquePlayerId}`,
+                  serverAddress: '',
+                  newGameEngine: true,
+                  gameId: data.miniGameTypeId,
+                  id: data.uniquePlayerId + uuid(),
+                  lobbyId: 11,
+                  uniquePlayerId: data.uniquePlayerId,
+                  zoomConfigId: data.zoomConfigId
+                },
+              ],
+              disableAnimation: true,
+            }
+          })
+        } else {
           const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
           if (!store.PokerTables.isFocused) {
             Alert.alert(

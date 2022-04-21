@@ -35,7 +35,7 @@ async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
 
 async function processSitOut(this: RoomHandler, params) {
   const reJoin = { timestamp: null }
-  if (!params.sitOutMap.sitOutAll) {
+  if (!params.sitOutMap.sitOutNextHand) {
     const userStatus = getUserStatusInfo.call(this, params)
     this.fireAnimationEvent('table-rejoin-hide', reJoin)
     this.fireAnimationEvent('table-player-status', userStatus)

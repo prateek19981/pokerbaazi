@@ -83,7 +83,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   }, [])
 
   const handleEvent = (type: string, event: string, params: any) => {
-
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
 
@@ -221,7 +220,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       else if (table.connected && table.initialized && !table.pointsReady) {
 
         Logger.addLog(`${Date.now()} PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
-
         // Initialize points and blocks.
         points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 

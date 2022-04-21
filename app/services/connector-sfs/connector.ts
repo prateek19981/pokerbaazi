@@ -62,6 +62,7 @@ import { config } from '@config'
 import { v4 as uuid } from 'uuid'
 import { JOIN_SIMILAR_SUCCESS } from './constants'
 import { Logger } from '../logger'
+import { ZOOM_JOIN_GAME_REQUEST } from './methods/sfs-connector-methods'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -247,7 +248,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
       [CONSTANTS.DEALER_CHAT]: tableDealerChat,
       [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance,
-      [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus
+      [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus,
     }
   }
 
@@ -480,12 +481,11 @@ interface UserTablesData {
 }
 
 interface AutoOpenTablesData {
-  [name: string]: Array<{roomName:string, miniGameTypeId:number}>
+  [name: string]: Array<{ roomName: string; miniGameTypeId: number }>
 }
 export const joinedRoom: JoinedRooms = {}
 
 export class SfsConnector extends SfSBaseConnector {
-
   private readonly address: string
   protected connected = false
   protected isReconnectedAfterJoiningTable = false
@@ -534,7 +534,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   async initSFS(username?, firebaseToken?) {
-
     if (firebaseToken && username) {
       SfsConnector.setCredential(username, firebaseToken)
     }
@@ -655,6 +654,8 @@ export class SfsConnector extends SfSBaseConnector {
             JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}
           }`,
         )
+      } else {
+        return
       }
       // For Join Similar Table
       if (
@@ -667,10 +668,10 @@ export class SfsConnector extends SfSBaseConnector {
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
-        const previousTableNameArr = data.respList.map(i => i.previousTableName)
+        const previousTableNameArr = data.respList.map((i) => i.previousTableName)
 
         if (previousTableNameArr.length > 0) {
-          previousTableNameArr.forEach(previousTableName => {
+          previousTableNameArr.forEach((previousTableName) => {
             if (joinedRoom[previousTableName]) {
               joinedRoom[previousTableName].handleExtensionResponse(evtParams)
             }
@@ -689,6 +690,13 @@ export class SfsConnector extends SfSBaseConnector {
         } else {
           const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
           const eventName = evtParams.cmd
+          if (eventName === ZOOM_JOIN_GAME_REQUEST) {
+            const { configId, miniGameTypeId } = JSON.parse(
+              evtParams.room.getVariable('GameRoomProperties')._value,
+            )
+            parsedResult.miniGameTypeId = miniGameTypeId
+            parsedResult.zoomConfigId = configId
+          }
           const autoResponseModules = this.processExtensionResponse()
           const handlerMethod = autoResponseModules[eventName]
           if (this._pendingResponses[eventName]) {
@@ -762,11 +770,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
       if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
-        this.loginRequest(
-          SfsConnector.username,
-          SfsConnector.sessionId,
-          SfsConnector.firebaseToken,
-        )
+        this.loginRequest(SfsConnector.username, SfsConnector.sessionId, SfsConnector.firebaseToken)
       } else {
         this.loginRequest(SfsConnector.username, null, SfsConnector.firebaseToken)
       }
@@ -850,7 +854,7 @@ export class SfsConnector extends SfSBaseConnector {
       }
     })
 
-    this.fireDataEvent('current-playing-table', { openTableList, engineType: 'newGameEngine' })
+    this.fireDataEvent('current-playing-table', { openTableList: [], engineType: 'newGameEngine' })
 
     // Once auto open table is called, reinitializing `autoOpenTableData`
     // to prevent opening of table again and initializing issue
@@ -871,11 +875,16 @@ export class SfsConnector extends SfSBaseConnector {
           maxPlayersPerUser: maxTablesPerUser,
           configId,
         } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
+        const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn } = JSON.parse(room.getVariable('GameRoomProperties')._value)
         joinedZoomLobby.set(configId, {
           isJoinSimilarTableAllowed,
           maxTablesPerUser,
           lobbyName: room._name,
           lobbyAddress: this.address,
+          gameNumberOfSeats,
+          miniGameTypeId,
+          maxBuyIn,
+          minBuyIn
         })
       }
     })
@@ -1008,11 +1017,19 @@ export class SfsConnector extends SfSBaseConnector {
             maxPlayersPerUser: maxTablesPerUser,
             configId,
           } = JSON.parse(evtParams.room.getVariable('ZoomLobbyRoomProperties')._value)
+          const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn } = JSON.parse(
+            evtParams.room.getVariable('GameRoomProperties')._value,
+          )
+
           joinedZoomLobby.set(configId, {
             isJoinSimilarTableAllowed,
             maxTablesPerUser,
             lobbyName: evtParams.room._name,
-            lobbyAddress: this.address
+            lobbyAddress: this.address,
+            gameNumberOfSeats,
+            miniGameTypeId,
+            maxBuyIn,
+            minBuyIn
           })
         } else {
           joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
@@ -1071,5 +1088,4 @@ export class SfsConnector extends SfSBaseConnector {
       this.isReconnectedAfterJoiningTable = value
     }
   }
-
 }

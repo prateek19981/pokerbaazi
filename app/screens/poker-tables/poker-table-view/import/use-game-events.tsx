@@ -138,8 +138,19 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
+        if (params.isZoomGame && (params.isTableShifted || params.isDummyTable)) {
+          if (params.isDummyTable) {
+            const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
+            points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
 
-        if (params.isZoomGame && params.isTableShifted) {
+            // Formatting users balances
+            const seats = params.userSeats.map(user => {
+              const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+              return { ...user, stake }
+            })
+            blocks.commonValues.current && blocks.commonValues.current.setZoomGame(params.isZoomGame)
+            blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+          }
           return
         }
 

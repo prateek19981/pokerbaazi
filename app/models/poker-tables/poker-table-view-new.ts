@@ -8,6 +8,7 @@ import unset from 'lodash/unset'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '../../services/logger'
 import { config } from '@config'
+import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -17,18 +18,14 @@ export enum CONNECT_STATUS {
   ERROR = 4,
 }
 
-const CONNECTION_ERROR = {
-  IO_SERVER_DISCONNECT: 'io server disconnect',
-  INVALID_NAMESPACE: 'Invalid namespace',
-}
-
 enum TABLE_QUIT {
   DUE_TO_BUST_OUT = 1,
   DUE_TO_FOLD,
   DUE_TO_SHUFFLING,
   DUE_TO_PLAYER_REQUEST,
   DUE_TO_DISCONNECTION,
-  DUE_TO_SITOUT
+  DUE_TO_SITOUT,
+  DUE_TO_DISABLED_CONFIG_ID
 }
 
 const pokerTableProps = {
@@ -37,6 +34,8 @@ const pokerTableProps = {
   gameId: types.integer,
   id: types.identifier,
   lobbyId: types.integer,
+  uniquePlayerId: types.integer,
+  zoomConfigId: types.integer
 }
 
 const pokerTableInstances = () => ({
@@ -51,6 +50,7 @@ const pokerTableInitState = () => ({
   connectStatus: -1,
 
   initialized: false,
+  replacingTableInitialized: false,
   pointsReady: false,
   blocksReady: false,
   blocksVisible: false,
@@ -83,12 +83,18 @@ const pokerTableGameState = (self) => ({
   userTabTimer: false,
 
   /** @param isJoiningSimilarTable: {types.boolean} */
-  isJoiningSimilarTable: false
+  isJoiningSimilarTable: false,
+
+  replacingTableData: null
 })
 
 const pokerTableModelHooks = (self) => ({
   afterAttach: flow(function* () {
-    self.initializeConnector()
+    if (self.roomId.includes('Dummy_')) {
+      self.initializeDummyConnector()
+    } else {
+      self.initializeConnector()
+    }
   }),
 
   beforeDetach: flow(function* () {
@@ -116,8 +122,9 @@ const pokerTableModelHooks = (self) => ({
     if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
       self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
     }
-    joinedRoom[self.roomId] = new RoomHandler()
-    self.room = joinedRoom[self.roomId]
+    if (!joinedRoom[self.roomId]) {
+      self.initializeRoom()
+    }
     self.connector.on('zoom-lobby-restored', self.zoomLobbyRestored)
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('login_success', self.lobbyConnectedListener)
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
@@ -129,6 +136,52 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('room_join_error', self.roomJoinFailureListener)
     self.room.on('auto_quit_table', self.quitTableListener)
     self.room.on('zoom-lobby-player-status', self.sitOutListener)
+  }),
+
+  initializeDummyConnector: flow(function*() {
+    self.initializeRoom()
+    self.setConnectStatus(CONNECT_STATUS.CONNECTED)
+    self.dummyTableInit()
+  }),
+
+  initializeRoom: flow(function*() {
+    joinedRoom[self.roomId] = new RoomHandler()
+    self.room = joinedRoom[self.roomId]
+  }),
+
+  dummyTableInit: flow(function*() {
+    const gameState:any = useGameState(self.roomId)
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    const userSeats = [
+      {
+        seatId: 0,
+        userId: self.rootStore.AuthStore.userId,
+        avatarId: self.rootStore.AuthStore.avatarId,
+        username: SfsConnector.username,
+        stake: zoomLobbyProperties.minBuyIn,
+        level: '',
+        device: '',
+        location: '',
+        state: '',
+        cards: [],
+
+      }]
+
+    let gameNumberOfCards = NUMBER_OF_CARDS.HOLD_EM
+    if (self.gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
+    if (self.gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
+    if (self.gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+
+    gameState.state.gameNumberOfSeats = zoomLobbyProperties.gameNumberOfSeats
+    gameState.state.gameNumberOfCards = gameNumberOfCards
+    gameState.state.userSeated = true
+    gameState.state.userInGame = false
+    gameState.state.userSeatId = 0
+    gameState.state.userSeats = userSeats
+
+    self.room.fireDataEvent('table-init')
+    self.room.fireAnimationEvent('table-init', { ...gameState.state, isDummyTable: true, isZoomGame: true, })
+    self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
   }),
 
   lobbyConnectedListener: () => {
@@ -151,8 +204,12 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       Logger.addLog(`Connected listener`)
       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-      self.setInitialized(false)
+      // self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
+
+      if (self.initialized && !self.replacingTableInitialized) {
+        self.initialize()
+      }
     }
   },
 
@@ -250,7 +307,7 @@ const pokerTableModelHooks = (self) => ({
               userWasSeated: false,
               timestamp: Date.now(),
             })
-          } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST) {
+          } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID) {
             if (self.rootStore.PokerTables.openTables.length === 1) {
               self.eventQueueManager.emit('model', 'table-zoom-exit', {
                 timestamp: null,
@@ -357,6 +414,26 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
+  replaceDummyTable: flow(function*(data) {
+    if (data) {
+      if (self.blocksReady) {
+        const gameState = useGameState(self.roomId)
+        gameState.resetGameState(self.roomId)
+        useGameState(data.tableName)
+        joinedRoom[data.tableName] = joinedRoom[self.roomId]
+        joinedRoom[self.roomId] = undefined
+        unset(joinedRoom, self.roomId)
+        self.roomId = data.tableName
+        self.serverAddress = data.serverAddress
+        self.room.previousUserSeatId = 0
+        self.initializeConnector()
+        self.connect()
+      } else {
+        self.replacingTableData = data
+      }
+    }
+  }),
+
   changeToNewTable: flow(function* (data) {
     try {
       self.setUserBustOut(false)
@@ -402,9 +479,13 @@ const pokerTableModelHooks = (self) => ({
           self.connector.initSFS()
         } else {
           self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-          self.setInitialized(false)
+          // self.setInitialized(false)
           self.setConnectStatus(CONNECT_STATUS.CONNECTED)
         }
+      }
+
+      if (self.initialized && !self.replacingTableInitialized) {
+        self.initialize()
       }
       // yield self.connector.connect()
     } catch (e) {
@@ -416,12 +497,29 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function* () {
-    if (!self.connector.isLoginInProgress) {
-      // Checking table availability after reconnection
-      Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
-      if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
-        Logger.addLog(`Current table - ${self.roomId} included - ${self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)}`)
-        if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
+    if (self.roomId.includes('Dummy_')) {
+      self.dummyTableInit()
+    } else {
+      if (!self.connector.isLoginInProgress) {
+        // Checking table availability after reconnection
+        Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
+        if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
+          Logger.addLog(`Current table - ${self.roomId} included - ${self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)}`)
+          if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
+            if (self.connector.connected && self.connector.sfs.isConnected) {
+              yield self.connector.joinRoomRequest(self.roomId)
+              self.setReplacingTable(false)
+            } else {
+              self.connector.connected = false
+              self.connect()
+            }
+          } else {
+            const timestamp = null
+            self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
+            self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
+            self.autoExitTable()
+          }
+        } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)
             self.setReplacingTable(false)
@@ -429,22 +527,15 @@ const pokerTableModelHooks = (self) => ({
             self.connector.connected = false
             self.connect()
           }
-        } else {
-          const timestamp = null
-          self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
-          self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-          self.autoExitTable()
         }
-      } else {
-        if (self.connector.connected && self.connector.sfs.isConnected) {
-          yield self.connector.joinRoomRequest(self.roomId)
-          self.setReplacingTable(false)
-        } else {
-          self.connector.connected = false
-          self.connect()
+
+        if (self.initialized && !self.replacingTableInitialized) {
+          Logger.addLog(`Setting replacing table flag true`)
+          self.setReplacingTableInitialized(true)
         }
       }
     }
+
   }),
 
   getPlayerStats: flow(function* (isTourney, userIds) {
@@ -541,12 +632,19 @@ const pokerTableSetActions = (self) => ({
     if (self.initialized !== value) self.initialized = value
   },
 
+  setReplacingTableInitialized: (value:boolean) => {
+    if (self.replacingTableInitialized !== value) self.replacingTableInitialized = value
+  },
+
   setPointsReady: (value: boolean) => {
     if (self.pointsReady !== value) self.pointsReady = value
   },
 
   setBlocksReady: (value: boolean) => {
     if (self.blocksReady !== value) self.blocksReady = value
+    if (self.blocksReady && self.replacingTableData) {
+      self.replaceDummyTable(self.replacingTableData)
+    }
   },
 
   setBlocksVisible: (value: boolean) => {

@@ -4,11 +4,11 @@ import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 import { Logger } from '../../../logger'
 
 function getUserCaption(this: RoomHandler, user) {
-  if (user.caption === 'Inuse') {
-    return 'none'
-  } else if (user.caption === 'Sitout') {
-    // Disabling sit out for now
-    // return 'sitOut'
+  // if (user.caption === 'Inuse') {
+  //   return 'none'
+  // } else
+  if (user.caption === 'Sitout') {
+    return 'sitOut'
   } else {
     return user.caption.toLowerCase()
   }
@@ -130,7 +130,6 @@ async function processSeatInfo(this: RoomHandler, params) {
       this.fireAnimationEvent('table-post-blinds-hide', hideState)
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)
-      this.fireAnimationEvent('table-rejoin-hide', hideState)
       this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
