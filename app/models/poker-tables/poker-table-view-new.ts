@@ -437,50 +437,49 @@ const pokerTableModelHooks = (self) => ({
   changeToNewTable: flow(function* (data) {
     try {
       self.setUserBustOut(false)
+
+      if (data.tableName !== self.roomId) {
+        // Cleaning the previous game state
+        const gameState = useGameState(self.roomId)
+        gameState.resetGameState(self.roomId)
+        joinedRoom[data.tableName] = joinedRoom[self.roomId]
+        joinedRoom[self.roomId] = undefined
+        unset(joinedRoom, self.roomId)
+
+        // Creating new game state
+        self.roomId = data.tableName
+        useGameState(self.roomId)
+      }
+
       if (data.serverAddress !== self.serverAddress) {
         const prevSeatId = self.room.previousUserSeatId
         self.destroyConnector()
-        const gameState = useGameState(self.roomId)
-        gameState.resetGameState(self.roomId)
-        useGameState(data.tableName)
-        self.roomId = data.tableName
+
+        // initializing new server and connecting
         self.serverAddress = data.serverAddress
         self.initializeConnector()
-        self.room?.setTableShifted(false)
+        // self.room?.setTableShifted(false)
         self.room.previousUserSeatId = prevSeatId
-        if (self.connector.connected && self.connector.sfs.isConnected) {
-          yield self.connector.joinRoomRequest(self.roomId)
-        } else {
-          yield self.connect()
-        }
-      } else {
-        // Sometimes previousTable is same as current table
-        if (data.tableName !== self.roomId) {
-          const gameState = useGameState(self.roomId)
-          gameState.resetGameState(self.roomId)
-          useGameState(data.tableName)
-          joinedRoom[data.tableName] = joinedRoom[self.roomId]
-          joinedRoom[self.roomId] = undefined
-          unset(joinedRoom, self.roomId)
-          self.roomId = data.tableName
-        }
-        self.room.setTableShifted(true)
-        yield self.connector.joinRoomRequest(self.roomId)
       }
+
+      yield self.connect(true)
+
     } catch (e) {
       Logger.addLog(`Error in change to new table - ${e}`)
     }
   }),
 
-  connect: flow(function* () {
+  connect: flow(function* (joinRoom = false) {
     try {
       if (!self.connector.isLoginInProgress) {
-        if (!self.connector.connected || !self.connector.sfs?.isConnected) {
-          self.connector.initSFS()
-        } else {
+        if (self.connector.connected && self.connector.sfs?.isConnected) {
           self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
-          // self.setInitialized(false)
           self.setConnectStatus(CONNECT_STATUS.CONNECTED)
+          if (joinRoom) {
+            yield self.connector.joinRoomRequest(self.roomId)
+          }
+        } else {
+          self.connector.initSFS()
         }
       }
 
