@@ -13,7 +13,7 @@ export default async function joinRoomRequest(this:SfsConnector, roomName) {
     const roomObject = this.sfs.getRoomByName(roomName)
     if (roomObject?.containsUser(this.sfs.mySelf) && roomName.includes('Lobby_ZOOM_')) {
       // Don't do anything user will be able to join another table for this lobby
-      // this.sfs.send(new SFS2X.ExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
+      // this.sendExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
     } else {
       this.sfs.send(new SFS2X.JoinRoomRequest(roomName, null, -1, true))
     }

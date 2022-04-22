@@ -94,13 +94,6 @@ export const coreEnv = {
 
   ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
 
-  // New connector
-  NEW_HOST: '13.127.131.128',
-  NEW_PORT: 9933,
-  NEW_USE_SSL: true,
-  NEW_ZONE: 'PokerGame',
-  NEW_DEBUG: false,
-
   SFS_SERVER: {
     address: 'zoomain.alphabetabox.com:8443',
     useSSL: true,

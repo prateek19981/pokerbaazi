@@ -1,19 +1,10 @@
-import * as SFS2X from 'sfs2x-api'
 import { ADVANCE_PLAYER_ACTION_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { ACTION_ID } from '../../constants'
 
 async function advancePlayerActionRequest(this: RoomHandler, actionType) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      actionType: actionType,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(ADVANCE_PLAYER_ACTION_REQUEST, data, this.room))
-  } catch (err) {
-    console.error(err)
-  }
+  const params = { actionType }
+  this.sendExtensionRequest(ADVANCE_PLAYER_ACTION_REQUEST, params, this.room)
 }
 
 function getCurrentUserSeatId(this:RoomHandler) {

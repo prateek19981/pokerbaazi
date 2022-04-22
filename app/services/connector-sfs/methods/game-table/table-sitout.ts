@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 
@@ -20,17 +19,8 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
 }
 
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      doSitOut: doSitOut,
-      sitOutType: sitOutType,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(SITOUT_REQUEST, data, this.room))
-  } catch (err) {
-    console.error(err)
-  }
+  const params = { doSitOut, sitOutType }
+  this.sendExtensionRequest(SITOUT_REQUEST, params, this.room)
 }
 
 async function processSitOut(this: RoomHandler, params) {

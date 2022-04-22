@@ -21,11 +21,11 @@ export const Logger = {
     Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
   },
 
-  error: (messages: any[]) => {
+  error: (...messages: any[]) => {
     Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, JSON.stringify(messages))
   },
 
-  warn: (messages: any[]) => {
+  warn: (...messages: any[]) => {
     Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
   },
 

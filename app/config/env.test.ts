@@ -1,4 +1,5 @@
 const QA_SERVER : 'qa' | 'qa2' = 'qa'
+const ENABLE_UAT = false
 
 export const coreEnv = {
 
@@ -94,20 +95,13 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi Test',
 
-  // ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm-uat',
-  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
-
-  // Aadhaar Digilocker return url
+  // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  // SFS_SERVER: {
-  //   address: 'zoomain.alphabetabox.com:8080',
-  //   useSSL: false,
-  //   zone: 'PokerGame'
-  // }
+  ZOOM_GAME_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
 
   SFS_SERVER: {
-    address: '3.6.194.29:8080',
+    address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',
     useSSL: false,
     zone: 'PokerGame'
   }

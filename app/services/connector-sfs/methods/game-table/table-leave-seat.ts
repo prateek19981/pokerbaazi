@@ -1,13 +1,8 @@
-import * as SFS2X from 'sfs2x-api'
 import { LEAVE_SEAT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function leaveSeatRequest(this:RoomHandler) {
-  try {
-    this.sfs.send(new SFS2X.ExtensionRequest(LEAVE_SEAT_REQUEST, null, this.room))
-  } catch (err) {
-    console.error(err)
-  }
+  this.sendExtensionRequest(LEAVE_SEAT_REQUEST, null, this.room)
 }
 
 async function processLeaveSeat(this:RoomHandler, response) {

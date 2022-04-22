@@ -1,19 +1,11 @@
-import * as SFS2X from 'sfs2x-api'
 import { SMILY_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function sendEmoji(this: RoomHandler, smilyId) {
-  try {
-    const roomObject = this.sfs.getRoomByName(this.room._name)
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      smilyId: smilyId,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(SMILY_REQUEST, data, roomObject))
-  } catch (err) {
-    console.error(err)
-  }
+  const roomObject = this.sfs.getRoomByName(this.room._name)
+  const params = { smilyId }
+  this.sendExtensionRequest(SMILY_REQUEST, params, roomObject)
+
 }
 
 async function processSendEmoji(this: RoomHandler, params) {

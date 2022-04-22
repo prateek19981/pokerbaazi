@@ -1,8 +1,10 @@
-import { RoomHandler, SfsConnector } from '../../connector'
-import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '../../../sentry'
-import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import cloneDeep from 'lodash/cloneDeep'
+import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+
+import { RoomHandler, SfsConnector } from '../../connector'
+import { Sentry } from '../../../sentry'
+import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
+
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
   else if (rank === 'two') return '2'

@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { RoomHandler } from '../../connector'
 import { THROW_OBJECT } from '../sfs-connector-methods'
 
@@ -18,18 +17,12 @@ function processThrowObject(this: RoomHandler, response: any) {
 }
 
 async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: number, objectId: number) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      fromSeatId: fromSeatId + 1,
-      toSeatId: toSeatId + 1,
-      objectId: objectId,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(THROW_OBJECT, data, this.room))
-  } catch (err) {
-    console.error(err)
+  const params = {
+    fromSeatId: fromSeatId + 1,
+    toSeatId: toSeatId + 1,
+    objectId: objectId,
   }
+  this.sendExtensionRequest(THROW_OBJECT, params, this.room)
 }
 
 export default {

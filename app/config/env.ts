@@ -30,13 +30,6 @@ export default {
     reconnectionAttempts: Infinity,
   },
 
-  // New connector
-  NEW_HOST: '13.127.131.128',
-  NEW_PORT: 9933,
-  NEW_USE_SSL: true,
-  NEW_ZONE: 'PokerGame',
-  NEW_DEBUG: false,
-
   // App update
   UPDATE_VERSION_URL_STORE_IOS: 'https://itunes.apple.com/lookup?id=1369524104&country=in',
   UPDATE_VERSION_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-version.json',

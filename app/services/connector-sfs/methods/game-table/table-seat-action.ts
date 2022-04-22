@@ -1,17 +1,13 @@
 import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_REQUEST, USER_ACTION_REQUEST } from '../sfs-connector-methods'
-import * as SFS2X from 'sfs2x-api'
 import { ACTION_ID } from '../../constants'
 
 function callUserAction(this: RoomHandler, id, potValue?) {
-  const data = new SFS2X.SFSObject()
-  const params = JSON.stringify({
+  const params = {
     userAction: id,
     betAmount: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
-  })
-
-  data.putUtfString('data', params)
-  this.sfs.send(new SFS2X.ExtensionRequest(USER_ACTION_REQUEST, data, this.room))
+  }
+  this.sendExtensionRequest(USER_ACTION_REQUEST, params, this.room)
 }
 
 function getUserStatusInfo(this: RoomHandler, params: any) {

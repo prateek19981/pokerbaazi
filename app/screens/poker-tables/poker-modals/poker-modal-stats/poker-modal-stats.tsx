@@ -2,7 +2,7 @@ import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef,
 import { ActivityIndicator, Text, View } from 'react-native'
 
 import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, FlatList, images } from '@utils'
+import { convertNumberToCommasKLC, FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -25,18 +25,6 @@ interface PokerModalStatsComponentProps {
 }
 
 const ITEM_HEIGHT = 40
-
-const getPercent = (value:number, total:number, decimalPlaces?:number) => {
-  if (total && value && total > 0 && value > 0) {
-    const percentValue = (value / total) * 100
-    if (decimalPlaces || decimalPlaces === 0) {
-      return +(percentValue.toFixed(decimalPlaces))
-    } else {
-      return percentValue
-    }
-  }
-  return 0
-}
 
 const ChartSection = (props) => {
   const {
@@ -203,7 +191,7 @@ const PokerModalStatsComponent = memo(
     }
 
     const footerComponent = () => {
-      return !profitLossData.length ? null : (
+      return !profitLossData?.length ? null : (
         <Text style={styles.HelperText}>
           {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
         </Text>

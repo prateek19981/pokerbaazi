@@ -21,3 +21,15 @@ export const randomNumberGenerator = (min = 1, max = 3, decimalPlaces = 0) => {
   const randomValue = Math.random() * (max - min)
   return min + (Number(randomValue.toFixed(decimalPlaces)))
 }
+
+export const getPercent = (value:number, total:number, decimalPlaces?:number) => {
+  if (total && value && total > 0 && value > 0) {
+    const percentValue = (value / total) * 100
+    if (decimalPlaces || decimalPlaces === 0) {
+      return +(percentValue.toFixed(decimalPlaces))
+    } else {
+      return percentValue
+    }
+  }
+  return 0
+}

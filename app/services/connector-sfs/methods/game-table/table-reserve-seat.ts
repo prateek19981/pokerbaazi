@@ -1,22 +1,11 @@
-import * as SFS2X from 'sfs2x-api'
 import { RESERVE_SEAT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 let pendingGameState = null
 
 async function reserveSeatRequest(this:RoomHandler, seatId, reserveAnySeat, reserve) {
-  try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
-      seatId: seatId,
-      reserveAnySeat: reserveAnySeat,
-      reserve: reserve,
-    })
-    data.putUtfString('data', params)
-    this.sfs.send(new SFS2X.ExtensionRequest(RESERVE_SEAT_REQUEST, data, this.room))
-  } catch (err) {
-    console.error(err)
-  }
+  const params = { seatId, reserveAnySeat, reserve }
+  this.sendExtensionRequest(RESERVE_SEAT_REQUEST, params, this.room)
 }
 
 async function processReserveSeat(this: RoomHandler, response: any) {

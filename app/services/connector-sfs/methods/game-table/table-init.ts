@@ -4,14 +4,9 @@ import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '../../../logger'
-import * as SFS2X from 'sfs2x-api'
 
 async function tableInitRequest(this:RoomHandler) {
-  try {
-    this.sfs.send(new SFS2X.ExtensionRequest(TABLE_INIT_REQUEST, null, this.room))
-  } catch (err) {
-    console.error(err)
-  }
+  this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
 }
 
 function getCardRank(rank: string) {

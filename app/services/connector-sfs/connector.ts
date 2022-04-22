@@ -1,5 +1,15 @@
 import * as SFS2X from 'sfs2x-api'
+import { Buffer } from 'buffer'
+import EventEmitter from 'events'
+import { v4 as uuid } from 'uuid'
 
+import { config } from '@config'
+import { hash } from '@utils'
+
+import { JOIN_SIMILAR_SUCCESS } from './constants'
+import { Logger } from '../logger'
+
+import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
 import reserveSeat from './methods/game-table/table-reserve-seat'
@@ -22,7 +32,6 @@ import advancePlayerAction from './methods/game-table/table-advance-player-actio
 import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/table-show-hole-cards'
-import * as CONSTANTS from './methods/sfs-connector-methods'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
 import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
 import roomDetails from './methods/game-table/lobby-get-room-details'
@@ -55,14 +64,6 @@ import tableGameBalance from './methods/game-table/table-game-balance'
 import setTableSettings from './methods/game-table/set-table-settings'
 import lobbyDetails from './methods/game-table/get-lobby-details'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
-import { Buffer } from 'buffer'
-import { hash } from '@utils'
-import EventEmitter from 'events'
-import { config } from '@config'
-import { v4 as uuid } from 'uuid'
-import { JOIN_SIMILAR_SUCCESS } from './constants'
-import { Logger } from '../logger'
-import { ZOOM_JOIN_GAME_REQUEST } from './methods/sfs-connector-methods'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -73,6 +74,9 @@ const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
+
+  protected sfs: any
+
   public parseInt(value, defaultValue = 0): number {
     return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
   }
@@ -141,6 +145,20 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
       this.removeAllListeners('sfsConnector')
     }
   }
+
+  sendExtensionRequest(requestId, requestData?, room?) {
+    try {
+      if (this.sfs) {
+        const params = requestData ? JSON.stringify(requestData) : requestData
+        const data = params ? new SFS2X.SFSObject() : null
+        if (data) data.putUtfString('data', params)
+        Logger.log('REQUEST ', requestId, params)
+        this.sfs.send(new SFS2X.ExtensionRequest(requestId, data, room))
+      }
+    } catch (error) {
+      Logger.error('REQUEST_ERROR ', requestId, JSON.stringify(requestData), error)
+    }
+  }
 }
 
 interface UserList {
@@ -157,7 +175,6 @@ interface UserList {
 }
 
 export class RoomHandler extends SfSBaseConnector {
-  protected sfs: any
   protected room: any
   protected userList: Array<UserList> = []
   protected roomProperties: any
@@ -493,7 +510,6 @@ export class SfsConnector extends SfSBaseConnector {
   protected isConnectionInProgress = false
   private reconnectAttemptCount = 0
   private willReconnect = false
-  sfs = null
 
   constructor(address) {
     super()
@@ -690,7 +706,7 @@ export class SfsConnector extends SfSBaseConnector {
         } else {
           const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
           const eventName = evtParams.cmd
-          if (eventName === ZOOM_JOIN_GAME_REQUEST) {
+          if (eventName === CONSTANTS.ZOOM_JOIN_GAME_REQUEST) {
             const { configId, miniGameTypeId } = JSON.parse(
               evtParams.room.getVariable('GameRoomProperties')._value,
             )
@@ -984,7 +1000,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onPingPong() {
-    this.sfs.send(new SFS2X.ExtensionRequest('lobby.dummy', null))
+    this.sendExtensionRequest(CONSTANTS.LOBBY_DUMMY_REQUEST, null)
   }
 
   onLoginError(evtParams: any) {
@@ -1088,4 +1104,5 @@ export class SfsConnector extends SfSBaseConnector {
       this.isReconnectedAfterJoiningTable = value
     }
   }
+
 }
