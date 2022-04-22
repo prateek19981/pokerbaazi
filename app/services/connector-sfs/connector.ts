@@ -152,7 +152,9 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         const params = requestData ? JSON.stringify(requestData) : requestData
         const data = params ? new SFS2X.SFSObject() : null
         if (data) data.putUtfString('data', params)
-        Logger.log('REQUEST ', requestId, params)
+        if (requestId !== CONSTANTS.LOBBY_DUMMY_REQUEST) {
+          Logger.log('REQUEST ', requestId, params)
+        }
         this.sfs.send(new SFS2X.ExtensionRequest(requestId, data, room))
       }
     } catch (error) {
