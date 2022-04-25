@@ -22,9 +22,9 @@ const getFinalImageBundle = (partnerImagePack?) => {
 
 const getImages = () => {
   if (Device.isFree) {
-    return getFinalImageBundle(require('./images.pokerbaazi'))
+    return getFinalImageBundle(require('./images.pokerfree'))
   } else if (Device.isSchool) {
-    return getFinalImageBundle(require('./images.pokerbaazi'))
+    return getFinalImageBundle(require('./images.pokerschool'))
   } else {
     return getFinalImageBundle(require('./images.pokerbaazi'))
   }
