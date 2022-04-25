@@ -34,9 +34,6 @@ const ZoomModalBuyInComponent = memo(
 
     const minBuyInText = useRef<TextInput>(null)
     const maxBuyInText = useRef<TextInput>(null)
-    const zoomLobbyName = useRef(null)
-    const zoomLobbyAddress = useRef(null)
-    const bustOutRefId = useRef(null)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -68,18 +65,6 @@ const ZoomModalBuyInComponent = memo(
       errorFalseRef.current.setNativeProps({ display: `${value}` })
     }).current
 
-    const setZoomLobbyName = useRef((value) => {
-      zoomLobbyName.current = value
-    }).current
-
-    const setZoomLobbyAddress = useRef((value) => {
-      zoomLobbyAddress.current = value
-    }).current
-
-    const setBustOutRefId = useRef(value => {
-      bustOutRefId.current = value
-    }).current
-
     const toggleAddCash = useRef((value : 'flex' | 'none') => {
       addCashContainerRef.current && addCashContainerRef.current.setNativeProps({ display: value })
     }).current
@@ -103,13 +88,9 @@ const ZoomModalBuyInComponent = memo(
 
     const validateBuyInAmount = (changeSliderValue = true) => {
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
-        handleBuyInData({
-          sliderContent: String(buyInData.minBuyIn),
-        })
+        handleBuyInData({ sliderContent: String(buyInData.minBuyIn), })
       } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
-        handleBuyInData({
-          sliderContent: String(buyInData.maxBuyIn),
-        })
+        handleBuyInData({ sliderContent: String(buyInData.maxBuyIn), })
       }
 
       setBuyInInput(buyInData.sliderContent)
@@ -157,23 +138,10 @@ const ZoomModalBuyInComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
-      if (onPress) {
-        onPress(parseInt(buyInData.sliderContent))
-      } else {
-        store.HomeCashGamesGroupsStore.joinZoomGameRequest(
-          parseInt(buyInData.sliderContent),
-          zoomLobbyName.current,
-          zoomLobbyAddress.current,
-          !!bustOutRefId.current,
-          bustOutRefId.current
-        )
-        setBustOutRefId(null)
-        onModalHide(false)
-        setBuyInInput(buyInData.maxBuyIn)
-        sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
-        setSliderContent(buyInData.maxBuyIn)
-      }
-
+      onPress?.(parseInt(buyInData.sliderContent))
+      // setBuyInInput(buyInData.maxBuyIn)
+      // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+      // setSliderContent(buyInData.maxBuyIn)
     }
 
     const goToAddCash = () => {
@@ -198,9 +166,6 @@ const ZoomModalBuyInComponent = memo(
       setErrorFalseRef,
       setErrorTrueRef,
       toggleAddCash,
-      setZoomLobbyName,
-      setZoomLobbyAddress,
-      setBustOutRefId
     }))
 
     return (
@@ -406,18 +371,6 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
       maxBuyIn: roundedMaxBuyIn,
       sliderContent: `${roundedMaxBuyIn}`,
     })
-    if (data.roomName) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.roomName)
-    }
-
-    if (data.serverAddress) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
-    }
-
-    if (data.sitOutRefId) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOutRefId(data.sitOutRefId)
-    }
-
   }).current
 
   const hideModalLoader = useRef(() => {
@@ -442,7 +395,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
   const show = useRef(async (data) => {
     zoomGameSelected.current = data
-
+    console.log(JSON.stringify(data))
     showModalLoader()
     zoomGameBuyIn.current?.show()
     StatusBar.setHidden(false)
@@ -475,7 +428,15 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
   const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
-    await store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInAmount, zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+
+    store.HomeCashGamesGroupsStore.joinZoomGameRequest(
+      buyInAmount,
+      zoomGameSelected.current.roomName,
+      zoomGameSelected.current.serverAddress,
+      !!zoomGameSelected.current.sitOutRefId,
+      zoomGameSelected.current.sitOutRefId,
+    )
+
     hide(false)
   }).current
 
