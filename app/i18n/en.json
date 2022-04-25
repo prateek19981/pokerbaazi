@@ -809,5 +809,10 @@
   "biometrics": {
     "activated": "Biometric login has been activated",
     "deactivated": "Biometric login has been deactivated"
+  },
+
+  "zoomGame": {
+    "startingZoom":"Zoom starting",
+    "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
   }
 }

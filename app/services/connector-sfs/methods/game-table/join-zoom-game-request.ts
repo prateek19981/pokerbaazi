@@ -1,5 +1,6 @@
 import { ZOOM_JOIN_GAME_REQUEST, ZOOM_JOIN_TABLE_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
+import { v4 as uuid } from 'uuid'
 
 async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin, refId) {
   const roomObject = this.sfs.getRoomByName(room)
@@ -18,7 +19,22 @@ async function processJoinTable(this: SfsConnector, params) {
 }
 
 async function processJoinZoomGame(this: SfsConnector, params) {
-  this.fireLobbyDataEvent('join-zoom-game', params)
+  const result = {
+    zoomTable: {
+      roomId: `Dummy_${params.uniquePlayerId}`,
+      serverAddress: '',
+      newGameEngine: true,
+      gameId: params.miniGameTypeId,
+      id: params.uniquePlayerId + uuid(),
+      lobbyId: 11,
+      uniquePlayerId: params.uniquePlayerId,
+      zoomConfigId: params.zoomConfigId,
+      isZoom: true,
+    }
+  }
+
+  this.fireLobbyDataEvent('join-zoom-game', result)
+
 }
 
 export default {

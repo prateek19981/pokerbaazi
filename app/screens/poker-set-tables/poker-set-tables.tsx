@@ -1,11 +1,10 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { RootNavigation } from '@utils'
 import { translate } from '@translate'
-import { v4 as uuid } from 'uuid'
 
 import { MAX_OPEN_TABLES } from '@constants'
 import { Sentry } from '@services'
@@ -17,34 +16,40 @@ export const PokerSetTables = observer(
     const tourneyTables = useRef(null)
     const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
     const openTableList = useRef([])
-    const { openingTable, setOpeningTable } = store.HomeCashGamesGroupsStore
 
-    const showTourneyStartAlert = useCallback(
-      table => {
-        if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
+    const openPokerTable = useRef(table => {
+      if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
-          RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
+        RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
 
-        } else {
-          if (table.isSng) {
-            Alert.alert(
-              translate(`sitAndGo.sitAndGoStarting`),
-              translate(`sitAndGo.couldNotStartSitAndGo`),
-            )
+      } else {
+        if (table.isZoom) {
+          const alreadyOpenTable = store.PokerTables.openTables.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
+          if (alreadyOpenTable) {
+            RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
           } else {
             Alert.alert(
-              translate(`tableTourneyMessages.tournamentStarting`),
-              translate(`tableTourneyMessages.couldNotStartTourney`),
+              translate(`zoomGame.startingZoom`),
+              translate(`zoomGame.couldNotStartZoom`),
             )
           }
+        } else if (table.isSng) {
+          Alert.alert(
+            translate(`sitAndGo.sitAndGoStarting`),
+            translate(`sitAndGo.couldNotStartSitAndGo`),
+          )
+        } else {
+          Alert.alert(
+            translate(`tableTourneyMessages.tournamentStarting`),
+            translate(`tableTourneyMessages.couldNotStartTourney`),
+          )
         }
-      },
-      [store.PokerTables.openTables],
-    )
+      }
+    }).current
 
     const handleTourneyStarting = useRef((type, event, data) => {
       if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
-        showTourneyStartAlert(data.userTourneyTable)
+        openPokerTable(data.userTourneyTable)
         tourneyTables.current = null
       } else if (event === 'current-playing-table') {
         receivedOpenTable.current[data.engineType] = true
@@ -70,45 +75,15 @@ export const PokerSetTables = observer(
             prevTable.changeToNewTable(data)
           }
         } catch (e) {
-          if (openingTable) {
-            setOpeningTable(false)
+          if (store.HomeCashGamesGroupsStore.openingTable) {
+            store.HomeCashGamesGroupsStore.setOpeningTable(false)
           }
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
         }
       }
       else if (event === 'join-zoom-game') {
-        if (data.isSuccess) {
-          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
-          if (alreadyOpenTable) {
-            return
-          }
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [
-                {
-                  roomId: `Dummy_${data.uniquePlayerId}`,
-                  serverAddress: '',
-                  newGameEngine: true,
-                  gameId: data.miniGameTypeId,
-                  id: data.uniquePlayerId + uuid(),
-                  lobbyId: 11,
-                  uniquePlayerId: data.uniquePlayerId,
-                  zoomConfigId: data.zoomConfigId
-                },
-              ],
-              disableAnimation: true,
-            }
-          })
-        } else {
-          const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
-          if (!store.PokerTables.isFocused) {
-            Alert.alert(
-              message,
-            )
-          }
-          Sentry.log(`Cannot Join Table : ${message}`)
-          setOpeningTable(false)
+        if (data.zoomTable) {
+          openPokerTable(data.zoomTable)
         }
       }
     }).current

@@ -134,7 +134,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      Logger.addLog(`Timestamp - ${new Date().toLocaleTimeString()} Frontend Event-${event} params - ${JSON.stringify(params)} roomId - ${table.roomId}`)
+      Logger.addLog(`${new Date().toLocaleTimeString()} Frontend Event-${event} params - ${JSON.stringify(params)} roomId - ${table.roomId}`)
 
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
