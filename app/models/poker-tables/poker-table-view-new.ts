@@ -136,11 +136,14 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('login_success', self.loginSuccessListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
     self.room.on('auto_quit_table', self.quitTableListener)
-    self.room.on('zoom-lobby-player-status', self.sitOutListener)
+    if (self.room.listeners('zoom-lobby-player-status').length === 0) {
+      self.room.on('zoom-lobby-player-status', self.sitOutListener)
+    }
   },
 
   initializeDummyConnector: () => {
     self.initializeRoom()
+    self.room.on('zoom-lobby-player-status', self.sitOutListener)
     self.setConnectStatus(CONNECT_STATUS.CONNECTED)
     self.dummyTableInit()
   },
@@ -188,7 +191,6 @@ const pokerTableModelHooks = (self) => ({
 
     self.room.fireDataEvent('table-init')
     self.room.fireAnimationEvent('table-init', { ...gameState.state, isDummyTable: true, isZoomGame: true, })
-    self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
     if (self.isSitoutDummyTable) {
       const reJoin = { isAutoSitout: false }
       self.sitOutAmount = self.startingPlayerChips
@@ -221,7 +223,10 @@ const pokerTableModelHooks = (self) => ({
         self.room.fireAnimationEvent('table-common-message-show', gameState)
         self.sitOutRefId = null
       }
-      self.room.fireAnimationEvent('table-rejoin-show', reJoin) }
+      self.room.fireAnimationEvent('table-rejoin-show', reJoin)
+    } else {
+      self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
+    }
   },
 
   lobbyConnectedListener: () => {
@@ -304,6 +309,8 @@ const pokerTableModelHooks = (self) => ({
 
       try {
         if (data.isSuccess) {
+          self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
+
           if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT || data.code === TABLE_QUIT.DUE_TO_SITOUT) {
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
@@ -364,7 +371,7 @@ const pokerTableModelHooks = (self) => ({
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const seatId = self.room.userList.find(user => user.username === currentUserName).seatId
+        const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           const reJoin = { isAutoSitout: false }
           const result: any = {
@@ -419,11 +426,11 @@ const pokerTableModelHooks = (self) => ({
             balance: currentUser.playerChips,
             seatId,
           }]
-          self.eventQueueManager.emit('model', 'table-player-status', playerStatus)
-          self.eventQueueManager.emit('model', 'table-player-balance', userBalanceDetails)
-          self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', sitOutState)
-          self.eventQueueManager.emit('model', 'table-rejoin-hide', gameState)
-          self.eventQueueManager.emit('model', 'table-show-finding-opponents', gameState)
+          self.room.fireAnimationEvent('table-player-status', playerStatus)
+          self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
+          self.room.fireDataEvent('table-update-auto-sitout-status', sitOutState)
+          self.room.fireAnimationEvent('table-rejoin-hide', gameState)
+          self.room.fireAnimationEvent('table-show-finding-opponents', gameState)
 
         }
       }
@@ -438,7 +445,7 @@ const pokerTableModelHooks = (self) => ({
     if (seatId) {
       playerHide.seatId = seatId
     }
-    self.eventQueueManager.emit('model', 'table-player-hide', playerHide)
+    self.room.fireAnimationEvent('table-player-hide', playerHide)
     joinedRoom[`Zoom-buy-in-${currentIndex}`] = joinedRoom[self.roomId]
     joinedRoom[self.roomId] = undefined
     unset(joinedRoom, self.roomId)
@@ -502,6 +509,14 @@ const pokerTableModelHooks = (self) => ({
     try {
       self.setUserBustOut(false)
 
+      if (!self.blocksReady) {
+        self.replacingTableData = data
+      }
+
+      if (self.isSitoutDummyTable) {
+        self.isSitoutDummyTable = false
+      }
+
       if (data.tableName !== self.roomId) {
         // Cleaning the previous game state
         const gameState = useGameState(self.roomId)
@@ -517,7 +532,7 @@ const pokerTableModelHooks = (self) => ({
       }
 
       if (data.serverAddress !== self.serverAddress) {
-        const prevSeatId = self.room.previousUserSeatId
+        const prevSeatId = self.room.previousUserSeatId ?? 0
         self.destroyConnector()
 
         // initializing new server and connecting
@@ -548,9 +563,6 @@ const pokerTableModelHooks = (self) => ({
         }
       }
 
-      if (self.initialized && !self.replacingTableInitialized) {
-        self.initialize()
-      }
     } catch (e) {
       console.error(e, 'connect')
     }
@@ -701,7 +713,7 @@ const pokerTableSetActions = (self) => ({
   setBlocksReady: (value: boolean) => {
     if (self.blocksReady !== value) self.blocksReady = value
     if (self.blocksReady && self.replacingTableData) {
-      self.replaceDummyTable(self.replacingTableData)
+      self.changeToNewTable(self.replacingTableData)
     }
   },
 
@@ -781,10 +793,15 @@ const pokerTableEventActions = (self) => ({
   },
 
   reJoinZoomTable() {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.room.roomProperties.configId)
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
     self.sitOutRefId = null
   },
+
+  joinSimilarTable() {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
+  }
 })
 
 const pokerTableViews = (self) => ({

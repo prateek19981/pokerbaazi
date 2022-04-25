@@ -473,10 +473,10 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     hideModalLoader()
   }).current
 
-  const onBuyInPress = useRef((buyInAmount) => {
+  const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
-    store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInAmount, zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
-    hide()
+    await store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInAmount, zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+    hide(false)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

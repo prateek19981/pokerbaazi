@@ -1,34 +1,24 @@
 import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
+import { v4 as uuid } from 'uuid'
 
 async function processZoomLobbyUserInfo(this: SfsConnector, params) {
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
     const { miniGameTypeId, zoomConfigId } = params
-
-    // const ss = {
-    //   roomId: String(params.uniquePlayerId),
-    //   serverAddress: '',
-    //   newGameEngine: true,
-    //   gameId: params.miniGameTypeId,
-    //   id: params.uniquePlayerId + uuid(),
-    //   lobbyId: 11,
-    //   uniquePlayerId: params.uniquePlayerId,
-    //   zoomConfigId: params.zoomConfigId,
-    //   isZoom: true,
-    //   isDummy: true,
-    //   startingPlayerChips: params.playerChips || 0
-    // }
+    const result = {
+      zoomTable: null,
+      error: null,
+    }
 
     params.userTablesInfo.forEach((info) => {
-      const data = {
+      result.zoomTable = {
         uniquePlayerId: info.uniquePlayerId,
         startingPlayerChips: parseFloat(info.chipBalance),
-        playerChips: parseFloat(info.chipBalance),
         isSitoutDummyTable: !info.tableInfo,
         isSuccess: !info.tableInfo,
         lobbyId: 11,
         isZoom: true,
-        id: String(info.uniquePlayerId),
+        id: String(info.uniquePlayerId) + uuid(),
         roomId: info.tableInfo?.tableName || String(info.uniquePlayerId),
         serverAddress: info.tableInfo?.serverAddress || '',
         newGameEngine: true,
@@ -37,9 +27,9 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
         isDummy: !info.tableInfo,
       }
       if (info.tableInfo) {
-        this.fireLobbyDataEvent('zoom-go-to-table', data)
+        this.fireLobbyDataEvent('zoom-go-to-table', result)
       } else {
-        this.fireLobbyDataEvent('join-zoom-game', data)
+        this.fireLobbyDataEvent('join-zoom-game', result)
       }
     })
   }

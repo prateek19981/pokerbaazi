@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
@@ -20,11 +19,9 @@ function processTopUpLoad(this: RoomHandler, response) {
 
 async function topUpLoadRequest(this: RoomHandler, seatId, isOverride) {
   try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
+    const data = {
       isOverride: this.parseBool(isOverride),
-    })
-    data.putUtfString('data', params)
+    }
     const response: any = await this.emitAsync(
       TOPUP_LOAD_REQUEST, data, [{
         triggerAction: TOPUP_LOAD_REQUEST,

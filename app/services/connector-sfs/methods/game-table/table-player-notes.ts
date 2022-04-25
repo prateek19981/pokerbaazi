@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import get from 'lodash/get'
 import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
@@ -41,11 +40,10 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
     if (color || color === '') {
       params.color = color
     }
-    const data = new SFS2X.SFSObject()
-    data.putUtfString('data', JSON.stringify({
+    const data = {
       notes: params,
       type: 'addOrUpdate',
-    }))
+    }
     const responseObj: any = await this.emitAsync(
       PLAYER_NOTES_REQUEST, data, [{
         triggerAction: PLAYER_NOTES_REQUEST,

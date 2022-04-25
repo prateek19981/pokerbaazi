@@ -21,14 +21,26 @@ export const PokerSetTables = observer(
       console.log('openPokerTable', table)
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
-        RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
+        RootNavigation.navigate('SwitchTabs', {
+          screen: 'PokerTableMain',
+          params: {
+            openTableIds: [table],
+            disableAnimation: true,
+          }
+        })
+        // RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
 
       } else {
         if (table.isZoom) {
           const alreadyOpenTable = store.PokerTables.openTables.find(openTable => openTable.uniquePlayerId === table.uniquePlayerId)
           if (alreadyOpenTable) {
-            RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
-          } else {
+            RootNavigation.navigate('SwitchTabs', {
+              screen: 'PokerTableMain',
+              params: {
+                openTableIds: [table],
+                disableAnimation: true,
+              }
+            }) } else {
             Alert.alert(
               translate(`zoomGame.startingZoom`),
               translate(`zoomGame.couldNotStartZoom`),
@@ -60,25 +72,27 @@ export const PokerSetTables = observer(
           receivedOpenTable.current.currentGameEngine &&
           openTableList.current.length > 0
         ) {
-          RootNavigation.navigate('PokerTableMain', { openTableIds: openTableList.current, disableAnimation: true })
+          RootNavigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: [openTableList.current],
+              disableAnimation: true,
+            }
+          })
           openTableList.current = []
         }
       } else if (event === 'zoom-go-to-table') {
         Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
         try {
-          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+          const { zoomTable } = data
+          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
 
           Logger.addLog(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
           if (alreadyOpenTable) {
-            alreadyOpenTable.changeToNewTable(data)
-            // if (alreadyOpenTable.isDummy) {
-            //   alreadyOpenTable.replaceDummyTable(data)
-            // } else {
-            //   alreadyOpenTable.changeToNewTable(data)
-            // }
+            alreadyOpenTable.changeToNewTable(zoomTable)
           } else {
-            openPokerTable(data)
+            openPokerTable(zoomTable)
           }
         } catch (e) {
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
@@ -86,13 +100,19 @@ export const PokerSetTables = observer(
       }
       else if (event === 'join-zoom-game') {
         if (data?.zoomTable) {
+          // If table with uniquePlayerId already exist don't open new dummy table
+          // wait for join table event to replace existing table
+          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.zoomTable.uniquePlayerId)
+          if (alreadyOpenTable) {
+            return
+          }
           openPokerTable(data.zoomTable)
         }
       } else if (event === 'zoom-lobby-quit-game') {
-        // const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
-        // if (openedTable) {
-        //   openedTable.handleZoomLobbyQuit()
-        // }
+        const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+        if (openedTable) {
+          openedTable.handleZoomLobbyQuit()
+        }
       }
     }).current
 
@@ -121,14 +141,6 @@ export const PokerSetTables = observer(
 
       })()
     }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected, store.zoomLobbyCount])
-
-    useEffect(() => {
-      if (store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
-        store.sfsLobbyConnector.on('sfsConnector', handleTourneyStarting)
-      } else {
-        store.sfsLobbyConnector && store.sfsLobbyConnector.removeListener('sfsConnector', handleTourneyStarting)
-      }
-    }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected])
 
     useEffect(() => {
       (async () => {

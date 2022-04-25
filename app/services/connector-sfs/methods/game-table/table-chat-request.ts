@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { CHATING_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
@@ -86,8 +85,7 @@ async function sendChatMessage(this: RoomHandler, chatData) {
     voiceDuration = 0,
   } = chatData
   try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
+    const params = {
       message: message,
       type: type,
       replyToMessageType: replyToMessageType,
@@ -95,12 +93,11 @@ async function sendChatMessage(this: RoomHandler, chatData) {
       replyToMessage: replyToMessage,
       voiceMessage: voiceMessage,
       voiceDuration: voiceDuration,
-    })
+    }
 
-    data.putUtfString('data', params)
     const response: any = await this.emitAsync(
       CHATING_REQUEST,
-      data,
+      params,
       [
         {
           triggerAction: CHATING_REQUEST,

@@ -1,5 +1,4 @@
-import * as SFS2X from 'sfs2x-api'
-import { STRADDLE_REQUEST, TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
+import { STRADDLE_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function processStraddle(this: RoomHandler, response) {
@@ -8,11 +7,9 @@ function processStraddle(this: RoomHandler, response) {
 
 async function setStraddle(this:RoomHandler, straddle) {
   try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
+    const data = {
       isStraddle: this.parseBool(straddle),
-    })
-    data.putUtfString('data', params)
+    }
     const response: any = await this.emitAsync(
       STRADDLE_REQUEST, data, [{
         triggerAction: STRADDLE_REQUEST,

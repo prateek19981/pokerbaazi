@@ -43,7 +43,7 @@ export async function initStore() {
       rootStore = RootStoreModel.create({}, env)
     }
     onSnapshot(rootStore, (snapshot: any) => {
-      const save = Device.isDebug ? snapshot : {
+      const save = {
         PokerTables: {
           pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
           emojiUsed: snapshot.PokerTables.emojiUsed,

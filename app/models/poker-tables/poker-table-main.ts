@@ -133,7 +133,6 @@ const pokerTableMainActions = (self) => ({
 
   fetchAutoOpenTables: flow(function*() {
     try {
-      self.env.sfsLobbyConnector?.autoOpenTables()
       yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
       console.warn('Could not fetch auto-open table info: ', err)

@@ -78,6 +78,8 @@ const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
   protected sfs: any
+  protected _pendingResponses = {}
+  protected _responseTimers: any = {}
 
   public parseInt(value, defaultValue = 0): number {
     return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
@@ -163,6 +165,95 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
       Logger.error('REQUEST_ERROR ', requestId, JSON.stringify(requestData), error)
     }
   }
+
+  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
+    return new Promise((resolve, reject) => {
+      // maintain an internal table of event arrival statuses
+      // subscribe to all events
+      // start timer
+      // if timer expires - reject + detach handlers
+      // if all events arrive - resolve + detach handlers
+      if (this.sfs) {
+        const cumulativeResponse = {}
+
+        const waitForResponses = waitEvents && waitEvents.length
+
+        if (waitForResponses) {
+          let responsesRemaining = waitEvents.reduce((count, event) => {
+            return count + (event.count || 1)
+          }, 0)
+
+          const responseHandler = (event, data) => {
+            this._pendingResponses[event.triggerAction]--
+
+            const eventResponse = event.processMethod && event.processMethod.call(this, data)
+
+            if (eventResponse) {
+              if (event.count) {
+                if (cumulativeResponse[event.triggerAction]) {
+                  cumulativeResponse[event.triggerAction].push(eventResponse)
+                } else {
+                  cumulativeResponse[event.triggerAction] = [eventResponse]
+                }
+
+                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
+              } else {
+                cumulativeResponse[event.triggerAction] = eventResponse
+              }
+            }
+
+            if (!--responsesRemaining) {
+              clearTimeout(this._responseTimers[type])
+              delete this._responseTimers[type]
+              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
+            }
+          }
+
+          waitEvents.forEach((event) => {
+            this._pendingResponses[event.triggerAction] = event.count || 1
+            if (event.count) {
+              this.on(event.triggerAction, (data) => responseHandler(event, data))
+            } else {
+              this.once(event.triggerAction, (data) => responseHandler(event, data))
+            }
+          })
+
+          this._responseTimers[type] = setTimeout(() => {
+            // Taking out all events which were not supposed to fail and their response is not received.
+            const failedEvents = waitEvents.filter(
+              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
+            )
+
+            waitEvents.forEach((event) => {
+              this._pendingResponses[event.triggerAction] = false
+              this.removeAllListeners(event.triggerAction)
+            })
+
+            if (failedEvents.length) {
+              delete this._responseTimers[type]
+              reject(new Error(`Request ${type} timed out: ${timeout}`))
+            } else {
+              resolve(cumulativeResponse)
+            }
+          }, timeout)
+        } else {
+          this._responseTimers[type] = setTimeout(() => {
+            reject(new Error(`Request ${type} timed out: ${timeout}`))
+          }, timeout)
+        }
+
+        try {
+          this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
+        } catch (err) {
+          console.error(err)
+          reject(err)
+        }
+      } else {
+        reject(new Error(`SFS is not connected at ${type}`))
+      }
+    })
+  }
+
 }
 
 interface UserList {
@@ -183,12 +274,11 @@ export class RoomHandler extends SfSBaseConnector {
   protected userList: Array<UserList> = []
   protected roomProperties: any
   protected gameHandId: number
-  protected _pendingResponses = {}
-  protected _responseTimers: any = {}
   protected seatAnimShown = false
   protected isTableShifted = false
   protected bustOutShown = false
   protected findingOpponentTimeout = null
+  protected tableInitialized = false
   /**
    * seatConfirmEventReceived is set to true only when
    * we have received isGameStarted as true in game.seatInfo event
@@ -327,7 +417,16 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf?.name)
+    if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
+      return
+    }
+
+    if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
+      this.tableInitialized = false
+    } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
+      this.tableInitialized = true
+    }
+
     this.setGameHandId(evtParams)
 
     try {
@@ -357,94 +456,6 @@ export class RoomHandler extends SfSBaseConnector {
 
   protected setRoomProperties(key, value) {
     this.roomProperties[key] = value
-  }
-
-  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
-    return new Promise((resolve, reject) => {
-      // maintain an internal table of event arrival statuses
-      // subscribe to all events
-      // start timer
-      // if timer expires - reject + detach handlers
-      // if all events arrive - resolve + detach handlers
-      if (this.sfs) {
-        const cumulativeResponse = {}
-
-        const waitForResponses = waitEvents && waitEvents.length
-
-        if (waitForResponses) {
-          let responsesRemaining = waitEvents.reduce((count, event) => {
-            return count + (event.count || 1)
-          }, 0)
-
-          const responseHandler = (event, data) => {
-            this._pendingResponses[event.triggerAction]--
-
-            const eventResponse = event.processMethod && event.processMethod.call(this, data)
-
-            if (eventResponse) {
-              if (event.count) {
-                if (cumulativeResponse[event.triggerAction]) {
-                  cumulativeResponse[event.triggerAction].push(eventResponse)
-                } else {
-                  cumulativeResponse[event.triggerAction] = [eventResponse]
-                }
-
-                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
-              } else {
-                cumulativeResponse[event.triggerAction] = eventResponse
-              }
-            }
-
-            if (!--responsesRemaining) {
-              clearTimeout(this._responseTimers[type])
-              delete this._responseTimers[type]
-              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
-            }
-          }
-
-          waitEvents.forEach((event) => {
-            this._pendingResponses[event.triggerAction] = event.count || 1
-            if (event.count) {
-              this.on(event.triggerAction, (data) => responseHandler(event, data))
-            } else {
-              this.once(event.triggerAction, (data) => responseHandler(event, data))
-            }
-          })
-
-          this._responseTimers[type] = setTimeout(() => {
-            // Taking out all events which were not supposed to fail and their response is not received.
-            const failedEvents = waitEvents.filter(
-              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
-            )
-
-            waitEvents.forEach((event) => {
-              this._pendingResponses[event.triggerAction] = false
-              this.removeAllListeners(event.triggerAction)
-            })
-
-            if (failedEvents.length) {
-              delete this._responseTimers[type]
-              reject(new Error(`Request ${type} timed out: ${timeout}`))
-            } else {
-              resolve(cumulativeResponse)
-            }
-          }, timeout)
-        } else {
-          this._responseTimers[type] = setTimeout(() => {
-            reject(new Error(`Request ${type} timed out: ${timeout}`))
-          }, timeout)
-        }
-
-        try {
-          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.room))
-        } catch (err) {
-          console.error(err)
-          reject(err)
-        }
-      } else {
-        reject(new Error(`SFS is not connected at ${type}`))
-      }
-    })
   }
 
   // User action
@@ -532,9 +543,6 @@ export class SfsConnector extends SfSBaseConnector {
   userJoinedTables: Array<string> = []
   autoOpenTableData: AutoOpenTablesData = {}
   zoomLobbyServerAddress: Array<string> = []
-
-  protected _pendingResponses = {}
-  protected _responseTimers: any = {}
 
   static sessionId = null
   static username = null
@@ -690,12 +698,14 @@ export class SfsConnector extends SfSBaseConnector {
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
-        const previousTableNameArr = data.respList.map((i) => i.previousTableName)
+        const previousTableInfoArr = data.respList.map((i) => `${i.previousTableName}-${i.id}`)
 
-        if (previousTableNameArr.length > 0) {
-          previousTableNameArr.forEach((previousTableName) => {
-            if (joinedRoom[previousTableName]) {
-              joinedRoom[previousTableName].handleExtensionResponse(evtParams)
+        if (previousTableInfoArr.length > 0) {
+          previousTableInfoArr.forEach((previousTableInfo) => {
+            const [previousTableName, uniquePlayerId] = previousTableInfo.split('-')
+            const tableName = joinedRoom[uniquePlayerId] ? uniquePlayerId : joinedRoom[previousTableName] ? previousTableName : null
+            if (tableName) {
+              joinedRoom[tableName].handleExtensionResponse(evtParams)
             }
           })
         }
@@ -921,95 +931,6 @@ export class SfsConnector extends SfSBaseConnector {
     if (restored) {
       this.emit('zoom-lobby-restored')
     }
-  }
-
-  // TODO: Need to refactor emitAsync
-  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
-    return new Promise((resolve, reject) => {
-      // maintain an internal table of event arrival statuses
-      // subscribe to all events
-      // start timer
-      // if timer expires - reject + detach handlers
-      // if all events arrive - resolve + detach handlers
-      if (this.sfs) {
-        const cumulativeResponse = {}
-
-        const waitForResponses = waitEvents && waitEvents.length
-
-        if (waitForResponses) {
-          let responsesRemaining = waitEvents.reduce((count, event) => {
-            return count + (event.count || 1)
-          }, 0)
-
-          const responseHandler = (event, data) => {
-            this._pendingResponses[event.triggerAction]--
-
-            const eventResponse = event.processMethod && event.processMethod.call(this, data)
-
-            if (eventResponse) {
-              if (event.count) {
-                if (cumulativeResponse[event.triggerAction]) {
-                  cumulativeResponse[event.triggerAction].push(eventResponse)
-                } else {
-                  cumulativeResponse[event.triggerAction] = [eventResponse]
-                }
-
-                !this._pendingResponses[event.triggerAction] && this.removeAllListeners(event.triggerAction)
-              } else {
-                cumulativeResponse[event.triggerAction] = eventResponse
-              }
-            }
-
-            if (!--responsesRemaining) {
-              clearTimeout(this._responseTimers[type])
-              delete this._responseTimers[type]
-              resolve(Object.keys(cumulativeResponse) ? cumulativeResponse : true)
-            }
-          }
-
-          waitEvents.forEach((event) => {
-            this._pendingResponses[event.triggerAction] = event.count || 1
-            if (event.count) {
-              this.on(event.triggerAction, (data) => responseHandler(event, data))
-            } else {
-              this.once(event.triggerAction, (data) => responseHandler(event, data))
-            }
-          })
-
-          this._responseTimers[type] = setTimeout(() => {
-            // Taking out all events which were not supposed to fail and their response is not received.
-            const failedEvents = waitEvents.filter(
-              (event) => !event.canFail && this._pendingResponses[event.triggerAction],
-            )
-
-            waitEvents.forEach((event) => {
-              this._pendingResponses[event.triggerAction] = false
-              this.removeAllListeners(event.triggerAction)
-            })
-
-            if (failedEvents.length) {
-              delete this._responseTimers[type]
-              reject(new Error(`Request ${type} timed out: ${timeout}`))
-            } else {
-              resolve(cumulativeResponse)
-            }
-          }, timeout)
-        } else {
-          this._responseTimers[type] = setTimeout(() => {
-            reject(new Error(`Request ${type} timed out: ${timeout}`))
-          }, timeout)
-        }
-
-        try {
-          this.sfs.send(new SFS2X.ExtensionRequest(type, params, this.sfs.getRoomByName(roomName)))
-        } catch (err) {
-          console.error(err)
-          reject(err)
-        }
-      } else {
-        reject(new Error(`SFS is not connected at ${type}`))
-      }
-    })
   }
 
   onPingPong() {
