@@ -1,7 +1,7 @@
 import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { SfsConnector } from '../../connector'
 
-function processUserStatistics(this: RoomHandler, params) {
+function processUserStatistics(this: SfsConnector, params) {
   const source = params
   const result = { success: true, gameStats: {} }
 
@@ -20,10 +20,13 @@ function processUserStatistics(this: RoomHandler, params) {
   return result
 }
 
-async function userStatisticsRequest(this: RoomHandler) {
+async function userStatisticsRequest(this: SfsConnector, uniquePlayerId:number) {
   try {
+    const params = {
+      id: uniquePlayerId
+    }
     const response: any = await this.emitAsync(
-      USER_STATISTICS_REQUEST, null, [{
+      USER_STATISTICS_REQUEST, params, [{
         triggerAction: USER_STATISTICS_REQUEST,
         processMethod: processUserStatistics,
       }],

@@ -230,7 +230,8 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
   const getGameHandHistory = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
     const { gameSmallBlind, gameBigBlind, gameId } = gameState.state
-    const data = await table.c.getGameHandHistory()
+    const _table = table.newGameEngine ? table : table.c
+    const data = await _table.getGameHandHistory()
     if (data.success) {
       setData({
         loaded: true,

@@ -295,15 +295,12 @@ export class RoomHandler extends SfSBaseConnector {
   topUpUserChips = topUp.requestMethod
   sendChatMessage = sendChatMessage.requestMethod
   sendEmoji = sendEmoji.requestMethod
-  getProfitLossDetails = userProfitLoss.requestMethod
-  getUserStatistics = userStatistics.requestMethod
   userSitOut = sitOut.requestMethod
   waitingListRequest = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
   autoPostBBRStateRequest = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
-  getGameHandHistory = tableGetGameHandHistory.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
@@ -504,17 +501,11 @@ export class RoomHandler extends SfSBaseConnector {
     return this.showCardsRequest(showCardData)
   }
 }
+
 interface JoinedRooms {
   [name: string]: RoomHandler
 }
 
-interface UserTablesData {
-  [name: string]: Array<string>
-}
-
-interface AutoOpenTablesData {
-  [name: string]: Array<{ roomName: string; miniGameTypeId: number }>
-}
 export const joinedRoom: JoinedRooms = {}
 
 export class SfsConnector extends SfSBaseConnector {
@@ -538,11 +529,11 @@ export class SfsConnector extends SfSBaseConnector {
   joinZoomGameRequest = joinZoomGame.requestMethod
   getUserBalanceInfo = userBalanceInfo.requestMethod
   setTableSettings = setTableSettings.requestMethod
+  getProfitLossDetails = userProfitLoss.requestMethod
+  getUserStatistics = userStatistics.requestMethod
+  getGameHandHistory = tableGetGameHandHistory.requestMethod
 
-  userTablesWithAddress: UserTablesData = {}
   userJoinedTables: Array<string> = []
-  autoOpenTableData: AutoOpenTablesData = {}
-  zoomLobbyServerAddress: Array<string> = []
 
   static sessionId = null
   static username = null
@@ -666,7 +657,7 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
       [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
-      [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame
+      [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
     }
   }
 
@@ -830,30 +821,18 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      this.userTablesWithAddress = {}
       this.userJoinedTables = []
 
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           serverRoomSetMap[serverAddress].forEach(({ roomName }) => {
-            const [address] = serverAddress.split(';')
-            if (roomName && roomName.includes('Lobby_ZOOM_')) {
-              if (!this.zoomLobbyServerAddress.includes(address)) {
-                this.zoomLobbyServerAddress.push(address)
-              }
-            } else {
+            if (roomName && !roomName.includes('Lobby_ZOOM_')) {
               this.userJoinedTables.push(roomName)
-            }
-
-            if (!this.userTablesWithAddress[address]) {
-              this.userTablesWithAddress[address] = [roomName]
-            } else {
-              this.userTablesWithAddress[address].push(roomName)
             }
           })
         }
       })
-      this.autoOpenTableData = serverRoomSetMap
+
       SfsConnector.setSessionId(sessionId)
     }
     // this.emit('login_success', evtParams)
@@ -862,35 +841,6 @@ export class SfsConnector extends SfSBaseConnector {
   onLogout() {
     Logger.addLog(`Logout from ${this.address}`)
     this.connected = false
-  }
-
-  autoOpenTables() {
-    const openTableList = []
-    // We get already joined rooms data in main lobby server
-    Object.keys(this.autoOpenTableData).forEach((serverAddress) => {
-      if (this.autoOpenTableData[serverAddress].length > 0) {
-        this.autoOpenTableData[serverAddress].forEach(({ roomName, miniGameTypeId }) => {
-          if (roomName.includes('Lobby_ZOOM_')) {
-            // Do Nothing
-          } else {
-            openTableList.push({
-              roomId: roomName,
-              serverAddress: serverAddress,
-              newGameEngine: true,
-              gameId: miniGameTypeId,
-              id: roomName.replaceAll(' ', '-') + uuid(),
-              lobbyId: 11,
-            })
-          }
-        })
-      }
-    })
-
-    this.fireDataEvent('current-playing-table', { openTableList: [], engineType: 'newGameEngine' })
-
-    // Once auto open table is called, reinitializing `autoOpenTableData`
-    // to prevent opening of table again and initializing issue
-    this.autoOpenTableData = {}
   }
 
   private setJoinedZoomLobbyData(room) {
@@ -970,9 +920,7 @@ export class SfsConnector extends SfSBaseConnector {
         setTimeout(() => {
           this.connected = true
           this.emit('login_success', {
-            ...evtParams,
-            zoomLobbyServerAddress: this.zoomLobbyServerAddress,
-            userTablesWithAddress: this.userTablesWithAddress,
+            ...evtParams
           })
         }, 100)
       }

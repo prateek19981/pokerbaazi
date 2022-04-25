@@ -9,6 +9,9 @@ import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-
 import { Logger } from '../../services/logger'
 import { config } from '@config'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import userProfitLoss from '../../services/connector-sfs/methods/game-table/table-user-profit-loss'
+import userStatistics from '../../services/connector-sfs/methods/game-table/table-user-statistics'
+import tableGetGameHandHistory from '../../services/connector-sfs/methods/game-table/table-get-game-hand-history'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -800,10 +803,26 @@ const pokerTableEventActions = (self) => ({
     self.sitOutRefId = null
   },
 
-  joinSimilarTable: async function () {
+  async joinSimilarTable () {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
+  },
+
+  async getProfitLossDetails() {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId)
+  },
+
+  async getUserStatistics() {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId)
+  },
+
+  async getGameHandHistory() {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId)
   }
+
 })
 
 const pokerTableViews = (self) => ({

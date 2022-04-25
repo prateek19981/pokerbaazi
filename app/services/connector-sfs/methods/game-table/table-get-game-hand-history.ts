@@ -1,9 +1,9 @@
 import reverse from 'lodash/reverse'
-import { RoomHandler } from '../../connector'
+import { SfsConnector } from '../../connector'
 import { Sentry } from '../../../sentry'
 import { GAME_HAND_HISTORY } from '../sfs-connector-methods'
 
-function getCardRank(this: RoomHandler, rank: string) {
+function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
   else if (rank === '13') return 'K'
@@ -14,7 +14,7 @@ function getCardRank(this: RoomHandler, rank: string) {
   }
 }
 
-function getFormattedCards(this: RoomHandler, cards: any) {
+function getFormattedCards(this: SfsConnector, cards: any) {
   const result = []
 
   cards.forEach((card) => {
@@ -26,7 +26,7 @@ function getFormattedCards(this: RoomHandler, cards: any) {
   return result
 }
 
-function getHoleCards(this: RoomHandler, cards: any, numberOfHoleCards: number) {
+function getHoleCards(this: SfsConnector, cards: any, numberOfHoleCards: number) {
   if (!cards) {
     return []
   }
@@ -38,7 +38,7 @@ function getHoleCards(this: RoomHandler, cards: any, numberOfHoleCards: number) 
   }
 }
 
-function getPlayerDetails(this: RoomHandler, playerDetails: any, numberOfHoleCards: number) {
+function getPlayerDetails(this: SfsConnector, playerDetails: any, numberOfHoleCards: number) {
   const result = []
 
   if (playerDetails) {
@@ -60,7 +60,7 @@ function getPlayerDetails(this: RoomHandler, playerDetails: any, numberOfHoleCar
   return result
 }
 
-function getUserAction(this: RoomHandler, roundDetail: any, playerPositionMap: any) {
+function getUserAction(this: SfsConnector, roundDetail: any, playerPositionMap: any) {
   const result = []
 
   if (roundDetail) {
@@ -78,7 +78,7 @@ function getUserAction(this: RoomHandler, roundDetail: any, playerPositionMap: a
   return result
 }
 
-function getRoundDetails(this: RoomHandler, roundDetails: any, playerDetailsData: any) {
+function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsData: any) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
 
   const playerPositionMap = playerDetailsData.reduce(
@@ -99,7 +99,7 @@ function getRoundDetails(this: RoomHandler, roundDetails: any, playerDetailsData
   return result
 }
 
-function processGameHandHistoryDetails(this: RoomHandler, response: any) {
+function processGameHandHistoryDetails(this: SfsConnector, response: any) {
   const source = response
   const result: any = { success: true, handHistory: [] }
 
@@ -130,9 +130,12 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
   return result
 }
 
-async function getGameHandHistory(this: RoomHandler) {
+async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number) {
   try {
-    const response: any = await this.emitAsync(GAME_HAND_HISTORY, null, [
+    const params = {
+      id: uniquePlayerId
+    }
+    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, [
       {
         triggerAction: GAME_HAND_HISTORY,
         processMethod: processGameHandHistoryDetails,

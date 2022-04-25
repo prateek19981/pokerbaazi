@@ -1,7 +1,7 @@
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { SfsConnector } from '../../connector'
 
-function processUserProfitLoss(this: RoomHandler, response) {
+function processUserProfitLoss(this: SfsConnector, response) {
   if (response.userProfitList) {
     return response.userProfitList.map(item => ({
       username: this.parseString(item.userName),
@@ -12,10 +12,13 @@ function processUserProfitLoss(this: RoomHandler, response) {
   return []
 }
 
-async function userProfitLossRequest(this: RoomHandler) {
+async function userProfitLossRequest(this: SfsConnector, uniquePlayerId:number) {
   try {
+    const params = {
+      id: uniquePlayerId
+    }
     const response: any = await this.emitAsync(
-      USERS_PROFIT_LOSS_REQUEST, null, [{
+      USERS_PROFIT_LOSS_REQUEST, params, [{
         triggerAction: USERS_PROFIT_LOSS_REQUEST,
         processMethod: processUserProfitLoss,
       }],
