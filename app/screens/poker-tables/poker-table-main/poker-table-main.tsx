@@ -96,7 +96,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else if (gameState.state?.isZoomGame) {
-        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+        store.PokerTables.activeTable.joinSimilarTable()
       }
       trackCustomEvent(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
         miniGameTypeId: store.PokerTables.activeTable?.gameId,

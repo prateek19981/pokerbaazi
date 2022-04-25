@@ -91,10 +91,10 @@ export const PokerSetTables = observer(
           openPokerTable(data.zoomTable)
         }
       } else if (event === 'zoom-lobby-quit-game') {
-        // const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
-        // if (openedTable) {
-        //   openedTable.handleZoomLobbyQuit()
-        // }
+        const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+        if (openedTable) {
+          openedTable.handleZoomLobbyQuit()
+        }
       }
     }).current
 

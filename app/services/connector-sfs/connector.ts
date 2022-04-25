@@ -328,12 +328,15 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf?.name)
-    if (!this.tableInitialized && evtParams.cmd !== CONSTANTS.TABLE_INIT_REQUEST) {
+    if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
       return
     }
 
-    this.tableInitialized = ![CONSTANTS.TABLE_QUIT_REQUEST].includes(evtParams.cmd)
+    if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
+      this.tableInitialized = false
+    } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
+      this.tableInitialized = true
+    }
 
     this.setGameHandId(evtParams)
 

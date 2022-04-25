@@ -309,6 +309,8 @@ const pokerTableModelHooks = (self) => ({
 
       try {
         if (data.isSuccess) {
+          self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
+
           if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT || data.code === TABLE_QUIT.DUE_TO_SITOUT) {
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
@@ -443,7 +445,7 @@ const pokerTableModelHooks = (self) => ({
     if (seatId) {
       playerHide.seatId = seatId
     }
-    self.eventQueueManager.emit('model', 'table-player-hide', playerHide)
+    self.room.fireAnimationEvent('table-player-hide', playerHide)
     joinedRoom[`Zoom-buy-in-${currentIndex}`] = joinedRoom[self.roomId]
     joinedRoom[self.roomId] = undefined
     unset(joinedRoom, self.roomId)
@@ -795,6 +797,11 @@ const pokerTableEventActions = (self) => ({
     self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
     self.sitOutRefId = null
   },
+
+  joinSimilarTable() {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
+  }
 })
 
 const pokerTableViews = (self) => ({
