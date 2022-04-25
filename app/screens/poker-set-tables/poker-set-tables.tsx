@@ -103,10 +103,13 @@ export const PokerSetTables = observer(
           // If table with uniquePlayerId already exist don't open new dummy table
           // wait for join table event to replace existing table
           const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.zoomTable.uniquePlayerId)
+          const dummyBuyInTable = store.PokerTables.openTables.find(table => table.roomId?.includes('Zoom-buy-in') && table.zoomConfigId === data.zoomTable.zoomConfigId)
           if (alreadyOpenTable) {
-            return
+          } else if (dummyBuyInTable) {
+            dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
+          } else {
+            openPokerTable(data.zoomTable)
           }
-          openPokerTable(data.zoomTable)
         }
       } else if (event === 'zoom-lobby-quit-game') {
         const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)

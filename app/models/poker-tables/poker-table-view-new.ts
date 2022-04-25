@@ -466,7 +466,7 @@ const pokerTableModelHooks = (self) => ({
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const gameState = useGameState(self.roomId)
     gameState.resetGameState(self.roomId)
-    const tableName = `Dummy_${data.uniquePlayerId}`
+    const tableName = `${data.uniquePlayerId}`
     // eslint-disable-next-line react-hooks/rules-of-hooks
     useGameState(tableName)
 
@@ -478,8 +478,10 @@ const pokerTableModelHooks = (self) => ({
     self.startingPlayerChips = data.playerChips
     self.uniquePlayerId = data.uniquePlayerId
     self.isSitoutDummyTable = false
+    self.isDummy = false
     self.setUserKickedOut(false)
-    self.eventQueueManager.emit('model', 'table-rejoin-hide', { isAutoSitout: false })
+    self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
+    self.dummyTableInit()
   },
 
   changeToNewTable: flow(function* (data) {
