@@ -391,11 +391,11 @@ const pokerTableModelHooks = (self) => ({
             self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', reJoin)
             const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
             const zoomBuyIn = {
-              smallBlind: self.room.roomProperties.smallBlind,
-              bigBlind: self.room.roomProperties.bigBlind,
+              smallBlind: zoomLobbyProperties.smallBlind,
+              bigBlind: zoomLobbyProperties.bigBlind,
               tableId: self.id,
-              maxBuyIn: self.room.roomProperties.maxBuyIn,
-              minBuyIn: self.room.roomProperties.minBuyIn,
+              maxBuyIn: zoomLobbyProperties.maxBuyIn,
+              minBuyIn: zoomLobbyProperties.minBuyIn,
               roomName: zoomLobbyProperties.lobbyName,
               serverAddress: zoomLobbyProperties.lobbyAddress,
               sitOutRefId: self.sitOutRefId
@@ -480,33 +480,6 @@ const pokerTableModelHooks = (self) => ({
     self.isSitoutDummyTable = false
     self.setUserKickedOut(false)
     self.eventQueueManager.emit('model', 'table-rejoin-hide', { isAutoSitout: false })
-  },
-
-  replaceDummyTable: (data) => {
-    if (data) {
-      if (self.blocksReady) {
-        self.isDummy = false
-        // Resetting state
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const gameState = useGameState(self.roomId)
-        gameState.resetGameState(self.roomId)
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        useGameState(data.tableName)
-
-        // Shifting RoomHandler instance to current room
-        joinedRoom[data.tableName] = joinedRoom[self.roomId]
-        joinedRoom[self.roomId] = undefined
-        unset(joinedRoom, self.roomId)
-
-        self.roomId = data.tableName
-        self.serverAddress = data.serverAddress
-        self.room.previousUserSeatId = self.room.previousUserSeatId ?? 0
-        self.initializeConnector()
-        self.connect()
-      } else {
-        self.replacingTableData = data
-      }
-    }
   },
 
   changeToNewTable: flow(function* (data) {
@@ -799,8 +772,25 @@ const pokerTableEventActions = (self) => ({
 
   reJoinZoomTable() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
+
+    if (self.sitOutAmount === 0 || self.userKickedOut) {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      const zoomBuyIn = {
+        smallBlind: zoomLobbyProperties.smallBlind,
+        bigBlind: zoomLobbyProperties.bigBlind,
+        tableId: self.id,
+        maxBuyIn: zoomLobbyProperties.maxBuyIn,
+        minBuyIn: zoomLobbyProperties.minBuyIn,
+        roomName: zoomLobbyProperties.lobbyName,
+        serverAddress: zoomLobbyProperties.lobbyAddress,
+        sitOutRefId: self.userKickedOut ? null : self.sitOutRefId
+      }
+      self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
+    } else {
+      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
+    }
     self.sitOutRefId = null
+
   },
 
   async joinSimilarTable () {

@@ -31,39 +31,20 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const headerInputRef = useRef<TextInput>(null)
   const descriptionInputRef = useRef<TextInput>(null)
   const messageId = useRef<number>(null)
-  const zoomBuyChips = useRef(null)
-  const store = useStores()
 
   const hide = useRef(() => {
     commonModalRef?.current && commonModalRef.current.hide()
     messageId.current = null
   }).current
 
-  const hideModalAndLeave = useRef(() => {
-    hide()
-    const activeTable = store.PokerTables.activeTable
-    if (activeTable?.newGameEngine && activeTable?.currentUserBustOut) {
-      activeTable?.autoExitTable()
-      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable', disableAnimation: true })
-    }
-  }).current
-
   const buyChips = useRef(() => {
     hide()
-    if (zoomBuyChips.current) {
-      navigation.navigate('CashierAddCash')
-      zoomBuyChips.current()
-    } else {
-      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      navigation.navigate('CashierAddCash', params)
-    }
+    const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
+    navigation.navigate('CashierAddCash', params)
   }).current
 
   const setData = useRef((data) => {
     if (data.id === MESSAGE_ID.NO_BALANCE) {
-      if (data.zoomBuyChips) {
-        zoomBuyChips.current = data.zoomBuyChips
-      }
       data = {
         buttons: [
           { label: 'Top-up', handler: data.topUpAction },
@@ -92,13 +73,13 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     setData(data)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide, hideModalAndLeave }))
+  useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
     <SwipeModal
       ref={commonModalRef}
       tag={'PokerModalCommon'}
-      onBackdropPress={hideModalAndLeave}
+      onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
       inOutAnimation={'fade'}
