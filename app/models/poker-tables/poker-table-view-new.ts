@@ -136,11 +136,14 @@ const pokerTableModelHooks = (self) => ({
     self.connector.on('login_success', self.loginSuccessListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
     self.room.on('auto_quit_table', self.quitTableListener)
-    self.room.on('zoom-lobby-player-status', self.sitOutListener)
+    if (self.room.listeners('zoom-lobby-player-status').length === 0) {
+      self.room.on('zoom-lobby-player-status', self.sitOutListener)
+    }
   },
 
   initializeDummyConnector: () => {
     self.initializeRoom()
+    self.room.on('zoom-lobby-player-status', self.sitOutListener)
     self.setConnectStatus(CONNECT_STATUS.CONNECTED)
     self.dummyTableInit()
   },
@@ -366,7 +369,7 @@ const pokerTableModelHooks = (self) => ({
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
-        const seatId = self.room.userList.find(user => user.username === currentUserName).seatId
+        const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           const reJoin = { isAutoSitout: false }
           const result: any = {
@@ -421,11 +424,11 @@ const pokerTableModelHooks = (self) => ({
             balance: currentUser.playerChips,
             seatId,
           }]
-          self.eventQueueManager.emit('model', 'table-player-status', playerStatus)
-          self.eventQueueManager.emit('model', 'table-player-balance', userBalanceDetails)
-          self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', sitOutState)
-          self.eventQueueManager.emit('model', 'table-rejoin-hide', gameState)
-          self.eventQueueManager.emit('model', 'table-show-finding-opponents', gameState)
+          self.room.fireAnimationEvent('table-player-status', playerStatus)
+          self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
+          self.room.fireDataEvent('table-update-auto-sitout-status', sitOutState)
+          self.room.fireAnimationEvent('table-rejoin-hide', gameState)
+          self.room.fireAnimationEvent('table-show-finding-opponents', gameState)
 
         }
       }
@@ -510,24 +513,6 @@ const pokerTableModelHooks = (self) => ({
 
       if (self.isSitoutDummyTable) {
         self.isSitoutDummyTable = false
-        const playerStatus: any = {
-          status: 'none',
-          seatId: 0,
-          timestamp: null,
-        }
-        const gameState = { timestamp: null }
-        const sitOutState = { isAutoSitout: false }
-        const userBalanceDetails = { betChipsInfo: [], timestamp: null }
-
-        userBalanceDetails.betChipsInfo = [{
-          balance: self.startingPlayerChips,
-          seatId: 0,
-        }]
-        self.eventQueueManager.emit('model', 'table-player-status', playerStatus)
-        self.eventQueueManager.emit('model', 'table-player-balance', userBalanceDetails)
-        self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', sitOutState)
-        self.eventQueueManager.emit('model', 'table-rejoin-hide', gameState)
-        self.eventQueueManager.emit('model', 'table-show-finding-opponents', gameState)
       }
 
       if (data.tableName !== self.roomId) {
