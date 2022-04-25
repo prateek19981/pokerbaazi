@@ -1,25 +1,23 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState, useCallback } from 'react'
-import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 import { GameVariants } from '@constants'
-import { config } from '@config'
-import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
-
-import { styles } from './zoom-modal-buy-in.styles'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
+
+import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
+import { styles } from './zoom-modal-buy-in.styles'
 
 const screenId = 'PokerModalTopup'
 
 const ZoomModalBuyInComponent = memo(
   forwardRef((props: ZoomModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, isLoading, buyInData, handleBuyInData, loaderRef, loaderContainerRef } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -121,10 +119,6 @@ const ZoomModalBuyInComponent = memo(
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      if (isLoading) {
-        validateBuyInAmount(false)
-        return
-      }
       value = value.replace(/[^0-9]/g, '')
       value = value ? parseInt(value) : ''
       if (value !== '') {
@@ -223,10 +217,10 @@ const ZoomModalBuyInComponent = memo(
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
         enableSwipe={false}
-        loaderRef={loaderRef}
-        loaderContainerRef={loaderContainerRef}
+        loaderRef={modalLoaderRef}
+        loaderContainerRef={modalLoaderContainerRef}
       >
-        <TouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
             <View style={styles.Nodge} />
             <View style={styles.TitleContainer}>
@@ -249,22 +243,18 @@ const ZoomModalBuyInComponent = memo(
                     underlineColorAndroid={null}
                   />
                 </View>
-                <TouchableOpacity
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.AddCashButton}
-                  onPress={goToAddCash}
-                >
+                <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
                   <Text style={styles.SmallText}>
                     {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
               <View ref={errorFalseRef}>
                 <Text style={styles.BuyInText}>{translate('pokerTable.buyIn')}</Text>
                 <TextInput
                   ref={inputRef}
                   style={styles.BuyInInput}
-                  onChangeText={(text) => changeText(text)}
+                  onChangeText={changeText}
                   onBlur={validateBuyInAmount}
                   keyboardType={'number-pad'}
                   maxLength={7}
@@ -287,7 +277,6 @@ const ZoomModalBuyInComponent = memo(
                     debounceDelay={0}
                     sliderMax={buyInData.maxBuyIn}
                     sliderMin={buyInData.minBuyIn}
-                    disabled={isLoading}
                   />
                 </View>
                 <View style={styles.BuyInLabelContainer}>
@@ -304,18 +293,12 @@ const ZoomModalBuyInComponent = memo(
                     underlineColorAndroid={null}
                   />
                 </View>
-                <TouchableOpacity
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.BuyInButton}
-                  onPress={onPressBuyIn}
-                  disabled={isLoading}
-                >
-                  {
-                    isLoading
-                      ? <ActivityIndicator size={'small'} color={colors.palette.white}/>
-                      : <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
-                  }
-                </TouchableOpacity>
+                <CustomTouchableOpacity style={styles.BuyInButton} onPress={onPressBuyIn}>
+                  <Text style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</Text>
+                  <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
+                    <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
+                  </View>
+                </CustomTouchableOpacity>
               </View>
               <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
                 <TextInput
@@ -329,179 +312,189 @@ const ZoomModalBuyInComponent = memo(
               </View>
             </View>
           </View>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       </SwipeModal>
     )
   }),
 )
-interface ZoomModalBuyInProps {
-  onPress: (buyInAmount) => void
-  handleBuyInModal: () => void
-  isLoading?: boolean
-}
-export const ZoomModalBuyIn = observer(
-  (props: ZoomModalBuyInProps, ref) => {
-    const zoomGameBuyIn = useRef(null)
-    const loaderRef = useRef<View>(null)
-    const loaderContainerRef = useRef<View>(null)
 
-    const store = useStores()
-    const [data, setData] = useState({
-      tableId: null,
-      bigBlind: null,
-      smallBlind: null,
-      gameId: 1,
-      reservedSeatId: 2,
-    })
+interface ZoomModalBuyInProps {}
 
-    const [buyInData, setBuyInState] = useState({
-      minBuyIn: 0,
-      maxBuyIn: 0,
-      sliderContent: '0',
-      reserveSeatActionMessage: '',
-      reserveTimer: 0,
-    })
+export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
+  const zoomGameBuyIn = useRef(null)
+  const modalLoaderRef = useRef<View>(null)
+  const modalLoaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const loaderContainerRef = useRef<View>(null)
+  const zoomGameSelected = useRef(null)
 
-    const handleBuyIndata = useCallback((data) => {
-      setBuyInState((prevState) => ({
-        ...prevState,
-        ...data,
-      }))
-    }, [])
+  const store = useStores()
+  const [data, setData] = useState({
+    tableId: null,
+    bigBlind: null,
+    smallBlind: null,
+    gameId: 1,
+    reservedSeatId: 2,
+  })
 
-    const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
-      if (maxBuyIn && minBuyIn && maxBuyIn < minBuyIn) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-        zoomGameBuyIn.current &&
+  const [buyInData, setBuyInState] = useState({
+    minBuyIn: 0,
+    maxBuyIn: 0,
+    sliderContent: '0',
+    reserveSeatActionMessage: '',
+    reserveTimer: 0,
+  })
+
+  const handleBuyInData = useRef((data) => {
+    setBuyInState((prevState) => ({
+      ...prevState,
+      ...data,
+    }))
+  }).current
+
+  const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
+    if (maxBuyIn && minBuyIn && maxBuyIn < minBuyIn) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+      zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(`Invalid Config. Maximum Buy In(${convertNumberToCommasKLC(maxBuyIn)}) is less than Minimum Buy In(${convertNumberToCommasKLC(minBuyIn)})`)
-      }
-      else if (balance < minBuyIn) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-        zoomGameBuyIn.current &&
+    }
+    else if (balance < minBuyIn) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+      zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
-      }
-      else if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('none')
-        zoomGameBuyIn.current &&
+    }
+    else if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('none')
+      zoomGameBuyIn.current &&
         zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
-      }
-      else {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
-        zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('flex')
-      }
+    }
+    else {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
+      zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('flex')
+    }
+  }
+
+  const updateModalUI = useRef((data) => {
+    const { minBuyIn, maxBuyIn, balance } = data
+    const roundedMinBuyIn = Math.ceil(minBuyIn)
+    let roundedMaxBuyIn = Math.floor(maxBuyIn)
+
+    if (balance || balance === 0) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
     }
 
-    const updateModalUI = useRef((data) => {
-      const { minBuyIn, maxBuyIn, balance } = data
-      const roundedMinBuyIn = Math.ceil(minBuyIn)
-      let roundedMaxBuyIn = Math.floor(maxBuyIn)
+    validateBuyInValues(data)
 
-      if (balance || balance === 0) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
-      }
-
-      validateBuyInValues(data)
-
-      if (balance < maxBuyIn && balance > minBuyIn) {
-        roundedMaxBuyIn = Math.floor(balance)
-      }
-
-      if (maxBuyIn < minBuyIn) {
-        return
-      }
-
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
-      handleBuyIndata({
-        minBuyIn: roundedMinBuyIn,
-        maxBuyIn: roundedMaxBuyIn,
-        sliderContent: `${roundedMaxBuyIn}`,
-      })
-      if (data.roomName) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.roomName)
-      }
-
-      if (data.serverAddress) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
-      }
-
-      if (data.sitOutRefId) {
-        zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOutRefId(data.sitOutRefId)
-      }
-
-    }).current
-
-    const loaderHide = () => {
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    if (balance < maxBuyIn && balance > minBuyIn) {
+      roundedMaxBuyIn = Math.floor(balance)
     }
 
-    const loaderShow = () => {
-      loaderContainerRef.current && loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
+    if (maxBuyIn < minBuyIn) {
+      return
     }
 
-    const show = async (data) => {
-      loaderShow()
-      zoomGameBuyIn.current && zoomGameBuyIn.current.show()
-      StatusBar.setHidden(false)
-      let updatedData = data
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
+    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
+    handleBuyInData({
+      minBuyIn: roundedMinBuyIn,
+      maxBuyIn: roundedMaxBuyIn,
+      sliderContent: `${roundedMaxBuyIn}`,
+    })
+    if (data.roomName) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyName(data.roomName)
+    }
 
-      try { // No need to join lobby again in case of join similar
-        if (!data.alreadyJoined) {
-          // if (!store.isZoomLobbyConnected[data.serverAddress] || data.burstedOut) {
-          await store.HomeCashGamesGroupsStore.joinZoomLobby(data.roomName, data.serverAddress)
-          // }
-          const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
-          updatedData = { ...data, ...response }
-        }
-      } catch (e) {
-        console.log(e)
-        updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined }
+    if (data.serverAddress) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setZoomLobbyAddress(data.serverAddress)
+    }
+
+    if (data.sitOutRefId) {
+      zoomGameBuyIn.current && zoomGameBuyIn.current.setBustOutRefId(data.sitOutRefId)
+    }
+
+  }).current
+
+  const hideModalLoader = useRef(() => {
+    modalLoaderContainerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    modalLoaderRef.current?.setNativeProps({ animating: false })
+  }).current
+
+  const showModalLoader = useRef(() => {
+    modalLoaderContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    modalLoaderRef.current?.setNativeProps({ animating: true })
+  }).current
+
+  const hideLoader = useRef(() => {
+    loaderContainerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderRef.current?.setNativeProps({ animating: false })
+  }).current
+
+  const showLoader = useRef(() => {
+    loaderContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current?.setNativeProps({ animating: true })
+  }).current
+
+  const show = useRef(async (data) => {
+    zoomGameSelected.current = data
+
+    showModalLoader()
+    zoomGameBuyIn.current?.show()
+    StatusBar.setHidden(false)
+    let updatedData = data
+    try { // No need to join lobby again in case of join similar
+      if (!data.alreadyJoined) {
+        await store.HomeCashGamesGroupsStore.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+        const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+        updatedData = { ...data, ...response }
       }
-      const { smallBlind, bigBlind, tableId } = data
-
-      setData({
-        ...data,
-        smallBlind,
-        bigBlind,
-        tableId,
-      })
-
-      loaderHide()
-      updateModalUI(updatedData)
+    } catch (e) {
+      updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined }
     }
+    const { smallBlind, bigBlind, tableId } = data
 
-    const hide = (handleModal = true) => {
-      StatusBar.setHidden(true)
-      Keyboard.dismiss()
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide()
-      handleModal && props.handleBuyInModal()
-    }
+    setData({ ...data, smallBlind, bigBlind, tableId })
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+    hideModalLoader()
+    updateModalUI(updatedData)
+  }).current
 
-    return (
-      <ZoomModalBuyInComponent
-        ref={zoomGameBuyIn}
-        smallBlind={data.bigBlind}
-        bigBlind={data.smallBlind}
-        gameId={data.gameId || 1} // gameId not coming in response
-        onModalHide={hide}
-        onPress={props.onPress}
-        isLoading={props.isLoading}
-        buyInData={buyInData}
-        loaderRef={loaderRef}
-        loaderContainerRef={loaderContainerRef}
-        handleBuyInData={handleBuyIndata}
-      />
-    )
-  },
-  { forwardRef: true },
-)
+  const hide = useRef((handleModal = true) => {
+    StatusBar.setHidden(true)
+    Keyboard.dismiss()
+    zoomGameBuyIn.current?.hide()
+    handleModal && store.HomeCashGamesGroupsStore.leaveZoomLobby()
+    hideLoader()
+    hideModalLoader()
+  }).current
+
+  const onBuyInPress = useRef((buyInAmount) => {
+    showLoader()
+    store.HomeCashGamesGroupsStore.joinZoomGameRequest(buyInAmount, zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+    hide()
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide }))
+
+  return (
+    <ZoomModalBuyInComponent
+      ref={zoomGameBuyIn}
+      smallBlind={data.bigBlind}
+      bigBlind={data.smallBlind}
+      gameId={data.gameId || 1} // gameId not coming in response
+      onModalHide={hide}
+      onPress={onBuyInPress}
+      buyInData={buyInData}
+      modalLoaderRef={modalLoaderRef}
+      modalLoaderContainerRef={modalLoaderContainerRef}
+      loaderRef={loaderRef}
+      loaderContainerRef={loaderContainerRef}
+      handleBuyInData={handleBuyInData}
+    />
+  )
+})

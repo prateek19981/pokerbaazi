@@ -36,8 +36,9 @@ const pokerTableProps = {
   lobbyId: types.integer,
   uniquePlayerId: types.integer,
   zoomConfigId: types.integer,
-  startingPlayerChips: types.integer,
-  isSitoutDummyTable: types.optional(types.boolean, false)
+  startingPlayerChips: types.frozen(0),
+  isSitoutDummyTable: types.optional(types.boolean, false),
+  isDummy: types.optional(types.boolean, false)
 }
 
 const pokerTableInstances = () => ({
@@ -93,7 +94,7 @@ const pokerTableGameState = (self) => ({
 
 const pokerTableModelHooks = (self) => ({
   afterAttach: () => {
-    if (self.roomId.includes('Dummy_')) {
+    if (self.isDummy) {
       self.initializeDummyConnector()
     } else {
       self.initializeConnector()
@@ -472,6 +473,7 @@ const pokerTableModelHooks = (self) => ({
   replaceDummyTable: (data) => {
     if (data) {
       if (self.blocksReady) {
+        self.isDummy = false
         // Resetting state
         // eslint-disable-next-line react-hooks/rules-of-hooks
         const gameState = useGameState(self.roomId)
@@ -554,7 +556,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initialize: flow(function* () {
-    if (self.roomId.includes('Dummy_')) {
+    if (self.isDummy) {
       self.dummyTableInit()
     } else {
       if (!self.connector.isLoginInProgress) {

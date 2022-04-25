@@ -27,7 +27,6 @@ export const HomeCashGamesGroupsListModel = types
     zoomLobbyAddress: null,
     zoomTableData: {},
     zoomLobbyServerAddress: '',
-    openingTable: false,
     openSelectedTable: {}
   }))
   .views((self) => ({
@@ -69,9 +68,6 @@ export const HomeCashGamesGroupsListModel = types
     },
     setZoomTableData: function (data) {
       self.zoomTableData = data
-    },
-    setOpeningTable: function (data) {
-      self.openingTable = data
     },
     setOpenSelectedTable: function(data) {
       self.openSelectedTable = data

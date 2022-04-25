@@ -10,7 +10,6 @@ import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
-import { v4 as uuid } from 'uuid'
 
 import { FilterButtons, GameList } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
@@ -52,31 +51,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const {
-    isLoading,
-    isZoomLoading,
-    isFailed,
-    isZoomFailed,
-    filteredList,
-    filterDetails,
-    fetchZoomList,
-    leaveZoomLobby,
-    joinZoomGameRequest,
-    zoomTableData,
-    setZoomTableData,
-    openingTable,
-    setOpeningTable,
-    openSelectedTable,
-    setOpenSelectedTable,
-    setZoomLobby
-  } = store.HomeCashGamesGroupsStore
+  const { isLoading, isZoomLoading, isFailed, isZoomFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
+
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
-  const [zoomGameItem, setZoomGameItem] = useState(null)
-  const zoomGameBuyIn = useRef(null)
+
+  const zoomGameSelected = useRef(null)
+  const zoomGameBuyInRef = useRef(null)
 
   const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
@@ -95,36 +79,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const showServerFullDialog = useRef(() => {
     openDialog('accountApi.warning', 'accountApi.allTablesOccupied')
   }).current
-
-  useEffect(() => {
-    if (Object.keys(zoomTableData).length > 0 && zoomGameItem) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.hide(false)
-      setZoomTableData({})
-    }
-
-  }, [zoomTableData, zoomGameItem])
-
-  useEffect(() => {
-    if (Object.keys(openSelectedTable).length) {
-      navigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
-          openTableIds: [
-            {
-              roomId: openSelectedTable.roomId,
-              serverAddress: openSelectedTable.serverAddress,
-              newGameEngine: true,
-              gameId: openSelectedTable.gameId,
-              id: openSelectedTable.id.replaceAll(' ', '-') + uuid(),
-              lobbyId: openSelectedTable.lobbyId,
-            },
-          ],
-          disableAnimation: true,
-        },
-      })
-      setOpenSelectedTable({})
-    }
-  }, [openSelectedTable])
 
   const showAlert = () => {
     Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
@@ -148,30 +102,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (!store.PokerTables.canJoinTables) {
       return showAlert()
     }
-    setZoomLobby(item.roomName, item.serverAddress)
-    setZoomGameItem(item)
-
-    // if (store.isZoomLobbyConnected[item.serverAddress]) {
-    //   const tables = store.PokerTables.openTables
-    //   const joinedRooms = store.zoomLobbyConnector[item.serverAddress].sfs.getJoinedRooms()
-    //
-    //   const activeTable = joinedRooms.find((table) => {
-    //     const values = table.getVariable('GameRoomProperties')?._value
-    //     return values && JSON.parse(values).configId === item.configId
-    //   })
-    //
-    //   const isOpenTableIndex = tables.findIndex((table) => table.roomId === activeTable?._name)
-    //
-    //   if (isOpenTableIndex === -1 && activeTable) {
-    //     await store.zoomLobbyConnector[item.serverAddress].joinRoomRequest(item.roomName)
-    //   } else {
-    //     setOpenSelectedTable({ ...tables[isOpenTableIndex] })
-    //     if (isOpenTableIndex > -1) {
-    //       return
-    //     }
-    //   }
-    // }
-    zoomGameBuyIn.current.show(item)
+    store.HomeCashGamesGroupsStore.setZoomLobby(item.roomName, item.serverAddress)
+    zoomGameSelected.current = item
+    zoomGameBuyInRef.current.show(item)
   }
 
   const onPress = useRef((item) => {
@@ -191,12 +124,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const fetchData = useRef(async () => {
-    await store.HomeCashGamesGroupsStore.fetch(gameListType)
+    await Promise.all([
+      await store.HomeCashGamesGroupsStore.fetchZoomList(),
+      await store.HomeCashGamesGroupsStore.fetch(gameListType)
+    ])
   }).current
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await Promise.all([await fetchZoomList(), await fetchData()])
+    await fetchData()
     setRefreshing(false)
   }).current
 
@@ -226,11 +162,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
-        await Promise.all([await fetchZoomList(), await fetchData()])
+        await fetchData()
         setFetchingData(false)
-        if (openingTable) {
-          setOpeningTable(false)
-        }
       }
     })
   }, [store.isLobbyConnected])
@@ -243,16 +176,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       store.HomeCashGamesGroupsStore.clearList()
     }
   }, [])
-
-  const onPressBuyIn = (buyInAmount) => {
-    setOpeningTable(true)
-    joinZoomGameRequest(buyInAmount, zoomGameItem.roomName, zoomGameItem.serverAddress)
-  }
-
-  const handleBuyInModal = () => {
-    setOpeningTable(false)
-    leaveZoomLobby()
-  }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -333,12 +256,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           )}
         </View>
       </CustomImageBackground>
-      <ZoomModalBuyIn
-        ref={zoomGameBuyIn}
-        onPress={onPressBuyIn}
-        handleBuyInModal={handleBuyInModal}
-        isLoading={openingTable}
-      />
+      <ZoomModalBuyIn ref={zoomGameBuyInRef} />
     </View>
   )
 })

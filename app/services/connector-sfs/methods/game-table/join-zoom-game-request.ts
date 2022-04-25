@@ -19,7 +19,30 @@ async function processJoinTable(this: SfsConnector, params) {
 }
 
 async function processJoinZoomGame(this: SfsConnector, params) {
-  this.fireLobbyDataEvent('join-zoom-game', params)
+  const result = {
+    zoomTable: null,
+    error: null,
+  }
+  if (params.isSuccess) {
+    result.zoomTable = {
+      roomId: String(params.uniquePlayerId),
+      serverAddress: '',
+      newGameEngine: true,
+      gameId: params.miniGameTypeId,
+      id: params.uniquePlayerId + uuid(),
+      lobbyId: 11,
+      uniquePlayerId: params.uniquePlayerId,
+      zoomConfigId: params.zoomConfigId,
+      isZoom: true,
+      isDummy: true,
+      startingPlayerChips: params.playerChips || 0
+    }
+  } else {
+    result.error = params.errorCode
+  }
+
+  this.fireLobbyDataEvent('join-zoom-game', result)
+
 }
 
 export default {

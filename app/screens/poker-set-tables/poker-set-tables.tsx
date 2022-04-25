@@ -18,6 +18,7 @@ export const PokerSetTables = observer(
     const openTableList = useRef([])
 
     const openPokerTable = useRef(table => {
+      console.log('openPokerTable', table)
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
         RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
@@ -64,84 +65,28 @@ export const PokerSetTables = observer(
         }
       } else if (event === 'zoom-go-to-table') {
         Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
-        store.HomeCashGamesGroupsStore.setZoomTableData(data)
         try {
-          const dummyTable = store.PokerTables.openTables.find(table => table.roomId === `Dummy_${data.uniquePlayerId}`)
-          const prevTable = store.PokerTables.openTables.find((table) => table.roomId === data.previousTableName)
-          Logger.addLog(`prevTable - ${JSON.stringify(prevTable)}`)
-          if (dummyTable) {
-            dummyTable.replaceDummyTable(data)
-          } else if (prevTable) {
-            prevTable.changeToNewTable(data)
+          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+
+          Logger.addLog(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
+
+          if (alreadyOpenTable) {
+            alreadyOpenTable.changeToNewTable(data)
+            // if (alreadyOpenTable.isDummy) {
+            //   alreadyOpenTable.replaceDummyTable(data)
+            // } else {
+            //   alreadyOpenTable.changeToNewTable(data)
+            // }
           } else {
-            RootNavigation.navigate('SwitchTabs', {
-              screen: 'PokerTableMain',
-              params: {
-                openTableIds: [
-                  {
-                    roomId: data.tableName,
-                    serverAddress: data.serverAddress,
-                    newGameEngine: true,
-                    gameId: data.miniGameTypeId,
-                    id: `${data.uniquePlayerId}`,
-                    lobbyId: 11,
-                    uniquePlayerId: data.uniquePlayerId,
-                    zoomConfigId: data.zoomConfigId,
-                    startingPlayerChips: data.startingPlayerChips,
-                    isSitoutDummyTable: data.isSitoutDummyTable
-                  },
-                ],
-                disableAnimation: true,
-              }
-            })
+            openPokerTable(data)
           }
         } catch (e) {
-          // if (openingTable) {
-          //   setOpeningTable(false)
-          // }
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
         }
       }
       else if (event === 'join-zoom-game') {
-        if (data.isSuccess) {
-          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
-          // const dummyBuyIn = store.PokerTables.openTables.find(table => table.roomId?.includes(`Zoom-buy-in`) && table.zoomConfigId === data.zoomConfigId)
-          if (alreadyOpenTable) {
-            return
-          }
-          // if (dummyBuyIn) {
-          //   dummyBuyIn.replaceDummyBuyInTable(data)
-          //   return
-          // }
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [
-                {
-                  roomId: `Dummy_${data.uniquePlayerId}`,
-                  serverAddress: '',
-                  newGameEngine: true,
-                  gameId: data.miniGameTypeId,
-                  id: `${data.uniquePlayerId}`,
-                  lobbyId: 11,
-                  uniquePlayerId: data.uniquePlayerId,
-                  zoomConfigId: data.zoomConfigId,
-                  startingPlayerChips: data.playerChips,
-                  isSitoutDummyTable: data.isSitoutDummyTable
-                },
-              ],
-              disableAnimation: true,
-            }
-          })
-        } else {
-          const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
-          if (!store.PokerTables.isFocused) {
-            Alert.alert(
-              message,
-            )
-          }
-          Sentry.log(`Cannot Join Table : ${message}`)
-          // setOpeningTable(false)
+        if (data?.zoomTable) {
+          openPokerTable(data.zoomTable)
         }
       } else if (event === 'zoom-lobby-quit-game') {
         // const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)

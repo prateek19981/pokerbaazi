@@ -6,10 +6,11 @@ export interface ZoomModalBuyInComponentProps {
   smallBlind: number
   gameId: number
   onModalHide: (handleModal?:boolean) => void
-  onPress: (buyInAMount) => void
-  isLoading: boolean
+  onPress: (buyInAmount) => void
   buyInData: any
   handleBuyInData: any
+  modalLoaderRef: MutableRefObject<ActivityIndicator>
+  modalLoaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   loaderContainerRef: MutableRefObject<View>
 }

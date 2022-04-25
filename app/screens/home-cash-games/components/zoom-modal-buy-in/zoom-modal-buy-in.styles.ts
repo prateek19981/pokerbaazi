@@ -118,6 +118,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BuyInButton: {
+    flexDirection: 'row',
     height: 41,
     width: 176,
     backgroundColor: colors.palette.blue4A,
@@ -209,5 +210,9 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     width: "100%",
+  } as ViewStyle,
+
+  BuyInLoaderContainer: {
+    display: 'none',
   } as ViewStyle,
 })

@@ -14,7 +14,7 @@ export const Logger = {
   },
 
   addLog: (message, logLevel:LogLevel = LogLevel.Info) => {
-    Device.isDebug ? console.log(message) : FileLogger.write(logLevel, message)
+    // Device.isDebug ? console.log(message) : FileLogger.write(logLevel, message)
   },
 
   log: (...messages: any[]) => {
