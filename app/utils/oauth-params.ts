@@ -152,8 +152,6 @@ const getGameLoginParams = async () => {
     device_identifiers: { device_ad_identifier: await getDeviceAdId(), device_fingerprint: getDeviceFingerprintId(), device_unique_id: getDeviceId() },
     device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() }
   }
-  // TODO - remove console when finalized
-  console.log('gameLoginParams', gameLoginParams)
   return gameLoginParams
 }
 
@@ -171,8 +169,6 @@ const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocatio
     user_id_game: await Shield.getSessionId(),
     installed_apps: await AndroidUtils.getApps()
   }
-  // TODO - remove console when finalized
-  console.log('gameLoginLocationCheckParams', gameLoginLocationCheckParams)
   return gameLoginLocationCheckParams
 }
 

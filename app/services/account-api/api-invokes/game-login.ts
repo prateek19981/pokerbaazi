@@ -7,8 +7,7 @@ import { getGameLoginParams } from '@utils'
 
 export class GameLogin implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch game token
-   * @param payload
+   * Function to invoke POST API to fetch game token
    */
   async invoke(): Promise<DefaultResult> {
     const gameLoginParams: GameLoginApiRequest = await getGameLoginParams()
@@ -25,15 +24,13 @@ export class GameLogin implements BaseApiHandler {
   }
 
   transformResponse = (res) => {
-    // TODO - remove console log
-    console.log('game-login response', JSON.stringify(res))
     if (res.status === API_SUCCESS && res.data?.code === 200 && res.data?.response) {
       return res.data?.response
     }
     return res
   }
 
-  transformRequest = (data, headers) => {
+  transformRequest = (data) => {
     return data
   }
 }

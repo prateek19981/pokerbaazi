@@ -61,19 +61,12 @@ const DeviceParamsBlockedModal = ({ onExit }) => {
 
 export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observer(() => {
 
-  // TODO - remove console when finalized
-  console.log('AppBlockModal')
-
   const store = useStores()
   const { isLocationAllowed, isDeviceParamsAllowed, logout } = store.AuthStore
 
   const onExit = () => {
     logout()
   }
-
-  // TODO - remove console when finalized
-  console.log('isLocationAllowed', isLocationAllowed)
-  console.log('isDeviceParamsAllowed', isDeviceParamsAllowed)
 
   if (isLocationAllowed && isDeviceParamsAllowed) {
     return null

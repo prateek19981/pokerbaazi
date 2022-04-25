@@ -8,8 +8,8 @@ import { Sentry } from '../../sentry'
 
 export class GameLoginLocationCheck implements BaseApiHandler {
   /**
-   * Function to invoke GET API to fetch game token
-   * @param payload
+   * Function to invoke POST API to check if device's location or parameters are allowed to continue
+   * @param loginRefNo
    */
   async invoke(loginRefNo): Promise<DefaultResult> {
     const params: BaaziLocationCheck = await getGameLoginLocationCheckParams(loginRefNo)

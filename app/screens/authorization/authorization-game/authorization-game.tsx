@@ -45,7 +45,6 @@ export const AuthorizationGame = observer(() => {
 
   const checkSessionAndLocation = async () => {
     const checkSession = await store.AuthStore.checkPokerSession(true, true)
-    console.log("checkSession", checkSession)
     if (checkSession.networkError) {
       setErrorMessage(translate(`emptyStateMessages.noInternetAvailable2`))
       setGameLoginNetworkError(true)
@@ -59,7 +58,6 @@ export const AuthorizationGame = observer(() => {
     } else {
       setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
       setGameLoginNetworkError(true)
-      console.log("wierd - should not come here")
     }
   }
 

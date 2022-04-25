@@ -163,7 +163,6 @@ const authSessionActions = (self) => ({
 
   checkUserLocation: flow(function* () {
     const locationResult = yield Api.gameLoginLocationCheck(self.sessionId)
-    console.log('locationResult', locationResult)
     if (locationResult?.kind === 'ok') {
       const isLocationAllowed = locationResult?.msg?.isLocationAllowed
       const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
