@@ -73,18 +73,81 @@ export const PokerSetTables = observer(
             dummyTable.replaceDummyTable(data)
           } else if (prevTable) {
             prevTable.changeToNewTable(data)
+          } else {
+            RootNavigation.navigate('SwitchTabs', {
+              screen: 'PokerTableMain',
+              params: {
+                openTableIds: [
+                  {
+                    roomId: data.tableName,
+                    serverAddress: data.serverAddress,
+                    newGameEngine: true,
+                    gameId: data.miniGameTypeId,
+                    id: `${data.uniquePlayerId}`,
+                    lobbyId: 11,
+                    uniquePlayerId: data.uniquePlayerId,
+                    zoomConfigId: data.zoomConfigId,
+                    startingPlayerChips: data.startingPlayerChips,
+                    isSitoutDummyTable: data.isSitoutDummyTable
+                  },
+                ],
+                disableAnimation: true,
+              }
+            })
           }
         } catch (e) {
-          if (store.HomeCashGamesGroupsStore.openingTable) {
-            store.HomeCashGamesGroupsStore.setOpeningTable(false)
-          }
+          // if (openingTable) {
+          //   setOpeningTable(false)
+          // }
           Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
         }
       }
       else if (event === 'join-zoom-game') {
-        if (data.zoomTable) {
-          openPokerTable(data.zoomTable)
+        if (data.isSuccess) {
+          const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+          // const dummyBuyIn = store.PokerTables.openTables.find(table => table.roomId?.includes(`Zoom-buy-in`) && table.zoomConfigId === data.zoomConfigId)
+          if (alreadyOpenTable) {
+            return
+          }
+          // if (dummyBuyIn) {
+          //   dummyBuyIn.replaceDummyBuyInTable(data)
+          //   return
+          // }
+          RootNavigation.navigate('SwitchTabs', {
+            screen: 'PokerTableMain',
+            params: {
+              openTableIds: [
+                {
+                  roomId: `Dummy_${data.uniquePlayerId}`,
+                  serverAddress: '',
+                  newGameEngine: true,
+                  gameId: data.miniGameTypeId,
+                  id: `${data.uniquePlayerId}`,
+                  lobbyId: 11,
+                  uniquePlayerId: data.uniquePlayerId,
+                  zoomConfigId: data.zoomConfigId,
+                  startingPlayerChips: data.playerChips,
+                  isSitoutDummyTable: data.isSitoutDummyTable
+                },
+              ],
+              disableAnimation: true,
+            }
+          })
+        } else {
+          const message = data.message ?? "You have already joined this zoom lobby. Table will be opened soon."
+          if (!store.PokerTables.isFocused) {
+            Alert.alert(
+              message,
+            )
+          }
+          Sentry.log(`Cannot Join Table : ${message}`)
+          // setOpeningTable(false)
         }
+      } else if (event === 'zoom-lobby-quit-game') {
+        // const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
+        // if (openedTable) {
+        //   openedTable.handleZoomLobbyQuit()
+        // }
       }
     }).current
 

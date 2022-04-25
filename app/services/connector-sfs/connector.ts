@@ -64,6 +64,8 @@ import tableGameBalance from './methods/game-table/table-game-balance'
 import setTableSettings from './methods/game-table/set-table-settings'
 import lobbyDetails from './methods/game-table/get-lobby-details'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
+import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
+import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -655,6 +657,8 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
+      [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame
     }
   }
 
@@ -708,7 +712,7 @@ export class SfsConnector extends SfSBaseConnector {
         } else {
           const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
           const eventName = evtParams.cmd
-          if (eventName === CONSTANTS.ZOOM_JOIN_GAME_REQUEST) {
+          if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
             const { configId, miniGameTypeId } = JSON.parse(
               evtParams.room.getVariable('GameRoomProperties')._value,
             )
@@ -879,6 +883,28 @@ export class SfsConnector extends SfSBaseConnector {
     this.autoOpenTableData = {}
   }
 
+  private setJoinedZoomLobbyData(room) {
+    const {
+      isJoinSimilarTableAllowed,
+      maxPlayersPerUser: maxTablesPerUser,
+      configId,
+    } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
+
+    const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn, bigBlind, smallBlind } = JSON.parse(room.getVariable('GameRoomProperties')._value)
+    joinedZoomLobby.set(configId, {
+      isJoinSimilarTableAllowed,
+      maxTablesPerUser,
+      lobbyName: room._name,
+      lobbyAddress: this.address,
+      gameNumberOfSeats,
+      miniGameTypeId,
+      maxBuyIn,
+      minBuyIn,
+      bigBlind,
+      smallBlind
+    })
+  }
+
   setZoomLobbyData(data, restored = false) {
     // This method is just for zoom lobby
     // Saving and connecting to user's lobby when zoom lobby is connected
@@ -888,22 +914,7 @@ export class SfsConnector extends SfSBaseConnector {
           this.joinRoomRequest(tableName)
         }
         const room = this.sfs.getRoomByName(tableName)
-        const {
-          isJoinSimilarTableAllowed,
-          maxPlayersPerUser: maxTablesPerUser,
-          configId,
-        } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
-        const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn } = JSON.parse(room.getVariable('GameRoomProperties')._value)
-        joinedZoomLobby.set(configId, {
-          isJoinSimilarTableAllowed,
-          maxTablesPerUser,
-          lobbyName: room._name,
-          lobbyAddress: this.address,
-          gameNumberOfSeats,
-          miniGameTypeId,
-          maxBuyIn,
-          minBuyIn
-        })
+        this.setJoinedZoomLobbyData(room)
       }
     })
 
@@ -1024,35 +1035,14 @@ export class SfsConnector extends SfSBaseConnector {
     try {
       Logger.addLog(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
-        let configId = null
-        if (evtParams.room.getVariable('GameRoomProperties')) {
-          configId = JSON.parse(evtParams.room?.getVariable('GameRoomProperties')?._value)?.configId ?? null
-        }
-        this.emit('room_joined', { roomName: evtParams.room.name, ...(configId && { configId }) })
+        this.emit('room_joined', { roomName: evtParams.room.name })
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
-          const {
-            isJoinSimilarTableAllowed,
-            maxPlayersPerUser: maxTablesPerUser,
-            configId,
-          } = JSON.parse(evtParams.room.getVariable('ZoomLobbyRoomProperties')._value)
-          const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn } = JSON.parse(
-            evtParams.room.getVariable('GameRoomProperties')._value,
-          )
-
-          joinedZoomLobby.set(configId, {
-            isJoinSimilarTableAllowed,
-            maxTablesPerUser,
-            lobbyName: evtParams.room._name,
-            lobbyAddress: this.address,
-            gameNumberOfSeats,
-            miniGameTypeId,
-            maxBuyIn,
-            minBuyIn
-          })
+          this.setJoinedZoomLobbyData(evtParams.room)
         } else {
           joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
         }
       }
+
       if (evtParams.room?._name === LOBBY_ROOM_NAME) {
         this.isLoginInProgress = false
         this.isConnectionInProgress = false

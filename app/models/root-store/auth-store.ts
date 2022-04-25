@@ -229,10 +229,12 @@ const authSessionActions = (self) => ({
               }
               self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
               if (
-                !zoomLobbyConnector[address]?.sfs?.isConnected ||
-                !zoomLobbyConnector[address]?.isConnected
+                !zoomLobbyConnector?.sfs?.isConnected ||
+                !zoomLobbyConnector?.isConnected
               ) {
                 await zoomLobbyConnector.makeConnectionToServer()
+                zoomLobbyConnector.setZoomLobbyData(newServerRooms[address])
+              } else {
                 zoomLobbyConnector.setZoomLobbyData(newServerRooms[address])
               }
             })

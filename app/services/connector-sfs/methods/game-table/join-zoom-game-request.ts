@@ -19,22 +19,7 @@ async function processJoinTable(this: SfsConnector, params) {
 }
 
 async function processJoinZoomGame(this: SfsConnector, params) {
-  const result = {
-    zoomTable: {
-      roomId: `Dummy_${params.uniquePlayerId}`,
-      serverAddress: '',
-      newGameEngine: true,
-      gameId: params.miniGameTypeId,
-      id: params.uniquePlayerId + uuid(),
-      lobbyId: 11,
-      uniquePlayerId: params.uniquePlayerId,
-      zoomConfigId: params.zoomConfigId,
-      isZoom: true,
-    }
-  }
-
-  this.fireLobbyDataEvent('join-zoom-game', result)
-
+  this.fireLobbyDataEvent('join-zoom-game', params)
 }
 
 export default {

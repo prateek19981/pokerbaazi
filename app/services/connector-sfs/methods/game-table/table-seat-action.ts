@@ -137,7 +137,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 
-  if (userStatus.isFolded) {
+  if (userStatus.isFolded && this.parseString(params.userName) === SfsConnector.username) {
     this.fireAnimationEvent('table-deal-cards-dim-cards', foldDetails)
   } else {
     this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
