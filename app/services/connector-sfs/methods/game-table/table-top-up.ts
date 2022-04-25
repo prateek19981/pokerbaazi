@@ -1,4 +1,3 @@
-import * as SFS2X from 'sfs2x-api'
 import { TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 
@@ -34,11 +33,9 @@ function processTopUp(this: RoomHandler, response) {
 }
 async function topUpRequest(this: RoomHandler, topupAmount) {
   try {
-    const data = new SFS2X.SFSObject()
-    const params = JSON.stringify({
+    const data = {
       topupAmount: topupAmount,
-    })
-    data.putUtfString('data', params)
+    }
     const response: any = await this.emitAsync(
       TOPUP_REQUEST, data, [{
         triggerAction: TOPUP_REQUEST,
