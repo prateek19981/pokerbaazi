@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => StyleSheet.create({
   FriendReferralInfoBlock: {
     marginLeft: 11,
   } as ViewStyle,
@@ -16,7 +16,8 @@ export const styles = StyleSheet.create({
 
   FriendReferralInfoHeading: {
     fontSize: 12,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.white : colors.palette.black00
   } as TextStyle,
 
   RowCentered: {

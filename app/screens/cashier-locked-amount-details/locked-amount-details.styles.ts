@@ -69,7 +69,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     textAlign: 'right',
     lineHeight: 15,
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.greyEB : colors.palette.greyFC,
     width: Device.horizontalScale(88),
   } as TextStyle,
 
@@ -82,7 +82,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DetailAmountText: {
     fontSize: 10,
     textAlign: 'right',
-    marginLeft: 11
+    marginLeft: 11,
+    color: isDark ? colors.palette.white : colors.palette.black00
   } as TextStyle,
 
   RightRowAmount: {
@@ -118,7 +119,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CodeText: {
-    color: colors.palette.blue67,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67,
     fontSize: 12,
     lineHeight: 17,
     fontFamily: fonts.regular,
@@ -131,7 +132,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   NotificationHeaderText: {
-    color: colors.palette.greyFC,
+    color: isDark ? colors.palette.greyEB : colors.palette.greyFC,
     textAlign: 'left',
     fontSize: 12,
     lineHeight: 17,

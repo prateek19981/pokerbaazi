@@ -277,7 +277,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
               ],
             }}
           >
-            <Icon name={'table-arrow-down'} size={10} />
+            <Icon style={styles.Arrow} name={'table-arrow-down'} size={10} />
           </Animated.View>
         )
       }

@@ -1,8 +1,8 @@
 import { StyleSheet } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => StyleSheet.create({
   MoreFriendsBanner: {
     height: 150,
     width: '100%',
@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   MoreFriendsText: {
     fontFamily: fonts.medium,
     fontSize: 16,
-    color: colors.palette.black110,
+    color: isDark ? colors.palette.white : colors.palette.black110,
   },
 
   JourneySectionBlock: {
@@ -43,6 +43,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 16,
     marginLeft: 4,
+    color: isDark ? colors.palette.white : colors.palette.black00
   },
 
   MoneyImage: {

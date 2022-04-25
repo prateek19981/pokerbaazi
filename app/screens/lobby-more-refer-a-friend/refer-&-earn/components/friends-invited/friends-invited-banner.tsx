@@ -7,11 +7,14 @@ import { images } from '@utils'
 import { useStores } from '@models'
 import MaskGroupIcon from '../../assets/mask-group.svg'
 
-import { styles } from './friends-invited-banner.styles'
+import { makeStyles } from './friends-invited-banner.styles'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
 const FriendsInvitedBanner: React.FunctionComponent = observer(() => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { referralCode } = store.ReferralStore
 
   return (

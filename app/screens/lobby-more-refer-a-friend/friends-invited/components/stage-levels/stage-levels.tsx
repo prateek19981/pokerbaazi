@@ -7,10 +7,13 @@ import { images } from '@utils'
 import { translate } from '@translate'
 
 import { StageLevelProps } from './stage-levels.props'
-import { styles } from './stage-levels.styles'
+import { makeStyles } from './stage-levels.styles'
+import { useTheme } from '@theme'
 
 const StageLevels: React.FunctionComponent<StageLevelProps> = observer(props => {
   const { data, onPressNudge, item } = props
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const renderPokeFriendsButton = title => {
     return (
       <CustomTouchableOpacity style={styles.NudgeButton} onPress={() => onPressNudge(title, item.referralName)}>

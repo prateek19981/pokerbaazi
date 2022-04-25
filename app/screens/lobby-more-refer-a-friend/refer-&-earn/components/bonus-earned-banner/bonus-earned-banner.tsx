@@ -6,9 +6,9 @@ import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './bonus-earned-banner.styles'
+import { makeStyles } from './bonus-earned-banner.styles'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { useTheme, Icon } from '@theme'
 
 interface BonusEarnedBannerProps{
   onPressBonusInfoIcon: () => void
@@ -16,6 +16,8 @@ interface BonusEarnedBannerProps{
 
 const BonusEarnedBanner = observer((props:BonusEarnedBannerProps) => {
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
   const { referralCode } = store.ReferralStore
 
   return (

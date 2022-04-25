@@ -118,5 +118,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListView: {
     zIndex: 1
-  } as ViewStyle
+  } as ViewStyle,
+
+  Arrow: {
+    color: isDark ? colors.palette.white : colors.palette.grey9E
+  }
 })
