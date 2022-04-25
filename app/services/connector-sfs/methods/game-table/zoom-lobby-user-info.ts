@@ -5,21 +5,21 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
     const { miniGameTypeId, zoomConfigId } = params
     params.userTablesInfo.forEach((info) => {
-      if (info.previousStatus === 'Disconnected') {
+      if (info.previousStatus === 'Disconnected' && info.tableInfo) {
         // Open table
         const data = {
           ...info.tableInfo,
           uniquePlayerId: info.uniquePlayerId,
-          startingPlayerChips: info.chipBalance,
+          startingPlayerChips: parseFloat(info.chipBalance),
           miniGameTypeId,
           zoomConfigId,
         }
         this.fireLobbyDataEvent('zoom-go-to-table', data)
-      } else if (info.previousStatus === 'Sitout') {
+      } else {
         // Open dummy table
         const data = {
           uniquePlayerId: info.uniquePlayerId,
-          playerChips: info.chipBalance,
+          playerChips: parseFloat(info.chipBalance),
           miniGameTypeId,
           zoomConfigId,
           isSitoutDummyTable: true,
