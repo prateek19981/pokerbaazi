@@ -690,12 +690,14 @@ export class SfsConnector extends SfSBaseConnector {
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
-        const previousTableNameArr = data.respList.map((i) => i.previousTableName)
+        const previousTableInfoArr = data.respList.map((i) => `${i.previousTableName}-${i.id}`)
 
-        if (previousTableNameArr.length > 0) {
-          previousTableNameArr.forEach((previousTableName) => {
-            if (joinedRoom[previousTableName]) {
-              joinedRoom[previousTableName].handleExtensionResponse(evtParams)
+        if (previousTableInfoArr.length > 0) {
+          previousTableInfoArr.forEach((previousTableInfo) => {
+            const [previousTableName, uniquePlayerId] = previousTableInfo.split('-')
+            const tableName = joinedRoom[uniquePlayerId] ? uniquePlayerId : joinedRoom[previousTableName] ? previousTableName : null
+            if (tableName) {
+              joinedRoom[tableName].handleExtensionResponse(evtParams)
             }
           })
         }
