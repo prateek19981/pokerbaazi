@@ -526,6 +526,7 @@ const pokerTableModelHooks = (self) => ({
       yield self.connect(true)
 
     } catch (e) {
+      console.error(e)
       Logger.addLog(`Error in change to new table - ${e}`)
     }
   }),
@@ -671,7 +672,7 @@ const pokerTableModelHooks = (self) => ({
     self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
     self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
     self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
-    self.c.destroy()
+    // self.c.destroy()
   },
 })
 

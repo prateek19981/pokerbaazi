@@ -19,10 +19,11 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
         // Open dummy table
         const data = {
           uniquePlayerId: info.uniquePlayerId,
-          startingPlayerChips: info.chipBalance,
+          playerChips: info.chipBalance,
           miniGameTypeId,
           zoomConfigId,
-          isSitoutDummyTable: true
+          isSitoutDummyTable: true,
+          isSuccess: true
         }
         this.fireLobbyDataEvent('join-zoom-game', data)
       }
