@@ -189,6 +189,7 @@ export class RoomHandler extends SfSBaseConnector {
   protected isTableShifted = false
   protected bustOutShown = false
   protected findingOpponentTimeout = null
+  protected tableInitialized = false
   /**
    * seatConfirmEventReceived is set to true only when
    * we have received isGameStarted as true in game.seatInfo event
@@ -328,6 +329,12 @@ export class RoomHandler extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     // console.log(evtParams.cmd, JSON.parse(evtParams.params.getUtfString('data')) || {}, this.sfs.mySelf?.name)
+    if (!this.tableInitialized && evtParams.cmd !== CONSTANTS.TABLE_INIT_REQUEST) {
+      return
+    }
+
+    this.tableInitialized = ![CONSTANTS.TABLE_QUIT_REQUEST].includes(evtParams.cmd)
+
     this.setGameHandId(evtParams)
 
     try {
