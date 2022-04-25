@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, SfsConnector, joinedRoom } from '@services'
+import { joinedRoom, joinedZoomLobby, RoomHandler, SfsConnector } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -188,9 +188,10 @@ const pokerTableModelHooks = (self) => ({
     gameState.state.userSeats = userSeats
     gameState.state.gameBigBlind = zoomLobbyProperties.bigBlind
     gameState.state.gameSmallBlind = zoomLobbyProperties.smallBlind
+    gameState.state.isZoomGame = true
 
     self.room.fireDataEvent('table-init')
-    self.room.fireAnimationEvent('table-init', { ...gameState.state, isDummyTable: true, isZoomGame: true, })
+    self.room.fireAnimationEvent('table-init', { ...gameState.state, isDummyTable: true })
     if (self.isSitoutDummyTable) {
       const reJoin = { isAutoSitout: false }
       self.sitOutAmount = self.startingPlayerChips
@@ -511,6 +512,7 @@ const pokerTableModelHooks = (self) => ({
 
       if (!self.blocksReady) {
         self.replacingTableData = data
+        return
       }
 
       if (self.isSitoutDummyTable) {
@@ -798,9 +800,9 @@ const pokerTableEventActions = (self) => ({
     self.sitOutRefId = null
   },
 
-  joinSimilarTable() {
+  joinSimilarTable: async function () {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
   }
 })
 

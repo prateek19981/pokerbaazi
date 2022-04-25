@@ -36,13 +36,15 @@ async function processJoinZoomGame(this: SfsConnector, params) {
 
   this.fireLobbyDataEvent('join-zoom-game', result)
 
+  return result
+
 }
 
 async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin, refId) {
   try {
     const params = {
       buyInAmount: buyInAmount,
-      numOfTablesToJoin: 0,
+      numOfTablesToJoin: 1,
       enableAutoTopup: false,
       id: refId ?? 0,
       rejoin: rejoin ?? false

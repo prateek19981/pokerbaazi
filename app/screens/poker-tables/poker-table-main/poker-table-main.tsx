@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { BackHandler, InteractionManager, View } from 'react-native'
+import { Alert, BackHandler, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -96,7 +96,55 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       } else if (gameState.state?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
       } else if (gameState.state?.isZoomGame) {
-        store.PokerTables.activeTable.joinSimilarTable()
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
+        store.PokerTables.setJoinSimilarInProgress(false)
+        if (joinSimilarResponse.errorCode) {
+          Alert.alert(
+            'Information',
+            'No similar table found!',
+            [
+              {
+                text: "Cancel",
+                style: "cancel"
+              },
+              {
+                text: "Lobby",
+                style: "default",
+                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+              }
+            ]
+          )
+        }
+      }
+      else {
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const table = await store.PokerTables.joinTable()
+        if (!table) {
+          store.PokerTables.setJoinSimilarInProgress(false)
+          Alert.alert(
+            'Information',
+            'No similar table found!',
+            [
+              {
+                text: "Cancel",
+                style: "cancel"
+              },
+              {
+                text: "Lobby",
+                style: "default",
+                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+              }
+            ]
+          )
+        } else {
+          if (blockerRef?.current) {
+            await blockerRef.current.show(200, 'Joining a table...', 'cash')
+          }
+          store.PokerTables.setJoinSimilarInProgress(false)
+          store.PokerTables.setActiveTable(table)
+          navigation.navigate(table.id, { disableAnimation: true })
+        }
       }
       trackCustomEvent(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
         miniGameTypeId: store.PokerTables.activeTable?.gameId,
