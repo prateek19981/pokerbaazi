@@ -119,6 +119,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   initializeConnector: () => {
+    self.isDummy = false
     const [address] = self.serverAddress.split(';')
     self.connector = config.SFS_SERVER.address === address ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(address)
     if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
@@ -665,16 +666,17 @@ const pokerTableModelHooks = (self) => ({
   },
 
   destroyConnector: () => {
-    self.connector.removeListener('connected', self.connectedListener)
-    self.connector.removeListener('disconnected', self.disconnectedListener)
-    self.connector.removeListener('connection_failed', self.disconnectedListener)
-    self.connector.removeListener('login_success', self.loginSuccessListener)
-    self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
-    self.room.removeListener('auto_quit_table', self.quitTableListener)
-    self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
-    self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
-    self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
-    // self.c.destroy()
+    if (!self.isDummy) {
+      self.connector.removeListener('connected', self.connectedListener)
+      self.connector.removeListener('disconnected', self.disconnectedListener)
+      self.connector.removeListener('connection_failed', self.disconnectedListener)
+      self.connector.removeListener('login_success', self.loginSuccessListener)
+      self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
+      self.room.removeListener('auto_quit_table', self.quitTableListener)
+      self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
+      self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
+      self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
+    }
   },
 })
 
