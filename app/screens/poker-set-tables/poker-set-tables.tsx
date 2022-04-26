@@ -67,7 +67,7 @@ export const PokerSetTables = observer(
         RootNavigation.navigate('SwitchTabs', {
           screen: 'PokerTableMain',
           params: {
-            openTableIds: [data],
+            openTableIds: data,
             disableAnimation: true,
           }
         })
