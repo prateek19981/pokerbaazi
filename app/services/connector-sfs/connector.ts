@@ -64,6 +64,7 @@ import lobbyDetails from './methods/game-table/get-lobby-details'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
+import { roomManager } from './room-manager'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -500,12 +501,6 @@ export class RoomHandler extends SfSBaseConnector {
   }
 }
 
-interface JoinedRooms {
-  [name: string]: RoomHandler
-}
-
-export const joinedRoom: JoinedRooms = {}
-
 export class SfsConnector extends SfSBaseConnector {
   private readonly address: string
   protected connected = false
@@ -684,9 +679,9 @@ export class SfsConnector extends SfSBaseConnector {
         if (previousTableInfoArr.length > 0) {
           previousTableInfoArr.forEach((previousTableInfo) => {
             const [previousTableName, uniquePlayerId] = previousTableInfo.split('-')
-            const tableName = joinedRoom[uniquePlayerId] ? uniquePlayerId : joinedRoom[previousTableName] ? previousTableName : null
-            if (tableName) {
-              joinedRoom[tableName].handleExtensionResponse(evtParams)
+            const room = roomManager.getRoomUsingRoomId(uniquePlayerId) || roomManager.getRoomUsingRoomId(previousTableName)
+            if (room) {
+              room.roomHandler.handleExtensionResponse(evtParams)
             }
           })
         }
@@ -698,8 +693,9 @@ export class SfsConnector extends SfSBaseConnector {
       ) {
         this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
-        if (joinedRoom[evtParams?.room?._name]) {
-          joinedRoom[evtParams.room._name].handleExtensionResponse(evtParams)
+        const room = roomManager.getRoomUsingRoomId(evtParams?.room?._name)
+        if (room) {
+          room.roomHandler.handleExtensionResponse(evtParams)
         } else {
           const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
           const eventName = evtParams.cmd
@@ -900,7 +896,7 @@ export class SfsConnector extends SfSBaseConnector {
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
           this.setJoinedZoomLobbyData(evtParams.room)
         } else {
-          joinedRoom[evtParams.room._name].setRoomData(this.sfs, evtParams.room)
+          roomManager.getRoomUsingRoomId(evtParams.room._name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
         }
       }
 

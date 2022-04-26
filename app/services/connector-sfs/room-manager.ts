@@ -1,0 +1,70 @@
+import { RoomHandler } from './connector'
+
+export class JoinedRoom {
+  uniquePlayerId: string
+  roomId: string
+  roomHandler: RoomHandler
+
+  constructor(uniquePlayerId, roomId) {
+    this.uniquePlayerId = uniquePlayerId
+    this.roomId = roomId
+    this.roomHandler = new RoomHandler()
+  }
+
+}
+
+interface JoinedRooms {
+  [name: string]: JoinedRoom
+}
+
+export class RoomManager {
+  private joinedRooms: JoinedRooms = {}
+  private static roomManager: RoomManager
+
+  static getInstance() {
+    if (!this.roomManager) {
+      this.roomManager = new RoomManager()
+    }
+    return this.roomManager
+  }
+
+  getRoomUsingUniquePlayerId (uniquePlayerId) {
+    return this.joinedRooms[uniquePlayerId]
+  }
+
+  getRoomUsingRoomId (roomId) {
+    return Object.values(this.joinedRooms).find(value => value.roomId === roomId)
+  }
+
+  createRoom(uniquePlayerId, roomId) {
+    if (!this.joinedRooms[uniquePlayerId]) {
+      this.joinedRooms[uniquePlayerId] = new JoinedRoom(uniquePlayerId, roomId)
+    }
+    return this.joinedRooms[uniquePlayerId]
+  }
+
+  deleteRoom(uniquePlayerId) {
+    this.joinedRooms[uniquePlayerId] = undefined
+    delete this.joinedRooms[uniquePlayerId]
+  }
+
+  replaceRoomId(previousRoomId, newRoomId) {
+    const previousRoom = this.getRoomUsingRoomId(previousRoomId)
+    if (previousRoom) {
+      previousRoom.roomId = newRoomId
+    }
+    return previousRoom
+  }
+
+  replaceUniquePlayerId(previousUniquePlayerId, newUniquePlayerId) {
+    if (this.joinedRooms[previousUniquePlayerId]) {
+      this.joinedRooms[previousUniquePlayerId].uniquePlayerId = newUniquePlayerId
+      this.joinedRooms[newUniquePlayerId] = this.joinedRooms[previousUniquePlayerId]
+      this.deleteRoom(previousUniquePlayerId)
+    }
+    return this.joinedRooms[newUniquePlayerId]
+  }
+
+}
+
+export const roomManager = RoomManager.getInstance()

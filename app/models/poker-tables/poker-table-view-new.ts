@@ -1,10 +1,9 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedRoom, joinedZoomLobby, RoomHandler, SfsConnector } from '@services'
+import { joinedZoomLobby, RoomHandler, SfsConnector, roomManager } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
-import unset from 'lodash/unset'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '../../services/logger'
 import { config } from '@config'
@@ -125,9 +124,7 @@ const pokerTableModelHooks = (self) => ({
     if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
       self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
     }
-    if (!joinedRoom[self.roomId]) {
-      self.initializeRoom()
-    }
+    self.initializeRoom()
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('login_success', self.lobbyConnectedListener)
     self.rootStore.sfsLobbyConnector && self.rootStore.sfsLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
@@ -149,8 +146,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   initializeRoom: () => {
-    joinedRoom[self.roomId] = new RoomHandler()
-    self.room = joinedRoom[self.roomId]
+    self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId).roomHandler
   },
 
   dummyTableInit: () => {
@@ -446,9 +442,7 @@ const pokerTableModelHooks = (self) => ({
       playerHide.seatId = seatId
     }
     self.room.fireAnimationEvent('table-player-hide', playerHide)
-    joinedRoom[`Zoom-buy-in-${currentIndex}`] = joinedRoom[self.roomId]
-    joinedRoom[self.roomId] = undefined
-    unset(joinedRoom, self.roomId)
+    roomManager.deleteRoom(self.uniquePlayerId)
     // useGameState is not a React hook
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const tableGameState = useGameState(self.roomId)
@@ -467,9 +461,7 @@ const pokerTableModelHooks = (self) => ({
     useGameState(roomId)
 
     // Shifting RoomHandler instance to current room
-    joinedRoom[roomId] = joinedRoom[self.roomId]
-    joinedRoom[self.roomId] = undefined
-    unset(joinedRoom, self.roomId)
+    roomManager.replaceRoomId(self.roomId, roomId)
     self.roomId = roomId
     self.startingPlayerChips = data.startingPlayerChips
     self.uniquePlayerId = data.uniquePlayerId
@@ -501,9 +493,7 @@ const pokerTableModelHooks = (self) => ({
         // Cleaning the previous game state
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
-        joinedRoom[data.roomId] = joinedRoom[self.roomId]
-        joinedRoom[self.roomId] = undefined
-        unset(joinedRoom, self.roomId)
+        roomManager.replaceRoomId(self.roomId, data.roomId)
 
         // Creating new game state
         self.roomId = data.roomId
@@ -653,7 +643,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   destroy: () => {
-    unset(joinedRoom, self.roomId)
+    roomManager.deleteRoom(self.uniquePlayerId)
     destroy(self)
   },
 
