@@ -436,18 +436,19 @@ const pokerTableModelHooks = (self) => ({
     self.setUserKickedOut(true)
     self.sitOutRefId = null
     const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
+    const roomId = `Zoom-buy-in-${currentIndex}`
     const playerHide = { timestamp: null, seatId: 0 }
     const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
     if (seatId) {
       playerHide.seatId = seatId
     }
     self.room.fireAnimationEvent('table-player-hide', playerHide)
-    roomManager.deleteRoom(self.uniquePlayerId)
+    roomManager.replaceRoomId(self.roomId, roomId)
     // useGameState is not a React hook
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const tableGameState = useGameState(self.roomId)
     tableGameState.resetGameState(self.roomId)
-    self.roomId = `Zoom-buy-in-${currentIndex}`
+    self.roomId = roomId
     // Check - shift seats or not?
   },
 
