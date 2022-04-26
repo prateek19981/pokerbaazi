@@ -138,7 +138,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PrizeListTitle: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.grey9A,
   } as ViewStyle,

@@ -258,9 +258,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const exitTableHandler = debounce(() => {
     const userSeated = gameState?.state?.userSeated
-    if (commonModalRef?.current) {
-      commonModalRef.current.hide()
-    }
+    commonModalRef.current?.hide()
 
     if (store.PokerTables.activeTable) {
       store.PokerTables.activeTable.setExitInProgress(true)

@@ -87,7 +87,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.greyFC,
     alignSelf: 'flex-start',
     justifyContent: 'flex-start',
-    fontFamily: fonts.light
+    fontFamily: fonts.regular
   } as TextStyle,
 
   RowContainerCentered: {

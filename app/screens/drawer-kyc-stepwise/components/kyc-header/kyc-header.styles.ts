@@ -76,7 +76,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TabTextLight: {
     fontSize: 12,
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     color: colors.cardViewPrimaryLabelColor,
   } as TextStyle
 })

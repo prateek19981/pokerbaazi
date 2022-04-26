@@ -14,7 +14,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
       result.zoomTable = {
         uniquePlayerId: info.uniquePlayerId,
         startingPlayerChips: parseFloat(info.chipBalance),
-        isSitoutDummyTable: !info.tableInfo,
+        isSitOutDummyTable: !info.tableInfo,
         isSuccess: !info.tableInfo,
         lobbyId: 11,
         isZoom: true,

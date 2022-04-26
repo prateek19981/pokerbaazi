@@ -123,7 +123,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   OptionText: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.grey9E
   } as TextStyle,

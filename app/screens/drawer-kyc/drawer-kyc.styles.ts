@@ -82,7 +82,7 @@ export const styles = StyleSheet.create({
   IconSubText: {
     color: colors.palette.greyFC,
     fontSize: 10,
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     lineHeight: 15
   } as TextStyle,
 

@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TableButtonTitle: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     color: colors.palette.grey9E,
     lineHeight: 17,
     fontSize: 12,

@@ -114,7 +114,7 @@ export const styles = StyleSheet.create({
   FilterText: {
     fontSize: 12,
     lineHeight: 17,
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     color: colors.palette.white86,
   } as TextStyle,
 })

@@ -102,7 +102,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (!store.PokerTables.canJoinTables) {
       return showAlert()
     }
-    store.HomeCashGamesGroupsStore.setZoomLobby(item.roomName, item.serverAddress)
+    store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
     zoomGameSelected.current = item
     zoomGameBuyInRef.current.show(item)
   }

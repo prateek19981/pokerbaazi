@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
-    fontFamily: fonts.light
+    fontFamily: fonts.regular
   } as TextStyle,
 
   IconContainer: {

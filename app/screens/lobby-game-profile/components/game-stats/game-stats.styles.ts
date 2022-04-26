@@ -239,7 +239,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 7,
     color: colors.inverseBlackWhiteColor
   },
-  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.light, color: colors.inverseBlackWhiteColor },
+  ScoreSubText: { fontSize: 16, lineHeight: 19.2, fontFamily: fonts.regular, color: colors.inverseBlackWhiteColor },
 
   ListItemContainer: {
     marginVertical: 10,
