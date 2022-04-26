@@ -402,7 +402,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     let updatedData = data
     try { // No need to join lobby again in case of join similar
       if (!data.alreadyJoined) {
-        await store.HomeCashGamesGroupsStore.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+        await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
         const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
         updatedData = { ...data, ...response }
       }
@@ -421,7 +421,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current?.hide()
-    handleModal && store.HomeCashGamesGroupsStore.leaveZoomLobby()
+    handleModal && store.PokerTables.leaveZoomLobby()
     hideLoader()
     hideModalLoader()
   }).current
@@ -429,7 +429,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
 
-    store.HomeCashGamesGroupsStore.joinZoomGameRequest(
+    store.PokerTables.joinZoomGameRequest(
       buyInAmount,
       zoomGameSelected.current.roomName,
       zoomGameSelected.current.serverAddress,

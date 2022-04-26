@@ -667,7 +667,7 @@ const pokerTableModelHooks = (self) => ({
     // yield self.connect()
   }),
 
-  exit: () => {
+  exit: flow(function*() {
     try {
       if (self.room.userList.length === 1) {
         self.c.leaveSeat()
@@ -675,7 +675,7 @@ const pokerTableModelHooks = (self) => ({
         self.c.quit()
       }
     } catch (err) {}
-  },
+  }),
 
   destroy: () => {
     unset(joinedRoom, self.roomId)

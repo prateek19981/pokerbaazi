@@ -1,12 +1,16 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
+import { v4 as uuid } from 'uuid'
+
+import { convertNumberToCommasKLC } from '@utils'
+import { MAX_OPEN_TABLES } from '@constants'
+import { Sentry } from '@services'
+import { config } from '@config'
+
+import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
-import { convertNumberToCommasKLC } from '@utils'
-import { MAX_OPEN_TABLES } from '@constants'
 import { PokerTableViewNewModel } from './poker-table-view-new'
-import { v4 as uuid } from 'uuid'
-import { Sentry } from '@services'
 
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
@@ -251,8 +255,9 @@ const pokerTableMainActions = (self) => ({
   exitAllTables: flow(function*(quitTable = false) {
     if (self.openTables.length) {
       self.setActiveTable(null)
-      if (quitTable)
+      if (quitTable) {
         yield Promise.all(self.openTables.map(table => table.exit()))
+      }
       self.openTables.forEach(table => detach(table))
       self.openTables.forEach(table => table.setWillDestroy(true))
     }
@@ -449,6 +454,9 @@ const pokerTableMainInstances = () => ({
   isFocused: false,
   isEventQueueEnabled: false,
   loadUserTables: false,
+
+  zoomLobbyName: '',
+  zoomLobbyAddress: ''
 })
 
 const pokerTableModalProps = {
@@ -545,6 +553,69 @@ const pokerTableSettingsActions = self => ({
 
 })
 
+const zoomTableMainActions = (self) => ({
+
+  setZoomLobby: function (name, address) {
+    self.zoomLobbyAddress = address
+    self.zoomLobbyName = name
+  },
+
+  joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+
+    const sfsConnector = self.env.getSfsLobbyConnector()
+    self.rootStore.setSfsLobbyConnector(sfsConnector)
+    // Connecting to Main lobby if it's not connected
+    if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+      const user = yield getFirebaseUser()
+      const firebaseIdToken = yield user.getIdToken(false)
+      yield sfsConnector.makeConnectionToServer(user.displayName, firebaseIdToken)
+    }
+
+    const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
+    if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
+      self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
+    }
+    self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
+    if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
+      const loginSuccessListener = async () => {
+        await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      }
+      yield zoomLobbyConnector.makeConnectionToServer(null, null, loginSuccessListener)
+
+    } else {
+      yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+    }
+  }),
+
+  leaveZoomLobby: flow(function* () {
+    const roomJoined = self.env.sfsConnector[self.zoomLobbyAddress].sfs.getRoomByName(self.zoomLobbyName)
+    if (roomJoined) {
+      yield self.env.sfsConnector[self.zoomLobbyAddress].leaveRoomRequest(self.zoomLobbyName)
+    }
+    self.setZoomLobby('', '')
+  }),
+
+  joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, refId = 0) {
+    try {
+      const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
+      if (currentRoom?._isJoined) {
+        yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
+      } else {
+      // Join the Zoom lobby before sending the request for game table in case of bust out
+        const onRoomJoined = ({ roomName }) => {
+          if (roomName === zoomLobbyName) {
+            self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
+          }
+        }
+        self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
+        yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
+      }
+    } catch (e) {
+      console.log(e, 'Error in Joining game')
+    }
+  })
+})
+
 export const PokerTableMainModel = types
   .model('OpenGameTable')
   .extend(withRootStore)
@@ -555,5 +626,6 @@ export const PokerTableMainModel = types
   .actions(pokerTableMainActions)
   .props(pokerTableModalProps)
   .actions(pokerTableSettingsActions)
+  .actions(zoomTableMainActions)
 
 export interface PokerTableMain extends Instance<typeof PokerTableMainModel> {}

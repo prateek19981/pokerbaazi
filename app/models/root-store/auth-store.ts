@@ -459,6 +459,7 @@ const authSessionActions = (self) => ({
     self.rootStore.WalletTransactionStore.clearTransactionsData()
     self.rootStore.PaymentStore.clearPaymentData()
     self.rootStore.BiometricsStore.toggleBiometrics(false, false)
+    self.rootStore.PokerTables.exitAllTables(false)
   }),
 
   onLoginError: flow(function* () {
