@@ -156,9 +156,10 @@ const pokerTableModelHooks = (self) => ({
     if (!zoomLobbyProperties) {
       return
     }
+    const seatId = self.room.previousUserSeatId ?? 0
     const userSeats = [
       {
-        seatId: 0,
+        seatId,
         userId: self.rootStore.AuthStore.userId,
         avatarId: self.rootStore.AuthStore.avatarId,
         username: SfsConnector.username,
@@ -180,7 +181,7 @@ const pokerTableModelHooks = (self) => ({
     gameState.state.gameNumberOfCards = gameNumberOfCards
     gameState.state.userSeated = true
     gameState.state.userInGame = false
-    gameState.state.userSeatId = 0
+    gameState.state.userSeatId = seatId
     gameState.state.userSeats = userSeats
     gameState.state.gameBigBlind = zoomLobbyProperties.bigBlind
     gameState.state.gameSmallBlind = zoomLobbyProperties.smallBlind

@@ -360,7 +360,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         // only for this case, we will get 'rejoin' status
         // Do nothing if user is folded and rejoins
         // Changing status to none so that user will be active when user is 'sit-out' and rejoins
-        if (meta.statusName.label === 'fold' && statusName === 'rejoin') return
+        // Ignore in case of zoom if user is folded and statusName is inuse coming from seat-info
+        if (meta.statusName.label === 'fold' && (statusName === 'rejoin' || statusName === "inuse")) return
 
         if (meta.statusName.label === 'sitOut' && statusName === 'rejoin') {
           statusName = 'none'
