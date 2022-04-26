@@ -2,38 +2,45 @@ import { ZOOM_JOIN_GAME_REQUEST, ZOOM_JOIN_TABLE_REQUEST } from '../sfs-connecto
 import { SfsConnector } from '../../connector'
 import { v4 as uuid } from 'uuid'
 
-async function processJoinTable(this: SfsConnector, params) {
+async function processJoinTable(this: SfsConnector, response) {
   const result = {
     zoomTable: null,
     error: null,
   }
-  result.zoomTable = params
+
+  result.zoomTable = {
+    roomId: response.tableName,
+    serverAddress: response.serverAddress,
+    uniquePlayerId: response.uniquePlayerId,
+    previousTableName: response.previousTableName,
+    startingPlayerChips: response.playerChips || 0
+  }
   this.fireLobbyDataEvent('zoom-go-to-table', result)
 }
 
-async function processJoinZoomGame(this: SfsConnector, params) {
+async function processJoinZoomGame(this: SfsConnector, response) {
   const result = {
     zoomTable: null,
     errorCode: null,
     message: null
   }
-  if (params.isSuccess) {
+  if (response.isSuccess) {
     result.zoomTable = {
-      roomId: String(params.uniquePlayerId),
+      roomId: String(response.uniquePlayerId),
       serverAddress: '',
       newGameEngine: true,
-      gameId: params.miniGameTypeId,
-      id: params.uniquePlayerId + uuid(),
+      gameId: response.miniGameTypeId,
+      id: response.uniquePlayerId + uuid(),
       lobbyId: 11,
-      uniquePlayerId: params.uniquePlayerId,
-      zoomConfigId: params.zoomConfigId,
+      uniquePlayerId: response.uniquePlayerId,
+      zoomConfigId: response.zoomConfigId,
       isZoom: true,
       isDummy: true,
-      startingPlayerChips: params.playerChips || 0
+      startingPlayerChips: response.playerChips || 0
     }
   } else {
-    result.errorCode = params.errorCode
-    result.message = params.message
+    result.errorCode = response.errorCode
+    result.message = response.message
   }
 
   this.fireLobbyDataEvent('join-zoom-game', result)

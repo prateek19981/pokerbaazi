@@ -1,9 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
-import { v4 as uuid } from 'uuid'
 
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
-import { Sentry } from '@services'
 import { config } from '@config'
 
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -158,55 +156,6 @@ const pokerTableMainActions = (self) => ({
 
     } catch (e) {
       console.log('main error', e)
-    }
-  }),
-
-  joinZoomTable: flow(function*(buyInAmount) {
-    if (!self.canJoinTables) return null
-    if (!self.activeTable) return null
-    try {
-      let resolver, reject
-      const promise = new Promise((resolve, _reject) => { resolver = resolve; reject = _reject })
-      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-        self.rootStore.zoomLobbyConnector[address].once('join_similar_table', (data) => {
-          resolver(data)
-        })
-      })
-
-      self.activeTable.c.joinSimilar(buyInAmount)
-
-      const timer = setTimeout(() => {
-        reject('Request Timeout')
-      }, 10000)
-      const tableData = yield promise
-
-      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
-      })
-      clearTimeout(timer)
-
-      if (tableData.isJoinSimilartable && tableData.tableName) {
-        const tableInfo = {
-          roomId: tableData.tableName,
-          serverAddress: tableData.serverAddress,
-          newGameEngine: true,
-          gameId: tableData.miniGameTypeId,
-          id: tableData.tableName.replaceAll(' ', '-') + uuid(),
-          lobbyId: 11
-        }
-
-        const table = PokerTableViewNewModel.create(tableInfo)
-        self.openTables.push(table)
-
-        return table
-      }
-      return null
-    } catch (e) {
-      Object.keys(self.rootStore.zoomLobbyConnector).forEach(address => {
-        self.rootStore.zoomLobbyConnector[address].removeAllListeners('join_similar_table')
-      })
-      Sentry.log(`Join Similar issue - ${JSON.stringify(e)}`)
-      return null
     }
   }),
 

@@ -141,7 +141,6 @@ import {
   PokerSchoolGuestAutoLogout,
 } from '@screens'
 import * as styles from './app-navigator.styles'
-import { ZoomTableStub } from '../../screens/poker-tables/poker-table-main/components/zoom-table-stub/zoom-table-stub'
 import { useTheme } from '@theme'
 import { BlurView } from '@react-native-community/blur'
 
@@ -395,7 +394,6 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name={'ZoomTableStub'} component={ZoomTableStub} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
