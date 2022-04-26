@@ -33,7 +33,9 @@ export class RoomManager {
   }
 
   getRoomUsingRoomId (roomId) {
-    return Object.values(this.joinedRooms).find(value => value.roomId === roomId)
+    return Object.values(this.joinedRooms).find(
+      value => String(value.roomId) === String(roomId)
+    )
   }
 
   createRoom(uniquePlayerId, roomId) {
@@ -48,8 +50,8 @@ export class RoomManager {
     delete this.joinedRooms[uniquePlayerId]
   }
 
-  replaceRoomId(previousRoomId, newRoomId) {
-    const previousRoom = this.getRoomUsingRoomId(previousRoomId)
+  replaceRoomId(uniquePlayerId, newRoomId) {
+    const previousRoom = this.getRoomUsingUniquePlayerId(uniquePlayerId)
     if (previousRoom) {
       previousRoom.roomId = newRoomId
     }

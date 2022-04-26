@@ -292,6 +292,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const loaderRef = useRef<View>(null)
   const loaderContainerRef = useRef<View>(null)
   const zoomGameSelected = useRef(null)
+  const buyInEnabledRef = useRef(true)
 
   const store = useStores()
   const [data, setData] = useState({
@@ -384,16 +385,17 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   }).current
 
   const hideLoader = useRef(() => {
-    loaderContainerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+    loaderContainerRef.current?.setNativeProps({ display: 'none' })
     loaderRef.current?.setNativeProps({ animating: false })
   }).current
 
   const showLoader = useRef(() => {
-    loaderContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderContainerRef.current?.setNativeProps({ display: 'flex' })
     loaderRef.current?.setNativeProps({ animating: true })
   }).current
 
   const show = useRef(async (data) => {
+    buyInEnabledRef.current = true
     zoomGameSelected.current = data
     console.log(JSON.stringify(data))
     showModalLoader()
@@ -428,15 +430,16 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
   const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
-
-    await store.PokerTables.joinZoomGameRequest(
-      buyInAmount,
-      zoomGameSelected.current.roomName,
-      zoomGameSelected.current.serverAddress,
-      !!zoomGameSelected.current.sitOutRefId,
-      zoomGameSelected.current.sitOutRefId,
-    )
-
+    if (buyInEnabledRef.current) {
+      buyInEnabledRef.current = false
+      await store.PokerTables.joinZoomGameRequest(
+        buyInAmount,
+        zoomGameSelected.current.roomName,
+        zoomGameSelected.current.serverAddress,
+        !!zoomGameSelected.current.sitOutRefId,
+        zoomGameSelected.current.sitOutRefId,
+      )
+    }
     hide(false)
   }).current
 

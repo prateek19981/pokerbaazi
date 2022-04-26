@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, SfsConnector, roomManager } from '@services'
+import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -369,6 +369,8 @@ const pokerTableModelHooks = (self) => ({
         self.sitOutRefId = currentUser.id
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
+          self.roomId = String(self.uniquePlayerId)
+          roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
           const reJoin = { isAutoSitout: false }
           const result: any = {
             status: 'sitOut',
@@ -443,7 +445,7 @@ const pokerTableModelHooks = (self) => ({
       playerHide.seatId = seatId
     }
     self.room.fireAnimationEvent('table-player-hide', playerHide)
-    roomManager.replaceRoomId(self.roomId, roomId)
+    roomManager.replaceRoomId(self.uniquePlayerId, roomId)
     // useGameState is not a React hook
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const tableGameState = useGameState(self.roomId)
@@ -462,7 +464,7 @@ const pokerTableModelHooks = (self) => ({
     useGameState(roomId)
 
     // Shifting RoomHandler instance to current room
-    roomManager.replaceRoomId(self.roomId, roomId)
+    roomManager.replaceRoomId(self.uniquePlayerId, roomId)
     self.roomId = roomId
     self.startingPlayerChips = data.startingPlayerChips
     self.uniquePlayerId = data.uniquePlayerId
@@ -494,7 +496,7 @@ const pokerTableModelHooks = (self) => ({
         // Cleaning the previous game state
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
-        roomManager.replaceRoomId(self.roomId, data.roomId)
+        roomManager.replaceRoomId(self.uniquePlayerId, data.roomId)
 
         // Creating new game state
         self.roomId = data.roomId

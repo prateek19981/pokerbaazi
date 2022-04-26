@@ -3,6 +3,7 @@ import { SfsConnector } from '../../connector'
 import { v4 as uuid } from 'uuid'
 
 async function processZoomLobbyUserInfo(this: SfsConnector, params) {
+  console.log('processZoomLobbyUserInfo', params)
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
     const { miniGameTypeId, zoomConfigId } = params
     const result = {

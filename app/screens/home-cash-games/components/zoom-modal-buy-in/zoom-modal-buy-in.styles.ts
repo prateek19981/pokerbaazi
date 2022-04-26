@@ -213,6 +213,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BuyInLoaderContainer: {
+    marginLeft: 6,
     display: 'none',
   } as ViewStyle,
 })
