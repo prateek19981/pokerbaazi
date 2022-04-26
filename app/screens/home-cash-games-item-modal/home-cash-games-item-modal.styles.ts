@@ -45,13 +45,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  TablesText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.black24,
-    fontSize: 12,
-    fontStyle: 'italic',
-  } as TextStyle,
-
   Gradient: {
     height: 20,
     zIndex: 100,
@@ -239,7 +232,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TableButtonTitle: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     color: colors.filterInactiveTextColor,
     lineHeight: 22,
     fontSize: 12,

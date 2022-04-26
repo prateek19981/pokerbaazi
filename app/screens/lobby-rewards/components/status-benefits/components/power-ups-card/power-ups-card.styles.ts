@@ -143,7 +143,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PowerUPSTotalDetailText2: {
-    fontFamily: fonts.italic,
+    fontFamily: fonts.regular,
     fontSize: 29,
     color: colors.palette.white,
   } as TextStyle,

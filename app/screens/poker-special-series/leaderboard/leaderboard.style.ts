@@ -72,7 +72,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderTitle: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 12,
     color: colors.palette.grey9A
   } as TextStyle,

@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   RightComponentText: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 11,
     lineHeight: 13,
     color: colors.palette.blueDB,

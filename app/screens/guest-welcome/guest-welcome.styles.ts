@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
 
   IndiaKhelegaText: {
     color: colors.palette.white,
-    fontFamily: fonts.italic,
+    fontFamily: fonts.regular,
     fontSize: 14,
     // marginTop: 2,
   } as TextStyle,

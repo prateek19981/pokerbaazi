@@ -115,7 +115,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Address: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.black5F,
     lineHeight: 17,
@@ -128,7 +128,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MobileText: {
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     fontSize: 14,
     color: colors.palette.black5F,
     lineHeight: 17,

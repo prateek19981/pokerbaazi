@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
 
   CheckBoxTextStyle: {
     fontSize: 14,
-    fontFamily: fonts.light,
+    fontFamily: fonts.regular,
     lineHeight: 17,
     color: colors.palette.blackFF,
     marginLeft: 6
