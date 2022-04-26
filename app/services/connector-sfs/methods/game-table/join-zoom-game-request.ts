@@ -14,7 +14,8 @@ async function processJoinTable(this: SfsConnector, params) {
 async function processJoinZoomGame(this: SfsConnector, params) {
   const result = {
     zoomTable: null,
-    error: null,
+    errorCode: null,
+    message: null
   }
   if (params.isSuccess) {
     result.zoomTable = {
@@ -31,7 +32,8 @@ async function processJoinZoomGame(this: SfsConnector, params) {
       startingPlayerChips: params.playerChips || 0
     }
   } else {
-    result.error = params.errorCode
+    result.errorCode = params.errorCode
+    result.message = params.message
   }
 
   this.fireLobbyDataEvent('join-zoom-game', result)

@@ -84,7 +84,25 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [])
 
-  const handleJoinTable = useCallback(async () => {
+  const showJoinSimilarError = useRef((errorMessage?:string) => {
+    Alert.alert(
+      'Information',
+      errorMessage || 'No similar table found!',
+      [
+        {
+          text: "Cancel",
+          style: "cancel"
+        },
+        {
+          text: "Lobby",
+          style: "default",
+          onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
+        }
+      ]
+    )
+  }).current
+
+  const handleJoinTable = useRef(async () => {
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
       const gameState = useGameState(store.PokerTables.activeTable?.roomId)
       if (gameState.state?.isFreeRollTourney) {
@@ -100,21 +118,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         store.PokerTables.setJoinSimilarInProgress(false)
         if (joinSimilarResponse.errorCode) {
-          Alert.alert(
-            'Information',
-            'No similar table found!',
-            [
-              {
-                text: "Cancel",
-                style: "cancel"
-              },
-              {
-                text: "Lobby",
-                style: "default",
-                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
-              }
-            ]
-          )
+          showJoinSimilarError(joinSimilarResponse.message)
         }
       }
       else {
@@ -122,21 +126,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const table = await store.PokerTables.joinTable()
         if (!table) {
           store.PokerTables.setJoinSimilarInProgress(false)
-          Alert.alert(
-            'Information',
-            'No similar table found!',
-            [
-              {
-                text: "Cancel",
-                style: "cancel"
-              },
-              {
-                text: "Lobby",
-                style: "default",
-                onPress: () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' }) }
-              }
-            ]
-          )
+          showJoinSimilarError()
         } else {
           if (blockerRef?.current) {
             await blockerRef.current.show(200, 'Joining a table...', 'cash')
@@ -157,19 +147,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         isTournament: gameState.state?.isTourney,
       })
     }
-  }, [])
+  }).current
 
-  const onBlockerTimeout = useCallback(() => {
+  const onBlockerTimeout = useRef(() => {
     blockerRef.current && blockerRef.current.showButton()
-  }, [])
+  }).current
 
-  const onBlockerButtonPress = useCallback(() => {
+  const onBlockerButtonPress = useRef(() => {
     store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current && blockerRef.current.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-  }, [])
+  }).current
 
   useFocusEffect(
     useCallback(() => {
