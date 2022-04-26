@@ -222,7 +222,6 @@ const pokerTableModelHooks = (self) => ({
 
         // Show no balance message
         self.room.fireAnimationEvent('table-common-message-show', gameState)
-        self.sitOutRefId = null
       }
       self.room.fireAnimationEvent('table-rejoin-show', reJoin)
     } else {
@@ -409,7 +408,6 @@ const pokerTableModelHooks = (self) => ({
 
             // Show no balance message
             self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
-            self.sitOutRefId = null
           }
           self.eventQueueManager.emit('model', 'table-rejoin-show', reJoin)
 
@@ -440,6 +438,7 @@ const pokerTableModelHooks = (self) => ({
 
   handleZoomLobbyQuit: () => {
     self.setUserKickedOut(true)
+    self.sitOutRefId = null
     const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
     const playerHide = { timestamp: null, seatId: 0 }
     const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
@@ -463,16 +462,16 @@ const pokerTableModelHooks = (self) => ({
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const gameState = useGameState(self.roomId)
     gameState.resetGameState(self.roomId)
-    const tableName = `${data.uniquePlayerId}`
+    const roomId = `${data.uniquePlayerId}`
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    useGameState(tableName)
+    useGameState(roomId)
 
     // Shifting RoomHandler instance to current room
-    joinedRoom[tableName] = joinedRoom[self.roomId]
+    joinedRoom[roomId] = joinedRoom[self.roomId]
     joinedRoom[self.roomId] = undefined
     unset(joinedRoom, self.roomId)
-    self.roomId = tableName
-    self.startingPlayerChips = data.playerChips
+    self.roomId = roomId
+    self.startingPlayerChips = data.startingPlayerChips
     self.uniquePlayerId = data.uniquePlayerId
     self.isSitOutDummyTable = false
     self.isDummy = false
@@ -488,6 +487,10 @@ const pokerTableModelHooks = (self) => ({
       if (!self.blocksReady) {
         self.replacingTableData = data
         return
+      }
+
+      if (self.sitOutRefId) {
+        self.sitOutRefId = null
       }
 
       if (self.isSitOutDummyTable) {
@@ -788,8 +791,6 @@ const pokerTableEventActions = (self) => ({
     } else {
       self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
     }
-    self.sitOutRefId = null
-
   },
 
   async joinSimilarTable () {
