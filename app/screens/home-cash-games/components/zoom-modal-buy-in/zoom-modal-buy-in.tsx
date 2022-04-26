@@ -429,7 +429,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
 
-    store.PokerTables.joinZoomGameRequest(
+    await store.PokerTables.joinZoomGameRequest(
       buyInAmount,
       zoomGameSelected.current.roomName,
       zoomGameSelected.current.serverAddress,

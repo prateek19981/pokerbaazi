@@ -1,12 +1,10 @@
 import * as SFS2X from 'sfs2x-api'
 import { Buffer } from 'buffer'
 import EventEmitter from 'events'
-import { v4 as uuid } from 'uuid'
 
 import { config } from '@config'
 import { hash } from '@utils'
 
-import { JOIN_SIMILAR_SUCCESS } from './constants'
 import { Logger } from '../logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
@@ -678,14 +676,6 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         return
       }
-      // For Join Similar Table
-      if (
-        evtParams.cmd === CONSTANTS.ZOOM_JOIN_SIMILAR_TABLE &&
-        JSON.parse(evtParams.params.getUtfString('data')).message !== JOIN_SIMILAR_SUCCESS
-      ) {
-        this.emit('join_similar_table', { tableName: null, isJoinSimilartable: false })
-      }
-
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
