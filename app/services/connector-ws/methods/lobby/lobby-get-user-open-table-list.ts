@@ -18,9 +18,9 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
       })
     })
   }
-  // if (openTableList.length > 0) {
-  this.fireDataEvent('current-playing-table', { openTableList, engineType: 'currentGameEngine' })
-  // }
+  if (openTableList.length > 0) {
+    this.fireDataEvent('current-playing-table', openTableList)
+  }
 }
 
 async function getUserOpenTableList(this: LobbyConnector, gameType) {

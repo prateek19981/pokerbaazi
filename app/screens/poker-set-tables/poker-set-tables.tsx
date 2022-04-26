@@ -14,8 +14,6 @@ export const PokerSetTables = observer(
   () => {
     const store = useStores()
     const tourneyTables = useRef(null)
-    const receivedOpenTable = useRef({ newGameEngine: false, currentGameEngine: false })
-    const openTableList = useRef([])
 
     const openPokerTable = useRef(table => {
       console.log('openPokerTable', table)
@@ -65,22 +63,13 @@ export const PokerSetTables = observer(
         openPokerTable(data.userTourneyTable)
         tourneyTables.current = null
       } else if (event === 'current-playing-table') {
-        receivedOpenTable.current[data.engineType] = true
-        openTableList.current.push(...data.openTableList)
-        if (
-          (receivedOpenTable.current.newGameEngine || store.isNewServerFull || !store.isSfsLobbyConnected) &&
-          receivedOpenTable.current.currentGameEngine &&
-          openTableList.current.length > 0
-        ) {
-          RootNavigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: [openTableList.current],
-              disableAnimation: true,
-            }
-          })
-          openTableList.current = []
-        }
+        RootNavigation.navigate('SwitchTabs', {
+          screen: 'PokerTableMain',
+          params: {
+            openTableIds: [data],
+            disableAnimation: true,
+          }
+        })
       } else if (event === 'zoom-go-to-table') {
         Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
         try {
