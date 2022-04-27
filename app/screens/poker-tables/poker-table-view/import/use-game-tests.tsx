@@ -179,9 +179,9 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
   }, [])
 
   const renderButtons = useCallback(() => {
-    return Device.isDebug ? (
+    return !Device.isRelease ? (
       <View style={styles.TestButtonsContainer}>
-        <Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>
+        {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
         <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
       </View>
     ) : null
