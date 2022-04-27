@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { countryCode, Device, validate } from '@utils'
+import { countryCode, Device, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
 import { config } from '@config'
 
 import WalletIcon from './assets/wallet-icon.svg'
@@ -11,6 +11,7 @@ import { useRegisterHook } from '../guest-register/guest-register-hook'
 
 import { makeStyles } from './guest-register-invite.styles'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
 
 export interface GuestRegisterInviteProps {
   route?: any
@@ -71,12 +72,26 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
   const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
   const { signUpCode = '' } = route.params || {}
+  const store = useStores()
 
   useEffect(() => {
     (async () => {
       setInviteCode(signUpCode || '')
     })()
   }, [])
+
+  React.useEffect(() => {
+    if (isSuccessful === true) {
+      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: "REGISTER",
+          clicked_item_section: "",
+          invite_code_used: !!signUpCode || "",
+          invite_code: signUpCode
+        }
+      )
+    }
+  }, [isSuccessful])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
