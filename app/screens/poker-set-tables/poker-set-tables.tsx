@@ -104,7 +104,7 @@ export const PokerSetTables = observer(
       } else if (event === 'zoom-lobby-quit-game') {
         const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)
         if (openedTable) {
-          openedTable.handleZoomLobbyQuit()
+          openedTable.handleZoomLobbyQuit(data)
         }
       }
     }).current

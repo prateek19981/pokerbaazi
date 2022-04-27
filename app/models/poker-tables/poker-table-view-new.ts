@@ -28,6 +28,13 @@ enum TABLE_QUIT {
   DUE_TO_DISABLED_CONFIG_ID
 }
 
+enum LOBBY_QUIT_REASON {
+  SITOUT_TIME_EXPIRED = 1,
+  DISCONNECTION_TIME_EXPIRED,
+  PLAYER_REQUEST,
+  CONFIG_DISABLED
+}
+
 const pokerTableProps = {
   roomId: types.string,
   serverAddress: types.string,
@@ -432,24 +439,42 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  handleZoomLobbyQuit: () => {
-    self.setUserKickedOut(true)
-    self.sitOutRefId = null
-    const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
-    const roomId = `Zoom-buy-in-${currentIndex}`
-    const playerHide = { timestamp: null, seatId: 0 }
-    const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
-    if (seatId) {
-      playerHide.seatId = seatId
+  handleZoomLobbyQuit: ({ reasonCode }) => {
+    if (reasonCode === LOBBY_QUIT_REASON.SITOUT_TIME_EXPIRED) {
+      self.setUserKickedOut(true)
+      self.sitOutRefId = null
+      const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
+      const roomId = `Zoom-buy-in-${currentIndex}`
+      const playerHide = { timestamp: null, seatId: 0 }
+      const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+      if (seatId) {
+        playerHide.seatId = seatId
+      }
+      self.room.fireAnimationEvent('table-player-hide', playerHide)
+      roomManager.replaceRoomId(self.uniquePlayerId, roomId)
+      // useGameState is not a React hook
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const tableGameState = useGameState(self.roomId)
+      tableGameState.resetGameState(self.roomId)
+      self.roomId = roomId
+    } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
+      // self.autoExitTable()
+    } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
+      const playerHide = { timestamp: null, seatId: 0 }
+      const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+      if (seatId) {
+        playerHide.seatId = seatId
+      }
+      self.room.fireAnimationEvent('table-player-hide', playerHide)
+      self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
+      self.room.fireAnimationEvent('table-tourney-message-show', {
+        gameTableMessagesDetails: {
+          hideMessage: false,
+          message: translate(`tableTourneyMessages.tableClosed`)
+        }
+      })
     }
-    self.room.fireAnimationEvent('table-player-hide', playerHide)
-    roomManager.replaceRoomId(self.uniquePlayerId, roomId)
-    // useGameState is not a React hook
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const tableGameState = useGameState(self.roomId)
-    tableGameState.resetGameState(self.roomId)
-    self.roomId = roomId
-    // Check - shift seats or not?
+
   },
 
   replaceDummyBuyInTable: (data) => {
@@ -500,7 +525,7 @@ const pokerTableModelHooks = (self) => ({
         // Creating new game state
         self.roomId = data.roomId
         useGameState(self.roomId)
-        self.room?.setTableShifted(true)
+        !self.isDummy && self.room?.setTableShifted(true)
       }
 
       if (data.serverAddress !== self.serverAddress) {
@@ -624,11 +649,17 @@ const pokerTableModelHooks = (self) => ({
 
   exit: flow(function*() {
     try {
-      if (self.room.userList.length === 1) {
-        self.c.leaveSeat()
+      if (self.sitOutRefId) {
+        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby()
       } else {
-        self.c.quit()
+        if (self.room.userList.length === 1) {
+          self.c.leaveSeat()
+        } else {
+          self.c.quit()
+        }
       }
+
     } catch (err) {}
   }),
 

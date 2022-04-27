@@ -192,8 +192,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
-          Logger.addLog('Previous user seat id set')
-          this.previousUserSeatId = user.seatId - 1
+          this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
+          Logger.addLog(`Previous user seat id set - ${this.previousUserSeatId}`)
         }
       } else {
         cards = new Array(gameNumberOfCards).fill('CB')

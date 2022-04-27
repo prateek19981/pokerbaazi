@@ -525,6 +525,7 @@ export class SfsConnector extends SfSBaseConnector {
   getProfitLossDetails = userProfitLoss.requestMethod
   getUserStatistics = userStatistics.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
+  quitLobby = zoomLobbyQuitGame.requestMethod
 
   static sessionId = null
   static username = null

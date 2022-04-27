@@ -1,7 +1,6 @@
 import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
-import { Logger } from '../../../logger'
 
 function getUserCaption(this: RoomHandler, user) {
   // if (user.caption === 'Inuse') {
@@ -212,8 +211,8 @@ async function processSeatInfo(this: RoomHandler, params) {
   const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
   result.userSeatId = _currentUser?.seatId ?? -1
   if (this.seatAnimShown) {
-    // after scale out animation use table-player-init
-    this.fireAnimationEvent('table-player-init', result)
+    // after scale out animation use table-player-update
+    this.fireAnimationEvent('table-player-update', result)
   } else {
     if (_currentUser?.seatId >= 0 && this.previousUserSeatId !== _currentUser?.seatId) {
       result.timestamp = null

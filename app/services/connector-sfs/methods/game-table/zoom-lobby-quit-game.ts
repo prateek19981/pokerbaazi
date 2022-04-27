@@ -1,11 +1,14 @@
 import { ZOOM_LOBBY_QUIT } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
-
+import { RoomHandler, SfsConnector } from '../../connector'
+async function quitLobby(this: RoomHandler) {
+  this.sendExtensionRequest(ZOOM_LOBBY_QUIT, null, this.room)
+}
 async function processZoomLobbyQuit(this: SfsConnector, params) {
   this.fireLobbyDataEvent('zoom-lobby-quit-game', params)
 }
 
 export default {
+  requestMethod: quitLobby,
   responseHandlers: [
     {
       triggerAction: ZOOM_LOBBY_QUIT,

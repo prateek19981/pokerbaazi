@@ -747,6 +747,18 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       })
     }
 
+    const update = (time, userInfo) => {
+      userInfo.forEach(user => {
+        const meta = metadata[user.seatId]
+        if (meta) {
+          meta.setBalance(user.stake)
+          if (user.state === 'muck') {
+            status(time, user.seatId, user.state)
+          }
+        }
+      })
+    }
+
     const updateAvatar = (user) => {
       const meta = metadata[user.seatId]
       if (meta) {
@@ -782,7 +794,8 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       updateAvatar,
       balance,
       updateBorder,
-      setOnFire
+      setOnFire,
+      update
     }))
 
     return (
