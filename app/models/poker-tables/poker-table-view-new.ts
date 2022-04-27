@@ -8,6 +8,7 @@ import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-
 import { Logger } from '../../services/logger'
 import { config } from '@config'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { translate } from '@translate'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -282,15 +283,17 @@ const pokerTableModelHooks = (self) => ({
   roomJoinFailureListener: (data) => {
     if (isAlive(self)) {
       Logger.addLog(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
-      if (data.errorMessage === 'Requested Room does not exist') {
-        // If room doesn't exist remove the table
-        self.autoExitTable()
-      }
-
       if (data.errorCode === 19) {
         if (!self.initialized) {
           self.room.initRequest()
         }
+      } else {
+        self.room.fireAnimationEvent('table-tourney-message-show', {
+          gameTableMessagesDetails: {
+            hideMessage: false,
+            message: translate(`tableTourneyMessages.tableClosed`)
+          }
+        })
       }
     }
   },
@@ -494,6 +497,7 @@ const pokerTableModelHooks = (self) => ({
       }
 
       if (data.roomId !== self.roomId) {
+        Logger.log('changeToNewTable 1 CHANGING_ROOM', data.roomId, self.roomId)
         // Cleaning the previous game state
         const gameState = useGameState(self.roomId)
         gameState.resetGameState(self.roomId)
@@ -506,8 +510,9 @@ const pokerTableModelHooks = (self) => ({
       }
 
       if (data.serverAddress !== self.serverAddress) {
+        Logger.log('changeToNewTable 2 CHANGING_SERVERS', data.serverAddress, self.serverAddress)
         const prevSeatId = self.room.previousUserSeatId ?? 0
-        self.destroyConnector()
+        self.serverAddress && self.destroyConnector()
 
         // initializing new server and connecting
         self.serverAddress = data.serverAddress
@@ -549,26 +554,13 @@ const pokerTableModelHooks = (self) => ({
       if (!self.connector.isLoginInProgress) {
         // Checking table availability after reconnection
         Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
+
         if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
-          Logger.addLog(`Current table - ${self.roomId} included - ${self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)}`)
-          if (self.rootStore.sfsLobbyConnector.userJoinedTables.includes(self.roomId)) {
-            if (self.connector.connected && self.connector.sfs.isConnected) {
-              yield self.connector.joinRoomRequest(self.roomId)
-              self.setReplacingTable(false)
-            } else {
-              self.connector.connected = false
-              self.connect()
-            }
-          } else {
-            const timestamp = null
-            self.eventQueueManager.emit('model', 'table-closed-message', { timestamp, message: 'This table is closed' })
-            self.rootStore.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
-            self.autoExitTable()
-          }
+          yield self.connector.joinRoomRequest(self.roomId)
         } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             yield self.connector.joinRoomRequest(self.roomId)
-            self.setReplacingTable(false)
+            // self.setReplacingTable(false)
           } else {
             self.connector.connected = false
             self.connect()
@@ -653,13 +645,19 @@ const pokerTableModelHooks = (self) => ({
 
   destroyConnector: () => {
     if (!self.isDummy) {
+      Logger.log('destroyConnector 2', self.connector)
+      Logger.log('destroyConnector 3', self.connector.removeListener)
       self.connector.removeListener('connected', self.connectedListener)
       self.connector.removeListener('disconnected', self.disconnectedListener)
       self.connector.removeListener('connection_failed', self.disconnectedListener)
       self.connector.removeListener('login_success', self.loginSuccessListener)
       self.connector.removeListener('room_join_error', self.roomJoinFailureListener)
+      Logger.log('destroyConnector 5', self.room)
+      Logger.log('destroyConnector 6', self.room.removeListener)
       self.room.removeListener('auto_quit_table', self.quitTableListener)
       self.room.removeListener('zoom-lobby-player-status', self.sitOutListener)
+      Logger.log('destroyConnector 8', self.rootStore.sfsLobbyConnector)
+      Logger.log('destroyConnector 9', self.rootStore.sfsLobbyConnector.removeListener)
       self.rootStore.sfsLobbyConnector.removeListener('login_success', self.lobbyConnectedListener)
       self.rootStore.sfsLobbyConnector.removeListener('disconnected', self.lobbyDisconnectedListener)
     }

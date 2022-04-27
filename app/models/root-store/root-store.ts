@@ -213,6 +213,10 @@ const rootAppStateActions = (self) => {
             })
 
           })
+
+          self.sfsLobbyConnector.on('join-zoom-lobby', (data) => {
+            self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
+          })
         }
       }
     },
