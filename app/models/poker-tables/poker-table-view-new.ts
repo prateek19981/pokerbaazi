@@ -300,27 +300,14 @@ const pokerTableModelHooks = (self) => ({
 
   quitTableListener: (data) => {
     if (isAlive(self)) {
-      // Code = 1 -> QUIT_TABLE_DUE_TO_BUST_OUT
-      // Code = 2 -> QUIT_TABLE_DUE_TO_FOLD
-      // Code = 3 -> QUIT_TABLE_DUE_TO_SHUFFLING
-      // Code = 4 -> QUIT_TABLE_DUE_TO_PLAYER_REQUEST
-      // Code = 5 -> QUIT_TABLE_DUE_TO_DISCONNECTION
-      // Code = 6 -> QUIT_TABLE_DUE_TO_SITOUT
+      // Player removal handled in sitOutListener for TABLE_QUIT.DUE_TO_BUST_OUT  and TABLE_QUIT.DUE_TO_SITOUT
+      // sometimes zoomlobby.player_status comes before quit table event
 
       try {
         if (data.isSuccess) {
           self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
 
-          if (data.code === TABLE_QUIT.DUE_TO_BUST_OUT || data.code === TABLE_QUIT.DUE_TO_SITOUT) {
-            const currentUserName = SfsConnector.username
-            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
-              seatIds: self.room.userList
-                .filter((users) => users.username !== currentUserName)
-                .map((users) => users.seatId),
-              userWasSeated: false,
-              timestamp: Date.now(),
-            })
-          } else if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
+          if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
             const currentUserName = SfsConnector.username
             self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
               seatIds: self.room.userList
@@ -373,6 +360,13 @@ const pokerTableModelHooks = (self) => ({
         self.sitOutRefId = currentUser.id
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
+          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            seatIds: self.room.userList
+              .filter((users) => users.username !== currentUserName)
+              .map((users) => users.seatId),
+            userWasSeated: false,
+            timestamp: Date.now(),
+          })
           self.roomId = String(self.uniquePlayerId)
           roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
           const reJoin = { isAutoSitout: false }
