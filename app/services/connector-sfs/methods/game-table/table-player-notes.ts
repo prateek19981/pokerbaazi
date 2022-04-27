@@ -45,10 +45,15 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       type: 'addOrUpdate',
     }
     const responseObj: any = await this.emitAsync(
-      PLAYER_NOTES_REQUEST, data, [{
-        triggerAction: PLAYER_NOTES_REQUEST,
-        processMethod: (res) => res,
-      }],
+      PLAYER_NOTES_REQUEST,
+      data,
+      this.room._name,
+      [
+        {
+          triggerAction: PLAYER_NOTES_REQUEST,
+          processMethod: (res) => res,
+        },
+      ],
       10000,
     )
     const response = responseObj[PLAYER_NOTES_REQUEST]

@@ -817,17 +817,17 @@ const pokerTableEventActions = (self) => ({
 
   async getProfitLossDetails() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
   },
 
   async getUserStatistics() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
   },
 
   async getGameHandHistory() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
   }
 
 })
@@ -892,6 +892,10 @@ const pokerTableViews = (self) => ({
   get isEventQueueEnabled() {
     return self.rootStore.PokerTables.isEventQueueEnabled
   },
+
+  get lobbyRoomName() {
+    return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
+  }
 })
 
 export const PokerTableViewNewModel = types

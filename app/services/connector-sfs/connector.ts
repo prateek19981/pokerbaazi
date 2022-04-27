@@ -165,7 +165,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
+  protected emitAsync = (type:string, params, roomName:string, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events

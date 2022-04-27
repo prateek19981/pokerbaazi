@@ -61,6 +61,7 @@ async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin
     const response: any = await this.emitAsync(
       ZOOM_JOIN_GAME_REQUEST,
       params,
+      room,
       [
         {
           triggerAction: ZOOM_JOIN_GAME_REQUEST,
@@ -68,7 +69,6 @@ async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin
         },
       ],
       10000,
-      room
     )
     return response[ZOOM_JOIN_GAME_REQUEST]
   } catch (err) {

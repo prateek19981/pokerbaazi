@@ -11,10 +11,10 @@ async function processUserBalanceInfo(this: SfsConnector, response) {
 
 async function getUserBalanceInfo(this: SfsConnector, roomName) {
   try {
-
     const response: any = await this.emitAsync(
       USER_BALANCE_INFO,
       null,
+      roomName,
       [
         {
           triggerAction: USER_BALANCE_INFO,
@@ -22,7 +22,6 @@ async function getUserBalanceInfo(this: SfsConnector, roomName) {
         },
       ],
       10000,
-      roomName
     )
     return response[USER_BALANCE_INFO]
   } catch (err) {
