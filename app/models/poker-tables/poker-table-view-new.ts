@@ -364,11 +364,13 @@ const pokerTableModelHooks = (self) => ({
       const currentUserName = SfsConnector.username
       Logger.log('sitOutListener currentUserName', currentUserName)
       Logger.log('sitOutListener data', data)
+      Logger.log('sitOutListener self.room.userList', self.room?.userList)
       const currentUser = data.respList.find(user => user.playerName === currentUserName)
       if (currentUser) {
         self.sitOutRefId = currentUser.id
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
+          Logger.log('sitOutListener caption is sitout')
           self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)
