@@ -137,6 +137,8 @@ const state: PokerTableState = {
   maxTablesPerUser: 0
 }
 
+type RoomID = number | string
+
 const gameState: PokerTableState | ObjectType = { }
 
 const playerUserNotes = { }
@@ -147,7 +149,7 @@ function updatePlayerUserNotes(params) {
   })
 }
 
-function setState (roomId: number, params: any) {
+function setState (roomId: RoomID, params: any) {
 
   if (params) {
     Object.keys(params).forEach(key => {
@@ -166,24 +168,46 @@ function setState (roomId: number, params: any) {
   }
 }
 
-function initializeState (roomId: number | string) {
+function initializeState (roomId: RoomID) {
   Logger.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
   gameState[roomId] = cloneDeep(state)
 }
 
-function resetGameState (roomId: number) {
+function resetGameState (roomId: RoomID) {
   delete gameState[roomId]
   Logger.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
 }
 
-export function useGameState (roomId?: number | string) {
+function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
+  if (gameState[previousRoomId]) {
+    Logger.log(`Previous room state - ${JSON.stringify(gameState[previousRoomId])}`)
+    const reInitialize = {
+      flopState: null,
+      currentBetAmount: 0,
+      userNotes: [],
+      gameTotalPotAmount: null,
+      openCards: [],
+      turnSeatId: null,
+      chatMessages: [],
+      userSeats: []
+    }
+    gameState[roomId] = gameState[previousRoomId]
+    setState(roomId, reInitialize)
 
-  function updateGameState(roomId: number, event: string, params: any) {
+    Logger.log(`Current room state - ${JSON.stringify(gameState[roomId])}`)
+
+    gameState[previousRoomId] = undefined
+    delete gameState[previousRoomId]
+  }
+}
+
+export function useGameState (roomId?: RoomID) {
+
+  function updateGameState(roomId: RoomID, event: string, params: any) {
 
     setState(roomId, params)
 
-    // Logger.log(`Data events - ${event}`, JSON.stringify(params))
-    // Logger.log(`Game state for room - ${roomId}`, JSON.stringify(params))
+    Logger.log(`Data events - ${event}`, JSON.stringify(params))
 
     if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
@@ -275,5 +299,6 @@ export function useGameState (roomId?: number | string) {
     setState,
     resetGameState,
     playerUserNotes,
+    replaceZoomGameState
   }
 }

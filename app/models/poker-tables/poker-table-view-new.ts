@@ -455,7 +455,7 @@ const pokerTableModelHooks = (self) => ({
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
       const tableGameState = useGameState(self.roomId)
-      tableGameState.resetGameState(self.roomId)
+      tableGameState.replaceZoomGameState(self.roomId, roomId)
       self.roomId = roomId
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
       // self.autoExitTable()
@@ -481,10 +481,9 @@ const pokerTableModelHooks = (self) => ({
     // Resetting state
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const gameState = useGameState(self.roomId)
-    gameState.resetGameState(self.roomId)
     const roomId = `${data.uniquePlayerId}`
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    useGameState(roomId)
+
+    gameState.replaceZoomGameState(self.roomId, roomId)
 
     // Shifting RoomHandler instance to current room
     roomManager.replaceRoomId(self.uniquePlayerId, roomId)
@@ -519,12 +518,11 @@ const pokerTableModelHooks = (self) => ({
         Logger.log('changeToNewTable 1 CHANGING_ROOM', data.roomId, self.roomId)
         // Cleaning the previous game state
         const gameState = useGameState(self.roomId)
-        gameState.resetGameState(self.roomId)
+        gameState.replaceZoomGameState(self.roomId, data.roomId)
         roomManager.replaceRoomId(self.uniquePlayerId, data.roomId)
 
         // Creating new game state
         self.roomId = data.roomId
-        useGameState(self.roomId)
         !self.isDummy && self.room?.setTableShifted(true)
       }
 
