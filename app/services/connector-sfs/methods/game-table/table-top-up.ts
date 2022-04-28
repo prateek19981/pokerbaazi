@@ -38,7 +38,10 @@ async function topUpRequest(this: RoomHandler, topupAmount) {
       topupAmount: topupAmount,
     }
     const response: any = await this.emitAsync(
-      TOPUP_REQUEST, data, [{
+      TOPUP_REQUEST,
+      data,
+      this.room._name,
+      [{
         triggerAction: TOPUP_REQUEST,
         processMethod: processTopUp,
       }],
