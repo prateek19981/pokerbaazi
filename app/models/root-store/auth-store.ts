@@ -477,18 +477,21 @@ const authSessionActions = (self) => ({
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
-    self?.env?.lobbyConnector && self.env.lobbyConnector.logout()
-    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+    self.env?.lobbyConnector?.logout()
+    self.env?.sfsMainLobbyConnector?.logout()
+    Object.values(self.env?.sfsConnector).forEach((connector:SfsConnector) => {
       connector.logout()
     })
 
-    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
-    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
+    self.env?.lobbyConnector?.disconnect()
+    self.env?.sfsMainLobbyConnector?.disconnect()
+    Object.values(self.env?.sfsConnector).forEach((connector:SfsConnector) => {
       connector.disconnect()
     })
 
     delete self.env.lobbyConnector
-    Object.keys(self.env.sfsConnector).forEach((port) => {
+    delete self.env?.sfsMainLobbyConnector
+    Object.keys(self.env?.sfsConnector).forEach((port) => {
       delete self.env.sfsConnector[port]
     })
     return true

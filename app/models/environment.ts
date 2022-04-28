@@ -11,7 +11,7 @@ export class Environment {
   reactotron: typeof ReactotronDev
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
-  sfsLobbyConnector: SfsConnector
+  sfsMainLobbyConnector: SfsConnector
   sfsConnector: SFSConnectorInterface
 
   constructor() {
@@ -61,10 +61,10 @@ export class Environment {
   }
 
   getSfsLobbyConnector() {
-    if (!this.sfsLobbyConnector) {
-      this.sfsLobbyConnector = new SfsConnector(config.SFS_SERVER.address)
+    if (!this.sfsMainLobbyConnector) {
+      this.sfsMainLobbyConnector = new SfsConnector(config.SFS_SERVER.address)
     }
-    return this.sfsLobbyConnector
+    return this.sfsMainLobbyConnector
   }
 
   getSfsConnector(address) {
