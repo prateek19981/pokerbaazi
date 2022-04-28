@@ -434,7 +434,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.env.sfsLobbyConnector.setTableSettings(
+    self.env.sfsMainLobbyConnector.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,

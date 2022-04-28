@@ -317,7 +317,7 @@ export const UserModel = types
         if (setAvatar) {
           setAvatar(profileDetails)
           self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-          self.env.sfsLobbyConnector.setTableSettings(
+          self.env.sfsMainLobbyConnector.setTableSettings(
             settings[SETTINGS_OPTIONS.muckHand].isSelected,
             settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
             avatarId,
