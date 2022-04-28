@@ -797,7 +797,15 @@ export class SfsConnector extends SfSBaseConnector {
 
   onLogin(evtParams: any) {
     Logger.log(`Login successful! for ${this.address}`)
+
     this.willReconnect = false
+    this.isLoginInProgress = false
+    this.isConnectionInProgress = false
+    this.connected = true
+    this.emit('login_success', {
+      ...evtParams
+    })
+
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
@@ -904,17 +912,6 @@ export class SfsConnector extends SfSBaseConnector {
         } else {
           roomManager.getRoomUsingRoomId(evtParams.room._name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
         }
-      }
-
-      if (evtParams.room?._name === LOBBY_ROOM_NAME) {
-        this.isLoginInProgress = false
-        this.isConnectionInProgress = false
-        setTimeout(() => {
-          this.connected = true
-          this.emit('login_success', {
-            ...evtParams
-          })
-        }, 100)
       }
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)

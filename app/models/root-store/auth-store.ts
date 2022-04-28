@@ -171,14 +171,30 @@ const authSessionActions = (self) => ({
     }
   }),
 
+  joinMainLobby: flow(function*() {
+    const sfsConnector = self.env.getSfsLobbyConnector()
+    self.rootStore.setSfsLobbyConnector(sfsConnector)
+    if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+      try {
+        yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+        return sfsConnector
+      } catch (e) {
+        Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
+      }
+      return null
+    }
+    return sfsConnector
+  }),
+
   joinZoomLobbies: flow(function*(userJoinedLobbies: ObjectType) {
-    Logger.log('joinZoomLobbies', userJoinedLobbies)
-    if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
-      const sfsConnector = self.env.getSfsLobbyConnector()
-      self.rootStore.setSfsLobbyConnector(sfsConnector)
-      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-        try {
-          yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+    try {
+      Logger.log('joinZoomLobbies', userJoinedLobbies)
+      if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
+        const sfsConnector = self.env.getSfsLobbyConnector()
+        Logger.log('joinZoomLobbies sfsConnector', sfsConnector.sfs?.isConnected, sfsConnector.isConnected)
+        if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+          yield self.joinMainLobby()
+        } else {
           Object.keys(userJoinedLobbies).forEach(async (address) => {
             const zoomLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
             if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
@@ -190,10 +206,10 @@ const authSessionActions = (self) => ({
             }
             zoomLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
           })
-        } catch (e) {
-          Sentry.addBreadcrumb(`Error smartfox - ${e}`)
         }
       }
+    } catch (e) {
+      Logger.log('joinZoomLobbies EXCEPTION', e)
     }
   }),
 
@@ -217,7 +233,9 @@ const authSessionActions = (self) => ({
             })
           }
         })
-        yield self.joinZoomLobbies(userJoinedLobbies)
+        if (Object.keys(userJoinedLobbies).length) {
+          yield self.joinMainLobby()
+        }
       } catch (e) {
         Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
       }
@@ -359,7 +377,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = getAvatarIcon(userSessionData?.['user_settings']?.['avatar_id'])
+              self.avatarId = getAvatarIcon(userSessionData?.['user_details']?.['avatar_id'])
               // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
