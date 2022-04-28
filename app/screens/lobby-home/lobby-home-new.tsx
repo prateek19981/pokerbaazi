@@ -18,7 +18,6 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-import { Logger } from '../../services/logger'
 
 const recentlyPlayedCache = {}
 
@@ -145,7 +144,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [])
 
   // useEffect(() => {
-  //   Logger.addLog(`AppMinimized - ${store.isAppMinimized}, MainLobbyConnected - ${store.isSfsLobbyConnected}`)
+  //   Logger.log(`AppMinimized - ${store.isAppMinimized}, MainLobbyConnected - ${store.isSfsLobbyConnected}`)
   //   if (!store.isAppMinimized && !store.isSfsLobbyConnected && store.sfsLobbyConnector.userJoinedRooms) {
   //     store.sfsLobbyConnector && store.sfsLobbyConnector.initSFS()
   //   }

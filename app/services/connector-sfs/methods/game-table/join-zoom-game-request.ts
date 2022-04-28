@@ -1,6 +1,8 @@
+import { v4 as uuid } from 'uuid'
+
 import { ZOOM_JOIN_GAME_REQUEST, ZOOM_JOIN_TABLE_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { v4 as uuid } from 'uuid'
+import { Logger } from '../../../logger'
 
 async function processJoinTable(this: SfsConnector, response) {
   const result = {
@@ -72,7 +74,7 @@ async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin
     )
     return response[ZOOM_JOIN_GAME_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
     return { success: false }
   }
 }

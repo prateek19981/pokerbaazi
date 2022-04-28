@@ -1,6 +1,8 @@
 import RealAsyncStorage from '@react-native-async-storage/async-storage'
 import * as Keychain from 'react-native-keychain'
 
+import { Logger } from '../services/logger'
+
 /**
  * Saves a string to storage.
  *
@@ -54,7 +56,7 @@ const save = async (key: string, value: any, securely :boolean): Promise<boolean
     }
     return true
   } catch (err) {
-    console.error('Error from save method of Storage: ', err)
+    Logger.error('Error from save method of Storage: ', err)
     return false
   }
 }
@@ -75,7 +77,7 @@ const load = async (key: string, securely :boolean): Promise<any | null> => {
     }
     return JSON.parse(dataFromStorage)
   } catch (err) {
-    console.error('Error from load method of Storage: ', err)
+    Logger.error('Error from load method of Storage: ', err)
     return null
   }
 }

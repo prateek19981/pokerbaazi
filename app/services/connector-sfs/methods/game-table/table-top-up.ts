@@ -1,5 +1,6 @@
 import { TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
@@ -45,7 +46,7 @@ async function topUpRequest(this: RoomHandler, topupAmount) {
     )
     return response[TOPUP_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

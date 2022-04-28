@@ -1,8 +1,11 @@
+import cloneDeep from 'lodash/cloneDeep'
+
+import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+
 import { RoomHandler, SfsConnector } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
+import { Logger } from '../../../logger'
 import { Sentry } from '../../../sentry'
-import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
-import cloneDeep from 'lodash/cloneDeep'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -96,7 +99,7 @@ async function processHoleCardsDetails(this: RoomHandler, params) {
 
     this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   } catch (err) {
-    console.error('Error in Hole Cards', err)
+    Logger.error('Error in Hole Cards', err)
   }
 }
 

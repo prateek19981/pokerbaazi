@@ -3,7 +3,7 @@ import { Platform } from 'react-native'
 
 import { DATE_FORMAT, getDuration, isEmpty, Storage, subtractFromDate, TIME_HANDS } from '@utils'
 import { DIALOG_STATE } from '@constants'
-import moment from 'moment'
+import { Logger } from '../logger'
 
 export class Reminder {
   static _instance: Reminder
@@ -88,7 +88,7 @@ export class Reminder {
     //     }
     //   },
     //   (result) => {
-    //     console.error(result)
+    //     Logger.error(result)
     //   },
     // )
     return reminderResponse
@@ -129,7 +129,7 @@ export class Reminder {
         }
       },
       (result) => {
-        console.error(result)
+        Logger.error(result)
       },
     )
   }

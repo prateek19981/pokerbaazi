@@ -11,6 +11,7 @@ import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { SnackbarStatus } from '@constants'
+import { Logger } from '@services'
 
 import { PokerTableChatHistoryItemModel } from '../../poker-table-main/poker-table-main-state.props'
 
@@ -846,7 +847,7 @@ const PokerModalChatComponent = memo(
           }
 
         } catch (err) {
-          console.warn(err)
+          Logger.warn(err)
         }
       }
     }

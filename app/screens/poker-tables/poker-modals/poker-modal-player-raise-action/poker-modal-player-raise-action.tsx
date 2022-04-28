@@ -6,6 +6,7 @@ import { AudioPlayer, SoundType } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
+import { Logger } from '@services'
 
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
@@ -79,7 +80,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           await AudioPlayer.playSound(sound, true)
         }
       } catch (err) {
-        console.error('Cannot play sound: ', sound, err)
+        Logger.error('Cannot play sound: ', sound, err)
       }
     }, [table, store.isAppMinimized])
 

@@ -5,6 +5,7 @@ import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOp
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
+import { Logger } from '@services'
 
 import loader from './assets/table-tab-loader.json'
 
@@ -81,7 +82,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
       tabsInfo[activeTabsCount.current].active = true
       activeTabsCount.current++
     } else {
-      console.warn(`Maximum (${maximumTabs}) number of tabs already added.`)
+      Logger.warn(`Maximum (${maximumTabs}) number of tabs already added.`)
     }
   }).current
 

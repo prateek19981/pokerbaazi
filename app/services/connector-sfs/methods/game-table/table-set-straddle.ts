@@ -1,5 +1,6 @@
 import { STRADDLE_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processStraddle(this: RoomHandler, response) {
   return response
@@ -19,7 +20,7 @@ async function setStraddle(this:RoomHandler, straddle) {
     )
     return response[STRADDLE_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

@@ -8,6 +8,7 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
+import { Logger } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
@@ -431,7 +432,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       }
     } catch (err) {
-      console.error('Cannot vibrate: ', err)
+      Logger.error('Cannot vibrate: ', err)
     }
   }, [store.isAppMinimized])
 

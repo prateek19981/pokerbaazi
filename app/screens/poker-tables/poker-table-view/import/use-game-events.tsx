@@ -134,7 +134,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      Logger.addLog(`${new Date().toLocaleTimeString()} Frontend Event-${event} params - ${JSON.stringify(params)} roomId - ${table.roomId}`)
+      Logger.log(`${new Date().toLocaleTimeString()} Frontend Event-${event} params - ${JSON.stringify(params)} roomId - ${table.roomId}`)
 
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
@@ -195,7 +195,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
-        Logger.addLog(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
+        Logger.log(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
         if (params.isZoomGame && seats.length > 1) {
           Logger.log(`PreviousSeatId - ${table.c?.previousUserSeatId}`)
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)

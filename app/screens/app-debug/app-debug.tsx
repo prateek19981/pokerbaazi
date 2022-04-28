@@ -7,6 +7,7 @@ import { CardView, StatusBar, CustomImage, CustomTouchableOpacity } from '@compo
 import { Device, getVersion, images, Storage } from '@utils'
 import { useStores } from '@models'
 import { Icon } from '@theme'
+import { Logger } from '@services'
 
 import { AppDebugProps } from './app-debug.props'
 import { styles } from './app-debug.styles'
@@ -54,7 +55,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
       const keys = await Storage.getAllKeys()
       await Storage.multiRemove(keys)
     } catch (err) {
-      console.error('Error while clearing async-storage: ', err)
+      Logger.error('Error while clearing async-storage: ', err)
     }
   }, [])
 
@@ -157,7 +158,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
         {/*   style={{ width: '100%', height: '100%' }} */}
         {/*   source={images['image_desk_2']} */}
         {/*   onLoadStart={() => { global.timer = Date.now() }} */}
-        {/*   onLoadEnd={() => console.log('Image loaded in: ', Date.now() - global.timer)} */}
+        {/*   onLoadEnd={() => Logger.log('Image loaded in: ', Date.now() - global.timer)} */}
         {/* /> */}
 
       </View>

@@ -1,4 +1,5 @@
 import * as SFS2X from 'sfs2x-api'
+import { Logger } from '../../../logger'
 
 export default async function loginRequest(username, sessionId = null, firebaseToken = null) {
   try {
@@ -14,6 +15,6 @@ export default async function loginRequest(username, sessionId = null, firebaseT
     this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
     this.sfs.send(new SFS2X.LoginRequest(username, null, data))
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }

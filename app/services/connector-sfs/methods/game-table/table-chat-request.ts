@@ -1,6 +1,8 @@
+import * as RNFS from 'react-native-fs'
+
 import { CHATING_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
-import * as RNFS from 'react-native-fs'
+import { Logger } from '../../../logger'
 
 function getMessagePath(voiceMessage, username) {
   if (voiceMessage) {
@@ -110,7 +112,7 @@ async function sendChatMessage(this: RoomHandler, chatData) {
 
     return response
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

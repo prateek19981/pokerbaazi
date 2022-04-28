@@ -74,14 +74,14 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
     if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
-      // console.log('onShieldDeviceResults data', data)
+      // Logger.log('onShieldDeviceResults data', data)
       // if (await Shield.restrictAppAccess(data)) {
       //   appBlockModalRef.current && appBlockModalRef.current.blockAppAccess()
       // }
     } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
-      // console.log('error', data)
+      // Logger.log('error', data)
     } else {
-      // console.log('Shield incorrect eventName received', eventName, data)
+      // Logger.log('Shield incorrect eventName received', eventName, data)
     }
   }).current
 
@@ -188,7 +188,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         isBiometricsEnabledForUser = isBiometricEnabled
       }
     } catch (err) {
-      console.error('BIOMETRICS_ERROR', err)
       Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
     }
 
@@ -202,7 +201,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
       } catch (err) {
         allowAutoLogin = false
-        console.error('BIOMETRICS_ERROR', err)
         Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
       }
     } else {
@@ -225,7 +223,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         store.BiometricsStore.toggleBiometrics(false, false)
         await logout()
       } catch (err) {
-        console.error('BIOMETRICS_ERROR', err)
         Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
       }
     }

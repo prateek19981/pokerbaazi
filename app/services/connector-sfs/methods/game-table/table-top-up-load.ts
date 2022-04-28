@@ -1,5 +1,6 @@
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processTopUpLoad(this: RoomHandler, response) {
   const result: any = {}
@@ -31,7 +32,7 @@ async function topUpLoadRequest(this: RoomHandler, seatId, isOverride) {
     )
     return response[TOPUP_LOAD_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

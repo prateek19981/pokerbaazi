@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
-import { Api, Sentry } from '@services'
+import { Api, Logger, Sentry } from '@services'
 import { translate } from '@translate'
 
 const initialState = {
@@ -166,15 +166,15 @@ export const HomeTourneyDetailsModel = types
             const { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers } = tableInfo?.data || {}
 
             if (!maxPlayers) {
-              console.warn(translate('tourney.canNotOpenEmptyTable'))
+              Logger.warn(translate('tourney.canNotOpenEmptyTable'))
             } else if (maxPlayers <= 8) {
               return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
             } else {
-              console.warn(translate('tourney.doesNotSupportNinePlayer'))
+              Logger.warn(translate('tourney.doesNotSupportNinePlayer'))
             }
           }
         } else {
-          console.warn('tourney.nonEmptyTableNotFound')
+          Logger.warn('tourney.nonEmptyTableNotFound')
         }
 
         return null
@@ -187,7 +187,7 @@ export const HomeTourneyDetailsModel = types
           if (maxPlayers && maxPlayers <= 8) {
             return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId }
           } else {
-            console.warn('Current app does not support 9-player tables!')
+            Logger.warn('Current app does not support 9-player tables!')
           }
         }
         return null

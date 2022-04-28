@@ -1,6 +1,9 @@
+import cloneDeep from 'lodash/cloneDeep'
+
 import { RoomHandler, SfsConnector } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
-import cloneDeep from 'lodash/cloneDeep'
+import { Logger } from '../../../logger'
+
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
 
@@ -20,7 +23,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   return result
 }
-function getGameStateInfo(this: RoomHandler, params: any) {
+function getGameStateInfo(this: RoomHandler, response: any) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
   const currentUser = this.userList.filter((user) => user.username === SfsConnector.username)
@@ -70,9 +73,6 @@ async function processGameStartDetails(this: RoomHandler, params) {
       sitOutNextHand,
       isAutoSitout,
       availableExtraTime,
-      gameSmallBlind,
-      gameBigBlind,
-      anteAmount,
       isExtraTimeEnabled
     } = getGameStateInfo.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
@@ -108,7 +108,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     }
   } catch (err) {
-    console.error('Error in start details', err)
+    Logger.error('Error in start details', err)
   }
 }
 

@@ -1,4 +1,7 @@
 import cloneDeep from 'lodash/cloneDeep'
+
+import { Logger } from '@services'
+
 import { PokerTableState } from './poker-table-main-state.props'
 
 const state: PokerTableState = {
@@ -153,10 +156,10 @@ function setState (roomId: number, params: any) {
         if (key in gameState[roomId]) {
           gameState[roomId][key] = params[key]
         } else {
-          // console.warn('Field not in the game state', key)
+          // Logger.warn('Field not in the game state', key)
         }
       } else {
-        // console.warn(`Game state at ${roomId} is undefined`)
+        // Logger.warn(`Game state at ${roomId} is undefined`)
       }
 
     })
@@ -164,13 +167,13 @@ function setState (roomId: number, params: any) {
 }
 
 function initializeState (roomId: number | string) {
-  console.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
+  Logger.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
   gameState[roomId] = cloneDeep(state)
 }
 
 function resetGameState (roomId: number) {
   delete gameState[roomId]
-  console.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
+  Logger.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
 }
 
 export function useGameState (roomId?: number | string) {
@@ -179,8 +182,8 @@ export function useGameState (roomId?: number | string) {
 
     setState(roomId, params)
 
-    // console.log(`Data events - ${event}`, JSON.stringify(params))
-    // console.log(`Game state for room - ${roomId}`, JSON.stringify(params))
+    // Logger.log(`Data events - ${event}`, JSON.stringify(params))
+    // Logger.log(`Game state for room - ${roomId}`, JSON.stringify(params))
 
     if (event === 'table-bet-chips') {
       if (params.betChipsInfo) {
@@ -262,7 +265,7 @@ export function useGameState (roomId?: number | string) {
   }
 
   if (roomId && !gameState[roomId]) {
-    console.log(Date.now(), 'PokerTableView - Initializing game state with roomId: ', roomId)
+    Logger.log(Date.now(), 'PokerTableView - Initializing game state with roomId: ', roomId)
     initializeState(roomId)
   }
 

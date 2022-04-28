@@ -2,6 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
 import { formatNumber } from '@utils'
+import { Logger } from '@services'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -72,7 +73,7 @@ export const WithdrawModel = types
         const result = yield Api.withdrawLimits()
         self.updateWithdrawLimits(result.msg.response.data)
       } catch (error) {
-        console.log(error)
+        Logger.log(error)
       }
     }),
 

@@ -166,7 +166,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       (async () => {
         store.AudioPlayerStore.setForcePause(true)
         const openTableIds = props?.route?.params?.openTableIds || []
-        Logger.addLog(
+        Logger.log(
           `${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds
             .map((id) => id.roomId)
             .join(', ')}`,
@@ -203,20 +203,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     // the time required to open first table, since modals are already pre-rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
-    Logger.addLog(`${Date.now()} PokerTableMain - MOUNT`)
+    Logger.log(`${Date.now()} PokerTableMain - MOUNT`)
     return () => {
-      Logger.addLog(`${Date.now()} PokerTableMain - UNMOUNT`)
+      Logger.log(`${Date.now()} PokerTableMain - UNMOUNT`)
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
-      Logger.addLog(`${Date.now()} PokerTableMain - FOCUS`)
+      Logger.log(`${Date.now()} PokerTableMain - FOCUS`)
       AppKeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
-        Logger.addLog(`${Date.now()} PokerTableMain - BLUR`)
+        Logger.log(`${Date.now()} PokerTableMain - BLUR`)
         store.PokerTables.setFocused(false)
         AppKeepAwake.deactivateKeepAwake()
       }
@@ -255,7 +255,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        Logger.addLog(`${Date.now()} PokerTableMain - BLOCK`)
+        Logger.log(`${Date.now()} PokerTableMain - BLOCK`)
         if (store.PokerTables.isReplacingTable) {
           blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
@@ -268,7 +268,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(200, 'Joining a table...', 'cash')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-        Logger.addLog(`${Date.now()} PokerTableMain - UNBLOCK`)
+        Logger.log(`${Date.now()} PokerTableMain - UNBLOCK`)
         store.sfsLobbyConnector && store.sfsLobbyConnector.setReconnectedAfterJoiningTable(false)
         blockerRef?.current && blockerRef.current.hide(200)
       }

@@ -1,4 +1,7 @@
 import EventEmitter from 'events'
+
+import { Logger } from '@services'
+
 import { getEventExpiry } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 interface EventQueue {
@@ -64,7 +67,7 @@ export class EventQueueManager {
 
       }
 
-      if (count > 0) console.log(`Drained ${count} events, roomId: ${this.roomId}`)
+      if (count > 0) Logger.log(`Drained ${count} events, roomId: ${this.roomId}`)
 
     } else {
       while (this.eventQueue.length > 0) {
@@ -72,7 +75,7 @@ export class EventQueueManager {
         this.events.emit('model', event.type, { ...event.params })
         count++
       }
-      if (count > 0) console.log(`Executed ${count} events, roomId: ${this.roomId}`)
+      if (count > 0) Logger.log(`Executed ${count} events, roomId: ${this.roomId}`)
     }
   }
 

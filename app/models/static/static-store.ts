@@ -1,7 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
-import { Api, Sentry } from '@services'
+import { Api, Logger } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -19,7 +18,7 @@ export const StaticDataModel = types
     isLoading: false,
   }))
   .actions((self) => ({
-    getStaticData: flow(function* (screenId: string) {
+    getStaticData: flow(function* () {
       try {
         self.isLoading = true
         // To load static content like iframe link
@@ -31,7 +30,7 @@ export const StaticDataModel = types
           self.codes.put({ ...codeData, code: Object.keys(code)[0] })
         })
       } catch (error) {
-        console.info('Failed to static contents', error)
+        Logger.info('Failed to static contents', error)
         self.isLoading = false
         self.rootStore.showApiError({ error, defaultError: 'getStaticDataFailed', sentryLogText: 'getStaticContent' })
       }

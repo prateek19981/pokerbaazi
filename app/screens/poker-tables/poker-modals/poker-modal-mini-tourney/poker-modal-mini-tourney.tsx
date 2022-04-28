@@ -6,6 +6,7 @@ import { GenericErrorLottie, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { AppHaptics, images } from '@utils'
+import { Logger } from '@services'
 
 import { TourneyHeader } from './components/tourney-header/tourney-header'
 import { CustomisedTabBar } from './components/tab/tab'
@@ -185,7 +186,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
             )
           }
         } else {
-          console.warn('Current app does not support 9-player tables!')
+          Logger.warn('Current app does not support 9-player tables!')
         }
       }
     }

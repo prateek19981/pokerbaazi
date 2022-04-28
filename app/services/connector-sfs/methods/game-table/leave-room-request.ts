@@ -1,5 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
+
 import { SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 export default async function leaveRoomRequest(this:SfsConnector, roomName) {
   try {
@@ -7,6 +9,6 @@ export default async function leaveRoomRequest(this:SfsConnector, roomName) {
     const roomObject = this.sfs.getRoomByName(roomName)
     this.sfs.send(new SFS2X.LeaveRoomRequest(roomObject))
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }

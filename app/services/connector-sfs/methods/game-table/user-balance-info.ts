@@ -1,5 +1,6 @@
 import { USER_BALANCE_INFO } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 async function processUserBalanceInfo(this: SfsConnector, response) {
   const result: any = { success: true, balance: 0, maxBuyIn: 0, minBuyIn: 0 }
@@ -25,7 +26,7 @@ async function getUserBalanceInfo(this: SfsConnector, roomName) {
     )
     return response[USER_BALANCE_INFO]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
     return { success: false }
   }
 }

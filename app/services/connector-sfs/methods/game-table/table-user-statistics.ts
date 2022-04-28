@@ -1,5 +1,6 @@
 import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processUserStatistics(this: SfsConnector, params) {
   const source = params
@@ -39,7 +40,7 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number,
     )
     return response[USER_STATISTICS_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

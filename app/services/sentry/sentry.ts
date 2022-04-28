@@ -21,17 +21,23 @@ export const Sentry = {
 
   log: (message: string, captureContext?: CaptureContext | Severity) => {
     if (Device.isDebug) {
-      Logger.addLog(message)
+      Logger.log(message)
     } else {
       SentryService.captureMessage(message, captureContext)
+      if (!Device.isRelease) {
+        Logger.log(message)
+      }
     }
   },
 
   error: (exception: any, captureContext?: CaptureContext) => {
     if (Device.isDebug) {
-      console.log(exception, captureContext)
+      Logger.log(exception, captureContext)
     } else {
       SentryService.captureException(exception, captureContext)
+      if (!Device.isRelease) {
+        Logger.error(exception)
+      }
     }
   },
 
@@ -43,9 +49,12 @@ export const Sentry = {
     message = typeof message === 'string' ? message : JSON.stringify(message)
 
     if (Device.isDebug) {
-      console.log(message)
+      Logger.log(message)
     } else {
       SentryService.addBreadcrumb({ message: message })
+      if (!Device.isRelease) {
+        Logger.info(message)
+      }
     }
   }
 }

@@ -162,10 +162,10 @@ const rootAppStateActions = (self) => {
         if (value) {
           self.sfsLobbyConnector.on('login_success', () => {
             self.setSfsLobbyConnected(true)
-            Logger.addLog(`Main Lobby login success root store`)
-            Logger.addLog(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
+            Logger.log(`Main Lobby login success root store`)
+            Logger.log(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
-              Logger.addLog(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
+              Logger.log(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
               if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
                 self.zoomLobbyConnector[address].onReconnect()
               }
@@ -178,14 +178,14 @@ const rootAppStateActions = (self) => {
           })
           self.sfsLobbyConnector.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
-            Logger.addLog(`Main Lobby Disconnected - ${reason}`)
+            Logger.log(`Main Lobby Disconnected - ${reason}`)
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
               if (firebaseIdToken) {
                 self.sfsLobbyConnector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
-              Logger.addLog(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
+              Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsLobbyConnector.onReconnect()
             } else {
               self.setSfsLobbyConnector(null)
@@ -241,7 +241,7 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
-            Logger.addLog(`Disconnected ${address} - ${reason}`)
+            Logger.log(`Disconnected ${address} - ${reason}`)
             if (reason === SFS_MANUAL_DISCONNECTION_MSG || reason === SFS_USER_KICK_MSG) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]
@@ -251,9 +251,6 @@ const rootAppStateActions = (self) => {
           })
         }
       }
-    },
-    setZoomLobbyConnected: (value) => {
-      // if (self.isZoomLobbyConnected !== value) self.isZoomLobbyConnected = value
     },
     setZoomServerFull: (value) => {
       if (self.isNewServerFull !== value) self.isNewServerFull = value
@@ -269,7 +266,7 @@ const rootNavStateActions = (self) => {
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
         trackScreenView(currentRouteName)
-        Device.isDebug && console.tron.log(currentRouteName)
+        Device.isDebug && Logger.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName
       self.NavigationState = {

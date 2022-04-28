@@ -42,26 +42,6 @@ function getCardSuit(this: RoomHandler, suit: string) {
   }
 }
 
-function getUserCaption(this: RoomHandler, user: any, flopState: 'preFlop' | 'postFlop') {
-  if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1)) {
-    return 'waitingForBlinds'
-  } else if (this.parseBool(user.userFold)) {
-    return 'fold'
-  } else if (this.parseBool(user.userAction)) {
-    return this.parseString(user.userAction).toLowerCase()
-  } else if (this.parseBool(user.sb) && flopState === 'preFlop') {
-    return 'sb'
-  } else if (this.parseBool(user.bb) && flopState === 'preFlop') {
-    return 'bb'
-  } else if (this.parseBool(user.straddle)) {
-    return 'straddle'
-  } else if (this.parseBool(user.isSitOut)) {
-    return 'sitOut'
-  } else {
-    return 'none'
-  }
-}
-
 function getFormattedCards(this: RoomHandler, cards: any) {
   const result = []
 
@@ -168,8 +148,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
-    Logger.addLog(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
-    Logger.addLog(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
+    Logger.log(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
+    Logger.log(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === SfsConnector.username)
     }
@@ -188,12 +168,12 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
           state = 'bb'
         }
       }
-      let cards = []
+      let cards
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
           this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
-          Logger.addLog(`Previous user seat id set - ${this.previousUserSeatId}`)
+          Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
         }
       } else {
         cards = new Array(gameNumberOfCards).fill('CB')
@@ -491,7 +471,7 @@ function getShowCardsInfo(this: RoomHandler, params: any) {
   const result = { userCards: [], timestamp: 0 }
 
   if (params.showCardsResponseData) {
-    const userCardsInfo = params.showCardsResponseData.showCardsList
+    // const userCardsInfo = params.showCardsResponseData.showCardsList
     // const seatIdArr = Object.keys(userCardsInfo)
     // seatIdArr.forEach((_seatId) => {
     //   const cards = getFormattedCards.call(this, userCardsInfo[_seatId])
@@ -547,7 +527,7 @@ function getJoinSimilarData(this:RoomHandler) {
 }
 
 async function processTableInit(this:RoomHandler, params, isShiftingTable) {
-  Logger.addLog('Table Init')
+  Logger.log('Table Init')
   try {
     const gameState: any = { }
     const dealerState: any = { }

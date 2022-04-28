@@ -3,7 +3,7 @@ import includes from 'lodash/includes'
 
 import { addLoginEvent, AppGeoLocation, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { Sentry, SfsConnector } from '@services'
+import { Logger, Sentry, SfsConnector } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -172,7 +172,7 @@ const authSessionActions = (self) => ({
   }),
 
   joinZoomLobbies: flow(function*(userJoinedLobbies: ObjectType) {
-    console.log('joinZoomLobbies', userJoinedLobbies)
+    Logger.log('joinZoomLobbies', userJoinedLobbies)
     if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsLobbyConnector(sfsConnector)
@@ -197,7 +197,7 @@ const authSessionActions = (self) => ({
     }
   }),
 
-  checkNewLobbyConnection: flow(function*(userName, firebaseIdToken) {
+  checkNewLobbyConnection: flow(function*() {
     const userJoinedLobbies = {}
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
       try {
@@ -312,7 +312,7 @@ const authSessionActions = (self) => ({
                   }
                 }
               })
-              yield self.checkNewLobbyConnection(user.displayName, firebaseIdToken)
+              yield self.checkNewLobbyConnection()
               try {
 
                 // Now we're using an update token check on the server side (when client tries to

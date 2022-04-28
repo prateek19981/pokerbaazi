@@ -1,6 +1,9 @@
 import { flow, Instance, types } from 'mobx-state-tree'
-import { withEnvironment } from '../extensions/with-environment'
+
 import { SnackbarStatus } from '@constants'
+import { Logger } from '@services'
+
+import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const HomePrivateGamesModel = types
@@ -63,7 +66,7 @@ export const HomePrivateGamesModel = types
             return response
           } else {
             self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: response.message }, { translate: false })
-            console.warn('Error:', response.message)
+            Logger.warn('Error:', response.message)
             return null
           }
         }
