@@ -41,19 +41,35 @@ export const Logger = {
   },
 
   log: (...messages: any[]) => {
-    Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, JSON.stringify(messages))
+    try {
+      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, JSON.stringify(messages))
+    } catch (e) {
+      FileLogger.write(LogLevel.Error, JSON.stringify(e))
+    }
   },
 
   info: (...messages: any[]) => {
-    Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
+    try {
+      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
+    } catch (e) {
+      FileLogger.write(LogLevel.Error, JSON.stringify(e))
+    }
   },
 
   error: (...messages: any[]) => {
-    Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, JSON.stringify(messages))
+    try {
+      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, JSON.stringify(messages))
+    } catch (e) {
+      FileLogger.write(LogLevel.Error, JSON.stringify(e))
+    }
   },
 
   warn: (...messages: any[]) => {
-    Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
+    try {
+      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
+    } catch (e) {
+      FileLogger.write(LogLevel.Error, JSON.stringify(e))
+    }
   },
 
   tron: Device.isDebug ? Tron : EmptyTron
