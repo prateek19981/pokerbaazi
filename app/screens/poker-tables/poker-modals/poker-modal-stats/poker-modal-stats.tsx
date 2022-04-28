@@ -112,6 +112,15 @@ const PokerModalStatsComponent = memo(
       numberOfPlayedHands,
     } = userStats || { }
 
+    const sortedProfitList = profitLossData?.sort((a, b) => {
+      if (String(a.username).toLowerCase() === String(username).toLowerCase()) {
+        return -1
+      } else if (String(b.username).toLowerCase() === String(username).toLowerCase()) {
+        return 1
+      }
+      return (b.profit - a.profit)
+    })
+
     const gameStatsModalRef = useRef(null)
     const mainContainerRef = useRef<View>(null)
 
@@ -243,9 +252,9 @@ const PokerModalStatsComponent = memo(
             <View style={styles.StatsContainer}>
               <FlatList
                 style={styles.FlatList}
-                data={profitLossData}
+                data={sortedProfitList}
                 renderItem={renderListItem}
-                keyExtractor={(item) => item.username}
+                keyExtractor={(item, index) => `${item.username}-${index}`}
                 getItemLayout={getItemLayout}
                 ListEmptyComponent={
                   <GenericErrorLottie

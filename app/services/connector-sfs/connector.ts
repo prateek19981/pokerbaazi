@@ -65,6 +65,7 @@ import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import { roomManager } from './room-manager'
+import { ACTION_ID } from './constants'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -457,16 +458,16 @@ export class RoomHandler extends SfSBaseConnector {
   // User action
   // To be removed/refactored once old game engine implementation is removed
   gameCallAction() {
-    this.gamePlayerAction(4, 0)
+    this.gamePlayerAction(ACTION_ID.Call, 0)
   }
 
   gameCheckAction() {
-    this.gamePlayerAction(3, 0)
+    this.gamePlayerAction(ACTION_ID.Check, 0)
   }
 
   gameFoldAction(actionId) {
-    if (actionId === 7) {
-      this.gamePlayerAction(7, 0)
+    if (actionId === ACTION_ID.Fold) {
+      this.gamePlayerAction(ACTION_ID.Fold, 0)
     } else {
       // For zoom game
       this.gameFastFoldAction(actionId)
@@ -474,7 +475,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   gameRaiseAction(raiseAmount) {
-    this.gamePlayerAction(5, raiseAmount)
+    this.gamePlayerAction(ACTION_ID.Raise, raiseAmount)
   }
 
   setUserAdvanceAction(actionId) {

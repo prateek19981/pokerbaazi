@@ -743,6 +743,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.findingOpponents.current && modals.findingOpponents.current.hide()
       } else if (event === 'table-zoom-update-hand-id') {
         modals.findingOpponents.current && modals.findingOpponents.current.updateHandId(params.message)
+      } else if (event === 'table-player-zoom-fold') {
+        play('zoomFastFold').then(() => {})
       }
     } catch (e) {
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)

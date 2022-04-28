@@ -5,7 +5,10 @@ import { ACTION_ID } from '../../constants'
 function callUserAction(this: RoomHandler, id, potValue?) {
   const params = {
     userAction: id,
-    betAmount: id === ACTION_ID['Raise'] ? potValue || 0 : 0,
+    betAmount: id === ACTION_ID.Raise ? potValue || 0 : 0,
+  }
+  if (this.roomProperties?.gameType === 'Zoom' && id === ACTION_ID.Fold) {
+    this.fireAnimationEvent('table-player-zoom-fold', null)
   }
   this.sendExtensionRequest(USER_ACTION_REQUEST, params, this.room)
 }
