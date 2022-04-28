@@ -3,6 +3,7 @@ import { Instance, detach, flow, types } from 'mobx-state-tree'
 import { convertNumberToCommasKLC } from '@utils'
 import { MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
+import { Logger } from '@services'
 
 import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { withRootStore } from '../extensions/with-root-store'
@@ -137,7 +138,7 @@ const pokerTableMainActions = (self) => ({
     try {
       yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (err) {
-      console.warn('Could not fetch auto-open table info: ', err)
+      Logger.warn('Could not fetch auto-open table info: ', err)
     }
   }),
 
@@ -155,7 +156,7 @@ const pokerTableMainActions = (self) => ({
       return table
 
     } catch (e) {
-      console.log('main error', e)
+      Logger.log('main error', e)
     }
   }),
 
@@ -560,7 +561,7 @@ const zoomTableMainActions = (self) => ({
         yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
       }
     } catch (e) {
-      console.log(e, 'Error in Joining game')
+      Logger.log(e, 'Error in Joining game')
     }
   })
 })

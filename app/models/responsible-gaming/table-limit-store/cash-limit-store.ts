@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '@services'
+import { Api, Logger } from '@services'
 import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
@@ -74,10 +74,10 @@ export const CashLimitModel = types
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.isLoading = false
-        console.log('self.selectedOption', self.selectedOption)
+        Logger.log('self.selectedOption', self.selectedOption)
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreasedLimit) {
-          self.updatedDate = formatDate(null , DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+          self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
         }
         const snackbarMessage = self.isIncreasedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })

@@ -1,5 +1,8 @@
 import { InAppBrowser } from 'react-native-inappbrowser-reborn'
+
 import { palette } from '@theme'
+
+import { Logger } from '../services/logger'
 
 export const openFullInternalBrowser = async (url: string, headerColor: string = palette.blue04) => {
   try {
@@ -36,6 +39,6 @@ export const openFullInternalBrowser = async (url: string, headerColor: string =
       }
     })
   } catch (e) {
-    console.log('openFullInternalBrowser error', e)
+    Logger.log('openFullInternalBrowser error', e)
   }
 }

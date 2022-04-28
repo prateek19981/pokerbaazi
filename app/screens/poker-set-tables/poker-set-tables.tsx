@@ -5,10 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { RootNavigation } from '@utils'
 import { translate } from '@translate'
-
 import { MAX_OPEN_TABLES } from '@constants'
-import { Sentry } from '@services'
-import { Logger } from '../../services/logger'
+import { Sentry, Logger } from '@services'
 
 export const PokerSetTables = observer(
   () => {
@@ -16,7 +14,7 @@ export const PokerSetTables = observer(
     const tourneyTables = useRef(null)
 
     const openPokerTable = useRef(table => {
-      console.log('openPokerTable', table)
+      Logger.log('openPokerTable', table)
       if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
         // open game table right away
         RootNavigation.navigate('SwitchTabs', {
@@ -72,12 +70,12 @@ export const PokerSetTables = observer(
           }
         })
       } else if (event === 'zoom-go-to-table') {
-        Logger.addLog(`Event Zoom go to table - ${JSON.stringify(data)}`)
+        Logger.log(`Event Zoom go to table - ${JSON.stringify(data)}`)
         try {
           const { zoomTable } = data
           const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
 
-          Logger.addLog(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
+          Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
           if (alreadyOpenTable) {
             alreadyOpenTable.changeToNewTable(zoomTable)

@@ -1,6 +1,33 @@
 import { FileLogger, LogLevel } from 'react-native-file-logger'
 import * as RNFS from 'react-native-fs'
 import { Device } from '../../utils/device'
+import Tron from 'reactotron-react-native'
+
+/** Do Nothing. */
+const noop = () => undefined
+
+const EmptyTron = {
+  benchmark: noop,
+  clear: noop,
+  close: noop,
+  configure: noop,
+  connect: noop,
+  display: noop,
+  error: noop,
+  image: noop,
+  log: noop,
+  logImportant: noop,
+  onCustomCommand: noop,
+  overlay: noop,
+  reportError: noop,
+  send: noop,
+  startTimer: noop,
+  storybookSwitcher: noop,
+  use: noop,
+  useReactNative: noop,
+  warn: noop,
+  apiResponse: noop
+}
 
 export const Logger = {
   init: () => {
@@ -13,11 +40,11 @@ export const Logger = {
     )
   },
 
-  addLog: (message, logLevel:LogLevel = LogLevel.Info) => {
-    Device.isDebug ? console.log(message) : FileLogger.write(logLevel, message)
+  log: (...messages: any[]) => {
+    Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, JSON.stringify(messages))
   },
 
-  log: (...messages: any[]) => {
+  info: (...messages: any[]) => {
     Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
   },
 
@@ -29,4 +56,5 @@ export const Logger = {
     Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
   },
 
+  tron: Device.isDebug ? Tron : EmptyTron
 }

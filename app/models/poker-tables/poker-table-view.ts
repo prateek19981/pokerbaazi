@@ -1,6 +1,6 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
-import { TableConnector } from '@services'
+import { Logger, TableConnector } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -76,7 +76,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    console.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
+    Logger.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')

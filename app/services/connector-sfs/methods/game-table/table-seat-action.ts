@@ -1,6 +1,7 @@
 import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_REQUEST, USER_ACTION_REQUEST } from '../sfs-connector-methods'
 import { ACTION_ID } from '../../constants'
+import { Logger } from '../../../logger'
 
 function callUserAction(this: RoomHandler, id, potValue?) {
   const params = {
@@ -214,7 +215,7 @@ async function processSeatAction(this: RoomHandler, params: any) {
   try {
     ACTION_TO_PERFORM[params.caption] && ACTION_TO_PERFORM[params.caption].call(this, params)
   } catch (err) {
-    console.error('Seat action error', err)
+    Logger.error('Seat action error', err)
   }
 }
 

@@ -2,7 +2,10 @@ import SocketClient from 'socket.io-client'
 import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
+
 import { Device, hash } from '@utils'
+
+import { Logger } from '../logger'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
@@ -214,7 +217,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     try {
       json = JSON.parse(data)
     } catch (err) {
-      console.warn('Could not parse auto response: ', data)
+      Logger.warn('Could not parse auto response: ', data)
       return
     }
 
@@ -254,7 +257,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         }
       }
     } else {
-      console.warn('Did not get classObj in response: ', data)
+      Logger.warn('Did not get classObj in response: ', data)
     }
   }
 
@@ -464,13 +467,13 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       const headers = ''
       const request = { url: url || 'EmptyResponseAction', method, headers }
       const response = { body: body || {}, status, headers }
-      console.tron.apiResponse(request, response, duration)
+      Logger.tron.apiResponse(request, response, duration)
     }
   }
 
   private log(message?: any, ...optionalParams: any[]) {
     if (Device.isDebug && LOGS_ENABLED) {
-      console.log(this.getTag(), Date.now(), message, ...optionalParams)
+      Logger.log(this.getTag(), Date.now(), message, ...optionalParams)
     }
   }
 

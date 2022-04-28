@@ -3,7 +3,9 @@ import { config } from '@config'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../services/sentry'
+import { Logger } from '../services/logger'
 import { Device } from './device'
+
 export const sounds = {
   check: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
   fold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
@@ -71,7 +73,6 @@ class Sound {
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
         Sentry.log(`replay error found: ${error}`)
-        console.error(error)
       }
       this.playing[indexOfFreeSoundAdapter] = false
     }
@@ -130,7 +131,6 @@ class Sound {
       }
     } catch (error) {
       Sentry.log(`Stop audio error found: ${error}`)
-      console.error(error)
     }
   }
 
@@ -143,7 +143,6 @@ class Sound {
       }
     } catch (error) {
       Sentry.log(`Adapter release error found: ${error}`)
-      console.error(error)
     }
     this.playing = []
     this.adapters = []
@@ -180,11 +179,9 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
       return sound
     } else {
       Sentry.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
-      console.error('Audio was not found: ', id)
     }
   } catch (err) {
     Sentry.log(`Play sound through error: ${{ id, err }}`)
-    console.error(err)
   }
 }
 
@@ -204,7 +201,7 @@ export const releaseSounds = async () => {
       sound.release()
       delete assets[id]
     } else {
-      console.error('Audio was not found: ', id)
+      Logger.error('Audio was not found: ', id)
     }
   })
 }

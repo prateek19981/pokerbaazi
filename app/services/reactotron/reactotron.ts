@@ -6,6 +6,7 @@ import { mst } from 'reactotron-mst'
 import { Device, RootNavigation, Storage } from '@utils'
 
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
+import { Logger } from '../logger'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {
@@ -17,41 +18,9 @@ declare global {
   }
 }
 
-/** Do Nothing. */
-const noop = () => undefined
-
-// in dev, we attach Reactotron, in prod we attach a interface-compatible mock.
-if (Device.isDebug) {
-  console.tron = Tron // attach reactotron to `console.tron`
-} else {
-  // attach a mock so if things sneaky by our __DEV__ guards, we won't crash.
-  console.tron = {
-    benchmark: noop,
-    clear: noop,
-    close: noop,
-    configure: noop,
-    connect: noop,
-    display: noop,
-    error: noop,
-    image: noop,
-    log: noop,
-    logImportant: noop,
-    onCustomCommand: noop,
-    overlay: noop,
-    reportError: noop,
-    send: noop,
-    startTimer: noop,
-    storybookSwitcher: noop,
-    use: noop,
-    useReactNative: noop,
-    warn: noop,
-    apiResponse: noop
-  }
-}
-
 /**
  * You'll probably never use the service like this since we hang the Reactotron
- * instance off of `console.tron`. This is only to be consistent with the other
+ * instance off of `Logger.tron`. This is only to be consistent with the other
  * services.
  */
 export class Reactotron {
@@ -94,15 +63,15 @@ export class Reactotron {
 
       // logging features
       if (initial) {
-        console.tron.display({ name, value: initialData, preview: 'Initial State' })
+        Logger.tron.display({ name, value: initialData, preview: 'Initial State' })
       }
       // log state changes?
       if (snapshots) {
         onSnapshot(rootStore, snapshot => {
-          console.tron.display({ name, value: snapshot, preview: 'New State' })
+          Logger.tron.display({ name, value: snapshot, preview: 'New State' })
         })
       }
-      console.tron.trackMstNode(rootStore)
+      Logger.tron.trackMstNode(rootStore)
     }
   }
 
@@ -141,7 +110,7 @@ export class Reactotron {
       Tron.connect()
 
       // Prevent registering custom commands twice and therefore
-      // getting console warnings from Reactotron.
+      // getting Logger warnings from Reactotron.
       //
 
       if (!Tron['customCommands'].length) {
@@ -150,7 +119,7 @@ export class Reactotron {
           description: 'Resets the MST store',
           command: 'resetStore',
           handler: async () => {
-            console.tron.log('resetting store')
+            Logger.tron.log('resetting store')
             await Storage.clear()
           },
         })
@@ -160,7 +129,7 @@ export class Reactotron {
           description: 'Resets the navigation state',
           command: 'resetNavigation',
           handler: () => {
-            console.tron.log('resetting navigation state')
+            Logger.tron.log('resetting navigation state')
             RootNavigation.resetRoot({ routes: [] })
           },
         })
@@ -170,7 +139,7 @@ export class Reactotron {
           description: 'Goes back',
           command: 'goBack',
           handler: () => {
-            console.tron.log('Going back')
+            Logger.tron.log('Going back')
             RootNavigation.goBack()
           },
         })

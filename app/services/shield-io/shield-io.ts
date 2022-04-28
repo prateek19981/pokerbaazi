@@ -44,7 +44,7 @@ export const Shield = {
     try {
       if (Device.isAndroid) {
         sessionId = await ShieldModule.getSessionId()
-        // console.log('shield sessionId', sessionId)
+        // Logger.log('shield sessionId', sessionId)
       }
       return sessionId
     } catch (err) {
@@ -62,10 +62,10 @@ export const Shield = {
           method: String(method || ''),
         }
         ShieldModule.sendAttributes(screenName, data)
-        // console.log('ShieldModule Success sendShieldAttributes', data)
+        // Logger.log('ShieldModule Success sendShieldAttributes', data)
       }
     } catch (err) {
-      // console.log('ShieldModule Error sendShieldAttributes', err)
+      // Logger.log('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
   },
@@ -77,14 +77,14 @@ export const Shield = {
         shieldEvents.addListener(
           ShieldEventsName.ShieldDeviceResultSuccess,
           (data) => {
-            // console.log(ShieldEventsName.ShieldDeviceResultSuccess, data)
+            // Logger.log(ShieldEventsName.ShieldDeviceResultSuccess, data)
             listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
           }
         )
         shieldEvents.addListener(
           ShieldEventsName.ShieldDeviceResultFailure,
           (error) => {
-            // console.error(ShieldEventsName.ShieldDeviceResultFailure, error)
+            // Logger.error(ShieldEventsName.ShieldDeviceResultFailure, error)
             listener(ShieldEventsName.ShieldDeviceResultFailure, error)
           }
         )
@@ -92,7 +92,7 @@ export const Shield = {
       }
       return false
     } catch (err) {
-      // console.log('ShieldModule Error addDeviceResultsListener', err)
+      // Logger.log('ShieldModule Error addDeviceResultsListener', err)
       Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
       return false
     }

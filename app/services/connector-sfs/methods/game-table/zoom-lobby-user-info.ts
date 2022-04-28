@@ -1,9 +1,12 @@
-import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
 import { v4 as uuid } from 'uuid'
 
+import { Logger } from '../../../logger'
+import { SfsConnector } from '../../connector'
+
+import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'
+
 async function processZoomLobbyUserInfo(this: SfsConnector, params) {
-  console.log('processZoomLobbyUserInfo', params)
+  Logger.log('processZoomLobbyUserInfo', params)
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
     const { miniGameTypeId, zoomConfigId } = params
     const result = {

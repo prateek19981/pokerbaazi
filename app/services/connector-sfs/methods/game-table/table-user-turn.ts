@@ -1,6 +1,7 @@
 import { RoomHandler } from '../../connector'
 import { ACTION_ID } from '../../constants'
 import { USER_TURN_REQUEST } from '../sfs-connector-methods'
+import { Logger } from '../../../logger'
 
 function getTimerName(this: RoomHandler, response: any) {
   if (response.timerName === 'extraTimer') {
@@ -137,7 +138,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
       this.fireAnimationEvent('table-player-status', userStatus)
     }
   } catch (err) {
-    console.error('Error in user turn', err)
+    Logger.error('Error in user turn', err)
   }
 }
 

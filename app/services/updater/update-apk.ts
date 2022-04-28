@@ -1,7 +1,11 @@
 import { Linking, NativeModules } from 'react-native'
 import * as RNFS from 'react-native-fs'
-import { UpdateInfo, Options, Version } from './types'
+
 import { Device } from '@utils'
+
+import { Logger } from '../logger'
+
+import { UpdateInfo, Options, Version } from './types'
 
 const RNUpdateAPK = NativeModules.RNUpdateAPK
 
@@ -74,7 +78,7 @@ export class UpdaterApk {
     } else {
       const res = await RNUpdateAPK.getApkInfo(this.localPackage.path)
       if (res.signatures[0].thumbprint !== RNUpdateAPK.signatures[0].thumbprint) {
-        console.error('The signature thumbprints seem unequal. Install will fail')
+        Logger.error('The signature thumbprints seem unequal. Install will fail')
         return null
       }
 

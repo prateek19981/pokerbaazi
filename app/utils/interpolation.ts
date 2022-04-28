@@ -1,6 +1,8 @@
 import { Animated, Easing } from 'react-native'
 import isNumber from 'lodash/isNumber'
 
+import { Logger } from '../services/logger'
+
 const findRange = (input: number, inputRange: ReadonlyArray<number>) => {
   let i
   for (i = 1; i < inputRange.length - 1; ++i) if (inputRange[i] >= input) break
@@ -8,13 +10,13 @@ const findRange = (input: number, inputRange: ReadonlyArray<number>) => {
 }
 
 const checkInfiniteRange = (name: string, arr: ReadonlyArray<number>) => {
-  if (arr.length === 2 && (arr[0] === -Infinity || arr[0] === Infinity) && (arr[1] === Infinity || arr[1] === -Infinity)) console.error(name + 'cannot be [' + arr + ']')
+  if (arr.length === 2 && (arr[0] === -Infinity || arr[0] === Infinity) && (arr[1] === Infinity || arr[1] === -Infinity)) Logger.error(name + 'cannot be [' + arr + ']')
 }
 
 const checkValidInputRange = (arr: ReadonlyArray <number>) => {
-  if (arr.length < 2)console.error('inputRange must have at least 2 elements')
+  if (arr.length < 2)Logger.error('inputRange must have at least 2 elements')
   for (let i = 1; i < arr.length; ++i) {
-    if (arr[i] < arr[i - 1]) console.error('inputRange must be monotonically non-decreasing : [' + arr + ']')
+    if (arr[i] < arr[i - 1]) Logger.error('inputRange must be monotonically non-decreasing : [' + arr + ']')
   }
 }
 const interpolate = (
@@ -80,7 +82,7 @@ export const numberInterpolation = (config: {
   checkValidInputRange(inputRange)
 
   if (inputRange.length !== outputRange.length)
-    console.error('inputRange (' + inputRange.length + ') and outputRange (' + outputRange.length + ') must have the same length')
+    Logger.error('inputRange (' + inputRange.length + ') and outputRange (' + outputRange.length + ') must have the same length')
 
   let extrapolateLeft: Animated.ExtrapolateType = 'extend'
   if (config.extrapolateLeft !== undefined) {
@@ -110,7 +112,7 @@ export const numberInterpolation = (config: {
         extrapolateRight,
       )
     } else {
-      console.error('Cannot interpolation an input which is not a number')
+      Logger.error('Cannot interpolation an input which is not a number')
       return null
     }
   }

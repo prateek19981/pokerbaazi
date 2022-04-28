@@ -2,11 +2,14 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef,
 import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
+import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
+import { colors } from '@theme'
+import { Logger } from '@services'
+
+import { CustomImage } from '../custom-image'
+
 import { RangeSliderProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
-import { colors } from '@theme'
-import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
-import { CustomImage } from '../custom-image'
 
 const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
 
@@ -55,7 +58,7 @@ export const RangeSlider = React.memo(
       throw Error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
     }
     if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
-      // console.warn(
+      // Logger.warn(
       //   `Slider length should be divisible by step value (i.e. sliderMax (${sliderMax}) - sliderMin(${sliderMin}) should be divisible by step(${step})`,
       // )
     }
@@ -301,7 +304,7 @@ export const RangeSlider = React.memo(
     }
 
     const setValue = useCallback((newValue) => {
-      if (!newValue && newValue !== 0) console.error('Value is required')
+      if (!newValue && newValue !== 0) Logger.error('Value is required')
 
       if (!isGestureActive.current) {
         currentValue.current = newValue
@@ -322,12 +325,12 @@ export const RangeSlider = React.memo(
         return
       }
       const sliderDisabled = sliderMin === sliderMax
-      if(sliderDisabled){
+      if (sliderDisabled) {
         setDisabled(sliderDisabled)
-          animatedRangeMinX.setOffset(maxAnimationValue.current)
-          animatedRangeMinY.setOffset(-maxAnimationValue.current)
+        animatedRangeMinX.setOffset(maxAnimationValue.current)
+        animatedRangeMinY.setOffset(-maxAnimationValue.current)
       }
-      else  {
+      else {
         setDisabled(disabled)
       }
       _sliderMin.current = (sliderMin ? (sliderDisabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0

@@ -245,7 +245,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         try {
           this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
         } catch (err) {
-          console.error(err)
+          Logger.error(err)
           reject(err)
         }
       } else {
@@ -447,7 +447,7 @@ export class RoomHandler extends SfSBaseConnector {
         // eventObj.emit(eventName, [{ ...parsedResult }])
       }
     } catch (err) {
-      console.error('Error in parseResponse method: ', err)
+      Logger.error('Error in parseResponse method: ', err)
     }
   }
 
@@ -550,10 +550,8 @@ export class SfsConnector extends SfSBaseConnector {
       SfsConnector.setCredential(username, firebaseToken)
     }
 
-    Logger.addLog(
-      `InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
-    )
-    Logger.addLog(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
+    Logger.log(`InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
+    Logger.log(`Is Server connected - ${this.sfs?.isConnected} for ${this.address}`)
 
     if (this.sfs?.isConnected) {
       return
@@ -661,7 +659,7 @@ export class SfsConnector extends SfSBaseConnector {
         evtParams.cmd !== 'lobby.dummy' &&
         evtParams.cmd !== 'lobby.lobby_menu'
       ) {
-        Logger.addLog(
+        Logger.log(
           `Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${
             this.address
           } Table Name - ${evtParams?.room?._name} params - ${
@@ -722,12 +720,12 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
     } catch (e) {
-      console.error('Error in handleExtensionResponse', e)
+      Logger.error('Error in handleExtensionResponse', e)
     }
   }
 
   removeAllSfsListeners() {
-    Logger.addLog(`Removing smartfox listener - ${this.address}`)
+    Logger.log(`Removing smartfox listener - ${this.address}`)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
@@ -747,22 +745,22 @@ export class SfsConnector extends SfSBaseConnector {
     this.connected = false
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
-    Logger.addLog(`Disconnected ${reason} address - ${this.address}`)
+    Logger.log(`Disconnected ${reason} address - ${this.address}`)
 
     this.emit('disconnected', this.willReconnect ? 'reconnect' : reason)
 
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
-        console.error('A disconnection occurred due to inactivity')
+        Logger.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
-        console.error('You have been kicked by the moderator')
+        Logger.error('You have been kicked by the moderator')
       } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
-        console.error('You have been banned by the moderator')
+        Logger.error('You have been banned by the moderator')
       } else {
-        console.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
+        Logger.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
       }
     } else {
-      Logger.addLog(`Disconnected from ${this.address}`)
+      Logger.log(`Disconnected from ${this.address}`)
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
         SfsConnector.setSessionId(null)
       }
@@ -783,12 +781,12 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         this.loginRequest(SfsConnector.username, null, SfsConnector.firebaseToken)
       }
-      Logger.addLog(`Connected to SmartFoxServer 2X! - ${this.address}`)
+      Logger.log(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
       this.connected = false
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
-      Logger.addLog(`Connection failed. Is the server running at all? - ${this.address}`)
+      Logger.log(`Connection failed. Is the server running at all? - ${this.address}`)
       ++this.reconnectAttemptCount
       this.emit('connection_failed')
       if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
@@ -798,7 +796,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogin(evtParams: any) {
-    Logger.addLog(`Login successful! for ${this.address}`)
+    Logger.log(`Login successful! for ${this.address}`)
     this.willReconnect = false
     this.sfs.enableLagMonitor(true, 3)
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
@@ -833,7 +831,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onLogout() {
-    Logger.addLog(`Logout from ${this.address}`)
+    Logger.log(`Logout from ${this.address}`)
     this.connected = false
   }
 
@@ -893,12 +891,12 @@ export class SfsConnector extends SfSBaseConnector {
     const willReconnect = [3, 21].includes(evtParams.errorCode)
     this.disconnect(willReconnect)
 
-    Logger.addLog(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
+    Logger.log(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
   }
 
   onRoomJoined(evtParams: any) {
     try {
-      Logger.addLog(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
+      Logger.log(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
       if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
         this.emit('room_joined', { roomName: evtParams.room.name })
         if (evtParams.room._name.includes('Lobby_ZOOM_')) {
@@ -921,27 +919,25 @@ export class SfsConnector extends SfSBaseConnector {
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
     } catch (e) {
-      Logger.addLog(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
+      Logger.log(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
     }
   }
 
   onRoomJoinError(evtParams: any) {
-    Logger.addLog(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
+    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
     this.emit('room_join_error', evtParams)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
 
   onUserExitRoom(evtParams: any) {
-    Logger.addLog('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    Logger.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
     this.removeSfsEventListener(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 
   onReconnect() {
-    Logger.addLog(`Reconnecting - ${this.address}`)
-    Logger.addLog(
-      `Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`,
-    )
+    Logger.log(`Reconnecting - ${this.address}`)
+    Logger.log(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby

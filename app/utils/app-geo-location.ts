@@ -1,8 +1,10 @@
 import Geolocation from 'react-native-geolocation-service'
 import Geocoder from 'react-native-geocoding'
+
 import { AndroidUtils } from './device-native-utils.android'
 import { Device } from './device'
 import { Sentry } from '../services/sentry'
+import { Logger } from '../services/logger'
 
 interface LocationParams {
   latitude: number,
@@ -48,6 +50,7 @@ const getGeoCoordinates = async () : Promise<LocationParams> => {
             return resolve(latLong)
           },
           (error) => {
+            Logger.log(error)
             return resolve(latLong)
           },
           {
@@ -68,10 +71,10 @@ const geoCodePosition = async (lat, long) => {
   Geocoder.init('AIzaSyCTMep1Vwy3A8BW903fpW7xmVhtRf-vddQ')
   Geocoder.from(lat, long)
     .then(json => { (
-      console.log(json.results[1])
+      Logger.log(json.results[1])
     ) })
     .catch(error => { (
-      console.log(error)
+      Logger.log(error)
     ) })
 }
 

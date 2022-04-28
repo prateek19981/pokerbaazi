@@ -26,7 +26,6 @@ export const checkAppMaintenance = async () => {
   } catch (err) {
     appMaintenance.networkError = err.name === 'APIError'
     Sentry.log(`Maintenance Error: ${JSON.stringify({ err })}`)
-    console.error("Maintenance Error:", err)
   }
 
   return appMaintenance

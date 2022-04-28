@@ -110,7 +110,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: () => {
     try {
-      Logger.addLog(`${Date.now()} PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
+      Logger.log(`${Date.now()} PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       self.connector?.removeListener('connected', self.connectedListener)
       self.connector?.removeListener('disconnected', self.disconnectedListener)
       self.connector?.removeListener('connection_failed', self.disconnectedListener)
@@ -121,7 +121,7 @@ const pokerTableModelHooks = (self) => ({
       self.rootStore.sfsLobbyConnector?.removeListener('login_success', self.lobbyConnectedListener)
       self.rootStore.sfsLobbyConnector?.removeListener('disconnected', self.lobbyDisconnectedListener)
     } catch (e) {
-      Logger.addLog(`Error while detaching ${self.roomId} : ${e}`)
+      Logger.log(`Error while detaching ${self.roomId} : ${e}`)
     }
   },
 
@@ -236,7 +236,7 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyConnectedListener: () => {
     if (isAlive(self)) {
-      Logger.addLog("Lobby connected listener")
+      Logger.log("Lobby connected listener")
       const [address] = self.serverAddress.split(';')
       if (!self.connected && !self.rootStore.zoomLobbyConnector[address]) {
         self.connect()
@@ -252,7 +252,7 @@ const pokerTableModelHooks = (self) => ({
 
   connectedListener: () => {
     if (isAlive(self)) {
-      Logger.addLog(`Connected listener`)
+      Logger.log(`Connected listener`)
       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
       // self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
@@ -265,7 +265,7 @@ const pokerTableModelHooks = (self) => ({
 
   disconnectedListener: () => {
     if (isAlive(self)) {
-      Logger.addLog(`Disconnected listener ${self.serverAddress}`)
+      Logger.log(`Disconnected listener ${self.serverAddress}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       self.setInitialized(false)
       if (!self.connector.isConnectionInProgress && !self.connector.isLoginInProgress) {
@@ -289,7 +289,7 @@ const pokerTableModelHooks = (self) => ({
 
   roomJoinFailureListener: (data) => {
     if (isAlive(self)) {
-      Logger.addLog(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
+      Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
       if (data.errorCode === 19) {
         if (!self.initialized) {
           self.room.initRequest()
@@ -354,7 +354,7 @@ const pokerTableModelHooks = (self) => ({
 
         }
       } catch (e) {
-        Logger.addLog(`Error in auto quit - ${e}`)
+        Logger.log(`Error in auto quit - ${e}`)
       }
     }
   },
@@ -542,8 +542,7 @@ const pokerTableModelHooks = (self) => ({
       yield self.connect(true)
 
     } catch (e) {
-      console.error(e)
-      Logger.addLog(`Error in change to new table - ${e}`)
+      Logger.log(`Error in change to new table - ${e}`)
     }
   }),
 
@@ -562,7 +561,7 @@ const pokerTableModelHooks = (self) => ({
       }
 
     } catch (e) {
-      console.error(e, 'connect')
+      Logger.error(e, 'connect')
     }
   }),
 
@@ -572,7 +571,7 @@ const pokerTableModelHooks = (self) => ({
     } else {
       if (!self.connector.isLoginInProgress) {
         // Checking table availability after reconnection
-        Logger.addLog(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
+        Logger.log(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable}`)
 
         if (self.rootStore.sfsLobbyConnector.isReconnectedAfterJoiningTable) {
           yield self.connector.joinRoomRequest(self.roomId)
@@ -587,7 +586,7 @@ const pokerTableModelHooks = (self) => ({
         }
 
         if (self.initialized && !self.replacingTableInitialized) {
-          Logger.addLog(`Setting replacing table flag true`)
+          Logger.log(`Setting replacing table flag true`)
           self.setReplacingTableInitialized(true)
         }
       }

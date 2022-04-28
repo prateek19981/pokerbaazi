@@ -255,7 +255,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           }
         } else {
           // Uncomment this to debug missing/unhandled statuses
-          // console.warn('Status not found', statusName)
+          // Logger.warn('Status not found', statusName)
         }
       }
 

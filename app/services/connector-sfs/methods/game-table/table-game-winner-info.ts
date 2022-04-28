@@ -1,5 +1,7 @@
 import { RoomHandler } from '../../connector'
 import { WINNER_INFO_REQUEST } from '../sfs-connector-methods'
+import { Logger } from '../../../logger'
+
 function getUserInfo(this:RoomHandler, username:string) {
   const user = this.userList.find(_user => _user.username === username)
   return {
@@ -71,7 +73,7 @@ async function processWinnerInfo(this:RoomHandler, response: any) {
     //
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
   } catch (err) {
-    console.log('Error in winner', err)
+    Logger.log('Error in winner', err)
   }
 }
 

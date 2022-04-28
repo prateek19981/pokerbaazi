@@ -2,6 +2,7 @@ import analytics from '@react-native-firebase/analytics'
 
 import { config } from '@config'
 
+import { Logger } from '../services/logger'
 import { Sentry } from '../services/sentry'
 import { CleverTap } from '../services/clevertap'
 import { Shield } from '../services/shield-io'
@@ -186,7 +187,7 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
       deeplinkNavigate(navigation, branchDeepLinkItem, isLoggedIn).then(() => {})
     } else {
       // Do nothing as this kind of redirection, our app does not support
-      console.warn('This kind of redirection, our app currently does not support')
+      Logger.warn('This kind of redirection, our app currently does not support', params)
     }
   }
 }
@@ -206,7 +207,6 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`trackEventBranchRegistration: ${e}, Tried user: ${{ userId, username, signUpCode, method, deviceParams }}`)
-    console.error(`trackEventBranchRegistration: ${e}, Tried user: ${{ userId, username, signUpCode, method, deviceParams }}`)
   }
 }
 
@@ -224,7 +224,6 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
     event.logEvent().then(() => {})
   } catch (e) {
     Sentry.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error(`Exception in trackEventBranchLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -233,7 +232,6 @@ const trackEventShieldLogin = async (userId, username, method, user, deviceParam
     await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
   } catch (e) {
     Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -242,7 +240,6 @@ const trackEventShieldRegistration = async (userId, username, signUpCode, method
     await Shield.sendShieldAttributes("REGISTER", userId, username, method, deviceParams)
   } catch (e) {
     Sentry.log(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -254,7 +251,6 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
     await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -266,7 +262,6 @@ const trackEventFirebaseLogin = async (userId, username, method, user, devicePar
     await analytics().logLogin({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
-    console.error(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
   }
 }
 
@@ -385,7 +380,7 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
 export const initBranch = async (navigation, isLoggedIn) => {
   return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
     if (error) {
-      console.error('Branch --> Error: ' + error)
+      Logger.error('Branch --> Error: ' + error)
       return
     }
     // params will never be null if error is null
@@ -439,7 +434,6 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
 
   } catch (e) {
     Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
-    console.error(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
   }
 }
 

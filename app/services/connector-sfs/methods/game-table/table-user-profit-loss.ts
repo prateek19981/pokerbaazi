@@ -1,5 +1,6 @@
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
+import { Logger } from '../../../logger'
 
 function processUserProfitLoss(this: SfsConnector, response) {
   if (response.userProfitList) {
@@ -31,7 +32,7 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number,
     )
     return response[USERS_PROFIT_LOSS_REQUEST]
   } catch (err) {
-    console.error(err)
+    Logger.error(err)
   }
 }
 

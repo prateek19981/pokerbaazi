@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomTouchableOpacity, LoadProgress } from '@components'
 import { colors, Icon } from '@theme'
+import { Logger } from '@services'
 
 import { LobbyOfcList } from './components'
 
@@ -91,7 +92,7 @@ export const HomeOpenFace: React.FunctionComponent<LobbyOfcScreenProps> = () => 
   const _renderListItem = ({ item }) => {
     const textStyle = customProps.title === item.title ? styles.NavigationTextSelected : styles.NavigationTextNormal
     return (
-      <CustomTouchableOpacity activeOpacity={1} style={styles.FlatListItem} onPress={() => console.warn('navigatingToScreens')}>
+      <CustomTouchableOpacity activeOpacity={1} style={styles.FlatListItem} onPress={() => Logger.warn('navigatingToScreens')}>
         <Text style={textStyle}>{item.title}</Text>
       </CustomTouchableOpacity>
     )

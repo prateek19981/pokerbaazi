@@ -1,10 +1,12 @@
 import * as React from 'react'
 import { Text, View } from 'react-native'
+
+import { CardView, CustomImage } from '@components'
+import { images } from '@utils'
+import { Logger } from '@services'
+
 import { styles } from './lobby-ofc-list-item.styles'
 import Presets from './lobby-ofc-list-item.presets'
-import { CardView, CustomImage } from '@components'
-
-import { images } from '@utils'
 
 export interface LobbyOfcListItemProps {
   item?: any
@@ -18,7 +20,7 @@ export const LobbyOfcListItem: React.FunctionComponent<LobbyOfcListItemProps> = 
       <CardView
         style={styles.CardView}
       >
-        <CardView isTouchable={true} onPress={() => console.warn('on Ofc Tap')}>
+        <CardView isTouchable={true} onPress={() => Logger.warn('on Ofc Tap')}>
           <View style={styles.ContentContainer}>
             <View style={styles.Content}>
               <CustomImage
