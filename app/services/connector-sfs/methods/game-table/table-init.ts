@@ -4,6 +4,7 @@ import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '../../../logger'
+import { translate } from '@translate'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -191,8 +192,8 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         if (!this.isTableShifted) {
-          Logger.addLog('Previous user seat id set')
-          this.previousUserSeatId = user.seatId - 1
+          this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
+          Logger.addLog(`Previous user seat id set - ${this.previousUserSeatId}`)
         }
       } else {
         cards = new Array(gameNumberOfCards).fill('CB')
@@ -820,8 +821,23 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.clearFindingOpponentTimeout()
     }
 
+    if (!params || !params.seatInfoRsponseData) {
+      this.fireAnimationEvent('table-tourney-message-show', {
+        gameTableMessagesDetails: {
+          hideMessage: false,
+          message: translate(`tableTourneyMessages.tableClosed`)
+        }
+      })
+    }
+
   } catch (e) {
     Sentry.error(`Error in table init for smartfox - ${e}`)
+    this.fireAnimationEvent('table-tourney-message-show', {
+      gameTableMessagesDetails: {
+        hideMessage: false,
+        message: translate(`tableTourneyMessages.tableClosed`)
+      }
+    })
   }
 
 }

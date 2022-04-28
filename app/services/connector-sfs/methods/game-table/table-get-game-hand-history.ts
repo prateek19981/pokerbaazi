@@ -130,12 +130,12 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
   return result
 }
 
-async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number) {
+async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number, roomName: string) {
   try {
     const params = {
-      id: uniquePlayerId
+      id: uniquePlayerId,
     }
-    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, [
+    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, roomName, [
       {
         triggerAction: GAME_HAND_HISTORY,
         processMethod: processGameHandHistoryDetails,

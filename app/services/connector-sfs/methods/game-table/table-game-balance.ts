@@ -16,6 +16,7 @@ async function getUserBalanceInfo(this: RoomHandler) {
     const response: any = await this.emitAsync(
       GAME_USER_BALANCE,
       null,
+      this.room._name,
       [
         {
           triggerAction: GAME_USER_BALANCE,

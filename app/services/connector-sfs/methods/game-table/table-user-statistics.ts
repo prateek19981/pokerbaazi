@@ -20,16 +20,21 @@ function processUserStatistics(this: SfsConnector, params) {
   return result
 }
 
-async function userStatisticsRequest(this: SfsConnector, uniquePlayerId:number) {
+async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number, roomName:string) {
   try {
     const params = {
-      id: uniquePlayerId
+      id: uniquePlayerId,
     }
     const response: any = await this.emitAsync(
-      USER_STATISTICS_REQUEST, params, [{
-        triggerAction: USER_STATISTICS_REQUEST,
-        processMethod: processUserStatistics,
-      }],
+      USER_STATISTICS_REQUEST,
+      params,
+      roomName,
+      [
+        {
+          triggerAction: USER_STATISTICS_REQUEST,
+          processMethod: processUserStatistics,
+        },
+      ],
       10000,
     )
     return response[USER_STATISTICS_REQUEST]
@@ -40,8 +45,10 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId:number) 
 
 export default {
   requestMethod: userStatisticsRequest,
-  responseHandlers: [{
-    triggerAction: USER_STATISTICS_REQUEST,
-    processMethod: processUserStatistics,
-  }],
+  responseHandlers: [
+    {
+      triggerAction: USER_STATISTICS_REQUEST,
+      processMethod: processUserStatistics,
+    },
+  ],
 }

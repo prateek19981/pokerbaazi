@@ -11,7 +11,7 @@ async function setStraddle(this:RoomHandler, straddle) {
       isStraddle: this.parseBool(straddle),
     }
     const response: any = await this.emitAsync(
-      STRADDLE_REQUEST, data, [{
+      STRADDLE_REQUEST, data, this.room._name, [{
         triggerAction: STRADDLE_REQUEST,
         processMethod: processStraddle,
       }],

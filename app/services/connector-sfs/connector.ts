@@ -165,7 +165,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  protected emitAsync = (type, params, waitEvents?, timeout = RESPONSE_TIMEOUT, roomName?: string) => {
+  protected emitAsync = (type:string, params, roomName:string, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -525,8 +525,7 @@ export class SfsConnector extends SfSBaseConnector {
   getProfitLossDetails = userProfitLoss.requestMethod
   getUserStatistics = userStatistics.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
-
-  userJoinedTables: Array<string> = []
+  quitLobby = zoomLobbyQuitGame.requestMethod
 
   static sessionId = null
   static username = null
@@ -807,17 +806,25 @@ export class SfsConnector extends SfSBaseConnector {
     if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-      this.userJoinedTables = []
+      Logger.log('serverRoomSetMap', serverRoomSetMap)
 
+      const userJoinedLobbies = {}
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
+          // TODO - refactor API
           serverRoomSetMap[serverAddress].forEach(({ roomName }) => {
-            if (roomName && !roomName.includes('Lobby_ZOOM_')) {
-              this.userJoinedTables.push(roomName)
+            const [address] = serverAddress.split(';')
+            if (roomName && roomName.includes('Lobby_ZOOM_')) {
+              if (!userJoinedLobbies[address]) {
+                userJoinedLobbies[address] = [roomName]
+              } else {
+                userJoinedLobbies[address].push(roomName)
+              }
             }
           })
         }
       })
+      this.emit('join-zoom-lobby', { userJoinedLobbies })
 
       SfsConnector.setSessionId(sessionId)
     }

@@ -23,7 +23,7 @@ async function topUpLoadRequest(this: RoomHandler, seatId, isOverride) {
       isOverride: this.parseBool(isOverride),
     }
     const response: any = await this.emitAsync(
-      TOPUP_LOAD_REQUEST, data, [{
+      TOPUP_LOAD_REQUEST, data, this.room._name, [{
         triggerAction: TOPUP_LOAD_REQUEST,
         processMethod: processTopUpLoad,
       }],

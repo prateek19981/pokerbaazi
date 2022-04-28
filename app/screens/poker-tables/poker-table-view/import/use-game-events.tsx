@@ -141,7 +141,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         if (params.isZoomGame && (params.isTableShifted || params.isDummyTable)) {
           if (params.isDummyTable) {
             const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
-            points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
+            points.shiftSeats(shiftSeatId, 0, true, true)
 
             // Formatting users balances
             const seats = params.userSeats.map(user => {
@@ -156,7 +156,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         // Set player seat rotation.
         const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
-        points.shiftSeats(shiftSeatId, 0, true, params.tableShifting)
+        points.shiftSeats(shiftSeatId, 0, true, (params.tableShifting || params.isZoomGame))
 
         // Formatting users balances
         const seats = params.userSeats.map(user => {
@@ -196,8 +196,26 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
         Logger.addLog(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
+        if (params.isZoomGame && seats.length > 1) {
+          Logger.log(`PreviousSeatId - ${table.c?.previousUserSeatId}`)
+          const currentUserData = seats.find(user => user.seatId === params.userSeatId)
+          Logger.log(currentUserData, 'currentUserData')
 
-        blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+          if (table.c?.previousUserSeatId !== null) {
+            // Already shifting table position above
+            blocks.player.current && blocks.player.current.hide(null, table.c?.previousUserSeatId)
+            blocks.player.current && blocks.player.current.show(null, currentUserData, gameState.state.userNotes)
+          }
+
+          const _seats = seats.filter(user => user.seatId !== params.userSeatId)
+          blocks.player.current && blocks.player.current.showMultiple(time, _seats, gameState.state.userNotes, true)
+          if (table.c?.previousUserSeatId !== params.userSeatId) {
+            table.c.previousUserSeatId = params.userSeatId
+          }
+          table.c?.setSeatAnimShown(true)
+        } else {
+          blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+        }
         blocks.dealCards.current && blocks.dealCards.current.dealCards(null, seats, params.userSeatId, theme.frontCardType, theme.backCardType)
         blocks.openCards.current && blocks.openCards.current.open(null, params.openCards, theme.frontCardType, theme.backCardType)
         blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
@@ -294,6 +312,13 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         })
 
         blocks.player.current && blocks.player.current.init(null, seats, gameState.state.userNotes, true)
+      } else if (event === 'table-player-update') {
+        const seats = params.seats.map(user => {
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+          return { ...user, stake }
+        })
+
+        blocks.player.current && blocks.player.current.init(time, seats)
       } else if (event === 'table-zoom-players-show') {
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)

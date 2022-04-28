@@ -3,7 +3,7 @@ import { SfsConnector } from '../../connector'
 
 function processUserProfitLoss(this: SfsConnector, response) {
   if (response.userProfitList) {
-    return response.userProfitList.map(item => ({
+    return response.userProfitList.map((item) => ({
       username: this.parseString(item.userName),
       profit: this.parseFloat(item.profit),
       buyIn: this.parseFloat(item.buyIn),
@@ -12,16 +12,21 @@ function processUserProfitLoss(this: SfsConnector, response) {
   return []
 }
 
-async function userProfitLossRequest(this: SfsConnector, uniquePlayerId:number) {
+async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number, roomName) {
   try {
     const params = {
-      id: uniquePlayerId
+      id: uniquePlayerId,
     }
     const response: any = await this.emitAsync(
-      USERS_PROFIT_LOSS_REQUEST, params, [{
-        triggerAction: USERS_PROFIT_LOSS_REQUEST,
-        processMethod: processUserProfitLoss,
-      }],
+      USERS_PROFIT_LOSS_REQUEST,
+      params,
+      roomName,
+      [
+        {
+          triggerAction: USERS_PROFIT_LOSS_REQUEST,
+          processMethod: processUserProfitLoss,
+        },
+      ],
       10000,
     )
     return response[USERS_PROFIT_LOSS_REQUEST]
@@ -32,8 +37,10 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId:number) 
 
 export default {
   requestMethod: userProfitLossRequest,
-  responseHandlers: [{
-    triggerAction: USERS_PROFIT_LOSS_REQUEST,
-    processMethod: processUserProfitLoss,
-  }],
+  responseHandlers: [
+    {
+      triggerAction: USERS_PROFIT_LOSS_REQUEST,
+      processMethod: processUserProfitLoss,
+    },
+  ],
 }

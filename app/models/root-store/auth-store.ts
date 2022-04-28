@@ -171,10 +171,34 @@ const authSessionActions = (self) => ({
     }
   }),
 
+  joinZoomLobbies: flow(function*(userJoinedLobbies: ObjectType) {
+    console.log('joinZoomLobbies', userJoinedLobbies)
+    if (userJoinedLobbies && Object.keys(userJoinedLobbies)?.length) {
+      const sfsConnector = self.env.getSfsLobbyConnector()
+      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+        try {
+          yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+          Object.keys(userJoinedLobbies).forEach(async (address) => {
+            const zoomLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
+            if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
+              self.env.sfsConnector[address] = sfsConnector
+            }
+            self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
+            if (!zoomLobbyConnector?.sfs?.isConnected || !zoomLobbyConnector?.isConnected) {
+              await zoomLobbyConnector.makeConnectionToServer()
+            }
+            zoomLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
+          })
+        } catch (e) {
+          Sentry.addBreadcrumb(`Error smartfox - ${e}`)
+        }
+      }
+    }
+  }),
+
   checkNewLobbyConnection: flow(function*(userName, firebaseIdToken) {
-    let userJoinedRooms = false
-    const newServerRooms = {}
-    const zoomLobbyServers = []
+    const userJoinedLobbies = {}
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
       try {
         const response = yield Api.getUserJoinedRooms()
@@ -184,64 +208,18 @@ const authSessionActions = (self) => ({
             msg.serverRoomSetMap[serverAddress].forEach((roomName) => {
               const [address] = serverAddress.split(';')
               if (roomName && roomName.includes('Lobby_ZOOM_')) {
-                if (!zoomLobbyServers.includes(address)) {
-                  zoomLobbyServers.push(address)
+                if (!userJoinedLobbies[address]) {
+                  userJoinedLobbies[address] = [roomName]
+                } else {
+                  userJoinedLobbies[address].push(roomName)
                 }
-              }
-
-              if (!newServerRooms[address]) {
-                newServerRooms[address] = [roomName]
-              } else {
-                newServerRooms[address].push(roomName)
               }
             })
           }
         })
-
-        Object.values(msg.serverRoomSetMap).forEach((values: []) => {
-          if (values.length) {
-            userJoinedRooms = true
-          }
-        })
+        yield self.joinZoomLobbies(userJoinedLobbies)
       } catch (e) {
         Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
-      }
-    }
-    if (userJoinedRooms) {
-      const sfsConnector = self.env.getSfsLobbyConnector()
-      self.rootStore.setSfsLobbyConnector(sfsConnector)
-      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-        try {
-          yield sfsConnector.makeConnectionToServer(userName, firebaseIdToken)
-          if (zoomLobbyServers.length > 0) {
-            zoomLobbyServers.forEach(async (address) => {
-              newServerRooms[address].forEach(table => {
-                if (!table.includes('Lobby_ZOOM_')) {
-                  const findTable = self.rootStore.PokerTables.openTables.find(t => t.roomId === table)
-                  if (findTable) {
-                    findTable.resetTable()
-                  }
-                }
-              })
-              const zoomLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
-              if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
-                self.env.sfsConnector[address] = sfsConnector
-              }
-              self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
-              if (
-                !zoomLobbyConnector?.sfs?.isConnected ||
-                !zoomLobbyConnector?.isConnected
-              ) {
-                await zoomLobbyConnector.makeConnectionToServer()
-                zoomLobbyConnector.setZoomLobbyData(newServerRooms[address])
-              } else {
-                zoomLobbyConnector.setZoomLobbyData(newServerRooms[address])
-              }
-            })
-          }
-        } catch (e) {
-          Sentry.addBreadcrumb(`Error smartfox - ${e}`)
-        }
       }
     }
   }),
