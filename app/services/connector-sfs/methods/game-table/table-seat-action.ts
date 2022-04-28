@@ -9,7 +9,7 @@ function callUserAction(this: RoomHandler, id, potValue?) {
     betAmount: id === ACTION_ID.Raise ? potValue || 0 : 0,
   }
   if (this.roomProperties?.gameType === 'Zoom' && id === ACTION_ID.Fold) {
-    this.fireAnimationEvent('table-player-zoom-fold', null)
+    this.fireAnimationEvent('table-player-zoom-fold', {})
   }
   this.sendExtensionRequest(USER_ACTION_REQUEST, params, this.room)
 }
