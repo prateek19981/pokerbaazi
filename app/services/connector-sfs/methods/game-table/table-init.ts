@@ -801,23 +801,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.clearFindingOpponentTimeout()
     }
 
-    if (!params || !params.seatInfoRsponseData) {
-      this.fireAnimationEvent('table-tourney-message-show', {
-        gameTableMessagesDetails: {
-          hideMessage: false,
-          message: translate(`tableTourneyMessages.tableClosed`)
-        }
-      })
+    if (!params?.seatInfoRsponseData) {
+      this.fireAnimationEvent('table-closed', {})
     }
 
   } catch (e) {
     Sentry.error(`Error in table init for smartfox - ${e}`)
-    this.fireAnimationEvent('table-tourney-message-show', {
-      gameTableMessagesDetails: {
-        hideMessage: false,
-        message: translate(`tableTourneyMessages.tableClosed`)
-      }
-    })
+    this.fireAnimationEvent('table-closed', {})
   }
 
 }

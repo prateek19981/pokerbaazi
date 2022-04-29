@@ -417,17 +417,16 @@ export class RoomHandler extends SfSBaseConnector {
     if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
       return
     }
-
-    if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
-      this.tableInitialized = false
-    } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
-      this.tableInitialized = true
-    }
-
-    this.setGameHandId(evtParams)
-
     try {
       const parsedResult = JSON.parse(evtParams.params.getUtfString('data')) || {}
+
+      if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
+        this.tableInitialized = false
+      } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
+        this.tableInitialized = !!parsedResult?.seatInfoRsponseData
+      }
+
+      this.setGameHandId(evtParams)
       const eventName = evtParams.cmd
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
