@@ -29,8 +29,20 @@ const EmptyTron = {
   apiResponse: noop
 }
 
+const getTimeStamp = () => {
+  const date = new Date()
+  return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} ` +
+          `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}.` +
+          `${date.getMilliseconds()}`.padStart(3, '0')
+
+}
+
 const stringifyMessages = (messages: any[]) => {
   return messages.map(message => typeof message === 'object' ? JSON.stringify(message) : message).join(' - ')
+}
+
+const formatter = (level, msg) => {
+  return `[${getTimeStamp()}] - [${LogLevel[level]}] - ${msg}`
 }
 
 export const Logger = {
@@ -40,19 +52,14 @@ export const Logger = {
         logsDirectory: RNFS.ExternalDirectoryPath + '/zoom-logs/',
         maximumNumberOfFiles: 20,
         captureConsole: true,
-        formatter: (level, msg) => {
-          const date = new Date()
-          const timestamp = `${date.toLocaleDateString()} ${date.toLocaleTimeString()} ${date.getMilliseconds()}`
-          return `[${timestamp}] - [${LogLevel[level]}] - ${msg}`
-
-        }
+        formatter: formatter
       }
     )
   },
 
   log: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, stringifyMessages(messages))
+      Device.isDebug ? console.log(formatter(LogLevel.Debug, stringifyMessages(messages))) : FileLogger.write(LogLevel.Debug, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -60,7 +67,7 @@ export const Logger = {
 
   info: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, stringifyMessages(messages))
+      Device.isDebug ? console.log(formatter(LogLevel.Info, stringifyMessages(messages))) : FileLogger.write(LogLevel.Info, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -68,7 +75,7 @@ export const Logger = {
 
   error: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, stringifyMessages(messages))
+      Device.isDebug ? console.log(formatter(LogLevel.Error, stringifyMessages(messages))) : FileLogger.write(LogLevel.Error, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -76,7 +83,7 @@ export const Logger = {
 
   warn: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, stringifyMessages(messages))
+      Device.isDebug ? console.log(formatter(LogLevel.Warning, stringifyMessages(messages))) : FileLogger.write(LogLevel.Warning, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }

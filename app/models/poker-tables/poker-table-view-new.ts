@@ -133,14 +133,16 @@ const pokerTableModelHooks = (self) => ({
       self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
     }
     self.initializeRoom()
-    self.rootStore.sfsMainLobbyConnector && self.rootStore.sfsMainLobbyConnector.on('login_success', self.lobbyConnectedListener)
-    self.rootStore.sfsMainLobbyConnector && self.rootStore.sfsMainLobbyConnector.on('disconnected', self.lobbyDisconnectedListener)
+    self.rootStore.sfsMainLobbyConnector?.on('login_success', self.lobbyConnectedListener)
+    self.rootStore.sfsMainLobbyConnector?.on('disconnected', self.lobbyDisconnectedListener)
     self.connector.on('connected', self.connectedListener)
     self.connector.on('disconnected', self.disconnectedListener)
     self.connector.on('connection_failed', self.disconnectedListener)
     self.connector.on('login_success', self.loginSuccessListener)
     self.connector.on('room_join_error', self.roomJoinFailureListener)
     self.room.on('auto_quit_table', self.quitTableListener)
+    Logger.log('Initialize connector event listener', self.connector.listeners)
+    Logger.log('Initialize connector Room event listener', self.room.listeners)
     if (self.room.listeners('zoom-lobby-player-status').length === 0) {
       self.room.on('zoom-lobby-player-status', self.sitOutListener)
     }
@@ -612,18 +614,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   replaceTable: flow(function* (roomId: number) {
-    if (self.roomId !== roomId) {
-      self.setReplacingTable(true)
-      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
-      if (exitTableIndex >= 0) {
-        const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
-        yield self.rootStore.PokerTables.exitTable(exitTable, false)
-      }
-      self.destroyConnector()
-      self.roomId = roomId
-      self.initializeConnector()
-      yield self.connect()
-    }
+    // Not applicable for zoom
   }),
 
   autoExitTable: flow(function* () {
@@ -634,25 +625,15 @@ const pokerTableModelHooks = (self) => ({
     }
   }),
 
-  resetTable: () => {
-    self.setInitialized(false)
-    self.connectStatus = -1
-    self.destroyConnector()
-  },
-
   reconnectTable: flow(function* () {
-    // self.setInitialized(false)
-    // self.connectStatus = -1
-    // self.destroyConnector()
-    // self.initializeConnector()
-    // yield self.connect()
+    // Not applicable for zoom
   }),
 
   exit: flow(function*() {
     try {
       if (self.sitOutRefId) {
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby()
+        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(zoomLobbyProperties.lobbyName)
       } else {
         if (self.room.userList.length === 1) {
           self.c.leaveSeat()
