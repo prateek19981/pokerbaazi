@@ -1,5 +1,6 @@
-import { RoomHandler } from '../../connector'
 import { fixedToDecimal } from '@utils'
+
+import { RoomHandler } from '../../connector'
 import { POKER_ODDS } from '../sfs-connector-methods'
 
 function processWinPercentage(this: RoomHandler, response: any) {
@@ -7,15 +8,13 @@ function processWinPercentage(this: RoomHandler, response: any) {
 
   result.gameHandId = this.parseInt(this.gameHandId)
   result.timestamp = response.timestamp
-  if (response.hands && Object.keys(response.hands).length) {
-    Object.values(response.hands).forEach(
-      (data: { winChance: number; tiesChance: number; hand: Array<string>; seatId: number }) => {
-        result.winPercentages[data.seatId - 1] =
-          this.parseFloat(data.winChance) +
-          this.parseFloat(data.tiesChance) / Object.keys(response.hands).length
-        result.winPercentages[data.seatId - 1] = fixedToDecimal(data.winChance, 2, true)
-      },
-    )
+  const userIds = response.hands ? Object.keys(response.hands) : []
+
+  if (userIds.length) {
+    userIds.forEach((userId) => {
+      const userData = response.hands[userId]
+      result.winPercentages[userData.seatId - 1] = fixedToDecimal(this.parseFloat(userData.winChance) + this.parseFloat(userData.tiesChance) / userIds.length, 2, true)
+    })
   }
 
   this.fireAnimationEvent('table-win-percentage', result)
