@@ -512,14 +512,7 @@ const zoomTableMainActions = (self) => ({
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
 
-    const sfsConnector = self.env.getSfsLobbyConnector()
-    self.rootStore.setSfsLobbyConnector(sfsConnector)
-    // Connecting to Main lobby if it's not connected
-    if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-      const user = yield getFirebaseUser()
-      const firebaseIdToken = yield user.getIdToken(false)
-      yield sfsConnector.makeConnectionToServer(user.displayName, firebaseIdToken)
-    }
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
 
     const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
     if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {

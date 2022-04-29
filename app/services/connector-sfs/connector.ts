@@ -743,14 +743,20 @@ export class SfsConnector extends SfSBaseConnector {
     this.emit('disconnected', this.willReconnect ? 'reconnect' : reason)
 
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
+      let autoLogout = false
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
         Logger.error('A disconnection occurred due to inactivity')
       } else if (reason === SFS2X.ClientDisconnectionReason.KICK) {
+        autoLogout = true
         Logger.error('You have been kicked by the moderator')
       } else if (reason === SFS2X.ClientDisconnectionReason.BAN) {
+        autoLogout = true
         Logger.error('You have been banned by the moderator')
       } else {
         Logger.error('A disconnection occurred due to unknown reason; please check the server log', this.address)
+      }
+      if (autoLogout) {
+        this.emit('lobby-auto-logout', '')
       }
     } else {
       Logger.log(`Disconnected from ${this.address}`)

@@ -177,6 +177,9 @@ const authSessionActions = (self) => ({
     if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
       try {
         yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+        if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+          sfsConnector.on('lobby-auto-logout', self.eject)
+        }
         return sfsConnector
       } catch (e) {
         Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
@@ -504,14 +507,17 @@ const authSessionActions = (self) => ({
     yield self.rootStore.appResetSession()
     yield self.reset(true, true)
     yield signOutFirebase()
-    self.env.lobbyConnector && self.env.lobbyConnector.disconnect()
-    Object.values(self.env.sfsConnector).forEach((connector:SfsConnector) => {
-      connector.disconnect()
+    self.env?.lobbyConnector?.disconnect()
+    Object.values(self.env?.sfsConnector).forEach((connector:SfsConnector) => {
+      connector?.disconnect()
     })
-    delete self.env.lobbyConnector
-    Object.keys(self.env.sfsConnector).forEach((port) => {
-      delete self.env.sfsConnector[port]
+    self.env?.sfsMainLobbyConnector?.disconnect()
+
+    delete self.env?.lobbyConnector
+    Object.keys(self.env?.sfsConnector).forEach((port) => {
+      delete self.env?.sfsConnector[port]
     })
+    delete self.env?.sfsMainLobbyConnector
 
     return true
 
