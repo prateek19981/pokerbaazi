@@ -210,11 +210,10 @@ export function useGameState (roomId?: RoomID) {
     Logger.log(`Data events - ${event}`, JSON.stringify(params))
 
     if (event === 'table-bet-chips') {
+      Logger.error('useGameState 1', roomId, gameState[roomId].userSeatId, params.betChipsInfo)
       if (params.betChipsInfo) {
-        const user = params.betChipsInfo.find(
-          user =>
-            user.seatId === gameState[roomId].userSeatId
-        )
+        const user = params.betChipsInfo.find(user => user.seatId === gameState[roomId].userSeatId)
+        Logger.error('useGameState 2', user)
 
         if (user) { gameState[roomId].currentBetAmount = user.amount }
 

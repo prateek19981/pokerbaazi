@@ -3,9 +3,6 @@ import { RoomHandler, SfsConnector } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 
 function getUserCaption(this: RoomHandler, user) {
-  // if (user.caption === 'Inuse') {
-  //   return 'none'
-  // } else
   if (user.caption === 'Sitout') {
     return 'sitOut'
   } else {
@@ -59,6 +56,7 @@ async function processSeatInfo(this: RoomHandler, params) {
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
     this.clearFindingOpponentTimeout()
   }
+  const gameState = { userSeatId: null, userSeats: [] }
 
   const currentUser = params.seatResponseDataList.find((users) => users.userName === SfsConnector.username)
 
@@ -84,7 +82,6 @@ async function processSeatInfo(this: RoomHandler, params) {
       freeSeat.seatIds = otherUsers.map((users) => this.parseInt(users.seatId))
       freeSeat.timestamp = params.timestamp
 
-      // gameState.seatId = this.parseInt(user.seatId)
       gameState.timestamp = params.timestamp
 
       handStrength.timestamp = params.timestamp
@@ -101,8 +98,6 @@ async function processSeatInfo(this: RoomHandler, params) {
           gameState.isSitOut = false
           gameState.isFolded = false
           gameState.userSeatId = null
-          // gameState.gamePostBlind = false
-          // gameState.showPostBlindCheckbox = false
 
           freeSeat.userWasSeated = true
           freeSeat.gameHandId = this.parseInt(this.gameHandId)
@@ -119,8 +114,6 @@ async function processSeatInfo(this: RoomHandler, params) {
         this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
         this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
       })
-
-      // freeSeat.seatId = currentUserLeft.seatId
 
       this.fireAnimationEvent('table-zoom-players-hide', freeSeat)
 
@@ -140,17 +133,9 @@ async function processSeatInfo(this: RoomHandler, params) {
     return
   }
 
-  if (
-    this.userList.length > 0 &&
-    this.userList.length > params.seatResponseDataList.length
-  ) {
-    const leftUsers = this.userList.filter(
-      ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
-    )
+  if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
+    const leftUsers = this.userList.filter(({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1))
 
-    const sitOutUsers = this.userList.filter(
-      ({ username: id1 }) => params.seatResponseDataList.some(({ userName: id2, caption }) => id2 === id1 && caption === 'Sitout'),
-    )
     // Removing reference for sit out players
     const removeUsers = [...leftUsers]
     const foldedUsers = {
@@ -167,20 +152,6 @@ async function processSeatInfo(this: RoomHandler, params) {
     })
 
     this.fireAnimationEvent('table-zoom-players-hide', foldedUsers)
-
-    // } else {
-    //   leftUsers
-    //     .filter((user) => user.state !== 'fold')
-    //     .forEach((user) => {
-    //       user.state = 'fold'
-    //       const foldDetails = { seatId: null, timestamp: 0 }
-    //
-    //       foldDetails.seatId = user.seatId
-    //       foldDetails.timestamp = params.timestamp
-    //
-    //       this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
-    //     })
-    // }
 
   }
 
@@ -206,6 +177,11 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   result.timestamp = params.timestamp
 
+  gameState.userSeatId = currentUser.seatId - 1
+  gameState.userSeats = result.seats
+
+  this.fireDataEvent('user-seat-info', gameState)
+
   this.setUserList(result.seats)
 
   const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
@@ -225,28 +201,6 @@ async function processSeatInfo(this: RoomHandler, params) {
     this.fireAnimationEvent('table-zoom-players-show', result)
     this.setSeatAnimShown(true)
   }
-
-  // Disabling sit out
-
-  // if (currentUser && currentUser.caption === 'Sitout' && !this.bustOutShown) {
-  //   const reJoin = { isAutoSitout: false }
-  //   if (this.parseFloat(currentUser.userChips) === 0) {
-  //     reJoin.isAutoSitout = true
-  //     this.fireDataEvent('table-update-auto-sitout-status', reJoin)
-  //     const gameState: any = {}
-  //     gameState.gameTableMessagesDetails = {
-  //       id: 299,
-  //       message: 'You need to add more chips to the table in order to continue.',
-  //       timestamp: null,
-  //     }
-  //     gameState.gameHandId = this.parseInt(this.gameHandId)
-  //
-  //     // Show no balance message
-  //     this.fireAnimationEvent('table-common-message-show', gameState)
-  //     this.setBustOutShown(true)
-  //   }
-  //   this.fireAnimationEvent('table-rejoin-show', reJoin)
-  // }
 }
 
 export default {
