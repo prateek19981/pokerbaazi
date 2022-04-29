@@ -633,7 +633,7 @@ const pokerTableModelHooks = (self) => ({
     try {
       if (self.sitOutRefId) {
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(zoomLobbyProperties.lobbyName)
+        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
       } else {
         if (self.room.userList.length === 1) {
           self.c.leaveSeat()
