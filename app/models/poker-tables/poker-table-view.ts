@@ -76,7 +76,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    Logger.log(Date.now(), 'PokerTableView::beforeDetach, roomId: ', self.roomId)
+    Logger.log('PokerTableView::beforeDetach, roomId: ', self.roomId)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')

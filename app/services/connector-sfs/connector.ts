@@ -157,7 +157,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         const data = params ? new SFS2X.SFSObject() : null
         if (data) data.putUtfString('data', params)
         if (requestId !== CONSTANTS.LOBBY_DUMMY_REQUEST) {
-          Logger.log('REQUEST ', requestId, params)
+          Logger.warn('REQUEST ', requestId, params)
         }
         this.sfs.send(new SFS2X.ExtensionRequest(requestId, data, room))
       }
@@ -659,13 +659,7 @@ export class SfsConnector extends SfSBaseConnector {
         evtParams.cmd !== 'lobby.dummy' &&
         evtParams.cmd !== 'lobby.lobby_menu'
       ) {
-        Logger.log(
-          `Timestamp - ${new Date().toLocaleTimeString()} Backend - Event name - ${evtParams.cmd} Address - ${
-            this.address
-          } Table Name - ${evtParams?.room?._name} params - ${
-            JSON.stringify(JSON.parse(evtParams.params.getUtfString('data'))) || {}
-          }`,
-        )
+        Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${evtParams.params.getUtfString('data') || {}}`)
       } else {
         return
       }

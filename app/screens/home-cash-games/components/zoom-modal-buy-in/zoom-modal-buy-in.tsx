@@ -397,7 +397,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const show = useRef(async (data) => {
     buyInEnabledRef.current = true
     zoomGameSelected.current = data
-    Logger.log(JSON.stringify(data))
+    Logger.log(data)
     showModalLoader()
     zoomGameBuyIn.current?.show()
     StatusBar.setHidden(false)

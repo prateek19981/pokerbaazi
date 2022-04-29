@@ -169,13 +169,13 @@ function setState (roomId: RoomID, params: any) {
 }
 
 function initializeState (roomId: RoomID) {
-  Logger.log(Date.now(), 'PokerTableView - Initializing game state for roomId: ', roomId)
+  Logger.log('PokerTableView - Initializing game state for roomId: ', roomId)
   gameState[roomId] = cloneDeep(state)
 }
 
 function resetGameState (roomId: RoomID) {
   delete gameState[roomId]
-  Logger.log(Date.now(), 'PokerTableView - Removing game state for roomId: ', roomId)
+  Logger.log('PokerTableView - Removing game state for roomId: ', roomId)
 }
 
 function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {

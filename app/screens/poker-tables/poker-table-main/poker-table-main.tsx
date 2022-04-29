@@ -203,20 +203,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     // the time required to open first table, since modals are already pre-rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
 
-    Logger.log(`${Date.now()} PokerTableMain - MOUNT`)
+    Logger.log(`PokerTableMain - MOUNT`)
     return () => {
-      Logger.log(`${Date.now()} PokerTableMain - UNMOUNT`)
+      Logger.log(`PokerTableMain - UNMOUNT`)
     }
   }, [])
 
   useFocusEffect(
     useCallback(() => {
-      Logger.log(`${Date.now()} PokerTableMain - FOCUS`)
+      Logger.log(`PokerTableMain - FOCUS`)
       AppKeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
-        Logger.log(`${Date.now()} PokerTableMain - BLUR`)
+        Logger.log(`PokerTableMain - BLUR`)
         store.PokerTables.setFocused(false)
         AppKeepAwake.deactivateKeepAwake()
       }
@@ -255,7 +255,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       if (!store.PokerTables.isReady) {
-        Logger.log(`${Date.now()} PokerTableMain - BLOCK`)
+        Logger.log(`PokerTableMain - BLOCK`)
         if (store.PokerTables.isReplacingTable) {
           blockerRef.current && blockerRef.current.show(200, 'Shifting to new table...')
         } else if (store.PokerTables.isCannotConnect) {
@@ -268,7 +268,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current.show(200, 'Joining a table...', 'cash')
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
-        Logger.log(`${Date.now()} PokerTableMain - UNBLOCK`)
+        Logger.log(`PokerTableMain - UNBLOCK`)
         store.sfsMainLobbyConnector && store.sfsMainLobbyConnector.setReconnectedAfterJoiningTable(false)
         blockerRef?.current && blockerRef.current.hide(200)
       }

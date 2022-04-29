@@ -3,7 +3,7 @@ import { GAME_USER_BALANCE } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function processUserBalanceInfo(this: RoomHandler, response) {
-  Logger.log(`Timestamp - ${new Date().toLocaleTimeString()} Backend Event- User Balance Info, params - ${JSON.stringify(response)}`)
+  Logger.info(`Backend - Event - ${GAME_USER_BALANCE}, params - ${JSON.stringify(response)}`)
   const result: any = { success: true, balance: 0, maxBuyIn: 0, minBuyIn: 0 }
   result.balance = response.balance
   result.maxBuyIn = response.maxBuyIn
@@ -27,7 +27,7 @@ async function getUserBalanceInfo(this: RoomHandler) {
     )
     return response[GAME_USER_BALANCE]
   } catch (err) {
-    Logger.log(`Timestamp - ${new Date().toLocaleTimeString()} Backend Event- User Balance Info , error - ${JSON.stringify(err)}`)
+    Logger.error(`Backend - Event - ${GAME_USER_BALANCE} , error - ${JSON.stringify(err)}`)
     return { success: false }
   }
 }

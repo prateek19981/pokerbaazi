@@ -47,11 +47,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   useEffect(() => {
     prevRoomId.current = table?.roomId
-    Logger.log(`${Date.now()} PokerTableView - MOUNT`)
+    Logger.log(`PokerTableView - MOUNT`)
 
     return () => {
 
-      Logger.log(`${Date.now()} PokerTableView - UNMOUNT`)
+      Logger.log(`PokerTableView - UNMOUNT`)
 
       // Hide animation blocks (user feedback first).
       blocks.hideBlocks()
@@ -193,14 +193,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (table.isReconnecting) {
         // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
 
-        Logger.log(`${Date.now()} PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
+        Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 
       }
 
       // 01 - Connecting game table socket
       else if (!table.connected && !table.initialized) {
 
-        Logger.log(`${Date.now()} PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
+        Logger.log(`PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
 
         await table.connect()
 
@@ -209,7 +209,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 02 - Initializing game table
       else if (table.connected && !table.initialized) {
 
-        Logger.log(`${Date.now()} PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
+        Logger.log(`PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
 
         await table.initialize()
 
@@ -218,7 +218,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 03 - Initializing game points
       else if (table.connected && table.initialized && !table.pointsReady) {
 
-        Logger.log(`${Date.now()} PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
+        Logger.log(`PokerTableView - 03 - Initializing game points, roomId: ${table.roomId}`)
         // Initialize points and blocks.
         points.initialize(gameState.state.gameNumberOfSeats, gameState.state.gameNumberOfCards, PERIMETER_POINTS_COUNT)
 
@@ -246,7 +246,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // 04 - Everything's ready...
       else if (table.connected && table.initialized && table.pointsReady && !table.blocksReady) {
 
-        Logger.log(`${Date.now()} PokerTableView - 04 - Everything's ready, roomId:  ${table.roomId}`)
+        Logger.log(`PokerTableView - 04 - Everything's ready, roomId:  ${table.roomId}`)
 
         table.setHideBlocker(true)
         let eventName

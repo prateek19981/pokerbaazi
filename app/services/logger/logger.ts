@@ -29,20 +29,30 @@ const EmptyTron = {
   apiResponse: noop
 }
 
+const stringifyMessages = (messages: any[]) => {
+  return messages.map(message => typeof message === 'object' ? JSON.stringify(message) : message).join(' - ')
+}
+
 export const Logger = {
   init: () => {
     FileLogger.configure(
       {
         logsDirectory: RNFS.ExternalDirectoryPath + '/zoom-logs/',
         maximumNumberOfFiles: 20,
-        captureConsole: true
+        captureConsole: true,
+        formatter: (level, msg) => {
+          const date = new Date()
+          const timestamp = `${date.toLocaleDateString()} ${date.toLocaleTimeString()} ${date.getMilliseconds()}`
+          return `[${timestamp}] - [${LogLevel[level]}] - ${msg}`
+
+        }
       }
     )
   },
 
   log: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, JSON.stringify(messages))
+      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Debug, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -50,7 +60,7 @@ export const Logger = {
 
   info: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, JSON.stringify(messages))
+      Device.isDebug ? console.log(...messages) : FileLogger.write(LogLevel.Info, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -58,7 +68,7 @@ export const Logger = {
 
   error: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, JSON.stringify(messages))
+      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Error, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -66,7 +76,7 @@ export const Logger = {
 
   warn: (...messages: any[]) => {
     try {
-      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, JSON.stringify(messages))
+      Device.isDebug ? console.log(messages) : FileLogger.write(LogLevel.Warning, stringifyMessages(messages))
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }

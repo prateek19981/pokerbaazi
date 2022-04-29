@@ -473,7 +473,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   private log(message?: any, ...optionalParams: any[]) {
     if (Device.isDebug && LOGS_ENABLED) {
-      Logger.log(this.getTag(), Date.now(), message, ...optionalParams)
+      Logger.log(this.getTag(), message, ...optionalParams)
     }
   }
 

@@ -21,18 +21,18 @@ export const Sentry = {
 
   log: (message: string, captureContext?: CaptureContext | Severity) => {
     if (Device.isDebug) {
-      Logger.log(message)
+      Logger.error(message)
     } else {
       SentryService.captureMessage(message, captureContext)
       if (!Device.isRelease) {
-        Logger.log(message)
+        Logger.error(message)
       }
     }
   },
 
   error: (exception: any, captureContext?: CaptureContext) => {
     if (Device.isDebug) {
-      Logger.log(exception, captureContext)
+      Logger.error(exception, captureContext)
     } else {
       SentryService.captureException(exception, captureContext)
       if (!Device.isRelease) {

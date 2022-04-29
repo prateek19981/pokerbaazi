@@ -110,7 +110,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: () => {
     try {
-      Logger.log(`${Date.now()} PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
+      Logger.log(`PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       self.connector?.removeListener('connected', self.connectedListener)
       self.connector?.removeListener('disconnected', self.disconnectedListener)
       self.connector?.removeListener('connection_failed', self.disconnectedListener)
@@ -236,7 +236,7 @@ const pokerTableModelHooks = (self) => ({
 
   lobbyConnectedListener: () => {
     if (isAlive(self)) {
-      Logger.log("Lobby connected listener")
+      Logger.log('Lobby connected listener')
       const [address] = self.serverAddress.split(';')
       if (!self.connected && !self.rootStore.zoomLobbyConnector[address]) {
         self.connect()
