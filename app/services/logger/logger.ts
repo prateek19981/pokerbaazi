@@ -1,7 +1,9 @@
+import Tron from 'reactotron-react-native'
 import { FileLogger, LogLevel } from 'react-native-file-logger'
 import * as RNFS from 'react-native-fs'
+
 import { Device } from '../../utils/device'
-import Tron from 'reactotron-react-native'
+import { getFormattedCurrentDateTime } from '../../utils/date'
 
 /** Do Nothing. */
 const noop = () => undefined
@@ -29,28 +31,23 @@ const EmptyTron = {
   apiResponse: noop
 }
 
-const getTimeStamp = () => {
-  const date = new Date()
-  return `${date.getDate()}/${date.getMonth() + 1}/${date.getFullYear()} ` +
-          `${date.getHours()}:${date.getMinutes()}:${date.getSeconds()}.` +
-          `${date.getMilliseconds()}`.padStart(3, '0')
-
-}
-
 const stringifyMessages = (messages: any[]) => {
   return messages.map(message => typeof message === 'object' ? JSON.stringify(message) : message).join(' - ')
 }
-const getColor = (level) => {
+const getColor = (level?) => {
+  if (!Device.isDebug) return ''
+
   switch (level) {
-    case LogLevel.Info: return '\x1b[35m['
-    case LogLevel.Warning: return '\x1b[33m['
-    case LogLevel.Error: return '\x1b[31m['
-    default: return '\x1b[37m['
+    case LogLevel.Info: return '\x1b[35m'
+    case LogLevel.Warning: return '\x1b[33m'
+    case LogLevel.Error: return '\x1b[31m'
+    case LogLevel.Debug: return '\x1b[37m'
+    default: return '\x1b[0m'
   }
 }
 
 const formatter = (level, msg) => {
-  return `${getColor(level)}${getTimeStamp()}] - [${LogLevel[level]}] - ${msg}\x1b[0m`
+  return `${getColor(level)}[ ${getFormattedCurrentDateTime()} ] - [ ${LogLevel[level].toUpperCase()} ] - ${msg} ${getColor()}`
 }
 
 export const Logger = {

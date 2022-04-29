@@ -98,6 +98,8 @@ export const PokerSetTables = observer(
           } else {
             openPokerTable(data.zoomTable)
           }
+        } else if (!data.isJoinSimilar) {
+          Alert.alert('Information', data?.message || 'Sorry! could not process your Buy-In request')
         }
       } else if (event === 'zoom-lobby-quit-game') {
         const openedTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.uniquePlayerId)

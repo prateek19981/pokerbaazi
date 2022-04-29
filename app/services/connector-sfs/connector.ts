@@ -414,6 +414,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    Logger.error('RoomHandler - handleExtensionResponse - ', this.tableInitialized, evtParams.cmd)
     if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
       return
     }
@@ -653,15 +654,12 @@ export class SfsConnector extends SfSBaseConnector {
 
   handleExtensionResponse(evtParams: any) {
     try {
-      if (
-        evtParams.cmd !== 'lobby.lobby_details' &&
-        evtParams.cmd !== 'lobby.dummy' &&
-        evtParams.cmd !== 'lobby.lobby_menu'
-      ) {
-        Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${evtParams.params.getUtfString('data') || {}}`)
-      } else {
+      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU].includes(evtParams.cmd)) {
         return
       }
+
+      Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${evtParams.params.getUtfString('data') || {}}`)
+
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
@@ -684,6 +682,7 @@ export class SfsConnector extends SfSBaseConnector {
       ) {
         this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
+        Logger.error('handleExtensionResponse 1 - ', evtParams?.room?._name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
         const room = roomManager.getRoomUsingRoomId(evtParams?.room?._name)
         if (room) {
           room.roomHandler.handleExtensionResponse(evtParams)
@@ -691,9 +690,7 @@ export class SfsConnector extends SfSBaseConnector {
           const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
           const eventName = evtParams.cmd
           if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
-            const { configId, miniGameTypeId } = JSON.parse(
-              evtParams.room.getVariable('GameRoomProperties')._value,
-            )
+            const { configId, miniGameTypeId } = JSON.parse(evtParams.room.getVariable('GameRoomProperties')._value)
             parsedResult.miniGameTypeId = miniGameTypeId
             parsedResult.zoomConfigId = configId
           }

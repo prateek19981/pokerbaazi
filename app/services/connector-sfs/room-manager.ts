@@ -1,4 +1,5 @@
 import { RoomHandler } from './connector'
+import { Logger } from '../logger'
 
 export class JoinedRoom {
   uniquePlayerId: string
@@ -52,6 +53,7 @@ export class RoomManager {
 
   replaceRoomId(uniquePlayerId, newRoomId) {
     const previousRoom = this.getRoomUsingUniquePlayerId(uniquePlayerId)
+    Logger.error('Room Manager replaceRoomId - ', previousRoom.roomId, uniquePlayerId, newRoomId)
     if (previousRoom) {
       previousRoom.roomId = newRoomId
     }
@@ -67,6 +69,13 @@ export class RoomManager {
     return this.joinedRooms[newUniquePlayerId]
   }
 
+  getAllRoomKeys() {
+    return Object.keys(this.joinedRooms)
+  }
+
+  getAllRoomIds() {
+    return Object.values(this.joinedRooms).map(room => room.roomId)
+  }
 }
 
 export const roomManager = RoomManager.getInstance()

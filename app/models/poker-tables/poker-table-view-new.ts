@@ -492,10 +492,13 @@ const pokerTableModelHooks = (self) => ({
     gameState.replaceZoomGameState(self.roomId, roomId)
 
     // Shifting RoomHandler instance to current room
+    roomManager.replaceUniquePlayerId(self.uniquePlayerId, data.uniquePlayerId)
+    self.uniquePlayerId = data.uniquePlayerId
+
     roomManager.replaceRoomId(self.uniquePlayerId, roomId)
     self.roomId = roomId
+
     self.startingPlayerChips = data.startingPlayerChips
-    self.uniquePlayerId = data.uniquePlayerId
     self.isSitOutDummyTable = false
     self.isDummy = false
     self.setUserKickedOut(false)
@@ -794,7 +797,7 @@ const pokerTableEventActions = (self) => ({
 
   async joinSimilarTable () {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false, null, true)
   },
 
   async getProfitLossDetails() {

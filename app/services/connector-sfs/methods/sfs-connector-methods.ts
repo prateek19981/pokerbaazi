@@ -65,3 +65,4 @@ export const RESTORE_ZOOM_LOBBY = 'lobby.join_zoom_lobby'
 export const ZOOM_LOBBY_PLAYER_STATUS = 'zoomlobby.player_status'
 export const ZOOM_LOBBY_USER_INFO = 'zoomlobby.user_info'
 export const ZOOM_LOBBY_QUIT = "zoomlobby.quit_game"
+export const ZOOM_LOBBY_MENU = "'lobby.lobby_menu'"

@@ -4,7 +4,6 @@ import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '../../../logger'
-import { translate } from '@translate'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -26,7 +25,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in TableInitNewEnigne: ${JSON.stringify({ rank })}`)
+    Sentry.log(`Not found rank in TableInitNew Engine : ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -373,7 +372,6 @@ function getGameStateInfo(this: RoomHandler, params: any) {
 
   const gameNumberOfCards = getGameNumberOfCards.call(this)
 
-  // const isPrivateTable = this.parseBool(source.privateTable)
   const isPracticeGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.PRACTICE
   const isCashGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.CASH
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
@@ -389,37 +387,22 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
     userSeatId: this.parseInt(userSeatId),
-    gameBigBlind: this.parseInt(this.roomProperties.bigBlind),
-    gameSmallBlind: this.parseInt(this.roomProperties.smallBlind),
+    gameBigBlind: this.roomProperties.bigBlind,
+    gameSmallBlind: this.roomProperties.smallBlind,
     gameTotalPotAmount: this.parseFloat(params.potInfoResponseData?.totalPotAmount),
     gameNumberOfSeats: this.parseInt(this.roomProperties.maxSize),
     gameAnonymous: this.parseBool(this.roomProperties.isAnonymous),
-    // gameOptionRitChecked: this.parseBool(source.ritCheckBox),
-    // gameOptionStraddleChecked: this.parseBool(source.straddle),
     gameRitAllowed: this.parseBool(this.roomProperties.isRit),
     gameStraddleAllowed: this.parseBool(this.roomProperties.isStraddle),
     gameAntiBankingTime: this.parseInt(this.roomProperties.antiBankingTime),
     // In case if zoom
     isAutoSitout: this.parseBool(false),
-    // gameOptionAutoReBuyChecked: this.parseBool(source.autoRebuyChecked),
-    // gameOptionAutoDoubleReBuyChecked: this.parseBool(source.autoDoubleRebuyChecked),
-    // gameOptionAutoAddOnChecked: this.parseBool(source.autoAddonChecked),
-    // gameAddOn: this.parseBool(source.addonButtonShow),
-    // gameAutoReBuyAllowed: this.parseBool(source.rebuyIn),
-    // gameAutoDoubleReBuyAllowed: this.parseBool(source.doubleRebuyIn),
-    // gameAutoAddOnAllowed: this.parseBool(source.addon),
-    // gameReBuyAllowed: this.parseBool(source.rebuyIn),
-    // showHandStrength: this.parseBool(source.handStrength) && this.parseBool(source.dealerBestCards) && this.parseBool(source.userBestCards),
-    // sitOutNextHand: this.parseBool(source.sitOutCheckBox?.sitOutNextHand),
     isTourney: false,
     anteAmount: this.parseInt(this.roomProperties.ante),
-    // gameName: this.parseString(source.tournamentName),
     gameHandId: this.parseInt(this.gameHandId),
     isInit: true,
-    // isProgressiveBounty,
     gameNumberOfCards,
     gameId,
-    // isPrivateTable,
     isPracticeGame,
     isCashGame,
     isZoomGame,

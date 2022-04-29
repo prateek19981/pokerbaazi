@@ -15,6 +15,8 @@ export const DATE_FORMAT = {
   MMM_DD_YYYY_HHmm: 'MMM DD, YYYY HH:mm',
   // 2022-01-24 08:47:24
   YYYY_MM_DD_HH_mm_ss: 'YYYY-MM-DD HH:mm:ss',
+  // 2022-01-24 08:47:24.789
+  YYYY_MM_DD_HH_mm_ss_SSS: 'YYYY-MM-DD HH:mm:ss.SSS',
   // 24/01/2022
   DD_MM_YYYY: 'DD/MM/YYYY',
   // 24-01-2022
@@ -140,14 +142,13 @@ export const getDateDiffInMilliseconds = (firstDate, secondDate) =>
 
 export const getTimeInHMS = (time, format) => moment(time, format).format(DATE_FORMAT.HH_mm_ss)
 
-export const getMillis = (date: string, format: string = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) =>
-  moment(date, format).valueOf()
+export const getMillis = (date: string, format: string = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) => moment(date, format).valueOf()
 
-export const getFormattedDate = (timeInMillis: any = moment(), dateFormat = DATE_FORMAT.DD_MM_YYYY) =>
-  moment(timeInMillis).format(dateFormat)
+export const getFormattedDate = (timeInMillis: any = moment(), dateFormat = DATE_FORMAT.DD_MM_YYYY) => moment(timeInMillis).format(dateFormat)
 
-export const getFormattedDateInUTC = (timeInMillis: any = moment(), dateFormat = DATE_FORMAT.DD_MM_YYYY, utc = true) =>
-  moment(timeInMillis).utc(utc).format(dateFormat)
+export const getFormattedCurrentDateTime = (dateFormat = DATE_FORMAT.YYYY_MM_DD_HH_mm_ss_SSS) => moment().format(dateFormat)
+
+export const getFormattedDateInUTC = (timeInMillis: any = moment(), dateFormat = DATE_FORMAT.DD_MM_YYYY, utc = true) => moment(timeInMillis).utc(utc).format(dateFormat)
 
 export const checkUpcomingTourney = (item) => {
   const tourneyTime = new Date(item.startTime).getTime()

@@ -5,7 +5,6 @@ import { MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
-import { getFirebaseUser } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
@@ -542,7 +541,7 @@ const zoomTableMainActions = (self) => ({
     try {
       const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
       if (currentRoom?._isJoined) {
-        yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
+        return yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
         const onRoomJoined = ({ roomName }) => {
@@ -555,6 +554,7 @@ const zoomTableMainActions = (self) => ({
       }
     } catch (e) {
       Logger.log(e, 'Error in Joining game')
+      return { errorMessage: 'Error in Joining game' }
     }
   })
 })
