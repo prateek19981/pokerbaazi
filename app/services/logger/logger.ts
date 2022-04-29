@@ -40,9 +40,17 @@ const getTimeStamp = () => {
 const stringifyMessages = (messages: any[]) => {
   return messages.map(message => typeof message === 'object' ? JSON.stringify(message) : message).join(' - ')
 }
+const getColor = (level) => {
+  switch (level) {
+    case LogLevel.Info: return '\x1b[35m['
+    case LogLevel.Warning: return '\x1b[33m['
+    case LogLevel.Error: return '\x1b[31m['
+    default: return '\x1b[37m['
+  }
+}
 
 const formatter = (level, msg) => {
-  return `[${getTimeStamp()}] - [${LogLevel[level]}] - ${msg}`
+  return `${getColor(level)}${getTimeStamp()}] - [${LogLevel[level]}] - ${msg}\x1b[0m`
 }
 
 export const Logger = {
