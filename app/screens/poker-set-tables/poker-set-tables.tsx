@@ -3,7 +3,7 @@ import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { RootNavigation } from '@utils'
+import { AudioPlayer, RootNavigation } from '@utils'
 import { translate } from '@translate'
 import { MAX_OPEN_TABLES } from '@constants'
 import { Sentry, Logger } from '@services'
@@ -80,6 +80,7 @@ export const PokerSetTables = observer(
           if (alreadyOpenTable) {
             alreadyOpenTable.changeToNewTable(zoomTable)
           } else {
+            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
             openPokerTable(zoomTable)
           }
         } catch (e) {
@@ -96,6 +97,7 @@ export const PokerSetTables = observer(
           } else if (dummyBuyInTable) {
             dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
           } else {
+            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
             openPokerTable(data.zoomTable)
           }
         } else if (!data.isJoinSimilar) {

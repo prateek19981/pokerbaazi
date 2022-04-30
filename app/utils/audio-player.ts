@@ -191,6 +191,12 @@ export const playClickSound = async () => {
   // playSound('buttonClick', false)
 }
 
+export const playSoundNew = async (id: SoundType, force = false) => {
+  if (config.ENABLE_AUDIO) {
+    playSound(id, force)
+  }
+}
+
 export const getAudioManager = (id: SoundType): Sound => {
   return assets[id] as Sound
 }
@@ -211,6 +217,7 @@ export const AudioPlayer = {
   initSounds,
   playSound,
   playClickSound,
+  playSoundNew,
   getAudioManager,
   releaseSounds,
 }
