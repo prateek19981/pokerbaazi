@@ -10,6 +10,7 @@ export const sounds = {
   check: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
   fold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
   zoomFastFold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-zoom-fast-fold.mp3'), title: 'Fast Fold', icon: '', count: 1 },
+  zoomTableOpen: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/table-open-zoom.mp3'), title: 'Zoom Table Open', icon: '', count: 1 },
   betChips: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
   chipCollection: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
   chipDistribution: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },

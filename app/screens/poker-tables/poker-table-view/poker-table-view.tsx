@@ -305,6 +305,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
 
+  const isZoomGame = table?.lobbyId && table?.lobbyId === 11
+
   return (
     <CustomImageBackground
       imageRef={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
@@ -328,7 +330,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
         {blocks.renderBlocks()}
 
         <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
-        <TableChatButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
+        {
+          !isZoomGame && <TableChatButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
+        }
 
         {tests.renderButtons()}
 
