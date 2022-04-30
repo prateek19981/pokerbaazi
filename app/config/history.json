@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-04-30T09:31:25.012Z",
+    "version": "2.2.28+staging-test.soft",
+    "changes": [
+      "Hide chat button on Zoom Tables",
+      "Added new sound while opening Zoom Tables"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.28.apk"
+  },
+  {
     "time": "2022-04-29T17:17:14.035Z",
     "version": "2.2.27+staging-test.soft",
     "changes": [
