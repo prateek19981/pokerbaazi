@@ -181,47 +181,49 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Terms of Use</Text>
           </CustomTouchableOpacity>
         )}
-        {!Device.isRelease && (
-          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{rewardsConfig.enabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
-          </CustomTouchableOpacity>
-        )}
-        {!Device.isRelease && (
-          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{zoomGameConfig.enabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
-          </CustomTouchableOpacity>
-        )}
-        {!Device.isRelease && (
-          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
-          </CustomTouchableOpacity>
-        )}
-        {!Device.isRelease && (
-          <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
-          </CustomTouchableOpacity>
-        )}
-        {!Device.isRelease && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('FantasyGameView')}>
-            <Icon name={'more-terms'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>{'Fantasy Cricket'}</Text>
-          </CustomTouchableOpacity>
-        )}
+        {
+          !Device.isRelease && (
+            <>
+              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>{rewardsConfig.enabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>{zoomGameConfig.enabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('FantasyGameView')}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>Show Network Logs</Text>
+              </CustomTouchableOpacity>
+            </>
+          )
+        }
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
         </CustomTouchableOpacity>
       </ScrollView>
-      {socialMedia?.length ? (
-        <>
-          <Divider style={styles.Divider} />
-          <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
-        </>
-      ) : null}
+      {
+        socialMedia?.length ? (
+          <>
+            <Divider style={styles.Divider} />
+            <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
+          </>
+        ) : null
+      }
       <CustomTouchableOpacity
         style={styles.HelpContainer}
         onPress={() => {

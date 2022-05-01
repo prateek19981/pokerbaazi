@@ -14,6 +14,7 @@ import { styles, STARTER_COLOR } from './app-starter.styles'
 
 import LottieMaintenance from './assets/lottie-maintenance.json'
 import LottieUpdate from './assets/lottie-update.json'
+import { useStores } from '@models'
 
 /**
  * The duration (ms) for quick animations.
@@ -45,6 +46,7 @@ const STEPS = {
 // See app.tsx to understand how it's used.
 
 export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((props: IntroScreenProps, ref: Ref<IntroScreenRef>) => {
+  const store = useStores()
 
   const update = useMemo(() => new Updater({
     version: config.VERSION_ROW,
@@ -230,6 +232,10 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
     props.onRetryPress && props.onRetryPress()
   }
 
+  const onShowLogsPress = useRef(() => {
+    store.DebuggeStore.setShowNetworkLogs(true)
+  }).current
+
   useEffect(() => {
     if (loaded) {
       RNBootSplash.hide({ fade: true }).then(() => {})
@@ -302,6 +308,13 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         />
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
+        {
+          !Device.isRelease ? (
+            <CustomTouchableOpacity onPress={onShowLogsPress} style={styles.ErrorLogsButton}>
+              <Text style={styles.FailedDialogButtonText}>Show Network Logs</Text>
+            </CustomTouchableOpacity>
+          ) : null
+        }
         <CustomTouchableOpacity onPress={onRetryPress}>
           <Text style={styles.FailedDialogButtonText}>Retry</Text>
         </CustomTouchableOpacity>

@@ -81,7 +81,7 @@ export interface SnackbarOptions {
   priority?: string
 }
 
-const ToasterStore = types
+export const ToasterModel = types
   .model('ToasterStore')
   .extend(withRootStore)
   .volatile(() => ({
@@ -215,4 +215,4 @@ const ToasterStore = types
     }
   })
 
-export default ToasterStore
+export type ToastStoreType = typeof ToasterModel.Type;

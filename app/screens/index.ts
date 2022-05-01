@@ -1,8 +1,9 @@
 export * from './stubs'
 
-export * from './app-debug/app-debug'
-export * from './app-starter/app-starter'
-export * from './browser-view/browser-view'
+export * from './app-debug'
+export * from './app-starter'
+export * from './browser-view'
+export * from './network-logs'
 
 export * from './guest-auto-logout/guest-auto-logout'
 export * from './guest-register-invite/guest-register-invite'

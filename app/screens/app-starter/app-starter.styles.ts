@@ -237,6 +237,10 @@ export const styles = StyleSheet.create({
     alignItems: "center"
   },
 
+  ErrorLogsButton: {
+    marginBottom: 20,
+  } as ViewStyle,
+
   FailedDialogButtonText: {
     borderRadius: 5,
     color: STARTER_COLOR,

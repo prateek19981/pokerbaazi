@@ -7,15 +7,9 @@ import { AppearanceProvider } from 'react-native-appearance'
 
 import { initFonts, initIcons, initTheme } from '@theme'
 
-import {
-  AudioPlayerComponent,
-  CustomSafeAreaAssets,
-  CustomThemeProvider,
-  ScreenshotShareModal,
-  Toaster,
-} from '@components'
+import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
 import { canExit, RootNavigator } from '@navigation'
-import { AppStarter } from '@screens'
+import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   AndroidUtils,
@@ -33,7 +27,7 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS
 } from '@utils'
-import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, ShieldEventsName, checkRemoteAssetsUpdate } from '@services'
+import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, ShieldEventsName, checkRemoteAssetsUpdate, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
 import { LoginErrorModal } from './components/error-login'
@@ -341,6 +335,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     (async () => {
       setSentryUserData(isLoggedIn)
 
+      if (!Device.isRelease) {
+        startNetworkLogging({ forceEnable: true })
+      }
+
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
 
@@ -377,29 +375,22 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     isLoginError = store.AuthStore.isLoginError
 
     // Get initial navigation state from AsyncStorage.
-    let initialState = store.initialNavState()
-
-    // We ignore initialState when player is sitting at least one table.
-    // Then we open tables on which player is sitting, in app-navigator.tsx.
-    // This requires rootStore.PokerTables.autoOpenTables to be resolved!
-    if (store.isPlayingTable) initialState = null
+    const initialState = store.initialNavState()
 
     // noinspection RequiredAttributes
     return (
       <AppearanceProvider>
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
-            <CustomSafeAreaAssets.SafeAreaProvider initialSafeAreaInsets={CustomSafeAreaAssets.initialWindowMetrics?.insets || { bottom: 0, left: 0, right: 0, top: 0, }}>
+            <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
               {canRenderNav && (
                 <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
                   <RootNavigator />
                 </NavigationContainer>
               )}
               <Toaster />
-              <AppStarter ref={starterRef}
-                onRendered={handleStarterRendered}
-                onUpdateLaterPress={startApp}
-                onRetryPress={performInitialChecks} />
+              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+              <NetworkLogs/>
               <LoginErrorModal ref={loginErrorModalRef} />
               <ScreenshotShareModal ref={screenshotShareModalRef} />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />

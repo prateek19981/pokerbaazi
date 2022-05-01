@@ -34,7 +34,7 @@ import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
-import { ToasterStore } from '../toaster'
+import { ToasterModel } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
 import { UserTicketsModel } from '../user-tickets'
@@ -55,12 +55,14 @@ import { PokerSchoolModel } from '../poker-school/poker-school-store'
 import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
 import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
+import { DebuggerModel } from '../debugger/debugger-store'
 import { Logger } from '../../services/logger'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
-  ToasterStore: types.optional(ToasterStore, {}),
+  DebuggerStore: types.optional(DebuggerModel, {}),
+  ToasterStore: types.optional(ToasterModel, {}),
   AppConfigStore: types.optional(AppConfigModel, AppConfigData),
   AppStaticConfigStore: types.optional(AppStaticConfigModel, AppStaticConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
@@ -126,12 +128,6 @@ const rootStoreVolatileProps = () => ({
   isZoomLobbyConnected: {},
   isNewServerFull: false,
   restoredZoomLobby: {}
-})
-
-const rootStoreViews = (self) => ({
-  get isPlayingTable() {
-    return self.PokerTables.autoOpenTables && self.PokerTables.autoOpenTables.length > 0
-  },
 })
 
 const rootAppStateActions = (self) => {
@@ -348,7 +344,6 @@ export const RootStoreModel = types
   .extend(withEnvironment)
   .props(rootStoreProps)
   .volatile(rootStoreVolatileProps)
-  .views(rootStoreViews)
   .actions(rootAppStateActions)
   .actions(rootNavStateActions)
   .actions(rootCommonAppActions)
