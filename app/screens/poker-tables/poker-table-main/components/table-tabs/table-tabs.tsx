@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -11,7 +11,7 @@ import { TableTabsProps } from './table-tabs.props'
 import { TabsRef } from '../tabs/tabs.props'
 import { styles } from './table-tabs.styles'
 
-export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((props: TableTabsProps, ref) => {
+export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
   const { position, handleOpenTable, handleJoinSimilarTable, maximumTabs = MAX_OPEN_TABLES, absolutePosition } = props
   const store = useStores()
 
@@ -83,4 +83,4 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer((prop
       />
     </View>
   )
-}, { forwardRef: true })
+}))

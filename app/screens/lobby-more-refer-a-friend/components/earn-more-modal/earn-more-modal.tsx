@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { forwardRef } from 'react'
 import { Text, View } from 'react-native'
 import { CustomImageBackground, CardView, CustomTouchableButton, SwipeModal } from '@components'
 import { styles } from './earn-more-modal.styles'
@@ -9,13 +9,12 @@ import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { onShare } from '../share/share'
 
-const EarnMoreModal = observer(
-  (props: EarnMoreModalProps, ref) => {
-    const { hideEarnMoreModal, onTabChange } = props
-    const store = useStores()
-    const { referralCode } = store.ReferralStore
+const EarnMoreModal = observer(forwardRef((props: EarnMoreModalProps, ref) => {
+  const { hideEarnMoreModal, onTabChange } = props
+  const store = useStores()
+  const { referralCode } = store.ReferralStore
 
-    return (
+  return (
       <SwipeModal
         ref={ref}
         onBackdropPress={hideEarnMoreModal}
@@ -43,9 +42,7 @@ const EarnMoreModal = observer(
           </CardView>
         </View>
       </SwipeModal>
-    )
-  },
-  { forwardRef: true },
-)
+  )
+}))
 
 export default EarnMoreModal

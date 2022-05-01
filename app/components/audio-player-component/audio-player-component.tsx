@@ -1,4 +1,4 @@
-import React, { useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Easing, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -25,7 +25,7 @@ let audioManager = null
 let audioAdapter = null
 let currentAudio = null
 
-export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref) => {
+export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholderProps, ref) => {
 
   const store = useStores()
   const { colors } = useTheme()
@@ -197,4 +197,4 @@ export const AudioPlayerComponent = observer((props: MusicPlaceholderProps, ref)
     )
   }
 
-}, { forwardRef: true })
+}))

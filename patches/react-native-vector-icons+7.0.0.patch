@@ -12,7 +12,7 @@ index 6868f7b..0000000
 Binary files a/node_modules/react-native-vector-icons/Fonts/EvilIcons.ttf and /dev/null differ
 diff --git a/node_modules/react-native-vector-icons/Fonts/Feather.ttf b/node_modules/react-native-vector-icons/Fonts/Feather.ttf
 deleted file mode 100644
-index a3c58c5..0000000
+index 852c713..0000000
 Binary files a/node_modules/react-native-vector-icons/Fonts/Feather.ttf and /dev/null differ
 diff --git a/node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf b/node_modules/react-native-vector-icons/Fonts/FontAwesome.ttf
 deleted file mode 100644
@@ -48,7 +48,7 @@ index 522dc31..0000000
 Binary files a/node_modules/react-native-vector-icons/Fonts/MaterialCommunityIcons.ttf and /dev/null differ
 diff --git a/node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf b/node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf
 deleted file mode 100644
-index e50801b..0000000
+index 7015564..0000000
 Binary files a/node_modules/react-native-vector-icons/Fonts/MaterialIcons.ttf and /dev/null differ
 diff --git a/node_modules/react-native-vector-icons/Fonts/Octicons.ttf b/node_modules/react-native-vector-icons/Fonts/Octicons.ttf
 deleted file mode 100644
