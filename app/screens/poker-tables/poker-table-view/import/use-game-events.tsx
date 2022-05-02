@@ -318,7 +318,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           return { ...user, stake }
         })
 
-        blocks.player.current && blocks.player.current.init(time, seats)
+        blocks.player.current && blocks.player.current.update(time, seats)
       } else if (event === 'table-zoom-players-show') {
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
