@@ -3,23 +3,15 @@ import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-na
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomSafeAreaView,
-  ScreenHeader,
-  Button,
-  CustomImage,
-  CustomTouchableOpacity,
-} from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomImage, CustomTouchableOpacity } from '@components'
 import { countryCode, Device, validate, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { useRegisterHook } from './guest-register-hook'
 import { makeStyles } from './guest-register.styles'
-import { useTheme } from '@theme'
 
 export interface GuestRegisterProps {}
 
@@ -62,7 +54,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
   const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
-  const { registerScreen } = store.AppStaticConfigStore
+  const { registerScreenConfig } = store.AppStaticConfigStore
 
   const [mobile, setMobile] = useState('')
   const [username, setUsername] = useState('')
@@ -160,8 +152,8 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
           <View style={styles.TitleContainer}>
             <CustomImage source={images[Device.isSchool ? 'image_register_learn' : 'image_register_wallet']} style={styles.TitleImage}/>
             <View style={styles.TitleTextContainer}>
-              <Text style={styles.TitleText}>{registerScreen.title}</Text>
-              <Text style={styles.SubTitleText}>{registerScreen.subTitle}</Text>
+              <Text style={styles.TitleText}>{registerScreenConfig.title}</Text>
+              <Text style={styles.SubTitleText}>{registerScreenConfig.subTitle}</Text>
             </View>
           </View>
 

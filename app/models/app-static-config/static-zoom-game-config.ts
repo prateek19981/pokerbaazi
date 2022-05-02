@@ -1,3 +1,3 @@
 export const zoomGameConfig = {
-  enabled: true
+  zoomGameEnabled: true
 }

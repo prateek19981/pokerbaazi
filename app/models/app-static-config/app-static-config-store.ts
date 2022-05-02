@@ -6,13 +6,13 @@ import { config } from '@config'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
-import { registerScreen } from './static-auth-config'
+import { registerScreenConfig } from './static-auth-config'
 import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { homeConfigDefault } from './static-home-config'
 import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
-import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
+import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
@@ -23,18 +23,19 @@ import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
 import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { practiceGamesConfig } from './static-practice-games-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
   voiceMaxDuration,
   bannedState,
   suggestedAddCashAmounts,
-  registerScreen,
+  registerScreenConfig,
   mainBannersDefault,
   apiErrorMessages,
   socialMedia,
   specialThemeAnthemConfig,
-  satelliteDescriptionDialog,
+  satelliteDescriptionConfig,
   kycConfig,
   homeConfigDefault,
   loaderConfig,
@@ -44,6 +45,7 @@ export const AppStaticConfigData = {
   zoomGameConfig,
   rewardsConfig,
   biometricsConfig,
+  practiceGamesConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -66,14 +68,14 @@ export const AppStaticConfigModel = types
     bannedState: types.frozen<string[]>(AppStaticConfigData.bannedState),
     suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
-    registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
-    rewardsConfig: types.frozen<any>(AppStaticConfigData.rewardsConfig),
+    registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
+    rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
-    satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog),
+    satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
@@ -82,14 +84,15 @@ export const AppStaticConfigModel = types
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
+    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig)
   })
   .extend(withRootStore)
   .actions((self) => ({
     toggleRewards: () => {
-      self.rewardsConfig = { enabled: !self.rewardsConfig.enabled }
+      self.rewardsConfig = { rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
     },
     toggleZoomGame: () => {
-      self.zoomGameConfig = { enabled: !self.zoomGameConfig.enabled }
+      self.zoomGameConfig = { zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
     toggleBiometrics: () => {
       self.biometricsConfig = {
@@ -130,18 +133,29 @@ export const AppStaticConfigModel = types
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
 
-          self.kycConfig = data.kycConfig || self.kycConfig
-          self.registerScreen = data.registerScreenConfig || self.registerScreen
-          self.mainBanners = data.mainBannersConfig || self.mainBanners
-          self.satelliteDescriptionDialog = data.satelliteDescriptionConfig || self.satelliteDescriptionDialog
-          self.leaderboardConfig = data.leaderboardConfig || self.leaderboardConfig
-          self.ftdHomeTileConfig = data.ftdHomeTileConfig || self.ftdHomeTileConfig
-          self.specialThemeAnthemConfig = data.specialThemeAnthemConfig || self.specialThemeAnthemConfig
-          self.rewardsConfig = data.rewardsConfig || self.rewardsConfig
-          self.zoomGameConfig = data.zoomGameConfig || self.zoomGameConfig
-          if (Device.isProd && data.biometricsConfig) {
-            self.biometricsConfig = data.biometricsConfig
-          }
+          if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
+
+          if (data.kycConfig) self.kycConfig = data.kycConfig
+
+          if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
+
+          if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+
+          if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
+
+          if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
+
+          if (data.loaderConfig) self.loaderConfig = data.loaderConfig
+
+          if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
+
+          if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
+
+          if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
+
+          if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
+
+          if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
@@ -160,7 +174,6 @@ export const AppStaticConfigModel = types
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }
-          self.loaderConfig = data.loaderConfig || loaderConfig
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)

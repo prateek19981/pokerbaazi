@@ -1,3 +1,3 @@
 export const rewardsConfig = {
-  enabled: true
+  rewardsEnabled: false
 }

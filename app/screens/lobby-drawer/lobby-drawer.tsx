@@ -25,7 +25,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { rewardsConfig, zoomGameConfig, socialMedia, biometricsConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
@@ -99,7 +99,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </CustomTouchableOpacity>
         )}
-        {Device.isFull && rewardsConfig.enabled && (
+        {Device.isFull && rewardsConfig.rewardsEnabled && (
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
             <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
@@ -186,11 +186,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <>
               <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{rewardsConfig.enabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
+                <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{zoomGameConfig.enabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
+                <Text style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />

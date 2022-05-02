@@ -218,7 +218,7 @@ const authSessionActions = (self) => ({
 
   checkNewLobbyConnection: flow(function*() {
     const userJoinedLobbies = {}
-    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
+    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       try {
         const response = yield Api.getUserJoinedRooms()
         const { msg } = response
