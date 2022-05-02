@@ -24,6 +24,7 @@ import { PlayerPoints } from './use-game-points'
 import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { Logger } from '@services'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 export interface BlocksCommonValues{
@@ -138,7 +139,9 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }
 
   const onPlayerImagePress = useCallback(seatId => {
+    Logger.error('onPlayerImagePress seatId: ', seatId, gameStateRef.current.state.userSeats)
     const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
+    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.state.userSeats)
     if (!seatInfo) {
       if (!table.userSeated && !gameStateRef.current.state.isTourney) {
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
