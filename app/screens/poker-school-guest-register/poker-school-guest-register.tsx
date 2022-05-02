@@ -3,16 +3,8 @@ import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-na
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomSafeAreaView,
-  ScreenHeader,
-  Button,
-  CustomImage,
-  CustomTouchableOpacity,
-} from '@components'
-import { countryCode, Device, validate, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { BetterInput, Button, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { countryCode, Device, images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -58,7 +50,6 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
   const { isLoading, submitSignUpDetails, validationErrors, isSuccessful } = useRegisterHook()
 
   const { addListenForOTP } = store.OtpStore
-  const { registerScreen } = store.AppStaticConfigStore
 
   const [mobile, setMobile] = useState('')
   const [username, setUsername] = useState('')

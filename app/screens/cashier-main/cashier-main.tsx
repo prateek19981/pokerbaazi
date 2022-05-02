@@ -3,8 +3,8 @@ import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'reac
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, CustomImage, ScreenHeader, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -126,7 +126,11 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
+    const dynamicValues = {
+      header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+      message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+    }
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons, dynamicValues })
   }
 
   const openWithdrawableModal = () => {

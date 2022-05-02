@@ -6,36 +6,40 @@ import { config } from '@config'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
-import { registerScreen } from './static-auth-config'
+import { registerScreenConfig } from './static-auth-config'
 import { socialMedia } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { homeConfigDefault } from './static-home-config'
 import { apiErrorMessages } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
-import { satelliteDescriptionDialog } from './static-satellite-tourney-config'
+import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
+import { practiceGamesConfig } from './static-practice-games-config'
+import { rewardsConfig } from './static-rewards-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
   voiceMaxDuration,
   bannedState,
   suggestedAddCashAmounts,
-  registerScreen,
+  registerScreenConfig,
   mainBannersDefault,
   apiErrorMessages,
   socialMedia,
   specialThemeAnthemConfig,
-  satelliteDescriptionDialog,
+  satelliteDescriptionConfig,
   kycConfig,
   homeConfigDefault,
   loaderConfig,
   moreConfig,
   leaderboardConfig,
-  ftdHomeTileConfig
+  ftdHomeTileConfig,
+  practiceGamesConfig,
+  rewardsConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -58,24 +62,27 @@ export const AppStaticConfigModel = types
     bannedState: types.frozen<string[]>(AppStaticConfigData.bannedState),
     suggestedAddCashAmounts: types.frozen<number[]>(AppStaticConfigData.suggestedAddCashAmounts),
     mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
-    registerScreen: types.frozen<any>(AppStaticConfigData.registerScreen),
-    rewardsEnabled: types.optional(types.boolean, false),
+    registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
+    rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
-    satelliteDescriptionDialog: types.frozen<any>(AppStaticConfigData.satelliteDescriptionDialog),
+    satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfigDefault),
     loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig)
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig)
   })
   .actions((self) => ({
     toggleRewards: () => {
-      self.rewardsEnabled = !self.rewardsEnabled
+      self.rewardsConfig = {
+        rewardsEnabled: !self.rewardsConfig.rewardsEnabled
+      }
     }
   }))
   .actions((self) => ({
@@ -92,31 +99,31 @@ export const AppStaticConfigModel = types
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
-          const { chatConfig, cashierConfig, mainBannersConfig, registerScreenConfig, rewardsConfig, socialLinkConfig, specialThemeAnthemConfig, satelliteDescriptionConfig, kycConfig, homeConfig, leaderboardConfig, ftdHomeTileConfig } = data
+          const { chatConfig, cashierConfig, mainBannersConfig, socialLinkConfig, homeConfig } = data
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.mainBanners = mainBannersConfig
-          self.registerScreen = registerScreenConfig
           self.socialMedia = socialLinkConfig
           self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
-          self.kycConfig = kycConfig
 
-          if (satelliteDescriptionConfig) {
-            self.satelliteDescriptionDialog = satelliteDescriptionConfig
-          }
+          if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
-          if (leaderboardConfig) {
-            self.leaderboardConfig = leaderboardConfig
-          }
+          if (data.kycConfig) self.kycConfig = data.kycConfig
 
-          if (ftdHomeTileConfig) {
-            self.ftdHomeTileConfig = ftdHomeTileConfig
-          }
+          if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
 
-          self.specialThemeAnthemConfig = specialThemeAnthemConfig
-          self.rewardsEnabled = !!rewardsConfig?.enabled
+          if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+
+          if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
+
+          if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
+
+          if (data.loaderConfig) self.loaderConfig = data.loaderConfig
+
+          if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
+
           if (homeConfig) {
             const sections = [...homeConfig.sections]
             if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
@@ -128,7 +135,6 @@ export const AppStaticConfigModel = types
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
           }
-          self.loaderConfig = data.loaderConfig || loaderConfig
         }
       } catch (err) {
         Sentry.log(`Fetch static app config: ${err}`)

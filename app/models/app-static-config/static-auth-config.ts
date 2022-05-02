@@ -1,6 +1,6 @@
 import { translate } from '@translate'
 
-export const registerScreen = {
+export const registerScreenConfig = {
   title: translate('auth.signUpAndEarnBonus'),
   subTitle: translate('auth.claimYourBonusOnRegistration')
 }

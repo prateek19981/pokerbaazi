@@ -1,4 +1,4 @@
-export const satelliteDescriptionDialog = {
+export const satelliteDescriptionConfig = {
   header: 'What Are Satellites & Flights?',
   messages: [
     {
