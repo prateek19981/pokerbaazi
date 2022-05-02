@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-05-02T03:21:48.463Z",
+    "version": "2.2.29+staging-test.hard",
+    "changes": [
+      "Splash screen updated",
+      "Practice chips daily credit updated",
+      "Tourney table theme updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.29.apk"
+  },
+  {
     "time": "2022-04-19T11:44:28.080Z",
     "version": "2.2.13+staging-prod.hard",
     "changes": [
