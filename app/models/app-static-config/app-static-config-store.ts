@@ -124,6 +124,8 @@ export const AppStaticConfigModel = types
 
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 
+          if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
+
           if (homeConfig) {
             const sections = [...homeConfig.sections]
             if (AppStaticConfigData.leaderboardConfig.showBannerOnHome) {
