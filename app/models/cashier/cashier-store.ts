@@ -162,11 +162,16 @@ export const CashierModel = types
       try {
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
+        const dynamicValues = {
+          header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+          message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+        }
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.SUCCESS,
           header: 'accountApi.practiceChipsClaimedHeader',
           message: 'accountApi.practiceChipsClaimedMessage',
+          dynamicValues,
         })
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
@@ -176,12 +181,18 @@ export const CashierModel = types
         }
       } catch (error) {
         if (error.code === 422095) {
+          Sentry.log(`Claim practice chips: ${error}`)
+          const dynamicValues = {
+            header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+            message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+          }
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.practiceChipsAlreadyClaimedHeader',
             message: 'accountApi.practiceChipsClaimedMessage',
             note: 'accountApi.practiceChipsAlreadyClaimedMessage',
+            dynamicValues
           })
         } else {
           self.rootStore.showApiError({

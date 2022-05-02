@@ -44,7 +44,7 @@ export const HomeCashGamesFilterModal = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.enabled ? allGameTypeFilters : withoutZoomGameTypeFilters
+  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled ? allGameTypeFilters : withoutZoomGameTypeFilters
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter

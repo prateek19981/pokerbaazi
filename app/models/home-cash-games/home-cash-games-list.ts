@@ -105,7 +105,7 @@ export const HomeCashGamesGroupsListModel = types
       }
     }),
     fetchZoomList: flow(function* () {
-      if (self.rootStore.AppStaticConfigStore.zoomGameConfig.enabled) {
+      if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
 
         self.setLoader(true)
         self.isZoomFailed = false
