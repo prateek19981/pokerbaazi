@@ -601,24 +601,21 @@ export class SfsConnector extends SfSBaseConnector {
       }
       resolver(data)
     }
-    const failure = () => {
-      rejector('Error while connecting to the server')
+    const failure = (data) => {
+      const errorMessage = data?.errorCode === 7 ? 'Server is full' : 'Error while connecting to the server'
+      rejector(errorMessage)
     }
 
     const removeListener = () => {
       this.off('login_success', loginSuccess)
       this.off('disconnected', failure)
       this.off('connection_failed', failure)
-      if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
-        this.off('login_failure', failure)
-      }
+      this.off('login_failure', failure)
     }
     this.once('login_success', loginSuccess)
     this.once('disconnected', failure)
     this.once('connection_failed', failure)
-    if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
-      this.once('login_failure', failure)
-    }
+    this.once('login_failure', failure)
 
     this.initSFS(username, firebaseToken)
     try {

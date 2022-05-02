@@ -318,7 +318,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     }))
   }).current
 
-  const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance }) => {
+  const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance, errorMessage }) => {
     if (maxBuyIn && minBuyIn && maxBuyIn < minBuyIn) {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
@@ -336,7 +336,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
       zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('none')
       zoomGameBuyIn.current &&
-        zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.somethingWentWrong'))
+        zoomGameBuyIn.current.setTopUpMessageRef(errorMessage || translate('pokerTable.somethingWentWrong'))
     }
     else {
       zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
@@ -409,7 +409,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
         updatedData = { ...data, ...response }
       }
     } catch (e) {
-      updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined }
+      updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }
     }
     const { smallBlind, bigBlind, tableId } = data
 

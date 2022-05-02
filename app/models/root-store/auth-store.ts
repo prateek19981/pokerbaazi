@@ -183,8 +183,8 @@ const authSessionActions = (self) => ({
         return sfsConnector
       } catch (e) {
         Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
+        throw e
       }
-      return null
     }
     return sfsConnector
   }),
