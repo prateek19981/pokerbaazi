@@ -16,18 +16,13 @@ async function quitTableResponseAck(this: RoomHandler, respId) {
 }
 
 function processQuitTable(this: RoomHandler, response) {
-  const findingOpponents = { timestamp: null }
-  const { code, respId } = response
+  const { respId } = response
 
   if (respId) {
     quitTableResponseAck.call(this, respId)
   }
 
   this.emit('auto_quit_table', response)
-  // Show finding opponents only for table shuffling and fold
-  if (code === 2 || code === 3) {
-    this.fireAnimationEvent('table-show-finding-opponents', findingOpponents)
-  }
 }
 
 export default {

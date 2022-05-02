@@ -327,6 +327,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
         if (params.previousUserSeatId !== null) {
+          blocks.emoji.current && blocks.emoji.current.hide()
+          blocks.throwObjects.current && blocks.throwObjects.current.hide()
           points.shiftSeats(params.userSeatId, 0, true, true)
           blocks.player.current && blocks.player.current.hide(null, params.previousUserSeatId)
           blocks.player.current && blocks.player.current.show(null, currentUserData, gameState.state.userNotes)

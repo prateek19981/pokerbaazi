@@ -318,7 +318,7 @@ const pokerTableModelHooks = (self) => ({
 
           if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
             const currentUserName = SfsConnector.username
-            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
                 .filter((users) => users.username !== currentUserName)
                 .map((users) => users.seatId),
@@ -327,12 +327,12 @@ const pokerTableModelHooks = (self) => ({
             })
             self.room.setUserList(self.room.userList
               .filter((users) => users.username === currentUserName))
-            self.eventQueueManager.emit('model', 'table-reset', {
+            self.room.fireAnimationEvent('table-reset', {
               timestamp: null,
             })
           } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
             const currentUserName = SfsConnector.username
-            self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+            self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
                 .filter((users) => users.username !== currentUserName)
                 .map((users) => users.seatId),
@@ -341,9 +341,7 @@ const pokerTableModelHooks = (self) => ({
             })
           } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID) {
             if (self.rootStore.PokerTables.openTables.length === 1) {
-              self.eventQueueManager.emit('model', 'table-zoom-exit', {
-                timestamp: null,
-              })
+              self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
             }
             self.autoExitTable()
             self.room.setUserList([])
@@ -353,7 +351,9 @@ const pokerTableModelHooks = (self) => ({
           if (self.rootStore.PokerTables.openTables.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
-
+          if (![TABLE_QUIT.DUE_TO_PLAYER_REQUEST, TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT.DUE_TO_SITOUT].includes(data.code)) {
+            self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
+          }
         }
       } catch (e) {
         Logger.log(`Error in auto quit - ${e}`)
