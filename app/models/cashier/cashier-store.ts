@@ -182,12 +182,17 @@ export const CashierModel = types
       } catch (error) {
         if (error.code === 422095) {
           Sentry.log(`Claim practice chips: ${error}`)
+          const dynamicValues = {
+            header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+            message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+          }
           self.rootStore.ToasterStore.showDialog({
             id: screenId,
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.practiceChipsAlreadyClaimedHeader',
-            message: 'accountApi.practiceChipsAlreadyClaimedMessage',
+            message: 'accountApi.practiceChipsClaimedMessage',
             note: 'accountApi.practiceChipsAlreadyClaimedMessage',
+            dynamicValues
           })
         } else {
           self.rootStore.showApiError({

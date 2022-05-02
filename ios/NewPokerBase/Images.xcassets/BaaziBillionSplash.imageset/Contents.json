@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "e-b-baazi-billion-splash.jpg",
+      "filename" : "baazi-billion-splash.jpg",
       "idiom" : "iphone",
       "scale" : "1x"
     },
     {
-      "filename" : "e-b-baazi-billion-splash@2x.jpg",
+      "filename" : "baazi-billion-splash@2x.jpg",
       "idiom" : "iphone",
       "scale" : "2x"
     },
     {
-      "filename" : "e-b-baazi-billion-splash@3x.jpg",
+      "filename" : "baazi-billion-splash@3x.jpg",
       "idiom" : "iphone",
       "scale" : "3x"
     }
