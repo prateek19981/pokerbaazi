@@ -13,6 +13,7 @@ import { styles } from './poker-modal-stats.styles'
 interface PokerModalStatsComponentProps {
   username: string
   isSeated: boolean
+  isZoom: boolean
   renderContent: boolean
   userStats: any
   profitLossData: any
@@ -92,6 +93,7 @@ const PokerModalStatsComponent = memo(
       userStats,
       profitLossData,
       isSeated,
+      isZoom,
       time,
       onHide,
       renderContent,
@@ -276,10 +278,12 @@ const PokerModalStatsComponent = memo(
             </View>
             {isSeated ? (
               <>
-                <ChartSection
-                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}%`)}
-                  chartData={flopSeenData}
-                />
+                {!isZoom &&
+                  <ChartSection
+                    headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}%`)}
+                    chartData={flopSeenData}
+                  />
+                }
                 <ChartSection
                   headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}%`)}
                   chartData={handsWonData}
@@ -322,6 +326,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     userSeated: false,
     roomId: null,
     gameBigBlind: null,
+    isZoom: false,
   })
 
   const gameStatsModalRef = useRef(null)
@@ -369,6 +374,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       userSeated: table.userSeated,
       roomId: table.roomId,
       gameBigBlind,
+      isZoom: table?.lobbyId && table?.lobbyId === 11
     })
 
     if (isModalOpen.current) {
@@ -386,6 +392,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       userSeated: false,
       roomId: null,
       gameBigBlind: null,
+      isZoom: false,
     })
     loaderHide()
   }
@@ -412,6 +419,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       userStats={data.gameStats}
       profitLossData={data.userProfitLossList}
       isSeated={data.userSeated}
+      isZoom={data.isZoom}
       time={data.gameAntiBankingTime}
       gameBigBlind={data.gameBigBlind}
       renderContent={data.loaded}
