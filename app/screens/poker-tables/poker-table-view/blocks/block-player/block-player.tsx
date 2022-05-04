@@ -642,13 +642,13 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
           !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
           meta.setAvatar(user.avatarId)
 
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
-            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW_MULTIPLE) {
+            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW_MULTIPLE)
             animArray.push(Animated.timing(meta.visible, {
               toValue: 1,
-              duration: duration.PLAYER_IMAGE_SHOW - time,
+              duration: duration.PLAYER_IMAGE_SHOW_MULTIPLE - time,
               useNativeDriver: true,
-              easing: Easing.linear,
+              easing: Easing.bounce,
             }))
           } else {
             meta.visible.setValue(1)
@@ -688,14 +688,14 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
             onHideAnimationEnd && onHideAnimationEnd()
           }
 
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE) {
-            const start = 1 - (time / duration.PLAYER_IMAGE_HIDE)
+          if (isNumber(time) && time < duration.PLAYER_IMAGE_HIDE_MULTIPLE) {
+            const start = 1 - (time / duration.PLAYER_IMAGE_HIDE_MULTIPLE)
             time > 0 && meta.visible.setValue(start)
             onHideAnimationStart && onHideAnimationStart()
             animArr.push({
               anim: Animated.timing(meta.visible, {
                 toValue: 0,
-                duration: duration.PLAYER_IMAGE_HIDE - time,
+                duration: duration.PLAYER_IMAGE_HIDE_MULTIPLE - time,
                 useNativeDriver: true,
                 easing: Easing.linear,
               }),
