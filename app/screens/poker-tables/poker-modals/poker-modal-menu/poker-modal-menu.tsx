@@ -361,7 +361,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState.state?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    await table.activeTable.c.userSitOut(sitOut, 1)
+    await table.activeTable.c.userSitOut(sitOut, gameState.state?.isZoomGame ? 2 : 1)
   }
 
   useEffect(() => {
