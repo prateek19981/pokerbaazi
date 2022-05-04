@@ -136,7 +136,7 @@ export const styles = StyleSheet.create({
   ZoomLogoImage: {
     width: 46,
     height: 30,
-    display: 'none',
-  } as ImageStyle,
+    opacity: 0,
+  },
 
 })

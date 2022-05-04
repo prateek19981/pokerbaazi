@@ -1,9 +1,23 @@
 [
   {
+    "time": "2022-05-04T06:59:28.055Z",
+    "version": "2.2.34+staging-test.hard",
+    "changes": [
+      "Zoom game bug fixing"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.34.apk"
+  },
+  {
     "time": "2022-05-02T15:58:00.700Z",
     "version": "2.2.33+release.hard.force",
     "changes": [
-      "Bug fixes & performance improvements"
+      "India’s biggest poker tournament EndBoss is back",
+      "5 Crore Guaranteed Prize | Buy-in Rs 11,000",
+      "18th May - 22nd May",
+      "",
+      "Gone are the days with 50k daily practice chips🤔. Practice with 5 LAC free chips now 🤩",
+      "Take the first step to the 👑 for the Texas Hold’em Championship. Satellites are now live"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.33.apk"
@@ -28,49 +42,11 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.31.apk"
   },
   {
-    "time": "2022-05-02T06:55:03.941Z",
-    "version": "2.2.30+staging-prod.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.30.apk"
-  },
-  {
-    "time": "2022-05-02T03:21:48.463Z",
-    "version": "2.2.29+staging-test.hard",
-    "changes": [
-      "Splash screen updated",
-      "Practice chips daily credit updated",
-      "Tourney table theme updated"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.29.apk"
-  },
-  {
-    "time": "2022-04-19T11:44:28.080Z",
-    "version": "2.2.13+staging-prod.hard",
-    "changes": [
-      "Juspay sdk updated"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.13.apk"
-  },
-  {
     "time": "2022-04-19T10:42:49.812Z",
     "version": "2.2.12+release.soft.force",
     "changes": [
       "Fixed deposit issue. Now add money without any hiccup"
     ]
-  },
-  {
-    "time": "2022-04-18T06:50:40.305Z",
-    "version": "2.2.10+staging-test.hard",
-    "changes": [
-      "Bug fixes & improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.10.apk"
   },
   {
     "time": "2022-04-13T09:12:23.603Z",
@@ -119,64 +95,5 @@
       "One step to the ladder🤩: Watch out for the new all new leaderboard card on the lobby",
       "New emoji alert: Say no to gadhe vaali harkatein🤥 and use the donkey🐐 emoji!"
     ]
-  },
-  {
-    "time": "2022-02-25T08:41:23.568Z",
-    "version": "2.1.117+release.soft.force",
-    "changes": [
-      "Road to NPS '22 begins!",
-      "",
-      "2 new catchy Throwables. Try them out!",
-      "2 new cool Emojis. Make them count!",
-      "The new NPS anthem song is here! 🎶",
-      "",
-      "Navigation on the game table is now smoother"
-    ]
-  },
-  {
-    "time": "2022-02-05T09:01:29.352Z",
-    "version": "2.1.101+release.hard.force",
-    "changes": [
-      "Cash Smash 11 is here 💰💰",
-      "A detailed and a ramped up Cash Leaderboard experience 😍",
-      "Fresh design and theme music control in a new 'More & Settings' page ⚙️",
-      "Conveniently view and add balance from the game table menu 🧾",
-      "View the remaining players of the tournament now accessible from the stats option in the Game Table 🎰",
-      "Refreshed deposit offers experience 🏦",
-      "Optimized and flicker free opponent and self popups on the table ✔",
-      "Smooth and optimized scrolling experience through larger participants lists of bigger tournaments in the lobby"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.101.apk"
-  },
-  {
-    "time": "2022-01-31T10:41:09.590Z",
-    "version": "2.1.90+release.soft.force",
-    "changes": [
-      "LIC Leaderboard is live. Your bankroll is insured, play without fear! 💰💰",
-      "Error messages in email verification process fixed",
-      "Color scheme refactored to reflect transaction statuses (Success : Green; Pending: Yellow; Failed: Red)",
-      "Commission transfer issues fixed"
-    ]
-  },
-  {
-    "time": "2022-01-20T10:04:52.689Z",
-    "version": "2.1.83+release.soft.force",
-    "changes": [
-      "Introducing new Table Themes for upcoming tournaments.🤩",
-      "Our Rs. 10 Mein 10 Lakhpati Tournament is back.🤑 Get ready to win 1 LAC every Sunday! 💸",
-      "If APT is your destination then we have you covered, series and satty schedule for APT Jan 2022 is now live!🏆",
-      "Practice gratitude at the tables with our new 'Thanks' emoji. 😇"
-    ]
-  },
-  {
-    "time": "2022-01-14T07:48:19.111Z",
-    "version": "2.1.72+release.hard.force",
-    "changes": [
-      "Let us Start the New Year with a new way to navigate the Home Lobby",
-      "Bringing you an all New Home Lobby experience! 🌟"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.1.72.apk"
   }
 ]
