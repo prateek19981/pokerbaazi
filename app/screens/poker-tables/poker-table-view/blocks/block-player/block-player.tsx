@@ -91,13 +91,16 @@ export const Player: React.FunctionComponent<PlayerProps> = memo(props => {
       },
       cross: {
         opacity: Animated.multiply(blockOpacity, Animated.subtract(1, visible)),
+        // TODO - Need to verify the translation formula.
         transform: [
-          { translateX: Animated.add(point.x, Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))) },
-          {
-            translateY: Animated.add(point.y, Animated.multiply(45 * Device.tableScale,
-              Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
-            ))
-          },
+          { translateY: point.y },
+          { translateX: point.x },
+          // { translateX: Animated.add(point.x, Animated.multiply(6 * Device.tableScale, Animated.diffClamp(point.x, -1, 1))) },
+          // {
+          //   translateY: Animated.add(point.y, Animated.multiply(45 * Device.tableScale,
+          //     Animated.diffClamp(Animated.subtract(point.y, (Device.tableHeight - 150) / 2), 0, 1)
+          //   ))
+          // },
           { scale: status.seatStatusImage }
         ],
       },
