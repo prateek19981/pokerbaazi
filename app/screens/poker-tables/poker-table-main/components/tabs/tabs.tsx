@@ -23,6 +23,7 @@ interface TabsInfoRef {
   gameId: number
   tabTimerRef
   tabTitleRef
+  isZoomRef
   tabCardsRef
 }
 
@@ -49,6 +50,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     cardsOpacity: new Animated.Value(0),
     tabCardsRef: [],
     tabTitleRef: null,
+    isZoomRef: false,
     tabTimerRef: null,
     gameId: 0
   }))).current
@@ -183,11 +185,17 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }).start()
   }).current
 
-  const setGameId = useRef((index: number, gameId: number) => {
+  const setGameId = useRef((index: number, gameId: number, isZoom = false) => {
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
-      tabInfo.gameId = gameId
-      tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
+      if (isZoom) {
+        tabInfo.isZoomRef.setNativeProps({ display: 'flex' })
+        tabInfo.tabTitleRef.setNativeProps({ text: '' })
+      } else {
+        tabInfo.isZoomRef.setNativeProps({ display: 'none' })
+        tabInfo.gameId = gameId
+        tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
+      }
       tabInfo.tabCardsRef.forEach(card => {
         card.setNativeProps({
           style: gameId === GAME_ID.HOLD_EM
@@ -270,6 +278,11 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 editable={false}
                 focusable={false}
                 underlineColorAndroid={null}
+              />
+              <CustomImage
+                ref={ref => { tabInfo.isZoomRef = ref }}
+                source={images['zoom_logo']}
+                style={styles.ZoomLogoImage}
               />
               <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
             </View>

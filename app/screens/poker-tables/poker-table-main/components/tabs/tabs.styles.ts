@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
@@ -132,5 +132,11 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ViewStyle,
+
+  ZoomLogoImage: {
+    width: 46,
+    height: 30,
+    display: 'none',
+  } as ImageStyle,
 
 })

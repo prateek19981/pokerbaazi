@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 import { styles } from './poker-modal-finding-opponents.style'
 import { LottieView } from '@components'
-import findingOpponents from './finding-opponent-lottie.json'
+import findingOpponents from './assets/finding-opponent-lottie.json'
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(

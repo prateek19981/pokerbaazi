@@ -23,7 +23,9 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
 
   useEffect(() => {
     screensCount.current = openTables.length
-    openTables.forEach((table, index) => { tabsRef.current.setGameId(index, table.gameId) })
+    openTables.forEach((table, index) => {
+      tabsRef.current.setGameId(index, table.gameId, table?.lobbyId && table?.lobbyId === 11)
+    })
 
     if (screensCount.current > screensCount.prev) {
       for (let index = screensCount.prev; index < screensCount.current; index++) {

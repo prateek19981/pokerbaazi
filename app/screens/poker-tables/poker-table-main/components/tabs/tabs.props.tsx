@@ -5,7 +5,7 @@ export interface TabsRef {
   setTabTimer: (tableIndex: number, time: number) => void,
   setTabHighlight: (tableIndex: number) => void,
   insertButton: (duration?: number) => void,
-  setGameId: (index: number, gameId: number) => void,
+  setGameId: (index: number, gameId: number, isZoom: boolean) => void,
   removeButton: (index: number, duration?: number) => void,
   hideCards: (index: number, duration?: number) => void,
   showCards: (index: number, cards: string[], duration?: number) => void,
