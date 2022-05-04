@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-05-04T06:59:28.055Z",
+    "version": "2.2.34+staging-test.hard",
+    "changes": [
+      "Zoom game bug fixing"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.34.apk"
+  },
+  {
     "time": "2022-05-02T15:58:00.700Z",
     "version": "2.2.33+release.hard.force",
     "changes": [
