@@ -317,7 +317,7 @@ const pokerTableModelHooks = (self) => ({
       try {
         if (data.isSuccess) {
           self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
-          // self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
 
           if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
             const currentUserName = SfsConnector.username
@@ -376,6 +376,7 @@ const pokerTableModelHooks = (self) => ({
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
+          self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-zoom-players-hide', {
             seatIds: self.room.userList

@@ -222,11 +222,7 @@ function getUserNotes(this: RoomHandler, params: any) {
 }
 
 function getDealerSeatIdInfo(this: RoomHandler, params: any) {
-  if (params.gameInitResponseData) {
-    return params.gameInitResponseData.dealerSeatId - 1
-  } else {
-    return 0
-  }
+  return params.gameInitResponseData ? params.gameInitResponseData.dealerSeatId - 1 : -1
 }
 
 function getTurnInfo(this: RoomHandler, params: any) {
