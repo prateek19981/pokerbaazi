@@ -16,6 +16,7 @@ import SettingsIcon from './assets/settings-icon.svg'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import NewLottie from './assets/new-lottie.json'
+import { Logger } from '@services'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -184,6 +185,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {
           !Device.isRelease && (
             <>
+              <CustomTouchableOpacity style={styles.Button} onPress={Logger.toggleLogs}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>{Logger.logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
+              </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
