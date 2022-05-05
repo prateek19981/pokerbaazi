@@ -5,6 +5,8 @@ import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Sitout') {
     return 'sitOut'
+  } else if (user.lastAction === 'Fold') {
+    return 'fold'
   } else {
     return user.caption.toLowerCase()
   }
@@ -124,8 +126,6 @@ async function processSeatInfo(this: RoomHandler, params) {
       this.fireAnimationEvent('table-player-action-hide', hideState)
       this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-      this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-      this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
 
       this.setUserList([{ ...currentUserLeft }])
     }

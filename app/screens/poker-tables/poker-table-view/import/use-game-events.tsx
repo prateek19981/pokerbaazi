@@ -250,7 +250,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.rit.current && blocks.rit.current.hide()
         blocks.winner.current && blocks.winner.current.reset()
         blocks.timing.current && blocks.timing.current.hide()
-        blocks.timing.current && blocks.timing.current.hideExtraTimer()
+        !gameState.state?.isZoomGame && blocks.timing.current && blocks.timing.current.hideExtraTimer()
         modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
         modals.advanceAction.current && modals.advanceAction.current.hide()
 
