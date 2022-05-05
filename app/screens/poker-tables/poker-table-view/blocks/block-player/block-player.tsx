@@ -651,7 +651,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
               toValue: 1,
               duration: duration.PLAYER_IMAGE_SHOW_MULTIPLE - time,
               useNativeDriver: true,
-              easing: Easing.bounce,
+              easing: Easing.linear
             }))
           } else {
             meta.visible.setValue(1)
