@@ -1,9 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddCashProgressContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 12,
     paddingLeft: 50,
     paddingRight: 30,
-    borderBottomColor: colors.palette.whiteO1,
+    borderBottomColor: isDark ? colors.palette.whiteO1 : colors.palette.black15,
     borderBottomWidth: 1,
   } as ViewStyle,
 
@@ -34,7 +34,7 @@ export const styles = StyleSheet.create({
   },
 
   Balance: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
@@ -55,22 +55,22 @@ export const styles = StyleSheet.create({
   BuyInLabel: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     includeFontPadding: false,
   } as TextStyle,
 
   ContentContainer: {
-    backgroundColor: colors.palette.white02,
+    // backgroundColor: colors.palette.white02,
     minHeight: 150,
   } as ViewStyle,
 
   Header: {
-    borderBottomColor: colors.palette.black15,
+    borderBottomColor: isDark ? colors.palette.black15 : colors.palette.blue04,
     borderBottomWidth: 1,
     justifyContent: 'center',
     paddingBottom: 11,
     paddingTop: 8,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: isDark ? colors.palette.black11 : colors.palette.blue04,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   } as ViewStyle,
@@ -119,12 +119,10 @@ export const styles = StyleSheet.create({
 
   BuyInButton: {
     flexDirection: 'row',
-    height: 41,
+    height: 46,
     width: 176,
-    backgroundColor: colors.palette.blue4A,
+    backgroundColor: colors.palette.green4E,
     borderRadius: 5,
-    borderWidth: 1,
-    borderColor: colors.palette.blue06,
     alignItems: 'center',
     alignSelf: 'center',
     justifyContent: 'center',
@@ -156,20 +154,21 @@ export const styles = StyleSheet.create({
   BuyInText: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     marginVertical: 2,
     textAlign: 'center',
     includeFontPadding: false,
   } as TextStyle,
 
   Container: {
-    backgroundColor: colors.palette.black18,
+    backgroundColor: isDark ? colors.palette.black18 : colors.palette.white,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     height: 400,
   } as ViewStyle,
 
   ModalContainer: {
+    backgroundColor: colors.palette.black50,
     justifyContent: 'flex-end',
   } as ViewStyle,
 
@@ -196,7 +195,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   AvailabilityMessage: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 14,
     fontFamily: fonts.regular,
     textAlign: 'center',
@@ -210,6 +209,7 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     width: "100%",
+    backgroundColor: isDark ? colors.palette.black18 : colors.palette.white
   } as ViewStyle,
 
   BuyInLoaderContainer: {

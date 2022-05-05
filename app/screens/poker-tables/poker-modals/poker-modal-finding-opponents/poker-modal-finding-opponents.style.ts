@@ -2,6 +2,10 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
+const LOTTIE_SIZE = 100
+const CONTAINER_MARGIN_HORIZONTAL = (Device.screenWidth - LOTTIE_SIZE) / 2
+const CONTAINER_MARGIN_TOP = Device.tableShift + 240
+
 export const styles = StyleSheet.create({
   Container: {
     flex: 1,
@@ -11,15 +15,13 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: 'center',
     zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
-    height: Device.tableHeight,
-    width: Device.tableWidth,
-    position: 'absolute',
-    marginTop: Device.tableShift
+    position: 'relative',
+    marginLeft: CONTAINER_MARGIN_HORIZONTAL,
+    marginTop: CONTAINER_MARGIN_TOP
   } as ViewStyle,
 
   FindingLottie: {
-    height: 100,
-    width: 100,
-    marginBottom: 40
+    height: LOTTIE_SIZE,
+    width: LOTTIE_SIZE,
   },
 })

@@ -4,14 +4,14 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Logger, Sentry } from '@services'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
 
 import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
-import { styles } from './zoom-modal-buy-in.styles'
+import { makeStyles } from './zoom-modal-buy-in.styles'
 
 const screenId = 'PokerModalTopup'
 
@@ -20,6 +20,9 @@ const ZoomModalBuyInComponent = memo(
     const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
     const store = useStores()
     const navigation = useNavigation()
+
+    const { colors, isDark } = useTheme()
+    const styles = makeStyles(colors, isDark)
 
     const errorFalseRef = useRef<View>(null)
 
