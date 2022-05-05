@@ -63,7 +63,7 @@ function getGameNumberOfCards(this:RoomHandler) {
 
 }
 
-function getCurrentUserSeatId(this:RoomHandler, response:any) {
+function getCurrentUserSeatId(this:RoomHandler) {
   const user = this.userList.find(_user => _user.username === SfsConnector.username)
   return user.seatId
 
@@ -79,7 +79,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
     if (user.username === SfsConnector.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
-      user.cards = new Array(gameNumberOfCards).fill('CB')
+      user.cards = user.state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
     }
   })
 

@@ -161,7 +161,8 @@ const pokerTableModelHooks = (self) => ({
 
   dummyTableInit: () => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const gameState:any = useGameState(self.roomId)
+    useGameState(self.roomId)
+    const gameState:any = {}
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     if (!zoomLobbyProperties) {
       return
@@ -187,18 +188,19 @@ const pokerTableModelHooks = (self) => ({
     if (self.gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
     if (self.gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
 
-    gameState.state.gameNumberOfSeats = zoomLobbyProperties.gameNumberOfSeats
-    gameState.state.gameNumberOfCards = gameNumberOfCards
-    gameState.state.userSeated = true
-    gameState.state.userInGame = false
-    gameState.state.userSeatId = seatId
-    gameState.state.userSeats = userSeats
-    gameState.state.gameBigBlind = zoomLobbyProperties.bigBlind
-    gameState.state.gameSmallBlind = zoomLobbyProperties.smallBlind
-    gameState.state.isZoomGame = true
+    gameState.gameNumberOfSeats = zoomLobbyProperties.gameNumberOfSeats
+    gameState.gameNumberOfCards = gameNumberOfCards
+    gameState.userSeated = true
+    gameState.userInGame = false
+    gameState.userSeatId = seatId
+    gameState.userSeats = userSeats
+    gameState.gameBigBlind = zoomLobbyProperties.bigBlind
+    gameState.gameSmallBlind = zoomLobbyProperties.smallBlind
+    gameState.isZoomGame = true
+    gameState.isDummyTable = true
 
-    self.room.fireDataEvent('table-init')
-    self.room.fireAnimationEvent('table-init', { ...gameState.state, isDummyTable: true })
+    self.room.fireDataEvent('table-init', gameState)
+    self.room.fireAnimationEvent('table-init', gameState)
     if (self.isSitOutDummyTable) {
       const reJoin = { isAutoSitout: false }
       self.sitOutAmount = self.startingPlayerChips
@@ -315,6 +317,7 @@ const pokerTableModelHooks = (self) => ({
       try {
         if (data.isSuccess) {
           self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
 
           if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
             const currentUserName = SfsConnector.username
@@ -373,13 +376,18 @@ const pokerTableModelHooks = (self) => ({
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
-          self.eventQueueManager.emit('model', 'table-zoom-players-hide', {
+          self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
+          self.room.fireAnimationEvent('table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)
               .map((users) => users.seatId),
             userWasSeated: false,
             timestamp: Date.now(),
           })
+          // eslint-disable-next-line react-hooks/rules-of-hooks
+          const tableGameState = useGameState(self.roomId)
+          tableGameState.replaceZoomGameState(self.roomId, self.uniquePlayerId)
           self.roomId = String(self.uniquePlayerId)
           roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
           const reJoin = { isAutoSitout: false }
@@ -388,12 +396,12 @@ const pokerTableModelHooks = (self) => ({
             seatId,
             timestamp: null,
           }
-          self.eventQueueManager.emit('model', 'table-player-status', result)
+          self.room.fireAnimationEvent('table-player-status', result)
 
           self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
             reJoin.isAutoSitout = true
-            self.eventQueueManager.emit('model', 'table-update-auto-sitout-status', reJoin)
+            self.room.fireDataEvent('table-update-auto-sitout-status', reJoin)
             const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
             const zoomBuyIn = {
               smallBlind: zoomLobbyProperties.smallBlind,
@@ -416,9 +424,9 @@ const pokerTableModelHooks = (self) => ({
             // gameState.gameHandId = this.parseInt(this.gameHandId)
 
             // Show no balance message
-            self.eventQueueManager.emit('model', 'table-common-message-show', gameState)
+            self.room.fireAnimationEvent('table-common-message-show', gameState)
           }
-          self.eventQueueManager.emit('model', 'table-rejoin-show', reJoin)
+          self.room.fireAnimationEvent('table-rejoin-show', reJoin)
 
         } else if (currentUser.caption === "Active") {
           const playerStatus: any = {
@@ -796,8 +804,12 @@ const pokerTableEventActions = (self) => ({
   },
 
   async joinSimilarTable () {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false, null, true)
+    if (self.userKickedOut) {
+      return { navigateToLobby: true }
+    } else {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false, null, true)
+    }
   },
 
   async getProfitLossDetails() {
