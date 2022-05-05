@@ -79,7 +79,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             <View style={styles.CommunityCardRITContainer}>
               {communityCardsRIT && communityCardsRIT.map((card, index) =>
                 communityCards.find(item => item === card)
-                  ? <View style={styles.cardIcon}/>
+                  ? <View key={`${card}-${index}`} style={styles.cardIcon}/>
                   : <IconCard key={`${card}-${index}`} card={card} style={[styles.cardIcon, styles.RITCard]}/>
               )}
             </View>
