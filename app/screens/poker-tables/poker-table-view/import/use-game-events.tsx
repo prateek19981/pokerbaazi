@@ -225,7 +225,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.moveChips.current && blocks.moveChips.current.updateTotalPotAmount(totalPotAmount, hideTotalPot)
         blocks.moveChips.current && blocks.moveChips.current.updatePotsAmounts(null, { pots, potsRit })
         blocks.moveChips.current && blocks.moveChips.current.betChips(null, userChips)
-        blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
+        if (params.dealSeatId > -1) {
+          blocks.dealer.current && blocks.dealer.current.show(null, params.dealSeatId)
+        }
         blocks.details.current && blocks.details.current.setData(params)
 
         table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
@@ -250,7 +252,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.rit.current && blocks.rit.current.hide()
         blocks.winner.current && blocks.winner.current.reset()
         blocks.timing.current && blocks.timing.current.hide()
-        blocks.timing.current && blocks.timing.current.hideExtraTimer()
+        !gameState.state?.isZoomGame && blocks.timing.current && blocks.timing.current.hideExtraTimer()
         modals.handStrengthMeter.current && modals.handStrengthMeter.current.reset()
         modals.advanceAction.current && modals.advanceAction.current.hide()
 
@@ -272,6 +274,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.timing.current && blocks.timing.current.stop(params.seatId)
       } else if (event === 'table-dealer-show') {
         blocks.dealer.current && blocks.dealer.current.show(time, params.dealSeatId)
+      } else if (event === 'table-dealer-hide') {
+        blocks.dealer.current && blocks.dealer.current.hide(time)
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
           blocks.commonValues.current && blocks.commonValues.current.setCurrentUserSeated(true)

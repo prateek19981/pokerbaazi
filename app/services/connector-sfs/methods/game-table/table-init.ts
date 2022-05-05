@@ -141,7 +141,6 @@ function getUserData(this: RoomHandler, username) {
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0 }
 
-  const flopState = getFlopStateInfo.call(this, params)
   const currentUserCards = params.playerInfoResponseData?.playerCards || []
   const gameNumberOfCards = getGameNumberOfCards.call(this)
 
@@ -154,26 +153,14 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     }
 
     userList.forEach((user) => {
-      let state =
-        flopState === 'postFlop' && ['sb', 'bb', 'inuse'].includes(user.caption.toLowerCase())
-          ? 'none'
-          : user.caption.toLowerCase()
-      if (params.gameInitResponseData && flopState === 'preFlop') {
-        if (user.seatId - 1 === params.gameInitResponseData.smallBlindSeatId - 1) {
-          state = 'sb'
-        }
-
-        if (user.seatId - 1 === params.gameInitResponseData.bigBlindSeatId - 1) {
-          state = 'bb'
-        }
-      }
+      const state = user.lastAction?.toLowerCase() ?? 'none'
       let cards
       if (user.userName === SfsConnector.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = new Array(gameNumberOfCards).fill('CB')
+        cards = state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
       }
       const userData = getUserData.call(this, user.userName)
 
@@ -235,11 +222,7 @@ function getUserNotes(this: RoomHandler, params: any) {
 }
 
 function getDealerSeatIdInfo(this: RoomHandler, params: any) {
-  if (params.gameInitResponseData) {
-    return params.gameInitResponseData.dealerSeatId - 1
-  } else {
-    return 0
-  }
+  return params.gameInitResponseData ? params.gameInitResponseData.dealerSeatId - 1 : -1
 }
 
 function getTurnInfo(this: RoomHandler, params: any) {

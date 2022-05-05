@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
     bottom: 130 * Device.tableScale,
     left: '50%',
     width: 240 * Device.tableScale,
-    marginLeft: -120 * Device.tableScale,
+    marginLeft: -100 * Device.tableScale,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -19,9 +19,11 @@ const styles = StyleSheet.create({
   } as ViewStyle,
 
   TestRoomId: {
-    color: colors.palette.whiteFF,
-    marginRight: 8 * Device.tableScale,
-    fontSize: 12 * Device.tableScale,
+    color: colors.palette.grey5C5,
+    textAlign: 'left',
+    width: 200,
+    lineHeight: 20,
+    fontSize: 9 * Device.tableScale,
   } as TextStyle,
 
   TestButton: {
@@ -182,7 +184,7 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     return !Device.isRelease ? (
       <View style={styles.TestButtonsContainer}>
         {Device.isDebug ? (<Button buttonStyle={styles.TestButton} onPress={handleTest} title="Test" titleStyle={styles.TestButtonTitle}/>) : (<></>)}
-        <Text style={styles.TestRoomId}>Room ID: {table.roomId}</Text>
+        <Text style={styles.TestRoomId}>{table.roomId}</Text>
       </View>
     ) : null
   }, [])

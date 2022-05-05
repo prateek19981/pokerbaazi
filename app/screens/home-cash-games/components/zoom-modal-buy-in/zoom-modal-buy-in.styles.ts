@@ -195,7 +195,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AvailabilityMessage: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 14,
     fontFamily: fonts.regular,
     textAlign: 'center',
