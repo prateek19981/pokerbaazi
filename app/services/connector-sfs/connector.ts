@@ -71,6 +71,7 @@ const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
 export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
+export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
 
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address

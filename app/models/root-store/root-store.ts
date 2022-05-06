@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry, SFS_MANUAL_DISCONNECTION_MSG, SFS_USER_KICK_MSG } from '@services'
+import { Sentry, SFS_IDLE_DISCONNECTION } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -175,12 +175,13 @@ const rootAppStateActions = (self) => {
           self.sfsMainLobbyConnector.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.log(`Main Lobby Disconnected - ${reason}`)
+            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
-            } else if (reason !== SFS_MANUAL_DISCONNECTION_MSG && reason !== SFS_USER_KICK_MSG) {
+            } else if (reason === SFS_IDLE_DISCONNECTION && isZoomTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector.onReconnect()
             } else {
@@ -237,8 +238,9 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
+            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
             Logger.log(`Disconnected ${address} - ${reason}`)
-            if (reason === SFS_MANUAL_DISCONNECTION_MSG || reason === SFS_USER_KICK_MSG) {
+            if (!(reason === SFS_IDLE_DISCONNECTION && isZoomTableOpened)) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]
               delete self.isZoomLobbyConnected[address]
