@@ -14,7 +14,10 @@ function getCardRank(this: SfsConnector, rank: string) {
   }
 }
 
-function getFormattedCards(this: SfsConnector, cards: any) {
+function getFormattedCards(this: SfsConnector, cards: any, numberOfCards = 5) {
+  if (!cards.length) {
+    return Array(numberOfCards).fill('CB')
+  }
   const result = []
 
   cards.forEach((card) => {
@@ -30,12 +33,7 @@ function getHoleCards(this: SfsConnector, cards: any, numberOfHoleCards: number)
   if (!cards) {
     return []
   }
-
-  if (!cards?.length) {
-    return Array(numberOfHoleCards).fill('CB')
-  } else {
-    return getFormattedCards.call(this, cards)
-  }
+  return getFormattedCards.call(this, cards, numberOfHoleCards)
 }
 
 function getPlayerDetails(this: SfsConnector, playerDetails: any, numberOfHoleCards: number) {
@@ -103,27 +101,28 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
   const source = response
   const result: any = { success: true, handHistory: [] }
 
-  if (source.playersHandHistorySet && source.playersHandHistorySet) {
+  if (source.playersHandHistorySet) {
     const hands: any = Object.values(source.playersHandHistorySet)
     const reverseHands = reverse(hands)
 
     for (const hand of reverseHands) {
+      const communityCards = getFormattedCards.call(this, hand.communityCards)
+      const communityCardsRIT = (this.parseBool(hand.hasRit) && hand.communityRITCards) && getFormattedCards.call(this, hand.communityRITCards)
+
+      if (communityCardsRIT && communityCardsRIT.length < 5) {
+        communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
+      }
+
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
         numberOfPlayers: this.parseInt(hand.numberOfPlayers),
         hasRit: this.parseBool(hand.hasRit),
         numberOfHoleCards: this.parseInt(hand.numberOfHoleCards),
-        communityCards:
-          hand?.communityCards && hand?.communityCards.length === 0
-            ? Array(5).fill('CB')
-            : getFormattedCards.call(this, hand.communityCards),
-        communityCardsRIT:
-          this.parseBool(hand.hasRit) && hand?.communityRITCards && hand?.communityRITCards.length === 0
-            ? Array(5).fill('CB')
-            : getFormattedCards.call(this, hand.communityRITCards),
         playerDetails: getPlayerDetails.call(this, hand.playerDetailsData, hand.numberOfHoleCards),
         roundDetails: getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData),
         totalPot: this.parseFloat(hand.totalPot),
+        communityCards,
+        communityCardsRIT
       })
     }
   }

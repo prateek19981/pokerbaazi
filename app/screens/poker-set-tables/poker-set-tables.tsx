@@ -24,7 +24,6 @@ export const PokerSetTables = observer(() => {
         }
       })
       RootNavigation.navigate('SwitchTabs')
-      // RootNavigation.navigate('PokerTableMain', { openTableIds: [table], disableAnimation: true })
 
     } else {
       if (table.isZoom) {
