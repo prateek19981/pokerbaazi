@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
 import { CustomTouchableOpacity, LottieView } from '@components'
@@ -17,11 +17,7 @@ const ThrowObject = memo(
 
     const point = points.throwObjects[seatId]
 
-    const [throwObjectSource, setThrowObjectSource] = useState({
-      lottieSource: Preset.throwingObjects[0].source,
-      stubImage: Preset.throwingObjects[0].image,
-      selfObject: false,
-    })
+    const [throwObjectSource, setThrowObjectSource] = useState(null)
 
     const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
@@ -38,21 +34,8 @@ const ThrowObject = memo(
         { translateY },
         { scale }
       ]
-      return {
-        transform,
-      }
+      return { transform, opacity }
     }, [point])
-
-    const setObjectId = useCallback((id:number, selfObject:boolean) => {
-
-      const throwingObject = Preset.throwingObjects.find(throwingObject => throwingObject.id === id)
-
-      setThrowObjectSource({
-        lottieSource: throwingObject?.source || Preset.throwingObjects[0].source,
-        stubImage: throwingObject?.image || Preset.throwingObjects[0].image,
-        selfObject,
-      })
-    }, [throwObjectSource])
 
     const hideThrowingObject = useRef(() => {
 
@@ -66,7 +49,7 @@ const ThrowObject = memo(
 
       activeSeatId.current = seatId
       points.resetThrowingObject(seatId)
-
+      setThrowObjectSource(null)
     }).current
 
     const fadeOutThrowingObject = () => {
@@ -90,19 +73,16 @@ const ThrowObject = memo(
       }, fadeOutThrowingObject)
     }
 
-    const throwObject = useRef((toSeatId: number) => {
-      opacity.stopAnimation()
-      scale.setValue(1)
-      // Changing zIndex to move in front of user avatar
-      throwObjectAnimatedContainerRef[seatId] &&
-      throwObjectAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.THROW_OBJECT } })
+    const throwObject = useRef((toSeatId: number, objectId: number, selfObject: boolean) => {
 
-      Animated.timing(opacity, {
-        toValue: 1,
-        duration: DURATION_BLOCKS.THROW_OBJECT_SHOW,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }).start(() => moveThrowingObject(toSeatId))
+      const throwingObject = Preset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
+
+      setThrowObjectSource({
+        lottieSource: throwingObject?.source || Preset.throwingObjects[0].source,
+        stubImage: throwingObject?.image || Preset.throwingObjects[0].image,
+        selfObject,
+        toSeatId
+      })
 
     }).current
 
@@ -110,28 +90,48 @@ const ThrowObject = memo(
       onThrowObjectPress(activeSeatId.current)
     }).current
 
-    useImperativeHandle(ref, () => ({ setObjectId, hideThrowingObject, throwObject }))
+    useEffect(() => {
+      if (throwObjectSource) {
+        opacity.stopAnimation()
+        scale.setValue(1)
+        // Changing zIndex to move in front of user avatar
+        throwObjectAnimatedContainerRef[seatId]?.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.THROW_OBJECT } })
 
-    return (
-      <AnimatedTouchableOpacity
-        ref={(ref) => { throwObjectAnimatedContainerRef[seatId] = ref }}
-        onPress={onPress}
-        style={[
-          styles.AnimatedContainer,
-          throwObjectSource.selfObject && styles.AnimatedSelfContainer,
-          { transform: anim.transform, opacity },
-        ]}
-        activeOpacity={1}
-      >
-        <LottieView
-          loop={false}
-          ref={(ref) => { lottieRef[seatId] = ref }}
-          source={throwObjectSource.lottieSource}
-          stubImage={throwObjectSource.stubImage}
-          style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
-        />
-      </AnimatedTouchableOpacity>
-    )
+        Animated.timing(opacity, {
+          toValue: 1,
+          duration: DURATION_BLOCKS.THROW_OBJECT_SHOW,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => moveThrowingObject(throwObjectSource.toSeatId))
+      }
+    }, [throwObjectSource])
+
+    useImperativeHandle(ref, () => ({ hideThrowingObject, throwObject }))
+
+    if (throwObjectSource) {
+      return (
+        <AnimatedTouchableOpacity
+          ref={(ref) => { throwObjectAnimatedContainerRef[seatId] = ref }}
+          onPress={onPress}
+          style={[
+            styles.AnimatedContainer,
+            throwObjectSource.selfObject && styles.AnimatedSelfContainer,
+            { transform: anim.transform, opacity: anim.opacity },
+          ]}
+          activeOpacity={1}
+        >
+          <LottieView
+            loop={false}
+            ref={(ref) => { lottieRef[seatId] = ref }}
+            source={throwObjectSource.lottieSource}
+            stubImage={throwObjectSource.stubImage}
+            style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
+          />
+        </AnimatedTouchableOpacity>
+      )
+    } else {
+      return null
+    }
   }),
 )
 
@@ -142,12 +142,11 @@ export const BlockThrowObjects: React.FunctionComponent<any> = memo(
     const throwObjectComponentRef = useRef<any>([]).current
 
     const hide = useRef((seatId) => {
-      throwObjectComponentRef[seatId] && throwObjectComponentRef[seatId].hideThrowingObject()
+      throwObjectComponentRef[seatId]?.hideThrowingObject()
     }).current
 
     const show = useRef((fromSeatId: number, toSeatId: number, objectId: number, selfObject = false) => {
-      throwObjectComponentRef[fromSeatId] && throwObjectComponentRef[fromSeatId].setObjectId(objectId, selfObject)
-      throwObjectComponentRef[fromSeatId] && throwObjectComponentRef[fromSeatId].throwObject(toSeatId)
+      throwObjectComponentRef[fromSeatId]?.throwObject(toSeatId, objectId, selfObject)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
