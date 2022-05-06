@@ -8,6 +8,7 @@ import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 import findingOpponents from './assets/finding-opponent-lottie.json'
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
 import { styles } from './poker-modal-finding-opponents.style'
+import { AudioPlayer } from '@utils'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
   forwardRef((props, ref) => {
@@ -25,7 +26,10 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW,
           delay: DURATION_BLOCKS.FINDING_OPPONENTS_DELAY,
           useNativeDriver: true,
-        }).start(lottieRef?.current?.play)
+        }).start(() => {
+          lottieRef?.current?.play()
+          AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
+        })
       }
     }).current
 

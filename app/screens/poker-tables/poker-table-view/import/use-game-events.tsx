@@ -770,7 +770,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-zoom-update-hand-id') {
         // modals.findingOpponents.current && modals.findingOpponents.current.updateHandId(params.message)
       } else if (event === 'table-player-zoom-fold') {
-        play('zoomFastFold').then(() => {})
+        // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
+        // play('zoomFastFold').then(() => {})
       } else if (event === 'table-closed') {
         modals.tourneyMessage.current && modals.tourneyMessage.current.show({
           hideMessage: false,
