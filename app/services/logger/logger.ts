@@ -71,9 +71,11 @@ export const Logger = {
 
   log: (...messages: any[]) => {
     try {
-      Device.isDebug
-        ? console.log(formatter(LogLevel.Debug, stringifyMessages(messages)))
-        : Logger.logsEnabled && FileLogger.write(LogLevel.Debug, stringifyMessages(messages))
+      if (Logger.logsEnabled) {
+        Device.isDebug
+          ? console.log(formatter(LogLevel.Debug, stringifyMessages(messages)))
+          : FileLogger.write(LogLevel.Debug, stringifyMessages(messages))
+      }
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -81,9 +83,11 @@ export const Logger = {
 
   info: (...messages: any[]) => {
     try {
-      Device.isDebug
-        ? console.log(formatter(LogLevel.Info, stringifyMessages(messages)))
-        : Logger.logsEnabled && FileLogger.write(LogLevel.Info, stringifyMessages(messages))
+      if (Logger.logsEnabled) {
+        Device.isDebug
+          ? console.log(formatter(LogLevel.Info, stringifyMessages(messages)))
+          : FileLogger.write(LogLevel.Info, stringifyMessages(messages))
+      }
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -91,9 +95,11 @@ export const Logger = {
 
   error: (...messages: any[]) => {
     try {
-      Device.isDebug
-        ? console.log(formatter(LogLevel.Error, stringifyMessages(messages)))
-        : Logger.logsEnabled && FileLogger.write(LogLevel.Error, stringifyMessages(messages))
+      if (Logger.logsEnabled) {
+        Device.isDebug
+          ? console.log(formatter(LogLevel.Error, stringifyMessages(messages)))
+          : FileLogger.write(LogLevel.Error, stringifyMessages(messages))
+      }
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }
@@ -101,9 +107,11 @@ export const Logger = {
 
   warn: (...messages: any[]) => {
     try {
-      Device.isDebug
-        ? console.log(formatter(LogLevel.Warning, stringifyMessages(messages)))
-        : Logger.logsEnabled && FileLogger.write(LogLevel.Warning, stringifyMessages(messages))
+      if (Logger.logsEnabled) {
+        Device.isDebug
+          ? console.log(formatter(LogLevel.Warning, stringifyMessages(messages)))
+          : FileLogger.write(LogLevel.Warning, stringifyMessages(messages))
+      }
     } catch (e) {
       FileLogger.write(LogLevel.Error, JSON.stringify(e))
     }

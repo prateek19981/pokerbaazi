@@ -342,6 +342,8 @@ const pokerTableModelHooks = (self) => ({
               userWasSeated: false,
               timestamp: Date.now(),
             })
+            self.room.setUserList(self.room.userList
+              .filter((users) => users.username === currentUserName))
           } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID) {
             if (self.rootStore.PokerTables.openTables.length === 1) {
               self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
@@ -376,6 +378,7 @@ const pokerTableModelHooks = (self) => ({
         const seatId = self.room.userList.find(user => user.username === currentUserName)?.seatId ?? 0
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
+          self.room.setSeatAnimShown(false)
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-zoom-players-hide', {
@@ -385,6 +388,8 @@ const pokerTableModelHooks = (self) => ({
             userWasSeated: false,
             timestamp: Date.now(),
           })
+          self.room.setUserList(self.room.userList
+            .filter((users) => users.username === currentUserName))
           // eslint-disable-next-line react-hooks/rules-of-hooks
           const tableGameState = useGameState(self.roomId)
           tableGameState.replaceZoomGameState(self.roomId, self.uniquePlayerId)

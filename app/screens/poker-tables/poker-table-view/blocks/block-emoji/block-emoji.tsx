@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 import { CustomTouchableOpacity, LottieView } from '@components'
 
@@ -14,11 +14,7 @@ const Emoji = memo(
   forwardRef((props: EmojiProps, ref: any) => {
     const { point, seatId, onPressEmoji } = props
 
-    const [emojiSource, setEmojiSource] = useState({
-      lottieSource: Preset.lotties[0].source,
-      stubImage: Preset.lotties[0].image,
-      selfEmoji: false,
-    })
+    const [emojiSource, setEmojiSource] = useState(null)
 
     const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
@@ -32,18 +28,6 @@ const Emoji = memo(
       }
     }, [point])
 
-    const setEmojiId = useCallback(
-      (id, selfEmoji) => {
-        const lottie = Preset.lotties.find(lottie => lottie.id === id)
-        setEmojiSource({
-          lottieSource: lottie?.source || Preset.lotties[0].source,
-          stubImage: lottie?.image || Preset.lotties[0].image,
-          selfEmoji,
-        })
-      },
-      [emojiSource],
-    )
-
     const hideEmoji = useRef(() => {
       lottieRef[seatId] && lottieRef[seatId].pause()
       lottieRef[seatId] && lottieRef[seatId].reset()
@@ -52,9 +36,10 @@ const Emoji = memo(
       // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
       scale.setValue(0)
       emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 0 } })
+      setEmojiSource(null)
     }).current
 
-    const fadeOutEmoji = () => {
+    const fadeOutEmoji = useRef(() => {
       Animated.timing(opacity, {
         toValue: 0,
         duration: DURATION_BLOCKS.EMOJI_HIDE,
@@ -62,48 +47,63 @@ const Emoji = memo(
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(hideEmoji)
-    }
+    }).current
 
-    const fadeInEmoji = () => {
+    const fadeInEmoji = useRef(() => {
       Animated.timing(opacity, {
         toValue: 1,
         duration: DURATION_BLOCKS.EMOJI_SHOW,
         easing: Easing.inOut(Easing.ease),
         useNativeDriver: true,
       }).start(fadeOutEmoji)
-    }
-
-    const showEmoji = useRef(() => {
-      opacity.stopAnimation()
-      // Changing zIndex to move in front of user avatar
-      scale.setValue(1)
-      emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.EMOJI } })
-      fadeInEmoji()
-      lottieRef[seatId] && lottieRef[seatId].play()
     }).current
 
-    const _onPressEmoji = () => {
+    const showEmoji = useRef((emojiId, selfEmoji) => {
+      const lottie = Preset.lotties.find(lottie => lottie.id === emojiId)
+      setEmojiSource({
+        lottieSource: lottie?.source || Preset.lotties[0].source,
+        stubImage: lottie?.image || Preset.lotties[0].image,
+        selfEmoji,
+      })
+
+    }).current
+
+    const _onPressEmoji = useRef(() => {
       onPressEmoji(seatId)
+    }).current
+
+    useEffect(() => {
+      if (emojiSource) {
+        opacity.stopAnimation()
+        // Changing zIndex to move in front of user avatar
+        scale.setValue(1)
+        emojiAnimatedContainerRef[seatId] && emojiAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.EMOJI } })
+        fadeInEmoji()
+        lottieRef[seatId]?.play()
+      }
+    }, [emojiSource])
+
+    useImperativeHandle(ref, () => ({ hideEmoji, showEmoji }))
+    if (emojiSource) {
+      return (
+        <AnimatedTouchableOpacity
+          ref={ref => { emojiAnimatedContainerRef[seatId] = ref }}
+          onPress={_onPressEmoji}
+          style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
+          activeOpacity={1}
+        >
+          <LottieView
+            loop={true}
+            ref={ref => { lottieRef[seatId] = ref }}
+            source={emojiSource.lottieSource}
+            stubImage={emojiSource.stubImage}
+            style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
+          />
+        </AnimatedTouchableOpacity>
+      )
+    } else {
+      return null
     }
-
-    useImperativeHandle(ref, () => ({ setEmojiId, hideEmoji, showEmoji }))
-    return (
-      <AnimatedTouchableOpacity
-        ref={ref => { emojiAnimatedContainerRef[seatId] = ref }}
-        onPress={_onPressEmoji}
-        style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, { transform: anim.transform, opacity }]}
-        activeOpacity={1}
-      >
-        <LottieView
-          loop={true}
-          ref={ref => { lottieRef[seatId] = ref }}
-          source={emojiSource.lottieSource}
-          stubImage={emojiSource.stubImage}
-          style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
-        />
-
-      </AnimatedTouchableOpacity>
-    )
   }),
 )
 
@@ -118,8 +118,7 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
     }).current
 
     const show = useRef((seatId: number, emojiId: number, selfEmoji: boolean) => {
-      emojiComponentRef[seatId] && emojiComponentRef[seatId].setEmojiId(emojiId, selfEmoji)
-      emojiComponentRef[seatId] && emojiComponentRef[seatId].showEmoji()
+      emojiComponentRef[seatId] && emojiComponentRef[seatId].showEmoji(emojiId, selfEmoji)
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide }))
@@ -128,9 +127,7 @@ export const BlockEmoji: React.FunctionComponent<any> = memo(
       <>
         {points.playerImages.map((point, key) => (
           <Emoji
-            ref={ref => {
-              emojiComponentRef[key] = ref
-            }}
+            ref={ref => { emojiComponentRef[key] = ref }}
             key={`player-emoji-${key}`}
             point={point}
             seatId={key}
