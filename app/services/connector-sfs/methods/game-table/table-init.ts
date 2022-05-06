@@ -347,6 +347,23 @@ function getGameChipsInfo(this: RoomHandler, params: any) {
   return result
 }
 
+function getBetChipsInfo(this: RoomHandler, params: any) {
+  const result = { betChipsInfo: [], timestamp: 0 }
+  if (params.seatInfoRsponseData?.seatResponseDataList) {
+
+    const userList: any = params.seatInfoRsponseData?.seatResponseDataList
+    userList.forEach(user => {
+      const amount = parseFloat(user.betAmout)
+      const seatId = parseInt(user.seatId) - 1
+      const balance = this.parseFloat(params.userChips)
+      if (amount) {
+        result.betChipsInfo.push({ seatId, amount, balance })
+      }
+    })
+  }
+  return result
+}
+
 function getGameStateInfo(this: RoomHandler, params: any) {
 
   const gameId = this.parseInt(this.roomProperties.miniGameTypeId)
@@ -523,6 +540,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const extraTimeSeat = getExtraTimer.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
     const showExtraTimer = getExtraTimeAvailability.call(this, params)
+    const betChips = getBetChipsInfo.call(this, params)
+
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
     const {
@@ -658,6 +677,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     this.fireDataEvent('table-init', gameState)
     this.fireDataEvent('table-update-user-notes', allUserNotes)
+    this.fireDataEvent('table-bet-chips', betChips)
 
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
