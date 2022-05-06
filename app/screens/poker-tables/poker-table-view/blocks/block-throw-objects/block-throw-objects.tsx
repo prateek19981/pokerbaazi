@@ -8,6 +8,7 @@ import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 import { BlockThrowObjectsProps, BlockThrowObjectsRef, ThrowObjectProps } from './block-throw-objects.props'
 import { styles } from './block-throw-objects.styles'
+import { isNumber } from '@utils'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -19,10 +20,12 @@ const ThrowObject = memo(
 
     const [throwObjectSource, setThrowObjectSource] = useState(null)
 
-    const lottieRef = useRef([]).current
     const opacity = useRef(new Animated.Value(0)).current
     const scale = useRef(new Animated.Value(0)).current
-    const throwObjectAnimatedContainerRef = useRef<Array<any>>([]).current
+
+    const lottieRef = useRef(null)
+    const throwObjectAnimatedContainerRef = useRef(null)
+
     const activeSeatId = useRef(seatId)
 
     const translateX = point.x
@@ -38,23 +41,23 @@ const ThrowObject = memo(
     }, [point])
 
     const hideThrowingObject = useRef(() => {
+      opacity.stopAnimation()
 
-      lottieRef[seatId] && lottieRef[seatId].pause()
-      lottieRef[seatId] && lottieRef[seatId].reset()
+      lottieRef.current?.pause()
+      lottieRef.current?.reset()
       // Changing zIndex to move behind user avatar
       // https://github.com/airbnb/lottie-android/issues/1387
       // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
       scale.setValue(0)
-      throwObjectAnimatedContainerRef[seatId] && throwObjectAnimatedContainerRef[seatId].setNativeProps({ style: { zIndex: 0 } })
+      throwObjectAnimatedContainerRef.current?.setNativeProps({ style: { zIndex: 0 } })
 
       activeSeatId.current = seatId
       points.resetThrowingObject(seatId)
-      setThrowObjectSource(null)
     }).current
 
     const fadeOutThrowingObject = () => {
 
-      lottieRef[seatId] && lottieRef[seatId].play()
+      lottieRef.current?.play()
       Animated.timing(opacity, {
         toValue: 1,
         duration: DURATION_BLOCKS.THROW_OBJECT_HIDE,
@@ -74,6 +77,7 @@ const ThrowObject = memo(
     }
 
     const throwObject = useRef((toSeatId: number, objectId: number, selfObject: boolean) => {
+      hideThrowingObject()
 
       const throwingObject = Preset.throwingObjects.find(throwingObject => throwingObject.id === objectId)
 
@@ -92,10 +96,9 @@ const ThrowObject = memo(
 
     useEffect(() => {
       if (throwObjectSource) {
-        opacity.stopAnimation()
         scale.setValue(1)
         // Changing zIndex to move in front of user avatar
-        throwObjectAnimatedContainerRef[seatId]?.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.THROW_OBJECT } })
+        throwObjectAnimatedContainerRef.current?.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.THROW_OBJECT } })
 
         Animated.timing(opacity, {
           toValue: 1,
@@ -111,7 +114,7 @@ const ThrowObject = memo(
     if (throwObjectSource) {
       return (
         <AnimatedTouchableOpacity
-          ref={(ref) => { throwObjectAnimatedContainerRef[seatId] = ref }}
+          ref={throwObjectAnimatedContainerRef}
           onPress={onPress}
           style={[
             styles.AnimatedContainer,
@@ -122,7 +125,7 @@ const ThrowObject = memo(
         >
           <LottieView
             loop={false}
-            ref={(ref) => { lottieRef[seatId] = ref }}
+            ref={lottieRef}
             source={throwObjectSource.lottieSource}
             stubImage={throwObjectSource.stubImage}
             style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
@@ -142,7 +145,11 @@ export const BlockThrowObjects: React.FunctionComponent<any> = memo(
     const throwObjectComponentRef = useRef<any>([]).current
 
     const hide = useRef((seatId) => {
-      throwObjectComponentRef[seatId]?.hideThrowingObject()
+      if (isNumber(seatId)) {
+        throwObjectComponentRef[seatId]?.hideThrowingObject()
+      } else {
+        throwObjectComponentRef.forEach(throwObjectComponent => throwObjectComponent?.hideThrowingObject())
+      }
     }).current
 
     const show = useRef((fromSeatId: number, toSeatId: number, objectId: number, selfObject = false) => {
