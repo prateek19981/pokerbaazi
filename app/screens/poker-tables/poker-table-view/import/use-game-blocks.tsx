@@ -147,7 +147,7 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
       }
     } else {
-      sharedComponents?.playerDetails?.current && sharedComponents.playerDetails.current.show(seatId, gameStateRef.current)
+      sharedComponents?.playerDetails?.current.show(seatId, gameStateRef.current)
     }
   }, [table])
 

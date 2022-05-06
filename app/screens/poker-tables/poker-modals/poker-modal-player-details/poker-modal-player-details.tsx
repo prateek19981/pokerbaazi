@@ -115,17 +115,17 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
-    playerNoteRef.current && playerNoteRef.current.setNativeProps({ text: playerNote.current })
-    playerNoteTextRef.current && playerNoteTextRef.current.setNativeProps({ text: playerNote.current })
+    playerNoteRef?.current?.setNativeProps({ text: playerNote.current })
+    playerNoteTextRef?.current?.setNativeProps({ text: playerNote.current })
   }).current
 
   const setColorActive = useRef(index => {
     if (index >= 0) {
       if (index >= 1)
-        colorRefs[index] && colorRefs[index].setNativeProps({ opacity: 1 })
+        colorRefs[index]?.setNativeProps({ opacity: 1 })
 
       if (index !== activeColorIndex.current)
-        colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 0 })
+        colorRefs[activeColorIndex.current]?.setNativeProps({ opacity: 0 })
 
       activeColorIndex.current = index
 
@@ -134,8 +134,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const editPlayerNotes = useRef(() => {
     if (!editNotesEnabled.current) {
-      notesInputModalRef?.current && notesInputModalRef.current.show()
-      playerInfoModalRef?.current && playerInfoModalRef.current.hide()
+      notesInputModalRef?.current?.show()
+      playerInfoModalRef?.current?.hide()
       editNotesEnabled.current = true
     }
   }).current
@@ -143,16 +143,16 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const showPlayerInfo = useRef(() => {
     setPlayerNote(initialPlayerNote.current)
     if (editNotesEnabled.current) {
-      playerInfoModalRef?.current && playerInfoModalRef.current.show()
-      notesInputModalRef?.current && notesInputModalRef.current.hide()
+      playerInfoModalRef?.current?.show()
+      notesInputModalRef?.current?.hide()
       editNotesEnabled.current = false
     }
   }).current
 
   const hide = useRef(() => {
     editNotesEnabled.current = true
-    playerInfoModalRef?.current && playerInfoModalRef.current.hide()
-    notesInputModalRef?.current && notesInputModalRef.current.hide()
+    playerInfoModalRef?.current?.hide()
+    notesInputModalRef?.current?.hide()
   }).current
 
   const updatePlayerNotes = useCallback(async (note: string, color: string) => {
@@ -221,12 +221,10 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
   const setData = async (seatId) => {
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = currGameState.current.state
-    const table = store.PokerTables.activeTable
 
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
-    const foldedUser = table.c.userList.findIndex((user) => user.userId === userId && user.state === 'fold')
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
@@ -256,9 +254,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
       isTourney: isTourney,
-      throwingObjectsEnabled:
-        !((table.newGameEngine && foldedUser !== -1 && userSeated) || !userSeated) &&
-        config.ENABLED_BLOCKS.throwingObjects,
+      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
     })
     currentUserId.current = userId
     currentUserName.current = username
@@ -304,7 +300,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     field = field.toUpperCase()
     const { header = '', description = '' } = modalContentKeys[field] || {}
     if (header && description) {
-      commonModal?.current && commonModal.current.show({
+      commonModal?.current?.show({
         message: translate(description).replaceAll('**', ''),
         header: translate(header)
       })
