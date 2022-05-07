@@ -3,6 +3,13 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
+const MODAL_BORDER_RADIUS = 46
+const MODAL_HEIGHT = 360
+const MODAL_MARGIN_HORIZONTAL = 8
+const MODAL_MARGIN_BOTTOM = 22
+const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
+const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddCashProgressContainer: {
     flexDirection: 'row',
@@ -12,16 +19,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 12,
     paddingLeft: 50,
     paddingRight: 30,
-    borderBottomColor: isDark ? colors.palette.whiteO1 : colors.palette.black15,
-    borderBottomWidth: 1,
+    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
   } as ViewStyle,
 
   AddCashButton: {
     backgroundColor: colors.palette.green4E,
     alignItems: 'center',
-    borderRadius: 4,
+    borderRadius: 8,
     justifyContent: 'center',
-    height: 25,
+    height: 34,
     width: Device.isFree ? 110 : 85,
     marginTop: 7,
   } as ViewStyle,
@@ -60,27 +66,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ContentContainer: {
-    // backgroundColor: colors.palette.white02,
     minHeight: 150,
   } as ViewStyle,
 
   Header: {
-    borderBottomColor: isDark ? colors.palette.black15 : colors.palette.blue04,
-    borderBottomWidth: 1,
     justifyContent: 'center',
     paddingBottom: 11,
     paddingTop: 8,
-    backgroundColor: isDark ? colors.palette.black11 : colors.palette.blue04,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
   } as ViewStyle,
 
   Nodge: {
     alignSelf: 'center',
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseBlackWhiteColor,
     borderRadius: 5,
-    height: 2,
-    width: 24,
+    height: 3,
+    width: 44,
   } as ViewStyle,
 
   SliderContainer: {
@@ -98,16 +98,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   Title: {
-    color: colors.palette.white,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
-    marginLeft: 4,
+    marginLeft: 8,
   } as TextStyle,
 
   Chips: {
-    height: 15,
-    width: 15,
+    height: 20,
+    width: 20,
   },
 
   TitleContainer: {
@@ -141,10 +141,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BuyInInput: {
     height: 35,
     width: 130,
-    backgroundColor: colors.palette.black15,
+    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
     color: colors.palette.yellow42,
     textAlign: 'center',
-    borderRadius: 4,
+    borderRadius: 16,
     fontSize: 22,
     padding: 0,
     includeFontPadding: false,
@@ -162,9 +162,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     backgroundColor: isDark ? colors.palette.black18 : colors.palette.white,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    height: 400,
+    borderRadius: MODAL_BORDER_RADIUS,
+    height: MODAL_HEIGHT,
+    width: MODAL_WIDTH,
+    marginHorizontal: MODAL_MARGIN_HORIZONTAL,
+    marginBottom: MODAL_MARGIN_BOTTOM,
   } as ViewStyle,
 
   ModalContainer: {
@@ -206,9 +208,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LoaderContainer: {
     position: 'absolute',
     alignSelf: 'center',
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    width: "100%",
+    borderRadius: MODAL_BORDER_RADIUS,
+    height: MODAL_HEIGHT,
+    width: MODAL_WIDTH,
+    marginHorizontal: MODAL_MARGIN_HORIZONTAL,
+    marginBottom: MODAL_MARGIN_BOTTOM,
     backgroundColor: isDark ? colors.palette.black18 : colors.palette.white
   } as ViewStyle,
 
