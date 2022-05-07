@@ -52,12 +52,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     <View style={styles.Container}>
       <CardView
         isTouchable={true} shadowRatio={0.1} onPress={() => onItemPress(item)}
-        style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice]}
+        style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom]}
       >
         {isZoomGame && (
           <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
         )}
-        {isZoomGame && (Device.isDebug || Device.isStaging) ? <Text style={styles.TestLabel}>{item.roomName} - For Testing</Text> : null}
+        {isZoomGame && (Device.isDebug || Device.isStaging) ? <Text style={styles.TestLabel}>{item.roomName}</Text> : null}
         <View style={{ flexDirection: 'row' }}>
           { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
         <View style={styles.ContentContainer}>

@@ -117,8 +117,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   FlashBadgeText: {
-    // marginLeft: 4,
-    lineHeight: 18,
+    marginLeft: 2,
+    lineHeight: 19,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
@@ -195,6 +195,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewCustomPractice: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+  } as ViewStyle,
+
+  CardViewZoom: {
+    backgroundColor: isDark ? colors.palette.black1A : colors.palette.blue2SK,
   } as ViewStyle,
 
   PracticeIndicator: {
