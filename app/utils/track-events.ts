@@ -208,7 +208,7 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`trackEventBranchRegistration: ${e}, Tried user: ${{ userId, username, signUpCode, method, deviceParams }}`)
+    Sentry.log(`trackEventBranchRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
   }
 }
 
@@ -225,7 +225,7 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    Sentry.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 
@@ -233,7 +233,7 @@ const trackEventShieldLogin = async (userId, username, method, user, deviceParam
   try {
     await Shield.sendShieldAttributes("LOGIN", userId, username, method, deviceParams)
   } catch (e) {
-    Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    Sentry.log(`Exception in trackEventShieldLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 
@@ -241,7 +241,7 @@ const trackEventShieldRegistration = async (userId, username, signUpCode, method
   try {
     await Shield.sendShieldAttributes("REGISTER", userId, username, method, deviceParams)
   } catch (e) {
-    Sentry.log(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    Sentry.log(`Exception in trackEventShieldRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 
@@ -252,7 +252,7 @@ const trackEventFirebaseRegistration = async (userId, username, signUpCode, meth
     }
     await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
-    Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 
@@ -263,7 +263,7 @@ const trackEventFirebaseLogin = async (userId, username, method, user, devicePar
     }
     await analytics().logLogin({ method: parseString(method) })
   } catch (e) {
-    Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${{ userId, username, method, deviceParams }}`)
+    Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 
@@ -435,7 +435,7 @@ const trackCustomEventFirebase = async (authDetails: any, eventName = "customEve
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
-    Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${{ authDetails, eventName, eventData }}`)
+    Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
   }
 }
 

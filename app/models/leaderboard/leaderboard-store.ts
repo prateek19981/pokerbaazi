@@ -238,7 +238,7 @@ export const LeaderboardModel = types
       } catch (e) {
         self.isLoadingUserList = false
         self.isErrorUserList = true
-        Sentry.log(`Fetch leaderBoard users list: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
+        Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ id: screenId, status: SNACKBAR_STATUS.ERROR })}`)
         self.updateLeaderboardUsers([])
       }
     }),

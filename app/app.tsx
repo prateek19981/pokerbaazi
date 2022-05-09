@@ -287,7 +287,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               }
 
               if (Device.isIOS) {
-                Sentry.log(`IOS ClevertapNotification : ${event.data}`)
+                Sentry.log(`IOS ClevertapNotification : ${JSON.stringify(event.data)}`)
               }
             }
           } catch (e) {

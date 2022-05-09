@@ -361,7 +361,7 @@ export const PaymentModel = types
         const { suggestions } = result?.msg || {}
         self.amountSuggestions = suggestions
       } catch (error) {
-        Sentry.log(`Get payment status error: ${{ id: screenId, status: SNACKBAR_STATUS.ERROR }}`)
+        Sentry.log(`Get payment status error: ${JSON.stringify({ id: screenId, status: SNACKBAR_STATUS.ERROR })}`)
         // no need to show error as we are getting default value form static config
       }
     })
