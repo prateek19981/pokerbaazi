@@ -3,7 +3,7 @@ import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -13,6 +13,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
+import { CustomImage } from '../custom-image'
 
 const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const {
@@ -31,6 +32,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
     backButtonColor = palette.white,
     titleColor = palette.white,
     barStyle = 'light-content',
+    onPressJoinVip
   } = props
 
   const navigation = useNavigation()
@@ -68,15 +70,23 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
         <View style={styles.UserNameContainer}>
           <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
           {totalPlayers && totalPlayers > 100
-            ? <View style={styles.OnlinePlayerCountContainer}>
-                <View style={styles.OnlineIcon}/>
-                <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</Text>
-              </View>
-            : <></>
+            ?<View style={styles.OnlinePlayerCountContainer}>
+            <View style={styles.OnlineIcon}/>
+            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</Text>
+          </View>: <></>
           }
         </View>
       }
     </CustomTouchableOpacity>
+  )
+
+  const getFreeUserAvatarComponent = () => (
+    <View style={styles.FreeAvatar}>
+      <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress} >
+        <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}><CustomImage style={styles.VipImage} source={images['image_free_join_vip']}/></CustomTouchableOpacity>
+    </View>
   )
 
   const getTitleComponent = (titleColor) => ({
@@ -109,7 +119,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
         paddingTop: StatusBar.currentHeight,
         height: 50 + StatusBar.currentHeight,
       }, containerStyle]}
-      leftComponent={leftComponent || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
+      leftComponent={leftComponent || ((avatarImage && Device.isFree) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />
