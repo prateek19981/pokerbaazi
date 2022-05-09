@@ -1,0 +1,80 @@
+import { RoomHandler } from '../../connector'
+import { CUMULATIVE_WINNER_INFO } from '../sfs-connector-methods'
+import { Logger } from '../../../logger'
+
+function getUserInfo(this:RoomHandler, username:string) {
+  const user = this.userList.find(_user => _user.username === username)
+  return {
+    seatId: user.seatId,
+    balance: user.stake,
+    userCards: user.cards
+  }
+}
+function getWinnerInfo(this:RoomHandler, response:any) {
+  const result = { winnerInfo: [], timestamp: 0, betChipsInfo: [] }
+
+  const winnerUserList = response.winnersData
+
+  winnerUserList.forEach(winner => {
+    const { seatId, balance, userCards } = getUserInfo.call(this, this.parseString(winner.userName))
+
+    result.betChipsInfo.push({ seatId, balance })
+
+    result.winnerInfo.push({
+      seatId,
+      balance,
+      userCards,
+      winnerProfit: Math.abs(this.parseFloat(winner.cumulativeProfitLoss)),
+      isWinTheButton: false
+    })
+  })
+
+  result.timestamp = response.timestamp
+  return result
+
+}
+
+async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
+  try {
+    const gameState: any = {}
+    const collectChips: any = {}
+    const stopSpinner: any = {}
+    const hideState: any = {}
+
+    const winnerInfo = getWinnerInfo.call(this, response)
+
+    gameState.currentBetAmount = 0
+    gameState.timestamp = null
+
+    hideState.gameHandId = this.parseInt(this.gameHandId)
+    hideState.timestamp = null
+
+    collectChips.timestamp = response.timestamp
+    stopSpinner.timestamp = response.timestamp
+
+    // Data event
+    this.fireDataEvent('table-winner-state-update', gameState)
+
+    // Animation events
+    this.fireAnimationEvent('table-player-action-hide', hideState)
+    this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+
+    this.fireAnimationEvent('table-spinner-timing-hide', collectChips)
+    this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
+
+    this.fireAnimationEvent('table-player-balance', winnerInfo)
+    this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+    this.fireAnimationEvent('table-winner-show', winnerInfo)
+
+    this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+  } catch (err) {
+    Logger.log('Error in winner', err)
+  }
+}
+
+export default {
+  responseHandlers: [{
+    triggerAction: CUMULATIVE_WINNER_INFO,
+    processMethod: processCumulativeWinnerInfo
+  }]
+}

@@ -42,7 +42,7 @@ import gameStart from './methods/game-table/table-start-game-details'
 import userTurn from './methods/game-table/table-user-turn'
 import dealerCards from './methods/game-table/table-dealer-cards-details'
 import holeCards from './methods/game-table/table-user-hole-cards-details'
-import winnerInfo from './methods/game-table/table-game-winner-info'
+import cumulativeWinnerInfo from './methods/game-table/table-game-cumulative-winner-info'
 import tableInit from './methods/game-table/table-init'
 import zoomUserAction from './methods/game-table/table-zoom-user-action'
 import playerInfo from './methods/game-table/table-player-info'
@@ -335,7 +335,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
       [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
       [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
-      [CONSTANTS.WINNER_INFO_REQUEST]: winnerInfo,
+      [CONSTANTS.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.TOPUP_REQUEST]: topUp,
       [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,

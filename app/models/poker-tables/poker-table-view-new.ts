@@ -299,6 +299,7 @@ const pokerTableModelHooks = (self) => ({
           self.room.initRequest()
         }
       } else {
+        self.setInitialized(true)
         self.room.fireAnimationEvent('table-tourney-message-show', {
           gameTableMessagesDetails: {
             hideMessage: false,
