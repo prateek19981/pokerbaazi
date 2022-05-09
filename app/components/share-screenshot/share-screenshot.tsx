@@ -26,11 +26,11 @@ export const ScreenshotShareModal = memo(forwardRef((props: ScreenshotShareModal
   const [imageUrl, setImageUrl] = useState(null)
 
   const show = useRef(() => {
-    shareScreenshotModalRef.current.show()
+    shareScreenshotModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    shareScreenshotModalRef.current.hide()
+    shareScreenshotModalRef.current?.hide()
   }).current
 
   const captureScreenshot = useRef(async () => {

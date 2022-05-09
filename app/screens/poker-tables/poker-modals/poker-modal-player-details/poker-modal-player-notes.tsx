@@ -29,12 +29,12 @@ export const NotesInput = memo(
 
     const show = useRef(() => {
       StatusBar.setHidden(false)
-      notesInputModalRef?.current && notesInputModalRef.current.show()
+      notesInputModalRef.current?.show()
     }).current
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      notesInputModalRef?.current && notesInputModalRef.current.hide()
+      notesInputModalRef.current?.hide()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setUserName }))

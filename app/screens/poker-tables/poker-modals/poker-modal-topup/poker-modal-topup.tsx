@@ -90,7 +90,7 @@ const PokerModalTopupComponent = memo(
     }).current
 
     const setTopUpInput = useRef(value => {
-      inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+      inputRef.current?.setNativeProps({ text: `${value}` })
     }).current
 
     const setSliderContent = useRef(value => {
@@ -99,7 +99,7 @@ const PokerModalTopupComponent = memo(
 
     const hide = useRef(() => {
       StatusBar.setHidden(true)
-      topUpRef?.current && topUpRef.current.hide()
+      topUpRef.current?.hide()
       loaderRef.current.setNativeProps({ animating: false })
       Keyboard.dismiss()
     }).current
@@ -431,7 +431,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     const table = store.PokerTables.activeTable
     currGameState.current.setState(table.roomId, { isTopUpSuccess: false, isTopUpPending: true })
     await table.c.topUpUserChips(topUpAmount)
-    topUpModalRef?.current && topUpModalRef.current.hide()
+    topUpModalRef.current?.hide()
   }).current
 
   const show = async (gameState) => {
@@ -463,7 +463,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
   }
 
   const hide = () => {
-    topUpModalRef?.current && topUpModalRef.current.hide()
+    topUpModalRef.current?.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

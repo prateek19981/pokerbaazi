@@ -110,11 +110,11 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
 
   const show = useRef(() => {
     currentHandIndex.current = 0
-    swipeModalRef?.current && swipeModalRef.current.show()
+    swipeModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    swipeModalRef?.current && swipeModalRef.current.hide()
+    swipeModalRef.current?.hide()
     currentHandIndex.current = -1
     activeTabIndex.current = 0
   }).current
@@ -258,13 +258,13 @@ export const PokerModalHandHistory = forwardRef((props: PokerModalHandHistoryPro
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
-      handHistoryRef?.current && handHistoryRef.current.show()
+      handHistoryRef.current?.show()
       await getGameHandHistory(gameState)
     }
   }
 
   const hide = () => {
-    handHistoryRef?.current && handHistoryRef.current.hide()
+    handHistoryRef.current?.hide()
     loaderHide()
   }
 

@@ -75,12 +75,12 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
   }
 
   const hide = () => {
-    modalRef.current && modalRef.current.hide()
+    modalRef.current?.hide()
   }
 
   const show = () => {
     setButtonDisabled(false)
-    modalRef.current && modalRef.current.show()
+    modalRef.current?.show()
   }
 
   const register = async () => {

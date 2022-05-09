@@ -166,43 +166,43 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   }
 
   const spinnerAbort = () => {
-    spinnerRef.current && spinnerRef.current.hide()
+    spinnerRef.current?.hide()
   }
   const spinner = (time, userPositionId = Math.round(Math.random() * 7)) => {
     // spinnerAbort()
     const seconds = 12
-    spinnerRef.current && spinnerRef.current.show(time, userPositionId, seconds)
+    spinnerRef.current?.show(time, userPositionId, seconds)
   }
 
   const dealerShow = (time, dealPositionId) => {
-    dealerRef.current && dealerRef.current.show(time, dealPositionId)
+    dealerRef.current?.show(time, dealPositionId)
   }
 
   const dealerHide = (time) => {
-    dealerRef.current && dealerRef.current.hide(time)
+    dealerRef.current?.hide(time)
   }
 
   const userHide = (time) => {
-    playerRef.current && playerRef.current.hide(time, seatIds[0])
+    playerRef.current?.hide(time, seatIds[0])
   }
   const userHideMultiple = (time) => {
-    playerRef.current && playerRef.current.hideMultiple(time, seatIds.slice(1))
+    playerRef.current?.hideMultiple(time, seatIds.slice(1))
   }
   const userShow = (time) => {
-    playerRef.current && playerRef.current.show(time, users[0])
+    playerRef.current?.show(time, users[0])
   }
 
   const userShowMultiple = (time) => {
-    playerRef.current && playerRef.current.showMultiple(time, users.slice(1), [])
+    playerRef.current?.showMultiple(time, users.slice(1), [])
   }
 
   const userInit = (time) => {
-    playerRef.current && playerRef.current.init(time, users)
+    playerRef.current?.init(time, users)
   }
 
   const userReset = (time) => {
     users.forEach((_, i) => {
-      playerRef.current && playerRef.current.hide(time, seatIds[i])
+      playerRef.current?.hide(time, seatIds[i])
     })
   }
 

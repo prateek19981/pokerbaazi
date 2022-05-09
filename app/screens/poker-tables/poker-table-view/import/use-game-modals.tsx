@@ -64,18 +64,18 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
   }
 
   const showRaiseActions = useRef(() => {
-    modals.raiseAction.current && modals.raiseAction.current.show()
-    modals.playerAction.current && modals.playerAction.current.hide()
+    modals.raiseAction?.current?.show()
+    modals.playerAction?.current?.hide()
   }).current
 
   const showMainActions = useRef(() => {
-    modals.playerAction.current && modals.playerAction.current.show()
-    modals.raiseAction.current && modals.raiseAction.current.hide()
+    modals.playerAction?.current?.show()
+    modals.raiseAction?.current?.hide()
     Keyboard.dismiss()
   }).current
 
   const hideAdvanceActions = useRef(() => {
-    modals?.advanceAction?.current && modals.advanceAction.current.hide()
+    modals.advanceAction?.current?.hide()
   }).current
 
   const onCloseZoomModal = useRef(() => {

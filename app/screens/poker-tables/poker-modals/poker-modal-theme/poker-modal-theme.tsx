@@ -184,7 +184,7 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       cardBackItemsList[selectedCardBackIndex.current].key
     )
 
-    themeModalRef?.current && themeModalRef.current.hide()
+    themeModalRef.current?.hide()
   }
 
   const resetThemes = () => {
@@ -364,11 +364,11 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   const show = (configData) => {
     themeConfig.current = { ...themeConfig.current, ...configData }
     updateConfig()
-    themeModalRef?.current && themeModalRef.current.show()
+    themeModalRef.current?.show()
   }
 
   const hide = () => {
-    themeModalRef?.current && themeModalRef.current.hide()
+    themeModalRef.current?.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
