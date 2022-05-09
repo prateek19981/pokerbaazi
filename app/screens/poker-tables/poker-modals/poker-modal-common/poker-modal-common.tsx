@@ -7,8 +7,6 @@ import { CustomTouchableOpacity, SwipeModal } from '@components'
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { useStores } from '@models'
-import { GAME_LIST_TYPE } from '@constants'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -33,7 +31,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const messageId = useRef<number>(null)
 
   const hide = useRef(() => {
-    commonModalRef?.current && commonModalRef.current.hide()
+    commonModalRef.current?.hide()
     messageId.current = null
   }).current
 

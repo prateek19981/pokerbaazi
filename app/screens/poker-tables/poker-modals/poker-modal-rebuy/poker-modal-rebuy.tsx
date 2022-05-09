@@ -55,7 +55,7 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
 
   const hide = () => {
     resetTimer()
-    reBuyRef?.current && reBuyRef.current.hide()
+    reBuyRef.current?.hide()
   }
 
   const cancelRebuy = async () => {

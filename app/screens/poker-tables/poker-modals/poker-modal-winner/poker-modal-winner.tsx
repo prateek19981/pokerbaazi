@@ -117,12 +117,12 @@ export const PokerModalWinner = memo(
     }
 
     const show = useRef(data => {
-      bountyModalRef?.current && bountyModalRef.current.show()
+      bountyModalRef.current?.show()
       setData(data)
     }).current
 
     const hide = useRef(() => {
-      bountyModalRef?.current && bountyModalRef.current.hide()
+      bountyModalRef.current?.hide()
       winnerContainerRef?.current.setNativeProps({ display: 'none' })
       bountyContainerRef?.current.setNativeProps({ display: 'none' })
       ticketDetailsContainerRef?.current.setNativeProps({ display: 'none' })

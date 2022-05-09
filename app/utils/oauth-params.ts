@@ -88,14 +88,9 @@ const getCommonParams = async () => {
 const getSignInParams = async () => {
   try {
     const commonParams = await getCommonParams()
-    const location = await AppGeoLocation.getGeoCoordinates()
     // Specify signin specific params if any
-    const signInParams: any = {
-      "location": location
-    }
     return {
-      ...commonParams,
-      ...signInParams
+      ...commonParams
     }
   } catch (error) {
     Sentry.log(`Error while preparing sign in params: ${error}`)
@@ -117,11 +112,9 @@ const getSignInParams = async () => {
 const getSignUpParams = async (signUpCode?: string) => {
   try {
     const commonParams = await getCommonParams()
-    const location = await AppGeoLocation.getGeoCoordinates()
     // Specify signup specific params
     const signUpParams: any = {
       "reg_type_id": 2, // Default for mobile app
-      "location": location
     }
     if (signUpCode) signUpParams["sign_up_code"] = signUpCode
     return {
@@ -156,14 +149,8 @@ const getGameLoginParams = async () => {
 }
 
 const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
-  const geoLocation = await AppGeoLocation.getGeoCoordinates()
   const gameLoginLocationCheckParams: BaaziLocationCheck = {
     app_type: Device.appType,
-    geo_location: {
-      hasPermission: geoLocation.hasPermission,
-      latitude: geoLocation.latitude,
-      longitude: geoLocation.longitude
-    },
     login_ref_no: loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),

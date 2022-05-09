@@ -169,16 +169,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       },
     )
     requestAnimationFrame(() => {
-      if (themeRef?.current) {
-        themeRef.current.show(themeConfig)
-      }
+      themeRef.current?.show(themeConfig)
     })
   }
 
   const hideCommonModal = () => {
-    if (commonModalRef?.current) {
-      commonModalRef.current.hide()
-    }
+    commonModalRef.current?.hide()
   }
 
   const leaveSeatHandler = async () => {
@@ -647,15 +643,11 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const show = useRef((currGameState) => {
     store.CashierStore.getCashierData('poker-modal-menu', false, false)
     setGameState(currGameState)
-    if (gameMenuModalRef?.current) {
-      gameMenuModalRef.current.show()
-    }
+    gameMenuModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    if (gameMenuModalRef?.current) {
-      gameMenuModalRef.current.hide()
-    }
+    gameMenuModalRef.current?.hide()
   }).current
 
   const exitZoomTable = useRef(() => {

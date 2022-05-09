@@ -136,7 +136,7 @@ const ZoomModalBuyInComponent = memo(
       if (!buyInRef?.current) {
         Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
       }
-      buyInRef.current && buyInRef.current.hide()
+      buyInRef.current?.hide()
     }
 
     const onPressBuyIn = () => {

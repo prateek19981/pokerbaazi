@@ -23,7 +23,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const setData = useRef(userActions => setActionData(userActions)).current
 
     const hide = useRef(() => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
       Animated.timing(opacity, {
         toValue: 0,
         duration: 0,
@@ -33,7 +33,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     }).current
 
     const show = useRef((data) => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
       data && setData(data)
       actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
@@ -48,18 +48,18 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const fold = async () => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
       hide()
       await table.c.gameFoldAction(7)
     }
 
     const hideCommonModal = () => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
     }
 
     const onFoldPress = async () => {
       if (actionData?.check) {
-        commonModalRef?.current && commonModalRef.current.show({
+        commonModalRef.current?.show({
           message: translate('pokerTable.cardFoldingInfoMessage'),
           buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: hideCommonModal }]
         })
@@ -82,7 +82,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       <>
         <PokerModalCommon ref={commonModalRef} />
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          {actionData?.fold ?(
+          {actionData?.fold ? (
             <Button
               title={'Fold'}
               containerStyle={styles.ButtonCommon}

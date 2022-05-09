@@ -14,11 +14,11 @@ export const LoginErrorModal = memo(forwardRef((props: LoginErrorModalProps, ref
   const rootStore = useStores()
 
   const show = useRef(() => {
-    loginErrorModalRef.current.show()
+    loginErrorModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    loginErrorModalRef.current.hide()
+    loginErrorModalRef.current?.hide()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))

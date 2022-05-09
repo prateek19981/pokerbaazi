@@ -19,7 +19,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   const hide = () => {
     modalContainerRef.current.setNativeProps({ display: 'none' })
 
-    breakModalRef?.current && breakModalRef.current.hide()
+    breakModalRef.current?.hide()
   }
 
   const setTimer = useRef((time) => {

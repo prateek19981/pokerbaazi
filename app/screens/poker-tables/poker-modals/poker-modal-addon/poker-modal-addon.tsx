@@ -23,12 +23,12 @@ export const PokerModalAddon = memo(
     const addOnInputRef = useRef<TextInput>(null)
 
     const setAddOnData = useRef((data) => {
-      balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
-      addOnInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.addOnAmount)}  (${convertNumberToCommasKLC(data.addOnChips)} Chips)` })
+      balanceInputRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
+      addOnInputRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.addOnAmount)}  (${convertNumberToCommasKLC(data.addOnChips)} Chips)` })
     }).current
 
     const hide = () => {
-      addOnModalRef?.current && addOnModalRef.current.hide()
+      addOnModalRef.current?.hide()
     }
 
     const addOn = async () => {
@@ -38,7 +38,7 @@ export const PokerModalAddon = memo(
 
     const show = (data) => {
       if (data.isAddOnAllowed) {
-        addOnModalRef?.current && addOnModalRef.current.show()
+        addOnModalRef.current?.show()
         setAddOnData(data)
       } else {
         hide()

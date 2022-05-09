@@ -69,7 +69,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
             : <Text style={[styles.AddCashText, addCashTextStyle]}>ADD CASH</Text>
         ) : (
           <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'small'}/>
+            <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
           </View>
         )}
         <View style={[styles.AddIconWrapper, addIconWrapper]}>

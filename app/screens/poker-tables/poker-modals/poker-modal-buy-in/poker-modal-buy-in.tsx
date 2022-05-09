@@ -194,11 +194,11 @@ const PokerModalBuyInComponent = memo(
     }
 
     const show = () => {
-      buyInRef?.current && buyInRef.current.show()
+      buyInRef.current?.show()
     }
 
     const hide = () => {
-      buyInRef?.current && buyInRef.current.hide()
+      buyInRef.current?.hide()
     }
 
     const buyChips = () => {
@@ -416,7 +416,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     buyInModalRef.current && buyInModalRef.current.setCountDown(0)
     timer.current && clearInterval(timer.current)
 
-    buyInModalRef?.current && buyInModalRef.current.hide()
+    buyInModalRef.current?.hide()
   }).current
 
   const [data, setData] = useState({
@@ -512,7 +512,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       updateModalUI(data)
     } else {
       resetTimer()
-      buyInModalRef?.current && buyInModalRef.current.hide()
+      buyInModalRef.current?.hide()
     }
   }
 
@@ -572,7 +572,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()
-    buyInModalRef?.current && buyInModalRef.current.hide()
+    buyInModalRef.current?.hide()
   }
 
   useEffect(() => {

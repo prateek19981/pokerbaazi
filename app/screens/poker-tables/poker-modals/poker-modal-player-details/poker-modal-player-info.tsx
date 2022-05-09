@@ -204,7 +204,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -216,7 +216,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -228,7 +228,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -240,7 +240,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -252,7 +252,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -267,7 +267,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -279,7 +279,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -291,7 +291,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -303,7 +303,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -315,7 +315,7 @@ export const PlayerInfo = memo(
       useRef(
         {
           ref: { current: null },
-          data: tournamentScoreRow.map((item, index) => {
+          data: tournamentScoreRow.map((item) => {
             return {
               title: item.title,
               label: item.label,
@@ -416,7 +416,7 @@ export const PlayerInfo = memo(
             })
           })
           if (topScores) {
-            tournamentTopScores.forEach((item, itemIndex) => {
+            tournamentTopScores.forEach((item) => {
               item.ref.current.setNativeProps({ display: 'none' })
             })
             topScores.forEach((topScore, topScoreIndex) => {
@@ -437,12 +437,12 @@ export const PlayerInfo = memo(
               tournamentTopScores[topScoreIndex].ref.current.setNativeProps({ display: 'flex' })
             })
           } else {
-            tournamentTopScores.forEach((item, itemIndex) => {
+            tournamentTopScores.forEach((item) => {
               item.ref.current.setNativeProps({ display: 'none' })
             })
           }
           if (recentActivities) {
-            tournamentRecentScores.forEach((item, itemIndex) => {
+            tournamentRecentScores.forEach((item) => {
               item.ref.current.setNativeProps({ display: 'none' })
             })
             recentActivities.forEach((recentScore, recentScoreIndex) => {
@@ -463,7 +463,7 @@ export const PlayerInfo = memo(
               tournamentRecentScores[recentScoreIndex].ref.current.setNativeProps({ display: 'flex' })
             })
           } else {
-            tournamentRecentScores.forEach((item, itemIndex) => {
+            tournamentRecentScores.forEach((item) => {
               item.ref.current.setNativeProps({ display: 'none' })
             })
           }
@@ -515,11 +515,11 @@ export const PlayerInfo = memo(
     }).current
 
     const show = useRef(() => {
-      playerInfoModalRef?.current && playerInfoModalRef.current.show()
+      playerInfoModalRef.current?.show()
     }).current
 
     const hide = useRef(() => {
-      playerInfoModalRef?.current && playerInfoModalRef.current.hide()
+      playerInfoModalRef.current?.hide()
     }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setPlayerInfoData, setStatisticsData }))

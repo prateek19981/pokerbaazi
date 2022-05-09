@@ -133,10 +133,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             if (item.startDate && item.endDate) {
               const startTime = item.startTime ?? '12:00:00'
               const endTime = item.endTime ?? '23:59:59'
-              const currentDate =  getDateInUTC(new Date(), true)
+              const currentDate = getDateInUTC(new Date(), true)
               const startDate = getDateInUTC(new Date(`${item.startDate} ${startTime}`))
               const endDate = getDateInUTC(new Date(`${item.endDate} ${endTime}`))
-              if ( checkDateInBetween(startDate, endDate, currentDate) ) {
+              if (checkDateInBetween(startDate, endDate, currentDate)) {
                 index = i
               }
             }
@@ -153,7 +153,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           } else if (+hour > +endHour && isLeaderboardActive) {
             // In case of midnight leaderboard with 10pm to 4am
             // sending date according to 10pm
-            date = subtractFromDate( null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD )
+            date = subtractFromDate(null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD)
           }
         })
         return { date, time }
@@ -192,7 +192,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }, [])
 
   const onModalHide = () => {
-    infoRef.current.hide()
+    infoRef.current?.hide()
   }
 
   const showDatePicker = () => {
@@ -334,12 +334,12 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
         )
       case 'date_time':
-        startTime =  formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
+        startTime = formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
-        return `${formatDate(lastFilter.date || new Date() , DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
+        return `${formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
 
       case 'date':
-        return formatDate(lastFilter.date , DATE_FORMAT.DD_MM_yyyy_DASH)
+        return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
     }
     return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
   }
