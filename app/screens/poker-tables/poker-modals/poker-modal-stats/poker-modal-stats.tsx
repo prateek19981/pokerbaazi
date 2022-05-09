@@ -158,15 +158,15 @@ const PokerModalStatsComponent = memo(
       },
     ]
     const show = () => {
-      gameStatsModalRef?.current && gameStatsModalRef.current.show()
+      gameStatsModalRef.current?.show()
     }
 
     const hide = () => {
-      gameStatsModalRef?.current && gameStatsModalRef.current.hide()
+      gameStatsModalRef.current?.hide()
     }
 
     const onModalHide = useRef(() => {
-      gameStatsModalRef?.current && gameStatsModalRef.current.hide()
+      gameStatsModalRef.current?.hide()
       onHide()
     }).current
 
@@ -400,13 +400,13 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
-      gameStatsModalRef?.current && gameStatsModalRef.current.show()
+      gameStatsModalRef.current?.show()
       await getData(gameState)
     }
   }
 
   const hide = () => {
-    gameStatsModalRef?.current && gameStatsModalRef.current.hide()
+    gameStatsModalRef.current?.hide()
     loaderHide()
   }
 

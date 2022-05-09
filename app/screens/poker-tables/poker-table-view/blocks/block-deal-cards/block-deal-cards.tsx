@@ -3,10 +3,10 @@ import { Animated, Easing, TextInput } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity, IconCard } from '@components'
 import { Device, images, isNumber } from '@utils'
+import { colors } from '@theme'
 
 import { DealCardProps, DealCardsProps } from './block-deal-cards.props'
 import { styles } from './block-deal-cards.styles'
-import { colors } from '@theme'
 
 const formatCardNo = (index) => `showCardNo${index + 1}`
 

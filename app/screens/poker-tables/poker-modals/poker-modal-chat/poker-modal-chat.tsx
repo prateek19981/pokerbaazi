@@ -381,19 +381,19 @@ const PokerModalChatComponent = memo(
 
     const closeActionSheet = () => {
       actionModalRef.current = false
-      actionSheetRef?.current && actionSheetRef.current.hide()
+      actionSheetRef.current?.hide()
     }
 
     const openedActionSheet = async () => {
       actionModalRef.current = true
-      actionSheetRef?.current && actionSheetRef.current.show()
+      actionSheetRef.current?.show()
       Keyboard.dismiss()
       trackCustomEvent(TRACK_EVENTS.GAME_CHAT_TEMPLATE_ICON_CLICKED, store.AuthStore)
     }
 
     const closeOptionSheet = () => {
       optionModalRef.current = false
-      optionSheetRef?.current && optionSheetRef.current.hide()
+      optionSheetRef.current?.hide()
     }
 
     const onPressChatOption = (key, index) => {
@@ -410,13 +410,13 @@ const PokerModalChatComponent = memo(
 
     const openUserSheet = () => {
       usersModalRef.current = true
-      userSheetRef?.current && userSheetRef.current.show()
+      userSheetRef.current?.show()
       Keyboard.dismiss()
     }
 
     const closeUserSheet = () => {
       usersModalRef.current = false
-      userSheetRef?.current && userSheetRef.current.hide()
+      userSheetRef.current?.hide()
     }
 
     // TODO : Refactor function related to action, options and users list
@@ -494,7 +494,7 @@ const PokerModalChatComponent = memo(
     }
 
     const hide = useRef(() => {
-      gameModalRef?.current && gameModalRef.current.hide()
+      gameModalRef.current?.hide()
       StatusBar.setHidden(true)
     }).current
 
@@ -1138,12 +1138,12 @@ export const PokerModalChat = forwardRef((props: PokerModalChatProps, ref) => {
   }).current
 
   const show = gameState => {
-    chatModalRef?.current && chatModalRef.current.show(gameState)
+    chatModalRef.current?.show(gameState)
     addMessage(gameState)
   }
 
   const hide = () => {
-    chatModalRef?.current && chatModalRef.current.hide()
+    chatModalRef.current?.hide()
   }
 
   const onSendPress = useRef(async msg => {

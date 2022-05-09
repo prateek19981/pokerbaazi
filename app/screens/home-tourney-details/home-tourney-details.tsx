@@ -89,7 +89,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
 
   const closeCommonModal = () => {
     store.HomeTourneysDetails.setRegMessage()
-    commonModal.current && commonModal.current.hide()
+    commonModal.current?.hide()
   }
 
   const [regFeedback, setRegFeedback] = useState({

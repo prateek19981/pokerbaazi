@@ -149,8 +149,8 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const hide = useRef(() => {
     totalProgressValue.current = 0
     previousDeal.current = null
-    swipeModalRef.current && swipeModalRef.current.hide()
-    modals.commonMessage.current && modals.commonMessage.current.hide()
+    swipeModalRef.current?.hide()
+    modals.commonMessage?.current?.hide()
   }).current
 
   const onBackdropPress = useRef(() => {

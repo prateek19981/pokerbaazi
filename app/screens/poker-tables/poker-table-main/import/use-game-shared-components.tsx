@@ -88,15 +88,15 @@ export const useGameSharedComponents = function() {
   const tableTabs = (props) => <TableTabs ref={componentsRef.tabs} {...props}/>
 
   const hideAllModals = () => {
-    componentsRef.menu.current && componentsRef.menu.current.hide()
-    componentsRef.settings.current && componentsRef.settings.current.hide()
-    componentsRef.theme.current && componentsRef.theme.current.hide()
-    componentsRef.playerDetails.current && componentsRef.playerDetails.current.hide()
-    componentsRef.stats.current && componentsRef.stats.current.hide()
-    componentsRef.miniTourney.current && componentsRef.miniTourney.current.hide()
-    componentsRef.handHistory.current && componentsRef.handHistory.current.hide()
-    componentsRef.chat.current && componentsRef.chat.current.hide()
-    componentsRef.topUp.current && componentsRef.topUp.current.hide()
+    componentsRef.menu?.current?.hide()
+    componentsRef.settings?.current?.hide()
+    componentsRef.theme?.current?.hide()
+    componentsRef.playerDetails?.current?.hide()
+    componentsRef.stats?.current?.hide()
+    componentsRef.miniTourney?.current?.hide()
+    componentsRef.handHistory?.current?.hide()
+    componentsRef.chat?.current?.hide()
+    componentsRef.topUp?.current?.hide()
   }
 
   return {

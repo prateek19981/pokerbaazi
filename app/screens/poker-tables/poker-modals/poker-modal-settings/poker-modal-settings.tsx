@@ -215,15 +215,15 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const onModalHide = useRef(async () => {
     await saveModalSettings()
-    settingsRef?.current && settingsRef.current.hide()
+    settingsRef.current?.hide()
   }).current
 
   const show = () => {
-    settingsRef?.current && settingsRef.current.show()
+    settingsRef.current?.show()
   }
 
   const hide = () => {
-    settingsRef?.current && settingsRef.current.hide()
+    settingsRef.current?.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))

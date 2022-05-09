@@ -2,31 +2,30 @@ import RNSound from 'react-native-sound'
 import { config } from '@config'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
-import { Sentry } from '../services/sentry'
-import { Logger } from '../services/logger'
-import { Device } from './device'
+import { Sentry } from '../../services/sentry'
+import { Logger } from '../../services/logger'
 
 export const sounds = {
-  check: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
-  fold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
-  zoomFastFold: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-zoom-fast-fold.mp3'), title: 'Fast Fold', icon: '', count: 1 },
-  zoomTableOpen: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/table-open-zoom.mp3'), title: 'Zoom Table Open', icon: '', count: 1 },
-  betChips: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
-  chipCollection: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
-  chipDistribution: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
-  playerTurn: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
-  timeEnding: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/player-turn-extra-time.mp3'), title: 'Time Ending', icon: '', count: 1 },
-  cardsDeal: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal.mp3'), title: 'Deal Cards', icon: '', count: 1 },
-  flipCard: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-flip-card.mp3'), title: 'Flip Card', icon: '', count: 1 },
-  flop: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Flop', icon: '', count: 1 },
-  turn: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
-  river: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
-  raiseBar: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
+  check: { file: require('./sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },
+  fold: { file: require('./sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
+  zoomFastFold: { file: require('./sounds/player-action-zoom-fast-fold.mp3'), title: 'Fast Fold', icon: '', count: 1 },
+  zoomTableOpen: { file: require('./sounds/table-open-zoom.mp3'), title: 'Zoom Table Open', icon: '', count: 1 },
+  betChips: { file: require('./sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
+  chipCollection: { file: require('./sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
+  chipDistribution: { file: require('./sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
+  playerTurn: { file: require('./sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
+  timeEnding: { file: require('./sounds/player-turn-extra-time.mp3'), title: 'Time Ending', icon: '', count: 1 },
+  cardsDeal: { file: require('./sounds/card-deal.mp3'), title: 'Deal Cards', icon: '', count: 1 },
+  flipCard: { file: require('./sounds/card-deal-flip-card.mp3'), title: 'Flip Card', icon: '', count: 1 },
+  flop: { file: require('./sounds/card-deal-community.mp3'), title: 'Flop', icon: '', count: 1 },
+  turn: { file: require('./sounds/card-deal-community.mp3'), title: 'Turn', icon: '', count: 1 },
+  river: { file: require('./sounds/card-deal-community.mp3'), title: 'River', icon: '', count: 1 },
+  raiseBar: { file: require('./sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
 
-  specialThemeAnthem: { file: require('../screens/poker-tables/poker-table-view/assets/sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
+  specialThemeAnthem: { file: require('./sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
   // Temporary fix for click sound not working in android emulator
   // Unable to resolve click.mp3 file
-  buttonClick: { file: Device.isDebug ? require('../screens/poker-tables/poker-table-view/assets/sounds/slider-scroll.mp3') : require('../screens/lobby-home/sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
+  buttonClick: { file: require('./sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds

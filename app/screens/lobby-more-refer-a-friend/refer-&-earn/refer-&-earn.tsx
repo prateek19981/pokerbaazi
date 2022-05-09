@@ -41,8 +41,8 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const { referralCode, showHowItWorksSection } = store.ReferralStore
   const timerRef = useRef(null)
 
-  const openEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.show()
-  const hideEarnMoreModal = () => modalEarnMoreRef.current && modalEarnMoreRef.current.hide()
+  const openEarnMoreModal = () => modalEarnMoreRef.current?.show()
+  const hideEarnMoreModal = () => modalEarnMoreRef.current?.hide()
 
   useFocusEffect(
     useCallback(() => {

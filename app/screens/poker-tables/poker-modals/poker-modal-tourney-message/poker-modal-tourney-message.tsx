@@ -72,12 +72,12 @@ export const PokerModalTourneyMessage = memo(
     }
 
     const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
 
       if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble) || tableShifted) {
         modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
 
-        tourneyMessageModalRef?.current && tourneyMessageModalRef.current.hide()
+        tourneyMessageModalRef.current?.hide()
 
         clearInterval(hideTimerRef.current)
 
@@ -164,11 +164,11 @@ export const PokerModalTourneyMessage = memo(
     }).current
 
     const hideCommonModal = () => {
-      commonModalRef?.current && commonModalRef.current.hide()
+      commonModalRef.current?.hide()
     }
 
     const onPressHandStarting = useRef(() => {
-      commonModalRef?.current && commonModalRef.current.show({
+      commonModalRef.current?.show({
         message: translate('tableTourneyMessages.handForHandInfoDescription'),
         buttons: [{ label: 'Okay', handler: hideCommonModal }]
       })

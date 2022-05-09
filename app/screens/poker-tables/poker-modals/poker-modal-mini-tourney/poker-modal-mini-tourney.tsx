@@ -43,11 +43,11 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
   }
 
   const show = () => {
-    pokerMiniTourneyModalRef?.current && pokerMiniTourneyModalRef.current.show()
+    pokerMiniTourneyModalRef.current?.show()
   }
 
   const hide = () => {
-    pokerMiniTourneyModalRef?.current && pokerMiniTourneyModalRef.current.hide()
+    pokerMiniTourneyModalRef.current?.hide()
   }
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -168,13 +168,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const onTablePress = useCallback(async item => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     if (isOpenTable) {
-      miniTourneyRef?.current && miniTourneyRef.current.hide()
+      miniTourneyRef.current?.hide()
     } else {
       const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthStore.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
-            miniTourneyRef?.current && miniTourneyRef.current.hide()
+            miniTourneyRef.current?.hide()
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], disableAnimation: true })
           } else {
             Alert.alert(
@@ -219,13 +219,13 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   const show = async (gameState) => {
     if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
       loaderShow()
-      miniTourneyRef?.current && miniTourneyRef.current.show()
+      miniTourneyRef.current?.show()
       await getData(gameState)
     }
   }
 
   const hide = () => {
-    miniTourneyRef?.current && miniTourneyRef.current.hide()
+    miniTourneyRef.current?.hide()
     loaderHide()
   }
 

@@ -52,7 +52,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const rootStoreRef = useRef<RootStore>(null)
   const rootThemeRef = useRef<any>(null)
   const screenshotShareModalRef = useRef(null)
-  const screenshotListenerRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
   const loginErrorModalRef = useRef(null)
 
@@ -76,10 +75,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     } else {
       // Logger.log('Shield incorrect eventName received', eventName, data)
     }
-  }).current
-
-  const onScreenshot = useRef(() => {
-    screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
   }).current
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
@@ -302,13 +297,13 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       }
       // STEP #3 - Hide RN-based splash screen.
       if (starterReady && canRenderApp && canRenderNav) {
-        await starterRef.current.hide()
+        await starterRef.current?.hide()
       }
 
       if (isLoginError) {
-        await loginErrorModalRef.current.show()
+        await loginErrorModalRef.current?.show()
       } else {
-        await loginErrorModalRef.current.hide()
+        await loginErrorModalRef.current?.hide()
       }
 
     })()
