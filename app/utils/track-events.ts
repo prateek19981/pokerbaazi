@@ -111,6 +111,8 @@ export const TRACK_EVENTS = {
   ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
   WITHDRAW_BUTTON_CLICK: 'withdraw_button_click',
   DEPOSIT_CODE_APPLIED: 'deposit_code_applied',
+  DEPOSIT_CODE_SUCCESS: 'deposit_code_success',
+  DEPOSIT_CODE_FAILED: 'deposit_code_failed',
   DEPOSIT_NAME_ENTERED: 'deposit_name_entered',
   PAYMENT_MODE_SELECTED: 'payment_mode_selected',
   PROCEED_TO_PAYMENT_CLICK: 'proceed_to_payment_click',
