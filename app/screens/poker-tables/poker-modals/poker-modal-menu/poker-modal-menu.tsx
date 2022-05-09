@@ -659,6 +659,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }).current
 
   const exitZoomTable = useRef(() => {
+    commonModal.current?.hide()
     InteractionManager.runAfterInteractions(() => {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
     })

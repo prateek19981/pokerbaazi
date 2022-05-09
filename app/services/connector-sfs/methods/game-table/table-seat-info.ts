@@ -7,6 +7,8 @@ function getUserCaption(this: RoomHandler, user) {
     return 'sitOut'
   } else if (user.lastAction === 'Fold') {
     return 'fold'
+  } else if (user.caption === 'Inuse') {
+    return 'none'
   } else {
     return user.caption.toLowerCase()
   }
@@ -45,16 +47,16 @@ function getUserData(this: RoomHandler, username) {
   return result
 }
 
-// TODO - Refactor
 async function processSeatInfo(this: RoomHandler, params) {
   const result = { seats: [], timestamp: 0, userSeatId: null, previousUserSeatId: null }
   const findingOpponents = { timestamp: null }
 
-  // TODO - Confirm leave seat use case
+  // TODO - Handling case when table is not changing and user leaves after reset event
+  // isGameStarted is false in above case
   if (!params.isGameStarted || params.seatResponseDataList.length === 0) {
+    this.setSeatAnimShown(false)
     return
   } else {
-    this.setSeatEventReceived(true)
     this.fireAnimationEvent('table-hide-finding-opponents', findingOpponents)
     this.clearFindingOpponentTimeout()
   }

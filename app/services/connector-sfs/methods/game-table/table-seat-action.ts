@@ -146,7 +146,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   } else {
     this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
   }
-  this.setSeatEventReceived(false)
+
 }
 
 function processUserRaiseAction(this: RoomHandler, params: any) {

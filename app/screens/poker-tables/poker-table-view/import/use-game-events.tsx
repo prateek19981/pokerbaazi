@@ -199,7 +199,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.moveChips.current.currentPotsRit.current = [...params.gamePotsRit]
           blocks.moveChips.current.currentChipsArr.current = [...params.gameChips]
         }
-        Logger.log(`Game started - ${table.c?.seatConfirmEventReceived} - ${params.isZoomGame}`)
+
         if (params.isZoomGame && seats.length > 1) {
           Logger.log(`PreviousSeatId - 1 - ${table.c?.previousUserSeatId}`)
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)

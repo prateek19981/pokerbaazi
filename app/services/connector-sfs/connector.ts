@@ -280,13 +280,6 @@ export class RoomHandler extends SfSBaseConnector {
   protected bustOutShown = false
   protected findingOpponentTimeout = null
   protected tableInitialized = false
-  /**
-   * seatConfirmEventReceived is set to true only when
-   * we have received isGameStarted as true in game.seatInfo event
-   * @type {boolean}
-   * @protected
-   */
-  protected seatConfirmEventReceived = false
   protected previousUserSeatId = null
 
   reserveSeatRequest = reserveSeat.requestMethod
@@ -394,12 +387,6 @@ export class RoomHandler extends SfSBaseConnector {
   setBustOutShown(shown: boolean) {
     if (this.bustOutShown !== shown) {
       this.bustOutShown = shown
-    }
-  }
-
-  setSeatEventReceived(received: boolean) {
-    if (this.seatConfirmEventReceived !== received) {
-      this.seatConfirmEventReceived = received
     }
   }
 
