@@ -64,7 +64,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const onOtpSubmit = useRef((otp) => {
     trackCustomEvent(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: "REVERT",
-      withdraw_transaction_id: revertData.transactionId
+      withdraw_transaction_id: revertData.transactionId.toString()
     })
     store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionId, revertData.type, otp)
   }).current
