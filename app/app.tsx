@@ -19,7 +19,6 @@ import {
   getPackVersion,
   initRemoteImages,
   initSounds,
-  ScreenshotDetector,
   setRootNavigation,
   Storage,
   useBackButtonHandler,
@@ -83,12 +82,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     screenshotShareModalRef.current && screenshotShareModalRef.current.captureScreenshot()
   }).current
 
-  const attachScreenshotListener = useRef(async () => {
-    if (screenshotListenerRef.current === null && Device.isIOS) {
-      screenshotListenerRef.current = await ScreenshotDetector.addScreenshotListener(onScreenshot)
-    }
-  }).current
-
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
     if (!store) return
 
@@ -98,14 +91,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
       await store.setAppMinimized(false)
 
-      attachScreenshotListener()
     } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
 
       // await rootStore.AuthStore.reset()
       await store.setAppMinimized(true)
-      if (screenshotListenerRef.current) {
-        ScreenshotDetector.removeScreenshotListener(screenshotListenerRef.current)
-      }
     }
 
     appStateRef.current = nextAppState
@@ -150,7 +139,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     AppState.addEventListener('change', appStateListener)
     CleverTap.createNotificationChannel()
     CleverTap.registerForPush()
-    await attachScreenshotListener()
 
     Logger.init()
 

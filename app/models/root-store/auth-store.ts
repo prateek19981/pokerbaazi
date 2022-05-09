@@ -684,8 +684,7 @@ const authUtil = (self) => ({
   sendOTP: flow(function* (request: SendOtp, isProtected = true, dontHandleError) {
     Sentry.addBreadcrumb(`Sending OTP to user`)
     const commonParams = yield getCommonParams()
-    const location = yield AppGeoLocation.getGeoCoordinates()
-    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams, ...{ "location": location } }, isProtected })
+    const result = yield Api.postUserSendOTP({ body: { ...request, ...commonParams }, isProtected })
     const response = self.validateResponse(result.msg)
     Sentry.addBreadcrumb(`Sending OTP response : ${JSON.stringify(response)}`)
     if (dontHandleError) {
