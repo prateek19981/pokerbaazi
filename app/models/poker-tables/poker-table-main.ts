@@ -17,7 +17,7 @@ interface PokerTableSettingOptions {
 }
 
 interface PokerTableThemes {
-  backgroundType: 'classic'|'modern'|'futuristic'|'retro'|'theme5'|'theme6'|'theme7'
+  backgroundType: 'classic'|'modern'|'futuristic'|'retro'|'theme5'|'theme6'
   backCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
   frontCardType: 'classic'|'fullColor'|'fourColor'|'bigFoot'
 }
