@@ -26,7 +26,7 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
       toValue: 1,
       duration: speed,
       useNativeDriver: false,
-    }).start()
+    }).start(rest.onPress)
   }
 
   const shadowInActive = () => {

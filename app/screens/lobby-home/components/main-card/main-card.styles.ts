@@ -1,11 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const cardViewParams = {
   cornerRadius: 20,
   cardElevation: 20,
   cardMaxElevation: 20,
-  maxHeight: 450,
+  maxHeight: Device.isFree ? '100%' : 450,
 }
 
 export const styles = StyleSheet.create({

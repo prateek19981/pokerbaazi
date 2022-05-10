@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -84,4 +84,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green00E,
     marginRight: 4
   } as ViewStyle,
+
+  FreeAvatar: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  VipContainer: {
+    marginLeft: 12
+  } as ViewStyle,
+
+  VipImage: {
+    height: 28,
+    width: 166
+  } as ImageStyle,
 })

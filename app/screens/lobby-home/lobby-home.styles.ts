@@ -2,6 +2,10 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
+const BANNER_ASPECT_RATIO = 680 / 1000
+const BANNER_WIDTH = Device.screenWidth
+const BANNER_HEIGHT = BANNER_WIDTH / BANNER_ASPECT_RATIO
+
 export const tinyCarouselStyle = {
   width: Device.screenWidth - 40,
   height: 140,
@@ -14,6 +18,15 @@ export const mainCarouselStyle = {
 }
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  BannerImage: {
+    width: BANNER_WIDTH,
+    height: BANNER_HEIGHT,
+  } as ImageStyle,
+
+  CrossIconStyle: {
+    alignSelf: 'center',
+    marginTop: 10,
+  },
 
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject,
@@ -175,5 +188,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Banners: {
     marginTop: 20
+  } as ViewStyle,
+
+  VipPopUp: {
+    justifyContent: 'center',
   } as ViewStyle
 })
