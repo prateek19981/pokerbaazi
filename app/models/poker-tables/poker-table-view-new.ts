@@ -482,6 +482,7 @@ const pokerTableModelHooks = (self) => ({
       const tableGameState = useGameState(self.roomId)
       tableGameState.replaceZoomGameState(self.roomId, roomId)
       self.roomId = roomId
+      tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
       if (self.rootStore.PokerTables.openTables.length === 1) {
         self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
