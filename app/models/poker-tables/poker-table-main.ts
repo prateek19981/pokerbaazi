@@ -419,13 +419,13 @@ const pokerTableSettingsActions = self => ({
 
   setTableSettings: flow(function*(settingOptions) {
 
-    const tableSetingsListener = (type, event, data) => {
+    const tableSettingsListener = (type, event, data) => {
       if (event === 'lobby-table-settings') {
         self.setData(data)
       }
     }
 
-    self.env.lobbyConnector.once('connector', tableSetingsListener)
+    self.env.lobbyConnector.once('connector', tableSettingsListener)
 
     const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
     yield self.env.lobbyConnector.setTableSettings(

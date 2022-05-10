@@ -156,7 +156,7 @@ const rootAppStateActions = (self) => {
       if (self.sfsMainLobbyConnector !== value) {
         self.sfsMainLobbyConnector = value
         if (value) {
-          self.sfsMainLobbyConnector.on('login_success', () => {
+          self.sfsMainLobbyConnector?.on('login_success', () => {
             self.setSfsLobbyConnected(true)
             Logger.log(`Main Lobby login success root store`)
             Logger.log(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
@@ -167,28 +167,28 @@ const rootAppStateActions = (self) => {
               }
             })
           })
-          self.sfsMainLobbyConnector.on('login_failure', (data) => {
+          self.sfsMainLobbyConnector?.on('login_failure', (data) => {
             if (data.errorCode === 7) {
               self.setZoomServerFull(true)
             }
           })
-          self.sfsMainLobbyConnector.on('disconnected', async (reason) => {
+          self.sfsMainLobbyConnector?.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.log(`Main Lobby Disconnected - ${reason}`)
             const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
               if (firebaseIdToken) {
-                self.sfsMainLobbyConnector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+                self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
             } else if (reason === SFS_IDLE_DISCONNECTION && isZoomTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
-              self.sfsMainLobbyConnector.onReconnect()
+              self.sfsMainLobbyConnector?.onReconnect()
             } else {
               self.setSfsLobbyConnector(null)
             }
           })
-          self.sfsMainLobbyConnector.on('restore-zoom-lobby', (data) => {
+          self.sfsMainLobbyConnector?.on('restore-zoom-lobby', (data) => {
             // Delete previous zoom lobby connectors
             // Object.keys(self.zoomLobbyConnector).forEach(address => {
             //   delete self.zoomLobbyConnector[address]
@@ -211,7 +211,7 @@ const rootAppStateActions = (self) => {
 
           })
 
-          self.sfsMainLobbyConnector.on('join-zoom-lobby', (data) => {
+          self.sfsMainLobbyConnector?.on('join-zoom-lobby', (data) => {
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }
