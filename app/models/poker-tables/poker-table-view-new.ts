@@ -300,6 +300,14 @@ const pokerTableModelHooks = (self) => ({
         }
       } else {
         self.setInitialized(true)
+        const playerHide = { timestamp: null, seatId: 0 }
+        const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+        if (seatId) {
+          playerHide.seatId = seatId
+        }
+        self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
+        self.room.fireAnimationEvent('table-player-hide', playerHide)
+        self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
         self.room.fireAnimationEvent('table-tourney-message-show', {
           gameTableMessagesDetails: {
             hideMessage: false,
@@ -346,10 +354,6 @@ const pokerTableModelHooks = (self) => ({
             self.room.setUserList(self.room.userList
               .filter((users) => users.username === currentUserName))
           } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID) {
-            if (self.rootStore.PokerTables.openTables.length === 1) {
-              self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
-            }
-            self.autoExitTable()
             self.room.setUserList([])
           }
           self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
@@ -470,6 +474,7 @@ const pokerTableModelHooks = (self) => ({
       if (seatId) {
         playerHide.seatId = seatId
       }
+      self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
@@ -478,7 +483,10 @@ const pokerTableModelHooks = (self) => ({
       tableGameState.replaceZoomGameState(self.roomId, roomId)
       self.roomId = roomId
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
-      // self.autoExitTable()
+      if (self.rootStore.PokerTables.openTables.length === 1) {
+        self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
+      }
+      self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }
       const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
@@ -649,18 +657,18 @@ const pokerTableModelHooks = (self) => ({
   exit: flow(function*() {
     try {
       if (self.sitOutRefId) {
-        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+        self.quitLobby()
       } else {
-        if (self.room.userList.length === 1) {
-          self.c.leaveSeat()
-        } else {
-          self.c.quit()
-        }
+        self.c.leaveSeat()
       }
 
     } catch (err) {}
   }),
+
+  quitLobby: () => {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+  },
 
   destroy: () => {
     roomManager.deleteRoom(self.uniquePlayerId)

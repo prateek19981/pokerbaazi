@@ -187,7 +187,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       gameOptionRitChecked: false,
       gameOptionStraddleChecked: false,
     })
-    await table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
+    await gameState.state?.isZoomGame ? table.activeTable.exit() : table.activeTable.c.leaveSeat(gameState.state?.userSeatId)
   }
 
   const onLeaveSeatPress = async () => {

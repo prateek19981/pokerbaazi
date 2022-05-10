@@ -677,6 +677,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         const leaveSeatAction = () => {
           if (table?.newGameEngine) {
+            table?.quitLobby()
             modals.commonMessage.current?.hide()
           } else {
             modals.commonMessage.current?.hide()
@@ -785,6 +786,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-closed') {
         modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
         table?.exit()
+      } else if (event === "table-common-message-modal-hide") {
+        modals.commonMessage.current?.hide()
       }
     } catch (e) {
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
