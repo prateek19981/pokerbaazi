@@ -172,21 +172,23 @@ const authSessionActions = (self) => ({
   }),
 
   joinMainLobby: flow(function*() {
-    const sfsConnector = self.env.getSfsLobbyConnector()
-    self.rootStore.setSfsLobbyConnector(sfsConnector)
-    if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-      try {
-        yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
-        if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
-          sfsConnector.on('lobby-auto-logout', self.eject)
+    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      const sfsConnector = self.env.getSfsLobbyConnector()
+      self.rootStore.setSfsLobbyConnector(sfsConnector)
+      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+        try {
+          yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+          if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+            sfsConnector.on('lobby-auto-logout', self.eject)
+          }
+          return sfsConnector
+        } catch (e) {
+          Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
+          throw e
         }
-        return sfsConnector
-      } catch (e) {
-        Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
-        throw e
       }
+      return sfsConnector
     }
-    return sfsConnector
   }),
 
   joinZoomLobbies: flow(function*(userJoinedLobbies: ObjectType) {

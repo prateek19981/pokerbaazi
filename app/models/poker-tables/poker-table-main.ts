@@ -433,7 +433,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.env.sfsMainLobbyConnector.setTableSettings(
+    self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -510,22 +510,23 @@ const zoomTableMainActions = (self) => ({
   },
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
+    if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
 
-    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-
-    const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
-    if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
-      self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
-    }
-    self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
-    if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
-      const loginSuccessListener = async () => {
-        await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
+      if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
+        self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
       }
-      yield zoomLobbyConnector.makeConnectionToServer(null, null, loginSuccessListener)
+      self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
+      if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
+        const loginSuccessListener = async () => {
+          await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+        }
+        yield zoomLobbyConnector.makeConnectionToServer(null, null, loginSuccessListener)
 
-    } else {
-      yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      } else {
+        yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      }
     }
   }),
 
