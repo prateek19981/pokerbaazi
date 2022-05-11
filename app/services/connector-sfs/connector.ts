@@ -523,7 +523,7 @@ export class SfsConnector extends SfSBaseConnector {
 
   async initSFS(username?, firebaseToken?) {
     if (firebaseToken && username) {
-      if (firebaseToken === sfsLoginDetails.firebaseToken && !this.willReconnect) {
+      if (firebaseToken === sfsLoginDetails.firebaseToken && this.willReconnect) {
         this.willReconnect = false
         this.disconnect()
         return
