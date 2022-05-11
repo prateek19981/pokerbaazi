@@ -5,7 +5,11 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   EmojiContainer: {
     alignItems: 'center',
-    flex: 1,
+  },
+
+  EmojiColumnContainer: {
+    justifyContent: "space-between",
+    paddingHorizontal: 8,
   },
 
   PlayerIconStyle: {
