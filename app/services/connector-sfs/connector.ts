@@ -703,7 +703,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
-    this.sfs.enableLagMonitor(false)
   }
 
   removeSfsEventListener(eventName, listenerName) {
