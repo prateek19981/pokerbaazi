@@ -895,9 +895,9 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onRoomJoinError(roomName: any, evtParams:any) {
-    Logger.log(`join room failure!', Room name - ${roomName} ${JSON.stringify(evtParams)},${this.address}`)
-    this.emit('room_join_error', { ...evtParams, roomName })
+  onRoomJoinError(evtParams:any) {
+    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
+    this.emit('room_join_error', evtParams)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
