@@ -294,27 +294,29 @@ const pokerTableModelHooks = (self) => ({
 
   roomJoinFailureListener: (data) => {
     if (isAlive(self)) {
-      Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
-      if (data.errorCode === 19) {
-        if (!self.initialized) {
-          self.room.initRequest()
-        }
-      } else {
-        self.setInitialized(true)
-        const playerHide = { timestamp: null, seatId: 0 }
-        const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
-        if (seatId) {
-          playerHide.seatId = seatId
-        }
-        self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
-        self.room.fireAnimationEvent('table-player-hide', playerHide)
-        self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
-        self.room.fireAnimationEvent('table-tourney-message-show', {
-          gameTableMessagesDetails: {
-            hideMessage: false,
-            message: translate(`tableTourneyMessages.tableClosed`)
+      if (data.roomName === self.roomId) {
+        Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
+        if (data.errorCode === 19) {
+          if (!self.initialized) {
+            self.room.initRequest()
           }
-        })
+        } else {
+          self.setInitialized(true)
+          const playerHide = { timestamp: null, seatId: 0 }
+          const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+          if (seatId) {
+            playerHide.seatId = seatId
+          }
+          self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-player-hide', playerHide)
+          self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-tourney-message-show', {
+            gameTableMessagesDetails: {
+              hideMessage: false,
+              message: translate(`tableTourneyMessages.tableClosed`),
+            },
+          })
+        }
       }
     }
   },

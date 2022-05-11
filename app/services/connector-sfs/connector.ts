@@ -70,8 +70,6 @@ import { sfsLoginDetails } from './sfs-login-details'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
-export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
-export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
 
 const LOBBY_ROOM_NAME = 'Lobby'
@@ -894,9 +892,9 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onRoomJoinError(evtParams: any) {
-    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
-    this.emit('room_join_error', evtParams)
+  onRoomJoinError(roomName: any, evtParams:any) {
+    Logger.log(`join room failure!', Room name - ${roomName} ${JSON.stringify(evtParams)},${this.address}`)
+    this.emit('room_join_error', { ...evtParams, roomName })
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }
