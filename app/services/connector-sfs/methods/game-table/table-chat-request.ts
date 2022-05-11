@@ -1,8 +1,9 @@
 import * as RNFS from 'react-native-fs'
 
 import { CHATING_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { Logger } from '../../../logger'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getMessagePath(voiceMessage, username) {
   if (voiceMessage) {
@@ -17,7 +18,7 @@ function getUserName(this: RoomHandler, params) {
   let userName = params.userName
 
   if (params.userName === 'You') {
-    userName = SfsConnector.username
+    userName = sfsLoginDetails.username
   }
   return userName
 }

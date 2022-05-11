@@ -2,10 +2,11 @@ import cloneDeep from 'lodash/cloneDeep'
 
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
 import { Logger } from '../../../logger'
 import { Sentry } from '../../../sentry'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -65,7 +66,7 @@ function getGameNumberOfCards(this:RoomHandler) {
 }
 
 function getCurrentUserSeatId(this:RoomHandler) {
-  const user = this.userList.find(_user => _user.username === SfsConnector.username)
+  const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
   return user.seatId
 
 }
@@ -77,7 +78,7 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   const userSeatId = getCurrentUserSeatId.call(this, response)
   const gameNumberOfCards = getGameNumberOfCards.call(this)
   this.userList.forEach(user => {
-    if (user.username === SfsConnector.username) {
+    if (user.username === sfsLoginDetails.username) {
       user.cards = getFormattedCards.call(this, userCards)
     } else {
       user.cards = user.state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
