@@ -18,6 +18,11 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number,
     const params = {
       id: uniquePlayerId,
     }
+    const roomObject = this.sfs.getRoomByName(roomName)
+
+    if (!roomObject?.containsUser(this.sfs.mySelf)) {
+      throw (new Error(`${roomName} not connected`))
+    }
     const response: any = await this.emitAsync(
       USERS_PROFIT_LOSS_REQUEST,
       params,

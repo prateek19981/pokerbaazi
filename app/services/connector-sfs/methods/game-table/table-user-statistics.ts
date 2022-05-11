@@ -26,6 +26,11 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number,
     const params = {
       id: uniquePlayerId,
     }
+    const roomObject = this.sfs.getRoomByName(roomName)
+
+    if (!roomObject?.containsUser(this.sfs.mySelf)) {
+      throw (new Error(`${roomName} not connected`))
+    }
     const response: any = await this.emitAsync(
       USER_STATISTICS_REQUEST,
       params,
