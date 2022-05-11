@@ -1,5 +1,6 @@
 import { SITOUT_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getUserStatusInfo(this: RoomHandler, params: any) {
   const result = {
@@ -8,7 +9,7 @@ function getUserStatusInfo(this: RoomHandler, params: any) {
     gameHandId: null,
     timestamp: 0,
   }
-  const currentUserSeatId = this.userList.find(user => user.username === SfsConnector.username)
+  const currentUserSeatId = this.userList.find(user => user.username === sfsLoginDetails.username)
 
   result.seatId = currentUserSeatId.seatId
   result.status = 'none'
@@ -24,11 +25,12 @@ async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType) {
 }
 
 async function processSitOut(this: RoomHandler, params) {
-  const reJoin = { timestamp: null }
-  if (!params.sitOutMap.sitOutNextHand) {
-    const userStatus = getUserStatusInfo.call(this, params)
-    this.fireAnimationEvent('table-player-status', userStatus)
+  const gameState = {
+    sitOutNextHand: this.parseBool(params.sitOutMap.sitOutNextHand),
+    timestamp: null
   }
+
+  this.fireDataEvent('table-sitout-state-update', gameState)
 }
 
 export default {

@@ -1,15 +1,16 @@
 import cloneDeep from 'lodash/cloneDeep'
 
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
 import { Logger } from '../../../logger'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
 
   if (params.seatInfoRsponseData) {
     const userList = this.userList
-    const user = userList.find((_user) => _user.username === SfsConnector.username)
+    const user = userList.find((_user) => _user.username === sfsLoginDetails.username)
 
     if (user) {
       if (user.state === 'Sitout') {
@@ -26,7 +27,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 function getGameStateInfo(this: RoomHandler, response: any) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
-  const currentUser = this.userList.filter((user) => user.username === SfsConnector.username)
+  const currentUser = this.userList.filter((user) => user.username === sfsLoginDetails.username)
   const userSeatId = currentUser[0] ? currentUser[0].seatId : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.state === 'Reserved')
   const userInGame =

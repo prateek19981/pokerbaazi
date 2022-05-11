@@ -1,6 +1,7 @@
 import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Sitout') {
@@ -62,7 +63,7 @@ async function processSeatInfo(this: RoomHandler, params) {
   }
   const gameState = { userSeatId: null, userSeats: [] }
 
-  const currentUser = params.seatResponseDataList.find((users) => users.userName === SfsConnector.username)
+  const currentUser = params.seatResponseDataList.find((users) => users.userName === sfsLoginDetails.username)
 
   if (currentUser && params.seatResponseDataList.length === 1) {
     this.setFindingOpponentTimeout(
@@ -73,10 +74,10 @@ async function processSeatInfo(this: RoomHandler, params) {
   }
 
   if (!currentUser) {
-    const currentUserLeft = this.userList.find((users) => users.username === SfsConnector.username)
+    const currentUserLeft = this.userList.find((users) => users.username === sfsLoginDetails.username)
     if (currentUserLeft) {
       // If current user is leaving remove other players in case of zoom
-      const otherUsers = this.userList.filter((users) => users.username !== SfsConnector.username)
+      const otherUsers = this.userList.filter((users) => users.username !== sfsLoginDetails.username)
       const gameState: any = {}
       const handStrength: any = {}
       const hideState: any = {}
@@ -186,7 +187,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   this.setUserList(result.seats)
 
-  const _currentUser = this.userList.find((user) => user.username === SfsConnector.username)
+  const _currentUser = this.userList.find((user) => user.username === sfsLoginDetails.username)
   result.userSeatId = _currentUser?.seatId ?? -1
   if (this.seatAnimShown) {
     // after scale out animation use table-player-update
