@@ -36,7 +36,11 @@ public class UtilsModule extends ReactContextBaseJavaModule {
   }
 
   private boolean isSystemPackage(ResolveInfo resolveInfo) {
-    return ((resolveInfo.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
+    try {
+      return ((resolveInfo.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
+    } catch (Exception e) {
+      return false;
+    }
   }
 
   private Date installTimeFromPackageManager(PackageManager packageManager, String packageName) {
@@ -147,8 +151,15 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     final JSONArray allInstalledAppsJsonArray = new JSONArray();
     for (ResolveInfo app : apps) {
       JSONObject installedApp = new JSONObject();
+
       installedApp.put("isSystem", isSystemPackage(app));
-      String packageName = app.activityInfo.packageName;
+
+      String packageName = "NOT_FOUND";
+      try {
+        packageName = app.activityInfo.packageName;
+      } catch (Exception e) {
+
+      }
       installedApp.put("packageName", packageName);
 
       String appName = "NOT_FOUND";
