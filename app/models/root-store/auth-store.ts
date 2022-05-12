@@ -537,6 +537,8 @@ const authSessionActions = (self) => ({
       self.isVerified = true
       self.avatarId = 1
       self.userNickname = ''
+      self.isLocationAllowed = true
+      self.isDeviceParamsAllowed = true
     }
   }),
 
