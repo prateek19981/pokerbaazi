@@ -8,6 +8,7 @@ import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { Device } from '@utils'
 
 const LocationBlockedModal = ({ onExit }) => {
   return (
@@ -68,7 +69,7 @@ export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observ
     logout()
   }
 
-  if (isLocationAllowed && isDeviceParamsAllowed) {
+  if (Device.isDebug || (isLocationAllowed && isDeviceParamsAllowed)) {
     return null
   }
 
