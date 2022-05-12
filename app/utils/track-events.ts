@@ -12,7 +12,7 @@ import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
-import { Device } from './device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { DATE_FORMAT, getFormattedDate } from './date'
 
 export const TRACK_EVENTS = {

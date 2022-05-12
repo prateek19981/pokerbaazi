@@ -5,7 +5,7 @@ import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { Storage } from './storage'
-import { Device } from './device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { openFullInternalBrowser } from './in-app-browser'
 import { parseBool } from '@baazi-games/js-common-utils'
 

@@ -2,7 +2,7 @@ import Tron from 'reactotron-react-native'
 import { FileLogger, LogLevel } from 'react-native-file-logger'
 import * as RNFS from 'react-native-fs'
 
-import { Device } from '../../utils/device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { getFormattedCurrentDateTime } from '../../utils/date'
 
 /** Do Nothing. */

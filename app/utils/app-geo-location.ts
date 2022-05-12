@@ -2,7 +2,7 @@ import Geolocation from 'react-native-geolocation-service'
 import Geocoder from 'react-native-geocoding'
 
 import { AndroidUtils } from './device-native-utils.android'
-import { Device } from './device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { Sentry } from '../services/sentry'
 import { Logger } from '../services/logger'
 
