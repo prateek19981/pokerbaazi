@@ -243,6 +243,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
+          // const roomObject = this.sfs.getRoomByName(roomName)
+          // if (!roomObject?.containsUser(this.sfs.mySelf)) {
+          //   reject(new Error(`${roomName} not connected`))
+          // }
           this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
         } catch (err) {
           Logger.error(err)
@@ -699,7 +703,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
-    this.sfs.enableLagMonitor(false)
   }
 
   removeSfsEventListener(eventName, listenerName) {
@@ -892,9 +895,9 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onRoomJoinError(roomName: any, evtParams:any) {
-    Logger.log(`join room failure!', Room name - ${roomName} ${JSON.stringify(evtParams)},${this.address}`)
-    this.emit('room_join_error', { ...evtParams, roomName })
+  onRoomJoinError(evtParams:any) {
+    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
+    this.emit('room_join_error', evtParams)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
   }

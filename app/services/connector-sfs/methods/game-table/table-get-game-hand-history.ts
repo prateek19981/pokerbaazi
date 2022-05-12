@@ -134,6 +134,12 @@ async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number, ro
     const params = {
       id: uniquePlayerId,
     }
+    const roomObject = this.sfs.getRoomByName(roomName)
+
+    if (!roomObject?.containsUser(this.sfs.mySelf)) {
+      throw (new Error(`${roomName} not connected`))
+    }
+
     const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, roomName, [
       {
         triggerAction: GAME_HAND_HISTORY,
