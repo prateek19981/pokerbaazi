@@ -385,6 +385,7 @@ const pokerTableModelHooks = (self) => ({
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
           self.room.setSeatAnimShown(false)
+          self.room.fireAnimationEvent('table-reset', { timestamp: null })
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-zoom-players-hide', {
@@ -477,6 +478,7 @@ const pokerTableModelHooks = (self) => ({
       }
       self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
+      self.room.fireAnimationEvent('table-reset', { timestamp: null })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
