@@ -386,6 +386,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+  const gameOptionRitChecked = this.parseBool(params.runItTwiceResponseData?.runItTwice)
+  const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
 
   return {
     availableExtraTime: this.parseInt(this.roomProperties.extraTime),
@@ -413,7 +415,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isZoomGame,
     isTableShifted,
     sitOutNextHand: false,
-    gameOptionRitChecked: false
+    gameOptionRitChecked,
+    gameOptionStraddleChecked
   }
 }
 
@@ -570,14 +573,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameRitAllowed,
       gameStraddleAllowed,
       isAutoSitout,
-      gameOptionAutoReBuyChecked,
-      gameOptionAutoDoubleReBuyChecked,
-      gameOptionAutoAddOnChecked,
-      gameAddOn,
-      gameAutoReBuyAllowed,
-      gameAutoDoubleReBuyAllowed,
-      gameAutoAddOnAllowed,
-      gameReBuyAllowed,
       gameLevel,
       showHandStrength,
       sitOutNextHand,
@@ -629,9 +624,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameOptionStraddleChecked = gameOptionStraddleChecked
     gameState.gameRitAllowed = gameRitAllowed
     gameState.gameStraddleAllowed = gameStraddleAllowed
-    gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
-    gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
-    gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
     gameState.gameTotalPotAmount = gameTotalPotAmount
     gameState.gamePots = gamePots
     gameState.gamePotsRit = gamePotsRit
@@ -650,14 +642,10 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameHandId = gameHandId
     gameState.tableThemeId = isZoomGame && 'Zoom'
 
-    gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
-    gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
-    gameState.gameReBuyAllowed = gameReBuyAllowed
     gameState.handStrength = handStrength
     gameState.isInit = isInit
 
     gameState.gameLevel = gameLevel
-    gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
     gameState.gameBigBlind = gameBigBlind
     gameState.gameSmallBlind = gameSmallBlind
     gameState.gameAntiBankingTime = gameAntiBankingTime
@@ -741,13 +729,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
     } else {
       this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
-    }
-
-    // Show/Hide addOn button
-    if (gameAddOn) {
-      this.fireAnimationEvent('table-add-on-action-show', hideMessageState)
-    } else {
-      this.fireAnimationEvent('table-add-on-action-hide', hideMessageState)
     }
 
     // Show/Hide rejoin
