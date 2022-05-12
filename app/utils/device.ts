@@ -2,7 +2,7 @@ import { AccessibilityInfo, Dimensions, I18nManager, NativeModules, Platform, St
 import { initialWindowMetrics } from 'react-native-safe-area-context'
 import DeviceInfo from 'react-native-device-info'
 
-import { isNumber } from './format'
+import { isNumber } from '@baazi-games/js-common-utils'
 
 const orientations = {
   PORTRAIT: 'portrait',

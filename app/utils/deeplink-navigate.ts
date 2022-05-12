@@ -7,7 +7,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { Storage } from './storage'
 import { Device } from './device'
 import { openFullInternalBrowser } from './in-app-browser'
-import { parseBool } from './format'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 const isAlert = (item) => {
   if (
