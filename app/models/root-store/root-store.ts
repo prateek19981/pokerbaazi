@@ -2,7 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry, SFS_IDLE_DISCONNECTION } from '@services'
+import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -181,7 +181,7 @@ const rootAppStateActions = (self) => {
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
-            } else if (reason === SFS_IDLE_DISCONNECTION && isZoomTableOpened) {
+            } else if ([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isZoomTableOpened) {
               Logger.log(`Trying to reconnect main lobby - app minimized value - ${self.isAppMinimized}`)
               self.sfsMainLobbyConnector?.onReconnect()
             } else {
@@ -240,7 +240,7 @@ const rootAppStateActions = (self) => {
             self.isZoomLobbyConnected[address] = false
             const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
             Logger.log(`Disconnected ${address} - ${reason}`)
-            if (!(reason === SFS_IDLE_DISCONNECTION && isZoomTableOpened)) {
+            if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isZoomTableOpened)) {
               self.setZoomLobbyConnector(null, address)
               delete self.zoomLobbyConnector[address]
               delete self.isZoomLobbyConnected[address]
