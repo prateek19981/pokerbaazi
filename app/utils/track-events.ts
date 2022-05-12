@@ -13,7 +13,7 @@ import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
 import { Device } from '@baazi-games/rn-utils-device'
-import { DATE_FORMAT, getFormattedDate } from './date'
+import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',

@@ -3,7 +3,7 @@ import { FileLogger, LogLevel } from 'react-native-file-logger'
 import * as RNFS from 'react-native-fs'
 
 import { Device } from '@baazi-games/rn-utils-device'
-import { getFormattedCurrentDateTime } from '../../utils/date'
+import { getFormattedCurrentDateTime } from '@baazi-games/js-common-utils'
 
 /** Do Nothing. */
 const noop = () => undefined
