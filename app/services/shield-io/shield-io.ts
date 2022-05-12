@@ -1,6 +1,6 @@
 import { NativeEventEmitter, NativeModules } from 'react-native'
 import { config } from '@config'
-import { Device } from '../../utils/device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { Sentry } from '../sentry'
 
 export enum ShieldEventsName {

@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { WINNER_INFO_REQUEST } from '../sfs-connector-methods'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function getUserInfo(this:RoomHandler, username:string) {
   const user = this.userList.find(_user => _user.username === username)

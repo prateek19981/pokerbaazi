@@ -2,7 +2,7 @@ import cloneDeep from 'lodash/cloneDeep'
 
 import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getUserStateInfo(this: RoomHandler, params: any) {

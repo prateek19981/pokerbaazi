@@ -6,7 +6,7 @@ import { mst } from 'reactotron-mst'
 import { Device, RootNavigation, Storage } from '@utils'
 
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 // Teach TypeScript about the bad things we want to do.
 declare global {

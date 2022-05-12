@@ -4,7 +4,7 @@ import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 
 import { RoomHandler } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '../../../sentry'
 import { sfsLoginDetails } from '../../sfs-login-details'
 

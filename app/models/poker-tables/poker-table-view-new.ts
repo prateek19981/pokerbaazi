@@ -5,7 +5,7 @@ import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
-import { Logger } from '../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { translate } from '@translate'
@@ -134,17 +134,23 @@ const pokerTableModelHooks = (self) => ({
       self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
     }
     self.initializeRoom()
-    self.rootStore.sfsMainLobbyConnector?.on('login_success', self.lobbyConnectedListener)
-    self.rootStore.sfsMainLobbyConnector?.on('disconnected', self.lobbyDisconnectedListener)
-    self.connector.on('connected', self.connectedListener)
-    self.connector.on('disconnected', self.disconnectedListener)
-    self.connector.on('connection_failed', self.disconnectedListener)
-    self.connector.on('login_success', self.loginSuccessListener)
-    self.connector.on('room_join_error', self.roomJoinFailureListener)
-    self.room.on('auto_quit_table', self.quitTableListener)
+    // if (!self.rootStore.sfsMainLobbyConnector?.listeners('login_success').length) {
+    //   self.rootStore.sfsMainLobbyConnector?.on('login_success', self.lobbyConnectedListener)
+    //   self.rootStore.sfsMainLobbyConnector?.on('disconnected', self.lobbyDisconnectedListener)
+    // }
+    if (!self.connector?.listeners('connected').length) {
+      self.connector.on('connected', self.connectedListener)
+      self.connector.on('disconnected', self.disconnectedListener)
+      self.connector.on('connection_failed', self.disconnectedListener)
+      self.connector.on('login_success', self.loginSuccessListener)
+      self.connector.on('room_join_error', self.roomJoinFailureListener)
+    }
+    if (!self.room.listeners('auto_quit_table').length) {
+      self.room.on('auto_quit_table', self.quitTableListener)
+    }
     Logger.log('Initialize connector event listener', self.connector.listeners)
     Logger.log('Initialize connector Room event listener', self.room.listeners)
-    if (self.room.listeners('zoom-lobby-player-status').length === 0) {
+    if (!self.room.listeners('zoom-lobby-player-status').length) {
       self.room.on('zoom-lobby-player-status', self.sitOutListener)
     }
   },

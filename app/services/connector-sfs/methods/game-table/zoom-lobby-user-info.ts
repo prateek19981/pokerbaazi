@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid'
 
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { SfsConnector } from '../../connector'
 
 import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'

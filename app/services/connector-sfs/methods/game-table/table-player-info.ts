@@ -4,7 +4,7 @@ import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Sentry } from '../../../sentry'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getCardRank(rank: string) {

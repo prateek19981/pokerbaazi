@@ -1,7 +1,7 @@
 import * as SFS2X from 'sfs2x-api'
 
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export default async function joinRoomRequest(this:SfsConnector, roomName) {
   try {

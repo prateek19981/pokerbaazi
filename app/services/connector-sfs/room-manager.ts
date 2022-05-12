@@ -1,5 +1,5 @@
 import { RoomHandler } from './connector'
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export class JoinedRoom {
   uniquePlayerId: string

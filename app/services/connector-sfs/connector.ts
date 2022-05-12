@@ -5,7 +5,7 @@ import EventEmitter from 'events'
 import { config } from '@config'
 import { hash } from '@utils'
 
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -71,6 +71,7 @@ import { sfsLoginDetails } from './sfs-login-details'
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
+export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
 
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address

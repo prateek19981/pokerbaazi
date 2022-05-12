@@ -3,7 +3,7 @@ import { Sentry } from '../../../sentry'
 import { RoomHandler, joinedZoomLobby } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 async function tableInitRequest(this:RoomHandler) {

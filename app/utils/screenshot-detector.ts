@@ -1,5 +1,5 @@
 import { AndroidUtils } from './device-native-utils.android'
-import { Device } from './device'
+import { Device } from '@baazi-games/rn-utils-device'
 import { NativeEventEmitter, NativeModules } from 'react-native'
 
 const { Detector } = NativeModules

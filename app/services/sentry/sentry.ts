@@ -1,8 +1,8 @@
 import * as SentryService from '@sentry/react-native'
 import { CaptureContext, Event, Severity } from '@sentry/types'
 import { config } from '@config'
-import { Device } from '../../utils/device'
-import { Logger } from '../logger'
+import { Device } from '@baazi-games/rn-utils-device'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 interface UserInfo {
   id: string

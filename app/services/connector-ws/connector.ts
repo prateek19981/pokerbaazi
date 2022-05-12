@@ -5,7 +5,7 @@ import { Buffer } from 'buffer'
 
 import { Device, hash } from '@utils'
 
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'

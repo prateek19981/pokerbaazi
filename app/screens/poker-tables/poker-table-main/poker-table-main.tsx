@@ -18,7 +18,7 @@ import { PokerTableMainTopNavigator } from '../../../navigation/poker-table-main
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
-import { Logger } from '../../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
   const store = useStores()
