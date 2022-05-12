@@ -1,4 +1,4 @@
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '../../../sentry'
 import { TableConnector } from '../../connector'
 

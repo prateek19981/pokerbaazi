@@ -1,6 +1,6 @@
 import { STRADDLE_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function processStraddle(this: RoomHandler, response) {
   return response

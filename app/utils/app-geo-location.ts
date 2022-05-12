@@ -4,7 +4,7 @@ import Geocoder from 'react-native-geocoding'
 import { AndroidUtils } from './device-native-utils.android'
 import { Device } from '@baazi-games/rn-utils-device'
 import { Sentry } from '../services/sentry'
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 interface LocationParams {
   latitude: number,

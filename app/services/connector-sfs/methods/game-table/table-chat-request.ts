@@ -2,7 +2,7 @@ import * as RNFS from 'react-native-fs'
 
 import { CHATING_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getMessagePath(voiceMessage, username) {

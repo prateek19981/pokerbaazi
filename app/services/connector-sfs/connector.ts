@@ -5,7 +5,7 @@ import EventEmitter from 'events'
 import { config } from '@config'
 import { hash } from '@utils'
 
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'

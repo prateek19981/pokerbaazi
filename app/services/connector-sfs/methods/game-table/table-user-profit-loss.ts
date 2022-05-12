@@ -1,6 +1,6 @@
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserProfitLoss(this: SfsConnector, response) {
   if (response.userProfitList) {

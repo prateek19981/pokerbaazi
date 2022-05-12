@@ -56,7 +56,7 @@ import { FantasyGameModel } from '../fantasy-game-store'
 import { SnackbarOptions } from '../toaster/toaster-store'
 import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 import { DebuggerModel } from '../debugger/debugger-store'
-import { Logger } from '../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const rootStoreProps = {

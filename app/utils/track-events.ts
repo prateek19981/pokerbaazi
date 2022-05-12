@@ -2,7 +2,7 @@ import analytics from '@react-native-firebase/analytics'
 
 import { config } from '@config'
 
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '../services/sentry'
 import { CleverTap } from '../services/clevertap'
 import { Shield } from '../services/shield-io'

@@ -1,7 +1,7 @@
 import { RoomHandler } from '../../connector'
 import { SEAT_REQUEST, USER_ACTION_REQUEST } from '../sfs-connector-methods'
 import { ACTION_ID } from '../../constants'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function callUserAction(this: RoomHandler, id, potValue?) {

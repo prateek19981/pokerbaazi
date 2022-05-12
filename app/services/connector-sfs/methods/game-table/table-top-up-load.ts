@@ -1,6 +1,6 @@
 import { TOPUP_LOAD_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function processTopUpLoad(this: RoomHandler, response) {
   const result: any = {}

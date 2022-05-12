@@ -22,7 +22,7 @@ import { TableHandHistoryButton } from './components/table-hand-history-button/t
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
-import { Logger } from '../../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const PERIMETER_POINTS_COUNT = 500
 

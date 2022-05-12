@@ -1,4 +1,4 @@
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { GAME_USER_BALANCE } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 

@@ -1,6 +1,6 @@
 import FastImage from 'react-native-fast-image'
 
-import { Logger } from '../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Device } from '@baazi-games/rn-utils-device'
 
 const defaultImagePack = require('./images.pokerbaazi')
