@@ -119,7 +119,7 @@ const HandRitRecord = props => {
           },
         ]}
       >
-        <Icon name={'table-arrow-down'} size={10} />
+        <Icon style={styles.ArrowIcon} name={'table-arrow-down'} size={10} />
       </Animated.View>
     ),
     [animatedValue],

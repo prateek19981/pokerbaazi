@@ -1,9 +1,8 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
     height: '100%',
   } as ViewStyle

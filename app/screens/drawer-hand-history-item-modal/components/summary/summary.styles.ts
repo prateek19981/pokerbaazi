@@ -94,4 +94,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RITLastCard: {
     marginBottom: 15
   }as ViewStyle,
+
+  ArrowIcon: {
+    color: isDark ? colors.palette.white : colors.palette.grey9E
+  }
 })

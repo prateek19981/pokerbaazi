@@ -1,12 +1,15 @@
 import React from 'react'
 import { FlatList, Text, View } from 'react-native'
 
-import { styles } from './list.styles'
+import { makeStyles } from './list.styles'
 import { ListItem } from '../list-item/list-item'
 import { ListComponentProps } from './list-component.props'
+import { useTheme } from '@theme'
 
 const ListComponent: React.FunctionComponent<ListComponentProps> = (props) => {
   const { ticketsData, tournamentDate, buyIn } = props
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const renderItemListComponent = ({ item }) => {
     return (

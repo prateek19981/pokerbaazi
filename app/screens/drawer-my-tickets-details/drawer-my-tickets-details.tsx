@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View } from 'react-native'
 
-import { styles } from './drawer-my-ticket-details.styles'
+import { makeStyles } from './drawer-my-ticket-details.styles'
 import { LoadProgress, ScreenHeader } from '@components'
 import { List } from './components/list/list'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 interface DrawerMyTicketsDetailsProps {
   route?: {
@@ -25,6 +26,8 @@ export const DrawerMyTicketsDetails: React.FunctionComponent<DrawerMyTicketsDeta
   // const { someStore, anotherStore } = useStores()
   // OR
   const rootStore = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   // Pull in navigation via hook
   // const navigation = useNavigation()
