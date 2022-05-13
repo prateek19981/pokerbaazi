@@ -759,6 +759,8 @@ export class SfsConnector extends SfSBaseConnector {
       }
       Logger.log(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
+      Logger.info('reconnectAttemptCount', this.reconnectAttemptCount)
+      Logger.info('reconnectAttemptCount condition', this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts)
       this.connected = false
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
@@ -766,7 +768,7 @@ export class SfsConnector extends SfSBaseConnector {
       ++this.reconnectAttemptCount
       this.emit('connection_failed')
       if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
-        this.emit('disconnected', 'Connection failed to Server')
+        this.emit('disconnected', SFS_UNKNOWN_DISCONNECTION)
       }
     }
   }
