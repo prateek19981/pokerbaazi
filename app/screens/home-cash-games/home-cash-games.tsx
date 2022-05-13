@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, InteractionManager, Text, View } from 'react-native'
-import { CommonActions, useNavigation } from '@react-navigation/native'
+import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
@@ -51,6 +51,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const isFocused = useIsFocused()
+
   const { isLoading, isZoomLoading, isFailed, isZoomFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
 
   const { showBanners = true, route } = props
@@ -145,6 +148,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       navigation.navigate('LobbyNavigator')
     }
   }
+
+  useEffect(() => {
+    if (!isFocused) {
+      zoomGameBuyInRef.current?.hide(false)
+    }
+  }, [isFocused])
 
   useEffect(() => {
     if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {

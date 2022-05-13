@@ -12,6 +12,14 @@ export class JoinedRoom {
     this.roomHandler = new RoomHandler()
   }
 
+  get lobbyName() {
+    return `Lobby_ZOOM_${this.roomHandler.roomProperties.configId}`
+  }
+
+  get zoomConfigId() {
+    return this.roomHandler.roomProperties.configId
+  }
+
 }
 
 interface JoinedRooms {
@@ -37,6 +45,10 @@ export class RoomManager {
     return Object.values(this.joinedRooms).find(
       value => String(value.roomId) === String(roomId)
     )
+  }
+
+  getRoomsUsingZoomConfigId (zoomConfigId) {
+    return Object.values(this.joinedRooms).filter(room => String(room.zoomConfigId) === String(zoomConfigId))
   }
 
   createRoom(uniquePlayerId, roomId) {
@@ -75,6 +87,10 @@ export class RoomManager {
 
   getAllRoomIds() {
     return Object.values(this.joinedRooms).map(room => room.roomId)
+  }
+
+  getAllRooms() {
+    return Object.values(this.joinedRooms)
   }
 }
 
