@@ -49,6 +49,9 @@ export async function initStore() {
           emojiUsed: snapshot.PokerTables.emojiUsed,
           recentlyPlayedCashGames: snapshot.PokerTables.recentlyPlayedCashGames
         },
+        AuthStore: {
+          avatarId: snapshot.AuthStore.avatarId
+        },
         AppBannersStore: snapshot.AppBannersStore,
         AppConfigStore: snapshot.AppConfigStore,
         HomeTourneysListStore: snapshot.HomeTourneysListStore,
