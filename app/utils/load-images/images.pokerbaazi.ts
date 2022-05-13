@@ -770,4 +770,10 @@ export const images = {
   'image_ftd_release': getSource(require('../../components/how-to-card/assets/image-ftd-release.png')),
   'my_career_score': getSource(require('../../screens/lobby-game-profile/assets/score.png')),
   'my_career_clock': getSource(require('../../screens/lobby-game-profile/assets/clock.png')),
+
+  'image_cash_game_list_tag_1': getSource(require('../../screens/home-cash-games/assets/cash-table-no-tag.png')),
+  'image_cash_game_list_tag_2': getSource(require('../../screens/home-cash-games/assets/cash-table-no-tag.png')),
+  'image_cash_game_list_tag_3': getSource(require('../../screens/home-cash-games/assets/cash-table-no-tag.png')),
+  'image_cash_game_list_tag_4': getSource(require('../../screens/home-cash-games/assets/cash-table-no-tag.png')),
+  'image_cash_game_list_tag_5': getSource(require('../../screens/home-cash-games/assets/cash-table-no-tag.png')),
 }

@@ -96,9 +96,14 @@ export const HomeCashGamesGroupsListModel = types
       if (response && response.success) {
         self.filterDetails.setListType(listType)
         self.cashGameDetails.setListType(listType)
-        self.setList(response.list)
+        const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
+        const cashGameListWithTags = response.list.map((item) => {
+          const key = `${item.gameId}_${item.bigBlind}`
+          return { ...item, backgroundImageId: cashGameListTags[key] || 0 }
+        })
+        self.setList(cashGameListWithTags)
         self.isLoading = false
-        return response.list
+        return cashGameListWithTags
       } else {
         self.isFailed = true
         self.isLoading = false

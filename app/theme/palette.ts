@@ -469,6 +469,7 @@ export const palette = {
   yellowFFD: '#FFD221',
   yellowFFB: '#FFB50D',
   yellowFE: '#FEE45A',
+  yellow68: '#FFEB68',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',

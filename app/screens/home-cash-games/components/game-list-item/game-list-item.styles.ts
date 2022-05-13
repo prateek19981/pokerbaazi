@@ -151,6 +151,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black27,
   } as TextStyle,
 
+  ContentValueTag: {
+    paddingLeft: 20,
+    fontSize: 16,
+    lineHeight: 32,
+    fontFamily: fonts.medium,
+    opacity: 0.9,
+    color: colors.palette.yellow68,
+  } as TextStyle,
+
   ContentText: {
     fontSize: 10,
     fontFamily: fonts.regular,
@@ -265,4 +274,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 4,
     fontSize: 10,
   } as TextStyle,
+
+  CardBackground: {
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+    borderRadius: 12,
+    position: 'absolute',
+    height: '100%',
+    width: '100%',
+  } as ImageStyle
 })
