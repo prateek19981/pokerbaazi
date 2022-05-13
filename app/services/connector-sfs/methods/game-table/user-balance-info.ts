@@ -1,6 +1,6 @@
 import { USER_BALANCE_INFO } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 async function processUserBalanceInfo(this: SfsConnector, response) {
   const result: any = { success: true, balance: 0, maxBuyIn: 0, minBuyIn: 0 }

@@ -1,4 +1,4 @@
-import { Logger } from '../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import ApiService from '../network/api-service'
 import { BaseApiHandler, TwoStepVerificationStatusResponse, TwoStepVerificationStatusRequest } from '../network/api-types'

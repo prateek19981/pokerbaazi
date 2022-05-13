@@ -3,7 +3,7 @@ import * as RNFS from 'react-native-fs'
 
 import { Device } from '@utils'
 
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import { UpdateInfo, Options, Version } from './types'
 

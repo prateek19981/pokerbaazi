@@ -2,7 +2,7 @@ import { InAppBrowser } from 'react-native-inappbrowser-reborn'
 
 import { palette } from '@theme'
 
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const openFullInternalBrowser = async (url: string, headerColor: string = palette.blue04) => {
   try {

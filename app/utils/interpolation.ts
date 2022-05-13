@@ -1,7 +1,7 @@
 import { Animated, Easing } from 'react-native'
 import isNumber from 'lodash/isNumber'
 
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const findRange = (input: number, inputRange: ReadonlyArray<number>) => {
   let i

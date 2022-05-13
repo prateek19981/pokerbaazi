@@ -5,7 +5,7 @@ import EventEmitter from 'events'
 import { config } from '@config'
 import { hash } from '@utils'
 
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -66,12 +66,12 @@ import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
+import { sfsLoginDetails } from './sfs-login-details'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
-export const SFS_MANUAL_DISCONNECTION_MSG = SFS2X.ClientDisconnectionReason.MANUAL
-export const SFS_USER_KICK_MSG = SFS2X.ClientDisconnectionReason.KICK
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
+export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
 
 const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
@@ -244,6 +244,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
+          // const roomObject = this.sfs.getRoomByName(roomName)
+          // if (!roomObject?.containsUser(this.sfs.mySelf)) {
+          //   reject(new Error(`${roomName} not connected`))
+          // }
           this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
         } catch (err) {
           Logger.error(err)
@@ -516,26 +520,18 @@ export class SfsConnector extends SfSBaseConnector {
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   quitLobby = zoomLobbyQuitGame.requestMethod
 
-  static sessionId = null
-  static username = null
-  static firebaseToken = null
-
-  static setSessionId(sessionId) {
-    this.sessionId = sessionId
-  }
-
-  static setCredential(username, firebaseToken) {
-    this.username = username
-    this.firebaseToken = firebaseToken
-  }
-
   get isConnected() {
     return this.connected
   }
 
   async initSFS(username?, firebaseToken?) {
     if (firebaseToken && username) {
-      SfsConnector.setCredential(username, firebaseToken)
+      if (firebaseToken === sfsLoginDetails.firebaseToken && this.willReconnect) {
+        this.willReconnect = false
+        this.disconnect()
+        return
+      }
+      sfsLoginDetails.setCredential(username, firebaseToken)
     }
 
     Logger.log(`InitSfs values : IsConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
@@ -708,7 +704,6 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
-    this.sfs.enableLagMonitor(false)
   }
 
   removeSfsEventListener(eventName, listenerName) {
@@ -743,7 +738,7 @@ export class SfsConnector extends SfSBaseConnector {
     } else {
       Logger.log(`Disconnected from ${this.address}`)
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
-        SfsConnector.setSessionId(null)
+        sfsLoginDetails.setSessionId(null)
       }
       if (!this.willReconnect) {
         this.removeAllListeners()
@@ -757,13 +752,15 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (SfsConnector.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
-        this.loginRequest(SfsConnector.username, SfsConnector.sessionId, SfsConnector.firebaseToken)
+      if (sfsLoginDetails.sessionId && this.address !== SFS_LOBBY_CONNECTOR_PORT) {
+        this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
       } else {
-        this.loginRequest(SfsConnector.username, null, SfsConnector.firebaseToken)
+        this.loginRequest(sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
       }
       Logger.log(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
+      Logger.info('reconnectAttemptCount', this.reconnectAttemptCount)
+      Logger.info('reconnectAttemptCount condition', this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts)
       this.connected = false
       this.isLoginInProgress = false
       this.isConnectionInProgress = false
@@ -771,7 +768,7 @@ export class SfsConnector extends SfSBaseConnector {
       ++this.reconnectAttemptCount
       this.emit('connection_failed')
       if (this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts) {
-        this.emit('disconnected', 'Connection failed to Server')
+        this.emit('disconnected', SFS_UNKNOWN_DISCONNECTION)
       }
     }
   }
@@ -791,7 +788,7 @@ export class SfsConnector extends SfSBaseConnector {
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
       this.joinRoomRequest(LOBBY_ROOM_NAME)
     }
-    if (!SfsConnector.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
+    if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       Logger.log('serverRoomSetMap', serverRoomSetMap)
@@ -814,7 +811,7 @@ export class SfsConnector extends SfSBaseConnector {
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
 
-      SfsConnector.setSessionId(sessionId)
+      sfsLoginDetails.setSessionId(sessionId)
     }
     // this.emit('login_success', evtParams)
   }
@@ -901,7 +898,7 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onRoomJoinError(evtParams: any) {
+  onRoomJoinError(evtParams:any) {
     Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
     this.emit('room_join_error', evtParams)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
@@ -920,7 +917,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.removeAllSfsListeners()
       // when reconnecting we want to get the latest session id from main lobby
       if (this.address === SFS_LOBBY_CONNECTOR_PORT) {
-        SfsConnector.setSessionId(null)
+        sfsLoginDetails.setSessionId(null)
       }
       this.connected = false
       this.initSFS()

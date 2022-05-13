@@ -1,7 +1,8 @@
-import { RoomHandler, SfsConnector } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { SEAT_REQUEST, USER_ACTION_REQUEST } from '../sfs-connector-methods'
 import { ACTION_ID } from '../../constants'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 function callUserAction(this: RoomHandler, id, potValue?) {
   const params = {
@@ -68,7 +69,7 @@ function processUserCallAction(this: RoomHandler, params: any) {
   // this.fireDataEvent('table-update-pot', totalPot)
 
   // Animation events
-  if (this.parseString(params.userName) === SfsConnector.username) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -91,7 +92,7 @@ function processUserAllInAction(this: RoomHandler, params: any) {
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
-  if (this.parseString(params.userName) === SfsConnector.username) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // username to be changed to userId later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -109,7 +110,7 @@ function gameCheckAction(this: RoomHandler, params: any) {
   stopSpinner.timestamp = params.timestamp
 
   // Animation events
-  if (this.parseString(params.userName) === SfsConnector.username) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -133,7 +134,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   this.fireDataEvent('table-player-fold-action', userStatus)
 
   // Animation events
-  if (this.parseString(params.userName) === SfsConnector.username) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -141,7 +142,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
 
-  if (userStatus.isFolded && this.parseString(params.userName) === SfsConnector.username) {
+  if (userStatus.isFolded && this.parseString(params.userName) === sfsLoginDetails.username) {
     this.fireAnimationEvent('table-deal-cards-dim-cards', foldDetails)
   } else {
     this.fireAnimationEvent('table-deal-cards-remove-cards', foldDetails)
@@ -161,7 +162,7 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
   this.fireDataEvent('table-bet-chips', betChips)
 
   // Animation events
-  if (this.parseString(params.userName) === SfsConnector.username) {
+  if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
   }
@@ -175,7 +176,7 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
 // function processUserSitoutAction(this:RoomHandler, params:any) {
 //   const userStatus = getUserStatusInfo.call(this, params)
 //
-//   if (this.parseString(params.userName) === SfsConnector.username) {
+//   if (this.parseString(params.userName) === sfsLoginDetails.username) {
 //     // change userid condition later
 //     const reJoin = { isAutoSitout: false }
 //     if (this.parseFloat(params.userChips) === 0) {

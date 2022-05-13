@@ -1,6 +1,6 @@
 import { NativeModules, PermissionsAndroid } from 'react-native'
 import { Sentry } from '../services/sentry'
-import { Device } from './device'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,

@@ -1,9 +1,10 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
-import { RoomHandler, joinedZoomLobby, SfsConnector } from '../../connector'
+import { RoomHandler, joinedZoomLobby } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { sfsLoginDetails } from '../../sfs-login-details'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -115,7 +116,11 @@ function getGameNumberOfCards(this:RoomHandler) {
 }
 
 function getUserData(this: RoomHandler, username) {
+  console.log(this.sfs, '-----')
+  console.log(this?.sfs?.userManager.getUserList(), '----userlist---')
+  console.log(this?.sfs?.userManager.getUserCount(), '-----usercount-----')
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
+  console.log('userinroom-----', userInRoom)
   const result = { avatarId: null, userId: null, level: null, device: null, location: null }
   if (userInRoom) {
     const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
@@ -124,6 +129,8 @@ function getUserData(this: RoomHandler, username) {
     const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
       ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
       : null
+    console.log(userThemeSettings, sfsUserSpecificData)
+
     if (userThemeSettings) {
       result.avatarId = userThemeSettings.avatarImage
       result.userId = userThemeSettings.userId
@@ -149,13 +156,13 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
     Logger.log(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
     Logger.log(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
-      userList = userList.filter(user => user.userName === SfsConnector.username)
+      userList = userList.filter(user => user.userName === sfsLoginDetails.username)
     }
 
     userList.forEach((user) => {
       const state = user.lastAction?.toLowerCase() ?? 'none'
       let cards
-      if (user.userName === SfsConnector.username) {
+      if (user.userName === sfsLoginDetails.username) {
         cards = getFormattedCards.call(this, currentUserCards)
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
@@ -375,10 +382,12 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
   const isTableShifted = this.isTableShifted
 
-  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === SfsConnector.username) ?? []
+  const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
+  const gameOptionRitChecked = this.parseBool(params.runItTwiceResponseData?.runItTwice)
+  const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
 
   return {
     availableExtraTime: this.parseInt(this.roomProperties.extraTime),
@@ -404,7 +413,10 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isPracticeGame,
     isCashGame,
     isZoomGame,
-    isTableShifted
+    isTableShifted,
+    sitOutNextHand: false,
+    gameOptionRitChecked,
+    gameOptionStraddleChecked
   }
 }
 
@@ -413,7 +425,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     const userList = params.seatInfoRsponseData.seatResponseDataList
-    const user = userList.find(_user => _user.username === SfsConnector.username)
+    const user = userList.find(_user => _user.username === sfsLoginDetails.username)
 
     if (user) {
       if (user.caption === 'Sitout') { result.isSitOut = true }
@@ -561,14 +573,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameRitAllowed,
       gameStraddleAllowed,
       isAutoSitout,
-      gameOptionAutoReBuyChecked,
-      gameOptionAutoDoubleReBuyChecked,
-      gameOptionAutoAddOnChecked,
-      gameAddOn,
-      gameAutoReBuyAllowed,
-      gameAutoDoubleReBuyAllowed,
-      gameAutoAddOnAllowed,
-      gameReBuyAllowed,
       gameLevel,
       showHandStrength,
       sitOutNextHand,
@@ -620,9 +624,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameOptionStraddleChecked = gameOptionStraddleChecked
     gameState.gameRitAllowed = gameRitAllowed
     gameState.gameStraddleAllowed = gameStraddleAllowed
-    gameState.gameOptionAutoReBuyChecked = gameOptionAutoReBuyChecked
-    gameState.gameOptionAutoDoubleReBuyChecked = gameOptionAutoDoubleReBuyChecked
-    gameState.gameOptionAutoAddOnChecked = gameOptionAutoAddOnChecked
     gameState.gameTotalPotAmount = gameTotalPotAmount
     gameState.gamePots = gamePots
     gameState.gamePotsRit = gamePotsRit
@@ -641,14 +642,10 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameHandId = gameHandId
     gameState.tableThemeId = isZoomGame && 'Zoom'
 
-    gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
-    gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
-    gameState.gameReBuyAllowed = gameReBuyAllowed
     gameState.handStrength = handStrength
     gameState.isInit = isInit
 
     gameState.gameLevel = gameLevel
-    gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
     gameState.gameBigBlind = gameBigBlind
     gameState.gameSmallBlind = gameSmallBlind
     gameState.gameAntiBankingTime = gameAntiBankingTime
@@ -732,13 +729,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
     } else {
       this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
-    }
-
-    // Show/Hide addOn button
-    if (gameAddOn) {
-      this.fireAnimationEvent('table-add-on-action-show', hideMessageState)
-    } else {
-      this.fireAnimationEvent('table-add-on-action-hide', hideMessageState)
     }
 
     // Show/Hide rejoin

@@ -2,7 +2,7 @@ import analytics from '@react-native-firebase/analytics'
 
 import { config } from '@config'
 
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '../services/sentry'
 import { CleverTap } from '../services/clevertap'
 import { Shield } from '../services/shield-io'
@@ -12,8 +12,8 @@ import { getCommonParams } from './oauth-params'
 import { Storage } from './storage'
 import { RNBranch } from './rn-branch'
 import { RNFbsdk } from './rn-fbsdk'
-import { Device } from './device'
-import { DATE_FORMAT, getFormattedDate } from './date'
+import { Device } from '@baazi-games/rn-utils-device'
+import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 export const TRACK_EVENTS = {
   USER_REGISTER: 'user_register',

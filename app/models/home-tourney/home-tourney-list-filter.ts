@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { checkUpcomingTourney } from '../../utils/date'
+import { checkUpcomingTourney } from '@baazi-games/js-common-utils'
 import { TOURNEY_LIST_STATUS } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']

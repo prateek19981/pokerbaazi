@@ -1,7 +1,7 @@
 import RealAsyncStorage from '@react-native-async-storage/async-storage'
 import * as Keychain from 'react-native-keychain'
 
-import { Logger } from '../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 /**
  * Saves a string to storage.

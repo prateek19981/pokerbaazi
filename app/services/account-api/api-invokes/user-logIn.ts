@@ -2,7 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, UserLoginRequest, UserLoginResponse } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { Logger } from '../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export class UserLogIn implements BaseApiHandler {
   /**
