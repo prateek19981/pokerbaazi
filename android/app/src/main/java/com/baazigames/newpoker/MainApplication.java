@@ -99,6 +99,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
     CleverTapAPI.getDefaultInstance(this).setCTPushNotificationListener(this);
+    RNBranchModule.setRequestMetadata("$clevertap_attribution_id", CleverTapAPI.getDefaultInstance(this).getCleverTapID());
     RNBranchModule.getAutoInstance(this);
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);

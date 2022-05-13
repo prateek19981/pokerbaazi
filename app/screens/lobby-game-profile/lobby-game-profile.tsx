@@ -11,6 +11,7 @@ import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { useStores } from '@models'
+import { Zoom } from './components/zoom/zoom'
 
 const HEADER_MAX_HEIGHT = 244
 const HEADER_MIN_HEIGHT = 66 + 30
@@ -27,6 +28,7 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
 
   const tabs: any[] = [
     { name: 'Cash Games', component: <CashGames userId={userId}/> },
+    { name: 'Flash', component: <Zoom userId={userId}/> },
     { name: 'Tournaments', component: <Tournaments userId={userId}/> },
     { name: 'Career ', component: <Career userId={userId} /> },
   ]

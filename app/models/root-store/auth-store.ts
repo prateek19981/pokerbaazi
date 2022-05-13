@@ -40,6 +40,7 @@ import { config } from '@config'
 const authProps = {
   sessionId: types.maybeNull(types.string),
   userId: types.maybeNull(types.number),
+  avatarId: types.optional(types.number, 1),
 }
 
 const authInstance = () => ({
@@ -49,7 +50,6 @@ const authInstance = () => ({
   autoLogout: false,
   userNickname: '',
   userBalance: 0,
-  avatarId: 1,
   userLevel: 'Bronze',
   totalPlayers: 0,
   totalTournaments: 0,
@@ -537,6 +537,8 @@ const authSessionActions = (self) => ({
       self.isVerified = true
       self.avatarId = 1
       self.userNickname = ''
+      self.isLocationAllowed = true
+      self.isDeviceParamsAllowed = true
     }
   }),
 

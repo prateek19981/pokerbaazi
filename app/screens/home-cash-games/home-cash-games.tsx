@@ -124,10 +124,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const fetchData = useRef(async () => {
-    await Promise.all([
-      await store.HomeCashGamesGroupsStore.fetchZoomList(),
-      await store.HomeCashGamesGroupsStore.fetch(gameListType)
-    ])
+    const fetchListArr = [await store.HomeCashGamesGroupsStore.fetch(gameListType)]
+    if (isCashGames) {
+      fetchListArr.push(await store.HomeCashGamesGroupsStore.fetchZoomList())
+    }
+    await Promise.all(fetchListArr)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -209,7 +210,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  const keyExtractor = useRef((item) => item.id).current
+  const keyExtractor = useRef((item, index) => `cash-game-item-${item.id}-${index}`).current
 
   return (
     <View style={styles.Container}>

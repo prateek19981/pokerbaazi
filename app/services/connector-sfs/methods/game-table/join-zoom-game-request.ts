@@ -2,7 +2,7 @@ import { v4 as uuid } from 'uuid'
 
 import { ZOOM_JOIN_GAME_REQUEST, ZOOM_JOIN_TABLE_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 async function processJoinTable(this: SfsConnector, response) {
   const result = {

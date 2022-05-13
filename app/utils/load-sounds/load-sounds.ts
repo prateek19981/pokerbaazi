@@ -3,7 +3,7 @@ import { config } from '@config'
 
 import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 import { Sentry } from '../../services/sentry'
-import { Logger } from '../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const sounds = {
   check: { file: require('./sounds/player-action-check.mp3'), title: 'Check', icon: '', count: 1 },

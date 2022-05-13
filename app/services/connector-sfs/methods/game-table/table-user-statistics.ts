@@ -1,6 +1,6 @@
 import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserStatistics(this: SfsConnector, params) {
   const source = params
@@ -25,6 +25,11 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number,
   try {
     const params = {
       id: uniquePlayerId,
+    }
+    const roomObject = this.sfs.getRoomByName(roomName)
+
+    if (!roomObject?.containsUser(this.sfs.mySelf)) {
+      throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
       USER_STATISTICS_REQUEST,

@@ -1,7 +1,7 @@
 import { StatusBar } from 'react-native'
 
 import { translate } from '@translate'
-import { Device } from '../utils/device'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const TRANSACTION_ANIMATION_DURATION = 250
 

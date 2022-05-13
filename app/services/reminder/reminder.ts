@@ -3,7 +3,7 @@ import { Platform } from 'react-native'
 
 import { DATE_FORMAT, getDuration, isEmpty, Storage, subtractFromDate, TIME_HANDS } from '@utils'
 import { DIALOG_STATE } from '@constants'
-import { Logger } from '../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export class Reminder {
   static _instance: Reminder

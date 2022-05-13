@@ -1,6 +1,6 @@
 import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
-import { Logger } from '../../../logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserProfitLoss(this: SfsConnector, response) {
   if (response.userProfitList) {
@@ -17,6 +17,11 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number,
   try {
     const params = {
       id: uniquePlayerId,
+    }
+    const roomObject = this.sfs.getRoomByName(roomName)
+
+    if (!roomObject?.containsUser(this.sfs.mySelf)) {
+      throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
       USERS_PROFIT_LOSS_REQUEST,

@@ -733,6 +733,7 @@ export const PlayerInfo = memo(
           renderItem={renderItem}
           keyExtractor={item => `${item.id}`}
           maxToRenderPerBatch={8}
+          columnWrapperStyle={styles.EmojiColumnContainer}
         />
       )
     }

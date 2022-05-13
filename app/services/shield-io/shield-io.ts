@@ -1,6 +1,5 @@
 import { NativeEventEmitter, NativeModules } from 'react-native'
 import { config } from '@config'
-import { Device } from '../../utils/device'
 import { Sentry } from '../sentry'
 
 export enum ShieldEventsName {
@@ -31,9 +30,7 @@ export const Shield = {
 
   initShieldModule: () => {
     try {
-      if (Device.isAndroid) {
-        ShieldModule.initShield(config.SHIELD_CONFIG.SITE_ID, config.SHIELD_CONFIG.SECRET_KEY)
-      }
+      ShieldModule.initShield(config.SHIELD_CONFIG.SITE_ID, config.SHIELD_CONFIG.SECRET_KEY)
     } catch (err) {
       Sentry.log(`ShieldModule Error initShield: ${err}`)
     }
@@ -42,10 +39,8 @@ export const Shield = {
   getSessionId: async () => {
     let sessionId = ""
     try {
-      if (Device.isAndroid) {
-        sessionId = await ShieldModule.getSessionId()
-        // Logger.log('shield sessionId', sessionId)
-      }
+      sessionId = await ShieldModule.getSessionId()
+      // Logger.info('shield sessionId', sessionId)
       return sessionId
     } catch (err) {
       Sentry.log(`ShieldModule Error getSessionId: ${err}`)
@@ -55,42 +50,37 @@ export const Shield = {
 
   sendShieldAttributes: async (screenName = "", userId, username, method, deviceParams) => {
     try {
-      if (Device.isAndroid) {
-        const data = {
-          user_id: String(userId || ''),
-          username: String(username || ''),
-          method: String(method || ''),
-        }
-        ShieldModule.sendAttributes(screenName, data)
-        // Logger.log('ShieldModule Success sendShieldAttributes', data)
+      const data = {
+        user_id: String(userId || ''),
+        username: String(username || ''),
+        method: String(method || ''),
       }
+      ShieldModule.sendAttributes(screenName, data)
+      // Logger.info('ShieldModule Success sendShieldAttributes', data)
     } catch (err) {
-      // Logger.log('ShieldModule Error sendShieldAttributes', err)
+      // Logger.error('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
   },
 
   addDeviceResultsListener: async (listener) => {
     try {
-      if (Device.isAndroid) {
-        const shieldEvents = new NativeEventEmitter(ShieldModule)
-        shieldEvents.addListener(
-          ShieldEventsName.ShieldDeviceResultSuccess,
-          (data) => {
-            // Logger.log(ShieldEventsName.ShieldDeviceResultSuccess, data)
-            listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
-          }
-        )
-        shieldEvents.addListener(
-          ShieldEventsName.ShieldDeviceResultFailure,
-          (error) => {
-            // Logger.error(ShieldEventsName.ShieldDeviceResultFailure, error)
-            listener(ShieldEventsName.ShieldDeviceResultFailure, error)
-          }
-        )
-        return shieldEvents
-      }
-      return false
+      const shieldEvents = new NativeEventEmitter(ShieldModule)
+      shieldEvents.addListener(
+        ShieldEventsName.ShieldDeviceResultSuccess,
+        (data) => {
+          // Logger.info(ShieldEventsName.ShieldDeviceResultSuccess, data)
+          listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
+        }
+      )
+      shieldEvents.addListener(
+        ShieldEventsName.ShieldDeviceResultFailure,
+        (error) => {
+          // Logger.error(ShieldEventsName.ShieldDeviceResultFailure, error)
+          listener(ShieldEventsName.ShieldDeviceResultFailure, error)
+        }
+      )
+      return shieldEvents
     } catch (err) {
       // Logger.log('ShieldModule Error addDeviceResultsListener', err)
       Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)

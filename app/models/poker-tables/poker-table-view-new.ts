@@ -5,10 +5,11 @@ import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
-import { Logger } from '../../services/logger'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { translate } from '@translate'
+import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 
 export enum CONNECT_STATUS {
   DISCONNECT = 0,
@@ -133,17 +134,23 @@ const pokerTableModelHooks = (self) => ({
       self.env.sfsConnector[address] = self.env.getSfsLobbyConnector()
     }
     self.initializeRoom()
-    self.rootStore.sfsMainLobbyConnector?.on('login_success', self.lobbyConnectedListener)
-    self.rootStore.sfsMainLobbyConnector?.on('disconnected', self.lobbyDisconnectedListener)
-    self.connector.on('connected', self.connectedListener)
-    self.connector.on('disconnected', self.disconnectedListener)
-    self.connector.on('connection_failed', self.disconnectedListener)
-    self.connector.on('login_success', self.loginSuccessListener)
-    self.connector.on('room_join_error', self.roomJoinFailureListener)
-    self.room.on('auto_quit_table', self.quitTableListener)
+    // if (!self.rootStore.sfsMainLobbyConnector?.listeners('login_success').length) {
+    //   self.rootStore.sfsMainLobbyConnector?.on('login_success', self.lobbyConnectedListener)
+    //   self.rootStore.sfsMainLobbyConnector?.on('disconnected', self.lobbyDisconnectedListener)
+    // }
+    if (!self.connector?.listeners('connected').length) {
+      self.connector.on('connected', self.connectedListener)
+      self.connector.on('disconnected', self.disconnectedListener)
+      self.connector.on('connection_failed', self.disconnectedListener)
+      self.connector.on('login_success', self.loginSuccessListener)
+      self.connector.on('room_join_error', self.roomJoinFailureListener)
+    }
+    if (!self.room.listeners('auto_quit_table').length) {
+      self.room.on('auto_quit_table', self.quitTableListener)
+    }
     Logger.log('Initialize connector event listener', self.connector.listeners)
     Logger.log('Initialize connector Room event listener', self.room.listeners)
-    if (self.room.listeners('zoom-lobby-player-status').length === 0) {
+    if (!self.room.listeners('zoom-lobby-player-status').length) {
       self.room.on('zoom-lobby-player-status', self.sitOutListener)
     }
   },
@@ -173,7 +180,7 @@ const pokerTableModelHooks = (self) => ({
         seatId,
         userId: self.rootStore.AuthStore.userId,
         avatarId: self.rootStore.AuthStore.avatarId,
-        username: SfsConnector.username,
+        username: sfsLoginDetails.username,
         stake: self.startingPlayerChips,
         level: '',
         device: '',
@@ -301,7 +308,7 @@ const pokerTableModelHooks = (self) => ({
       } else {
         self.setInitialized(true)
         const playerHide = { timestamp: null, seatId: 0 }
-        const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+        const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
         if (seatId) {
           playerHide.seatId = seatId
         }
@@ -311,8 +318,8 @@ const pokerTableModelHooks = (self) => ({
         self.room.fireAnimationEvent('table-tourney-message-show', {
           gameTableMessagesDetails: {
             hideMessage: false,
-            message: translate(`tableTourneyMessages.tableClosed`)
-          }
+            message: translate(`tableTourneyMessages.tableClosed`),
+          },
         })
       }
     }
@@ -329,7 +336,7 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
 
           if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
-            const currentUserName = SfsConnector.username
+            const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
                 .filter((users) => users.username !== currentUserName)
@@ -343,7 +350,7 @@ const pokerTableModelHooks = (self) => ({
               timestamp: null,
             })
           } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
-            const currentUserName = SfsConnector.username
+            const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
                 .filter((users) => users.username !== currentUserName)
@@ -373,7 +380,7 @@ const pokerTableModelHooks = (self) => ({
 
   sitOutListener: (data) => {
     if (isAlive(self)) {
-      const currentUserName = SfsConnector.username
+      const currentUserName = sfsLoginDetails.username
       Logger.log('sitOutListener currentUserName', currentUserName)
       Logger.log('sitOutListener data', data)
       Logger.log('sitOutListener self.room.userList', self.room?.userList)
@@ -384,6 +391,7 @@ const pokerTableModelHooks = (self) => ({
         if (currentUser.caption === 'Sitout') {
           Logger.log('sitOutListener caption is sitout')
           self.room.setSeatAnimShown(false)
+          self.room.fireAnimationEvent('table-reset', { timestamp: null })
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-zoom-players-hide', {
@@ -470,12 +478,13 @@ const pokerTableModelHooks = (self) => ({
       const currentIndex = self.rootStore.PokerTables.openTables.findIndex(table => table.roomId === self.roomId)
       const roomId = `Zoom-buy-in-${currentIndex}`
       const playerHide = { timestamp: null, seatId: 0 }
-      const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+      const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
       if (seatId) {
         playerHide.seatId = seatId
       }
       self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
+      self.room.fireAnimationEvent('table-reset', { timestamp: null })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -490,7 +499,7 @@ const pokerTableModelHooks = (self) => ({
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
       const playerHide = { timestamp: null, seatId: 0 }
-      const seatId = self.room.userList.find(user => user.username === SfsConnector.username)?.seatId
+      const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
       if (seatId) {
         playerHide.seatId = seatId
       }
