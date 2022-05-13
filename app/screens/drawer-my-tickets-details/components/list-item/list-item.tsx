@@ -3,13 +3,15 @@ import { Animated, Easing, Text, View } from 'react-native'
 
 import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getDurationFromNow, images } from '@utils'
-import { Icon } from '@theme'
+import { Icon, useTheme } from '@theme'
 
 import { ListItemComponentProps } from './list-item.props'
-import { styles } from './list-item.styles'
+import { makeStyles } from './list-item.styles'
 
 const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (props) => {
   const { item, tournamentDate, buyIn } = props
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const [isExpanded, setIsExpanded] = useState(false)
   const animatedValue = useRef(new Animated.Value(0)).current
@@ -38,7 +40,7 @@ const ListItemComponent: React.FunctionComponent<ListItemComponentProps> = (prop
         },
       ],
     }}>
-      <Icon name={'table-arrow-down'} size={10} />
+      <Icon style={styles.Arrow} name={'table-arrow-down'} size={10} />
     </Animated.View>
   ), [animatedValue])
 

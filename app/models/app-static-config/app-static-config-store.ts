@@ -24,6 +24,7 @@ import { biometricsConfig } from './static-biometrics-config'
 import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
+import { cashGameTagConfig } from './cash-game-tag-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -46,6 +47,7 @@ export const AppStaticConfigData = {
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
+  cashGameTagConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -84,9 +86,20 @@ export const AppStaticConfigModel = types
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
-    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig)
+    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
+    cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig)
   })
   .extend(withRootStore)
+  .views((self) => ({
+    get cashGameListTags() {
+      let tableTags = {}
+      self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
+        const key = `${tagInfoItem.gameId}_${tagInfoItem.bigBlind}`
+        tableTags = { ...tableTags, [key]: tagInfoItem.backGroundImageValue }
+      })
+      return tableTags
+    }
+  }))
   .actions((self) => ({
     toggleRewards: () => {
       self.rewardsConfig = { rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
@@ -152,6 +165,8 @@ export const AppStaticConfigModel = types
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 
           if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
+
+          if (data.cashGameTagConfig) self.cashGameTagConfig = data.cashGameTagConfig
 
           if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
 

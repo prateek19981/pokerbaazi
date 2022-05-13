@@ -1,8 +1,8 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => StyleSheet.create({
   Container: {
     zIndex: 1
   } as ViewStyle,
@@ -32,7 +32,7 @@ export const styles = StyleSheet.create({
     fontSize: 15,
     textAlign: 'left',
     fontFamily: fonts.medium,
-    color: colors.palette.black933,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
   } as TextStyle,
 
   MiddleContent: {
@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     textAlign: 'left',
     fontFamily: fonts.medium,
-    color: colors.palette.black933,
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
   } as TextStyle,
 
   AnimationContainer: {
@@ -67,6 +67,7 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     lineHeight: 23,
+    color: isDark ? colors.palette.white : colors.palette.black
   } as TextStyle,
 
   ContentText: {
@@ -86,5 +87,9 @@ export const styles = StyleSheet.create({
     marginRight: 5,
     height: 16,
     width: 16,
-  } as ImageStyle
+  } as ImageStyle,
+
+  Arrow: {
+    color: isDark ? colors.palette.white : colors.palette.grey9E
+  }
 })

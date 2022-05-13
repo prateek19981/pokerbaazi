@@ -48,6 +48,8 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             smallBlind: this.parseFloat(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
             minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            // TODO - Please uncomment next line when api are updated by game server team
+            // cashGameTags: this.parseInt(tableInfo.cashGameTags),
             listType: gameVariant
           })
         }

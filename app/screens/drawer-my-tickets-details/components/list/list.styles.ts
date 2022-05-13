@@ -2,7 +2,7 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => StyleSheet.create({
   Container: {
     flex: 1,
     marginTop: 0,
@@ -20,6 +20,7 @@ export const styles = StyleSheet.create({
     paddingBottom: 11,
     marginLeft: 16,
     fontSize: 14,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.white : colors.palette.black
   } as ViewStyle
 })
