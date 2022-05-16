@@ -1,6 +1,7 @@
 import { NativeEventEmitter, NativeModules } from 'react-native'
 import { config } from '@config'
 import { Sentry } from '../sentry'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export enum ShieldEventsName {
   ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',
@@ -30,6 +31,7 @@ export const Shield = {
 
   initShieldModule: () => {
     try {
+      if (!Device.isAndroid) return
       ShieldModule.initShield(config.SHIELD_CONFIG.SITE_ID, config.SHIELD_CONFIG.SECRET_KEY)
     } catch (err) {
       Sentry.log(`ShieldModule Error initShield: ${err}`)
@@ -39,6 +41,7 @@ export const Shield = {
   getSessionId: async () => {
     let sessionId = ""
     try {
+      if (!Device.isAndroid) return sessionId
       sessionId = await ShieldModule.getSessionId()
       // Logger.info('shield sessionId', sessionId)
       return sessionId
@@ -50,6 +53,7 @@ export const Shield = {
 
   sendShieldAttributes: async (screenName = "", userId, username, method, deviceParams) => {
     try {
+      if (!Device.isAndroid) return
       const data = {
         user_id: String(userId || ''),
         username: String(username || ''),
@@ -61,30 +65,30 @@ export const Shield = {
       // Logger.error('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
-  },
-
-  addDeviceResultsListener: async (listener) => {
-    try {
-      const shieldEvents = new NativeEventEmitter(ShieldModule)
-      shieldEvents.addListener(
-        ShieldEventsName.ShieldDeviceResultSuccess,
-        (data) => {
-          // Logger.info(ShieldEventsName.ShieldDeviceResultSuccess, data)
-          listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
-        }
-      )
-      shieldEvents.addListener(
-        ShieldEventsName.ShieldDeviceResultFailure,
-        (error) => {
-          // Logger.error(ShieldEventsName.ShieldDeviceResultFailure, error)
-          listener(ShieldEventsName.ShieldDeviceResultFailure, error)
-        }
-      )
-      return shieldEvents
-    } catch (err) {
-      // Logger.log('ShieldModule Error addDeviceResultsListener', err)
-      Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
-      return false
-    }
   }
+
+  // addDeviceResultsListener: async (listener) => {
+  //   try {
+  //     const shieldEvents = new NativeEventEmitter(ShieldModule)
+  //     shieldEvents.addListener(
+  //       ShieldEventsName.ShieldDeviceResultSuccess,
+  //       (data) => {
+  //         // Logger.info(ShieldEventsName.ShieldDeviceResultSuccess, data)
+  //         listener(ShieldEventsName.ShieldDeviceResultSuccess, data)
+  //       }
+  //     )
+  //     shieldEvents.addListener(
+  //       ShieldEventsName.ShieldDeviceResultFailure,
+  //       (error) => {
+  //         // Logger.error(ShieldEventsName.ShieldDeviceResultFailure, error)
+  //         listener(ShieldEventsName.ShieldDeviceResultFailure, error)
+  //       }
+  //     )
+  //     return shieldEvents
+  //   } catch (err) {
+  //     // Logger.log('ShieldModule Error addDeviceResultsListener', err)
+  //     Sentry.log(`ShieldModule Error addDeviceResultsListener: ${err}`)
+  //     return false
+  //   }
+  // }
 }
