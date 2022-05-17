@@ -607,6 +607,7 @@ PODS:
   - Sentry (7.11.0):
     - Sentry/Core (= 7.11.0)
   - Sentry/Core (7.11.0)
+  - ShieldFraud (1.5.13)
   - SimplFingerPrint (1.0.6)
   - SSZipArchive (2.2.3)
   - UMAppLoader (2.2.0)
@@ -710,6 +711,7 @@ DEPENDENCIES:
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
   - RNZipArchive (from `../node_modules/react-native-zip-archive`)
+  - ShieldFraud
   - UMAppLoader (from `../node_modules/unimodules-app-loader/ios`)
   - "UMCore (from `../node_modules/@unimodules/core/ios`)"
   - "UMReactNativeAdapter (from `../node_modules/@unimodules/react-native-adapter/ios`)"
@@ -751,6 +753,7 @@ SPEC REPOS:
     - SDWebImage
     - SDWebImageWebPCoder
     - Sentry
+    - ShieldFraud
     - SimplFingerPrint
     - SSZipArchive
 
@@ -1052,6 +1055,7 @@ SPEC CHECKSUMS:
   SDWebImage: 0905f1b7760fc8ac4198cae0036600d67478751e
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 0c5cd63d714187b4a39c331c1f0eb04ba7868341
+  ShieldFraud: 6f3d873421779df8cb48db7b799f23c2612b33b1
   SimplFingerPrint: 0ccbfb8dfa4f931863c6c8bf31f74d1aad4ad2ab
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   UMAppLoader: 21af63390e55c82e037fb9752d93114a80ecf16e
@@ -1060,6 +1064,6 @@ SPEC CHECKSUMS:
   UMTaskManagerInterface: 2be431101b73604e64fbfffcf759336f9d8fccbb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
 
-PODFILE CHECKSUM: 75cfbfad1bfe54875e54d368ba36da64805d4cf9
+PODFILE CHECKSUM: dd0e67dc3cd76a6229dafd622d5e908459d4412b
 
 COCOAPODS: 1.11.3

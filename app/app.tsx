@@ -64,19 +64,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
 
-  // const onShieldDeviceResults = useRef(async (eventName, /* data */) => {
-  //   if (eventName === ShieldEventsName.ShieldDeviceResultSuccess) {
-  //     // Logger.log('onShieldDeviceResults data', data)
-  //     // if (await Shield.restrictAppAccess(data)) {
-  //     //   appBlockModalRef.current && appBlockModalRef.current.blockAppAccess()
-  //     // }
-  //   } else if (eventName === ShieldEventsName.ShieldDeviceResultFailure) {
-  //     // Logger.log('error', data)
-  //   } else {
-  //     // Logger.log('Shield incorrect eventName received', eventName, data)
-  //   }
-  // }).current
-
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
     if (!store) return
 
@@ -256,7 +243,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           } else {
             // Initial checks complete
             Shield.initShieldModule()
-            // Shield.addDeviceResultsListener(onShieldDeviceResults)
             await startApp()
           }
         }

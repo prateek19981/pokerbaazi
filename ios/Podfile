@@ -83,7 +83,7 @@ target 'NewPokerBase' do
   pod 'Permission-AppTrackingTransparency', :path => "#{permissions_path}/AppTrackingTransparency"
   pod 'Permission-Microphone', :path => "#{permissions_path}/Microphone"
 
-#   # Pods for ShieldFraud
-#   pod 'ShieldFraud'
+  # Pods for ShieldFraud
+  pod 'ShieldFraud'
 
 end
