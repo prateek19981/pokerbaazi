@@ -31,6 +31,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginTop: 20,
     textAlign: 'center',
+    width: '70%',
   } as TextStyle,
 
   PokerBaaziImage: {
