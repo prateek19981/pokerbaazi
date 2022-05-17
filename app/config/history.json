@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-05-17T05:58:04.624Z",
+    "version": "2.2.48+staging-test.hard",
+    "changes": [
+      "Build deployed with reveted code"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.48.apk"
+  },
+  {
     "time": "2022-05-09T10:44:59.372Z",
     "version": "2.2.44+staging-prod.hard",
     "changes": [
