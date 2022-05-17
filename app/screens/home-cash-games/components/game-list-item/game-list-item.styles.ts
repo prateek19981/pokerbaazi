@@ -199,7 +199,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 6,
     position: 'absolute',
     top: 15,
-    left: 8
+    left: 8,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardViewCustomPractice: {
