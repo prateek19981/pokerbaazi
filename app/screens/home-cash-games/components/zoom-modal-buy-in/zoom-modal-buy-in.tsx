@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, StatusBar, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Keyboard, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@components'
@@ -403,7 +403,6 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     Logger.log(data)
     showModalLoader()
     zoomGameBuyIn.current?.show()
-    StatusBar.setHidden(false)
     let updatedData = data
     try { // No need to join lobby again in case of join similar
       if (!data.alreadyJoined) {
@@ -423,7 +422,6 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   }).current
 
   const hide = useRef((handleModal = true) => {
-    StatusBar.setHidden(true)
     Keyboard.dismiss()
     zoomGameBuyIn.current?.hide()
     handleModal && store.PokerTables.leaveZoomLobby()
