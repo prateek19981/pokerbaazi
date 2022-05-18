@@ -838,12 +838,10 @@ const PokerModalChatComponent = memo(
         })
       } else {
         try {
-          if (
-            await AndroidUtils.checkPermission(AndroidUtils.RECORD_AUDIO)
-          ) {
+          if (await AndroidUtils.checkMultiplePermissions([AndroidUtils.RECORD_AUDIO, AndroidUtils.WRITE_EXTERNAL_STORAGE])) {
             await onLongPressAudioRecord()
           } else {
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.micPermissionDenied' })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.permissionDenied' })
           }
 
         } catch (err) {

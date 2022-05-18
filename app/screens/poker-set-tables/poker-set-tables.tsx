@@ -56,6 +56,8 @@ export const PokerSetTables = observer(() => {
   }).current
 
   const handleTourneyStarting = useRef((type, event, data) => {
+    Logger.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
+
     if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
       openPokerTable(data.userTourneyTable)
       tourneyTables.current = null
@@ -68,7 +70,6 @@ export const PokerSetTables = observer(() => {
         }
       })
     } else if (event === 'zoom-go-to-table') {
-      Logger.log(`Event Zoom go to table - ${JSON.stringify(data)}`)
       try {
         const { zoomTable } = data
         const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
@@ -92,6 +93,9 @@ export const PokerSetTables = observer(() => {
         const alreadyOpenTable = store.PokerTables.openTables.find(table => table.uniquePlayerId === data.zoomTable.uniquePlayerId)
         const dummyBuyInTable = store.PokerTables.openTables.find(table => String(table.roomId)?.includes('Zoom-buy-in') && table.zoomConfigId === data.zoomTable.zoomConfigId)
         if (alreadyOpenTable) {
+          if (alreadyOpenTable.isSitOutDummyTable) {
+            alreadyOpenTable.sitOutState(data.zoomTable)
+          }
         } else if (dummyBuyInTable) {
           dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
         } else {

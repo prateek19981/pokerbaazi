@@ -2,7 +2,7 @@ import { SMILY_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function sendEmoji(this: RoomHandler, smilyId) {
-  const roomObject = this.sfs.getRoomByName(this.room._name)
+  const roomObject = this.sfs.getRoomByName(this.room.name)
   const params = { smilyId }
   this.sendExtensionRequest(SMILY_REQUEST, params, roomObject)
 

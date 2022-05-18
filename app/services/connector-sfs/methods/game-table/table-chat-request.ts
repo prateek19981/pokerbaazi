@@ -101,7 +101,7 @@ async function sendChatMessage(this: RoomHandler, chatData) {
     const response: any = await this.emitAsync(
       CHATING_REQUEST,
       params,
-      this.room._name,
+      this.room.name,
       [
         {
           triggerAction: CHATING_REQUEST,

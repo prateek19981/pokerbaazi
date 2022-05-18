@@ -73,7 +73,6 @@ export const joinedZoomLobby = new Map()
 export const SFS_IDLE_DISCONNECTION = SFS2X.ClientDisconnectionReason.IDLE
 export const SFS_UNKNOWN_DISCONNECTION = SFS2X.ClientDisconnectionReason.UNKNOWN
 
-const LOBBY_ROOM_NAME = 'Lobby'
 const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
@@ -81,6 +80,11 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   protected sfs: any
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
+  private _LOBBY_ROOM_NAME = 'Lobby'
+
+  get LOBBY_ROOM_NAME(): string {
+    return this._LOBBY_ROOM_NAME
+  }
 
   public parseInt(value, defaultValue = 0): number {
     return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
@@ -167,7 +171,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  protected emitAsync = (type:string, params, roomName:string, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
+  protected emitAsync = (type: string, params, roomName: string, waitEvents?, timeout = RESPONSE_TIMEOUT) => {
     return new Promise((resolve, reject) => {
       // maintain an internal table of event arrival statuses
       // subscribe to all events
@@ -258,7 +262,6 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
       }
     })
   }
-
 }
 
 interface UserList {
@@ -277,7 +280,7 @@ interface UserList {
 export class RoomHandler extends SfSBaseConnector {
   protected room: any
   protected userList: Array<UserList> = []
-  protected roomProperties: any
+  private _roomProperties: any
   protected gameHandId: number
   protected seatAnimShown = false
   protected isTableShifted = false
@@ -285,6 +288,10 @@ export class RoomHandler extends SfSBaseConnector {
   protected findingOpponentTimeout = null
   protected tableInitialized = false
   protected previousUserSeatId = null
+
+  get roomProperties(): any {
+    return this._roomProperties
+  }
 
   reserveSeatRequest = reserveSeat.requestMethod
   takeSeatRequest = takeSeat.requestMethod
@@ -365,7 +372,7 @@ export class RoomHandler extends SfSBaseConnector {
   setRoomData(sfs, roomData) {
     this.sfs = sfs
     this.room = roomData
-    this.roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
+    this._roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
   }
 
   setGameHandId(evtParams: any) {
@@ -406,7 +413,6 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    Logger.error('RoomHandler - handleExtensionResponse - ', this.tableInitialized, evtParams.cmd)
     if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
       return
     }
@@ -444,7 +450,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   protected setRoomProperties(key, value) {
-    this.roomProperties[key] = value
+    this._roomProperties[key] = value
   }
 
   // User action
@@ -475,7 +481,7 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   leaveSeat() {
-    if (this.roomProperties.gameType === 'Zoom') {
+    if (this._roomProperties.gameType === 'Zoom') {
       this.leaveZoomGameRequest()
     } else {
       this.leaveSeatRequest()
@@ -495,7 +501,7 @@ export class RoomHandler extends SfSBaseConnector {
 }
 
 export class SfsConnector extends SfSBaseConnector {
-  private readonly address: string
+  readonly address: string
   protected connected = false
   protected isReconnectedAfterJoiningTable = false
   protected isLoginInProgress = false
@@ -639,7 +645,7 @@ export class SfsConnector extends SfSBaseConnector {
         return
       }
 
-      Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?._name} params - ${evtParams.params.getUtfString('data') || {}}`)
+      Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?.name} params - ${evtParams.params.getUtfString('data') || {}}`)
 
       // For Sitout users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
@@ -663,8 +669,8 @@ export class SfsConnector extends SfSBaseConnector {
       ) {
         this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
       } else {
-        Logger.error('handleExtensionResponse 1 - ', evtParams?.room?._name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
-        const room = roomManager.getRoomUsingRoomId(evtParams?.room?._name)
+        Logger.error('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
+        const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
         if (room) {
           room.roomHandler.handleExtensionResponse(evtParams)
         } else {
@@ -785,8 +791,8 @@ export class SfsConnector extends SfSBaseConnector {
     })
 
     this.sfs.enableLagMonitor(true, 3)
-    if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom._name !== LOBBY_ROOM_NAME) {
-      this.joinRoomRequest(LOBBY_ROOM_NAME)
+    if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
+      this.joinRoomRequest(this.LOBBY_ROOM_NAME)
     }
     if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
@@ -794,6 +800,7 @@ export class SfsConnector extends SfSBaseConnector {
       Logger.log('serverRoomSetMap', serverRoomSetMap)
 
       const userJoinedLobbies = {}
+      const uniqueLobbyNames = new Set<string>()
       Object.keys(serverRoomSetMap).forEach((serverAddress) => {
         if (serverRoomSetMap[serverAddress].length > 0) {
           // TODO - refactor API
@@ -805,8 +812,17 @@ export class SfsConnector extends SfSBaseConnector {
               } else {
                 userJoinedLobbies[address].push(roomName)
               }
+              uniqueLobbyNames.add(roomName)
             }
           })
+        }
+      })
+      Logger.info('userJoinedLobbies', userJoinedLobbies)
+
+      roomManager.getAllRooms().forEach((room) => {
+        if (!uniqueLobbyNames.has(room.lobbyName)) {
+          // this.emit('table-remove', { uniquePlayerId: room.uniquePlayerId, roomId: room.roomId })
+          room.roomHandler.fireAnimationEvent('table-closed', {})
         }
       })
       this.emit('join-zoom-lobby', { userJoinedLobbies })
@@ -816,12 +832,21 @@ export class SfsConnector extends SfSBaseConnector {
     // this.emit('login_success', evtParams)
   }
 
+  public closeExtraTables(zoomConfigId : string|number, userTables: any[]) {
+    roomManager.getRoomsUsingZoomConfigId(zoomConfigId).forEach((room) => {
+      const userTable = userTables.find((userTable) => userTable.uniquePlayerId === room.uniquePlayerId)
+      if (!userTable) {
+        room.roomHandler.fireAnimationEvent('table-closed', {})
+      }
+    })
+  }
+
   onLogout() {
     Logger.log(`Logout from ${this.address}`)
     this.connected = false
   }
 
-  private setJoinedZoomLobbyData(room) {
+  public setJoinedZoomLobbyData(room) {
     const {
       isJoinSimilarTableAllowed,
       maxPlayersPerUser: maxTablesPerUser,
@@ -832,7 +857,7 @@ export class SfsConnector extends SfSBaseConnector {
     joinedZoomLobby.set(configId, {
       isJoinSimilarTableAllowed,
       maxTablesPerUser,
-      lobbyName: room._name,
+      lobbyName: room.name,
       lobbyAddress: this.address,
       gameNumberOfSeats,
       miniGameTypeId,
@@ -882,27 +907,32 @@ export class SfsConnector extends SfSBaseConnector {
 
   onRoomJoined(evtParams: any) {
     try {
-      Logger.log(`onRoomJoined called  ${evtParams.room._name} ${this.address}`)
-      if (evtParams.room !== null && evtParams.room.name !== LOBBY_ROOM_NAME) {
-        this.emit('room_joined', { roomName: evtParams.room.name })
-        if (evtParams.room._name.includes('Lobby_ZOOM_')) {
-          this.setJoinedZoomLobbyData(evtParams.room)
-        } else {
-          roomManager.getRoomUsingRoomId(evtParams.room._name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
-        }
-      }
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
       this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+
+      Logger.log(`onRoomJoined called - RoomName: ${evtParams.room.name} - Address: ${this.address} - ${evtParams.room.name}`)
+      if (evtParams.room !== null && evtParams.room.name !== this.LOBBY_ROOM_NAME) {
+        this.emit('room_joined', { roomName: evtParams.room.name })
+        if (evtParams.room.name.includes('Lobby_ZOOM_')) {
+          this.setJoinedZoomLobbyData(evtParams.room)
+        } else {
+          roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
+        }
+      }
+      return { success: true }
     } catch (e) {
       Logger.log(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
     }
+    return { success: false }
   }
 
-  onRoomJoinError(evtParams:any) {
-    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
-    this.emit('room_join_error', evtParams)
+  onRoomJoinError(evtParams: any) {
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined)
     this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError)
+
+    Logger.log(`join room failure!', ${JSON.stringify(evtParams)},${this.address}`)
+    this.emit('room_join_error', evtParams)
+    return { success: false }
   }
 
   onUserExitRoom(evtParams: any) {
@@ -930,5 +960,4 @@ export class SfsConnector extends SfSBaseConnector {
       this.isReconnectedAfterJoiningTable = value
     }
   }
-
 }

@@ -84,7 +84,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
   const handleEvent = (type: string, event: string, params: any) => {
     // Update table model immediately, queue is for animations only.
-    Logger.log('Event Queue Events', type, event, params)
     if (type === 'data') {
 
       // table.updateModel(event, params)
@@ -94,18 +93,27 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // Note that table-init is still in the queue
       // and will only execute in the end of table
       // initialization.
-      if (event === 'table-init' && !table.initialized)
+      if (event === 'table-init' && !table.initialized) {
         table.setInitialized(true)
+        if (table.newGameEngine) {
+          table.setShiftingTable(false)
+        }
+      }
 
     } else if (type === 'animation') {
       if (event === 'table-init') {
         table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
       }
 
+      if (event === 'table-closed') {
+        table.eventQueueManager.emit('model', event, params)
+        return
+      }
+
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized)
         return
-
+      Logger.log('After init poker-table-view')
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
         table.eventQueueManager.clearEventQueue(false)

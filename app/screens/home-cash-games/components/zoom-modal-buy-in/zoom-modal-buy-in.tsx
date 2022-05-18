@@ -6,7 +6,7 @@ import { CustomImage, CustomTouchableOpacity, RangeSlider, SwipeModal } from '@c
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Logger, Sentry } from '@services'
+import { Sentry } from '@services'
 import { GameVariants } from '@constants'
 import { useStores } from '@models'
 
@@ -400,7 +400,6 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const show = useRef(async (data) => {
     buyInEnabledRef.current = true
     zoomGameSelected.current = data
-    Logger.log(data)
     showModalLoader()
     zoomGameBuyIn.current?.show()
     let updatedData = data

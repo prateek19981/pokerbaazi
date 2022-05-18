@@ -16,6 +16,17 @@ export const AndroidUtils = {
     }
   },
 
+  checkMultiplePermissions: async (permissions) => {
+    const grants = await PermissionsAndroid.requestMultiple(permissions)
+    let permissionGranted = true
+
+    permissions.forEach(permission => {
+      permissionGranted = permissionGranted && grants[permission] === PermissionsAndroid.RESULTS.GRANTED
+    })
+
+    return permissionGranted
+  },
+
   clearCache: async () => {
     return await NativeModules.AndroidUtils.clearAndroidCache()
   },

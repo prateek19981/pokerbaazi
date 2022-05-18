@@ -83,13 +83,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text style={styles.MenuItemText}>My Profile</Text>
         </CustomTouchableOpacity>
         {Device.isFull && (
-          <CustomTouchableOpacity
-            onPress={() => {
-              navigation.dispatch(DrawerActions.closeDrawer())
-              navigation.navigate('Cashier')
-            }}
-            style={styles.Button}
-          >
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
             <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Cashier</Text>
           </CustomTouchableOpacity>
@@ -140,11 +134,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {Device.isFull && (
           <CustomTouchableOpacity
             style={styles.Button}
-            onPress={() => navigation.navigate('BrowserView', {
-              uri: config.BAAZI_FAIR_PLAY,
-              title: 'Baazi Fair Play',
-              showHeader: false,
-            })}
+            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false, })}
           >
             <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
@@ -212,6 +202,14 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>Show Network Logs</Text>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
+                uri: config.CHAT_BOT_URL,
+                title: 'Chat Bot',
+                showHeader: true
+              })}>
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <Text style={styles.MenuItemText}>Open Chat Bot</Text>
               </CustomTouchableOpacity>
             </>
           )

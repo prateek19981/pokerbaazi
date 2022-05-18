@@ -8,7 +8,7 @@ async function quitTable(this: RoomHandler) {
 async function quitTableResponseAck(this: RoomHandler, respId) {
   const params = {
     respId,
-    roomName: this.room._name,
+    roomName: this.room.name,
     cmd: TABLE_QUIT_REQUEST,
     data: null,
   }

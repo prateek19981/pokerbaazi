@@ -13,6 +13,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
       zoomTable: null,
       error: null,
     }
+    this.closeExtraTables(zoomConfigId, params.userTablesInfo)
 
     params.userTablesInfo.forEach((info) => {
       result.zoomTable = {
@@ -30,6 +31,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
         zoomConfigId,
         isDummy: !info.tableInfo,
       }
+
       if (info.tableInfo) {
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       } else {

@@ -203,7 +203,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         if (params.isZoomGame && seats.length > 1) {
           Logger.log(`PreviousSeatId - 1 - ${table.c?.previousUserSeatId}`)
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)
-          Logger.log(currentUserData, 'currentUserData')
+          Logger.log('currentUserData', currentUserData)
 
           if (table.c?.previousUserSeatId !== null) {
             // Already shifting table position above
@@ -238,7 +238,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
 
-      } else if (event === 'table-reset' || event === 'table-connect' || syncTable) {
+      } else if (['table-reset', 'table-connect'].includes(event) || syncTable) {
         let resetTime = time
         flipCardResp = []
 
@@ -736,7 +736,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           sharedComponents.tabs.current?.toggleTabTimer(currentTableIndex.current, false)
         }
         table.setTableTabTimer(false)
-      } else if (event === 'table-player-tab-cards-show') {
+      } else if (event === 'REQUESTtable-player-tab-cards-show') {
         sharedComponents.tabs.current?.showTabCards(currentTableIndex.current, params.userCards, 75)
       } else if (event === 'table-player-tab-cards-hide') {
         sharedComponents.tabs.current?.hideTabCards(currentTableIndex.current, 75)

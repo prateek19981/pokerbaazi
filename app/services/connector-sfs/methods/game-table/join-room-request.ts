@@ -2,23 +2,58 @@ import * as SFS2X from 'sfs2x-api'
 
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { roomManager } from '@services'
 
-export default async function joinRoomRequest(this:SfsConnector, roomName) {
-  try {
-    Logger.log(`Join Room Request for ${roomName}`)
-    this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, this.onRoomJoined, this)
-    this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, this.onRoomJoinError, this)
-    // IMPORTANT - Third param in JoinRoomRequest is roomIdToLeave and must always be -1
-    // If we don't pass -1, by default it will leave the last joined room which causes issue during our gameplay
-    // For more info - http://docs2x.smartfoxserver.com/api-docs/jsdoc/client/JoinRoomRequest.html
-    const roomObject = this.sfs.getRoomByName(roomName)
-    if (roomObject?.containsUser(this.sfs.mySelf) && roomName.includes('Lobby_ZOOM_')) {
-      // Don't do anything user will be able to join another table for this lobby
-      // this.sendExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
-    } else {
-      this.sfs.send(new SFS2X.JoinRoomRequest(roomName, null, -1, true))
+export default async function joinRoomRequest(this: SfsConnector, roomName) {
+
+  return new Promise((resolve) => {
+    const onRoomJoined = (evtParams: any) => {
+      try {
+
+        this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined)
+        this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError)
+
+        Logger.log(`onRoomJoined called - RoomName: ${evtParams.room.name} - Address: ${this.address}`)
+        if (evtParams.room !== null && evtParams.room.name !== this.LOBBY_ROOM_NAME) {
+          this.emit('room_joined', { roomName: evtParams.room.name })
+          if (evtParams.room.name.includes('Lobby_ZOOM_')) {
+            this.setJoinedZoomLobbyData(evtParams.room)
+          } else {
+            roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
+          }
+        }
+        resolve({ success: true })
+      } catch (e) {
+        Logger.log(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
+      }
+      resolve({ success: false })
     }
-  } catch (err) {
-    Logger.error(err)
-  }
+
+    const onRoomJoinError = (evtParams: any) => {
+      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined)
+      this.removeSfsEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError)
+
+      Logger.log(`join room failure!', ${JSON.stringify(evtParams)}, ${this.address}`)
+      this.emit('room_join_error', evtParams)
+      resolve({ success: false })
+    }
+
+    try {
+      Logger.log(`Join Room Request for ${roomName}`)
+      this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN, onRoomJoined, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.ROOM_JOIN_ERROR, onRoomJoinError, this)
+      // IMPORTANT - Third param in JoinRoomRequest is roomIdToLeave and must always be -1
+      // If we don't pass -1, by default it will leave the last joined room which causes issue during our gameplay
+      // For more info - http://docs2x.smartfoxserver.com/api-docs/jsdoc/client/JoinRoomRequest.html
+      const roomObject = this.sfs.getRoomByName(roomName)
+      if (roomObject?.containsUser(this.sfs.mySelf) && roomName.includes('Lobby_ZOOM_')) {
+        // Don't do anything user will be able to join another table for this lobby
+        // this.sendExtensionRequest(ZOOM_GO_TO_MY_TABLE, null, roomObject))
+      } else {
+        this.sfs.send(new SFS2X.JoinRoomRequest(roomName, null, -1, true))
+      }
+    } catch (err) {
+      Logger.error(err)
+    }
+  })
 }

@@ -116,11 +116,7 @@ function getGameNumberOfCards(this:RoomHandler) {
 }
 
 function getUserData(this: RoomHandler, username) {
-  console.log(this.sfs, '-----')
-  console.log(this?.sfs?.userManager.getUserList(), '----userlist---')
-  console.log(this?.sfs?.userManager.getUserCount(), '-----usercount-----')
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
-  console.log('userinroom-----', userInRoom)
   const result = { avatarId: null, userId: null, level: null, device: null, location: null }
   if (userInRoom) {
     const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
@@ -129,7 +125,6 @@ function getUserData(this: RoomHandler, username) {
     const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
       ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
       : null
-    console.log(userThemeSettings, sfsUserSpecificData)
 
     if (userThemeSettings) {
       result.avatarId = userThemeSettings.avatarImage
@@ -153,8 +148,6 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
-    Logger.log(`GameInitResponse data - ${JSON.stringify(params.gameInitResponseData)}`)
-    Logger.log(`Init user list ${JSON.stringify(params.seatInfoRsponseData.seatResponseDataList)}`)
     if (!params.gameInitResponseData) {
       userList = userList.filter(user => user.userName === sfsLoginDetails.username)
     }
@@ -684,6 +677,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }
 
+    // Show hide user tab cards
+    if (gameState.userInGame && gameState.userSeated && userCards?.length) {
+      this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
+    } else {
+      this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
+    }
+
     // Show spinner
     if (gameSpinner.spinnerInfo) {
       this.fireAnimationEvent('table-spinner-timing-show', gameSpinner)
@@ -752,13 +752,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
     } else {
       this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
-    }
-
-    // Show hide user tab cards
-    if (gameState.userInGame && gameState.userSeated && userCards?.length) {
-      this.fireAnimationEvent('table-player-tab-cards-show', showUserCards)
-    } else {
-      this.fireAnimationEvent('table-player-tab-cards-hide', hideUserCards)
     }
 
     // Show hide user tab indicator
