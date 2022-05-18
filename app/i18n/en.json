@@ -285,11 +285,13 @@
   },
 
   "authApi": {
-    "authTokenExpired": "Session expired. Please log in again",
+    "networkError": "Could not connect to the internet. Please check your network and try again",
+    "authTokenExpired": "There was an error authenticating your session. Please try again",
     "getGameTokenFailed": "We could not log you in at the moment. Please try again after some time or contact support",
-    "getGameTokenNotPresent": "Invalid session. Please log in again",
-    "lobbyConnectionFailed": "Session expired. Please log in again",
-    "getUserInfoFailed": "We could not fetch your details. Please log in again",
+    "getGameTokenNotPresent": "There was an error validating your session. Please try again",
+    "lobbyConnectionError": "There was an error connecting to game lobby. Please try again",
+    "lobbyConnectionFailed": "There was an error connecting to game servers. Please try again",
+    "getUserInfoFailed": "There seems to be an error authenticating your details. Please try connecting again",
     "apiNotImplemented": "API NOT IMPLEMENTED",
     "resetPasswordSuccess": "Password is updated successfully"
   },

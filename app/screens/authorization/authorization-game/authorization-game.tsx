@@ -46,17 +46,29 @@ export const AuthorizationGame = observer(() => {
   const checkSessionAndLocation = async () => {
     const checkSession = await store.AuthStore.checkPokerSession(true, true)
     if (checkSession.networkError) {
-      setErrorMessage(translate(`emptyStateMessages.noInternetAvailable2`))
+      if (checkSession?.errorMessage) {
+        setErrorMessage(checkSession?.errorMessage)
+      } else {
+        setErrorMessage(translate(`emptyStateMessages.noInternetAvailable2`))
+      }
       setGameLoginNetworkError(true)
     } else if (!checkSession.success) {
-      setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
+      if (checkSession?.errorMessage) {
+        setErrorMessage(checkSession?.errorMessage)
+      } else {
+        setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
+      }
       setGameLoginNetworkError(true)
     } else if (checkSession.success) {
       setErrorMessage(".")
       setGameLoginNetworkError(false)
       store.AuthStore.checkUserLocation()
     } else {
-      setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
+      if (checkSession?.errorMessage) {
+        setErrorMessage(checkSession?.errorMessage)
+      } else {
+        setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
+      }
       setGameLoginNetworkError(true)
     }
   }
