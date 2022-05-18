@@ -40,7 +40,7 @@ const themeTabItems = [
   { key: 'futuristic', name: 'Arena', isActive: false },
   { key: 'retro', name: 'Modern', isActive: false },
   { key: 'theme5', name: 'Space', isActive: false },
-  { key: 'theme6', name: 'PB LIVE', isActive: false },
+  { key: 'theme6', name: 'Zen Mode', isActive: false },
 ]
 
 const cardsTabItems = [
