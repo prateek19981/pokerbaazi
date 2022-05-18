@@ -99,7 +99,7 @@ export const HomeCashGamesGroupsListModel = types
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
         const cashGameListWithTags = response.list.map((item) => {
           const key = `${item.gameId}_${item.bigBlind}`
-          return { ...item, backgroundImageId: cashGameListTags[key] || 0 }
+          return { ...item, backgroundImageUrl: cashGameListTags[key] || '' }
         })
         self.setList(cashGameListWithTags)
         self.isLoading = false
