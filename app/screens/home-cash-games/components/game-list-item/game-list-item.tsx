@@ -54,8 +54,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         isTouchable={true} shadowRatio={0.1} onPress={() => onItemPress(item)}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom]}
       >
-        {item.backgroundImageId ? (<CustomImage resizeMode={'cover'}
-          source={images[`image_cash_game_list_tag_${item.backgroundImageId}`]}
+        {item?.backgroundImageUrl ? (<CustomImage resizeMode={'cover'}
+          source={{ uri: item.backgroundImageUrl }}
           style={styles.CardBackground}/>) : null}
         {isZoomGame && (
           <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
@@ -73,7 +73,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                     source={images['image_cash_games_blinds_icon']}
                   />
                 </View>
-                <Text style={item.backgroundImageId ? styles.ContentValueTag : styles.ContentValue}>
+                <Text style={item.backgroundImageUrl ? styles.ContentValueTag : styles.ContentValue}>
                   {getContentValue(item)}
                 </Text>
                 <Text style={styles.ContentText}>Blinds</Text>
@@ -85,7 +85,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                     source={images['image_cash_games_players_icon']}
                   />
                 </View>
-                <Text style={item.backgroundImageId ? styles.ContentValueTag : styles.ContentValue}>
+                <Text style={item?.backgroundImageUrl ? styles.ContentValueTag : styles.ContentValue}>
                   {item && playersCount}
                 </Text>
                 <Text style={styles.ContentText}>Playing</Text>
@@ -108,7 +108,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
                           source={images['image_cash_games_buy_in_icon']}
                         />
                       </View>
-                      <Text style={item.backgroundImageId ? styles.ContentValueTag : styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
+                      <Text style={item.backgroundImageUrl ? styles.ContentValueTag : styles.ContentValue}>{item && convertNumberToCommasKLC(minBuyIn, true, false, false)}</Text>
                       <Text style={styles.ContentText}>Min Buy-in</Text>
                     </View>
                     )

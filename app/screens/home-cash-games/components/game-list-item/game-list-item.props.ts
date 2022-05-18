@@ -12,7 +12,7 @@ export interface HomeCashGamesItemInterface {
   playersCount?: number,
   minBuyIn?: number,
   gameTitle? : string
-  backgroundImageId?: number
+  backgroundImageUrl?: string
 }
 
 export interface ListItemProps {
