@@ -591,7 +591,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           containerStyle={styles.HeaderContainer}
           showUsername={!specialThemeAnthemConfig?.enabled}
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-          barStyle={'light-content'}
+          barStyle={isDark ? 'light-content' : 'dark-content'}
         />
         {renderHomeScreen()}
         {lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (

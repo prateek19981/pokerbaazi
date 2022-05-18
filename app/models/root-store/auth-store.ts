@@ -36,6 +36,7 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
+import { translate } from '@translate'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -282,16 +283,12 @@ const authSessionActions = (self) => ({
                 self.isGameLoggedIn = true
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
-                self.rootStore.ToasterStore.showSnackbar({
-                  status: SnackbarStatus.ERROR,
-                  error: 'authApi.getGameTokenNotPresent',
-                }, { priority: ToasterPriority.HIGH })
                 self.isLoggedIn = false
                 self.isGameLoggedIn = false
                 yield self.clearUserSession()
                 yield self.reset(true, false)
-                yield signOutFirebase()
-                return { success: false }
+                // yield signOutFirebase()
+                return { success: false, message: translate('authApi.getGameTokenNotPresent') }
               }
             } else {
               self.isLoggedIn = true
@@ -316,11 +313,13 @@ const authSessionActions = (self) => ({
                   if (autoLogin && (includes(data, 'Invalid Session'))) {
                     // Auto login on 'Invalid Session' error and 'Transport Error'
                     self.reset()
-                    self.checkPokerSession(false, true)
+                    return await self.checkPokerSession(false, true)
 
                   } else {
                     self.reset(true, false)
-                    await signOutFirebase()
+                    // await signOutFirebase()
+                    Sentry.log(`Error in connecting lobby: ${gameUserId}, error: ${data}`)
+                    return { success: false, message: translate('authApi.lobbyConnectionError') }
                   }
                 }
               })
@@ -354,8 +353,8 @@ const authSessionActions = (self) => ({
               } catch (err) {
                 Sentry.log(`Lobby connection failed: ${err}`)
                 lobbyConnector && lobbyConnector.disconnect()
-                self.onFailure('authApi.lobbyConnectionFailed')
-                return { success: true }
+                // self.onFailure('authApi.lobbyConnectionFailed')
+                return { success: false, message: translate('authApi.lobbyConnectionFailed') }
               }
 
               // Should send a getUserInfo request to server after successful lobby socket connection
@@ -369,13 +368,13 @@ const authSessionActions = (self) => ({
                   Sentry.addBreadcrumb(`Got user info from lobby for user : ${gameUserId}, response : ${JSON.stringify(userInfo)} `)
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)
-                  self.onFailure('authApi.getUserInfoFailed')
-                  return { success: false }
+                  // self.onFailure('authApi.getUserInfoFailed')
+                  return { success: false, message: translate('authApi.getUserInfoFailed') }
                 }
               } catch (error) {
                 Sentry.log(`Get user info failed for user: ${gameUserId}, error: ${error}`)
-                self.onFailure('authApi.getUserInfoFailed')
-                return { success: false }
+                // self.onFailure('authApi.getUserInfoFailed')
+                return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
               if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
@@ -393,32 +392,25 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
+            let errorMessage = ""
+            let networkError = false
             Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
             if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
-              return { success: false, networkError: true }
-            }
-            if (error?.code === 'auth/user-token-expired') {
+              errorMessage = translate('authApi.networkError')
+              networkError = true
+            } else if (error?.code === 'auth/user-token-expired') {
               // Token expired/invalidated from backend, showing custom message
-              self.rootStore.ToasterStore.showSnackbar({
-                status: SnackbarStatus.ERROR,
-                error: 'authApi.authTokenExpired',
-              }, { priority: ToasterPriority.HIGH })
+              errorMessage = translate('authApi.authTokenExpired')
             } else if (!Device.isRelease && error.message) {
-              self.rootStore.ToasterStore.showSnackbar({
-                status: SnackbarStatus.ERROR,
-                error: error.message,
-              }, { translate: false, duration: SnackbarDuration.LONG, priority: ToasterPriority.HIGH })
+              errorMessage = error.message
             } else {
-              self.rootStore.ToasterStore.showSnackbar({
-                status: SnackbarStatus.ERROR,
-                error: 'authApi.getGameTokenFailed',
-              }, { priority: ToasterPriority.HIGH })
+              errorMessage = translate('authApi.getGameTokenFailed')
             }
             // self.isLoggedIn = false
-            yield self.clearUserSession()
-            yield self.reset(true, false)
-            yield signOutFirebase()
-            return { success: false }
+            // yield self.clearUserSession()
+            // yield self.reset(true, false)
+            // yield signOutFirebase()
+            return { success: false, errorMessage: errorMessage, networkError: networkError }
           }
         }
         return { success: true }
