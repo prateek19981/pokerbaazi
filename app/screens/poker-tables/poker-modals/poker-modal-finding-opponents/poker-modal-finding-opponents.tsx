@@ -50,8 +50,8 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
           delay: DURATION_BLOCKS.FINDING_OPPONENTS_DELAY,
           useNativeDriver: true,
         }).start(() => {
-          lottieRef?.current?.play()
           AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
+          lottieRef?.current?.play()
         })
       }
     }).current
