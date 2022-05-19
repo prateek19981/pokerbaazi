@@ -1,5 +1,5 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import { Animated, AppState, View } from 'react-native'
 
 import { LottieView } from '@components'
 
@@ -9,6 +9,8 @@ import findingOpponents from './assets/finding-opponent-lottie.json'
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
 import { styles } from './poker-modal-finding-opponents.style'
 import { AudioPlayer } from '@utils'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { Sentry } from '@services'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
   forwardRef((props, ref) => {
@@ -16,6 +18,27 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     const lottieRef = useRef<any>(null)
     const isVisible = useRef(false)
     const animatedValue = useRef(new Animated.Value(0)).current
+    const state = useRef({ appState: null })
+
+    const _handleAppStateChange = nextAppState => {
+      try {
+        const { appState } = state.current
+        if (isVisible.current && appState && appState.match(/inactive|background/) && nextAppState === 'active') {
+          lottieRef?.current?.play()
+        }
+        state.current = { appState: nextAppState }
+      } catch (e) {
+        Sentry.log(`'[_handleAppStateChange_ERROR_FINDING_OPPONENTS]': ${e}`)
+        Logger.error('[_handleAppStateChange_ERROR_FINDING_OPPONENTS]', e)
+      }
+    }
+
+    useEffect(() => {
+      AppState.addEventListener('change', _handleAppStateChange)
+      return () => {
+        AppState.removeEventListener('change', _handleAppStateChange)
+      }
+    }, [])
 
     const show = useRef(() => {
       if (!isVisible.current) {
