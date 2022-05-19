@@ -1,4 +1,4 @@
-import React, { useCallback, FunctionComponent, useEffect, useRef } from 'react'
+import React, { useCallback, FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -31,6 +31,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   const onPressLogout = useCallback(async () => {
     await store.AuthStore.logout()
+  }, [])
+
+  const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
+  const onPressToggleLogs = useCallback(async () => {
+    Logger.toggleLogs()
+    setLogsEnabled(Logger.logsEnabled)
   }, [])
 
   const newRef = useRef(null)
@@ -176,9 +182,9 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {
           !Device.isRelease && (
             <>
-              <CustomTouchableOpacity style={styles.Button} onPress={Logger.toggleLogs}>
+              <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{Logger.logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
+                <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
