@@ -119,12 +119,8 @@ function getUserData(this: RoomHandler, username) {
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
   const result = { avatarId: null, userId: null, level: null, device: null, location: null }
   if (userInRoom) {
-    const userThemeSettings = userInRoom?.getVariable('userThemeSettings')?._value
-      ? JSON.parse(userInRoom.getVariable('userThemeSettings')._value)
-      : null
-    const sfsUserSpecificData = userInRoom?.getVariable('sfsUserSpecificData')?._value
-      ? JSON.parse(userInRoom.getVariable('sfsUserSpecificData')._value)
-      : null
+    const userThemeSettings = this.getSFSVariable(userInRoom, 'userThemeSettings')
+    const sfsUserSpecificData = this.getSFSVariable(userInRoom, 'sfsUserSpecificData')
 
     if (userThemeSettings) {
       result.avatarId = userThemeSettings.avatarImage

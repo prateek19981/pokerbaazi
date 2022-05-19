@@ -77,7 +77,7 @@ const SFS_LOBBY_CONNECTOR_PORT = config.SFS_SERVER.address
 
 export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
 
-  protected sfs: any
+  protected sfs: SFS2X.SmartFox
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
   private _LOBBY_ROOM_NAME = 'Lobby'
@@ -262,6 +262,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
       }
     })
   }
+
+  protected getSFSVariable(type:SFS2X.SFSRoom|SFS2X.SFSUser, variableName:string) {
+    return JSON.parse(type.getVariable(variableName)?.value ?? null)
+  }
 }
 
 interface UserList {
@@ -372,16 +376,14 @@ export class RoomHandler extends SfSBaseConnector {
   setRoomData(sfs, roomData) {
     this.sfs = sfs
     this.room = roomData
-    this._roomProperties = JSON.parse(roomData.getVariable('GameRoomProperties')._value)
+    this._roomProperties = this.getSFSVariable(roomData, 'GameRoomProperties')
   }
 
   setGameHandId(evtParams: any) {
-    if (evtParams.room.getVariable('activeGameInfo')) {
-      const activeGameInfo = JSON.parse(evtParams.room.getVariable('activeGameInfo')?._value)
-      const gameHandId = activeGameInfo?.gameId
-      if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
-        this.gameHandId = gameHandId
-      }
+    const activeGameInfo = this.getSFSVariable(evtParams.room, 'activeGameInfo')
+    const gameHandId = activeGameInfo?.gameId
+    if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+      this.gameHandId = gameHandId
     }
   }
 
@@ -668,7 +670,7 @@ export class SfsConnector extends SfSBaseConnector {
       } else {
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
-          const { configId, miniGameTypeId } = JSON.parse(evtParams.room.getVariable('GameRoomProperties')._value)
+          const { configId, miniGameTypeId } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
           data.miniGameTypeId = miniGameTypeId
           data.zoomConfigId = configId
         }
@@ -693,13 +695,13 @@ export class SfsConnector extends SfSBaseConnector {
 
   removeAllSfsListeners() {
     Logger.log(`Removing smartfox listener - ${this.address}`)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout)
   }
 
   removeSfsEventListener(eventName, listenerName) {
@@ -843,9 +845,9 @@ export class SfsConnector extends SfSBaseConnector {
       isJoinSimilarTableAllowed,
       maxPlayersPerUser: maxTablesPerUser,
       configId,
-    } = JSON.parse(room.getVariable('ZoomLobbyRoomProperties')._value)
+    } = this.getSFSVariable(room, 'GameRoomProperties')
 
-    const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn, bigBlind, smallBlind } = JSON.parse(room.getVariable('GameRoomProperties')._value)
+    const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn, bigBlind, smallBlind } = this.getSFSVariable(room, 'GameRoomProperties')
     joinedZoomLobby.set(configId, {
       isJoinSimilarTableAllowed,
       maxTablesPerUser,
