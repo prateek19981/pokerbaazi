@@ -535,20 +535,35 @@ const zoomTableMainActions = (self) => ({
     self.setZoomLobby('', '')
   }),
 
-  joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, uniquePlayerId = 0, joinSimilar = false, prevUniquePlayerId = null) {
+  joinZoomGameRequest: flow(function* (data) {
     try {
-      const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
+      const { buyInAmount, roomName = self.zoomLobbyName, serverAddress, reJoin = false, uniquePlayerId = 0, joinSimilar = false, prevUniquePlayerId = null } = data
+      const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(roomName)
       if (currentRoom?._isJoined) {
-        return yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, uniquePlayerId, joinSimilar, prevUniquePlayerId)
+        return yield self.env.sfsConnector[serverAddress].joinZoomGameRequest({
+          buyInAmount,
+          roomName,
+          reJoin,
+          uniquePlayerId,
+          joinSimilar,
+          prevUniquePlayerId,
+        })
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
-        const onRoomJoined = ({ roomName }) => {
-          if (roomName === zoomLobbyName) {
-            self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, uniquePlayerId, joinSimilar, prevUniquePlayerId)
+        const onRoomJoined = ({ _roomName }) => {
+          if (_roomName === roomName) {
+            self.env.sfsConnector[serverAddress].joinZoomGameRequest({
+              buyInAmount,
+              roomName,
+              reJoin,
+              uniquePlayerId,
+              joinSimilar,
+              prevUniquePlayerId,
+            })
           }
         }
         self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)
-        yield self.env.sfsConnector[serverAddress].joinRoomRequest(zoomLobbyName)
+        yield self.env.sfsConnector[serverAddress].joinRoomRequest(roomName)
       }
     } catch (e) {
       Logger.log(e, 'Error in Joining game')

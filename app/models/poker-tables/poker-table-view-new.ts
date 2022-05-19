@@ -891,7 +891,12 @@ const pokerTableEventActions = (self) => ({
       }
       self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
     } else {
-      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(self.sitOutAmount, zoomLobbyProperties.lobbyName, true, self.sitOutRefId)
+      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+        buyInAmount: self.sitOutAmount,
+        roomName: zoomLobbyProperties.lobbyName,
+        reJoin: true,
+        uniquePlayerId: self.sitOutRefId,
+      })
     }
   },
 
@@ -900,7 +905,13 @@ const pokerTableEventActions = (self) => ({
       return { navigateToLobby: true }
     } else {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest(zoomLobbyProperties.minBuyIn, zoomLobbyProperties.lobbyName, false, null, true)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+        buyInAmount: zoomLobbyProperties.minBuyIn,
+        roomName: zoomLobbyProperties.lobbyName,
+        reJoin: false,
+        uniquePlayerId: null,
+        isJoinSimilar: true,
+      })
     }
   },
 

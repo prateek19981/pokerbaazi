@@ -431,13 +431,15 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
       await store.PokerTables.joinZoomGameRequest(
-        buyInAmount,
-        zoomGameSelected.current.roomName,
-        zoomGameSelected.current.serverAddress,
-        !!zoomGameSelected.current.sitOutRefId,
-        zoomGameSelected.current.sitOutRefId,
-        false,
-        zoomGameSelected.current.prevUniquePlayerId
+        {
+          buyInAmount,
+          roomName: zoomGameSelected.current.roomName,
+          serverAddress: zoomGameSelected.current.serverAddress,
+          reJoin: !!zoomGameSelected.current.sitOutRefId,
+          uniquePlayerId: zoomGameSelected.current.sitOutRefId,
+          isJoinSimilar: false,
+          prevUniquePlayerId: zoomGameSelected.current.prevUniquePlayerId
+        }
       )
     }
     hide(false)
