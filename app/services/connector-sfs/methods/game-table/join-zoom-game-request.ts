@@ -25,7 +25,8 @@ async function processJoinZoomGame(this: SfsConnector, response) {
     zoomTable: null,
     errorCode: null,
     message: null,
-    isJoinSimilar: response.isJoinSimilar
+    isJoinSimilar: response.isJoinSimilar,
+    prevUniquePlayerId: response.prevUniquePlayerId
   }
   if (response.isSuccess) {
     result.zoomTable = {
@@ -52,13 +53,13 @@ async function processJoinZoomGame(this: SfsConnector, response) {
 
 }
 
-async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin, refId, isJoinSimilar) {
+async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin, uniquePlayerId, isJoinSimilar, prevUniquePlayerId) {
   try {
     const params = {
       buyInAmount: buyInAmount,
       numOfTablesToJoin: 1,
       enableAutoTopup: false,
-      id: refId ?? 0,
+      id: uniquePlayerId ?? 0,
       rejoin: rejoin ?? false
     }
     const response: any = await this.emitAsync(
@@ -68,7 +69,7 @@ async function joinZoomGameRequest(this: SfsConnector, buyInAmount, room, rejoin
       [
         {
           triggerAction: ZOOM_JOIN_GAME_REQUEST,
-          processMethod: (response) => processJoinZoomGame.call(this, { ...response, isJoinSimilar }),
+          processMethod: (response) => processJoinZoomGame.call(this, { ...response, isJoinSimilar, prevUniquePlayerId }),
         },
       ],
       10000,

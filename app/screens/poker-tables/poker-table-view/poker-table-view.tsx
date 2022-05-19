@@ -113,7 +113,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       // Ignore any events before table-init is received.
       if (event !== 'table-init' && !table.initialized)
         return
-      Logger.log('After init poker-table-view')
       // Reset event queue upon receiving table-reset
       if (event === 'table-reset') {
         table.eventQueueManager.clearEventQueue(false)

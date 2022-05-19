@@ -293,7 +293,8 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       Logger.log(`Disconnected listener ${self.serverAddress}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-      self.setInitialized(false)
+      // self.setInitialized(false)
+      self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
       if (!self.connector.isConnectionInProgress && !self.connector.isLoginInProgress) {
         self.connector.removeAllSfsListeners()
       }
@@ -519,6 +520,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   sitOutState: (data) => {
+    Logger.log('Setting sit out state')
     const reJoin = { isAutoSitout: false }
     const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId ?? 0
 
@@ -542,6 +544,7 @@ const pokerTableModelHooks = (self) => ({
     self.room.fireAnimationEvent('table-player-action-hide', resetState)
     self.room.fireAnimationEvent('table-player-advance-action-hide', resetState)
     self.room.fireAnimationEvent('table-player-tab-timer-hide', resetState)
+    self.room.fireAnimationEvent('table-rejoin-show', reJoin)
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const tableGameState = useGameState(self.roomId)
     tableGameState.replaceZoomGameState(self.roomId, self.uniquePlayerId)
@@ -558,7 +561,6 @@ const pokerTableModelHooks = (self) => ({
         seatId,
       }]
     }
-    self.room.fireAnimationEvent('table-reset', null)
     self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
     self.room.fireAnimationEvent('table-player-status', result)
 
@@ -589,7 +591,7 @@ const pokerTableModelHooks = (self) => ({
 
   changeToNewTable: flow(function* (data) {
     try {
-
+      Logger.log('changeToNewTable', data)
       self.setUserBustOut(false)
 
       if (!self.blocksReady) {
@@ -634,6 +636,7 @@ const pokerTableModelHooks = (self) => ({
 
       self.setShiftingTable(true)
       self.setInitialized(false)
+      self.setConnectStatus(CONNECT_STATUS.NONE)
 
     } catch (e) {
       Logger.log(`Error in change to new table - ${e}`)
@@ -883,7 +886,8 @@ const pokerTableEventActions = (self) => ({
         minBuyIn: zoomLobbyProperties.minBuyIn,
         roomName: zoomLobbyProperties.lobbyName,
         serverAddress: zoomLobbyProperties.lobbyAddress,
-        sitOutRefId: self.userKickedOut ? null : self.sitOutRefId
+        sitOutRefId: self.userKickedOut ? null : self.sitOutRefId,
+        prevUniquePlayerId: self.uniquePlayerId
       }
       self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
     } else {

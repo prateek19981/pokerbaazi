@@ -142,7 +142,7 @@ export default {
   SATELLITE_EXPLANATION: 'https://mobile.pokerbaazi.com/static-web/satellite.html',
   FTD_BONUS_DETAILS: 'https://mobile.pokerbaazi.com/static-web/ftd-msite.html',
   LEADERBOARD_DETAILS: 'https://mobile.pokerbaazi.com/static-web/leaderboard-msite.html',
-  CHAT_BOT_URL: 'https://toolassets.haptikapi.com/js-sdk/html/demoqp.html?business-id=5443&client-id=38023584df5cc87000cf436d3c0a4f4ee2b6b861&api-key=pokerbaazi_new:t9u1p0f20xe7etnjie3i4dnnwsbzp2si2ce3okkh&base-url=https://staging.hellohaptik.com/&xdk=true',
+  CHAT_BOT_URL: 'https://mobile.alphabetabox.com/static-web/faq-test.html?auth_id=__AUTH_ID__&auth_code=__AUTH_CODE__',
 
   SUPPORT_CONFIG: {
     EMAIL_ID: 'playerrelations@pokerbaazi.com',
