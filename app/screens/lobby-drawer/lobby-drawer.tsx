@@ -211,9 +211,13 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                 <Text style={styles.MenuItemText}>Show Network Logs</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
-                uri: config.CHAT_BOT_URL.replace('__AUTH_CODE__', personalInformation.username).replace('__AUTH_ID__', personalInformation.uuid),
+                uri: config.CHAT_BOT_URL
+                  .replace('__AUTH_CODE__', personalInformation.username)
+                  .replace('__EMAIL__', personalInformation.email)
+                  .replace('__MOBILE__', personalInformation.mobile)
+                  .replace('__AUTH_ID__', personalInformation.uuid),
                 title: 'Chat Bot',
-                showHeader: true
+                showHeader: false
               })}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>Open Chat Bot</Text>

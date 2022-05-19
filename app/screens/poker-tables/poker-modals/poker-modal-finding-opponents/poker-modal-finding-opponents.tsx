@@ -18,15 +18,14 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     const lottieRef = useRef<any>(null)
     const isVisible = useRef(false)
     const animatedValue = useRef(new Animated.Value(0)).current
-    const state = useRef({ appState: null })
+    const state = useRef({ appState: null }).current
 
     const _handleAppStateChange = nextAppState => {
       try {
-        const { appState } = state.current
-        if (isVisible.current && appState && appState.match(/inactive|background/) && nextAppState === 'active') {
+        if (isVisible.current && state.appState?.match(/inactive|background/) && nextAppState === 'active') {
           lottieRef?.current?.play()
         }
-        state.current = { appState: nextAppState }
+        state.appState = nextAppState
       } catch (e) {
         Sentry.log(`'[_handleAppStateChange_ERROR_FINDING_OPPONENTS]': ${e}`)
         Logger.error('[_handleAppStateChange_ERROR_FINDING_OPPONENTS]', e)
