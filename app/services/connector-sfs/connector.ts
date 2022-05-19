@@ -831,7 +831,7 @@ export class SfsConnector extends SfSBaseConnector {
       isJoinSimilarTableAllowed,
       maxPlayersPerUser: maxTablesPerUser,
       configId,
-    } = this.getSFSVariable(room, 'GameRoomProperties')
+    } = this.getSFSVariable(room, 'ZoomLobbyRoomProperties')
 
     const { maxSize: gameNumberOfSeats, miniGameTypeId, maxBuyIn, minBuyIn, bigBlind, smallBlind } = this.getSFSVariable(room, 'GameRoomProperties')
     joinedZoomLobby.set(configId, {
