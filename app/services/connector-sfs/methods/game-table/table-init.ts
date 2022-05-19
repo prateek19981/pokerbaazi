@@ -369,7 +369,6 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isPracticeGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.PRACTICE
   const isCashGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.CASH
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
-  const isTableShifted = this.isTableShifted
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
@@ -402,7 +401,6 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isPracticeGame,
     isCashGame,
     isZoomGame,
-    isTableShifted,
     sitOutNextHand: false,
     gameOptionRitChecked,
     gameOptionStraddleChecked
@@ -576,7 +574,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameName,
       anteAmount,
       gameHandId,
-      isTableShifted
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -624,7 +621,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isPracticeGame = isPracticeGame
     gameState.isCashGame = isCashGame
     gameState.isZoomGame = isZoomGame
-    gameState.isTableShifted = isTableShifted
     gameState.gameName = gameName
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty

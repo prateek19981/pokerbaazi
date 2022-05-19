@@ -72,8 +72,6 @@ const pokerTableInitState = () => ({
   connected: false,
   newGameEngine: true,
 
-  currentUserBustOut: false,
-
   sitOutAmount: null,
   sitOutRefId: null,
 
@@ -592,8 +590,6 @@ const pokerTableModelHooks = (self) => ({
   changeToNewTable: flow(function* (data) {
     try {
       Logger.log('changeToNewTable', data)
-      self.setUserBustOut(false)
-
       if (!self.blocksReady) {
         self.replacingTableData = data
         return
@@ -616,8 +612,6 @@ const pokerTableModelHooks = (self) => ({
 
         // Creating new game state
         self.roomId = data.roomId
-        !self.isDummy && self.room?.setTableShifted(true)
-
       }
 
       if (data.serverAddress !== self.serverAddress) {
@@ -717,7 +711,7 @@ const pokerTableModelHooks = (self) => ({
     return yield self.room.getUserBalanceInfo()
   }),
 
-  replaceTable: flow(function* (roomId: number) {
+  replaceTable: flow(function* (AroomId: number) {
     // Not applicable for zoom
   }),
 
@@ -839,10 +833,6 @@ const pokerTableSetActions = (self) => ({
 
   setRoom: function (room) {
     self.room = room
-  },
-
-  setUserBustOut(isBustOut:boolean) {
-    if (isBustOut !== self.currentUserBustOut) self.currentUserBustOut = isBustOut
   },
 
   setIsJoiningSimilarTable(value: boolean) {

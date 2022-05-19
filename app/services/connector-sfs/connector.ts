@@ -287,8 +287,6 @@ export class RoomHandler extends SfSBaseConnector {
   private _roomProperties: any
   protected gameHandId: number
   protected seatAnimShown = false
-  protected isTableShifted = false
-  protected bustOutShown = false
   protected findingOpponentTimeout = null
   protected tableInitialized = false
   protected previousUserSeatId = null
@@ -389,18 +387,6 @@ export class RoomHandler extends SfSBaseConnector {
 
   setSeatAnimShown(seatAnimShown: boolean) {
     this.seatAnimShown = seatAnimShown
-  }
-
-  setTableShifted(isTableShifted: boolean) {
-    if (this.isTableShifted !== isTableShifted) {
-      this.isTableShifted = isTableShifted
-    }
-  }
-
-  setBustOutShown(shown: boolean) {
-    if (this.bustOutShown !== shown) {
-      this.bustOutShown = shown
-    }
   }
 
   setFindingOpponentTimeout(timeout: any) {
