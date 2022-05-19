@@ -33,31 +33,20 @@ export class GetProfileDetails implements BaseApiHandler {
     } = response.data
     let resultantObject = {}
     if (personalInfo) {
-      const {
-        first_name: firstName,
-        last_name: lastName,
-        email,
-        gender,
-        dob,
-        mobile,
-        email_verify: emailVerify,
-        fb_id: facebookId,
-        g_id: googleId,
-        document_updated_date: docUpdatedDate,
-        avatar_img: avatarImg
-      } = personalInfo
       const personalInformation = {
-        email,
-        emailVerified: emailVerify || 0,
-        mobile,
-        gender,
-        dateOfBirth: dob,
-        firstName,
-        lastName,
-        facebookId: facebookId || '',
-        googleId: googleId || '',
-        docUpdatedDate,
-        avatarImg: getAvatarIcon(avatarImg)
+        firstName: personalInfo.first_name,
+        lastName: personalInfo.last_name,
+        email: personalInfo.email,
+        emailVerified: personalInfo.email_verify || 0,
+        mobile: personalInfo.mobile,
+        gender: personalInfo.gender,
+        dateOfBirth: personalInfo.dob,
+        facebookId: personalInfo.fb_id || '',
+        googleId: personalInfo.g_id || '',
+        docUpdatedDate: personalInfo.document_updated_date,
+        avatarImg: getAvatarIcon(personalInfo.avatar_img),
+        username: personalInfo.username,
+        uuid: personalInfo.uuid,
       }
       resultantObject = { ...resultantObject, personalInformation }
     }

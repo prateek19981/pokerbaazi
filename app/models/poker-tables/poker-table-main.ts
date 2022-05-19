@@ -517,16 +517,13 @@ const zoomTableMainActions = (self) => ({
       if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
         self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
       }
+      Logger.log("joinZoomLobby - 1")
       self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
-      if (!zoomLobbyConnector.sfs?.isConnected || !zoomLobbyConnector.isConnected) {
-        const loginSuccessListener = async () => {
-          await zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-        }
-        yield zoomLobbyConnector.makeConnectionToServer(null, null, loginSuccessListener)
-
-      } else {
-        yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-      }
+      Logger.log("joinZoomLobby - 2")
+      yield zoomLobbyConnector.makeConnectionToServer()
+      Logger.log("joinZoomLobby - 3")
+      yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      Logger.log("joinZoomLobby - 4")
     }
   }),
 
@@ -538,16 +535,16 @@ const zoomTableMainActions = (self) => ({
     self.setZoomLobby('', '')
   }),
 
-  joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, refId = 0) {
+  joinZoomGameRequest: flow(function* (buyInAmount, zoomLobbyName = self.zoomLobbyName, serverAddress, reJoin = false, uniquePlayerId = 0, joinSimilar = false, prevUniquePlayerId = null) {
     try {
       const currentRoom = self.env.sfsConnector[serverAddress].sfs.getRoomByName(zoomLobbyName)
       if (currentRoom?._isJoined) {
-        return yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
+        return yield self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, uniquePlayerId, joinSimilar, prevUniquePlayerId)
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
         const onRoomJoined = ({ roomName }) => {
           if (roomName === zoomLobbyName) {
-            self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, refId)
+            self.env.sfsConnector[serverAddress].joinZoomGameRequest(buyInAmount, zoomLobbyName, reJoin, uniquePlayerId, joinSimilar, prevUniquePlayerId)
           }
         }
         self.env.sfsConnector[serverAddress].once('room_joined', onRoomJoined)

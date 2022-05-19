@@ -579,42 +579,40 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  async makeConnectionToServer(username = null, firebaseToken = null, loginSuccessListener?) {
-    let resolver, rejector
-    const promise = new Promise((resolve, reject) => {
-      resolver = resolve
-      rejector = reject
-    })
-    const loginSuccess = (data) => {
-      if (this.address !== SFS_LOBBY_CONNECTOR_PORT) {
-        loginSuccessListener && loginSuccessListener()
+  async makeConnectionToServer(username = null, firebaseToken = null) {
+
+    return new Promise((resolve, reject) => {
+      if (!this.sfs?.isConnected || !this.isConnected) {
+        const listeners = {
+          success: (data) => {
+            listeners.remove()
+            resolve({ isSuccess: true, ...data })
+          },
+
+          failure: (data) => {
+            listeners.remove()
+            const message = data?.errorCode === 7 ? 'Server is full' : 'Error while connecting to the server'
+            reject(message)
+          },
+
+          remove: () => {
+            this.off('login_success', listeners.success)
+            this.off('disconnected', listeners.failure)
+            this.off('connection_failed', listeners.failure)
+            this.off('login_failure', listeners.failure)
+          },
+        }
+
+        this.once('login_success', listeners.success)
+        this.once('disconnected', listeners.failure)
+        this.once('connection_failed', listeners.failure)
+        this.once('login_failure', listeners.failure)
+
+        this.initSFS(username, firebaseToken)
+      } else {
+        resolve({ isSuccess: true })
       }
-      resolver(data)
-    }
-    const failure = (data) => {
-      const errorMessage = data?.errorCode === 7 ? 'Server is full' : 'Error while connecting to the server'
-      rejector(errorMessage)
-    }
-
-    const removeListener = () => {
-      this.off('login_success', loginSuccess)
-      this.off('disconnected', failure)
-      this.off('connection_failed', failure)
-      this.off('login_failure', failure)
-    }
-    this.once('login_success', loginSuccess)
-    this.once('disconnected', failure)
-    this.once('connection_failed', failure)
-    this.once('login_failure', failure)
-
-    this.initSFS(username, firebaseToken)
-    try {
-      await promise
-      removeListener()
-    } catch (e) {
-      removeListener()
-      throw e
-    }
+    })
   }
 
   disconnect(willReconnect = false) {
@@ -647,14 +645,14 @@ export class SfsConnector extends SfSBaseConnector {
 
       Logger.info(`Backend - Event - ${evtParams.cmd} Address - ${this.address} Table Name - ${evtParams?.room?.name} params - ${evtParams.params.getUtfString('data') || {}}`)
 
-      // For Sitout users
-      if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
-        const data = JSON.parse(evtParams.params.getUtfString('data'))
-        const previousTableInfoArr = data.respList.map((i) => `${i.previousTableName}-${i.id}`)
+      const data = JSON.parse(evtParams.params.getUtfString('data'))
 
-        if (previousTableInfoArr.length > 0) {
-          previousTableInfoArr.forEach((previousTableInfo) => {
-            const [previousTableName, uniquePlayerId] = previousTableInfo.split('-')
+      // For Sit-out users
+      if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
+
+        if (data?.respList?.length) {
+          data.respList.forEach((previousTableInfo) => {
+            const { previousTableName, id: uniquePlayerId } = previousTableInfo
             const room = roomManager.getRoomUsingRoomId(uniquePlayerId) || roomManager.getRoomUsingRoomId(previousTableName)
             if (room) {
               room.roomHandler.handleExtensionResponse(evtParams)
@@ -663,34 +661,26 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
 
-      if (
-        evtParams.cmd === CONSTANTS.ZOOM_JOIN_TABLE_REQUEST &&
-        JSON.parse(evtParams.params.getUtfString('data')).isJoinSimilartable
-      ) {
-        this.emit('join_similar_table', JSON.parse(evtParams.params.getUtfString('data')))
+      Logger.error('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
+      const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
+      if (room) {
+        room.roomHandler.handleExtensionResponse(evtParams)
       } else {
-        Logger.error('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
-        const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
-        if (room) {
-          room.roomHandler.handleExtensionResponse(evtParams)
+        const eventName = evtParams.cmd
+        if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
+          const { configId, miniGameTypeId } = JSON.parse(evtParams.room.getVariable('GameRoomProperties')._value)
+          data.miniGameTypeId = miniGameTypeId
+          data.zoomConfigId = configId
+        }
+        const autoResponseModules = this.processExtensionResponse()
+        const handlerMethod = autoResponseModules[eventName]
+        if (this._pendingResponses[eventName]) {
+          this.emit(eventName, data)
         } else {
-          const parsedResult = JSON.parse(evtParams.params.getUtfString('data'))
-          const eventName = evtParams.cmd
-          if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
-            const { configId, miniGameTypeId } = JSON.parse(evtParams.room.getVariable('GameRoomProperties')._value)
-            parsedResult.miniGameTypeId = miniGameTypeId
-            parsedResult.zoomConfigId = configId
-          }
-          const autoResponseModules = this.processExtensionResponse()
-          const handlerMethod = autoResponseModules[eventName]
-          if (this._pendingResponses[eventName]) {
-            this.emit(eventName, parsedResult)
-          } else {
-            if (handlerMethod && handlerMethod.responseHandlers) {
-              for (const handler of handlerMethod.responseHandlers) {
-                if (eventName === handler.triggerAction) {
-                  handler.processMethod && handler.processMethod.call(this, parsedResult)
-                }
+          if (handlerMethod && handlerMethod.responseHandlers) {
+            for (const handler of handlerMethod.responseHandlers) {
+              if (eventName === handler.triggerAction) {
+                handler.processMethod && handler.processMethod.call(this, data)
               }
             }
           }
@@ -779,21 +769,23 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onLogin(evtParams: any) {
+  async onLogin(evtParams: any) {
     Logger.log(`Login successful! for ${this.address}`)
 
     this.willReconnect = false
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
     this.connected = true
-    this.emit('login_success', {
-      ...evtParams
-    })
 
     this.sfs.enableLagMonitor(true, 3)
+
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
-      this.joinRoomRequest(this.LOBBY_ROOM_NAME)
+      const response: any = await this.joinRoomRequest(this.LOBBY_ROOM_NAME)
+      if (response.success) {
+        this.emit('login_success', evtParams)
+      }
     }
+
     if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap

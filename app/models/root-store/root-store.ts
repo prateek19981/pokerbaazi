@@ -163,7 +163,7 @@ const rootAppStateActions = (self) => {
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
               Logger.log(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
               if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
-                self.zoomLobbyConnector[address].onReconnect()
+                // self.zoomLobbyConnector[address].onReconnect()
               }
             })
           })

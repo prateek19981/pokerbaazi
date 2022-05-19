@@ -26,6 +26,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
+  const { personalInformation } = store.UserStore
   const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
@@ -204,7 +205,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                 <Text style={styles.MenuItemText}>Show Network Logs</Text>
               </CustomTouchableOpacity>
               <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
-                uri: config.CHAT_BOT_URL,
+                uri: config.CHAT_BOT_URL.replace('__AUTH_CODE__', personalInformation.username).replace('__AUTH_ID__', personalInformation.uuid),
                 title: 'Chat Bot',
                 showHeader: true
               })}>

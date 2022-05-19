@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { addLoginEvent, AppGeoLocation, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
+import { addLoginEvent, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger, Sentry, SfsConnector } from '@services'
 
@@ -176,19 +176,16 @@ const authSessionActions = (self) => ({
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       const sfsConnector = self.env.getSfsLobbyConnector()
       self.rootStore.setSfsLobbyConnector(sfsConnector)
-      if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
-        try {
-          yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
-          if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
-            sfsConnector.on('lobby-auto-logout', self.eject)
-          }
-          return sfsConnector
-        } catch (e) {
-          Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
-          throw e
+      try {
+        yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+        if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+          sfsConnector.on('lobby-auto-logout', self.eject)
         }
+        return sfsConnector
+      } catch (e) {
+        Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
+        throw e
       }
-      return sfsConnector
     }
   }),
 
@@ -392,7 +389,7 @@ const authSessionActions = (self) => ({
             }
 
           } catch (error) {
-            let errorMessage = ""
+            let errorMessage
             let networkError = false
             Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
             if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
