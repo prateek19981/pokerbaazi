@@ -398,6 +398,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   }).current
 
   const show = useRef(async (data) => {
+    store.PokerTables.setZoomBuyInOpen(true)
     buyInEnabledRef.current = true
     zoomGameSelected.current = data
     showModalLoader()
@@ -421,6 +422,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const hide = useRef((handleModal = true) => {
     Keyboard.dismiss()
     zoomGameBuyIn.current?.hide()
+    store.PokerTables.setZoomBuyInOpen(false)
     handleModal && store.PokerTables.leaveZoomLobby()
     hideLoader()
     hideModalLoader()

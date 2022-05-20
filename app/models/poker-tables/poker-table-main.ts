@@ -405,7 +405,8 @@ const pokerTableMainInstances = () => ({
   loadUserTables: false,
 
   zoomLobbyName: '',
-  zoomLobbyAddress: ''
+  zoomLobbyAddress: '',
+  isZoomBuyInOpen: false
 })
 
 const pokerTableModalProps = {
@@ -507,6 +508,10 @@ const zoomTableMainActions = (self) => ({
   setZoomLobby: function (name, address) {
     self.zoomLobbyAddress = address
     self.zoomLobbyName = name
+  },
+
+  setZoomBuyInOpen: function(isOpen) {
+    self.isZoomBuyInOpen = isOpen
   },
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
