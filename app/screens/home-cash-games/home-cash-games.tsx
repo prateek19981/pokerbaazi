@@ -54,7 +54,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isZoomLoading, isFailed, isZoomFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
 
   const { showBanners = true, route } = props
   const gameListType = route?.params?.gameListType
@@ -69,7 +69,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isFetchingData, setFetchingData] = useState(true)
 
   const tooltipRef = useRef(null)
 
@@ -127,11 +126,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const fetchData = useRef(async () => {
-    const fetchListArr = [await store.HomeCashGamesGroupsStore.fetch(gameListType)]
-    if (isCashGames) {
-      fetchListArr.push(await store.HomeCashGamesGroupsStore.fetchZoomList())
-    }
-    await Promise.all(fetchListArr)
+    await store.HomeCashGamesGroupsStore.fetch(gameListType)
   }).current
 
   const onRefresh = useRef(async () => {
@@ -173,7 +168,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     InteractionManager.runAfterInteractions(async () => {
       if (store.isLobbyConnected) {
         await fetchData()
-        setFetchingData(false)
       }
     })
   }, [store.isLobbyConnected])
@@ -240,7 +234,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         ) : null}
         {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
-          {isFailed && isZoomFailed ? (
+          {isFailed ? (
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noInternetAvailable`)}
               actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
@@ -252,9 +246,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           ) : (
             <>
               <GameList
-                isLoading={isLoading && isZoomLoading}
+                isLoading={!isRefreshing && isLoading}
                 isRefreshing={isRefreshing}
-                isPlaceholderVisible={isFetchingData || isLoading}
+                isPlaceholderVisible={!isRefreshing && isLoading}
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}

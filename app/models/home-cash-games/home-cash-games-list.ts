@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { COIN_TYPE, GAME_ID, LOBBY_TYPE } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -22,8 +22,6 @@ export const HomeCashGamesGroupsListModel = types
     zoomList: [],
     isLoading: true,
     isFailed: false,
-    isZoomLoading: true,
-    isZoomFailed: false,
     zoomLobbyServerAddress: '',
     openSelectedTable: {}
   }))
@@ -56,9 +54,6 @@ export const HomeCashGamesGroupsListModel = types
       self.list = []
       self.zoomList = []
     },
-    setLoader: function (loading) {
-      self.isZoomLoading = loading
-    },
     setOpenSelectedTable: function(data) {
       self.openSelectedTable = data
     },
@@ -89,42 +84,55 @@ export const HomeCashGamesGroupsListModel = types
     },
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType: string) {
-      self.isLoading = true
-      self.isFailed = false
+    fetchCashGameList: flow(function* (listType: string) {
       const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
       if (response && response.success) {
         self.filterDetails.setListType(listType)
         self.cashGameDetails.setListType(listType)
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
-        const cashGameListWithTags = response.list.map((item) => {
+        return response.list.map((item) => {
           const key = `${item.gameId}_${item.bigBlind}`
           return { ...item, backgroundImageUrl: cashGameListTags[key] || '' }
         })
-        self.setList(cashGameListWithTags)
-        self.isLoading = false
-        return cashGameListWithTags
       } else {
         self.isFailed = true
         self.isLoading = false
       }
+      return null
     }),
     fetchZoomList: flow(function* () {
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-
-        self.setLoader(true)
-        self.isZoomFailed = false
         try {
           const response = yield Api.getZoomLobbyList()
-          const { msg } = response
-          self.setZoomList(self.convertZoomList(msg.list))
+          return self.convertZoomList(response?.msg?.list)
         } catch (e) {
           Sentry.log(`Error in fetching lobby list -${e}`)
         }
-
       }
-      self.setLoader(false)
+      return null
     })
+  }))
+  .actions((self) => ({
+    fetch: flow(function* (listType: string) {
+      self.isLoading = true
+      self.isFailed = false
+
+      const fetchListArr = [yield self.fetchCashGameList(listType)]
+      if (listType === GAME_LIST_TYPE.CASH_GAME) fetchListArr.push(yield self.fetchZoomList())
+
+      const result = yield Promise.all(fetchListArr)
+
+      const [cashGameList, zoomGameList] = result || []
+
+      if (zoomGameList) {
+        self.setZoomList(zoomGameList)
+      }
+      if (cashGameList) {
+        self.setList(cashGameList)
+      }
+
+      self.isLoading = false
+    }),
   }))
 
 export interface CashGamesGroupList extends Instance<typeof HomeCashGamesGroupsListModel> {}

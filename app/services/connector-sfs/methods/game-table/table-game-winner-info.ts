@@ -24,7 +24,7 @@ function getWinnerInfo(this:RoomHandler, response:any) {
       seatId,
       balance,
       userCards,
-      winnerProfit: Math.abs(this.parseFloat(winner.actualWinAmount)),
+      winnerProfit: this.parseFloat(winner.actualWinAmount) > 0 ? this.parseFloat(winner.actualWinAmount) : 0,
       isWinTheButton: false
     })
   })
