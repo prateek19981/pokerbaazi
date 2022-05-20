@@ -1,5 +1,6 @@
 import React, { memo } from 'react'
 import { Text, View } from 'react-native'
+import Reanimated, { Layout, SlideInDown, SlideOutRight } from 'react-native-reanimated'
 
 import { CardView, CustomImage } from '@components'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
@@ -8,7 +9,6 @@ import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
 import { makeStyles } from './game-list-item.styles'
-import { useTheme } from '@theme'
 import ZoomIcon from '../../assets/round-image.svg'
 import Badge from '../../assets/rectangle.svg'
 
@@ -49,7 +49,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   }
 
   return (
-    <View style={styles.Container}>
+    <Reanimated.View
+      entering={SlideInDown.duration(500)}
+      exiting={SlideOutRight.duration(500)}
+      layout={Layout.springify()}
+      style={styles.Container}
+    >
       <CardView
         isTouchable={true} shadowRatio={0.1} onPress={() => onItemPress(item)}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom]}
@@ -151,7 +156,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           </View>
         </View>
       )}
-    </View>
+    </Reanimated.View>
   )
 }
 

@@ -174,11 +174,11 @@ export const Z_INDEX_MODALS = {
 
   DEAL_ACTION: 15,
 
-  TOP_UP: 16,
+  TOP_UP: 21,
 
   ADD_ON: 16,
 
-  BUY_IN: 17,
+  BUY_IN: 21,
 
   REBUY: 17,
 

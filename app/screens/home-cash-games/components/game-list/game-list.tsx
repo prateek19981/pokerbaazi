@@ -1,20 +1,13 @@
 import React, { memo, useCallback } from 'react'
-import { View, ViewStyle } from 'react-native'
+import { FlatList, View } from 'react-native'
 
-import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
-import { Device, images } from '@utils'
+import { GenericErrorLottie, LoadProgress } from '@components'
+import { images } from '@utils'
 import { translate } from '@translate'
 
 import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
-
-const ITEM_HEIGHT = 108
-const numberOfPlaceholders = 8
-
-const placeholderData = new Array(numberOfPlaceholders)
-  .fill({ isPlaceholder: true })
-  .map((el, index) => ({ id: `${index}`, ...el }))
 
 export interface GameListProps {
   isLoading: boolean
@@ -30,7 +23,7 @@ export interface GameListProps {
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle, keyExtractor, gameListType } = props
+  const { list = [], onItemPress, isPlaceholderVisible, isRefreshing, showEmptyFooter, flatListStyle, keyExtractor, gameListType } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
@@ -44,20 +37,11 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       {isPlaceholderVisible ? (
         <LoadProgress visible={true} />
       ) : (
-        <AnimatedList
-          isEmptyList={!list.length}
-          shouldAnimate={!isLoading && !isRefreshing}
-          itemHeight={ITEM_HEIGHT}
-          layoutMargin={12}
+        <FlatList
+          data={list}
           contentContainerStyle={[styles.FlatList, flatListStyle]}
-          data={isLoading && !isRefreshing ? placeholderData : list}
-          bounces={true}
-          overScrollMode={'always'}
-          scrollPosition={null}
-          scrollEnabled={!(isRefreshing || isLoading)}
           renderItem={renderListItem}
           refreshing={isRefreshing}
-          onRefresh={onRefresh}
           keyExtractor={keyExtractor}
           ListEmptyComponent={
             <GenericErrorLottie
@@ -66,13 +50,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               isLottie={false}
               isImage={true}
             />
-          }
-          scrollEventThrottle={16}
-          ListHeaderComponentStyle={
-            [
-              styles.FlatListHeader,
-              Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
-            ] as ViewStyle
           }
           ListFooterComponent={showEmptyFooter ? <View /> : null}
           ListFooterComponentStyle={styles.FlatListFooter}
