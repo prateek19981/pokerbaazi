@@ -1,5 +1,5 @@
 import React, { useRef } from 'react'
-import { Text, View } from 'react-native'
+import { ActivityIndicator, Text, View } from 'react-native'
 import { makeStyles } from './header-school-learning-button.styles'
 import { Device, images } from '@utils'
 import { useTheme, Icon } from '@theme'
@@ -62,8 +62,8 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
                 {item.StatusSubText
                   ? <View style={[styles.IconDivider, { borderColor: item.StatusSubText ? colors.palette.green22 : colors.palette.grey }]} />
                   : <View style={styles.Dashed}>
-                    <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}>- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-                      - - - - - - - - - - - - - -</Text>
+                    <Text ellipsizeMode='clip' numberOfLines={1} style={styles.DashedText}> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+                      - - - - - - - - - - - - - - </Text>
                   </View>
                 }
               </>
@@ -95,7 +95,8 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
 
   return (
       <View style={styles.AddChipsButton}>
-        <Tooltip
+        {currentStatus?.length ? (<Tooltip
+          statusBarTranslucent={true}
           skipAndroidStatusBar={true}
           ref={tooltipRef}
           closeOnlyOnBackdropPress={true}
@@ -111,7 +112,11 @@ export const HeaderSchoolLearningButton = observer((props: HeaderSchoolLearningB
             {currentStatus[0] !== 'Start Learning' && <CustomImage source={images['image_' + currentStatus[0]?.badgeName + '_inactive']} height={24} width={24} />}
             <Text style={styles.HeaderTooltipButtonText}>{currentStatus[0]?.ratio ? `${currentStatus[0]?.ratio?.replace(/\s+/g, '')}` + " " + `${translate('pokerSchoolStatic.courses')}` : currentStatus[0]}</Text>
           </View>
-        </Tooltip>
+        </Tooltip>) : (
+          <View style={styles.LoaderContainer}>
+            <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
+          </View>
+        )}
       </View>
   )
 

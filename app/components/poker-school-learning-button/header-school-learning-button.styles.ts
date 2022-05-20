@@ -132,5 +132,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexGrow: 1,
     flexDirection: 'row',
     marginTop: 15.67
-  } as ViewStyle
+  } as ViewStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 })

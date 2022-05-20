@@ -60,8 +60,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   RewardBlock: {
+    alignItems: 'center',
     flexDirection: 'row',
-    marginTop: 10,
+    marginTop: 19,
     justifyContent: 'space-around',
   } as ViewStyle,
 

@@ -39,6 +39,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
       containerStyle = {},
       onClose,
       onOpen,
+      statusBarTranslucent
     } = props
 
     const Triangle = ({ style, isDown }) => (
@@ -252,6 +253,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(
         {renderContent(false)}
         {ModalComponent && (
           <ModalComponent
+            statusBarTranslucent={statusBarTranslucent}
             animationType="fade"
             visible={isVisible}
             transparent

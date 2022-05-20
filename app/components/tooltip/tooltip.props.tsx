@@ -17,6 +17,7 @@ export interface TooltipProps {
   backgroundColor?: string
   highlightColor?: string
   skipAndroidStatusBar?: boolean
+  statusBarTranslucent?:boolean
   ModalComponent?: typeof React.Component
   closeOnlyOnBackdropPress?: boolean
   children: React.ReactNode

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
-import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType } from '@utils'
+import { addRegisterEvent, countryCode, Device, FlowType, getSignUpParams, MfaType } from '@utils'
 import { useStores } from '@models'
 
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -41,14 +41,14 @@ export const useRegisterHook = () => {
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
       setSuccessful(true)
       if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
+        navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
           creds,
           phoneNo: creds.phno.number,
           flowType: FlowType.SignUpOTP,
           mfaType: MfaType.CustomMfa,
         })
       } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        navigation.navigate('GuestOneTimePassword', {
+        navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
           creds,
           phoneNo: creds.phno.number,
           flowType: FlowType.SignUpOTP,

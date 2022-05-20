@@ -10,6 +10,7 @@ import { Sentry } from '@services'
 import { useNavigation } from '@react-navigation/native'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { translate } from '@translate'
+import GenericBadgeInfo from '../../screens/poker-school-home/assets/genric-badge-info.svg'
 
 interface PokerSchoolBadgeEarnedModalProps {
   onHideModal?: any
@@ -23,13 +24,12 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
 
   const onShare = async () => {
     try {
-      // const branchObjectLink = await generateBranchObjectLink(privateTableLinkTitle, privateTableLinkDescription, privateTableShareCustomMetadata, translate(`accountApi.branchSharePrivateTableFeature`), translate(`accountApi.branchSharePrivateTableGenericChannel`), translate(`accountApi.branchSharePrivateTableCampaign`), translate(`accountApi.branchSharePrivateTableDesktopUrl`))
       await Share.share({
-        message: `${data?.message}`,
+        message: translate(`pokerSchoolStatic.shareBadgeAchievement`),
         title: 'badgeEarned'
       })
     } catch (error) {
-      Sentry.log(`On share table :${JSON.stringify({ error })}`)
+      Sentry.log(`On share badge achievement :${JSON.stringify({ error })}`)
     }
   }
 
@@ -68,12 +68,10 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
             <Text style={styles.IconSubText}>{data?.quizCount} {data?.quizCount > 1 ? `${translate('pokerSchoolStatic.quizzes')}` : `${translate('pokerSchoolStatic.quiz')}`}</Text>
           </View>
         </View>
-        <Text style={styles.RewardWith}>{translate('pokerSchoolStatic.youRewardedWith')}</Text>
         <View style={styles.RewardBlock}>
-          <CustomImage source={images['image_satellite_icon']} height={18} width={18}/>
-          <Text style={styles.RewardText} onPress={() => Linking.openURL(data.reward)}>{data.reward}</Text>
+          <GenericBadgeInfo height={22} width={22}/>
+          <Text style={styles.RewardText}>{data.reward}</Text>
         </View>
-        <Text style={styles.Note}>{translate('pokerSchoolStatic.note')} {data.note}</Text>
         <CustomTouchableOpacity
           activeOpacity={config.BUTTON_ACTIVE_OPACITY}
           style={styles.ShareButtonWrapper}
