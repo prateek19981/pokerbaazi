@@ -142,7 +142,10 @@ export const TRACK_EVENTS = {
   POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
 
   // POKER FREE EVENTS
-  POKER_FREE_VIP_CLICKED: "VIP_banner_clicked"
+  POKER_FREE_VIP_CLICKED: "VIP_banner_clicked",
+
+  // APP OPEN SCRIPT
+  TVC_CAMPAIGN: "tvc_campaign"
 }
 
 const parseString = (value:any) => {
@@ -452,4 +455,9 @@ export const trackCustomEvent = (eventName: string, authDetails: any, eventData:
 
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
+}
+
+export const getBranchInstallParams = async () => {
+  const installParams = await RNBranch.default.getFirstReferringParams()
+  return installParams
 }

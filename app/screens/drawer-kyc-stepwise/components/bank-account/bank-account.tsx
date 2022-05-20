@@ -88,11 +88,6 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
         clicked_item_text: buttonText
       }
     )
-    trackCustomEvent(TRACK_EVENTS.KYC_SUCCESSFUL, store.AuthStore,
-      {
-        clicked_item_text: buttonText
-      }
-    )
     openDialog(
       'Update Bank Success',
       'All your pending withdrawal requests will be credited to your previous bank account unless reverted',

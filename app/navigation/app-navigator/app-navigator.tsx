@@ -7,7 +7,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEvent, getBranchInstallParams } from '@utils'
 import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal, AppBlockModal } from '@components'
 
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
@@ -503,9 +503,18 @@ const GuestSchoolStackNavigator = observer((props) => {
 
 const MainStackNavigator = observer((props) => {
   const store = useStores()
+  const appOpenScript = async () => {
+    const installParams = await getBranchInstallParams()
+    trackCustomEvent(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
+      utm_source: installParams['~channel'] || '',
+      utm_medium: installParams['~feature'] || '',
+      utm_campaign: installParams['~campaign'] || ''
+    })
+  }
 
   useEffect(() => {
     trackCustomEvent(TRACK_EVENTS.APP_OPEN, store.AuthStore)
+    appOpenScript()
   }, [])
 
   return (
