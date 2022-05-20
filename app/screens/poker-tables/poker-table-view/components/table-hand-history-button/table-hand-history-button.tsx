@@ -9,19 +9,19 @@ import { useStores } from '@models'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-hand-history-button.styles'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
   gameState: any
-  tableIndex: number
+  table: PokerTableView
 }
 
 export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
 
-  const { sharedComponents, gameState, tableIndex } = props
+  const { sharedComponents, gameState, table } = props
 
   const store = useStores()
-  const table = store.PokerTables.openTables[tableIndex]
 
   const handleHandHistory = useCallback(() => {
     trackCustomEvent(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
@@ -39,10 +39,14 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show(gameState)
   }, [])
 
-  return (
-    <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
-      <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
-    </CustomTouchableOpacity>
-  )
+  if (table.isTableClosed) {
+    return null
+  } else {
+    return (
+      <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
+        <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
+      </CustomTouchableOpacity>
+    )
+  }
 
 })

@@ -8,19 +8,21 @@ import { styles } from './table-chat-button.styles'
 import { TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
 import { CustomTouchableOpacity } from '@components'
+import { observer } from 'mobx-react-lite'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
   gameState: any
-  tableIndex: number
+  table: PokerTableView
 }
 
-export const TableChatButton: React.FunctionComponent<TableTopUpProps> = (props) => {
-
-  const { sharedComponents, gameState, tableIndex } = props
-
+export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
-  const table = store.PokerTables.openTables[tableIndex]
+
+  const { sharedComponents, gameState, table } = props
+
+  const isZoomGame = table?.lobbyId && table?.lobbyId === 11
 
   const handleChatSidebar = useRef(() => {
     trackCustomEvent(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
@@ -38,10 +40,14 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = (props)
     sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
   }).current
 
-  return (
-    <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
-      <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
-    </CustomTouchableOpacity>
-  )
+  if (isZoomGame) {
+    return null
+  } else {
+    return (
+      <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
+        <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
+      </CustomTouchableOpacity>
+    )
+  }
 
-}
+})

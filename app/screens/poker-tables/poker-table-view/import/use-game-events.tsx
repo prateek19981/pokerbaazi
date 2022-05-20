@@ -238,7 +238,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
 
-      } else if (['table-reset', 'table-connect'].includes(event) || syncTable) {
+      } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
         let resetTime = time
         flipCardResp = []
 
@@ -260,12 +260,21 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.timing.current?.hide()
         !gameState.state?.isZoomGame && blocks.timing.current?.hideExtraTimer()
         modals.handStrengthMeter.current?.reset()
-        modals.advanceAction.current?.hide()
+        modals.hideAllActions()
 
-        if (prvHandId) {
-          gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
+        if (prvHandId) gameState.setState(table.roomId, { lastGameResetHandId: prvHandId })
+        if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
+
+        if (event === 'table-closed') {
+          blocks.player.current?.init(null, [], [], true)
+          table?.setTableClosed(true)
+          modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
+          sharedComponents.tabs.current?.hideTabCards(currentTableIndex.current, null)
+          sharedComponents.tabs.current?.toggleTabTimer(currentTableIndex.current, false, 0)
+          blocks.timing.current?.hideExtraTimer()
+          modals.handStrengthMeter.current?.hide()
+          blocks.dealer.current?.hide(null)
         }
-        if (syncTable) { table.initialize() } // Sending initRequest again here, because we missed last 'table-reset' event
 
       } else if (event === 'table-spinner-timing-show') {
         const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
@@ -736,7 +745,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           sharedComponents.tabs.current?.toggleTabTimer(currentTableIndex.current, false)
         }
         table.setTableTabTimer(false)
-      } else if (event === 'REQUESTtable-player-tab-cards-show') {
+      } else if (event === 'table-player-tab-cards-show') {
         sharedComponents.tabs.current?.showTabCards(currentTableIndex.current, params.userCards, 75)
       } else if (event === 'table-player-tab-cards-hide') {
         sharedComponents.tabs.current?.hideTabCards(currentTableIndex.current, 75)
@@ -783,9 +792,6 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})
-      } else if (event === 'table-closed') {
-        modals.tourneyMessage.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
-        table?.exit()
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage.current?.hide()
       }

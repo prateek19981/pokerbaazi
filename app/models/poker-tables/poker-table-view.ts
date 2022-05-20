@@ -1,23 +1,12 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
+import { CONNECT_STATUS, CONNECTION_ERROR } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Api } from '../../services/account-api/network/api'
-
-export enum CONNECT_STATUS {
-  DISCONNECT = 0,
-  RECONNECTING = 1,
-  CANNOT_CONNECT = 2,
-  CONNECTED = 3,
-  ERROR = 4,
-}
-const CONNECTION_ERROR = {
-  IO_SERVER_DISCONNECT: 'io server disconnect',
-  INVALID_NAMESPACE: 'Invalid namespace'
-}
 
 const pokerTableProps = {
   id: types.identifier,
@@ -38,7 +27,7 @@ const pokerTableInitState = () => ({
   willDestroy: false,
   forceActive: false,
 
-  connectStatus: -1,
+  connectStatus: CONNECT_STATUS.NONE,
 
   initialized: false,
   pointsReady: false,
@@ -47,6 +36,15 @@ const pokerTableInitState = () => ({
   hideBlocker: false,
 
   connected: false,
+
+  replacingTableInitialized: false,
+  isShiftingTable: false,
+  newGameEngine: false,
+  sitOutAmount: null,
+  sitOutRefId: null,
+  userKickedOut: false,
+  isTableClosed: false
+
 })
 
 const pokerTableGameState = (self) => ({
@@ -285,6 +283,9 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
+  setTableClosed(isTableClosed:boolean) {
+    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  },
 })
 
 const pokerTableEventActions = (self) => ({

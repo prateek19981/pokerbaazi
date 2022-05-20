@@ -46,14 +46,13 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   }).current
 
-  if (!gameState.state?.isTourney && table?.userSeated) {
+  if (table.isTableClosed || gameState.state?.isTourney || !table?.userSeated) {
+    return null
+  } else {
     return (
       <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp}>
         <CustomImage source={images['image_top_up']} style={styles.TopUpIcon} />
       </CustomTouchableOpacity>
     )
   }
-
-  return null
-
 })

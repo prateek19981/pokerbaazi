@@ -7,35 +7,9 @@ import { Api } from '../../services/account-api/network/api'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
-import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { CONNECT_STATUS, GAME_ID, LOBBY_QUIT_REASON, NUMBER_OF_CARDS, TABLE_QUIT_REASON } from '@constants'
 import { translate } from '@translate'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
-
-export enum CONNECT_STATUS {
-  NONE = -1,
-  DISCONNECT = 0,
-  RECONNECTING = 1,
-  CANNOT_CONNECT = 2,
-  CONNECTED = 3,
-  ERROR = 4,
-}
-
-enum TABLE_QUIT {
-  DUE_TO_BUST_OUT = 1,
-  DUE_TO_FOLD,
-  DUE_TO_SHUFFLING,
-  DUE_TO_PLAYER_REQUEST,
-  DUE_TO_DISCONNECTION,
-  DUE_TO_SITOUT,
-  DUE_TO_DISABLED_CONFIG_ID
-}
-
-enum LOBBY_QUIT_REASON {
-  SITOUT_TIME_EXPIRED = 1,
-  DISCONNECTION_TIME_EXPIRED,
-  PLAYER_REQUEST,
-  CONFIG_DISABLED
-}
 
 const pokerTableProps = {
   roomId: types.string,
@@ -68,6 +42,7 @@ const pokerTableInitState = () => ({
   blocksVisible: false,
   hideBlocker: false,
   isShiftingTable: false,
+  isTableClosed: false,
 
   connected: false,
   newGameEngine: true,
@@ -329,7 +304,7 @@ const pokerTableModelHooks = (self) => ({
 
   quitTableListener: (data) => {
     if (isAlive(self)) {
-      // Player removal handled in sitOutListener for TABLE_QUIT.DUE_TO_BUST_OUT  and TABLE_QUIT.DUE_TO_SITOUT
+      // Player removal handled in sitOutListener for TABLE_QUIT_REASON.DUE_TO_BUST_OUT  and TABLE_QUIT_REASON.DUE_TO_SITOUT
       // sometimes zoomlobby.player_status comes before quit table event
 
       try {
@@ -337,7 +312,7 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
 
-          if (data.code === TABLE_QUIT.DUE_TO_FOLD) {
+          if (data.code === TABLE_QUIT_REASON.DUE_TO_FOLD) {
             const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
@@ -351,7 +326,7 @@ const pokerTableModelHooks = (self) => ({
             self.room.fireAnimationEvent('table-reset', {
               timestamp: null,
             })
-          } else if (data.code === TABLE_QUIT.DUE_TO_SHUFFLING) {
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_SHUFFLING) {
             const currentUserName = sfsLoginDetails.username
             self.room.fireAnimationEvent('table-zoom-players-hide', {
               seatIds: self.room.userList
@@ -362,15 +337,16 @@ const pokerTableModelHooks = (self) => ({
             })
             self.room.setUserList(self.room.userList
               .filter((users) => users.username === currentUserName))
-          } else if (data.code === TABLE_QUIT.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID) {
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID) {
             self.room.setUserList([])
           }
+
           self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
           self.room.setSeatAnimShown(false)
           if (self.rootStore.PokerTables.openTables.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
-          if (![TABLE_QUIT.DUE_TO_PLAYER_REQUEST, TABLE_QUIT.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT.DUE_TO_SITOUT].includes(data.code)) {
+          if (![TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT_REASON.DUE_TO_SITOUT].includes(data.code)) {
             self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
           }
         }
@@ -487,6 +463,8 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
       self.room.fireAnimationEvent('table-reset', { timestamp: null })
+      self.room.fireAnimationEvent('table-rejoin-show', { isAutoSitout: true })
+      self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -711,7 +689,7 @@ const pokerTableModelHooks = (self) => ({
     return yield self.room.getUserBalanceInfo()
   }),
 
-  replaceTable: flow(function* (AroomId: number) {
+  replaceTable: flow(function* (roomId: number) {
     // Not applicable for zoom
   }),
 
@@ -846,6 +824,10 @@ const pokerTableSetActions = (self) => ({
   setShiftingTable(isShiftingTable:boolean) {
     if (isShiftingTable !== self.isShiftingTable) self.isShiftingTable = isShiftingTable
   },
+
+  setTableClosed(isTableClosed:boolean) {
+    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  },
 })
 
 const pokerTableEventActions = (self) => ({
@@ -936,7 +918,7 @@ const pokerTableViews = (self) => ({
   },
 
   get isReady() {
-    return isAlive(self) && ((self.connected && self.initialized) || self.isShiftingTable) && self.pointsReady && self.hideBlocker
+    return self.isTableClosed || (isAlive(self) && ((self.connected && self.initialized) || self.isShiftingTable) && self.pointsReady && self.hideBlocker)
   },
 
   get isActive() {

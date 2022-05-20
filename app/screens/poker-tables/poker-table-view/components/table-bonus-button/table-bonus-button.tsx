@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './table-bonus-button-styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface TableFTDBonusButtonProps {
   table: PokerTableView
@@ -16,7 +17,7 @@ interface TableFTDBonusButtonProps {
 }
 
 export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) => {
-  const { gameState } = props
+  const { table, gameState } = props
   const navigation = useNavigation()
   const store = useStores()
   const { ftdBonusAmount } = store.CashierStore
@@ -30,7 +31,9 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
 
   const isAllowedGameType = !gameState.state?.isTourney && !gameState.state?.isSng && !gameState.state?.isPracticeGame && !gameState.state?.isFreeRollTourney
 
-  if (ftdBonusAmount && isAllowedGameType) {
+  if (!Device.isFull || !ftdBonusAmount || !isAllowedGameType || table.isTableClosed) {
+    return null
+  } else {
     return (
       <CustomTouchableOpacity style={styles.TableBonusButton} onPress={handlePress}>
         <CustomImage source={images['released_bonus']} style={styles.BonusIcon} />
@@ -38,5 +41,4 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
     )
   }
 
-  return null
 })

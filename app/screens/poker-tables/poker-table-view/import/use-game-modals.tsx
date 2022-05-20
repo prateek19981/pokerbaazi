@@ -78,8 +78,10 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     modals.advanceAction?.current?.hide()
   }).current
 
-  const onCloseZoomModal = useRef(() => {
-    table?.autoExitTable()
+  const hideAllActions = useRef(() => {
+    modals.advanceAction?.current?.hide()
+    modals.playerAction?.current?.hide()
+    modals.raiseAction?.current?.hide()
   }).current
 
   const cachedModals = useMemo(() => (
@@ -90,7 +92,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {config.ENABLED_MODALS.reJoinTable && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {config.ENABLED_MODALS.findingOpponents && isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {config.ENABLED_MODALS.zoomModalBuyIn && isZoom && <ZoomModalBuyIn ref={modals.zoomBuyIn} onPress={null} handleBuyInModal={onCloseZoomModal}/>}
+      {config.ENABLED_MODALS.zoomModalBuyIn && isZoom && <ZoomModalBuyIn ref={modals.zoomBuyIn}/>}
 
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && !isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && !isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
@@ -111,6 +113,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
 
   return {
     ...modals,
+    hideAllActions,
     renderModals: () => cachedModals
   }
 }

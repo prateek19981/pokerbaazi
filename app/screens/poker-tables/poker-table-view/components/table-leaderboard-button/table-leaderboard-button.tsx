@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -71,14 +71,14 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table])
 
-  if (!gameState.state?.isTourney && table) {
+  if (!Device.isFull || gameState.state?.isTourney || table.isTableClosed) {
+    return null
+  } else {
     return (
       <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
         <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
       </CustomTouchableOpacity>
     )
   }
-
-  return null
 
 })

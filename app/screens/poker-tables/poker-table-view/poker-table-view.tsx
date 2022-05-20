@@ -312,8 +312,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     }
   }, [store.PokerTables.isShowHandStrengthSelected])
 
-  const isZoomGame = table?.lobbyId && table?.lobbyId === 11
-
   return (
     <CustomImageBackground
       imageRef={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
@@ -322,8 +320,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
-      {Device.isFull && <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />}
-      {Device.isFull && <TableFTDBonusButton gameState={gameState} table={table} />}
+      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableFTDBonusButton gameState={gameState} table={table} />
 
       <View style={styles.TableContainer}>
         <CustomImage
@@ -336,10 +334,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
 
         {blocks.renderBlocks()}
 
-        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
-        {
-          !isZoomGame && <TableChatButton sharedComponents={sharedComponents} gameState={gameState} tableIndex={tableIndex}/>
-        }
+        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
+        <TableChatButton sharedComponents={sharedComponents} gameState={gameState} table={table}/>
 
         {tests.renderButtons()}
 
