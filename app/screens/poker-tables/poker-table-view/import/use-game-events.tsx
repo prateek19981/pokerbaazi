@@ -21,10 +21,10 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
   const currentTableIndex = useRef(tableIndex)
   const gameState = useGameState(table?.roomId)
 
-  const play = useCallback(async (sound: SoundType) => {
+  const play = useCallback(async (sound: SoundType, force = false) => {
     try {
       if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-        await AudioPlayer.playSound(sound, false)
+        await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
       Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
@@ -398,7 +398,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         blocks.player.current?.balance(userChips)
       } else if (event === 'table-move-chips-bet-chips') {
-        play('betChips').then(() => {})
+        play('betChips', true).then(() => {})
         const currentChipsArr = blocks.moveChips.current.currentChipsArr.current
         params.betChipsInfo.forEach(chips => {
           const seatId = chips.seatId

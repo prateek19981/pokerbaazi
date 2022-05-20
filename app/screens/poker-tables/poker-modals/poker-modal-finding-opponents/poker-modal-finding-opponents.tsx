@@ -43,13 +43,13 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
       if (!isVisible.current) {
         isVisible.current = true
         containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
         Animated.timing(animatedValue, {
           toValue: 1,
           duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW,
           delay: DURATION_BLOCKS.FINDING_OPPONENTS_DELAY,
           useNativeDriver: true,
         }).start(() => {
-          AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
           lottieRef?.current?.play()
         })
       }

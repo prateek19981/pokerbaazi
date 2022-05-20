@@ -10,7 +10,7 @@ export const sounds = {
   fold: { file: require('./sounds/player-action-fold.mp3'), title: 'Fold', icon: '', count: 1 },
   zoomFastFold: { file: require('./sounds/player-action-zoom-fast-fold.mp3'), title: 'Fast Fold', icon: '', count: 1 },
   zoomTableOpen: { file: require('./sounds/table-open-zoom.mp3'), title: 'Zoom Table Open', icon: '', count: 1 },
-  betChips: { file: require('./sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 1 },
+  betChips: { file: require('./sounds/player-action-bet.mp3'), title: 'Bet Chips', icon: '', count: 2 },
   chipCollection: { file: require('./sounds/chip-collection.mp3'), title: 'Chip Collection', icon: '', count: 1 },
   chipDistribution: { file: require('./sounds/chip-distribution.mp3'), title: 'Chip Distribution', icon: '', count: 1 },
   playerTurn: { file: require('./sounds/player-turn-act.mp3'), title: 'Player Turn', icon: '', count: 1 },
