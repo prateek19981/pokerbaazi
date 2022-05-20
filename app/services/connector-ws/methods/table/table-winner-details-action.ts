@@ -37,8 +37,7 @@ function getFormattedCards(this: TableConnector, cards: any) {
         if (item === 'card_back') {
           result.push('CB')
         } else if (item === '0' || item === '1' || item === 'null' || item === 'undefined') {
-        } else if (item === 'null') {
-          result.push(null)
+          // Do nothing
         } else {
           const cardsSplitted = item.split('_')
           const cardSuit = getCardSuit.call(this, this.parseString(cardsSplitted[0]))
@@ -63,7 +62,7 @@ function getUserInfo(this: TableConnector, playerId: number, winnerInfo: any) {
         seatId: this.parseInt(userInfo[user].tableIndex),
         balance: this.parseFloat(userInfo[user].tempBetBalance),
         userCards: getFormattedCards.call(this, this.parseString(userInfo[user].playersCards)),
-        winnerProfit: Math.abs(this.parseFloat(userInfo[user].profit)),
+        winnerProfit: this.parseFloat(userInfo[user].profit) > 0 ? this.parseFloat(userInfo[user].profit) : 0,
         isWinTheButton: this.parseInt(playerId) === this.parseInt(winnerInfo.winTheButtonUserId)
       }
     }
