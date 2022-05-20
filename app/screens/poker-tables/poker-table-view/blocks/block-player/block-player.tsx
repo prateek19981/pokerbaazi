@@ -222,6 +222,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
     const metadata = useMemo(() => points.playerImages.map((point, index) => {
       const statusAnimated = null // Keeps reference of the animation running to show or hide badge
+      const playerSeated = false
 
       const playerRef = {
         avatarRef: { current: null },
@@ -332,6 +333,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
       return {
         playerRef,
         statusAnimated,
+        playerSeated,
         setBadgeStatus,
         setAvatar,
         setImageStatus,
@@ -562,6 +564,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         meta.setBalance(user.stake)
         !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
         meta.setAvatar(user.avatarId)
+        meta.playerSeated = true
 
         if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW) {
           time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW)
@@ -593,6 +596,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
         meta.status.statusName = null
         meta.status.statusType = 'seatStatusImage'
+        meta.playerSeated = false
 
         const update = () => {
           meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
@@ -639,22 +643,24 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
         if (meta) {
           onShowAnimationStart && onShowAnimationStart()
 
-          status(time, user.seatId, user.state)
-          meta.setName(user.username)
           meta.setBalance(user.stake)
-          !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
-          meta.setAvatar(user.avatarId)
-
-          if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW_MULTIPLE) {
-            time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW_MULTIPLE)
-            animArray.push(Animated.timing(meta.visible, {
-              toValue: 1,
-              duration: duration.PLAYER_IMAGE_SHOW_MULTIPLE - time,
-              useNativeDriver: true,
-              easing: Easing.linear
-            }))
-          } else {
-            meta.visible.setValue(1)
+          if (!meta.playerSeated) {
+            status(time, user.seatId, user.state)
+            meta.setName(user.username)
+            !blocksCommonValues.values.isAnonymousTable && meta.setBorderColor(user.userId, userNotes, user.username)
+            meta.setAvatar(user.avatarId)
+            meta.playerSeated = true
+            if (isNumber(time) && time < duration.PLAYER_IMAGE_SHOW_MULTIPLE) {
+              time > 0 && meta.visible.setValue(time / duration.PLAYER_IMAGE_SHOW_MULTIPLE)
+              animArray.push(Animated.timing(meta.visible, {
+                toValue: 1,
+                duration: duration.PLAYER_IMAGE_SHOW_MULTIPLE - time,
+                useNativeDriver: true,
+                easing: Easing.linear,
+              }))
+            } else {
+              meta.visible.setValue(1)
+            }
           }
         }
       })
@@ -676,6 +682,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
           meta.status.statusName = null
           meta.status.statusType = 'seatStatusImage'
+          meta.playerSeated = false
 
           const update = () => {
             meta.playerRef.nameRef.current && meta.playerRef.nameRef.current.setNativeProps('')
