@@ -102,7 +102,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, backgroundImageUrl, listType } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, backgroundImageUrl, listType, isRit, roomName } = item
 
   const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -168,7 +168,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
-        { isZoomGame && !Device.isRelease ? <Text style={styles.TestLabel}>{item.roomName}</Text> : null }
+        { isZoomGame && !Device.isRelease ? <Text style={styles.TestLabel}>{roomName}</Text> : null }
 
         <View style={styles.DetailsContainer}>
 
@@ -180,7 +180,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         </View>
 
-        { (item.isRit && isZoomGame) ? <RitBadge styles={styles}/> : null}
+        { (isRit && isZoomGame) ? <RitBadge styles={styles}/> : null}
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 

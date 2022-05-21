@@ -213,7 +213,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     </View>
   )
 
-  const keyExtractor = useRef((item, index) => `cash-game-item-${item.id}-${index}`).current
+  const keyExtractor = useRef((item) => `cash-game-item-${item.id}`).current
 
   return (
     <View style={styles.Container}>

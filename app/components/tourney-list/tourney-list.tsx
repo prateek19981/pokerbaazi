@@ -5,13 +5,13 @@ import { useNavigation } from '@react-navigation/native'
 import { Icon, useTheme } from '@theme'
 import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { translate } from '@translate'
+import { useStores } from '@models'
 
 import { TourneyListItem } from '../tourney-list-item'
 import { RecyclerView, LayoutProvider } from '../recycler-view'
 
 import { makeStyles } from './tourney-list.styles'
 import { TourneysListProps } from './tourney-list.props'
-import { useStores } from '@models'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -41,7 +41,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const tabFocusedRef = useRef(tabFocused)
 
-  // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again and it keeps the old value of tabFocused.
+  // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
   if (tabFocusedRef.current !== tabFocused) {
     tabFocusedRef.current = tabFocused
   }
