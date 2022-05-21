@@ -85,6 +85,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 12,
   } as ViewStyle,
 
+  DetailsContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
   ContentContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -196,11 +200,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TestLabel: {
-    fontSize: 6,
+    fontSize: 8,
     position: 'absolute',
-    top: 15,
+    top: 12,
     left: 8,
-    color: colors.inverseBlackWhiteColor,
+    color: isDark ? colors.inverseWhiteBlackColor : colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardViewCustomPractice: {
@@ -224,7 +228,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 30,
   } as ViewStyle,
 
-  ContentValueFree: {
+  BigLabelContentValue: {
     textAlign: 'center',
     fontSize: 14,
     lineHeight: 24,
@@ -233,14 +237,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
-  ContentTextFree: {
+  BigLabelContentText: {
     textAlign: 'center',
     fontSize: 10,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
   } as TextStyle,
 
-  FreeBuyinContainer: {
+  BigLabelContainer: {
     backgroundColor: colors.palette.green22,
     borderRadius: 4,
     marginVertical: 6,
