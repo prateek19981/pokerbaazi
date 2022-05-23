@@ -246,9 +246,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           ) : (
             <>
               <GameList
-                isLoading={!isRefreshing && isLoading}
+                isLoading={isLoading}
                 isRefreshing={isRefreshing}
-                isPlaceholderVisible={!isRefreshing && isLoading}
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
