@@ -572,7 +572,7 @@ const pokerTableModelHooks = (self) => ({
         self.setConnectStatus(CONNECT_STATUS.NONE)
 
       }
-
+      self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
