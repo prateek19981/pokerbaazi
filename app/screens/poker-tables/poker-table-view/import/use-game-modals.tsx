@@ -82,6 +82,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     modals.advanceAction?.current?.hide()
     modals.playerAction?.current?.hide()
     modals.raiseAction?.current?.hide()
+    modals.reJoin.current?.hide()
   }).current
 
   const cachedModals = useMemo(() => (
