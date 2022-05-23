@@ -1,6 +1,5 @@
 import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
-import Reanimated, { Layout, SlideInDown, SlideOutRight } from 'react-native-reanimated'
 
 import { CardView, CustomImage } from '@components'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
@@ -152,12 +151,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   ]
 
   return (
-    <Reanimated.View
-      entering={SlideInDown.duration(500)}
-      exiting={SlideOutRight.duration(500)}
-      layout={Layout.springify()}
-      style={styles.Container}
-    >
+    <View style={styles.Container}>
       <CardView
         isTouchable={true}
         shadowRatio={0.1}
@@ -190,7 +184,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
       {isZoomGame ? <ZoomBadge styles={styles}/> : null}
 
-    </Reanimated.View>
+    </View>
   )
 }
 
