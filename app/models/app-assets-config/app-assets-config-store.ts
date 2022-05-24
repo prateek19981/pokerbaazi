@@ -1,65 +1,16 @@
 import { flow, types } from 'mobx-state-tree'
-
 import { Api, Sentry } from '@services'
-
 import { assetsUpdatedTimestamp } from './last-updated-assets-config'
 import { cashTableThemeNames } from './table-themes-assets-config'
-import { withRootStore } from '../../models/extensions/with-root-store'
-import { Logger } from '@baazi-games/rn-services-logger'
 import { AndroidUtils, Device, IOSUtils } from '@utils'
-import { withEnvironment } from '@models'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
+import { withEnvironment } from '../extensions/with-environment'
 
 export const AppAssetsConfigData = {
   assetsUpdatedTimestamp,
   cashTableThemeNames
 }
-
-const assetsActions = (self) => ({
-
-  fetchAppAssetsConfig: flow(function* () {
-    try {
-      const response = yield Api.getRemoteAssetsConfig()
-      const data = response?.msg
-      Logger.info('fetchAppAssetsConfig data', data)
-      if (data) {
-        const { assetsUpdatedTimestamp, tableThemesConfig } = data
-
-        if (assetsUpdatedTimestamp) {
-          yield self.clearCacheIfRequired(assetsUpdatedTimestamp)
-        }
-
-        if (data.tableThemesConfig?.cashTableThemeNames) {
-          self.cashTableThemeNames = tableThemesConfig?.cashTableThemeNames
-        }
-      }
-    } catch (err) {
-      Sentry.log(`Fetch app assets config error: ${err}`)
-    }
-  }),
-
-  clearCacheIfRequired: flow(function* (assetsUpdatedTimestamp) {
-    Logger.info('clearCacheIfRequired')
-    Logger.info('self.assetsUpdatedTimestamp', self.assetsUpdatedTimestamp)
-    Logger.info('new assetsUpdatedTimestamp', assetsUpdatedTimestamp)
-    try {
-      if (String(self.assetsUpdatedTimestamp) !== String(assetsUpdatedTimestamp)) {
-        Logger.info('NON MATCHING')
-        if (Device.isAndroid) {
-          yield AndroidUtils.clearCache()
-          self.assetsUpdatedTimestamp = assetsUpdatedTimestamp
-        } else {
-          yield IOSUtils.clearCache()
-          self.assetsUpdatedTimestamp = assetsUpdatedTimestamp
-        }
-      } else {
-        Logger.info('MATCHING')
-      }
-    } catch (err) {
-      Sentry.log(`clearCacheIfRequired error: ${err}`)
-    }
-  }),
-
-})
 
 const assetsViews = (self) => ({
   get themeTabItems() {
@@ -74,6 +25,43 @@ const assetsViews = (self) => ({
   }
 })
 
+const assetsActions = (self) => ({
+
+  fetchAppAssetsConfig: flow(function* () {
+    try {
+      const response = yield Api.getRemoteAssetsConfig()
+      const data = response?.msg
+      if (data) {
+        const { assetsUpdatedTimestamp, tableThemesConfig } = data
+
+        if (assetsUpdatedTimestamp && String(self.assetsUpdatedTimestamp) !== String(assetsUpdatedTimestamp)) {
+          yield self.clearAssetsCache(assetsUpdatedTimestamp)
+        }
+
+        if (data.tableThemesConfig?.cashTableThemeNames) {
+          self.cashTableThemeNames = tableThemesConfig.cashTableThemeNames
+        }
+      }
+    } catch (err) {
+      Sentry.log(`Fetch app assets config error: ${err}`)
+    }
+  }),
+
+  clearAssetsCache: flow(function* (assetsUpdatedTimestamp) {
+    try {
+      if (Device.isAndroid) {
+        yield AndroidUtils.clearCache()
+      } else {
+        yield IOSUtils.clearCache()
+      }
+      self.assetsUpdatedTimestamp = assetsUpdatedTimestamp
+    } catch (err) {
+      Sentry.log(`clearAssetsCache error: ${err}`)
+    }
+  }),
+
+})
+
 export const AppAssetsConfigModel = types
   .model('AppAssetsConfig', {
     assetsUpdatedTimestamp: types.frozen<number>(AppAssetsConfigData.assetsUpdatedTimestamp),
@@ -81,5 +69,5 @@ export const AppAssetsConfigModel = types
   })
   .extend(withEnvironment)
   .extend(withRootStore)
-  .actions(assetsActions)
   .views(assetsViews)
+  .actions(assetsActions)

@@ -9,8 +9,6 @@ import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
-import { cashTableThemeNames } from '../../../../models/app-assets-config/table-themes-assets-config'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -62,8 +60,6 @@ interface PokerModalThemeProps {
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
   const store = useStores()
-
-  Logger.info('cashTableThemes ', store.AppAssetsConfigStore.themeTabItems)
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
