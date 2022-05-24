@@ -26,7 +26,7 @@ import {
   BIOMETRICS_RESPONSE,
   BIOMETRICS_STATUS
 } from '@utils'
-import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, checkRemoteAssetsUpdate, startNetworkLogging } from '@services'
+import { CleverTap, Logger, initFirebaseMessaging, Sentry, Shield, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 
 import { LoginErrorModal } from './components/error-login'
