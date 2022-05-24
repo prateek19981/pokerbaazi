@@ -220,8 +220,8 @@ const pokerTableMainActions = (self) => ({
     return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
   },
 
-  getNextActiveTableIndex: () => {
-    const oldActiveTableIndex = self.openTables.findIndex(table => table.exitInProgress)
+  getNextActiveTableIndex: (tableToExit) => {
+    const oldActiveTableIndex = self.openTables.findIndexOf(table => tableToExit === table)
     return Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
   },
 
@@ -354,10 +354,6 @@ const pokerTableMainViews = (self) => ({
   get isVibrationSelected() {
     return self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
-  },
-
-  get isTableExitInProgress() {
-    return !!self.openTables.filter(table => table.exitInProgress).length
   },
 
   get isSpectatorChatMuted() {

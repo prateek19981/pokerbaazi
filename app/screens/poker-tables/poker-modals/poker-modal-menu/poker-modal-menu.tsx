@@ -1,7 +1,6 @@
 import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import debounce from 'lodash/debounce'
 
 import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, IconAvatar, SwipeModal } from '@components'
 import { Device, AppHaptics, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
@@ -20,13 +19,13 @@ interface PokerModalMenuComponentProps {
   themeRef: MutableRefObject<{ show: (themeConfig) => void }>
   topUpRef: MutableRefObject<{ show: (arg?) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
-  exitTable: () => void
+  clearGameState: () => void
 }
 
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { gameState, hide, settingsRef, themeRef, topUpRef, commonModalRef, exitTable } = props
+  const { gameState, hide, clearGameState, settingsRef, themeRef, topUpRef, commonModalRef } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -252,19 +251,28 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     await table.activeTable.c.reBuyAvailability(gameState.state?.userSeatId)
   }
 
-  const exitTableHandler = debounce(() => {
-    const userSeated = gameState?.state?.userSeated
+  const exitTableHandler = () => {
     commonModalRef.current?.hide()
 
-    if (store.PokerTables.activeTable) {
-      store.PokerTables.activeTable.setExitInProgress(true)
-      !userSeated && hide() // it has already been hidden in case of user seated
-      userSeated && exitTable() // Removing table manually from MST instead of onModalHide
-      if (store.PokerTables.openTables.length === 1) {
-        goBack()
+    const tableToExit = store.PokerTables.activeTable
+    if (tableToExit) {
+      // Precalculate nextActiveTable, which is a
+      // table that will automatically activate after
+      // exiting currently active table.
+      const nextActiveTable = store.PokerTables.getNextActiveTable(tableToExit)
+
+      // Navigate!
+      if (nextActiveTable) {
+        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
       }
+      // Remove table from MST
+      store.PokerTables.exitTable(tableToExit, true)
     }
-  }, 500)
+    clearGameState()
+    if (store.PokerTables.openTables.length === 1) {
+      goBack()
+    }
+  }
 
   const onGoBackToLobby = () => {
     if (store.PokerTables.activeTable && typeof store.PokerTables.activeTable?.roomId === 'string' && store.PokerTables.activeTable.roomId.includes('Zoom-buy-in-')) {
@@ -278,9 +286,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }
 
   const onExitTablePress = async () => {
+    hide()
     const userSeated = gameState?.state?.userSeated
     if (userSeated) {
-      hide()
       if (commonModalRef?.current) {
         commonModalRef.current.show({
           message: translate('pokerTable.exitTableInfoMessage'),
@@ -613,33 +621,6 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const [gameState, setGameState] = useState<any>({})
 
-  const exitTable = async () => {
-    const tableToExit = store.PokerTables.openTables.find((table) => table.exitInProgress)
-
-    if (tableToExit) {
-      // Precalculate nextActiveTable, which is a
-      // table that will automatically activate after
-      // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable(tableToExit)
-
-      // Navigate!
-      if (nextActiveTable) {
-        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
-      }
-      // Remove table from MST
-      await store.PokerTables.exitTable(tableToExit, true)
-    }
-
-    setGameState({})
-  }
-
-  const onModalHide = async () => {
-    // Preventing table removing from MST in case of user seated will do it manually from common modal
-    if (!gameState?.state?.userSeated) {
-      exitTable()
-    }
-  }
-
   const show = useRef((currGameState) => {
     store.CashierStore.getCashierData('poker-modal-menu', false, false)
     setGameState(currGameState)
@@ -648,6 +629,10 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const hide = useRef(() => {
     gameMenuModalRef.current?.hide()
+  }).current
+
+  const clearGameState = useRef(() => {
+    setGameState({})
   }).current
 
   const exitZoomTable = useRef(() => {
@@ -663,7 +648,6 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
     <SwipeModal
       ref={gameMenuModalRef}
       onBackdropPress={hide}
-      onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
       modalStyle={styles.Modal}
@@ -679,7 +663,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
-        exitTable={exitTable}
+        clearGameState={clearGameState}
       />
     </SwipeModal>
   )

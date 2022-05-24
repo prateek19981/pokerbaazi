@@ -60,6 +60,7 @@ export async function initStore() {
         CashierStore: snapshot.CashierStore,
         ReferralStore: { showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection },
         AppStaticConfigStore: snapshot.AppStaticConfigStore,
+        AppAssetsConfigStore: snapshot.AppAssetsConfigStore,
         AudioPlayerStore: snapshot.AudioPlayerStore,
         UserStore: snapshot.UserStore,
         BiometricsStore: snapshot.BiometricsStore,

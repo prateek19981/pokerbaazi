@@ -515,7 +515,7 @@ export const BlockPlayer: React.FunctionComponent<BlockPlayerProps> = memo(
 
     const clean = (roundResp = false, flipResp = false, resetResp = false) => {
       for (let i = 0; i < metadata.length; i++) {
-        if (flipResp && metadata[i].statusName.label === 'fold') {
+        if (flipResp && (['fold', 'muck'].includes(metadata[i].statusName.label))) {
           continue
         }
         if (roundResp && (metadata[i].statusName.label === 'fold' || metadata[i].statusName.label === 'allin')) {

@@ -64,9 +64,6 @@ const pokerTableGameState = (self) => ({
   /** @param eventQueueManager: {EventQueueManager} */
   eventQueueManager: new EventQueueManager(self.roomId),
 
-  /** @param exitInProgress: {types.boolean} */
-  exitInProgress: false,
-
   /** @param isReplacingTable: {types.boolean} */
   isReplacingTable: false,
 
@@ -432,6 +429,7 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-reset', { timestamp: null })
       self.room.fireAnimationEvent('table-rejoin-show', { isAutoSitout: true })
       self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
+      self.room.fireAnimationEvent('table-zoom-buy-in-hide', { timestamp: null })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
@@ -572,7 +570,7 @@ const pokerTableModelHooks = (self) => ({
         self.setConnectStatus(CONNECT_STATUS.NONE)
 
       }
-
+      self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
@@ -745,10 +743,6 @@ const pokerTableSetActions = (self) => ({
 
   setForceActive: (value: boolean) => {
     if (value !== self.forceActive) self.forceActive = value
-  },
-
-  setExitInProgress: (value: boolean) => {
-    if (value !== self.exitInProgress) self.exitInProgress = value
   },
 
   setReplacingTable: (value: boolean) => {

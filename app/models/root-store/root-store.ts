@@ -43,6 +43,7 @@ import { MyCareerModel } from '../my-career'
 import { TwoFactorVerificationModel } from '../two-factor-verification'
 import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
 import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config/app-static-config-store'
+import { AppAssetsConfigModel, AppAssetsConfigData } from '../app-assets-config/app-assets-config-store'
 import { AppBannersModel } from '../app-banners/app-banners-store'
 import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
 import { AudioPlayerModel } from '../audio-player/audio-player'
@@ -65,6 +66,7 @@ const rootStoreProps = {
   ToasterStore: types.optional(ToasterModel, {}),
   AppConfigStore: types.optional(AppConfigModel, AppConfigData),
   AppStaticConfigStore: types.optional(AppStaticConfigModel, AppStaticConfigData),
+  AppAssetsConfigStore: types.optional(AppAssetsConfigModel, AppAssetsConfigData),
   AppBannersStore: types.optional(AppBannersModel, {}),
   AudioPlayerStore: types.optional(AudioPlayerModel, {}),
   BiometricsStore: types.optional(BiometricsModel, {}),

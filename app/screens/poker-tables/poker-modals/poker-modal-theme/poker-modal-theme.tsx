@@ -34,15 +34,6 @@ const tabItems = [
   { name: 'Card Back', isActive: false },
 ]
 
-const themeTabItems = [
-  { key: 'classic', name: 'Classic', isActive: false },
-  { key: 'modern', name: 'Vegas', isActive: false },
-  { key: 'futuristic', name: 'Arena', isActive: false },
-  { key: 'retro', name: 'Modern', isActive: false },
-  { key: 'theme5', name: 'Space', isActive: false },
-  { key: 'theme6', name: 'Zen Mode', isActive: false },
-]
-
 const cardsTabItems = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
   { key: 'fullColor', name: 'Minimal', isActive: false, card: 'KD' },
@@ -69,6 +60,8 @@ interface PokerModalThemeProps {
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
   const store = useStores()
+
+  const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
   const themeModalRef = useRef(null)
   const tabRefs = useRef([]).current

@@ -274,6 +274,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.timing.current?.hideExtraTimer()
           modals.handStrengthMeter.current?.hide()
           blocks.dealer.current?.hide(null)
+          modals.reJoin.current?.hide()
         }
 
       } else if (event === 'table-spinner-timing-show') {
@@ -708,7 +709,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-zoom-buy-in-open') {
         modals.zoomBuyIn.current?.show(params)
       } else if (event === 'table-zoom-buy-in-hide') {
-        modals.zoomBuyIn.current?.hide(params.handleModal)
+        modals.zoomBuyIn.current?.hide()
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState.state?.isDealMaking
         if (isDealMaking) {
