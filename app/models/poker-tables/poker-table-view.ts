@@ -52,9 +52,6 @@ const pokerTableGameState = (self) => ({
   /** @param eventQueueManager: {EventQueueManager} */
   eventQueueManager: new EventQueueManager(self.roomId),
 
-  /** @param exitInProgress: {types.boolean} */
-  exitInProgress: false,
-
   /** @param isReplacingTable: {types.boolean} */
   isReplacingTable: false,
 
@@ -257,10 +254,6 @@ const pokerTableSetActions = (self) => ({
 
   setForceActive: (value: boolean) => {
     if (value !== self.forceActive) self.forceActive = value
-  },
-
-  setExitInProgress: (value: boolean) => {
-    if (value !== self.exitInProgress) self.exitInProgress = value
   },
 
   setReplacingTable: (value: boolean) => {
