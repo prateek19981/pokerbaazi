@@ -1,6 +1,10 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const CARD_HEIGHT = 84
+const CARD_MARGIN_HORIZONTAL = 16
+const CARD_BORDER_RADIUS = 12
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
@@ -78,11 +82,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardView: {
-    marginHorizontal: 16,
+    marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'column',
-    borderRadius: 12,
+    borderRadius: CARD_BORDER_RADIUS,
+    height: CARD_HEIGHT,
   } as ViewStyle,
 
   DetailsContainer: {
@@ -95,7 +100,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 16,
     width: '100%',
-    height: 84,
+    height: CARD_HEIGHT,
     overflow: 'visible',
     borderRadius: 8,
   } as ViewStyle,
@@ -285,9 +290,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    borderRadius: 12,
+    borderRadius: CARD_BORDER_RADIUS,
     position: 'absolute',
     height: '100%',
     width: '100%',
-  } as ImageStyle
+  } as ImageStyle,
+
+  CardViewGradient: {
+    borderRadius: CARD_BORDER_RADIUS,
+    resizeMode: "center",
+    position: 'absolute',
+    flex: 1,
+    width: '100%',
+    height: '100%',
+    borderWidth: 1,
+    borderColor: colors.palette.yellowC5,
+  } as ViewStyle,
+
+  VipTagView: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    overflow: 'hidden',
+    borderTopRightRadius: CARD_BORDER_RADIUS,
+  } as ImageStyle,
 })
