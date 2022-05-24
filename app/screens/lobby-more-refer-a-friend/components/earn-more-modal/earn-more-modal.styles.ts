@@ -148,7 +148,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     borderTopLeftRadius: 35,
     borderTopRightRadius: 35,
-    paddingVertical: 15
+    paddingVertical: 15,
+    paddingBottom: Device.isAndroid ? Device.tabBarHeight + 20 : Device.tabBarHeight + 35
   } as ViewStyle,
 
   ModalCard: {
