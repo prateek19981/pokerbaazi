@@ -63,16 +63,9 @@ interface PokerModalThemeProps {
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
   const store = useStores()
 
-  Logger.info('cashTableThemeNames', store.AppAssetsConfigStore.cashTableThemeNames)
+  Logger.info('cashTableThemes ', store.AppAssetsConfigStore.themeTabItems)
 
-  const themeTabItems = [
-    { key: 'classic', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme1 || 'Classic', isActive: false },
-    { key: 'modern', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme2 || 'Vegas', isActive: false },
-    { key: 'futuristic', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme3 || 'Arena', isActive: false },
-    { key: 'retro', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme4 || 'Modern', isActive: false },
-    { key: 'theme5', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme5 || 'Space', isActive: false },
-    { key: 'theme6', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme6 || 'Zen Mode', isActive: false },
-  ]
+  const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
   const themeModalRef = useRef(null)
   const tabRefs = useRef([]).current

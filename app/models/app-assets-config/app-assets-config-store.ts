@@ -61,6 +61,19 @@ const assetsActions = (self) => ({
 
 })
 
+const assetsViews = (self) => ({
+  get themeTabItems() {
+    return [
+      { key: 'classic', name: self.cashTableThemeNames?.theme1 || 'Classic', isActive: false },
+      { key: 'modern', name: self.cashTableThemeNames?.theme2 || 'Vegas', isActive: false },
+      { key: 'futuristic', name: self.cashTableThemeNames?.theme3 || 'Arena', isActive: false },
+      { key: 'retro', name: self.cashTableThemeNames?.theme4 || 'Modern', isActive: false },
+      { key: 'theme5', name: self.cashTableThemeNames?.theme5 || 'Space', isActive: false },
+      { key: 'theme6', name: self.cashTableThemeNames?.theme6 || 'Zen Mode', isActive: false },
+    ]
+  }
+})
+
 export const AppAssetsConfigModel = types
   .model('AppAssetsConfig', {
     assetsUpdatedTimestamp: types.frozen<number>(AppAssetsConfigData.assetsUpdatedTimestamp),
@@ -69,3 +82,4 @@ export const AppAssetsConfigModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .actions(assetsActions)
+  .views(assetsViews)
