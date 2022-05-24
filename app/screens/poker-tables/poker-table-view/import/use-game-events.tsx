@@ -274,6 +274,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           blocks.timing.current?.hideExtraTimer()
           modals.handStrengthMeter.current?.hide()
           blocks.dealer.current?.hide(null)
+          modals.reJoin.current?.hide()
         }
 
       } else if (event === 'table-spinner-timing-show') {
