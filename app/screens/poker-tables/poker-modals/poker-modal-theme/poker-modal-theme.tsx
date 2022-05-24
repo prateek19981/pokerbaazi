@@ -9,6 +9,8 @@ import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
+import { cashTableThemeNames } from '../../../../models/app-assets-config/table-themes-assets-config'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -32,15 +34,6 @@ const tabItems = [
   { name: 'Themes', isActive: true },
   { name: 'Cards', isActive: false },
   { name: 'Card Back', isActive: false },
-]
-
-const themeTabItems = [
-  { key: 'classic', name: 'Classic', isActive: false },
-  { key: 'modern', name: 'Vegas', isActive: false },
-  { key: 'futuristic', name: 'Arena', isActive: false },
-  { key: 'retro', name: 'Modern', isActive: false },
-  { key: 'theme5', name: 'Space', isActive: false },
-  { key: 'theme6', name: 'Zen Mode', isActive: false },
 ]
 
 const cardsTabItems = [
@@ -69,6 +62,17 @@ interface PokerModalThemeProps {
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
   const store = useStores()
+
+  Logger.info('cashTableThemeNames', store.AppAssetsConfigStore.cashTableThemeNames)
+
+  const themeTabItems = [
+    { key: 'classic', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme1 || 'Classic', isActive: false },
+    { key: 'modern', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme2 || 'Vegas', isActive: false },
+    { key: 'futuristic', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme3 || 'Arena', isActive: false },
+    { key: 'retro', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme4 || 'Modern', isActive: false },
+    { key: 'theme5', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme5 || 'Space', isActive: false },
+    { key: 'theme6', name: store.AppAssetsConfigStore.cashTableThemeNames?.theme6 || 'Zen Mode', isActive: false },
+  ]
 
   const themeModalRef = useRef(null)
   const tabRefs = useRef([]).current

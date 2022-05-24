@@ -84,6 +84,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
+    rootTheme = rootThemeRef.current = await initTheme()
+    store = rootStoreRef.current = await initStore()
+
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY, Device.isRelease)
       const currentAppVersion = getPackVersion()
@@ -91,10 +94,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         await AndroidUtils.clearCache()
         await Storage.saveString(APP_VERSION_KEY, currentAppVersion, Device.isRelease)
       } else {
-        await checkRemoteAssetsUpdate()
+        await store.AppAssetsConfigStore.fetchAppAssetsConfig()
       }
     } else {
-      await checkRemoteAssetsUpdate()
+      await store.AppAssetsConfigStore.fetchAppAssetsConfig()
     }
 
     initRemoteImages()
@@ -103,9 +106,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       initFonts(),
       initIcons(),
     ])
-
-    rootTheme = rootThemeRef.current = await initTheme()
-    store = rootStoreRef.current = await initStore()
 
     // Initialize firebase app
     await store.AuthStore.init()
