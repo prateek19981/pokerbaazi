@@ -429,6 +429,7 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-reset', { timestamp: null })
       self.room.fireAnimationEvent('table-rejoin-show', { isAutoSitout: true })
       self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
+      self.room.fireAnimationEvent('table-zoom-buy-in-hide', { timestamp: null })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
       // useGameState is not a React hook
       // eslint-disable-next-line react-hooks/rules-of-hooks
