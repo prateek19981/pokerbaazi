@@ -22,6 +22,7 @@ const screenId = 'Cashier.PaymentStatus'
 
 enum PAYMENT_STATUS {
   SUCCESS = 'success',
+  PENDING = 'pending',
   FAILED = 'failed'
 }
 
@@ -118,6 +119,10 @@ export const CashierPaymentStatus = observer(() => {
         navigation.dispatch(StackActions.popToTop())
         navigation.navigate('FTDBonusDetails')
       }
+    } else if (paymentStatus === PAYMENT_STATUS.PENDING) {
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
+    } else if (paymentStatus === PAYMENT_STATUS.FAILED) {
+      trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
     }
   }, [fppBonus])
 

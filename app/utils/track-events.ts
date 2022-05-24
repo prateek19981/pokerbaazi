@@ -37,6 +37,8 @@ export const TRACK_EVENTS = {
   DEPOSIT_ATTEMPT: "deposit_attempt",
   FREE_GAMES_CLICK: "free_games_click",
   GAME_TABLE_OPEN: "game_table_open",
+  ADD_CASH_FAILED: "add_cash_failed",
+  ADD_CASH_PENDING: "add_cash_pending",
   ADD_CASH_SUCCESS: "add_cash_success",
   CASH_GAME_JOINED: "cash_game_joined",
   TOURNAMENT_JOINED: "tournament_joined",
