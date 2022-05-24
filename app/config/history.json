@@ -1,5 +1,27 @@
 [
   {
+    "time": "2022-05-24T09:52:21.976Z",
+    "version": "2.2.60+staging-prod.soft.force",
+    "changes": [
+      "Table exit logic refactored",
+      "Theme names are now fetched remotely",
+      "Fixed: Muck badge not appearing in zoom",
+      "Fixed: Fixed a scenario where rejoin button would not show in Zoom",
+      "Fixed: Changes for invalid player in Zoom"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.60.apk"
+  },
+  {
+    "time": "2022-05-24T09:21:16.160Z",
+    "version": "2.2.59+staging-test.soft",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.59.apk"
+  },
+  {
     "time": "2022-05-23T11:57:03.261Z",
     "version": "2.2.58+staging-prod.hard",
     "changes": [
