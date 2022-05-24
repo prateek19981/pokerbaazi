@@ -15,7 +15,7 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
   const { position, handleOpenTable, handleJoinSimilarTable, maximumTabs = MAX_OPEN_TABLES, absolutePosition } = props
   const store = useStores()
 
-  const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
+  const openTables = store.PokerTables.openTables
 
   const tabsRef = useRef<TabsRef>(null)
   const screensCount = useRef({ current: 0, prev: 0 }).current
@@ -32,15 +32,12 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
         tabsRef.current.insertButton()
       }
     } else if (screensCount.current < screensCount.prev) {
-      if (store.PokerTables.isTableExitInProgress) {
-        tabsRef.current.removeButton(screensCount.current, 0)
-      } else {
-        tabsRef.current.removeButton(screensCount.current)
-      }
+      tabsRef.current.removeButton(screensCount.current)
     }
 
-    const nextActiveTableIndex = store.PokerTables.getNextActiveTableIndex()
-    tabsRef.current.setTabHighlight(nextActiveTableIndex) // This will be executed for iOS only
+    // TODO : NEED TO VERIFY
+    // const nextActiveTableIndex = store.PokerTables.getNextActiveTableIndex()
+    // tabsRef.current.setTabHighlight(nextActiveTableIndex) // This will be executed for iOS only
     screensCount.prev = screensCount.current
   }, [openTables.length])
 

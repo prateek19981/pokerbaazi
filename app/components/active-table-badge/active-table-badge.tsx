@@ -40,7 +40,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
-  const openTables = store.PokerTables.openTables.filter(table => !table.exitInProgress)
+  const openTables = store.PokerTables.openTables
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
