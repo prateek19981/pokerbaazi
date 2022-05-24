@@ -72,12 +72,12 @@ RCT_EXPORT_METHOD(sendAttributes: (NSString *)screenName data: (NSDictionary *)d
 
 - (void)didErrorWithError:(NSError *)error
 {
-  [self sendEventWithName:@"ShieldDeviceResultsFailure" body: error];
+//  [self sendEventWithName:@"ShieldDeviceResultsFailure" body: error];
 }
 
 - (void)didSuccessWithResult:(NSDictionary<NSString *,id> *)result
 {
-  [self sendEventWithName:@"ShieldDeviceResultsSuccess" body: result];
+//  [self sendEventWithName:@"ShieldDeviceResultsSuccess" body: result];
 }
 
 @end
