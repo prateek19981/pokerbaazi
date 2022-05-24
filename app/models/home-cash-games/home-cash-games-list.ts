@@ -118,15 +118,14 @@ export const HomeCashGamesGroupsListModel = types
       self.isFailed = false
 
       const fetchListArr = [yield self.fetchCashGameList(listType)]
-      if (listType === GAME_LIST_TYPE.CASH_GAME) fetchListArr.push(yield self.fetchZoomList())
 
+      if (listType === GAME_LIST_TYPE.CASH_GAME) fetchListArr.push(yield self.fetchZoomList())
       const result = yield Promise.all(fetchListArr)
 
       const [cashGameList, zoomGameList] = result || []
 
-      if (zoomGameList) {
-        self.setZoomList(zoomGameList)
-      }
+      self.setZoomList(zoomGameList || [])
+
       if (cashGameList) {
         self.setList(cashGameList)
       }
