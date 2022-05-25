@@ -2,6 +2,8 @@ export const cashGameTagConfig = {
   tagInfo: [{
     gameId: 0,
     bigBlind: 0,
-    backgroundImageUrl: ''
+    imageUrl: '',
+    imageWidth: 0,
+    imageHeight: 0,
   }]
 }

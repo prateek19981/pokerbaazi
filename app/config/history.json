@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-05-24T11:34:51.308Z",
+    "version": "2.2.61+staging-prod.hard",
+    "changes": [
+      "Table tab issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.61.apk"
+  },
+  {
     "time": "2022-05-24T09:52:21.976Z",
     "version": "2.2.60+staging-prod.soft.force",
     "changes": [

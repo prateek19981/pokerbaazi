@@ -440,7 +440,7 @@ PODS:
     - React-Core
   - react-native-image-picker (4.8.1):
     - React-Core
-  - react-native-pager-view (5.4.22):
+  - react-native-pager-view (5.4.10):
     - React-Core
   - react-native-safe-area-context (3.1.4):
     - React
@@ -988,7 +988,7 @@ SPEC CHECKSUMS:
   react-native-cameraroll: 2957f2bce63ae896a848fbe0d5352c1bd4d20866
   react-native-fbsdk-next: a0dd8905af573ec4d21b7bc398423ccaa2ce2b07
   react-native-image-picker: 5640333245b448b0e64172576ea27760f4134099
-  react-native-pager-view: c0ff94cb1e670bcba387bdf575515c58dfa85f04
+  react-native-pager-view: 63da74c5e47802bfac7c9a36aceb63586aec5bc6
   react-native-safe-area-context: eb91fe1fb3f7b87d9c30a7f0808407d8569d539d
   react-native-view-shot: 4475fde003fe8a210053d1f98fb9e06c1d834e1c
   react-native-webview: 8ec7ddf9eb4ddcd92b32cee7907efec19a9ec7cb

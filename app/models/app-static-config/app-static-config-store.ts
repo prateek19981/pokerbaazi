@@ -95,7 +95,14 @@ export const AppStaticConfigModel = types
       let tableTags = {}
       self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
         const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
-        tableTags = { ...tableTags, [key]: tagInfoItem?.backgroundImageUrl }
+        tableTags = {
+          ...tableTags,
+          [key]: {
+            imageUrl: tagInfoItem?.imageUrl,
+            imageWidth: tagInfoItem?.imageWidth,
+            imageHeight: tagInfoItem?.imageHeight
+          }
+        }
       })
       return tableTags
     }

@@ -92,7 +92,12 @@ export const HomeCashGamesGroupsListModel = types
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
         return response.list.map((item) => {
           const key = `${item.gameId}_${item.bigBlind}`
-          return { ...item, backgroundImageUrl: cashGameListTags[key] || '' }
+          return {
+            ...item,
+            imageUrl: cashGameListTags[key]?.imageUrl || '',
+            imageWidth: cashGameListTags[key]?.imageWidth || 0,
+            imageHeight: cashGameListTags[key]?.imageHeight || 0
+          }
         })
       } else {
         self.isFailed = true

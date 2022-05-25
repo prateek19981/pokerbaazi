@@ -14,7 +14,7 @@ import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@c
 const allGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'Zoom', key: 'zoom' }
+  { title: 'Zoom', key: 'Zoom' }
 ]
 const withoutZoomGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -71,6 +71,14 @@ export const HomeCashGamesFilterModal = observer(() => {
     return 0
   }
 
+  const handleGameTypeFilters = (value) =>{
+    let filters = {}
+    gameTypeFilterValues.forEach((filter)=>{
+      filters = { ...filters, [filter.key]: value === filter.key }
+    })
+    return filters
+  }
+  
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
       let newForm: ObjectType
@@ -80,6 +88,12 @@ export const HomeCashGamesFilterModal = observer(() => {
           newForm = {
             ...prevForm,
             sortBy: value,
+          }
+          break
+        case 'gameType':
+          newForm = {
+            ...prevForm, 
+            ...handleGameTypeFilters(value)
           }
           break
         default:
@@ -162,13 +176,13 @@ export const HomeCashGamesFilterModal = observer(() => {
               key={index}
               activeOpacity={1}
               style={styles.SelectionContainer}
-              onPress={() => updateValue('gameType', !isSelected, key)}
+              onPress={() => updateValue('gameType', key)}
             >
               <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
                 checked={isSelected}
-                onPress={() => updateValue('gameType', !isSelected, key)}
+                onPress={() => updateValue('gameType', key)}
                 containerStyle={styles.CheckBoxContainerStyle}
                 title={title}
                 textStyle={textStyle}
@@ -223,6 +237,10 @@ export const HomeCashGamesFilterModal = observer(() => {
       <Text style={styles.TitleText}>Filters</Text>
     </View>
   )
+
+  const getSelectedGameType = () =>{
+    return gameTypeFilterValues.find(({ key }) => form[key])?.title || ''
+  }
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
@@ -288,10 +306,10 @@ export const HomeCashGamesFilterModal = observer(() => {
                   >
                     {title}
                   </Animated.Text>
-
                   <Animated.Text style={styles.SelectedFilterValue}>
                     {index === 0 && form.sortBy}
-                    {(index === 1 || index === 2) && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
+                    {index === 1 && numSelectedFilters ? `${numSelectedFilters} Selected` : ''}
+                    {index === 2 && getSelectedGameType()}
                   </Animated.Text>
                 </CustomTouchableOpacity>
               )

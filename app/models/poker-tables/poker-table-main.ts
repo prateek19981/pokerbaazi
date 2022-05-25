@@ -215,9 +215,12 @@ const pokerTableMainActions = (self) => ({
 
   getNextActiveTable: (currentlyActiveTable: any) => {
     const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
-    const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 2), 0)
-    const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
-    return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
+    if (oldActiveTableIndex > 0) {
+      const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 1), 0)
+      const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
+      return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
+    }
+    return null
   },
 
   getNextActiveTableIndex: (tableToExit) => {

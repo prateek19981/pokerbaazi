@@ -1,10 +1,10 @@
 import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView, CustomGradient, CustomImage } from '@components'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
@@ -94,6 +94,17 @@ const RitBadge = (props:any) => {
   )
 }
 
+const VipBadge = (props:any) => {
+  const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
+  return (
+    <CustomGradient colors={[colors.palette.grey56, colors.palette.black00]} style={styles.CardViewGradient} >
+      <View style={styles.VipTagView}>
+        <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
+      </View>
+    </CustomGradient>
+  )
+}
+
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
 
   const { colors, isDark } = useTheme()
@@ -101,7 +112,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, backgroundImageUrl, listType, isRit, roomName } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
 
   const isZoomGame = listType === GAME_LIST_TYPE.ZOOM_GAME
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
@@ -121,7 +132,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
-      isDark: backgroundImageUrl
+      isDark: imageUrl
     },
     {
       key: 'playing',
@@ -130,7 +141,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
-      isDark: backgroundImageUrl
+      isDark: imageUrl
     },
     isPracticeGame ? {
       key: 'min-buy-in',
@@ -138,7 +149,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: 'FREE',
       label: 'Buy-in',
       containerStyle: styles.BottomContentFree,
-      isDark: backgroundImageUrl
+      isDark: imageUrl
     } : {
       key: 'min-buy-in',
       type: 'default',
@@ -146,7 +157,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
-      isDark: backgroundImageUrl
+      isDark: imageUrl
     }
   ]
 
@@ -158,7 +169,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         onPress={onItemPress}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
-        { backgroundImageUrl ? <CustomImage resizeMode={'cover'} source={{ uri: backgroundImageUrl }} style={styles.CardBackground}/> : null }
+        { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 
