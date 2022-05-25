@@ -642,7 +642,7 @@ const pokerTableModelHooks = (self) => ({
   getPlayerStats: flow(function* (isTourney, userIds) {
     if (userIds.length) {
       const payload = {
-        gameType: isTourney ? 'tournament' : 'cash',
+        gameType: 'zoom',
         userId: userIds.join(),
         miniGameType: self.room.roomProperties.miniGameTypeId,
       }
