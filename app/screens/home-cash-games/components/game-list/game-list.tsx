@@ -29,7 +29,7 @@ export interface GameListProps {
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, keyExtractor, gameListType } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
@@ -58,7 +58,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           renderItem={renderListItem}
           refreshing={isRefreshing}
           onRefresh={onRefresh}
-          keyExtractor={keyExtractor}
           ListEmptyComponent={
             <GenericErrorLottie
               detail={translate(`emptyStateMessages.noGamesAvailable`)}
