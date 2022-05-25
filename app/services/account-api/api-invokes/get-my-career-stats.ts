@@ -6,7 +6,7 @@ const percentValue = (value) => {
   return +(value * 100).toFixed(0)
 }
 const cache = {}
-const CACHE_AGE = 20 * 60
+const CACHE_AGE = 5 * 60 * 1000
 
 export class MyCareerStats implements BaseApiHandler {
   /**
@@ -18,7 +18,7 @@ export class MyCareerStats implements BaseApiHandler {
     if (!`${userId}`.includes(',') && !`${miniGameType}`.includes(',')) {
       const cachedData = cache[`${gameType}-${userId}-${miniGameType}`]
       if (cachedData) {
-        if ((Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
+        if ((Date.now() - cachedData.cachedTime) < CACHE_AGE) {
           return { kind: cachedData.kind, msg: cachedData.msg }
         }
       }
@@ -54,9 +54,9 @@ export class MyCareerStats implements BaseApiHandler {
     } else {
       const { data = [] } = response || {}
       const userData = {}
-      data.map((user) => {
+      data.forEach((user) => {
         const percentData = {}
-        user.ratios.map((ratios) => {
+        user.ratios.forEach((ratios) => {
           percentData[ratios.mini_game_type] = {
             vpip: percentValue(ratios.vpip),
             pfr: percentValue(ratios.pfr),
