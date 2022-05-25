@@ -34,7 +34,7 @@ export default async function joinRoomRequest(this: SfsConnector, roomName) {
         listeners.remove()
 
         Logger.log(`join room failure!', ${JSON.stringify(evtParams)}, ${this.address}`)
-        this.emit('room_join_error', evtParams)
+        this.emit('room_join_error', { ...evtParams, roomName })
         resolve({ success: false })
       },
 

@@ -709,7 +709,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-zoom-buy-in-open') {
         modals.zoomBuyIn.current?.show(params)
       } else if (event === 'table-zoom-buy-in-hide') {
-        modals.zoomBuyIn.current?.hide()
+        modals.zoomBuyIn.current?.hide(params.handleModal)
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState.state?.isDealMaking
         if (isDealMaking) {
