@@ -1,3 +1,4 @@
+import { config } from '@config'
 import { LobbyConnector } from '../../connector'
 
 function parseCashGameGroupListData(this: LobbyConnector, response: any) {
@@ -96,6 +97,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
     const data = source.tournamentGroupingDetails
     Object.values(data).forEach((tourneyList: any[]) => {
       tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0)
+        .filter(tourney => !tourney.excludePartnerIds.includes(config.PARTNER_ID))
         .forEach(tourney => {
           result.list.push({
             id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
