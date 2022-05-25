@@ -93,9 +93,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const validateRaiseValue = (value: number) => {
-      if (value < (values.min - gameState.state?.currentBetAmount)) {
+      const checkVal = (val) => table.newGameEngine ? val : val - gameState.state?.currentBetAmount
+
+      if (value < (checkVal(values.min))) {
         value = values.min
-      } else if (value > (values.max - gameState.state?.currentBetAmount)) {
+      } else if (value > (checkVal(values.max))) {
         value = values.max
       }
 
