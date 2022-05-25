@@ -25,9 +25,11 @@ import {
   PokerModalDeal,
   PokerModalDealMessage,
   PokerModalHandStrengthMeter,
-  PokerModalFindingOpponents
+  PokerModalFindingOpponents,
+  PokerModalHandId
 } from '../../poker-modals'
 import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface Blocks {
   show: (...args) => void
@@ -60,7 +62,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
     dealMessage: useRef<Blocks>(null),
     handStrengthMeter: useRef(null),
     zoomBuyIn: useRef(null),
-    findingOpponents: useRef<Blocks>(null)
+    findingOpponents: useRef<Blocks>(null),
+    handId: useRef(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -108,6 +111,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {config.ENABLED_MODALS.tourneyMessageModal && (isTourney || isZoom) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter ref={modals.handStrengthMeter}/>}
+      {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
     </>
   ), [])
 

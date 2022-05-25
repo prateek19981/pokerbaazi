@@ -94,6 +94,7 @@ export default {
     pokerModalDeal: enableViewModals && true,
     pokerModalMeter: enableViewModals && true,
     findingOpponents: enableViewModals && true,
+    handId: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,
@@ -106,7 +107,7 @@ export default {
     pokerModalChat: enableMainModals && true,
     pokerModalBuyIn: enableMainModals && true,
     pokerModalTopUp: enableMainModals && true,
-    zoomModalBuyIn: enableMainModals && true
+    zoomModalBuyIn: enableMainModals && true,
   },
 
   BAAZI_CARE: 'https://www.pokerbaazi.com/responsible-gaming',

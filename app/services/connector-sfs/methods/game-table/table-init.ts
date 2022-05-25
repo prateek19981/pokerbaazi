@@ -349,9 +349,9 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
 
     const userList: any = params.seatInfoRsponseData?.seatResponseDataList
     userList.forEach(user => {
-      const amount = parseFloat(user.betAmout)
-      const seatId = parseInt(user.seatId) - 1
-      const balance = this.parseFloat(params.userChips)
+      const amount = this.parseFloat(user.betAmout)
+      const seatId = this.parseInt(user.seatId) - 1
+      const balance = this.parseFloat(user.userChips)
       if (amount) {
         result.betChipsInfo.push({ seatId, amount, balance })
       }
