@@ -213,6 +213,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
                 uri: config.CHAT_BOT_URL
                   .replace('__AUTH_CODE__', personalInformation.username)
+                  .replace('__USERNAME__', personalInformation.username)
                   .replace('__EMAIL__', personalInformation.email)
                   .replace('__MOBILE__', personalInformation.mobile)
                   .replace('__AUTH_ID__', personalInformation.uuid),
