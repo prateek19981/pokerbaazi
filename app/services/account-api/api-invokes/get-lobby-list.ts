@@ -12,6 +12,7 @@ export class GetZoomLobbyList implements BaseApiHandler {
     const result = await ApiService.getInstance().get(`${API_PATH.POKER_GAME_LISTING}`, {
       baseURL: config.POKER_GAME_LOBBY_BASE_URL,
       // transformResponse: this.transformResponse,
+      extras: { timeout: 2500 }
     })
     const { data = {}, kind = '' } = result
     const zoomData = data?.data?.mainLobbyZoomSharedData['11'] || {}
