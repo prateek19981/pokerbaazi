@@ -96,9 +96,8 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
   if (source.tournamentGroupingDetails) {
     const data = source.tournamentGroupingDetails
     Object.values(data).forEach((tourneyList: any[]) => {
-      tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0)
-        .filter(tourney => !tourney.excludePartnerIds.includes(config.PARTNER_ID))
-        .forEach(tourney => {
+      tourneyList.forEach(tourney => {
+        if (!this.parseInt(tourney.privateTournament) && !tourney.excludePartnerIds.includes(config.PARTNER_ID)) {
           result.list.push({
             id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
             playerCount: this.parseInt(tourney.tournamentPlayerCount),
@@ -133,7 +132,8 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
             isPrizeTicket: this.parseBool(this.parseInt(tourney.prizeCoinType) === 8),
             prizeTicketsCount: this.parseInt(this.parseInt(tourney.gtdTickets)),
           })
-        })
+        }
+      })
     })
   }
 

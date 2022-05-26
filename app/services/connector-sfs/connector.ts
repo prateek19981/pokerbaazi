@@ -86,6 +86,10 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
     return this._LOBBY_ROOM_NAME
   }
 
+  get joinedZoomLobby(): Map<string, any> {
+    return joinedZoomLobby
+  }
+
   public parseInt(value, defaultValue = 0): number {
     return value === undefined || value === null || isNaN(+value) ? defaultValue : parseInt(value)
   }

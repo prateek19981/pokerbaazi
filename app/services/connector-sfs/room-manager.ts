@@ -1,15 +1,15 @@
 import { RoomHandler } from './connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
-export class JoinedRoom {
+class JoinedRoom {
   uniquePlayerId: string
   roomId: string
   roomHandler: RoomHandler
 
-  constructor(uniquePlayerId, roomId) {
+  constructor(uniquePlayerId, roomId, roomHandler) {
     this.uniquePlayerId = uniquePlayerId
     this.roomId = roomId
-    this.roomHandler = new RoomHandler()
+    this.roomHandler = roomHandler
   }
 
   get lobbyName() {
@@ -51,9 +51,9 @@ export class RoomManager {
     return Object.values(this.joinedRooms).filter(room => String(room.zoomConfigId) === String(zoomConfigId))
   }
 
-  createRoom(uniquePlayerId, roomId) {
+  createRoom(uniquePlayerId, roomId, roomHandler) {
     if (!this.joinedRooms[uniquePlayerId]) {
-      this.joinedRooms[uniquePlayerId] = new JoinedRoom(uniquePlayerId, roomId)
+      this.joinedRooms[uniquePlayerId] = new JoinedRoom(uniquePlayerId, roomId, roomHandler)
     }
     return this.joinedRooms[uniquePlayerId]
   }

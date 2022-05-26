@@ -134,7 +134,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   initializeRoom: () => {
-    self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId).roomHandler
+    self.room = roomManager.createRoom(self.uniquePlayerId, self.roomId, new RoomHandler()).roomHandler
   },
 
   dummyTableInit: () => {

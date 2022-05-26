@@ -1,6 +1,6 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
-import { RoomHandler, joinedZoomLobby } from '../../connector'
+import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
@@ -497,7 +497,7 @@ function getJoinSimilarData(this:RoomHandler) {
     isJoinSimilarTableAllowed: false,
     maxTablesPerUser: 0,
   }
-  const zoomLobbyDetails = joinedZoomLobby.get(this.roomProperties.configId)
+  const zoomLobbyDetails = this.joinedZoomLobby.get(this.roomProperties.configId)
   if (zoomLobbyDetails) {
     result.isJoinSimilarTableAllowed = zoomLobbyDetails.isJoinSimilarTableAllowed
     result.maxTablesPerUser = zoomLobbyDetails.maxTablesPerUser

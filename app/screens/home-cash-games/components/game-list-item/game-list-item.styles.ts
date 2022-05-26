@@ -87,7 +87,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     flexDirection: 'column',
     borderRadius: CARD_BORDER_RADIUS,
-    height: CARD_HEIGHT,
   } as ViewStyle,
 
   DetailsContainer: {
