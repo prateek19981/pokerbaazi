@@ -37,6 +37,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoaded, setLoaded] = useState(false)
+  const isInitialDataFetched = useRef(false)
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -64,14 +65,15 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     opacity: animatedHeight,
   }).current
 
-  const getRequiredDetails = async (notifications = true, balances = true, personalInfo = true, lbWinnings = true, ftdDetails = true) => {
-    notifications && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
-    balances && store.CashierStore.getCashierData('balance-home', false, false)
-    const params = []
-    personalInfo && params.push('personal_info')
-    lbWinnings && params.push('daily_lb_winnings')
-    ftdDetails && params.push('ftd_details')
-    params.length && await store.UserStore.getProfileDetails("Home", params)
+  const getRequiredDetails = async (isInitialDataFetched) => {
+    store.CashierStore.getCashierData('balance-home', false, false)
+    const params = ['daily_lb_winnings', 'ftd_details']
+    if (!isInitialDataFetched) {
+      store.CashierStore.getPendingBonus(true)
+      store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      params.push('personal_info')
+    }
+    await store.UserStore.getProfileDetails("Home", params)
   }
 
   useEffect(() => {
@@ -115,9 +117,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   useEffect(() => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
-      store.CashierStore.getPendingBonus(true)
       store.AppStaticConfigStore.fetchAppStaticConfig()
-      getRequiredDetails(true, false, true, false, false)
 
       trackScreenView("Home")
       branchUnsubscribe.current = await initBranch(navigation, true)
@@ -153,7 +153,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
-    getRequiredDetails()
+    getRequiredDetails(false)
   }
 
   const navigateTo = (data, sectionName = "") => {
@@ -177,7 +177,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     if (isFocused) {
-      getRequiredDetails(false, true, false, true, true)
+      getRequiredDetails(isInitialDataFetched.current)
+      isInitialDataFetched.current = true
     }
   }, [isFocused])
 
