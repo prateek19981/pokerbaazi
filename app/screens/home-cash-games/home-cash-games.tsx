@@ -14,6 +14,7 @@ import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 import { FilterButtons, GameList } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -61,6 +62,23 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const applyFilters = parseBool(route?.params?.applyFilters || false)
+
+  const applyInitialFilters = () => {
+    if (applyFilters) {
+      const filters = {}
+      Object.keys(route?.params).forEach(key => {
+        filters[key] = parseBool(route?.params[key])
+      })
+      filterDetails.applyFilter(filters)
+    }
+  }
+
+  useEffect(() => {
+    if (applyFilters) {
+      applyInitialFilters()
+    }
+  }, [applyFilters])
 
   const zoomGameSelected = useRef(null)
   const zoomGameBuyInRef = useRef(null)

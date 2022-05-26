@@ -14,9 +14,9 @@ import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@c
 const allGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'Zoom', key: 'Zoom' }
+  { title: 'FLASH', key: 'flash' }
 ]
-const withoutZoomGameTypeFilters = [
+const withoutFlashGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
 ]
@@ -44,7 +44,7 @@ export const HomeCashGamesFilterModal = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled ? allGameTypeFilters : withoutZoomGameTypeFilters
+  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled ? allGameTypeFilters : withoutFlashGameTypeFilters
 
   const filter = store.HomeCashGamesGroupsStore.filterDetails
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
@@ -71,14 +71,14 @@ export const HomeCashGamesFilterModal = observer(() => {
     return 0
   }
 
-  const handleGameTypeFilters = (value) =>{
+  const handleGameTypeFilters = (value) => {
     let filters = {}
-    gameTypeFilterValues.forEach((filter)=>{
+    gameTypeFilterValues.forEach((filter) => {
       filters = { ...filters, [filter.key]: value === filter.key }
     })
     return filters
   }
-  
+
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
       let newForm: ObjectType
@@ -92,7 +92,7 @@ export const HomeCashGamesFilterModal = observer(() => {
           break
         case 'gameType':
           newForm = {
-            ...prevForm, 
+            ...prevForm,
             ...handleGameTypeFilters(value)
           }
           break
@@ -238,7 +238,7 @@ export const HomeCashGamesFilterModal = observer(() => {
     </View>
   )
 
-  const getSelectedGameType = () =>{
+  const getSelectedGameType = () => {
     return gameTypeFilterValues.find(({ key }) => form[key])?.title || ''
   }
 

@@ -20,7 +20,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
-  Zoom: false,
+  flash: false,
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
@@ -34,8 +34,8 @@ export const HomeCashGamesListFilterModel = types
     gameTypeTexas: false,
     gameTypePlo: false,
     blindsLow: false,
-    blindsMid: false,  
-    Zoom: false,
+    blindsMid: false,
+    flash: false,
     blindsHigh: false,
     minBuyIn: 0,
     maxBuyIn: 300000,
@@ -50,7 +50,7 @@ export const HomeCashGamesListFilterModel = types
       let counter = 0
       self.gameTypeTexas && counter++
       self.gameTypePlo && counter++
-      self.Zoom && counter++
+      self.flash && counter++
       return counter
     },
 
@@ -92,10 +92,9 @@ export const HomeCashGamesListFilterModel = types
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameTypePlo && !self.gameTypeTexas && !self.Zoom) ||
+        (!self.gameTypePlo && !self.gameTypeTexas) ||
         (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
-        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2)) ||
-        (self.Zoom && item.listType === GAME_LIST_TYPE.ZOOM_GAME)
+        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2))
       )
     },
 
@@ -104,13 +103,14 @@ export const HomeCashGamesListFilterModel = types
     get numberOfFilters() {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = [], zoomList = []) => {
-      return [...zoomList, ...list].filter(item => {
+    filter: (list = [], flashList = []) => {
+      return [...flashList, ...list].filter(item => {
         // what is use case of isAllowed?
         let isAllowed = self.getGameListTypeResult(item)
         if (self.listType !== GAME_LIST_TYPE.PRACTICE_GAME) {
           if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
           if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+          if (isAllowed) isAllowed = !self.flash || item.listType === GAME_LIST_TYPE.ZOOM_GAME
         }
         return isAllowed
       })
@@ -128,7 +128,7 @@ export const HomeCashGamesListFilterModel = types
     setBuyInRange: (list) => {
       let maxBuyIn = 50000
       let minBuyIn = 20
-      list.map(ele => {
+      list.forEach(ele => {
         ele.minBuyIn > maxBuyIn && (maxBuyIn = ele.minBuyIn)
         ele.minBuyIn < minBuyIn && (minBuyIn = ele.minBuyIn)
       })

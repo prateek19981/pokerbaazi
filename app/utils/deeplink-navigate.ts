@@ -82,15 +82,15 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {
-        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "TOURNAMENT") {
-        navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType })
+        navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "FREEROLL") {
-        navigation.navigate('HomePracticeGames', { 'tab': item.redirectionParams.subGameType })
+        navigation.navigate('HomePracticeGames', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "PRIVATE_GAMES") {
-        navigation.navigate('HomePrivateGames')
+        navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === "SIT_AND_GO") {
-        navigation.navigate('HomeSitAndGo')
+        navigation.navigate('HomeSitAndGo', item.redirectionParams.extraParams)
       }
     }
   } else if (item.redirectionType === "TOURNAMENT") {
@@ -102,6 +102,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
           serverUrl: item.redirectionParams.tournamentServerUrl,
           tourneyName: item.redirectionParams.tournamentName ? item.redirectionParams.tournamentName : 'Tournament'
         },
+        ...item.redirectionParams.extraParams
       })
     }
   }
