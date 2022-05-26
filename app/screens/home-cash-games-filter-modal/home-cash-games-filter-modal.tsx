@@ -14,7 +14,7 @@ import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@c
 const allGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'Zoom', key: 'Zoom' }
+  { title: 'Flash', key: 'Flash' }
 ]
 const withoutZoomGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
@@ -71,14 +71,14 @@ export const HomeCashGamesFilterModal = observer(() => {
     return 0
   }
 
-  const handleGameTypeFilters = (value) =>{
+  const handleGameTypeFilters = (value) => {
     let filters = {}
-    gameTypeFilterValues.forEach((filter)=>{
+    gameTypeFilterValues.forEach((filter) => {
       filters = { ...filters, [filter.key]: value === filter.key }
     })
     return filters
   }
-  
+
   const updateValue = useCallback((filterName, value, key = null) => {
     setForm(prevForm => {
       let newForm: ObjectType
@@ -92,7 +92,7 @@ export const HomeCashGamesFilterModal = observer(() => {
           break
         case 'gameType':
           newForm = {
-            ...prevForm, 
+            ...prevForm,
             ...handleGameTypeFilters(value)
           }
           break
@@ -238,7 +238,7 @@ export const HomeCashGamesFilterModal = observer(() => {
     </View>
   )
 
-  const getSelectedGameType = () =>{
+  const getSelectedGameType = () => {
     return gameTypeFilterValues.find(({ key }) => form[key])?.title || ''
   }
 

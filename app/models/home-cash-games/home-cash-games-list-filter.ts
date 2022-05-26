@@ -20,7 +20,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
-  Zoom: false,
+  Flash: false,
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
@@ -34,8 +34,8 @@ export const HomeCashGamesListFilterModel = types
     gameTypeTexas: false,
     gameTypePlo: false,
     blindsLow: false,
-    blindsMid: false,  
-    Zoom: false,
+    blindsMid: false,
+    Flash: false,
     blindsHigh: false,
     minBuyIn: 0,
     maxBuyIn: 300000,
@@ -50,7 +50,7 @@ export const HomeCashGamesListFilterModel = types
       let counter = 0
       self.gameTypeTexas && counter++
       self.gameTypePlo && counter++
-      self.Zoom && counter++
+      self.Flash && counter++
       return counter
     },
 
@@ -92,10 +92,10 @@ export const HomeCashGamesListFilterModel = types
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameTypePlo && !self.gameTypeTexas && !self.Zoom) ||
+        (!self.gameTypePlo && !self.gameTypeTexas && !self.Flash) ||
         (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
         (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2)) ||
-        (self.Zoom && item.listType === GAME_LIST_TYPE.ZOOM_GAME)
+        (self.Flash && item.listType === GAME_LIST_TYPE.ZOOM_GAME)
       )
     },
 

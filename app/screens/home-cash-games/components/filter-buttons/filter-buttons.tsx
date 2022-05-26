@@ -13,7 +13,7 @@ import { makeStyles } from './filter-buttons.styles'
 const allFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'Zoom', key: 'Zoom' },
+  { title: 'Flash', key: 'Flash' },
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
   { title: 'High', key: 'blindsHigh' },
@@ -69,7 +69,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     const animatedButton = buttons[index]
     const { key, value } = filterValues[index]
 
-    if (key === 'Zoom' && onPress) {
+    if (key === 'Flash' && onPress) {
       onPress()
       return
     }
@@ -109,10 +109,10 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
     Animated.parallel(animations).start(() => {
       InteractionManager.runAfterInteractions(() => {
         if (key === 'gameTypePlo' && (gameTexas.value || gameZoom.value)) {
-          filterDetails.applyFilter({ gameTypeTexas: false, Zoom: false, [key]: newValue })
+          filterDetails.applyFilter({ gameTypeTexas: false, Flash: false, [key]: newValue })
         } else if (key === 'gameTypeTexas' && (gamePlo.value || gameZoom.value)) {
-          filterDetails.applyFilter({ gameTypePlo: false, Zoom: false, [key]: newValue })
-        } else if (key === 'Zoom' && (gameTexas.value || gamePlo.value)) {
+          filterDetails.applyFilter({ gameTypePlo: false, Flash: false, [key]: newValue })
+        } else if (key === 'Flash' && (gameTexas.value || gamePlo.value)) {
           filterDetails.applyFilter({ gameTypeTexas: false, gameTypePlo: false, [key]: newValue })
         } else {
           filterDetails.applyFilter({ [key]: newValue })

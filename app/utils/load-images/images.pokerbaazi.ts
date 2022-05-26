@@ -733,7 +733,7 @@ export const images = {
   'baazi_fair_play': getSource(require('../../components/screen-blocker/assets/baazi-fair-play.webp')),
   'image_zoom_list': getSource(require('../../screens/home-cash-games/assets/zoom-card-icon.png')),
   'tick_circle': getSource(require('../../components/screen-blocker/assets/tick-circle.webp')),
-  'image_zoom_play': getSource(require('../../screens/drawer-hand-history/assets/zoom-play/zoom-play.png')),
+  'image_zoom_play': getSource(require('../../screens/drawer-hand-history/assets/flash-play/flash-play.png')),
   'zoom_logo': getSource(require('../../screens/poker-tables/poker-table-main/components/table-tabs/flash-logo.webp')),
 
   'more_app_appearance_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-appearnace-icon.webp')),
