@@ -19,9 +19,9 @@ export class GetZoomLobbyList implements BaseApiHandler {
     for (const id in zoomData) {
       zoomList = [...zoomList, ...zoomData[id]]
     }
+
     const zoomListing = {
       list: zoomList,
-      serverAddress: data.data.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
     }
     if (kind === API_OK) {
       return { kind, msg: zoomListing }
