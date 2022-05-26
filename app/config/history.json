@@ -1,5 +1,12 @@
 [
   {
+    "time": "2022-05-26T09:40:21.615Z",
+    "version": "2.2.51+release.soft",
+    "changes": [
+      "Performance improvements and bug fixes"
+    ]
+  },
+  {
     "time": "2022-05-18T07:51:21.336Z",
     "version": "2.2.50+release.soft",
     "changes": [
