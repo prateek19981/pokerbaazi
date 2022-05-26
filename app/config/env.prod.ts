@@ -92,10 +92,10 @@ export const coreEnv = {
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
 
-  ZOOM_GAME_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com/zm',
+  POKER_GAME_LOBBY_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/pbmnlby',
 
   SFS_SERVER: {
-    address: 'zoomain.alphabetabox.com:8443',
+    address: 'pokermainlobby.pokerbaazi.com:8443',
     useSSL: true,
     zone: 'PokerGame'
   }

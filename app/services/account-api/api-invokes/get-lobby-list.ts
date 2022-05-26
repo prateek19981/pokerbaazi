@@ -9,8 +9,8 @@ export class GetZoomLobbyList implements BaseApiHandler {
    * Function to invoke GET API to fetch zoom game listing
    */
   async invoke(): Promise<APIResult> {
-    const result = await ApiService.getInstance().get(`${API_PATH.ZOOM_GAME_LISTING}`, {
-      baseURL: config.ZOOM_GAME_BASE_URL,
+    const result = await ApiService.getInstance().get(`${API_PATH.POKER_GAME_LISTING}`, {
+      baseURL: config.POKER_GAME_LOBBY_BASE_URL,
       // transformResponse: this.transformResponse,
     })
     const { data = {}, kind = '' } = result

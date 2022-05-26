@@ -147,8 +147,8 @@ export const API_PATH = {
   RETRIEVE_LAST_SEEN_COURSE_COMPONENT: '/getlastseen',
   POST_LAST_SEEN_COURSE_COMPONENT: '/postlastseen',
 
-  ZOOM_GAME_LISTING: '/lobby-list',
-  ZOOM_GAME_JOINED_ROOMS: '/user-joined-rooms',
+  POKER_GAME_LISTING: '/lobby-list',
+  POKER_GAME_JOINED_ROOMS: '/user-joined-rooms',
   SCHOOL_BADGE_HEADER: '/badgeheader',
   SCHOOL_EARNED_BADGE: '/badgedetail',
   SCHOOL_WELCOME_BADGE: '/welcomebadge'

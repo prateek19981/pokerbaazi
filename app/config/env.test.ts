@@ -98,7 +98,7 @@ export const coreEnv = {
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  ZOOM_GAME_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
+  POKER_GAME_LOBBY_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
 
   SFS_SERVER: {
     address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',
