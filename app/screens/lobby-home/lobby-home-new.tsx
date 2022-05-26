@@ -37,6 +37,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoaded, setLoaded] = useState(false)
+  const isInitialDataFetched = useRef(false)
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -64,10 +65,15 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     opacity: animatedHeight,
   }).current
 
-  const getRequiredDetails = async () => {
-    store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+  const getRequiredDetails = async (isInitialDataFetched) => {
     store.CashierStore.getCashierData('balance-home', false, false)
-    await store.UserStore.getProfileDetails("Home", ['personal_info', 'daily_lb_winnings', 'ftd_details'])
+    const params = ['daily_lb_winnings', 'ftd_details']
+    if (!isInitialDataFetched) {
+      store.CashierStore.getPendingBonus(true)
+      store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
+      params.push('personal_info')
+    }
+    await store.UserStore.getProfileDetails("Home", params)
   }
 
   useEffect(() => {
@@ -111,10 +117,9 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   useEffect(() => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
-      store.CashierStore.getPendingBonus(true)
+      store.AppStaticConfigStore.fetchAppStaticConfig()
 
       trackScreenView("Home")
-      await getRequiredDetails()
       branchUnsubscribe.current = await initBranch(navigation, true)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
@@ -143,19 +148,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }, [])
 
-  // useEffect(() => {
-  //   Logger.log(`AppMinimized - ${store.isAppMinimized}, MainLobbyConnected - ${store.isSfsLobbyConnected}`)
-  //   if (!store.isAppMinimized && !store.isSfsLobbyConnected && store.sfsMainLobbyConnector.userJoinedRooms) {
-  //     store.sfsMainLobbyConnector && store.sfsMainLobbyConnector.initSFS()
-  //   }
-  // }, [store.isAppMinimized])
-
   const getAppConfig = async() => {
     setRefreshing(true)
     await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
-    getRequiredDetails()
+    getRequiredDetails(false)
   }
 
   const navigateTo = (data, sectionName = "") => {
@@ -179,7 +177,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     if (isFocused) {
-      getRequiredDetails()
+      getRequiredDetails(isInitialDataFetched.current)
+      isInitialDataFetched.current = true
     }
   }, [isFocused])
 

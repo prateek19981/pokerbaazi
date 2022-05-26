@@ -10,11 +10,6 @@ import { styles } from './game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
 
 const ITEM_HEIGHT = 108
-const numberOfPlaceholders = 8
-
-const placeholderData = new Array(numberOfPlaceholders)
-  .fill({ isPlaceholder: true })
-  .map((el, index) => ({ id: `${index}`, ...el }))
 
 export interface GameListProps {
   isLoading: boolean
@@ -50,7 +45,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           itemHeight={ITEM_HEIGHT}
           layoutMargin={12}
           contentContainerStyle={[styles.FlatList, flatListStyle]}
-          data={isLoading && !isRefreshing ? placeholderData : list}
+          data={list}
           bounces={true}
           overScrollMode={'always'}
           scrollPosition={null}
