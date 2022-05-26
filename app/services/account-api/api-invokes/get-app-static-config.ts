@@ -11,7 +11,7 @@ export class GetAppStaticConfig implements BaseApiHandler {
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().get(`${config.APP_STATIC_CONFIG.configFileName}`, {
       baseURL: config.APP_STATIC_CONFIG.baseUrl,
-      transformRequest: this.transformRequest,
+      // transformRequest: this.transformRequest,
       extras: {
         timeout: config.APP_STATIC_CONFIG.timeout
       }
