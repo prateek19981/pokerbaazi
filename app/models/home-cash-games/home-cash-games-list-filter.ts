@@ -61,6 +61,7 @@ export const HomeCashGamesListFilterModel = types
       self.blindsLow && counter++
       self.blindsMid && counter++
       self.blindsHigh && counter++
+      self.vip && counter++
       return counter
     },
 
