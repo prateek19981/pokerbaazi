@@ -93,17 +93,19 @@ export const AppStaticConfigModel = types
   .views((self) => ({
     get cashGameListTags() {
       let tableTags = {}
-      self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
-        const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
-        tableTags = {
-          ...tableTags,
-          [key]: {
-            imageUrl: tagInfoItem?.imageUrl,
-            imageWidth: tagInfoItem?.imageWidth,
-            imageHeight: tagInfoItem?.imageHeight
+      if (self.cashGameTagConfig.enabled) {
+        self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
+          const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
+          tableTags = {
+            ...tableTags,
+            [key]: {
+              imageUrl: tagInfoItem?.imageUrl,
+              imageWidth: tagInfoItem?.imageWidth,
+              imageHeight: tagInfoItem?.imageHeight
+            }
           }
-        }
-      })
+        })
+      }
       return tableTags
     }
   }))

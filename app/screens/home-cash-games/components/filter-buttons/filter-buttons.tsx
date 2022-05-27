@@ -11,20 +11,13 @@ import { useStores } from '@models'
 import { makeStyles } from './filter-buttons.styles'
 
 const allFilters = [
-  { title: 'Texas', key: 'gameTypeTexas' },
-  { title: 'PLO', key: 'gameTypePlo' },
-  { title: '⚡FLASH', key: 'flash' },
-  { title: 'Low', key: 'blindsLow' },
-  { title: 'Mid', key: 'blindsMid' },
-  { title: 'High', key: 'blindsHigh' },
-]
-
-const flashDisabledFilters = [
-  { title: 'Texas', key: 'gameTypeTexas' },
-  { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'Low', key: 'blindsLow' },
-  { title: 'Mid', key: 'blindsMid' },
-  { title: 'High', key: 'blindsHigh' },
+  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true },
+  { title: '⚡FLASH', key: 'flash', enabled: false },
+  { title: 'VIP Games', key: 'vip', enabled: false },
+  { title: 'Low', key: 'blindsLow', enabled: true },
+  { title: 'Mid', key: 'blindsMid', enabled: true },
+  { title: 'High', key: 'blindsHigh', enabled: true },
 ]
 
 export interface FilterButtonsProps {
@@ -42,7 +35,23 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const filters = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled ? allFilters : flashDisabledFilters
+
+  const filters = allFilters
+  filters.forEach((filter, index) => {
+    if (filter.key === 'flash') {
+      filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
+    }
+    if (filter.key === 'vip') {
+      filters[index].enabled = store.AppStaticConfigStore.cashGameTagConfig.enabled
+    }
+  })
+
+  if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+    filterDetails.applyFilter({ flash: false })
+  }
+  if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+    filterDetails.applyFilter({ vip: false })
+  }
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
@@ -131,18 +140,20 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       />
       <ScrollView showsHorizontalScrollIndicator={false} horizontal={true}>
         {filters.map((filter, index) => {
-          const animatedValue = buttons[index]
-
-          return (
-            <AnimatedButton
-              key={'button-' + index}
-              animatedValue={animatedValue}
-              title={filter.title}
-              iconPosition="right"
-              index={index}
-              onPress={onPressButtonFilter}
-            />
-          )
+          if (filter.enabled) {
+            const animatedValue = buttons[index]
+            return (
+              <AnimatedButton
+                key={'button-' + index}
+                animatedValue={animatedValue}
+                title={filter.title}
+                iconPosition="right"
+                index={index}
+                onPress={onPressButtonFilter}
+              />
+            )
+          }
+          return null
         })}
       </ScrollView>
     </View>

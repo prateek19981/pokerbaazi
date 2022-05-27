@@ -1,4 +1,5 @@
 export const cashGameTagConfig = {
+  enabled: false,
   tagInfo: [{
     gameId: 0,
     bigBlind: 0,
