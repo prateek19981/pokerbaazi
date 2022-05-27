@@ -17,7 +17,7 @@ const allGameTypeFilters = [
   { title: '⚡FLASH', key: 'flash', enabled: false }
 ]
 const allBlindsFilterValues = [
-  { title: 'VIP Games', key: 'vip', enabled: false },
+  { title: '⭐ VIP Games', key: 'vip', enabled: false },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
   { title: 'High', key: 'blindsHigh', enabled: true }
