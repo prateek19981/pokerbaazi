@@ -97,7 +97,7 @@ function parseTourneyGroupListData(this: LobbyConnector, response: any) {
     const data = source.tournamentGroupingDetails
     Object.values(data).forEach((tourneyList: any[]) => {
       tourneyList.forEach(tourney => {
-        if (!this.parseInt(tourney.privateTournament) && !tourney.excludePartnerIds.includes(config.PARTNER_ID)) {
+        if (!this.parseInt(tourney.privateTournament) && !tourney.excludePartnerIds?.includes(config.PARTNER_ID)) {
           result.list.push({
             id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
             playerCount: this.parseInt(tourney.tournamentPlayerCount),
