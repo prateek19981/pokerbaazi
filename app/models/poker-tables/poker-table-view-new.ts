@@ -251,15 +251,13 @@ const pokerTableModelHooks = (self) => ({
         if (seatId) {
           playerHide.seatId = seatId
         }
+        // eslint-disable-next-line react-hooks/rules-of-hooks
+        const tableGameState = useGameState(self.roomId)
+        tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
         self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
         self.room.fireAnimationEvent('table-player-hide', playerHide)
         self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
-        self.room.fireAnimationEvent('table-tourney-message-show', {
-          gameTableMessagesDetails: {
-            hideMessage: false,
-            message: translate(`tableTourneyMessages.tableClosed`),
-          },
-        })
+        self.room.fireAnimationEvent('table-closed', {})
       }
     }
   },
@@ -448,14 +446,14 @@ const pokerTableModelHooks = (self) => ({
       if (seatId) {
         playerHide.seatId = seatId
       }
+      // useGameState is not a React hook
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      const tableGameState = useGameState(self.roomId)
+      tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
+      self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
       self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
-      self.room.fireAnimationEvent('table-tourney-message-show', {
-        gameTableMessagesDetails: {
-          hideMessage: false,
-          message: translate(`tableTourneyMessages.tableClosed`)
-        }
-      })
+      self.room.fireAnimationEvent('table-closed', {})
     }
 
   },
