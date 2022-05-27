@@ -11,33 +11,33 @@ export class GetZoomLobbyList implements BaseApiHandler {
   async invoke(): Promise<APIResult> {
     const result = await ApiService.getInstance().get(`${API_PATH.POKER_GAME_LISTING}`, {
       baseURL: config.POKER_GAME_LOBBY_BASE_URL,
-      // transformResponse: this.transformResponse,
+      transformResponse: this.transformResponse,
       extras: { timeout: 2500 }
     })
     const { data = {}, kind = '' } = result
-    const zoomData = data?.data?.mainLobbyZoomSharedData['11'] || {}
-    let zoomList = []
-    for (const id in zoomData) {
-      zoomList = [...zoomList, ...zoomData[id]]
-    }
 
-    const zoomListing = {
-      list: zoomList,
-    }
     if (kind === API_OK) {
-      return { kind, msg: zoomListing }
+      return { kind, msg: data }
     } else {
       throw new Error(result)
     }
   }
 
-  // transformResponse = ({ response }) => {
-  //   const { data } = response
-  //   const zoomListing = {
-  //     list: [...data.data.mainLobbyZoomSharedData['11']['1']],
-  //     serverAddress: data.data.mainLobbyZoomSharedData['11']['1'][0].serverAddress,
-  //   }
-  //   return { list: zoomListing }
-  // }
+  transformResponse = ({ data }) => {
+    const result = {
+      zoomList: [],
+      onlinePlayers: 0
+    }
+
+    if (data) {
+      const zoomData = data?.mainLobbyZoomSharedData['11'] || {}
+      for (const id in zoomData) {
+        result.zoomList.push(...zoomData[id])
+      }
+
+      result.onlinePlayers = result.zoomList.reduce((count, zoomGame) => count + zoomGame.joinedUserCount, 0)
+    }
+    return result
+  }
 
 }

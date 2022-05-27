@@ -38,6 +38,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const navigation = useNavigation()
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
+  const { zoomOnlinePlayers } = store.HomeCashGamesGroupsStore
+
+  const totalOnlinePlayers = totalPlayers + zoomOnlinePlayers
+
   const openDrawer = DrawerActions.toggleDrawer()
 
   const { colors, isDark } = useTheme()
@@ -69,11 +73,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
-          {totalPlayers && totalPlayers > 100
-            ?<View style={styles.OnlinePlayerCountContainer}>
+          {totalOnlinePlayers && totalOnlinePlayers > 100
+            ? <View style={styles.OnlinePlayerCountContainer}>
             <View style={styles.OnlineIcon}/>
-            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</Text>
-          </View>: <></>
+            <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</Text>
+          </View> : <></>
           }
         </View>
       }

@@ -23,7 +23,8 @@ export const HomeCashGamesGroupsListModel = types
     isLoading: true,
     isFailed: false,
     zoomLobbyServerAddress: '',
-    openSelectedTable: {}
+    openSelectedTable: {},
+    zoomOnlinePlayers: 0
   }))
   .views((self) => ({
     get filteredList() {
@@ -109,7 +110,8 @@ export const HomeCashGamesGroupsListModel = types
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
           const response = yield Api.getZoomLobbyList()
-          return self.convertZoomList(response?.msg?.list)
+          self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
+          return self.convertZoomList(response?.msg?.zoomList)
         } catch (e) {
           Sentry.log(`Error in fetching lobby list -${e}`)
         }

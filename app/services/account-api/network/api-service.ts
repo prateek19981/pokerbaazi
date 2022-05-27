@@ -41,7 +41,7 @@ const responseTransformer = (res, transformResponse) => {
     }
   }
 
-  let transformedResponse = (transformResponse && res.status === 'success') ? transformResponse(res) : res
+  let transformedResponse = (transformResponse && ['success', 'ok'].includes(res.status)) ? transformResponse(res) : res
   if (typeof transformedResponse === 'string' || transformedResponse instanceof String) {
     transformedResponse = JSON.parse(`${transformedResponse}`)
   }
