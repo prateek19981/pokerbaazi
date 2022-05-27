@@ -21,6 +21,7 @@ export const defaultFilterValues = {
   gameTypeTexas: false,
   gameTypePlo: false,
   flash: false,
+  vip: false,
   blindsLow: false,
   blindsMid: false,
   blindsHigh: false,
@@ -33,6 +34,7 @@ export const HomeCashGamesListFilterModel = types
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameTypeTexas: false,
     gameTypePlo: false,
+    vip: false,
     blindsLow: false,
     blindsMid: false,
     flash: false,
@@ -59,6 +61,7 @@ export const HomeCashGamesListFilterModel = types
       self.blindsLow && counter++
       self.blindsMid && counter++
       self.blindsHigh && counter++
+      self.vip && counter++
       return counter
     },
 
@@ -76,6 +79,11 @@ export const HomeCashGamesListFilterModel = types
           item.bigBlind >= midLowerBlinds.big) ||
         (self.blindsHigh && item.smallBlind >= highBlinds.small && item.bigBlind >= highBlinds.big)
       )
+    },
+
+    getVipFilteredResult(item) {
+      if (!self.vip) return true
+      return !!item.imageUrl
     },
 
     sortList(filteredArray) {
@@ -110,6 +118,7 @@ export const HomeCashGamesListFilterModel = types
         if (self.listType !== GAME_LIST_TYPE.PRACTICE_GAME) {
           if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
           if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+          if (isAllowed) isAllowed = self.getVipFilteredResult(item)
           if (isAllowed) isAllowed = !self.flash || item.listType === GAME_LIST_TYPE.ZOOM_GAME
         }
         return isAllowed

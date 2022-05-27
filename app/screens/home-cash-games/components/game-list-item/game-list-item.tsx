@@ -23,7 +23,7 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, isDark, styles } = props
+  const { type, imageSource, label, value, containerStyle, styles } = props
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
@@ -37,7 +37,7 @@ const DataItem = (props:any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-        <Text style={isDark ? styles.ContentValueTag : styles.ContentValue}>{value}</Text>
+        <Text style={styles.ContentValue}>{value}</Text>
         <Text style={styles.ContentText}>{label}</Text>
       </View>
     )
@@ -95,9 +95,13 @@ const RitBadge = (props:any) => {
 }
 
 const VipBadge = (props:any) => {
-  const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
+  const { isDark = false, styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
+  let gradient = [colors.palette.grey56, colors.palette.black00]
+  if (!isDark) {
+    gradient = [colors.palette.blueE8, colors.palette.blueE8]
+  }
   return (
-    <CustomGradient colors={[colors.palette.grey56, colors.palette.black00]} style={styles.CardViewGradient} >
+    <CustomGradient colors={gradient} style={styles.CardViewGradient} >
       <View style={styles.VipTagView}>
         <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
       </View>
@@ -132,7 +136,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
-      isDark: imageUrl
     },
     {
       key: 'playing',
@@ -141,7 +144,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
-      isDark: imageUrl
     },
     isPracticeGame ? {
       key: 'min-buy-in',
@@ -149,7 +151,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: 'FREE',
       label: 'Buy-in',
       containerStyle: styles.BottomContentFree,
-      isDark: imageUrl
     } : {
       key: 'min-buy-in',
       type: 'default',
@@ -157,7 +158,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
-      isDark: imageUrl
     }
   ]
 
@@ -169,7 +169,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         onPress={onItemPress}
         style={[styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, isZoomGame && styles.CardViewZoom] }
       >
-        { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
+        { imageUrl ? <VipBadge isDark={isDark} styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
         { isZoomGame ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} /> : null }
 

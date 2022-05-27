@@ -109,7 +109,7 @@ export const colors = {
 
   filterBackgroundColor: palette.transparent,
   filterInactiveBorderColor: palette.grey9E,
-  filterActiveBorderColor: palette.grey9E,
+  filterActiveBorderColor: palette.blue04,
   numberOfFiltersBackgroundColor: palette.blue04,
   numberOfFiltersTextColor: palette.white,
   filtersButtonBackgroundColor: palette.transparent,

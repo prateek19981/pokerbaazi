@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -11,25 +11,22 @@ import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.sty
 import { Device } from '@utils'
 import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
 
-const allGameTypeFilters = [
-  { title: 'Texas', key: 'gameTypeTexas' },
-  { title: 'PLO', key: 'gameTypePlo' },
-  { title: '⚡FLASH', key: 'flash' }
-]
-const withoutFlashGameTypeFilters = [
-  { title: 'Texas', key: 'gameTypeTexas' },
-  { title: 'PLO', key: 'gameTypePlo' },
+const gameTypeFilterValues = [
+  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true },
+  { title: '⚡FLASH', key: 'flash', enabled: false }
 ]
 const blindsFilterValues = [
-  { title: 'Low', key: 'blindsLow' },
-  { title: 'Mid', key: 'blindsMid' },
-  { title: 'High', key: 'blindsHigh' }
+  { title: '⭐ VIP Games', key: 'vip', enabled: false },
+  { title: 'Low', key: 'blindsLow', enabled: true },
+  { title: 'Mid', key: 'blindsMid', enabled: true },
+  { title: 'High', key: 'blindsHigh', enabled: true }
 ]
 const sortByValues = [
-  { label: 'Players: Low to High', value: 0 },
-  { label: 'Players: High to Low', value: 1 },
-  { label: 'Stakes: Low to High', value: 2 },
-  { label: 'Stakes: High to Low', value: 3 },
+  { label: 'Players: Low to High', value: 0, enabled: true },
+  { label: 'Players: High to Low', value: 1, enabled: true },
+  { label: 'Stakes: Low to High', value: 2, enabled: true },
+  { label: 'Stakes: High to Low', value: 3, enabled: true },
 ]
 const filterOptions = [
   'Sort By',
@@ -44,9 +41,20 @@ export const HomeCashGamesFilterModal = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const gameTypeFilterValues = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled ? allGameTypeFilters : withoutFlashGameTypeFilters
-
   const filter = store.HomeCashGamesGroupsStore.filterDetails
+
+  gameTypeFilterValues.forEach((filter, index) => {
+    if (filter.key === 'flash') {
+      gameTypeFilterValues[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
+    }
+  })
+
+  blindsFilterValues.forEach((filter, index) => {
+    if (filter.key === 'vip') {
+      blindsFilterValues[index].enabled = store.AppStaticConfigStore.cashGameTagConfig.enabled
+    }
+  })
+
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
   const resetFilter = store.HomeCashGamesGroupsStore.filterDetails.resetFilter
 
@@ -106,12 +114,19 @@ export const HomeCashGamesFilterModal = observer(() => {
       return newForm
     })
   }, [])
-  useCallback(
-    value => {
-      updateValue('buyInRange', value)
-    },
-    [updateValue],
-  )
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      applyFilter({ flash: false })
+    }
+  }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+      applyFilter({ vip: false })
+    }
+  }, [store.AppStaticConfigStore.cashGameTagConfig.enabled])
+
   const renderFirstFilterSection = () => {
     return (
       <View style={styles.RadioGroupContainer}>
@@ -139,27 +154,30 @@ export const HomeCashGamesFilterModal = observer(() => {
   const renderSecondFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {blindsFilterValues.map(({ title, key }) => {
-          const isSelected = form[key]
-          const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
-          return (
-            <CustomTouchableOpacity
-              key={title}
-              activeOpacity={1}
-              style={styles.SelectionContainer}
-              onPress={() => updateValue('blinds', !isSelected, key)}
-            >
-              <CheckBox
-                checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                checked={isSelected}
+        {blindsFilterValues.map(({ title, key, enabled }) => {
+          if (enabled) {
+            const isSelected = form[key]
+            const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
+            return (
+              <CustomTouchableOpacity
+                key={title}
+                activeOpacity={1}
+                style={styles.SelectionContainer}
                 onPress={() => updateValue('blinds', !isSelected, key)}
-                containerStyle={styles.CheckBoxContainerStyle}
-                title={title}
-                textStyle={textStyle}
-              />
-            </CustomTouchableOpacity>
-          )
+              >
+                <CheckBox
+                  checkedIcon={<Icon name={'checkbox-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                  uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                  checked={isSelected}
+                  onPress={() => updateValue('blinds', !isSelected, key)}
+                  containerStyle={styles.CheckBoxContainerStyle}
+                  title={title}
+                  textStyle={textStyle}
+                />
+              </CustomTouchableOpacity>
+            )
+          }
+          return null
         })}
       </View>
     )
@@ -168,27 +186,30 @@ export const HomeCashGamesFilterModal = observer(() => {
   const renderThirdFilterSection = () => {
     return (
       <View style={styles.CheckboxFilterContainer}>
-        {gameTypeFilterValues.map(({ title, key }, index) => {
-          const isSelected = form[key]
-          const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
-          return (
-            <CustomTouchableOpacity
-              key={index}
-              activeOpacity={1}
-              style={styles.SelectionContainer}
-              onPress={() => updateValue('gameType', key)}
-            >
-              <CheckBox
-                checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
-                checked={isSelected}
+        {gameTypeFilterValues.map(({ title, key, enabled }, index) => {
+          if (enabled) {
+            const isSelected = form[key]
+            const textStyle = StyleSheet.flatten([styles.SelectionTitle, !isSelected && styles.RadioButtonTitleSelected])
+            return (
+              <CustomTouchableOpacity
+                key={index}
+                activeOpacity={1}
+                style={styles.SelectionContainer}
                 onPress={() => updateValue('gameType', key)}
-                containerStyle={styles.CheckBoxContainerStyle}
-                title={title}
-                textStyle={textStyle}
-              />
-            </CustomTouchableOpacity>
-          )
+              >
+                <CheckBox
+                  checkedIcon={<Icon name={'radio-checked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                  uncheckedIcon={<Icon name={'radio-unchecked'} size={20} color={isDark ? colors.palette.whiteEA : colors.palette.blue04} />}
+                  checked={isSelected}
+                  onPress={() => updateValue('gameType', key)}
+                  containerStyle={styles.CheckBoxContainerStyle}
+                  title={title}
+                  textStyle={textStyle}
+                />
+              </CustomTouchableOpacity>
+            )
+          }
+          return null
         })}
       </View>
     )
