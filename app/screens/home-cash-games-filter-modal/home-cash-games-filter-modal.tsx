@@ -1,4 +1,4 @@
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, StyleSheet, Text, TouchableWithoutFeedback, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -11,12 +11,12 @@ import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.sty
 import { Device } from '@utils'
 import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
 
-const allGameTypeFilters = [
+const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: '⚡FLASH', key: 'flash', enabled: false }
 ]
-const allBlindsFilterValues = [
+const blindsFilterValues = [
   { title: '⭐ VIP Games', key: 'vip', enabled: false },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
@@ -41,9 +41,6 @@ export const HomeCashGamesFilterModal = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const gameTypeFilterValues = allGameTypeFilters
-  const blindsFilterValues = allBlindsFilterValues
-
   const filter = store.HomeCashGamesGroupsStore.filterDetails
 
   gameTypeFilterValues.forEach((filter, index) => {
@@ -60,13 +57,6 @@ export const HomeCashGamesFilterModal = observer(() => {
 
   const applyFilter = store.HomeCashGamesGroupsStore.filterDetails.applyFilter
   const resetFilter = store.HomeCashGamesGroupsStore.filterDetails.resetFilter
-
-  if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-    applyFilter({ flash: false })
-  }
-  if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
-    applyFilter({ vip: false })
-  }
 
   const animCurrentSection = useRef(new Animated.Value(0)).current
   const [form, setForm] = useState(cloneDeep(filter))
@@ -124,12 +114,19 @@ export const HomeCashGamesFilterModal = observer(() => {
       return newForm
     })
   }, [])
-  useCallback(
-    value => {
-      updateValue('buyInRange', value)
-    },
-    [updateValue],
-  )
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      applyFilter({ flash: false })
+    }
+  }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+      applyFilter({ vip: false })
+    }
+  }, [store.AppStaticConfigStore.cashGameTagConfig.enabled])
+
   const renderFirstFilterSection = () => {
     return (
       <View style={styles.RadioGroupContainer}>

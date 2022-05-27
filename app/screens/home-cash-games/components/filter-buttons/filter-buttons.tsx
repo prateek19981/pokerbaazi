@@ -10,7 +10,7 @@ import { useStores } from '@models'
 
 import { makeStyles } from './filter-buttons.styles'
 
-const allFilters = [
+const filters = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: '⚡FLASH', key: 'flash', enabled: false },
@@ -36,7 +36,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const filters = allFilters
   filters.forEach((filter, index) => {
     if (filter.key === 'flash') {
       filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
@@ -45,13 +44,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       filters[index].enabled = store.AppStaticConfigStore.cashGameTagConfig.enabled
     }
   })
-
-  if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-    filterDetails.applyFilter({ flash: false })
-  }
-  if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
-    filterDetails.applyFilter({ vip: false })
-  }
 
   const activeButton = useRef(new Animated.Value(0)).current
   const buttons = useRef(filters.map(() => new Animated.Value(0))).current
@@ -73,6 +65,18 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       buttons[index].setValue(el.value ? 1 : 0)
     })
   }, [buttons, filterValues])
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      filterDetails.applyFilter({ flash: false })
+    }
+  }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
+
+  useEffect(() => {
+    if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+      filterDetails.applyFilter({ vip: false })
+    }
+  }, [store.AppStaticConfigStore.cashGameTagConfig.enabled])
 
   const onPressButtonFilter = (index) => {
     const animatedButton = buttons[index]
