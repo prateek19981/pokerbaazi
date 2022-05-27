@@ -14,7 +14,7 @@ import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@c
 const allGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'FLASH', key: 'flash' }
+  { title: '⚡FLASH', key: 'flash' }
 ]
 const withoutFlashGameTypeFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },

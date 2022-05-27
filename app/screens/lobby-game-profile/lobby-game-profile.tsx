@@ -28,7 +28,7 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
 
   const tabs: any[] = [
     { name: 'Cash Games', component: <CashGames userId={userId}/> },
-    { name: 'Flash', component: <Zoom userId={userId}/> },
+    { name: '⚡Flash', component: <Zoom userId={userId}/> },
     { name: 'Tournaments', component: <Tournaments userId={userId}/> },
     { name: 'Career ', component: <Career userId={userId} /> },
   ]

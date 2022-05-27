@@ -13,7 +13,7 @@ import { makeStyles } from './filter-buttons.styles'
 const allFilters = [
   { title: 'Texas', key: 'gameTypeTexas' },
   { title: 'PLO', key: 'gameTypePlo' },
-  { title: 'FLASH', key: 'flash' },
+  { title: '⚡FLASH', key: 'flash' },
   { title: 'Low', key: 'blindsLow' },
   { title: 'Mid', key: 'blindsMid' },
   { title: 'High', key: 'blindsHigh' },
