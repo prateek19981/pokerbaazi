@@ -181,7 +181,7 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
       Sentry.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
     }
   } catch (err) {
-    Sentry.log(`Play sound through error: ${{ id, err }}`)
+    Sentry.log(`Play sound through error: ${id} - ${JSON.stringify(err)}`)
   }
 }
 
