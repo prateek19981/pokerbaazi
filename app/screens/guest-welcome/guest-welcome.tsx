@@ -88,7 +88,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
   }).current
 
   const onEnterCodePress = useRef(() => {
-    navigation.navigate('GuestRegisterInvite')
+    navigation.navigate('GuestLoginMobileNumber')
     trackCustomEvent(TRACK_EVENTS.ENTER_CODE_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Enter Code',

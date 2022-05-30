@@ -35,6 +35,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
     focussed,
     onBlur,
     autoCapitalize,
+    placeholderInsideTextInput = null,
+    errorTextStyle = null,
     ...rest
   } = props
 
@@ -194,10 +196,10 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
         value={allowSpacedValue ? value : value.replace(/\s/g, '')}
         secureTextEntry={secureEntry}
         errorMessage={isError ? errorText : descriptiveText}
-        errorStyle={isError ? styles.ErrorText : styles.DescriptiveText}
+        errorStyle={isError ? errorTextStyle || styles.ErrorText : styles.DescriptiveText}
         rightIcon={renderRightIcon()}
         leftIcon={renderLeftIcon()}
-        placeholder={null}
+        placeholder={placeholderInsideTextInput}
         autoCapitalize={autoCapitalize}
       />
     </View>

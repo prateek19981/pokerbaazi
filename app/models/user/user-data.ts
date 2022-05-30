@@ -124,6 +124,14 @@ export const userInitialData = {
     ftdStatus: false,
     ftdPromotionMsg: "",
     ftdFeaturedCode: "",
+  },
+  userNameDetails: {
+    isChanged: false,
+    sessionCount: null
+  },
+  postSignupBonusCode: {
+    isBonusApplicable: false,
+    bonusExpiry: ""
   }
 }
 
@@ -187,6 +195,14 @@ export const UserStoreData = {
     ftdStatus: false,
     ftdPromotionMsg: "",
     ftdFeaturedCode: "",
+  },
+  userNameDetails: {
+    isChanged: false,
+    sessionCount: null
+  },
+  postSignupBonusCode: {
+    isBonusApplicable: false,
+    bonusExpiry: ""
   }
 }
 

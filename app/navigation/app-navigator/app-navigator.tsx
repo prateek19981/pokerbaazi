@@ -143,8 +143,17 @@ import {
 import * as styles from './app-navigator.styles'
 import { useTheme } from '@theme'
 import { BlurView } from '@react-native-community/blur'
+import { GuestLoginCredentialsNew } from '../../screens/guest-login-credentials/guest-login-credentials.new'
+import { GuestLoginMobileNumberNew } from '../../screens/guest-login-mobile-number/guest-login-mobile-number.new'
+import { GuestOneTimePasswordNew } from '../../screens/guest-one-time-password/guest-one-time-password.new'
+import { GuestResetPasswordNew } from '../../screens/guest-reset-password/guest-reset-password.new'
+import { GuestForgotPasswordNew } from '../../screens/guest-forgot-password/guest-forgot-password.new'
+import {
+  GuestResetPasswordSuccessNew
+} from '../../screens/guest-reset-password-success/guest-reset-password-success.new'
+import { PostSignupBonus } from '../../screens/post-signup-bonus/post-signup-bonus'
 
-const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
+const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)
 
 const lightBlurType = Device.isIOS ? "xlight" : "light"
@@ -390,6 +399,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='StoreRewardAddressDetailScreen' component={StoreRewardAddressDetailScreen} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierGiftCard' component={CashierGiftCard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='CashierGiftCardStatus' component={CashierGiftCardStatus} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name={'PostSignupBonus'} component={PostSignupBonus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
@@ -459,17 +469,16 @@ const GuestStackNavigator = observer((props) => {
       {store.AuthStore.autoLogout && (
         <GuestStack.Screen name='GuestAutoLogout' component={GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
-      <GuestStack.Screen name='GuestWelcome' component={GuestWelcome} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestLoginCredentials' component={GuestLoginCredentials} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestLoginMobileNumber' component={GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestOneTimePassword' component={GuestOneTimePassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestRegister' component={GuestRegister} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestLoginMobileNumber' component={GuestLoginMobileNumberNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestOneTimePassword' component={GuestOneTimePasswordNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestLoginCredentials' component={GuestLoginCredentialsNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestRegister' component={GuestLoginMobileNumberNew} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestRegisterInvite' component={GuestRegisterInvite} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestResetPassword' component={GuestResetPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestResetPasswordSuccess' component={GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestResetPassword' component={GuestResetPasswordNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestResetPasswordSuccess' component={GuestResetPasswordSuccessNew} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestVerifyMobile' component={GuestVerifyMobile} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='GuestForgotPassword' component={GuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='GuestForgotPassword' component={GuestForgotPasswordNew} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestActivateLegacyUser' component={GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='GuestPasswordExpired' component={GuestPasswordExpired} options={styles.mainScreenConfig}/>
     </GuestStack.Navigator>

@@ -39,6 +39,9 @@ export const addLoginEvent = async (method) => {
     case 'signUpInMethods.signUpNormal':
       eventMethod = "signUpPhoneNumber"
       break
+    case 'signUpInMethods.signInTrueCaller':
+      eventMethod = 'signInTrueCaller'
+      break
   }
   trackCustomEvent(
     TRACK_EVENTS.LOGIN,

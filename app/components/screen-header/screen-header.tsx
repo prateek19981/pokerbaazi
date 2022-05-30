@@ -38,7 +38,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const navigation = useNavigation()
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
+  const { userNameDetails } = store.UserStore
+
   const openDrawer = DrawerActions.toggleDrawer()
+
+  const showUpdateUsernameNudge = !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -66,6 +70,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
   const getUserAvatarComponent = () => (
     <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+      {showUpdateUsernameNudge && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>

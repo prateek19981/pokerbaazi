@@ -368,4 +368,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'left',
     marginTop: -10,
   } as TextStyle,
+
+  CancelButton: {
+    borderColor: colors.palette.grey646,
+    backgroundColor: colors.palette.white,
+    borderWidth: 1
+  } as ViewStyle,
+
+  CancelButtonText: {
+    color: colors.palette.grey646,
+  }
 })

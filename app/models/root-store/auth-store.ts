@@ -1,7 +1,14 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { addLoginEvent, Device, getAvatarIcon, getCommonParams, Storage } from '@utils'
+import {
+  Device,
+  Storage,
+  getCommonParams,
+  addLoginEvent,
+  getAvatarIcon,
+  FlowType,
+} from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger, Sentry, SfsConnector } from '@services'
 
@@ -57,7 +64,8 @@ const authInstance = () => ({
   userPromoBalance: 0,
   isLoginError: false,
   isLocationAllowed: true,
-  isDeviceParamsAllowed: true
+  isDeviceParamsAllowed: true,
+  referralCode: ''
 })
 
 const authViews = (self) => ({
@@ -435,6 +443,10 @@ const authSessionActions = (self) => ({
     return unsubscribe
   }),
 
+  setReferralCode: flow(function* (code: string) {
+    self.referralCode = code
+  }),
+
   clearUserSchoolSessionData: flow(function* () {
     self.rootStore.PokerSchoolStore.clearUserSchoolData()
   }),
@@ -489,7 +501,6 @@ const authSessionActions = (self) => ({
       delete self.env.sfsConnector[port]
     })
     return true
-
   }),
 
   eject: flow(function* () {
@@ -517,6 +528,7 @@ const authSessionActions = (self) => ({
   // Reset session validity e.g. when app is minimized
   reset: flow(function* (force = false, autoLogout = false) {
     self.isVerified = false
+    self.referralCode = ''
     if (force) {
       self.sessionId = null
       self.userId = null
@@ -635,6 +647,9 @@ const authUserDataActions = (self) => ({
     self.userBalance = balance
     self.userPromoBalance = promoBalance
   },
+  saveUsername: (username: string) => {
+    self.userNickname = username
+  }
 
 })
 
@@ -839,6 +854,9 @@ const authSignUpInOTP = (self) => ({
         } else {
           const error = apiStatus.error
           switch (error?.errCode) {
+            case ERROR_CODES.USER_NOT_FOUND: {
+              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
+            }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
             case 124: {
               const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: error.errCode })
@@ -867,6 +885,9 @@ const authSignUpInOTP = (self) => ({
     }
   }),
   signUpOtp: flow(function* (signUpOtp: SignUpOtp) {
+    if (signUpOtp.username) {
+      delete signUpOtp.username
+    }    
     try {
       // check the server support for MFA
       // do a preliminary check on the front END
@@ -896,7 +917,7 @@ const authSignUpInOTP = (self) => ({
               }
               // send new observable back to the front en
               yield self.sendOTP({ 'mfa_channels': mfaChannels }, false)
-              return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA' })
+              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
             } else
               // server doesn't support custom MFA , or the default is not set to custom
               // we are returning with Firebase MFA Flow
@@ -925,7 +946,9 @@ const authSignUpInOTP = (self) => ({
               status: SNACKBAR_STATUS.ERROR,
               error: errorText,
             }, { translate: false, priority: ToasterPriority.HIGH })
-            return apiError
+            const extras = signUpOtp.extras || {}
+            extras['bypass_refer_check'] = true
+            return self.signUpOtp({ ...signUpOtp, extras: { ...extras } })
           }
           default: {
             self.handleError(apiError, 'signUpOtpFailed', 'signUpOtp')
@@ -938,6 +961,74 @@ const authSignUpInOTP = (self) => ({
       return apiError
     }
   }),
+  signInTrueCaller: flow(function* (userData: Record<any, any>) {
+    try {
+      Sentry.addBreadcrumb(`Trying to sign-in using Truecaller`)
+      if ( self.referralCode ) {
+        userData.extras['sign_up_code'] = self.referralCode
+      }
+      const result = yield Api.postUserSignInTrueCaller(userData)
+      const response = self.validateResponse(result.msg)
+      if (response?.data && !response?.error) {
+        return self.makeFirebaseSession(response.data)
+      } else {
+        const apiError = response.error
+        self.handleError(apiError, 'signInTruecallerFailed', 'signInTruecaller')
+        switch (apiError?.errCode) {
+          case 422131:
+          {
+            const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: errorText,
+            }, { translate: false, priority: ToasterPriority.HIGH })
+            return { error: apiError?.message }
+          }
+          case 122: {
+            const error = { error: apiError?.message }
+            if (apiError.data && apiError.data.length !== 0) {
+              apiError.data.forEach(field => {
+                if (field === 'username') {
+                  error.error = 'This username is already taken. Try a different one'
+                } else if (field === 'phno') {
+                  error.error = 'Mobile no. already registered. Please try to log in'
+                } else {
+                  self.handleError(apiError, 'signInTruecallerFailed', 'signInTruecaller')
+                }
+              })
+            }
+            return error
+          }
+          case ERROR_CODES.ALREADY_GOT_REFER_BENEFITS:
+          case ERROR_CODES.REFER_FROM_SAME_DEVICE: {
+            const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: errorText,
+            }, { translate: false, priority: ToasterPriority.HIGH })
+            const extras = userData.extras || {}
+            extras['bypass_refer_check'] = true
+            return self.signInTrueCaller({ ...userData, ...extras })
+          }
+          case 401009: {
+            const errorText = self.rootStore.AppStaticConfigStore.getErrorText({ code: apiError.errCode })
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: errorText,
+            }, { translate: false, priority: ToasterPriority.HIGH })
+            return { error: apiError?.message }
+          }
+          default: {
+            self.handleError(apiError, 'signInTruecallerFailed', 'signInTruecaller')
+            return { error: apiError?.message }
+          }
+        }
+      }
+    } catch (apiError) {
+      self.handleError(apiError, 'signInTruecallerFailed', 'signInTruecaller')
+      return { error: apiError?.message }
+    }
+  })
 })
 
 const activateLegacyUser = (self) => ({
@@ -1189,7 +1280,6 @@ const userPassword = (self) => ({
       self.handleError(apiError, 'changePasswordFailed', 'changePassword')
     }
   }),
-
 })
 
 export const AuthStoreModel = types

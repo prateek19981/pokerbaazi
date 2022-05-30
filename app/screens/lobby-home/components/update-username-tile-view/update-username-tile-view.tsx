@@ -1,0 +1,93 @@
+import React from 'react'
+import { View, Text, ImageBackground } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { observer } from 'mobx-react-lite'
+
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
+
+import { styles } from './update-username-tile-view.styles'
+import { useStores } from '@models'
+import { images } from '@utils'
+
+const buttonsConfig = {
+  buttons: {
+    leftButton: {
+      title: "Keep Current",
+    },
+    rightButton: {
+      title: "Change Username",
+      navigateTo: "DrawerMyInfo",
+    },
+  }
+}
+
+interface Props {
+  handleUpdateUsername?: (newUsername) => void
+}
+
+const BannerFooter = ({ config, handleUsername }) => {
+  const { buttons } = config
+  const navigation = useNavigation()
+  const store = useStores()
+  const { userNickname = '' } = store.AuthStore
+
+  const onLeftActionPress = () => {
+    handleUsername(userNickname)
+  }
+
+  const onRightActionPress = () => {
+    navigation.navigate(buttons.rightButton.navigateTo)
+  }
+
+  return (
+    <View style={styles.TileFooter}>
+      {
+        buttons.leftButton
+          ? <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
+            <Text style={styles.NoWinningPlayEarnText}>{buttons.leftButton.title}</Text>
+          </CustomTouchableOpacity> : null
+      }
+      {buttons.rightButton
+        ? (
+          <>
+            <View style={styles.Divider} />
+            <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
+              <Text style={styles.NoWinningPlayEarnText}>{buttons.rightButton.title}</Text>
+            </CustomTouchableOpacity>
+          </>
+          ) : null
+      }
+    </View>
+  )
+}
+
+export const UpdateUsernameTileView = observer((props: Props) => {
+  const { handleUpdateUsername } = props
+  const navigation = useNavigation()
+  const store = useStores()
+  const { userNickname = '' } = store.AuthStore
+  const onContainerPress = () => navigation.navigate('DrawerMyInfo')
+
+  const TileView = () => (
+    <View style={styles.ImageBgContentContainer}>
+      <CustomImage resizeMode={'contain'} source={images['update_username_avatar']} style={styles.WinningHeaderIcon} />
+      <View style={styles.WinningTitleContainer}>
+        <Text style={styles.TitleText}>Hey, change your username?</Text>
+        <Text style={styles.WinningSubTitleText}>{`${userNickname} is your current username.`}</Text>
+      </View>
+    </View>
+  )
+
+  return (
+    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+      <ImageBackground
+        source={images['edit_username_home_tile_bg']}
+        style={styles.ImageBgStyle}
+        imageStyle={styles.ImageBgImageStyle}
+      >
+        <TileView />
+      </ImageBackground>
+      <BannerFooter config={buttonsConfig} handleUsername={handleUpdateUsername} />
+    </CardView>
+  )
+})

@@ -53,7 +53,8 @@ interface Options {
   transformResponse?: FunctionTypeObject,
   baseURL?: string,
   extras?: {
-    timeout: number
+    timeout: number,
+    app_instance_id: string,
   },
 }
 

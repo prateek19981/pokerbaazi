@@ -218,7 +218,7 @@
     "commissionTransferConfirmMessage": "Please note that the transaction amount will be added to your win balance.\nAre you sure you want to continue?",
     "completeYourKyc": "Unable to proceed further with your kyc",
     "cashierMyTransactionsTitle": "My Transactions",
-    "cashierMyTransactionsSubText": "Deposits, Withdrawals, Tax Summaries",
+    "cashierMyTransactionsSubText": "Deposits, withdrawals & tax summaries",
     "cashierOffersTitle": "Offers & Promotions",
     "cashierOffersSubText": "View latest offers and promotions",
     "cashierCoinsEnquiryTitle": "Coins Enquiry",
@@ -228,7 +228,7 @@
     "cashierAccountSecurity": "Account Security",
     "cashierAccountSecuritySubText": "Toggle 2 step verification",
     "cashierResponsibleGamingTitle": "Responsible Gaming",
-    "cashierResponsibleGamingSubText": "Deposit Limits, Game Restrictions",
+    "cashierResponsibleGamingSubText": "Deposit limits & game restrictions",
     "cashierGiftCardTitle": "Redeem Gift Card",
     "cashierGiftCardSubText": "Enter a Gift Card or Promocode",
     "bankDetailFound": "Bank account details not found",
@@ -281,7 +281,12 @@
     "dailyLimitExhaustHeading": "Your Withdrawal Will Not Be Instant",
     "warning": "Oops!",
     "allTablesOccupied": "All Swift tables are occupied. Please try again in a minute.",
-    "zoomListingFailed": "Failed to fetch Swift Tables"
+    "zoomListingFailed": "Failed to fetch Swift Tables",
+    "postSignupBonusCodeHeader": "Referral/Sign Up Bonus Code",
+    "postSignupBonusCodeMsg": "Note: Code can be applied before ",
+    "postSignupBonusSuccessHeader": "Code applied successfully! ",
+    "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
+    "truecallerNotLoggedInError": "Please login to your Truecaller account or login using Phone number"
   },
 
   "authApi": {
@@ -799,6 +804,11 @@
   "ftdBonus": {
     "unlocked": "Total amount that has been unlocked out of the total bonus claimed.",
     "totalClaimed": "Total bonus availed after using FTD bonus code."
+  },
+
+  "userProfile": {
+    "updateUsername": "Are you sure you want to proceed with the username",
+    "updateUsernameNote": "New username will be updated in your next table session."
   },
 
   "blockedMessages" : {

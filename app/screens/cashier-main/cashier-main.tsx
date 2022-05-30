@@ -4,7 +4,15 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getDateDifferenceWithInputFormat,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackCustomEvent,
+} from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -62,11 +70,17 @@ const otherSectionItems = [
     navigateTo: 'CashierTdsCertificate'
   },
   {
+    title: translate('accountApi.postSignupBonusCodeHeader'),
+    description: translate('accountApi.postSignupBonusCodeMsg'),
+    icon: 'post_signup_bonus_icon',
+    navigateTo: 'PostSignupBonus'
+  },
+  {
     title: translate('accountApi.cashierGiftCardTitle'),
     description: translate('accountApi.cashierGiftCardSubText'),
     icon: 'image_redeem_gift_card',
     navigateTo: 'CashierGiftCard'
-  }
+  },
 ]
 
 const getTitle = (bonusType) => {
@@ -91,12 +105,14 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isBonusTileVisible, setIsBonusTileVisible] = useState(true)
 
   const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
-  const { kycRemainingSteps: kyc } = store.UserStore
+  const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
+  const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
 
   const {
     isPracticeChipsClaimed,
@@ -175,6 +191,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   const openCommissionAmountModal = () => {
     openDialog('accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
   }
+
 
   useEffect(() => {
     isMounted.current = true
@@ -497,6 +514,8 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
     )
   }
 
+  const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
+
   const OthersSection = () => (
     <>
       <CashierSectionHeader title={translate('cashier.others')}/>
@@ -505,7 +524,8 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
           .filter(item => {
             return (
               (item.navigateTo !== 'DrawerAccountSecurity' || passwordStatus) &&
-              (item.navigateTo !== 'FTDBonusDetails' || showBonusEnquiry)
+              (item.navigateTo !== 'FTDBonusDetails' || showBonusEnquiry) &&
+              (item.navigateTo !== 'PostSignupBonus' || (isBonusApplicable && timer > 0))
             )
           })
           .map((item, index) => (
@@ -515,6 +535,7 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
               description={item.description}
               icon={item.icon}
               navigateTo={item.navigateTo}
+              timer={ item.navigateTo === 'PostSignupBonus' ? timer : 0}
             />
           ))
       }

@@ -5,6 +5,7 @@ import { OTPReader } from '@utils'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { API_OK } from '../../services/account-api/network/api-constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 const OtpStore = types
   .model('OtpStore')
@@ -81,7 +82,10 @@ const OtpStore = types
         const { kind } = response
         return kind === API_OK
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'requestOtpFailed', sentryLogText: 'sendOtp' })
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: error.message || '',
+        }, { translate: false, priority: ToasterPriority.HIGH })
         self.toggleOTPDialog(screenId, false)
         self.sendingOTP = false
         self.setListenForOtp(false)

@@ -1,7 +1,18 @@
 import { useEffect, useState, useRef } from 'react'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, MfaType, enableBiometricsOnLogin } from '@utils'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  countryCode,
+  FlowType,
+  getSignInParams,
+  getSignUpParams,
+  MfaType,
+  trackCustomEvent,
+  TRACK_EVENTS,
+  enableBiometricsOnLogin
+} from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -50,7 +61,7 @@ export const useOauthHook = (flowType: FlowType): { sendOTP?, signInWithOTP?, si
   }
 }
 
-export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) => {
+export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, userInfo?) => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const isMounted = useIsMounted()
@@ -76,6 +87,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
       case FlowType.ActivateLegacyUser:
         addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
         break
+      case FlowType.SignINTrueCaller:
+        addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
     }
   }
 
@@ -93,6 +106,14 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
 
   const submit = async (otp: string) => {
     setLoading(true)
+    const signUpParams = await getSignUpParams()
+    if (inviteCode) {
+      signUpParams['sign_up_code'] = inviteCode
+    }
+    const phoneDetails = {
+      "number": phoneNo,
+      "country_code": countryCode
+    }
     let method: any = () => {}
     if (mfaType === MfaType.CustomMfa) {
       switch (flowType) {
@@ -107,7 +128,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           method = handleSubmit.bind(this, { ...creds, 'custom_mfa': otp })
           break
         case FlowType.SignUpOTP:
-          method = handleSubmit.bind(this, { ...creds, 'custom_mfa': getCustomMfaPayload(otp) })
+          method = handleSubmit.bind(this, { ...creds, 'custom_mfa': getCustomMfaPayload(otp), 'extras': signUpParams, 'phno': phoneDetails })
           break
         case FlowType.ActivateLegacyUser:
           method = update.bind(this, creds, userInfo, otp, await getSignInParams())
@@ -119,6 +140,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
     const apiStatus = await method()
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // Sign in / sign up operation success, Redirect user to dashboard
+      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
       const isLoginSuccess = await rootStore.AuthStore.login()
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
@@ -134,6 +156,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
       }
     } else if (apiStatus) {
       setLoading(false)
+      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {
         // Show error message and redirect back user to parent screen
@@ -151,6 +174,8 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, userInfo?) =>
           method = sendOTP.bind(this, phoneNo, countryCode)
           break
         case FlowType.SignUpOTP:
+          method = sendOTP.bind(this, phoneNo, countryCode, false)
+          break
         case FlowType.SignInCredential:
           method = handleSubmit.bind(this, { ...creds })
           break

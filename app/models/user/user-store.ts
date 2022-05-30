@@ -26,7 +26,7 @@ export const UserModel = types
      * Updates the model based on the data received in account-api-invokes response
      */
     updateUserDetail: (data) => {
-      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus } = data
+      const { personalInformation, addressProof, panCard, account, supportedDocuments, dailyLbWinnings, lifetimeLbWinnings, ftdBonus, userNameDetails, postSignupBonusCode } = data
 
       if (personalInformation) {
         self.personalInformation = personalInformation
@@ -51,6 +51,12 @@ export const UserModel = types
       }
       if (ftdBonus) {
         self.ftdBonus = ftdBonus
+      }
+      if (userNameDetails) {
+        self.userNameDetails = userNameDetails
+      }
+      if (postSignupBonusCode) {
+        self.postSignupBonusCode = postSignupBonusCode
       }
     },
 
@@ -141,6 +147,13 @@ export const UserModel = types
         self[key] = userInitialData[key]
       })
       self.showHowToUnlockFtd = true
+    },
+
+    changeUserNameStatusDetails: () => {
+      self.userNameDetails = {
+        isChanged: true,
+        sessionCount: null
+      }
     }
   }))
   .actions(self => ({
@@ -326,6 +339,9 @@ export const UserModel = types
         return profileDetails
       } catch (error) {
         self.isUpdatingProfileDetails = false
+        if (error?.code === 422003) {
+          return { error: error?.message }
+        }
         self.rootStore.showApiError({
           error,
           defaultError: 'updateProfileDetailsFailed',
@@ -480,6 +496,36 @@ export const UserModel = types
         return false
       }
     }),
+    isUsernameAvailable: flow(function* (payload: any) {
+      try {
+        const result = yield Api.getIsUsernameAvailable(payload)
+        const data = result?.msg?.response?.data || {}
+        return { data, error: '' }
+      } catch (error) {
+        return { data: '', error: error?.message }
+      }
+    }),
+
+    redeemPostSignupBonusCode: flow(function* (payload: any) {
+      try {
+        const resp = yield Api.postSignupBonusCode(payload)
+        const data = resp?.msg?.response?.data || ''
+        if (resp?.error) {
+          const apiError = resp?.error
+          return { error: apiError?.message }
+        }
+        if(data?.message) {
+          self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: data?.message,
+          })
+        }
+        return {data: data, error: ''}
+      } catch (apiError) {
+        return { error: apiError?.message }
+      }
+    }),
+
     getProfileQueryString: () => {
       const { personalInformation } = self
       const { firstName = '', lastName = '', email = '', mobile = '' } = personalInformation

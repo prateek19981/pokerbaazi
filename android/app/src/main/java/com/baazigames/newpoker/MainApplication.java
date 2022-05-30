@@ -28,6 +28,7 @@ import com.facebook.react.shell.MainReactPackage;
 import com.facebook.soloader.SoLoader;
 import com.microsoft.codepush.react.CodePush;
 import com.rnfs.RNFSPackage;
+import com.baazigames.newpoker.truecaller.TruecallerAuthPackage;
 
 import org.unimodules.adapters.react.ModuleRegistryAdapter;
 import org.unimodules.adapters.react.ReactModuleRegistryProvider;
@@ -62,6 +63,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       packages.add(new DetectorPackage());
       packages.add(new CTNotificationPackage());
       packages.add(new ShieldPackage());
+      packages.add(new TruecallerAuthPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.asList(

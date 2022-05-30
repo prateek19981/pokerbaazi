@@ -87,6 +87,8 @@ export const DATE_FORMAT = {
 
   HH: 'HH',
   YYYY: 'yyyy',
+  SS: 'ss',
+  MM: 'mm',
 
   DD_MM_yyyy_hh_mm_A_TO_hh_mm_A: 'DD-MM-yyyy (hh:mm A to hh:mm A)',
 
@@ -105,7 +107,9 @@ export const DATE_FORMAT = {
 
   Do_MMM_YYYY: 'Do MMM, YYYY',
 
-  MMM_YY: 'MMM YY'
+  MMM_YY: 'MMM YY',
+
+  DD_MM_YYYY_HH_mm_ss: 'DD/MM/YYYY HH:mm:ss'
 }
 
 export enum TIME_HANDS {
@@ -317,4 +321,24 @@ export const getDateFromTime = (inputDate = null, inputDateFormat: string = null
     outputDate = moment()
   }
   return outputDate
+}
+
+export const getDateDifferenceWithInputFormat = (date1, date2 = null, differenceUnit = TIME_HANDS.DAYS, inputformat = DATE_FORMAT.DD_MM_YYYY_HH_mm_ss) => {
+  const endDate = moment(date1, inputformat)
+  const startDate = date2 ? moment(date2, inputformat) : moment(moment(), inputformat)
+  return endDate.diff(startDate, differenceUnit)
+}
+
+export function secondsToDhms(seconds: number) {
+  seconds = Number(seconds)
+  const d = Math.floor(seconds / (3600 * 24))
+  const h = Math.floor(seconds % (3600 * 24) / 3600)
+  const m = Math.floor(seconds % 3600 / 60)
+  const s = Math.floor(seconds % 60)
+
+  const dDisplay = d > 0 ? d + "d: " : ""
+  const hDisplay = h > 0 ? h + "h: " : ""
+  const mDisplay = m > 0 ? m + "m: " : ""
+  const sDisplay = s > 0 ? s + "s" : ""
+  return dDisplay + hDisplay + mDisplay + sDisplay
 }

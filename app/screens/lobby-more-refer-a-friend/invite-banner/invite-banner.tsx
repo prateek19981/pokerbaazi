@@ -38,7 +38,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   )
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
-    'redirection_url': 'GuestRegisterInvite',
+    'redirection_url': 'GuestLoginMobileNumber',
     'sign_up_code': referralCode.referralCode,
   }
 

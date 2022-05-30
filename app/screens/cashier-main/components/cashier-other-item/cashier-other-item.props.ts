@@ -4,4 +4,5 @@ export interface SectionCardProps {
   icon?: string
   navigateTo?: string,
   options?: string
+  timer?: number
 }

@@ -62,4 +62,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     transform: [{ rotate: '-45deg' }],
   } as ViewStyle,
 
+  TimerText: { color: 'red' }
+
 })
