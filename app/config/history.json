@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-05-30T13:54:24.583Z",
+    "version": "2.2.71+staging-prod.soft.force",
+    "changes": [
+      "Disabled logs for release preparation",
+      "zoom buy-in modal crash fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.71.apk"
+  },
+  {
     "time": "2022-05-30T05:37:17.693Z",
     "version": "2.2.70+staging-prod.soft.force",
     "changes": [
