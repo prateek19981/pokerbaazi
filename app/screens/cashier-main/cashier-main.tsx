@@ -6,13 +6,12 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import {
   convertNumberToCommasKLC,
-  DATE_FORMAT,
-  getDateDifferenceWithInputFormat,
   images,
   TIME_HANDS,
   TRACK_EVENTS,
   trackCustomEvent,
 } from '@utils'
+
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -21,6 +20,7 @@ import { useTheme } from '@theme'
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
 import { makeStyles } from './cashier-main.styles'
+import { DATE_FORMAT, getDateDifferenceWithInputFormat } from '../../utils/date'
 
 export interface CashierMainProps {}
 

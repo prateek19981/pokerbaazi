@@ -6,7 +6,6 @@ import {
   images,
   trackCustomEvent,
   TRACK_EVENTS,
-  getDateDifferenceWithInputFormat,
   TIME_HANDS,
   DATE_FORMAT, getDeviceFingerprintId, Device,
 } from '@utils'
@@ -15,6 +14,7 @@ import { useStores } from '@models'
 import { BonusTimer } from '../cashier-main/components/bonus-timer/bonus-timer'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
+import { getDateDifferenceWithInputFormat } from '../../utils/date'
 
 interface Props {
   navigation: any

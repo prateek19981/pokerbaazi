@@ -1,6 +1,6 @@
+import { secondsToDhms } from '../../../../utils/date'
 import React, { useEffect, useState } from 'react'
 import { Text } from 'react-native'
-import { secondsToDhms } from '@utils'
 import { styles } from './bonus-timer.styles'
 
 interface Props {
