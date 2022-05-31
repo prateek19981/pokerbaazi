@@ -333,6 +333,7 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-player-hand-strength-meter-hide', {})
+          self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
           self.room.fireAnimationEvent('table-zoom-players-hide', {
             seatIds: self.room.userList
               .filter((users) => users.username !== currentUserName)
@@ -421,6 +422,7 @@ const pokerTableModelHooks = (self) => ({
       if (seatId) {
         playerHide.seatId = seatId
       }
+      self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
       self.room.fireAnimationEvent('table-player-hand-strength-meter-hide', {})
@@ -471,6 +473,7 @@ const pokerTableModelHooks = (self) => ({
     self.room.fireAnimationEvent('table-player-tab-cards-hide', resetState)
     self.room.fireAnimationEvent('table-dealer-hide', resetState)
     self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
+    self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
     self.room.fireAnimationEvent('table-zoom-players-hide', {
       seatIds: self.room.userList
         .filter((users) => users.username !== sfsLoginDetails.username)
