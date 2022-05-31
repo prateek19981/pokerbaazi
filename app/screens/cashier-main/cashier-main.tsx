@@ -15,12 +15,11 @@ import {
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
-import { useTheme } from '@theme'
+import { useTheme, DATE_FORMAT, getDateDifferenceWithInputFormat } from '@theme'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
 import { makeStyles } from './cashier-main.styles'
-import { DATE_FORMAT, getDateDifferenceWithInputFormat } from '../../utils/date'
 
 export interface CashierMainProps {}
 
@@ -191,7 +190,6 @@ export const CashierMain: React.FunctionComponent<CashierMainProps> = observer((
   const openCommissionAmountModal = () => {
     openDialog('accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
   }
-
 
   useEffect(() => {
     isMounted.current = true

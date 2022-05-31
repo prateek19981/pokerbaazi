@@ -180,7 +180,6 @@ function resetGameState (roomId: RoomID) {
 
 function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
   if (gameState[previousRoomId]) {
-    Logger.log(`Previous room state - ${JSON.stringify(gameState[previousRoomId])}`)
     const reInitialize = {
       flopState: null,
       currentBetAmount: 0,
@@ -193,8 +192,6 @@ function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
     }
     gameState[roomId] = gameState[previousRoomId]
     setState(roomId, reInitialize)
-
-    Logger.log(`Current room state - ${JSON.stringify(gameState[roomId])}`)
 
     gameState[previousRoomId] = undefined
     delete gameState[previousRoomId]

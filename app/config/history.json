@@ -1,21 +1,40 @@
 [
   {
-    "time": "2022-05-30T11:11:21.668Z",
-    "version": "2.2.72+staging-test.soft",
+    "time": "2022-05-31T06:13:43.076Z",
+    "version": "2.2.74+staging-prod.soft.force",
     "changes": [
-      "Fixed cashier crash"
+      "Logs enabled"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.72.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.74.apk"
   },
   {
-    "time": "2022-05-30T08:57:21.581Z",
-    "version": "2.2.71+staging-test.hard",
+    "time": "2022-05-31T04:42:17.631Z",
+    "version": "2.2.73+staging-prod.hard.force",
     "changes": [
-      "Truecaller integration"
+      "Bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.71.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.73.apk"
+  },
+  {
+    "time": "2022-05-30T14:32:53.894Z",
+    "version": "2.2.72+release.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.72.apk"
+  },
+  {
+    "time": "2022-05-30T13:54:24.583Z",
+    "version": "2.2.71+staging-prod.soft.force",
+    "changes": [
+      "Disabled logs for release preparation",
+      "zoom buy-in modal crash fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.71.apk"
   },
   {
     "time": "2022-05-30T05:37:17.693Z",

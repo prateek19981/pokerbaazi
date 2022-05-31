@@ -3,7 +3,6 @@ import { Animated, Easing, StyleSheet, Text, TextStyle, ViewStyle } from 'react-
 
 import { Device } from '@utils'
 import { colors } from '@theme'
-import { Logger } from '@services'
 
 const styles = StyleSheet.create({
 
@@ -270,7 +269,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     const playerChips = []
 
     const updateSeatPositions = function() {
-      Logger.log(`Updating seat positions`)
       seats.forEach((seat, index) => {
         const seatIndex = (seatShift + index) % playerPoints.length
         const seatValue = playerPoints[seatIndex]
@@ -288,7 +286,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
 
       })
 
-      Logger.log(`Updating timings`)
       ref.current.timing.forEach((point) => {
         const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
         const seatValue = playerPoints[seatIndex]
@@ -296,7 +293,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         point.y.setValue(points[seatValue].y)
       })
 
-      Logger.log(`Updating winner`)
       ref.current.winner.forEach((point) => {
         const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
         const seatValue = playerPoints[seatIndex]
@@ -304,7 +300,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         point.y.setValue(points[seatValue].y)
       })
 
-      Logger.log(`Updating dealer`)
       ref.current.dealer.forEach((point) => {
         const seatIndex = (seatShift + point.seatIndex) % playerPoints.length
         const seatValue = dealerLayout[numberOfSeats][seatIndex]
@@ -312,11 +307,9 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
         point.y.setValue(dealerPoints[seatValue].y)
       })
 
-      Logger.log(`Updating seatOffset`)
       seatOffset.setValue(seatShift)
 
       // DO NOT REMOVE THIS, REMOVING THIS IS CAUSING MAX CALL STACK ERROR
-      Logger.log(`Updating seatRadius`)
       Animated.timing(seatRadius, {
         toValue: 1,
         duration: 0,
@@ -326,10 +319,8 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
     }
 
     const shiftSeats = function(seatId, animationDuration = 500, viaCenter = true, tableShifting = false) {
-      Logger.log(`Shifting Seats 1`, { seatId, animationDuration, viaCenter, tableShifting })
       const newSeatShift = (playerPoints.length - seatId) % playerPoints.length
       if (seatShift !== newSeatShift || tableShifting) {
-        Logger.log(`Shifting Seats 2`)
         seatShift = newSeatShift
         if (animationDuration) {
           if (viaCenter) {
@@ -395,7 +386,6 @@ const initialize = function(ref: MutableRefObject<PlayerPoints>, numberOfSeats: 
             ]).start()
           }
         } else {
-          Logger.log(`Shifting Seats 3 - updateSeatPositions`)
           updateSeatPositions()
         }
       } else {

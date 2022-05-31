@@ -8,13 +8,13 @@ import {
   TRACK_EVENTS,
   TIME_HANDS,
   DATE_FORMAT, getDeviceFingerprintId, Device,
+  getDateDifferenceWithInputFormat
 } from '@utils'
 import { styles } from './post-signup-bonus.styles'
 import { useStores } from '@models'
 import { BonusTimer } from '../cashier-main/components/bonus-timer/bonus-timer'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
-import { getDateDifferenceWithInputFormat } from '../../utils/date'
 
 interface Props {
   navigation: any
@@ -71,7 +71,7 @@ export const PostSignupBonus = (props: Props) => {
     } else {
       trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore)
       navigation.goBack(null)
-      if(!apiResp?.data?.message){
+      if (!apiResp?.data?.message) {
         handleBonusCodeToaster()
       }
       setIsLoading(false)

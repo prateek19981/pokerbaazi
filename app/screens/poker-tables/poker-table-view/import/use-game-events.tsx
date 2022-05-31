@@ -13,7 +13,7 @@ import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
-import { Logger } from '@baazi-games/rn-services-logger'
+// import { Logger } from '@baazi-games/rn-services-logger'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -134,7 +134,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       }
 
-      Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
+      // Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
@@ -201,9 +201,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
 
         if (params.isZoomGame && seats.length > 1) {
-          Logger.log(`PreviousSeatId - 1 - ${table.c?.previousUserSeatId}`)
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)
-          Logger.log('currentUserData', currentUserData)
 
           if (table.c?.previousUserSeatId !== null) {
             // Already shifting table position above
@@ -218,11 +216,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           }
           table.c?.setSeatAnimShown(true)
         } else {
-          Logger.log(`PreviousSeatId - 2  --------> ${table.c?.previousUserSeatId}`)
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
           }
-          Logger.log(`After setting PreviousSeatId --------> ${table.c?.previousUserSeatId}`)
 
           blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
         }
@@ -347,40 +343,25 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
 
         blocks.player.current?.update(time, seats)
       } else if (event === 'table-zoom-players-show') {
-        Logger.error('Executing table-zoom-players-show 1', {
-          gameBigBlind: gameState
-            .state?.gameBigBlind,
-          isTourney: gameState
-            .state?.isTourney,
-        })
         const seats = params.seats.map(user => {
           const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
           return { ...user, stake }
         })
-        Logger.error('Executing table-zoom-players-show 2', seats)
 
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
-        Logger.error('Executing table-zoom-players-show 3', currentUserData)
 
         if (params.previousUserSeatId !== null) {
-          Logger.error('Executing table-zoom-players-show 4 -> hiding emoji ')
           blocks.emoji?.current?.hide()
-          Logger.error('Executing table-zoom-players-show 5 -> hiding throwObject ')
           blocks.throwObjects?.current?.hide()
-          Logger.error('Executing table-zoom-players-show 6 -> shifting ')
           points.shiftSeats(params.userSeatId, 0, true, true)
-          Logger.error('Executing table-zoom-players-show 7 -> Hiding current user ')
           blocks.player?.current?.hide(null, params.previousUserSeatId)
-          Logger.error('Executing table-zoom-players-show 8 -> Showing current user ')
           blocks.player?.current?.show(null, currentUserData, gameState.state.userNotes)
         }
 
         const otherUserSeats = seats.filter(user => user.seatId !== params.userSeatId)
-        Logger.error('Executing table-zoom-players-show 9 -> show multiple', otherUserSeats)
         blocks.player.current?.showMultiple(time, otherUserSeats, gameState.state.userNotes, true)
 
       } else if (event === 'table-zoom-players-hide') {
-        Logger.error('Executing table-zoom-players-hide', params.seatIds)
         if (params.userWasSeated) {
           blocks.commonValues.current?.setCurrentUserSeated(false)
         }
