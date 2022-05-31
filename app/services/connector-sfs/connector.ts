@@ -67,6 +67,7 @@ import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
+import { Sentry } from '../sentry'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -565,6 +566,8 @@ export class SfsConnector extends SfSBaseConnector {
       this.sfs.addEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost, this)
       this.sfs.addEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong, this)
       this.sfs.addEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.SOCKET_ERROR, this.onSocketError, this)
+      this.sfs.addEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
 
       // Connect to SFS2X
       this.sfs.connect()
@@ -613,7 +616,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   logout() {
-    this.sfs.addEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
     this.sfs.send(new SFS2X.LogoutRequest())
   }
 
@@ -692,6 +694,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong)
     this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse)
     this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout)
+    this.sfs.removeEventListener(SFS2X.SFSEvent.SOCKET_ERROR, this.onSocketError)
   }
 
   removeSfsEventListener(eventName, listenerName) {
@@ -825,8 +828,14 @@ export class SfsConnector extends SfSBaseConnector {
     })
   }
 
+  async onSocketError() {
+    Logger.error(`Socket error from ${this.address}`)
+    Sentry.log(`SOCKET_ERROR_NEW_ENGINE_TRIGGERED from ${this.address}`)
+  }
+
   onLogout() {
     Logger.log(`Logout from ${this.address}`)
+    Sentry.log(`LOGOUT_NEW_ENGINE_TRIGGERED from ${this.address}`)
     this.connected = false
   }
 
