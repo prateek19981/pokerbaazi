@@ -886,7 +886,7 @@ export class SfsConnector extends SfSBaseConnector {
     const willReconnect = [3, 21].includes(evtParams.errorCode)
     this.disconnect(willReconnect)
 
-    Logger.log(`Login failure:  ${evtParams.errorMessage} - address: ${this.address}`)
+    Logger.log(`Login failure:  ${evtParams.errorMessage} - ${evtParams.errorCode} - address: ${this.address}`)
   }
 
   onRoomJoined(evtParams: any) {
