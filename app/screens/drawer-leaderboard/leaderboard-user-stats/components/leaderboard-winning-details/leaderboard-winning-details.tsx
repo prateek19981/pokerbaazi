@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
 import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
@@ -29,8 +29,7 @@ const CurrentStatsItem = ({ title, amount, onPress }) => {
   )
 }
 
-const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, promotionType }) => {
-  const navigation = useNavigation()
+const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress }) => {
   const shineAnim = useRef(new Animated.Value(0)).current
 
   const { colors, isDark } = useTheme()
@@ -53,13 +52,6 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, promotionT
         }),
       ]),
     ).start()
-  }
-
-  const onPress = () => {
-    navigation.navigate('CashLeaderboardListing', {
-      title: title,
-      promotionType: promotionType,
-    })
   }
 
   useEffect(() => {
@@ -99,7 +91,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { userEarningDetails } = store.LeaderboardStore
+  const { userEarningDetails, cashData } = store.LeaderboardStore
   const {
     totalEarnings = 0,
     currentDayEarnings = '-',
@@ -120,6 +112,17 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   const onWithdrawPress = useRef(() => {
     navigation.navigate('CashierCommission')
   }).current
+
+  const title = (value) => {
+    return cashData.find(cashItem => cashItem.promotionType === value)
+  }
+
+  const onPressLeaderboardGroupItem = (promotionType) => {
+    navigation.navigate('CashLeaderboardListing', {
+      title: title(promotionType).promotionName,
+      promotionType: promotionType,
+    })
+  }
 
   return (
     <View style={styles.WinningDetailsContainer}>
@@ -149,11 +152,11 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
       {
         promotionEarnings?.cashRoyale ? (
           <LeaderboardGroupItem
-            title={promotionEarnings.cashRoyale.label || 'Cash Royale'}
+            title={ promotionEarnings.cashRoyale.label || 'Cash Royale' }
             amount={promotionEarnings.cashRoyale.earnings || '0'}
             isActive={promotionEarnings.cashRoyale.isActive}
             imageSource={promotionEarnings.cashRoyale.imageUrl }
-            promotionType={'cash_royale'}
+            onPress={() => onPressLeaderboardGroupItem('cash_royale')}
           />
         ) : null
       }
@@ -164,7 +167,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashSmash.earnings || '0'}
             isActive={promotionEarnings.cashSmash.isActive}
             imageSource={promotionEarnings.cashSmash.imageUrl }
-            promotionType={'cash'}
+            onPress={() => onPressLeaderboardGroupItem('cash')}
           />
         ) : null
       }
@@ -175,7 +178,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.lic.earnings || '0' }
             isActive={promotionEarnings.lic.isActive}
             imageSource={promotionEarnings.lic.imageUrl}
-            promotionType={'lic'}
+            onPress={() => onPressLeaderboardGroupItem('lic')}
           />
         ) : null}
     </View>
