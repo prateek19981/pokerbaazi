@@ -358,7 +358,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 </NavigationContainer>
               )}
               <Toaster />
-              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+              { !canRenderNav && <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} /> }
               <NetworkLogs/>
               <LoginErrorModal ref={loginErrorModalRef} />
               <ScreenshotShareModal ref={screenshotShareModalRef} />

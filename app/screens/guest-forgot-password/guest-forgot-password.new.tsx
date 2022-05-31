@@ -66,7 +66,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
 
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
-      <ScreenHeader title={'Enter email or username'} containerStyle={{ backgroundColor: 'transparent' }} />
+      <ScreenHeader title={'Enter Email or Username'} containerStyle={{ backgroundColor: 'transparent' }} />
       <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.CardWrapper}>
@@ -86,7 +86,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
               />
             </View>
             <Text style={styles.EmailDescriptive}>
-              An OTP will be sent to your registered email id
+              An OTP will be sent to your registered email
             </Text>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button

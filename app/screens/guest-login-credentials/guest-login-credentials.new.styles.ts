@@ -55,6 +55,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 2,
     fontSize: 12,
     color: colors.palette.blue01,
+    marginLeft: 1
   } as TextStyle,
 
   FacebookButtonContainer: {

@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
-    width: 124,
+    // width: 124,
     alignSelf: 'center',
     position: 'absolute',
     bottom: 30

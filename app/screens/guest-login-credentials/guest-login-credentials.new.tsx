@@ -100,7 +100,7 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
 
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
-      <ScreenHeader title={'Log in'} containerStyle={{ backgroundColor: 'transparent' }} />
+      <ScreenHeader title={'Log In'} containerStyle={{ backgroundColor: 'transparent' }} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View>
@@ -142,7 +142,7 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
             </CustomTouchableOpacity>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
-                title="Log in Securely"
+                title="Log In Securely"
                 type="solid"
                 raised={true}
                 disabled={!emailUsername || !password || isLoading}

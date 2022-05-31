@@ -6,7 +6,7 @@ import {
   Platform,
   KeyboardAvoidingView,
   ScrollView,
-  TextInput, Alert,
+  TextInput
 } from 'react-native'
 
 import {
@@ -37,7 +37,6 @@ import LinearGradient from 'react-native-linear-gradient'
 import { config } from '@config'
 import { translate } from '@translate'
 import { TruecallerAuth } from '../../components/truecaller-auth/truecaller-auth'
-import { CodeApplied } from './components/code-applied/code-applied'
 import { TruecallerAuthService } from '../../services/truecaller-auth'
 
 interface Props {
@@ -78,6 +77,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const stores = useStores()
   const branchUnsubscribe = useRef(null)
 
+
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
@@ -108,8 +108,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   useEffect(() => {
     setIsTrueCallerVisible(true)
-  }, [])
-
+  }, [])  
 
   const onSubmit = async () => {
     Keyboard.dismiss()
@@ -149,6 +148,9 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     }
     setErrorMsgForMobile('')
   }
+
+  console.log(" route ====> ", route);
+  
 
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
@@ -243,7 +245,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                     />
                   </View>
                   {
-                    isTruecallerUsable
+                    isTruecallerUsable && isTruecallerUsable && route?.name === 'GuestLoginMobileNumber'
                       ? <View style={styles.DividerContainer}>
                         <View style={styles.DividerLine} />
                         <View style={styles.OrTextContainer}>
@@ -255,7 +257,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       </View> : null
                   }
                   {
-                    isTruecallerVisible && isTruecallerUsable ?
+                    isTruecallerVisible && isTruecallerUsable && route?.name === 'GuestLoginMobileNumber' ?
                     <TruecallerAuth
                       onSubmit={handleTrueCallerLogin}
                       initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
