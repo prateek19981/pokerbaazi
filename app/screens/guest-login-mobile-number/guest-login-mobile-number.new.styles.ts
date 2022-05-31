@@ -176,6 +176,9 @@ export const styles = StyleSheet.create({
     flex: 0.4
   },
   DividerText: { textAlign: 'center', fontSize: 12, color: colors.palette.grey90 },
+  OrTextContainer: {
+    flex: 0.2,
+  },
   FooterContainer: {
     marginTop: 24,
     marginBottom: 14,
@@ -189,9 +192,6 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.palette.white,
     marginLeft: 6
-  },
-  OrTextContainer: {
-    flex: 0.2,
   },
   CancelIcon: {
     height: 16,

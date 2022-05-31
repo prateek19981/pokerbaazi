@@ -24,5 +24,22 @@ export const styles = StyleSheet.create({
     color: colors.palette.red,
     marginVertical: 20,
     textAlign: 'center'
-  } as TextStyle
+  } as TextStyle,
+  DividerContainer: {
+    flexDirection: 'row',
+    marginTop: 36.5,
+    marginBottom: 27.5,
+    alignItems: 'center'
+  },
+  DividerLine: {
+    width: '100%',
+    borderColor: colors.palette.grey90,
+    height: 0,
+    borderWidth: 1,
+    flex: 0.4
+  },
+  DividerText: { textAlign: 'center', fontSize: 12, color: colors.palette.grey90 },
+  OrTextContainer: {
+    flex: 0.2,
+  },
 })

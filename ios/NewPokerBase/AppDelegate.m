@@ -21,6 +21,7 @@
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
 
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
+#import "TrueSDK/TrueSDK.h"
 
 #if RCT_DEV
 #import <React/RCTDevLoadingView.h>
@@ -127,6 +128,7 @@
 }
 
 -(BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray *restorableObjects))restorationHandler {
+  [[TCTrueSDK sharedManager] application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
   return [RNBranch continueUserActivity:userActivity];
 }
 //Called when a notification is delivered to a foreground app.
