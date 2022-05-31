@@ -167,7 +167,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         username: this.parseString(user.userName)?.trim() || 'Anon',
         stake: this.parseFloat(user.userChips),
         level: this.parseString(userData.level),
-        device: this.parseString(userData.device),
+        device: this.parseString('Mobile'),
         location: this.parseString(userData.location),
         state,
         cards: cards,
