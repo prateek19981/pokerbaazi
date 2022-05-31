@@ -15,7 +15,8 @@ import {
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
-import { useTheme, DATE_FORMAT, getDateDifferenceWithInputFormat } from '@theme'
+import { useTheme} from '@theme'
+import { DATE_FORMAT, getDateDifferenceWithInputFormat  } from '@utils'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from './components'
 
