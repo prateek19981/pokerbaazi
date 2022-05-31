@@ -79,7 +79,9 @@ export const PokerSetTables = observer(() => {
         if (alreadyOpenTable) {
           alreadyOpenTable.changeToNewTable(zoomTable)
         } else {
-          AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+          if (store.PokerTables.isSoundSelected) {
+            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+          }
           openPokerTable(zoomTable)
         }
       } catch (e) {
@@ -99,7 +101,9 @@ export const PokerSetTables = observer(() => {
         } else if (dummyBuyInTable) {
           dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
         } else {
-          AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+          if (store.PokerTables.isSoundSelected) {
+            AudioPlayer.playSoundNew('zoomTableOpen', false).then(() => {})
+          }
           openPokerTable(data.zoomTable)
         }
       } else if (!data.isJoinSimilar) {

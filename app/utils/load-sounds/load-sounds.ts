@@ -23,9 +23,6 @@ export const sounds = {
   raiseBar: { file: require('./sounds/slider-scroll.mp3'), title: 'Raise Bar', icon: '', count: 5 },
 
   specialThemeAnthem: { file: require('./sounds/card-deal-community.mp3'), title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
-  // Temporary fix for click sound not working in android emulator
-  // Unable to resolve click.mp3 file
-  buttonClick: { file: require('./sounds/click.mp3'), title: 'Click', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
@@ -187,7 +184,6 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
 
 export const playClickSound = async () => {
   // TODO - Avneet - Commenting below as sound synchronization with click is not very accurate
-  // playSound('buttonClick', false)
 }
 
 export const playSoundNew = async (id: SoundType, force = false) => {
