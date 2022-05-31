@@ -55,7 +55,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   },
   ContentContainer: {
-    backgroundColor: colors.palette.white02,
+    backgroundColor: colors.palette.transparent,
     minHeight: 150,
     alignItems: 'center',
   },
@@ -185,7 +185,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   Container: {
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.palette.black11,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
     height: 400,
@@ -215,6 +215,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'flex-start',
     marginHorizontal: 0,
+    paddingTop: 20,
   },
   AvailabilityMessage: {
     color: colors.palette.white,
@@ -222,7 +223,7 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
     textAlign: 'center',
     lineHeight: 21,
-    marginHorizontal: 8,
+    marginHorizontal: 24,
   },
   TopUpButtonsContainer: {
     flexDirection: 'row',
