@@ -135,6 +135,7 @@ const rootStoreVolatileProps = () => ({
 const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function* (value: boolean) {
+      Logger.info(value ? 'APP_MINIMIZED ----------------->' : 'APP_MAXIMIZED ----------------->')
       if (self.isAppMinimized !== value) self.isAppMinimized = value
     }),
     setLobbyConnector: (value) => {

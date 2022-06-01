@@ -1,5 +1,36 @@
 [
   {
+    "time": "2022-06-01T10:50:32.440Z",
+    "version": "2.2.78+staging-prod.soft.force",
+    "changes": [
+      "aapp minimize maxiomize logs"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.78.apk"
+  },
+  {
+    "time": "2022-06-01T09:27:07.496Z",
+    "version": "2.2.77+staging-prod.soft.force",
+    "changes": [
+      "added frontend event logs"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.77.apk"
+  },
+  {
+    "time": "2022-06-01T07:39:37.481Z",
+    "version": "2.2.76+staging-prod.hard.force",
+    "changes": [
+      "Enabled Logs",
+      "Fix for join similar not working when cash table and flash table are opened simultaneously",
+      "Dont play flash sounds when sounds are disabled",
+      "Fix for device not showing in self and opponent popup",
+      "Highlight self player when you are playing multiple flash tables in same stake"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.76.apk"
+  },
+  {
     "time": "2022-05-31T09:55:10.946Z",
     "version": "2.2.75+staging-prod.soft.force",
     "changes": [
