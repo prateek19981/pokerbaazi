@@ -406,8 +406,20 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     zoomGameBuyIn.current?.show()
     let updatedData
     try { // No need to join lobby again in case of join similar
+
+      // eslint-disable-next-line no-async-promise-executor
+      const joinZoomLobby = new Promise(async resolve => {
+        const backupJoinZoomLobby = setTimeout(_ => {
+          resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress))
+          Logger.error("Backup joinZoomLobby being called")
+        }, 3000)
+        const realJoinZoomLobby = await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+        resolve(realJoinZoomLobby)
+        clearTimeout(backupJoinZoomLobby)
+      })
+
       Logger.info('zoom-modal-buy-in', 'Going to join zoom lobby')
-      await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+      await joinZoomLobby
       Logger.info('zoom-modal-buy-in', 'joined zoom lobby')
       Logger.info('zoom-modal-buy-in', 'Going to get user balance info')
       const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
