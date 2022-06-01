@@ -12,6 +12,7 @@ import { useStores } from '@models'
 
 import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { makeStyles } from './zoom-modal-buy-in.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const screenId = 'PokerModalTopup'
 
@@ -405,8 +406,12 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     zoomGameBuyIn.current?.show()
     let updatedData
     try { // No need to join lobby again in case of join similar
+      Logger.info('zoom-modal-buy-in', 'Going to join zoom lobby')
       await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+      Logger.info('zoom-modal-buy-in', 'joined zoom lobby')
+      Logger.info('zoom-modal-buy-in', 'Going to get user balance info')
       const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+      Logger.info('zoom-modal-buy-in', 'Got user balance info', response)
       updatedData = { ...data, ...response }
     } catch (e) {
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }

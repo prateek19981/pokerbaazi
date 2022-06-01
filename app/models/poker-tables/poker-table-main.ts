@@ -527,8 +527,12 @@ const zoomTableMainActions = (self) => ({
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
+      Logger.info('going to call joinZoomLobbyServer')
       const zoomLobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
+      Logger.info('joinZoomLobbyServer joined')
+      Logger.info('going to call joinRoomRequest')
       yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      Logger.info('joinRoomRequest called successfully')
     }
   }),
 
