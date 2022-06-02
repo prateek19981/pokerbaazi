@@ -72,7 +72,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     lineHeight: 15,
     color: colors.palette.redD5,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   PokerNoteText: {
@@ -336,7 +336,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'left',
     lineHeight: 15,
     color: colors.palette.redD5,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   ChangeBankButton: {

@@ -11,6 +11,8 @@ import { styles } from './poker-modal-finding-opponents.style'
 import { AudioPlayer } from '@utils'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '@services'
+import { config } from '@config'
+import { useStores } from '@models'
 
 export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
   forwardRef((props, ref) => {
@@ -19,6 +21,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     const isVisible = useRef(false)
     const animatedValue = useRef(new Animated.Value(0)).current
     const state = useRef({ appState: null }).current
+    const store = useStores()
 
     const _handleAppStateChange = nextAppState => {
       try {
@@ -43,7 +46,9 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
       if (!isVisible.current) {
         isVisible.current = true
         containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
+        if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
+          AudioPlayer.playSoundNew('zoomFastFold', false).then(() => {})
+        }
         Animated.timing(animatedValue, {
           toValue: 1,
           duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW,

@@ -306,17 +306,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.cardViewSectionHeaderValueColor,
   } as TextStyle,
 
-  RITText: {
-    backgroundColor: colors.palette.blue01,
-    fontSize: 14,
-    color: colors.palette.white,
-    fontFamily: fonts.bold,
-    height: 21,
-    width: 48,
-    textAlign: 'center',
-    lineHeight: 21,
-  } as TextStyle,
-
   TableDetailsValues: {
     fontSize: 10,
     fontFamily: fonts.regular,

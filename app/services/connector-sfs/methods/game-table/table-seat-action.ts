@@ -181,6 +181,7 @@ const ACTION_TO_PERFORM = {
   Raise: processUserRaiseAction,
   SB: processUserCallAction,
   BB: processUserCallAction,
+  Straddle: processUserCallAction,
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {

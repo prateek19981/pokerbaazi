@@ -135,6 +135,7 @@ const rootStoreVolatileProps = () => ({
 const rootAppStateActions = (self) => {
   return {
     setAppMinimized: flow(function* (value: boolean) {
+      Logger.info(value ? 'APP_MINIMIZED ----------------->' : 'APP_MAXIMIZED ----------------->')
       if (self.isAppMinimized !== value) self.isAppMinimized = value
     }),
     setLobbyConnector: (value) => {
@@ -177,7 +178,7 @@ const rootAppStateActions = (self) => {
           self.sfsMainLobbyConnector?.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.log(`Main Lobby Disconnected - ${reason}`)
-            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
+            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
               if (firebaseIdToken) {
@@ -240,7 +241,7 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
-            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11)
+            const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
             Logger.log(`Disconnected ${address} - ${reason}`)
             if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isZoomTableOpened)) {
               self.setZoomLobbyConnector(null, address)

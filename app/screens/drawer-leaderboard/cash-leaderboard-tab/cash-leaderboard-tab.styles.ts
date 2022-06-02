@@ -147,7 +147,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LinkText: {
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     fontSize: 14,
     color: colors.palette.blue67,
     textAlign: 'center',

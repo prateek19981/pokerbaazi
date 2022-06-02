@@ -9,6 +9,9 @@ PODS:
   - clevertap-react-native (0.8.1):
     - CleverTap-iOS-SDK (= 4.0.0)
     - React-Core
+  - CocoaLumberjack (3.7.4):
+    - CocoaLumberjack/Core (= 3.7.4)
+  - CocoaLumberjack/Core (3.7.4)
   - CodePush (7.0.4):
     - Base64 (~> 1.1)
     - JWT (~> 3.0.0-beta.12)
@@ -551,6 +554,9 @@ PODS:
     - Firebase/Messaging (= 8.15.0)
     - React-Core
     - RNFBApp
+  - RNFileLogger (0.3.0):
+    - CocoaLumberjack
+    - React
   - RNFS (2.16.6):
     - React
   - RNGestureHandler (1.10.3):
@@ -688,6 +694,7 @@ DEPENDENCIES:
   - "RNFBApp (from `../node_modules/@react-native-firebase/app`)"
   - "RNFBAuth (from `../node_modules/@react-native-firebase/auth`)"
   - "RNFBMessaging (from `../node_modules/@react-native-firebase/messaging`)"
+  - RNFileLogger (from `../node_modules/react-native-file-logger`)
   - RNFS (from `../node_modules/react-native-fs`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNInAppBrowser (from `../node_modules/react-native-inappbrowser-reborn`)
@@ -716,6 +723,7 @@ SPEC REPOS:
     - boost-for-react-native
     - Branch
     - CleverTap-iOS-SDK
+    - CocoaLumberjack
     - CTNotificationService
     - FBSDKCoreKit
     - FBSDKLoginKit
@@ -886,6 +894,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-firebase/auth"
   RNFBMessaging:
     :path: "../node_modules/@react-native-firebase/messaging"
+  RNFileLogger:
+    :path: "../node_modules/react-native-file-logger"
   RNFS:
     :path: "../node_modules/react-native-fs"
   RNGestureHandler:
@@ -932,6 +942,7 @@ SPEC CHECKSUMS:
   BVLinearGradient: e3aad03778a456d77928f594a649e96995f1c872
   CleverTap-iOS-SDK: fa4737b7cede85e55d49354ce79ef8d08762ddca
   clevertap-react-native: 97ccd6512b94fe034c126340b8eb677f28e5baa1
+  CocoaLumberjack: 543c79c114dadc3b1aba95641d8738b06b05b646
   CodePush: b51b7ac64c07d4eacfc8cc5750a1dd28adbf2528
   CTNotificationService: 43d6e66c78bc338bde3db173d615d8cde5f104f7
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
@@ -1022,6 +1033,7 @@ SPEC CHECKSUMS:
   RNFBApp: bef4ec5a6d31a3da9bf285379d0c4857c6b7313e
   RNFBAuth: 8694f1f043c75424455726b9b246a9ce12fb5518
   RNFBMessaging: bb601451343f61ea26c5806690b4aa62a06aa054
+  RNFileLogger: 677ab4bfd2cc920a70f0820d47fc5c353bb7a000
   RNFS: 2bd9eb49dc82fa9676382f0585b992c424cd59df
   RNGestureHandler: a479ebd5ed4221a810967000735517df0d2db211
   RNInAppBrowser: 3ff3a3b8f458aaf25aaee879d057352862edf357
