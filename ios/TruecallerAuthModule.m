@@ -156,7 +156,7 @@ RCT_EXPORT_METHOD(requestTrueProfile)
 - (void)didFailToReceiveTrueProfileWithError:(nonnull TCError *)error
 {
   NSLog(@" profileResponse %@", error);
-  [self sendEventWithName:@"didReceiveTrueProfileResponseError" body:@{@"profile":@"Please try with right config"}];
+  [self sendEventWithName:@"didReceiveTrueProfileResponseError" body:error];
 
 }
 @end

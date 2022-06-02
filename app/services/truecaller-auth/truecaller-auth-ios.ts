@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NativeEventEmitter, NativeModules } from 'react-native'
+import { Alert, NativeEventEmitter, NativeModules } from 'react-native'
 
 import { CONSTANTS } from './constants';
 
@@ -42,17 +42,20 @@ export const useTruecallerAuthIOS = () => {
 
     TruecallerAuth.on(TRUECALLEREvent.TrueProfileResponse, (profile) => {
         // console.log(" log profile ====> ", profile);
+        Alert.alert('profile auth data===> ', JSON.stringify(profile))
         setAuthData(profile)
         setAuthError('')
     });
 
     TruecallerAuth.on(TRUECALLEREvent.TrueProfileResponseError, (error) => {
+        Alert.alert('profile response error===> ', JSON.stringify(error))
         setAuthData('')
         const err = error[Object.keys(error)[0]]
         setAuthError(err)
     });
 
     TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedResponse, (profile) => {
+        Alert.alert('IsSDKSupportedResponse===> ', JSON.stringify(profile))
         // console.log(" profile ===>", profile)
         // if(profile === TRUECALLER_SUCCESS_CODES.SDK_INITIALIZATION_SUCCESS){
             setIsUsable(true)
@@ -62,10 +65,12 @@ export const useTruecallerAuthIOS = () => {
     })
 
     TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedError, (error) => {
+        Alert.alert('IsSDKSupportedError===> ', JSON.stringify(error))
         setIsUsable(false)
         const err = error[Object.keys(error)[0]]
         setIsUsableError(err)
     })
+    
 
     const authenticate = () => {
         if(isUsable) {

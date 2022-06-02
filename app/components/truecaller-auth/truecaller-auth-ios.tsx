@@ -8,6 +8,7 @@ import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useTruecallerAuthIOS } from '../../services/truecaller-auth/truecaller-auth-ios'
+import { Alert } from 'react-native'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -54,17 +55,30 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
     }
   }, [errorStatus])
 
-  useEffect(() => {
-      if(isUsable){
-          authenticate()
-      }
-  }, [isUsable])
+  // useEffect(() => {
+  //     if(isUsable){
+  //         authenticate()
+  //     }
+  // }, [isUsable])
 
   useEffect(() => {
       if(authData){
-          handleAuthenticate(false)
+          handleAuthenticate(true)
       }
   }, [authData])
+
+
+  useEffect(() => {
+    if(authError || isUsableError) {
+      Alert.alert(' usable error ', JSON.stringify(isUsableError))
+    }
+  }, [isUsableError])
+
+  useEffect(() => {
+    if(authError) {
+      Alert.alert(' auth error ', JSON.stringify(authError))
+    }
+  }, [authError])
 
   return (
     <>
@@ -80,7 +94,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
                 </View>
                 <View style={styles.DividerLine} />
             </View>
-            <TouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer} activeOpacity={0.8}>
+            <TouchableOpacity onPress={() => authenticate()} style={styles.ButtonContainer} activeOpacity={0.8}>
               <CustomImage source={images['truecaller_button_icon']} style={{ height: 22, width: 215 }} />
             </TouchableOpacity>
             {
