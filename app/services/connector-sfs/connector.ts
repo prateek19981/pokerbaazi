@@ -586,7 +586,10 @@ export class SfsConnector extends SfSBaseConnector {
 
           failure: (data) => {
             listeners.remove()
-            const message = data?.errorCode === 7 ? 'Server is full' : 'Error while connecting to the server'
+            const message =
+              data?.errorCode === 7
+                ? 'No seats available. Please chose another stake or try again in sometime'
+                : 'Oops! Something seems to be off. Please try again in sometime'
             reject(message)
           },
 

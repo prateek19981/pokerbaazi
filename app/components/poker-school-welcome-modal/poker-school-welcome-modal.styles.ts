@@ -210,7 +210,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.grey,
     fontWeight: '900',
     textAlign: 'center',
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   KycSteps: {
