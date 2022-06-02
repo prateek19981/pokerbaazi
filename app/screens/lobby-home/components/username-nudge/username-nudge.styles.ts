@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    height: 32,
+    minHeight: 32,
     borderRadius: 4,
     width: '100%'
   },

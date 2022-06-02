@@ -33,6 +33,7 @@ import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-til
 import { UsernameNudge } from './components/username-nudge/username-nudge'
 import { styles } from './components/username-nudge/username-nudge.styles'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
+import { UsernameUpdateConfirmationModal } from './components/username-update-confirmation-modal/username-update-confirmation-modal'
 
 const recentlyPlayedCache = {}
 
@@ -58,6 +59,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const [isUpdateUsernameModalVisible, setIsUpdateUsernameModalVisible] = useState(true)
   const [usernameErrorMessage, setUsernameErrorMessage] = useState('')
   const isInitialDataFetched = useRef(false)
+  const [username, setUsername] = useState('')
+  const [isUsernameUpdateConfirmationVisible, setUsernameUpdateConfirmationVisible] = useState(false)
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -94,7 +97,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails("Home", params)
-  }
+  }  
 
   useEffect(() => {
     (async () => {
@@ -538,38 +541,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }
 
+  useEffect(() => {
+    console.log(' isUpdateUsernameModalVisible ===> ', isUpdateUsernameModalVisible);
+    
+  }, [isUpdateUsernameModalVisible])
+
   const handleUpdateUsername = (newUsername) => {
-    store.ToasterStore.showDialog({
-      status: DIALOG_STATE.REQUESTED,
-      message: translate('userProfile.updateUsername') + ` "${newUsername}"`,
-      note: translate("userProfile.updateUsernameNote"),
-      buttons: [
-        {
-          actionText: 'CANCEL',
-          action: () => { setIsUpdateUsernameModalVisible(true) },
-          style: { button: styles.CancelButton, text: styles.CancelButtonText }
-        },
-        {
-          actionText: 'CONFIRM',
-          action: async () => {
-            setIsUpdateUsernameLoading(true)
-            const resp = await store.UserStore.updateProfileDetails(screenId, {
-              username: newUsername
-            })
-            setIsUpdateUsernameLoading(false)
-            if (resp?.error) {
-              setIsUpdateUsernameModalVisible(true)
-              setUsernameErrorMessage(resp?.error)
-            } else {
-              changeUserNameStatusDetails()
-              saveUsername(newUsername)
-            }
-          },
-        },
-      ]
-    }, {
-      translate: false
-    })
+    setUsername(newUsername)
+    setUsernameUpdateConfirmationVisible(true)
   }
 
 
@@ -664,8 +643,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               />
               {renderHomeScreen()}
               {
-                !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3
-                  ? <UsernameNudge
+                !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 ?
+                  <UsernameNudge
                     isVisible={isUpdateUsernameModalVisible}
                     handleUpdateUsername={handleUpdateUsername}
                     isLoading={isUpdateUsernameLoading}
@@ -684,6 +663,38 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                   onClose={store.PaymentStore.clearLastTransaction}
                 />
               )}
+              {
+                isUsernameUpdateConfirmationVisible && <UsernameUpdateConfirmationModal
+                  isVisible={isUsernameUpdateConfirmationVisible}
+                  setVisible={setUsernameUpdateConfirmationVisible}
+                  header={translate('userProfile.updateUsername') + ` "${username}"`}  
+                  note={translate("userProfile.updateUsernameNote")}
+                  buttons={[
+                    {
+                      actionText: 'CANCEL',
+                      action: () => { setIsUpdateUsernameModalVisible(true) },
+                      style: { button: styles.CancelButton, text: styles.CancelButtonText }
+                    },
+                    {
+                      actionText: 'YES, SAVE',
+                      action: async () => {
+                        setIsUpdateUsernameLoading(true)
+                        const resp = await store.UserStore.updateProfileDetails(screenId, {
+                          username: username
+                        })
+                        setIsUpdateUsernameLoading(false)
+                        if (resp?.error) {
+                          setIsUpdateUsernameModalVisible(true)
+                          setUsernameErrorMessage(resp?.error)
+                        } else {
+                          changeUserNameStatusDetails()
+                          saveUsername(username)
+                        }
+                      },
+                    },
+                  ]}
+                />
+              }
             </>
         }
       </CustomImageBackground>
