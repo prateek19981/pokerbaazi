@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DashedText: {
     color: colors.palette.grey,
     fontWeight: '900',
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   StartButtonWrapper: {

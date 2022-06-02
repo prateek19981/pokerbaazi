@@ -197,12 +197,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 12,
   } as ViewStyle,
 
-  RITText: {
-    fontSize: 11,
-    color: colors.palette.grayBD,
-    marginLeft: 3
-  } as TextStyle,
-
   TestLabel: {
     fontSize: 8,
     position: 'absolute',

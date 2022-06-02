@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
 
   IdText: {
     marginTop: 8,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 17,
     color: colors.palette.blue67,
