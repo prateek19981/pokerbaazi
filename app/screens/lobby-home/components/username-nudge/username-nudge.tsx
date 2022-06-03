@@ -107,6 +107,7 @@ export const UsernameNudge = observer((props: Props) => {
                   }}
                   errorText={usernameErrorMessage}
                   isError={usernameErrorMessage}
+                  maxLength={15}
                 />
               </View>
               <View style={styles.NoteContainer}>

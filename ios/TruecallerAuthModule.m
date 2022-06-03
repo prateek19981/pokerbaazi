@@ -116,8 +116,17 @@ RCT_EXPORT_METHOD(requestTrueProfile)
  * @brief Use this optional delegate method to get the whole response instance and implement additional security checks
  * @param profileResponse The profile response which contains the payload, signature and nonce
  */
+
+
+NSMutableString *payload;
+NSMutableString *signature;
+NSMutableString *signatureAlgorithm;
+
 - (void)didReceiveTrueProfileResponse:(nonnull TCTrueProfileResponse *)profileResponse;
 {
+  payload =  [NSMutableString stringWithString: profileResponse.payload];
+  signature =  [NSMutableString stringWithString: profileResponse.signature];
+  signatureAlgorithm =  [NSMutableString stringWithString: profileResponse.signatureAlgorithm];
   NSLog(@" profileResponse %@", profileResponse.payload);
 }
 
@@ -145,9 +154,9 @@ RCT_EXPORT_METHOD(requestTrueProfile)
   [profileDetails setValue:[NSNumber numberWithBool:profile.isAmbassador] forKey:@"isAmbassador"];
   [profileDetails setValue:profile.companyName forKey:@"companyName"];
   [profileDetails setValue:profile.jobTitle forKey:@"jobTitle"];
-  [profileDetails setValue:@"" forKey:@"payload"];
-  [profileDetails setValue:@"" forKey:@"signature"];
-  [profileDetails setValue:@"" forKey:@"signatureAlgorithm"];
+  [profileDetails setValue:payload forKey:@"payload"];
+  [profileDetails setValue:signature forKey:@"signature"];
+  [profileDetails setValue:signatureAlgorithm forKey:@"signatureAlgorithm"];
   [profileDetails setValue:@"" forKey:@"requestNonce"];
 
 

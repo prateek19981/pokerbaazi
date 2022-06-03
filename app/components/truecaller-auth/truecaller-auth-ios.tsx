@@ -55,30 +55,11 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
     }
   }, [errorStatus])
 
-  // useEffect(() => {
-  //     if(isUsable){
-  //         authenticate()
-  //     }
-  // }, [isUsable])
-
   useEffect(() => {
       if(authData){
           handleAuthenticate(true)
       }
-  }, [authData])
-
-
-  useEffect(() => {
-    if(authError || isUsableError) {
-      // Alert.alert(' usable error ', JSON.stringify(isUsableError))
-    }
-  }, [isUsableError])
-
-  useEffect(() => {
-    if(authError) {
-      // Alert.alert(' auth error ', JSON.stringify(authError))
-    }
-  }, [authError])
+  }, [authData])  
 
   return (
     <>
