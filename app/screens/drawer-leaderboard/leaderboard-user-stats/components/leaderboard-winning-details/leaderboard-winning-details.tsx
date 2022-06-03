@@ -114,7 +114,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }).current
 
   const title = (value) => {
-    return cashData.find(cashItem => cashItem?.promotionType === value)
+    return cashData?.find(cashItem => cashItem?.promotionType === value)
   }
 
   const onPressLeaderboardGroupItem = (promotionType) => {
