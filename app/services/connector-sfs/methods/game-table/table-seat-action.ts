@@ -113,6 +113,7 @@ function gameCheckAction(this: RoomHandler, params: any) {
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
+    this.fireAnimationEvent('table-player-action-hide', stopSpinner)
   }
   this.fireAnimationEvent('table-player-status', userStatus)
   this.fireAnimationEvent('table-spinner-timing-hide', stopSpinner)
@@ -137,6 +138,7 @@ function gameFoldAction(this: RoomHandler, params: any) {
   if (this.parseString(params.userName) === sfsLoginDetails.username) {
     // change userid condition later
     this.fireAnimationEvent('table-player-tab-timer-hide', stopSpinner)
+    this.fireAnimationEvent('table-player-action-hide', stopSpinner)
   }
 
   this.fireAnimationEvent('table-player-status', userStatus)

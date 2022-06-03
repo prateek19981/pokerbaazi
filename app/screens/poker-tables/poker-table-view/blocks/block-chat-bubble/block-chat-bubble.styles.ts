@@ -1,6 +1,6 @@
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 const tableScale = Device.tableScale
@@ -48,7 +48,8 @@ export const styles = StyleSheet.create({
 
   MessageTextInput: {
     color: colors.palette.whiteFF,
-    fontSize: isIOS ? 10 * Device.tableScale : 10 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.regular,
     marginHorizontal: isIOS ? 4 : 5.3,
     paddingHorizontal: 0,
     paddingTop: isIOS ? 8 : 0,
@@ -60,6 +61,7 @@ export const styles = StyleSheet.create({
   MessageText: {
     color: colors.palette.whiteFF,
     fontSize: isIOS ? 8 * tableScale : 7.5 * tableScale,
+    fontFamily: fonts.regular,
     marginHorizontal: isIOS ? 4 * tableScale : 7.8 * tableScale,
     paddingHorizontal: 0,
     paddingTop: isIOS ? 8 * tableScale : 7 * tableScale,

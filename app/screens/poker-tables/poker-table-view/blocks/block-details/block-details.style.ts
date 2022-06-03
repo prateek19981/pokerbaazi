@@ -1,4 +1,4 @@
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -20,6 +20,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.whiteFF,
     marginRight: 8 * Device.tableScale,
     fontSize: 10,
+    fontFamily: fonts.regular,
     opacity: 0.35
   } as TextStyle,
 
