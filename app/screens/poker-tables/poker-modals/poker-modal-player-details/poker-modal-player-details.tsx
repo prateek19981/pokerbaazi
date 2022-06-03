@@ -220,7 +220,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [store.PokerTables.activeTable])
 
   const setData = async (seatId) => {
-    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = currGameState.current.state
+    const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame = false } = currGameState.current.state
 
     const userInfo = userSeats.find(user => user.seatId === seatId)
 
@@ -272,7 +272,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       // Setting blank Career stats before fetching the career stats
       playerInfoModalRef.current.setStatisticsData(statsData)
 
-      const gameType = isTourney ? 'tournament' : 'cash'
+      const gameType = isTourney ? 'tournament' : (isZoomGame ? 'zoom' : 'cash')
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
       getPlayerNote()
       const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
