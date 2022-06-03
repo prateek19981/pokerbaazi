@@ -99,6 +99,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         value = values.min
       } else if (value > (checkVal(values.max))) {
         value = values.max
+      } else {
+        value = Math.ceil(value)
       }
 
       return value

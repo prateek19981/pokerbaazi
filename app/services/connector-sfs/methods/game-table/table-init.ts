@@ -664,7 +664,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
-
+    isZoomGame && this.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }
