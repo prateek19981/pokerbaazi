@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-06-03T13:12:42.516Z",
+    "version": "2.2.84+staging-prod.soft.force",
+    "changes": [
+      "Added correct API for zoom stats"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.84.apk"
+  },
+  {
     "time": "2022-06-03T05:06:27.542Z",
     "version": "2.2.83+release.soft.force",
     "changes": [
