@@ -38,16 +38,13 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as ViewStyle,
 
-  Container: {
-    flex: 1,
-  },
+  Container: {justifyContent: 'flex-end'},
   ModalContainer: {
     padding: 0,
     margin: 0
   },
   ContainerContent: {
-    flex: 1,
-    flexDirection: 'column-reverse',
+    // flexDirection: 'column-reverse',
   },
   ViewContainer: {
     backgroundColor: colors.palette.white,

@@ -533,7 +533,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   <Field label={'Name'}
                     value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
                 </View>
-                <UsernameField label={'User name'}
+                <UsernameField label={'User Name'}
                   value={newUsername}
                   actionText={ !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount <= 3 ? getUsernameActionText() : ''}
                   onPress={ (text) => {
@@ -546,22 +546,22 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 />
                 {usernameErrorMsg !== '' && <Text style={styles.ErrorText}>{usernameErrorMsg}</Text>}
                 {usernameAvailableStatus && <Text style={[styles.ErrorText, styles.GreenText]}>{`Username Available!`}</Text>}
-                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername === userNickname  && isUpdateUsernameConditionValid() ?
+                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername === userNickname && isUpdateUsernameConditionValid()  ?
                   <View style={styles.AlertContainer}>
                     <CustomImage source={images['image_info']} style={styles.AlertImage} />
                     <Text style={styles.AlerText}>
-                      You can only change your username once!
+                      You can only change your username once.
                     </Text>
                   </View> : null
                 }
-                {/* {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername !== userNickname ?
+                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername !== userNickname && isUpdateUsernameConditionValid() ?
                   <View style={styles.AlertContainer}>
                     <CustomImage source={images['image_info']} style={styles.AlertImage} />
                     <Text style={styles.AlerText}>
-                      Should be 15 characters long and special character not allowed.
+                      Should be 5-15 characters long and special character not allowed.
                     </Text>
                   </View> : null
-                } */}
+                }
                 {passwordStatus ? (
                   <Field label={'Password'}
                     value={'*********'}

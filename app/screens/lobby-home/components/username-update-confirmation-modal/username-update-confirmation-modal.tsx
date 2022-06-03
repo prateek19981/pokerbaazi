@@ -43,18 +43,8 @@ export const UsernameUpdateConfirmationModal: React.FunctionComponent<DialogWith
     // setVisible(false)
   }
 
-  return (
-    <SwipeModal
-      enableSwipe={false}
-      isVisible={isVisible}
-      onBackdropPress={onModalHide}
-      slideDirection={'top'}
-      onModalHide={onModalHide}
-      animationOffset={-500}
-      showHeader={false}
-      containerStyle={styles.ModalContainer}
-    >
-      <View style={styles.Container} >
+  const ModalContent = () => (
+    <View style={styles.Container} >
         <View style={styles.AlertIconContainer}>
             <OrangeInfoIcon height={76} width={76}/>
         </View>
@@ -79,6 +69,19 @@ export const UsernameUpdateConfirmationModal: React.FunctionComponent<DialogWith
           </View>
         </View>
       </View>
+  )
+
+  return (
+    <SwipeModal
+      enableSwipe={false}
+      isVisible={isVisible}
+      onBackdropPress={onModalHide}
+      slideDirection={'top'}
+      onModalHide={onModalHide}
+      animationOffset={-500}
+      showHeader={false}
+    >
+      <ModalContent />
     </SwipeModal>
   )
 }

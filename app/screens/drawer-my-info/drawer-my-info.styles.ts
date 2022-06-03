@@ -394,6 +394,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AlerText: {
     fontSize: 10,
     color: colors.palette.redF27,
-    fontFamily: fonts.medium
+    fontFamily: fonts.medium,
+    textAlign: 'left'
   },
 })

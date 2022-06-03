@@ -154,6 +154,21 @@ export const UserModel = types
         isChanged: true,
         sessionCount: null
       }
+    },
+    setIsUpdateUsernameModalVisible: (status: boolean) => {
+      self.isUpdateUsernameModalVisible = status
+    },
+    setUsernameUpdateConfirmationVisible: (status: boolean) => {
+      self.isUsernameUpdateConfirmationVisible = status
+    },
+    setIsUpdateUsernameLoading: (status: boolean) => {
+      self.isUpdateUsernameLoading = status
+    },
+    setNewUsername: (username: string = '') => {
+      self.newUsername = username
+    },
+    setUsernameErrorMessage: (error: string) => {
+      self.usernameErrorMessage = error
     }
   }))
   .actions(self => ({

@@ -112,5 +112,15 @@ export const styles = StyleSheet.create({
     width: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-  } as ViewStyle
+  } as ViewStyle,
+
+  CancelButton: {
+    borderColor: colors.palette.grey646,
+    backgroundColor: colors.palette.white,
+    borderWidth: 1
+  } as ViewStyle,
+
+  CancelButtonText: {
+    color: colors.palette.grey646,
+  } as TextStyle
 })

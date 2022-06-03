@@ -2,31 +2,34 @@ import React, { useEffect, useState } from 'react'
 import {
   View,
   Text,
-  Platform,
-  KeyboardAvoidingView,
   TouchableOpacity,
 } from 'react-native'
-import { BetterInput, Button, CustomImage } from '@components'
-import Modal from 'react-native-modal'
+import { BetterInput, Button, CustomImage, SwipeModal } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
 import { styles } from './username-nudge.styles'
 import { useStores } from '@models'
+import { observer } from 'mobx-react-lite'
 
 interface Props {
-  handleUpdateUsername: (username: string) => void,
-  isLoading: boolean,
-  isVisible: boolean,
-  setIsVisible: () => void
-  usernameErrorMessage: string
-  setUsernameErrorMessage: (text) => void
 }
 
-export const UsernameNudge = (props: Props) => {
-  const { handleUpdateUsername, isLoading = false, isVisible = true, setIsVisible, usernameErrorMessage = '', setUsernameErrorMessage } = props
+export const UsernameNudge = observer((props: Props) => {
   const store = useStores()
   const { userNickname = '' } = store.AuthStore
   const [newUsername, setNewUsername] = useState('')
+
+  const { 
+    userNameDetails, 
+    usernameErrorMessage, 
+    setUsernameErrorMessage,
+    isUpdateUsernameModalVisible: isVisible,
+    setIsUpdateUsernameModalVisible: setIsVisible,
+    isUpdateUsernameLoading: isLoading,
+    setNewUsername: setUsername,
+    setUsernameUpdateConfirmationVisible,
+    isUsernameUpdateConfirmationVisible
+  } = store.UserStore
 
   useEffect(() => {
     if (userNickname) {
@@ -45,20 +48,38 @@ export const UsernameNudge = (props: Props) => {
     }
   }
 
+  const handleUpdateUsername = (newUsername) => {
+    setUsername(newUsername)
+    setUsernameUpdateConfirmationVisible(true)
+  }
+
   const updateUsername = () => {
-    setIsVisible()
+    setIsVisible(false)
     handleUpdateUsername(newUsername)
   }
 
   const updateSystemUsername = () => {
-    setIsVisible()
+    setIsVisible(false)
     handleUpdateUsername(userNickname)
   }
 
+  const onModalHide = () => {
+  }  
+  
   return (
-    <View style={styles.Container}>
-      <Modal isVisible={isVisible} style={styles.ModalContainer}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.Container} >
+    <>
+    {!userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 && isVisible && !isUsernameUpdateConfirmationVisible ?
+          <SwipeModal 
+          isVisible={isVisible}
+          enableSwipe={false}
+          onBackdropPress={onModalHide}
+          slideDirection={'bottom'}
+          onModalHide={onModalHide}
+          animationOffset={-500}
+          showHeader={false}
+          avoidKeyboard={true}
+          containerStyle={styles.Container}
+        >
           <View style={styles.ContainerContent}>
             <View style={styles.ViewContainer}>
               <Text style={styles.ChangeUsernameText}>
@@ -115,8 +136,8 @@ export const UsernameNudge = (props: Props) => {
               </View>
             </View>
           </View>
-        </KeyboardAvoidingView>
-      </Modal>
-    </View>
+        </SwipeModal> : null
+      }
+    </>
   )
-}
+})

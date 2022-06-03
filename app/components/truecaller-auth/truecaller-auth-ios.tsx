@@ -49,7 +49,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
 
   useEffect(() => {
     if(!errorStatus) {
-        if(typeof(isSDKUsable) === 'function') {      
+        if(typeof(isSDKUsable) === 'function') {
             isSDKUsable()
         }
     }
@@ -70,13 +70,13 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
 
   useEffect(() => {
     if(authError || isUsableError) {
-      Alert.alert(' usable error ', JSON.stringify(isUsableError))
+      // Alert.alert(' usable error ', JSON.stringify(isUsableError))
     }
   }, [isUsableError])
 
   useEffect(() => {
     if(authError) {
-      Alert.alert(' auth error ', JSON.stringify(authError))
+      // Alert.alert(' auth error ', JSON.stringify(authError))
     }
   }, [authError])
 
