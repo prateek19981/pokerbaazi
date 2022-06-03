@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
@@ -39,6 +39,7 @@ export const styles = StyleSheet.create({
     paddingRight: 5,
     color: colors.palette.yellowC5,
     fontSize: 9 * Device.tableScale,
+    fontFamily: fonts.regular,
     width: textWidth,
   },
   Image: {
