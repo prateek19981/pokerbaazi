@@ -1,4 +1,4 @@
-import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
@@ -53,6 +53,30 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginLeft: 6,
   } as TextStyle,
+
+  PlayerCountText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    textAlign: 'center',
+    marginLeft: 6,
+  } as TextStyle,
+
+  PlayerCountContainer: {
+    position: 'absolute',
+    right: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignContent: 'center',
+    alignSelf: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  Icon: {
+    width: 12,
+    height: 12,
+    resizeMode: 'contain'
+  } as ImageStyle,
 
   AntiBankingTimeText: {
     color: colors.palette.white,
