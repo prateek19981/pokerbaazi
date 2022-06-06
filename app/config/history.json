@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-06-06T12:44:16.312Z",
+    "version": "2.2.88+staging-prod.soft",
+    "changes": [
+      "Player count in zoom stats"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.88.apk"
+  },
+  {
     "time": "2022-06-06T11:19:31.244Z",
     "version": "2.2.87+staging-prod.soft.force",
     "changes": [
