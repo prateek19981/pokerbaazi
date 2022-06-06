@@ -146,7 +146,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 1,
     borderRadius: 3,
-    backgroundColor: '#2D6450',
+    backgroundColor: colors.palette.green2D,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
