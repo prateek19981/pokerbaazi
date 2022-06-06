@@ -1,7 +1,7 @@
+import { config } from '@config';
 import { useState } from 'react';
-import { Alert, NativeEventEmitter, NativeModules } from 'react-native'
+import { NativeEventEmitter, NativeModules } from 'react-native'
 
-import { CONSTANTS } from './constants';
 
 export const DEFAULT_ERROR = 'Not supported'
 
@@ -19,7 +19,6 @@ enum TRUECALLER_SUCCESS_CODES {
     SDK_INITIALIZATION_SUCCESS = 'SDK initialization successful',
 }
 
-const TRUECALLER = {};
 export const TRUECALLEREvent = {
     TrueProfileResponse: 'didReceiveTrueProfileResponse',
     TrueProfileResponseError: 'didReceiveTrueProfileResponseError',
@@ -39,33 +38,24 @@ export const useTruecallerAuthIOS = () => {
     const [authError, setAuthError] = useState<string | any>('')
     const [isUsable, setIsUsable] = useState<string | Record<any,any> | any>(false)
     const [isUsableError, setIsUsableError] = useState<string | any>('')
+    const CONSTANTS = config.TRUECALLER_IOS_CONFIG
 
     TruecallerAuth.on(TRUECALLEREvent.TrueProfileResponse, (profile) => {
-        // console.log(" log profile ====> ", profile);
-        // Alert.alert('profile auth data===> ', JSON.stringify(profile))
         setAuthData(profile)
         setAuthError('')
     });
 
     TruecallerAuth.on(TRUECALLEREvent.TrueProfileResponseError, (error) => {
-        // Alert.alert('profile response error===> ', JSON.stringify(error))
         setAuthData('')
         const err = error[Object.keys(error)[0]]
         setAuthError(err)
     });
 
     TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedResponse, (profile) => {
-        // Alert.alert('IsSDKSupportedResponse===> ', JSON.stringify(profile))
-        // console.log(" profile ===>", profile)
-        // if(profile === TRUECALLER_SUCCESS_CODES.SDK_INITIALIZATION_SUCCESS){
-            setIsUsable(true)
-        // }else{
-        //     setIsUsable(false)
-        // }
+        setIsUsable(true)
     })
 
     TruecallerAuth.on(TRUECALLEREvent.IsSDKSupportedError, (error) => {
-        // Alert.alert('IsSDKSupportedError===> ', JSON.stringify(error))
         setIsUsable(false)
         const err = error[Object.keys(error)[0]]
         setIsUsableError(err)

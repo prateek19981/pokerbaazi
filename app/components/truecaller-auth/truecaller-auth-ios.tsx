@@ -1,14 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 import { Text, TouchableOpacity, View } from 'react-native'
 
 import { styles } from './truecaller-auth.styles'
 import { CustomImage } from '@components'
 import { images } from '@utils'
-import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { useTruecallerAuthIOS } from '../../services/truecaller-auth/truecaller-auth-ios'
-import { Alert } from 'react-native'
+import { Sentry } from '@services'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -21,18 +20,10 @@ interface TruecallerAuthProps {
 
 export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
   const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, errorStatus= false } = props
-  const store = useStores()
   const [isSDKUsable, authenticate, isUsable, isUsableError, authData, authError] = useTruecallerAuthIOS()
 
 
-  const handleAuthenticate = async (buttonClicked = false) => {
-    buttonClicked && initiatedEvent && initiatedEvent()
-    // if(error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
-    //   store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
-    // }
-    // if(error && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK && error!== TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
-    //   store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
-    // }
+  const handleAuthenticate = async () => {
     if (authData && Object.keys(authData).length > 0) {
       detectedEvent && detectedEvent()
       if (onSubmit) {
@@ -48,18 +39,27 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
   }
 
   useEffect(() => {
-    if(!errorStatus) {
-        if(typeof(isSDKUsable) === 'function') {
-            isSDKUsable()
-        }
+    if(typeof(isSDKUsable) === 'function') {
+      isSDKUsable()
     }
-  }, [errorStatus])
+  }, [])
 
   useEffect(() => {
       if(authData){
-          handleAuthenticate(true)
+          handleAuthenticate()
       }
-  }, [authData])  
+  }, [authData])
+
+  useEffect(() => {
+    if(authError) {
+      Sentry.log(`truecaller-ios-error-${JSON.stringify(authError)}`)
+    }
+  }, [authError])
+  
+  const authenticateSDK = () => {
+    initiatedEvent && initiatedEvent()
+    authenticate()
+  }
 
   return (
     <>
@@ -75,7 +75,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
                 </View>
                 <View style={styles.DividerLine} />
             </View>
-            <TouchableOpacity onPress={() => authenticate()} style={styles.ButtonContainer} activeOpacity={0.8}>
+            <TouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>
               <CustomImage source={images['truecaller_button_icon']} style={{ height: 22, width: 215 }} />
             </TouchableOpacity>
             {
