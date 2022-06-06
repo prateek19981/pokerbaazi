@@ -120,6 +120,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     let disabled = item.disabled
     if (item.key === 'biometrics' && !biometricsConfig.enabled) {
       disabled = true
+      return null
     }
     return (
       <CustomTouchableOpacity

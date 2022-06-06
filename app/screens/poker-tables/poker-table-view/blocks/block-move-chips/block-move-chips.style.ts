@@ -74,11 +74,12 @@ export const styles = StyleSheet.create({
     width: chipWidth,
   },
   Text: {
-    paddingRight: chipHeight / 4,
+    // paddingRight: chipHeight / 4,
     textAlign: 'center',
     paddingVertical: 0,
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
+    fontFamily: fonts.regular,
     width: textWidth,
   },
   Image: {

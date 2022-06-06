@@ -196,7 +196,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
   useEffect(() => {
 
     // Do nothing if minimized
-    if (store.isAppMinimized)
+    if (store.isAppMinimized && table.lobbyId !== 11)
       return
 
     (async () => {

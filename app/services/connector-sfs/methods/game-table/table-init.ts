@@ -167,7 +167,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         username: this.parseString(user.userName)?.trim() || 'Anon',
         stake: this.parseFloat(user.userChips),
         level: this.parseString(userData.level),
-        device: this.parseString(userData.device),
+        device: this.parseString('Mobile'),
         location: this.parseString(userData.location),
         state,
         cards: cards,
@@ -664,7 +664,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Animation events
     this.fireAnimationEvent('table-init', gameState)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
-
+    isZoomGame && this.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
     if (showCards.userCards?.length) {
       this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
     }

@@ -115,9 +115,16 @@ const PokerModalStatsComponent = memo(
     } = userStats || { }
 
     const sortedProfitList = profitLossData?.sort((a, b) => {
-      if (String(a.username).toLowerCase() === String(username).toLowerCase()) {
+      const multipleUsernameString = `${username.toLowerCase()}(`
+      if (
+        (String(a.username).toLowerCase() === String(username).toLowerCase()) ||
+        String(a.username).toLowerCase().indexOf(multipleUsernameString) >= 0
+      ) {
         return -1
-      } else if (String(b.username).toLowerCase() === String(username).toLowerCase()) {
+      } else if (
+        (String(b.username).toLowerCase() === String(username).toLowerCase()) ||
+        String(b.username).toLowerCase().indexOf(multipleUsernameString) >= 0
+      ) {
         return 1
       }
       return (b.profit - a.profit)
@@ -177,7 +184,10 @@ const PokerModalStatsComponent = memo(
     }
 
     const renderListItem = ({ item }) => {
-      const isSelf = item.username === username
+      const multipleUsernameString = `${username.toLowerCase()}(`
+      const isSelf =
+        String(item.username).toLowerCase() === String(username).toLowerCase() ||
+        String(item.username).toLowerCase().indexOf(multipleUsernameString) >= 0
       const isProfit = item.profit > 0
       return (
         <View style={styles.ContentListItem}>

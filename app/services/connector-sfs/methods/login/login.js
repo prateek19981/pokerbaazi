@@ -3,6 +3,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 export default async function loginRequest(username, sessionId = null, firebaseToken = null) {
   try {
+    Logger.log('loginRequest', username, sessionId, firebaseToken)
     const data = new SFS2X.SFSObject()
     const res = JSON.stringify({
       userName: username,

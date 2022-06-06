@@ -78,7 +78,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ProgressText: {
     fontSize: 18,
     lineHeight: 36,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
@@ -235,7 +235,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScoreTitle: {
     fontSize: 16,
     lineHeight: 19.2,
-    fontFamily: fonts.semibold,
+    fontFamily: fonts.medium,
     marginLeft: 7,
     color: colors.inverseBlackWhiteColor
   },

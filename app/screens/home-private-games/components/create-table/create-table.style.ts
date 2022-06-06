@@ -182,7 +182,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PickerLableText: {
     fontSize: 15,
-    fontFamily: fonts.bold
+    fontFamily: fonts.medium
   } as TextStyle,
 
   PickerItemWrapper: {

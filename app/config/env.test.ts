@@ -54,7 +54,12 @@ export const coreEnv = {
 
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-static-config.json?V=10',
+    configFileName: 'app-static-config.json',
+    timeout: 5000,
+  },
+  APP_STATIC_CONFIG_STAGING: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config.json',
     timeout: 5000,
   },
   APP_REMOTE_ASSETS_CONFIG: {

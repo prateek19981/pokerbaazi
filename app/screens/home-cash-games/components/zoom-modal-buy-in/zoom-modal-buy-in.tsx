@@ -12,6 +12,7 @@ import { useStores } from '@models'
 
 import { ZoomModalBuyInComponentProps } from './zoom-modal-buy-in.props'
 import { makeStyles } from './zoom-modal-buy-in.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const screenId = 'PokerModalTopup'
 
@@ -405,8 +406,24 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     zoomGameBuyIn.current?.show()
     let updatedData
     try { // No need to join lobby again in case of join similar
-      await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+
+      // eslint-disable-next-line no-async-promise-executor
+      const joinZoomLobby = new Promise(async resolve => {
+        const backupJoinZoomLobby = setTimeout(_ => {
+          resolve(store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress))
+          Logger.error("Backup joinZoomLobby being called")
+        }, 3000)
+        const realJoinZoomLobby = await store.PokerTables.joinZoomLobby(zoomGameSelected.current.roomName, zoomGameSelected.current.serverAddress)
+        resolve(realJoinZoomLobby)
+        clearTimeout(backupJoinZoomLobby)
+      })
+
+      Logger.info('zoom-modal-buy-in', 'Going to join zoom lobby')
+      await joinZoomLobby
+      Logger.info('zoom-modal-buy-in', 'joined zoom lobby')
+      Logger.info('zoom-modal-buy-in', 'Going to get user balance info')
       const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+      Logger.info('zoom-modal-buy-in', 'Got user balance info', response)
       updatedData = { ...data, ...response }
     } catch (e) {
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: e }
@@ -423,7 +440,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     Keyboard.dismiss()
     zoomGameBuyIn.current?.hide()
     store.PokerTables.setZoomBuyInOpen(false)
-    const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === zoomGameSelected.current.roomName) ?? false
+    const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === zoomGameSelected.current?.roomName) ?? false
     handleModal && !openedLobbyTables && store.PokerTables.leaveZoomLobby()
     hideLoader()
     hideModalLoader()

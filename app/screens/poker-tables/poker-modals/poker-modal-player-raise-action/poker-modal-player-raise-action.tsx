@@ -99,6 +99,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         value = values.min
       } else if (value > (checkVal(values.max))) {
         value = values.max
+      } else {
+        value = Math.ceil(value)
       }
 
       return value
@@ -151,10 +153,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const getRaisePresetLabels = () => {
       let presetLabels
-      Logger.error('getRaisePresetLabels callAmount - ', callAmount)
-      Logger.error('getRaisePresetLabels isPotOpen - ', isPotOpen(callAmount))
-      Logger.error('getRaisePresetLabels currentBetAmount - ', gameState.state?.currentBetAmount)
-      Logger.error('getRaisePresetLabels flopState - ', gameState.state?.flopState)
       if (isPotOpen(callAmount)) {
         presetLabels = store.PokerTables.pokerTableSettings.currentSettings.preFlop
           .map((raiseOption, index) => {
@@ -188,7 +186,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             })
           })
       }
-      Logger.error('PRESET_LABELS', presetLabels)
       return presetLabels
     }
 

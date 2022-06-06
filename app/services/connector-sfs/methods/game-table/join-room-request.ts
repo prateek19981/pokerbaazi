@@ -22,10 +22,14 @@ export default async function joinRoomRequest(this: SfsConnector, roomName) {
               roomManager.getRoomUsingRoomId(evtParams.room.name)?.roomHandler.setRoomData(this.sfs, evtParams.room)
             }
           }
+          Logger.info(`onRoomJoined resolve success 1`)
           resolve({ success: true })
+          Logger.info(`onRoomJoined resolve success 2`)
         } catch (e) {
           Logger.log(`${JSON.stringify(e)}-${e}- onRoomJoined err`)
+          Logger.info(`onRoomJoined resolve failed 1`)
           resolve({ success: false })
+          Logger.info(`onRoomJoined resolve failed 2`)
         }
         Logger.log(`onRoomJoined resolve - RoomName: ${evtParams.room.name} - Address: ${this.address}`)
       },

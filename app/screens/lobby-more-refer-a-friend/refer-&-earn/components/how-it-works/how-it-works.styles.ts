@@ -32,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   EarnMoreText: {
     color: isDark ? colors.palette.yellow0A : colors.palette.blue67,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     fontSize: 12
   },
 

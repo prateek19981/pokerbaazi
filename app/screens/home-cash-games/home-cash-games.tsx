@@ -274,7 +274,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
           )}
         </View>
       </CustomImageBackground>
-      {!isFetchingData && <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
+      {!isFetchingData &&
+        store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled &&
+        <ZoomModalBuyIn ref={zoomGameBuyInRef} />}
+
     </View>
   )
 })

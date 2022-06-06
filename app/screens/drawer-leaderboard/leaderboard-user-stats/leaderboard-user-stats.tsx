@@ -10,7 +10,8 @@ import { LeaderboardDetails } from './components/leaderboard-winning-details/lea
 
 import { makeStyles } from './leaderboard-user-stats.styles'
 import { useStores } from '@models'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
+import { LeaderboardGameType } from '@constants'
 
 interface LeaderboardUserStatsProps {}
 
@@ -120,6 +121,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
     setLoading(true)
     await store.LeaderboardStore.getLeaderboardWinningLedger(0)
     await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
+    await store.LeaderboardStore.fetchLeaderboardData('My leaderboard winnings', LeaderboardGameType.Cash)
     setLoading(false)
   }).current
 

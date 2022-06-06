@@ -13,6 +13,7 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
+import { config } from '@config'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -203,8 +204,16 @@ const AddCashCardView = observer(({ amount }: any) => {
       </CustomTouchableOpacity>
 
       <Text style={styles.DescriptiveText}>
-        To play In PokerBaazi, you need to be 18 years or above, and not a resident of
-        <Text style={styles.DescriptiveRedText}> {getBannedStateText()}</Text>
+        By clicking on Add Cash you agree that you are 18+ years of age, will play responsibly and abide by PokerBaazi’s
+        <Text
+          style={styles.DescriptiveRedText}
+          onPress={() => {
+            navigation.navigate('BrowserView', { uri: config.TERMS_OF_USE, title: 'Terms of Use' })
+          }}
+        >
+          {' '}
+          terms and conditions
+        </Text>
       </Text>
     </CardView>
   )

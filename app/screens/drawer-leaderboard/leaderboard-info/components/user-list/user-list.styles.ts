@@ -303,7 +303,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PodiumPrize: {
     alignSelf: 'center',
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center',
     lineHeight: 20,
@@ -351,7 +351,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   LICPrizeText: {
     fontSize: 14,
-    fontFamily: fonts.bold,
+    fontFamily: fonts.medium,
   },
   LICFirstPlacePrizeText: {
     color: colors.palette.yellowA6,
