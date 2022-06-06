@@ -132,7 +132,12 @@ export const userInitialData = {
   postSignupBonusCode: {
     isBonusApplicable: false,
     bonusExpiry: ""
-  }
+  },
+  isUsernameUpdateConfirmationVisible: false,
+  isUpdateUsernameLoading: false,
+  isUpdateUsernameModalVisible: true,
+  newUsername: '',
+  usernameErrorMessage: ''
 }
 
 export const UserStoreData = {
@@ -203,7 +208,12 @@ export const UserStoreData = {
   postSignupBonusCode: {
     isBonusApplicable: false,
     bonusExpiry: ""
-  }
+  },
+  isUsernameUpdateConfirmationVisible: false,
+  isUpdateUsernameLoading: false,
+  isUpdateUsernameModalVisible: true,
+  newUsername: '',
+  usernameErrorMessage: ''
 }
 
 export const KycStep = {

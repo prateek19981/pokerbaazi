@@ -30,9 +30,8 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
 // import { Logger } from '../../services/logger'
-import { UsernameNudge } from './components/username-nudge/username-nudge'
-import { styles } from './components/username-nudge/username-nudge.styles'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
+import { UsernameUpdateConfirmationModal } from './components/username-update-confirmation-modal/username-update-confirmation-modal'
 
 const recentlyPlayedCache = {}
 
@@ -41,7 +40,6 @@ export interface LobbyHomeNewProps {
   toolTip?: boolean
 }
 
-const screenId = 'lobby-home'
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
@@ -54,9 +52,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoaded, setLoaded] = useState(false)
-  const [isUpdateUsernameLoading, setIsUpdateUsernameLoading] = useState(false)
-  const [isUpdateUsernameModalVisible, setIsUpdateUsernameModalVisible] = useState(true)
-  const [usernameErrorMessage, setUsernameErrorMessage] = useState('')
   const isInitialDataFetched = useRef(false)
 
   const { homeConfig } = store.AppStaticConfigStore
@@ -65,11 +60,18 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const { recentlyPlayedCashGames } = store.PokerTables
 
-  const { avatarImage, saveUsername } = store.AuthStore
+  const { avatarImage } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
-  const { ftdBonus, userNameDetails, changeUserNameStatusDetails } = store.UserStore
+  const {
+    ftdBonus,
+    userNameDetails,
+    isUpdateUsernameModalVisible,
+    isUpdateUsernameLoading,
+    setNewUsername: setUsername,
+    setUsernameUpdateConfirmationVisible
+  } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
@@ -538,38 +540,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }
 
+  useEffect(() => {
+    console.log(' isUpdateUsernameModalVisible ===> ', isUpdateUsernameModalVisible);
+
+  }, [isUpdateUsernameModalVisible])
+
   const handleUpdateUsername = (newUsername) => {
-    store.ToasterStore.showDialog({
-      status: DIALOG_STATE.REQUESTED,
-      message: translate('userProfile.updateUsername') + ` "${newUsername}"`,
-      note: translate("userProfile.updateUsernameNote"),
-      buttons: [
-        {
-          actionText: 'CANCEL',
-          action: () => { setIsUpdateUsernameModalVisible(true) },
-          style: { button: styles.CancelButton, text: styles.CancelButtonText }
-        },
-        {
-          actionText: 'CONFIRM',
-          action: async () => {
-            setIsUpdateUsernameLoading(true)
-            const resp = await store.UserStore.updateProfileDetails(screenId, {
-              username: newUsername
-            })
-            setIsUpdateUsernameLoading(false)
-            if (resp?.error) {
-              setIsUpdateUsernameModalVisible(true)
-              setUsernameErrorMessage(resp?.error)
-            } else {
-              changeUserNameStatusDetails()
-              saveUsername(newUsername)
-            }
-          },
-        },
-      ]
-    }, {
-      translate: false
-    })
+    setUsername(newUsername)
+    setUsernameUpdateConfirmationVisible(true)
   }
 
 
@@ -663,18 +641,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                 barStyle={'light-content'}
               />
               {renderHomeScreen()}
-              {
-                !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3
-                  ? <UsernameNudge
-                    isVisible={isUpdateUsernameModalVisible}
-                    handleUpdateUsername={handleUpdateUsername}
-                    isLoading={isUpdateUsernameLoading}
-                    setIsVisible={() => setIsUpdateUsernameModalVisible(false)}
-                    usernameErrorMessage={usernameErrorMessage}
-                    setUsernameErrorMessage={setUsernameErrorMessage}
-                  />
-                  : null
-              }
               {lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
                 <Nudge
                   title={'Add cash and head to the felts'}

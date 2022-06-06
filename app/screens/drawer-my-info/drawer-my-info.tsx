@@ -11,6 +11,7 @@ import {
   Button,
   OtpView,
   CustomTouchableOpacity,
+  CustomImage,
 } from '@components'
 import { DATE_FORMAT, Device, formatDate, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
@@ -31,6 +32,7 @@ import EditIcon from './assets/edit-icon.svg'
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
 import { DIALOG_STATE } from '@constants'
+import { images } from '../../utils/load-images/images.pokerbaazi'
 
 const GENDERS = [
   {
@@ -500,6 +502,10 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setUsernameAvailableStatus(false)
   }
 
+  const isUpdateUsernameConditionValid = () => {
+    return !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount <= 3
+  }
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
@@ -527,7 +533,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   <Field label={'Name'}
                     value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
                 </View>
-                <UsernameField label={'User name'}
+                <UsernameField label={'User Name'}
                   value={newUsername}
                   actionText={ !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount <= 3 ? getUsernameActionText() : ''}
                   onPress={ (text) => {
@@ -540,6 +546,22 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 />
                 {usernameErrorMsg !== '' && <Text style={styles.ErrorText}>{usernameErrorMsg}</Text>}
                 {usernameAvailableStatus && <Text style={[styles.ErrorText, styles.GreenText]}>{`Username Available!`}</Text>}
+                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername === userNickname && isUpdateUsernameConditionValid()  ?
+                  <View style={styles.AlertContainer}>
+                    <CustomImage source={images['image_info']} style={styles.AlertImage} />
+                    <Text style={styles.AlerText}>
+                      You can only change your username once.
+                    </Text>
+                  </View> : null
+                }
+                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername !== userNickname && isUpdateUsernameConditionValid() ?
+                  <View style={styles.AlertContainer}>
+                    <CustomImage source={images['image_info']} style={styles.AlertImage} />
+                    <Text style={styles.AlerText}>
+                      Should be 5-15 characters long and special character not allowed.
+                    </Text>
+                  </View> : null
+                }
                 {passwordStatus ? (
                   <Field label={'Password'}
                     value={'*********'}

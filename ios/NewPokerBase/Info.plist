@@ -92,6 +92,7 @@
 	<false/>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
+		<string>truesdk</string>
 		<string>whatsapp</string>
 		<string>fb</string>
 		<string>fbapi</string>

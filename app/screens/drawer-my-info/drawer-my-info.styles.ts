@@ -377,5 +377,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CancelButtonText: {
     color: colors.palette.grey646,
-  }
+  },
+
+  AlertContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    marginTop: -10,
+    alignItems: 'center'
+  },
+  AlertImage: {
+    width: 12,
+    height: 12,
+    marginRight: 5,
+    tintColor: colors.palette.redF27
+  },
+  AlerText: {
+    fontSize: 10,
+    color: colors.palette.redF27,
+    fontFamily: fonts.medium,
+    textAlign: 'left'
+  },
 })

@@ -223,7 +223,7 @@ export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswo
                   <>
                     <Text style={styles.NoOtpText}>Resend OTP</Text>
                     <View style={styles.TimerView}>
-                      <Text style={styles.TimerText}>in 0.{timerValue}s</Text>
+                      <Text style={styles.TimerText}>in 0:{timerValue}s</Text>
                     </View>
                   </>
                 ) : (

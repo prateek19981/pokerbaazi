@@ -82,7 +82,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3
               ? <TouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
                 <Text ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
-                  Edit username
+                  Edit Username
                 </Text>
                 <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
               </TouchableOpacity>
