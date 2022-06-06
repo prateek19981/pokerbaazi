@@ -42,45 +42,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 1000,
   } as ViewStyle,
 
-  ZoomBadgeContainer: {
-    position: 'absolute',
-    top: 2,
-    left: 50,
-    // overflow: 'hidden',
-    elevation: 1000,
-  } as ViewStyle,
-
-  ZoomGameTypeBadge: {
-    position: 'absolute',
-    top: 2,
-    left: 100,
-    overflow: 'hidden',
-    elevation: 1000,
-    zIndex: 100,
-    alignItems: "center",
-  } as ViewStyle,
-
-  Badge: {
-    position: 'absolute',
-    top: 2,
-    left: 105,
-    overflow: 'hidden',
-    elevation: 1000,
-    flexDirection: "row",
-    alignItems: "center",
-    zIndex: 1
-  },
-
-  ZoomBadgeText: {
-    position: "absolute",
-    left: 124,
-    top: 2,
-    overflow: 'hidden',
-    elevation: 1000,
-    zIndex: 100,
-    flexDirection: 'row',
-  } as TextStyle,
-
   CardView: {
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
@@ -122,15 +83,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 10,
     fontFamily: fonts.regular,
-  } as TextStyle,
-
-  FlashBadgeText: {
-    marginLeft: 2,
-    lineHeight: 19,
-    textAlign: 'center',
-    color: colors.palette.white,
-    fontSize: 10,
-    fontFamily: fonts.medium,
   } as TextStyle,
 
   PlaceholderContent: {
@@ -182,10 +134,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 50,
   } as ImageStyle,
 
-  RITBlock: {
+  ZoomBadge: {
     position: 'absolute',
     top: -10,
     right: 8,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  ZoomBadgeContainer: {
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
+    borderRadius: 3,
+    backgroundColor: '#2D6450',
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  FlashLogo: {
+    width: 44,
+    height: 22,
+  } as ImageStyle,
+
+  RITBlock: {
     borderRadius: 4,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
@@ -193,6 +164,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
+    marginRight: 6,
     paddingVertical: 4,
     paddingHorizontal: 12,
   } as ViewStyle,

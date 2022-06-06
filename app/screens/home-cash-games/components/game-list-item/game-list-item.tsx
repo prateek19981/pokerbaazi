@@ -9,8 +9,6 @@ import { colors, useTheme } from '@theme'
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
 import { makeStyles } from './game-list-item.styles'
-import ZoomIcon from '../../assets/round-image.svg'
-import Badge from '../../assets/rectangle.svg'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -44,24 +42,6 @@ const DataItem = (props:any) => {
   }
 }
 
-const ZoomBadge = (props: { styles: any }) => {
-  const { styles } = props
-  return (
-    <View style={styles.ZoomBadgeContainer}>
-      <View style={styles.ZoomGameTypeBadge}>
-        <ZoomIcon />
-      </View>
-      <View style={styles.Badge}>
-        <Badge width={136} height={20} />
-      </View>
-      <View style={styles.ZoomBadgeText}>
-        <Text style={styles.GameTypeBadgeText}>Fast play with </Text>
-        <Text style={styles.FlashBadgeText}>FLASH</Text>
-      </View>
-    </View>
-  )
-}
-
 const GameTypeBadge = (props:any) => {
   const { styles, gameId } = props
   const label = (GameVariants[gameId] || GameVariants[1]).toUpperCase()
@@ -85,11 +65,18 @@ const PracticeGameBadge = (props:any) => {
   )
 }
 
-const RitBadge = (props:any) => {
-  const { styles } = props
+const ZoomBadge = (props:any) => {
+  const { styles, isRit = false } = props
   return (
-    <View style={styles.RITBlock}>
-      <CustomImage source={images['rit_icon']} height={10} width={27}/>
+    <View style={styles.ZoomBadge}>
+      {isRit &&
+        <View style={styles.RITBlock}>
+          <CustomImage source={images['rit_icon']} height={10} width={27}/>
+        </View>
+      }
+      <View style={styles.ZoomBadgeContainer}>
+        <CustomImage resizeMode={'contain'} style={styles.FlashLogo} source={images['image_flash_logo']} />
+      </View>
     </View>
   )
 }
@@ -185,15 +172,13 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         </View>
 
-        { (isRit && isZoomGame) ? <RitBadge styles={styles}/> : null}
+        { isZoomGame ? <ZoomBadge isRit={isRit} styles={styles}/> : null}
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
       </CardView>
 
       <GameTypeBadge gameId={gameId} styles={styles}/>
-
-      {isZoomGame ? <ZoomBadge styles={styles}/> : null}
 
     </View>
   )
