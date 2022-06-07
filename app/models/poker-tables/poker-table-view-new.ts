@@ -333,6 +333,8 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('table-dealer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-player-extra-timer-hide', {})
           self.room.fireAnimationEvent('table-player-hand-strength-meter-hide', {})
+          self.room.fireAnimationEvent('table-player-tab-cards-hide', { timestamp: null })
+          self.room.fireAnimationEvent('table-player-tab-timer-hide', { timestamp: null })
           self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
           self.room.fireAnimationEvent('table-zoom-players-hide', {
             seatIds: self.room.userList

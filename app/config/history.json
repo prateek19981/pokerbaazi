@@ -1,5 +1,53 @@
 [
   {
+    "time": "2022-06-07T11:09:20.953Z",
+    "version": "2.2.92+staging-prod.soft",
+    "changes": [
+      "Hide top tab cards after sitout and inactivity",
+      "Deposit success pixel event"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.92.apk"
+  },
+  {
+    "time": "2022-06-07T09:37:00.690Z",
+    "version": "2.2.91+staging-prod.soft",
+    "changes": [
+      "Action buttons disappearing hotfix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.91.apk"
+  },
+  {
+    "time": "2022-06-07T09:35:19.225Z",
+    "version": "2.2.90+staging-test.soft",
+    "changes": [
+      "Action buttons disappearing hotfix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.90.apk"
+  },
+  {
+    "time": "2022-06-07T08:13:14.878Z",
+    "version": "2.2.89+staging-prod.soft",
+    "changes": [
+      "Active table badge for flash tables",
+      "Action button dissapearing issue",
+      "coins enquiry start date issue fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.89.apk"
+  },
+  {
+    "time": "2022-06-06T12:44:16.312Z",
+    "version": "2.2.88+staging-prod.soft",
+    "changes": [
+      "Player count in zoom stats"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.88.apk"
+  },
+  {
     "time": "2022-06-06T11:19:31.244Z",
     "version": "2.2.87+staging-prod.soft.force",
     "changes": [

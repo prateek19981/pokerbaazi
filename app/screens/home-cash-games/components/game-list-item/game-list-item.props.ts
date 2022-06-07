@@ -25,4 +25,5 @@ export interface ListItemProps {
   index?: number
   isPlaceholder: boolean
   gameListType?: GAME_LIST_TYPE
+  activeTableCount?: number
 }

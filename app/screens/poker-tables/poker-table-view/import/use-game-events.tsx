@@ -593,7 +593,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
       } else if (event === 'table-player-advance-action-hide') {
         modals.advanceAction.current?.hide()
-        modals.raiseAction.current?.hide()
+        // TODO: To check: Why was this added, below line causes raise action to disappear when user's extra time starts
+        // modals.raiseAction.current?.hide()
       } else if (event === 'table-zoom-game-advance-action-hide') {
         modals.advanceAction.current?.hideAdvanceActions()
       } else if (event === 'table-player-advance-action-reset-checkbox') {

@@ -29,8 +29,8 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
   const styles = makeStyles(colors, isDark)
 
   const rootStore = useStores()
-  const [startDate, setStartDate] = useState( subtractFromDate( null, 30, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD ) )
-  const [endDate, setEndDate] = useState(formatDate(null , DATE_FORMAT.YYYY_MM_DD))
+  const [startDate, setStartDate] = useState(subtractFromDate(null, 30, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD))
+  const [endDate, setEndDate] = useState(formatDate(null, DATE_FORMAT.YYYY_MM_DD))
   const [isStartDatePickerVisible, setStartDatePickerVisibility] = useState(false)
   const [isEndDatePickerVisible, setEndDatePickerVisibility] = useState(false)
   const { postUserCoinSummary, totalCoins, isLoadingCoinsEnquiry } = rootStore.UserStore
@@ -49,7 +49,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
   const handleStartDateConfirm = (date) => {
 
-    const selectedStartDate = formatDate(null , DATE_FORMAT.YYYY_MM_DD)
+    const selectedStartDate = formatDate(date, DATE_FORMAT.YYYY_MM_DD)
     hideStartDatePicker()
     const selectedEndDate = selectedStartDate > endDate ? selectedStartDate : endDate
     setEndDate(selectedEndDate)
@@ -59,7 +59,7 @@ export const CashierCoinEnquiry: React.FunctionComponent<CashierCoinEnquiryProps
 
   const handleEndDateConfirm = (date) => {
 
-    const selectedEndDate = formatDate(date , DATE_FORMAT.YYYY_MM_DD)
+    const selectedEndDate = formatDate(date, DATE_FORMAT.YYYY_MM_DD)
     hideEndDatePicker()
     const selectedStartDate = selectedEndDate < startDate ? selectedEndDate : startDate
     setEndDate(selectedEndDate)

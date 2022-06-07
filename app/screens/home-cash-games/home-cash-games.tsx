@@ -270,6 +270,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 onItemPress={onPress}
                 showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 gameListType={gameListType}
+                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
               />
           )}
         </View>

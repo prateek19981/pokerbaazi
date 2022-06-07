@@ -312,5 +312,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 10,
     color: colors.palette.greyD4D,
     marginRight: 15
+  } as TextStyle,
+
+  PixelEventContainer: {
+    display: 'none'
   }
 })

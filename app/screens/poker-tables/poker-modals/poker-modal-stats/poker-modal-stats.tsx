@@ -246,10 +246,24 @@ const PokerModalStatsComponent = memo(
               <Text style={styles.HeaderText}>
                 {translate('pokerTable.gameResults')}
               </Text>
+              {
+                isZoom ? (
+                  <View style={styles.PlayerCountContainer}>
+                    <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+                    <Text style={styles.PlayerCountText}>{sortedProfitList.length}</Text>
+                  </View>
+                ) : null
+              }
             </View>
-            <Text style={styles.AntiBankingTimeText}>
-              {translate('pokerTable.antiBankingTime').replace('__TIME__', time)}
-            </Text>
+            {
+              isZoom
+                ? null
+                : (
+                    <Text style={styles.AntiBankingTimeText}>
+                      {translate('pokerTable.antiBankingTime').replace('__TIME__', time)}
+                    </Text>
+                  )
+            }
             <View style={[styles.ListHeaderContainer, styles.PV8]}>
               <Text numberOfLines={1} style={styles.ListHeaderTextLeft}>
                 {translate('pokerTable.player')}
