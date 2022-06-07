@@ -279,4 +279,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     borderTopRightRadius: CARD_BORDER_RADIUS,
   } as ImageStyle,
+
+  PlayingIconWrapper: {
+    backgroundColor: colors.palette.green35,
+    height: 20,
+    flexDirection: 'row',
+    paddingHorizontal: 6,
+    borderRadius: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    top: 6,
+    marginLeft: 8,
+  } as ViewStyle,
+
+  PlayingIcon: {
+    height: 10,
+    width: 10,
+  } as ImageStyle,
+
+  PlayingIconValue: {
+    color: colors.palette.white,
+    marginLeft: 4,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+  } as TextStyle,
 })

@@ -21,7 +21,8 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, imageSource, label, value, containerStyle, styles } = props
+  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
+  const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
   if (type === 'big-label') {
     return (
       <View style={containerStyle}>
@@ -35,7 +36,18 @@ const DataItem = (props:any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-        <Text style={styles.ContentValue}>{value}</Text>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={styles.ContentValue}>{value}</Text>
+          { showActiveTableBadge
+            ? (
+                <View style={styles.PlayingIconWrapper} >
+                  <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
+                  <Text style={styles.PlayingIconValue}>{activeTableCount}</Text>
+                </View>
+              )
+            : null
+          }
+        </View>
         <Text style={styles.ContentText}>{label}</Text>
       </View>
     )
@@ -101,7 +113,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME } = props
+  const { item, onPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0 } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName } = item
 
@@ -123,6 +135,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
+      activeTableCount
     },
     {
       key: 'playing',
@@ -131,6 +144,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
+      activeTableCount
     },
     isPracticeGame ? {
       key: 'min-buy-in',
@@ -138,6 +152,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: 'FREE',
       label: 'Buy-in',
       containerStyle: styles.BottomContentFree,
+      activeTableCount
     } : {
       key: 'min-buy-in',
       type: 'default',
@@ -145,6 +160,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
+      activeTableCount
     }
   ]
 

@@ -2,7 +2,7 @@ import React, { memo, useCallback } from 'react'
 import { View, ViewStyle } from 'react-native'
 
 import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
-import { Device, images } from '@utils'
+import { Device, images, countOccurrences } from '@utils'
 import { translate } from '@translate'
 
 import { GameListItem } from '../game-list-item/game-list-item'
@@ -21,16 +21,17 @@ export interface GameListProps {
   flatListStyle?,
   gameListType?: GAME_LIST_TYPE,
   keyExtractor?
+  openTablesConfigIds?
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType}/>
+      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     },
-    [onItemPress],
+    [onItemPress, openTablesConfigIds],
   )
 
   return (

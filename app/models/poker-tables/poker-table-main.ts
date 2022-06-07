@@ -280,6 +280,10 @@ const pokerTableMainViews = (self) => ({
     return self.openTables.map((table) => table.roomId)
   },
 
+  get openTablesConfigIds() {
+    return self.openTables?.map((table) => table?.zoomConfigId || -1) || []
+  },
+
   get isReady() {
     let result = true
     self.openTables.forEach((table: any) => {
