@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-06-07T12:56:24.607Z",
+    "version": "2.2.93+staging-test.soft",
+    "changes": [
+      "Turbo cash tag added",
+      "CT events added for testing"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.93.apk"
+  },
+  {
     "time": "2022-06-07T11:09:20.953Z",
     "version": "2.2.92+staging-prod.soft",
     "changes": [
