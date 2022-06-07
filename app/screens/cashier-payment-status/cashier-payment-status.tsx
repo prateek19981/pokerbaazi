@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -125,6 +125,12 @@ export const CashierPaymentStatus = observer(() => {
       trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
     }
   }, [fppBonus])
+
+  useEffect(() => {
+    if (isFtd && paymentStatus === PAYMENT_STATUS.SUCCESS) {
+      trackEventCleverTap(TRACK_EVENTS.FIRST_DEPOSIT, store.AuthStore)
+    }
+  }, [paymentStatus])
 
   const isRcbExist = !!(rcb + '').trim()
   return (

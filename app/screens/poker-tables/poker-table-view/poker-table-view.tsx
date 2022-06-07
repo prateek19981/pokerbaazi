@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomImage, CustomImageBackground } from '@components'
-import { Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -268,6 +268,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
           eventName = gameState.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
         }
         trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
+        !Device.isFree && !gameState.state.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
 
       } else if (table.connected && table.initialized && table.pointsReady && table.blocksReady) {
 

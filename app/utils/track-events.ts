@@ -166,7 +166,13 @@ export const TRACK_EVENTS = {
   POKER_FREE_VIP_CLICKED: "VIP_banner_clicked",
 
   // APP OPEN SCRIPT
-  TVC_CAMPAIGN: "tvc_campaign"
+  TVC_CAMPAIGN: "tvc_campaign",
+
+  // Clevertap Events
+  COMPLETE_REGISTRATION: "complete_registration",
+  FIRST_DEPOSIT: "first_deposit",
+  JOIN_CASH_TABLE_SUCCESS: "join_cash_table_success",
+  TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess"
 }
 
 const parseString = (value:any) => {
