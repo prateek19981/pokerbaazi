@@ -771,6 +771,7 @@ export const images = {
   'image_ftd_release': getSource(require('../../components/how-to-card/assets/image-ftd-release.png')),
   'my_career_score': getSource(require('../../screens/lobby-game-profile/assets/score.png')),
   'my_career_clock': getSource(require('../../screens/lobby-game-profile/assets/clock.png')),
+  'image_turbo_tag': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag.png')),
 
   'secure_check': getSource(require('../../screens/guest-login-credentials/assets/secure_check.png')),
   'logo_with_title': getSource(require('../../screens/guest-login-mobile-number/assets/logo_with_title.png')),

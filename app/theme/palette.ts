@@ -440,6 +440,7 @@ export const palette = {
   redFE5: '#FE5569',
   redE0: '#E04C3B',
   redFF5: '#FF565E',
+  red0F: '#E4130F',
   redF27: '#F27618',
   redD74: '#D7443A',
 
