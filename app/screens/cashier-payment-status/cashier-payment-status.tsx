@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -17,6 +17,8 @@ import { makeStyles } from './cashier-payment-status.styles'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
+import { BrowserView } from '../browser-view'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -136,6 +138,15 @@ export const CashierPaymentStatus = observer(() => {
         <View style={styles.FullFlex}>
           {paymentStatus === PAYMENT_STATUS.SUCCESS ? (
             <View style={styles.CenterFlex}>
+              <View style={styles.PixelEventContainer}>
+                <BrowserView route={{
+                  params: {
+                    uri: Device.isProd ? translate('cashier.fbPixelEvent').replace('DEPOSIT_AMOUNT', totalAmount) : "",
+                    showHeader: false,
+                    shouldStartLoad: false
+                  },
+                }}/>
+              </View>
               <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true} />
             </View>
           ) : (
