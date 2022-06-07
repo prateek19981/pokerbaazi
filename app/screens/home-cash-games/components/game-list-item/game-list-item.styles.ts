@@ -282,9 +282,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PlayingIconWrapper: {
     backgroundColor: colors.palette.green35,
-    height: 20,
+    height: 18,
     flexDirection: 'row',
-    paddingHorizontal: 6,
+    paddingHorizontal: 4,
     borderRadius: 4,
     alignItems: 'center',
     justifyContent: 'center',
@@ -294,14 +294,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PlayingIcon: {
-    height: 10,
-    width: 10,
+    height: 8,
+    width: 8,
   } as ImageStyle,
 
   PlayingIconValue: {
     color: colors.palette.white,
     marginLeft: 4,
     fontFamily: fonts.medium,
-    fontSize: 14,
+    fontSize: 12,
   } as TextStyle,
 })
