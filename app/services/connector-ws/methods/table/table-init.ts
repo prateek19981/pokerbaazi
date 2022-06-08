@@ -2,6 +2,7 @@ import { Sentry } from '../../../sentry'
 import { TableConnector } from '../../connector'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -208,6 +209,7 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
+  Logger.info('getTurnInfo init', source)
   const timerResponse = source.timerResponse
 
   if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId === timerResponse.userId) {
@@ -219,7 +221,12 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionsValues.check)
 
     if (this.parseBool(actionsValues.raised)) {
-      result.raise = { min: this.parseInt(actionsValues.scrollMinVal), max: this.parseInt(actionsValues.scrollMaxVal) }
+      result.raise = {
+        min: this.parseInt(actionsValues.scrollMinVal),
+        max: this.parseInt(actionsValues.scrollMaxVal),
+        roundMaxBet: this.parseInt(source.roundMaxBet),
+        totalPotAmount: this.parseInt(source.totalPotAmount)
+      }
     } else {
       result.raise = null
     }

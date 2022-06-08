@@ -100,6 +100,10 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
       {(cards || []).map((card, index) => {
         const typeOfCard = getCardType(card.cardNo)
         const SVG = cardTypeImage(typeOfCard)
+        let shouldShow = false
+        if (card.cardNo !== "" && card.cardNo === selectedCard) {
+          shouldShow = true
+        }
         return (
           <ScrollableItem
             key={`card-${index}`}
@@ -135,7 +139,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                     onPayPress({ ...card, cvv })
                   }
                 }}
-                shouldShow={card.cardNo === selectedCard}
+                shouldShow={shouldShow}
               />
             </View>
           </ScrollableItem>

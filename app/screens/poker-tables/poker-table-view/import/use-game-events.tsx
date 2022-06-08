@@ -573,8 +573,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
         if (modals.raiseAction.current && !modals.raiseAction.current.isRaiseActionVisible()) {
           modals.playerAction.current?.show(params)
+          modals.raiseAction.current?.setData(params)
         }
-        modals.raiseAction.current?.setData(params)
       } else if (event === 'table-zoom-game-user-action') {
         if (!params.actionIdList || (params.actionIdList.length === 1 && params.actionIdList.includes(3))) {
           modals.advanceAction.current?.hideZoomAction()
