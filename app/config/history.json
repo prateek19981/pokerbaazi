@@ -28,7 +28,7 @@
   },
   {
     "time": "2022-06-07T14:02:40.347Z",
-    "version": "2.2.94+release.soft",
+    "version": "2.2.94+release.soft.force",
     "changes": [
       "Fixed a bug where sometimes your action buttons would disappear when your time bank gets activated",
       "We have made the game table a little bigger so that its easy for you to play your best",
@@ -243,7 +243,7 @@
   },
   {
     "time": "2022-05-30T14:32:53.894Z",
-    "version": "2.2.72+release.hard",
+    "version": "2.2.72+release.hard.force",
     "changes": [
       "Performance improvements & bug fixes"
     ],
@@ -410,7 +410,7 @@
   },
   {
     "time": "2022-05-18T07:51:21.336Z",
-    "version": "2.2.50+release.soft",
+    "version": "2.2.50+release.soft.force",
     "changes": [
       "With the temperatures rising 🌡️, stay cool and calm with the all new Zen Mode table theme 🧘🧘‍♀"
     ]
