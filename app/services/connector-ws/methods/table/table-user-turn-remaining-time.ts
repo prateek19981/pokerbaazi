@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function getTimerName(this: TableConnector, response: any) {
   const source = response.classObj
@@ -25,6 +26,7 @@ function getStatusName(this: TableConnector, response: any) {
 
 function getTurnInfo(this: TableConnector, response: any) {
   const source = response.classObj
+  Logger.info('getTurnInfo timer', source)
 
   if (source.playing && source.showList) {
     const result = {
@@ -41,7 +43,12 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionList.check)
 
     if (this.parseBool(actionList.raised)) {
-      result.raise = { min: this.parseInt(actionList.scrollMinVal), max: this.parseInt(actionList.scrollMaxVal) }
+      result.raise = {
+        min: this.parseInt(actionList.scrollMinVal),
+        max: this.parseInt(actionList.scrollMaxVal),
+        roundMaxBet: this.parseInt(source.roundMaxBet),
+        totalPotAmount: this.parseInt(source.totalPotAmount)
+      }
     } else {
       result.raise = null
     }

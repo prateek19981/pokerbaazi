@@ -7,11 +7,13 @@ import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 export const styles = StyleSheet.create({
 
   Container: {
-    position: 'absolute',
     left: 0,
     right: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
+    display: 'none',
+    position: 'relative',
+    opacity: 0
   } as ViewStyle,
 
   SubContainer: {

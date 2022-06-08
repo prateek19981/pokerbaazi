@@ -1,13 +1,52 @@
 [
   {
-    "time": "2022-06-07T12:56:24.607Z",
-    "version": "2.2.93+staging-test.soft",
+    "time": "2022-06-08T09:47:30.167Z",
+    "version": "2.2.97+staging-prod.hard",
     "changes": [
-      "Turbo cash tag added",
-      "CT events added for testing"
+      "iOS sound fix (Not sure, if this works)"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.93.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.97.apk"
+  },
+  {
+    "time": "2022-06-08T09:31:46.507Z",
+    "version": "2.2.96+staging-prod.soft",
+    "changes": [
+      "Raise bar logics refactored"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.96.apk"
+  },
+  {
+    "time": "2022-06-08T03:03:24.965Z",
+    "version": "2.2.95+staging-prod.hard",
+    "changes": [
+      "Staging Prod for iOS"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.95.apk"
+  },
+  {
+    "time": "2022-06-07T14:02:40.347Z",
+    "version": "2.2.94+release.soft.force",
+    "changes": [
+      "Fixed a bug where sometimes your action buttons would disappear when your time bank gets activated",
+      "We have made the game table a little bigger so that its easy for you to play your best",
+      "Just in case you did not notice, we introduced a new game variant - ⚡Flash⚡",
+      "Weak Hand? - Play on ⚡Flash⚡ tables, Fold and get auto switched to a new table for a new hand immediately",
+      "Also, Paani peene ka reminder while you install this update"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.94.apk"
+  },
+  {
+    "time": "2022-06-07T13:44:55.870Z",
+    "version": "2.2.93+staging-prod.soft.force",
+    "changes": [
+      "Keyboard issue in adnroid fixed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.93.apk"
   },
   {
     "time": "2022-06-07T11:09:20.953Z",
@@ -204,7 +243,7 @@
   },
   {
     "time": "2022-05-30T14:32:53.894Z",
-    "version": "2.2.72+release.hard",
+    "version": "2.2.72+release.hard.force",
     "changes": [
       "Performance improvements & bug fixes"
     ],
@@ -371,7 +410,7 @@
   },
   {
     "time": "2022-05-18T07:51:21.336Z",
-    "version": "2.2.50+release.soft",
+    "version": "2.2.50+release.soft.force",
     "changes": [
       "With the temperatures rising 🌡️, stay cool and calm with the all new Zen Mode table theme 🧘🧘‍♀"
     ]
