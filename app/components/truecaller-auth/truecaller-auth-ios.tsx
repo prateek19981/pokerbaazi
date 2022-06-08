@@ -52,10 +52,10 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
 
   useEffect(() => {
     if(authError) {
-      Sentry.log(`truecaller-ios-error-${JSON.stringify(authError)}`)
+      Sentry.log(`truecaller-ios-error-${authError.toString()}`)
     }
   }, [authError])
-  
+
   const authenticateSDK = () => {
     initiatedEvent && initiatedEvent()
     authenticate()

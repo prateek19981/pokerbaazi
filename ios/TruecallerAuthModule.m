@@ -165,7 +165,9 @@ NSMutableString *signatureAlgorithm;
 - (void)didFailToReceiveTrueProfileWithError:(nonnull TCError *)error
 {
   NSLog(@" profileResponse %@", error);
-  [self sendEventWithName:@"didReceiveTrueProfileResponseError" body:error];
+  NSMutableDictionary *errorDetails=[[NSMutableDictionary alloc]init];
+  [errorDetails setValue: error.localizedDescription forKey:@"error"];
+  [self sendEventWithName:@"didReceiveTrueProfileResponseError" body:errorDetails];
 
 }
 @end

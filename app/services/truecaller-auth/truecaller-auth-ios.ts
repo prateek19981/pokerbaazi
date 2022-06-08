@@ -47,7 +47,7 @@ export const useTruecallerAuthIOS = () => {
 
     TruecallerAuth.on(TRUECALLEREvent.TrueProfileResponseError, (error) => {
         setAuthData('')
-        const err = error[Object.keys(error)[0]]
+        const err = error[Object.keys(error)[0]] || 'errorNotLogged'
         setAuthError(err)
     });
 

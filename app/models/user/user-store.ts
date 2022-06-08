@@ -533,6 +533,8 @@ export const UserModel = types
           self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: data?.message,
+          }, {
+            translate: false
           })
         }
         return {data: data, error: ''}

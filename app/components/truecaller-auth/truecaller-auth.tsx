@@ -29,6 +29,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const [authError, setAuthError] = useState('')
   const [authData, setAuthData] = useState({})
   const store = useStores()
+  const { updateTruecallerOcurredStatus, truecallerPopupOccured = false } = store.AuthStore
 
   const handleAuthenticate = async (buttonClicked = false) => {
     buttonClicked && initiatedEvent && initiatedEvent()
@@ -55,14 +56,11 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   }
 
   useEffect(() => {
-    if(!errorStatus) {
-      (async () => {
-        if (await TruecallerAuthService.isSDKUsable()) {
-          handleAuthenticate()
-        }
-      })()
+    if(!errorStatus && !truecallerPopupOccured) {
+      handleAuthenticate()
+      updateTruecallerOcurredStatus()
     }
-  }, [errorStatus])
+  }, [errorStatus])  
 
   return (
     <>

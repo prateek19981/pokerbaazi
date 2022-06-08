@@ -47,7 +47,7 @@ export const PostSignupBonus = (props: Props) => {
       buttons: [
         {
           actionText: 'OKAY',
-          action: () => { store.UserStore.getProfileDetails(screenId, ['post_signup_bonus_code']) },
+          action: () => {  },
         },
       ]
     }, {
@@ -71,6 +71,7 @@ export const PostSignupBonus = (props: Props) => {
     } else {
       trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore)
       navigation.goBack(null)
+      store.UserStore.getProfileDetails(screenId, ['post_signup_bonus_code'])
       if (!apiResp?.data?.message) {
         handleBonusCodeToaster()
       }

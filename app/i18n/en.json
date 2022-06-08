@@ -286,7 +286,7 @@
     "postSignupBonusCodeMsg": "Note: Code can be applied before ",
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
-    "truecallerNotLoggedInError": "Please login to your Truecaller account or login using Phone number"
+    "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started"
   },
 
   "authApi": {

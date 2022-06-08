@@ -65,7 +65,8 @@ const authInstance = () => ({
   isLoginError: false,
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
-  referralCode: ''
+  referralCode: '',
+  truecallerPopupOccured: false
 })
 
 const authViews = (self) => ({
@@ -568,6 +569,10 @@ const authSessionActions = (self) => ({
       'device_token': data.deviceToken,
       'firebase_token': data.firebaseToken
     })
+  }),
+
+  updateTruecallerOcurredStatus: flow(function* () {
+    self.truecallerPopupOccured = true
   })
 })
 
