@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-06-08T09:47:30.167Z",
+    "version": "2.2.97+staging-prod.hard",
+    "changes": [
+      "iOS sound fix (Not sure, if this works)"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.97.apk"
+  },
+  {
     "time": "2022-06-08T09:31:46.507Z",
     "version": "2.2.96+staging-prod.soft",
     "changes": [
