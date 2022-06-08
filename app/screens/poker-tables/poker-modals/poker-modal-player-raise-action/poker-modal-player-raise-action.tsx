@@ -13,6 +13,9 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
 import { styles } from './poker-modal-player-raise-action.styles'
 
+const ALL_IN_LABEL = `All-in`
+const POT_LABEL = `Pot`
+
 export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlayerRaiseActionProps> = memo(
   forwardRef((props, ref) => {
     const { table, onCloseModal } = props
@@ -35,20 +38,35 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [callAmount, setCallAmount] = useState(0)
 
     const step = useRef(Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1))))
-    const values = useRef({ min: 0, max: 1, }).current
+    const values = useRef({
+      min: 0,
+      max: 1,
+      roundMaxBet: (callAmount || 0) + (gameState.state?.currentBetAmount || 0),
+      totalPotAmount: gameState.state?.gameTotalPotAmount || 0
+    }).current
     let prevSliderValue = useRef(0).current
 
     const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
-    const opacity = useRef(new Animated.Value(0)).current
 
     const setData = useRef((data) => {
+      Logger.info('raise data', data)
       const { raise, callAmount } = data
       if (raise) {
-        const { min, max } = raise
+        const { min, max, roundMaxBet = 0, totalPotAmount = 0 } = raise
         values.min = Math.ceil(min)
         values.max = Math.ceil(max)
+        if (roundMaxBet) {
+          values.roundMaxBet = roundMaxBet
+        } else {
+          values.roundMaxBet = (callAmount || 0) + (gameState.state?.currentBetAmount || 0)
+        }
+        if (totalPotAmount) {
+          values.totalPotAmount = totalPotAmount
+        } else {
+          values.totalPotAmount = gameState.state?.gameTotalPotAmount
+        }
         prevSliderValue = 0
         step.current = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)))
         setRaiseValue(Math.ceil(min))
@@ -57,15 +75,13 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
 
     const hide = useRef(() => {
-      opacity.setValue(0)
       isRaiseVisible.current = false
-      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
+      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative', opacity: 0 } })
     }).current
 
     const show = useRef(() => {
       isRaiseVisible.current = true
-      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
-      opacity.setValue(1)
+      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
     }).current
 
     const isRaiseActionVisible = () => {
@@ -152,45 +168,41 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const getRaisePresetLabels = () => {
+      Logger.info('raise values', values)
       let presetLabels
       if (isPotOpen(callAmount)) {
         presetLabels = store.PokerTables.pokerTableSettings.currentSettings.preFlop
           .map((raiseOption, index) => {
             const raiseOptionValue = Number(raiseOption.value)
             const raiseOptionLabel = `${raiseOption.value}X`
-            const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1)
-            const value = isLastPreset && isPLO()
-              ? values.max
-              : raiseOptionValue * ((callAmount || 0) + (gameState.state?.currentBetAmount || 0))
-            const disabled = value > values.max || value > userBalance
-            const label = isLastPreset && isPLO() ? `Pot` : raiseOptionLabel
-            return ({
-              label: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? 'All-in' : label,
-              value: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? values.max : value,
-              disabled: isLastPreset && isPLO() && values.max === userBalance + gameState.state?.currentBetAmount ? false : disabled,
-            })
+            const isLastPresetPLO = store.PokerTables.pokerTableSettings.currentSettings.preFlop.length === (index + 1) && isPLO()
+            const value = isLastPresetPLO ? values.max : raiseOptionValue * values.roundMaxBet
+            const disabled = isLastPresetPLO ? false : value > values.max || value > userBalance
+            const label = isLastPresetPLO
+              ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL)
+              : raiseOptionLabel
+            return ({ label, value, disabled })
           })
       } else {
         presetLabels = store.PokerTables.pokerTableSettings.currentSettings.betOptions
           .map((betOption, index) => {
             const betOptionValue = Number(betOption.value) / 100
             const betOptionLabel = betOption.label
-            const isLastPreset = store.PokerTables.pokerTableSettings.currentSettings.betOptions.length === (index + 1)
-            const value = isLastPreset && isPLO() ? gameState.state?.gameTotalPotAmount : betOptionValue * gameState.state?.gameTotalPotAmount
-            const disabled = value > values.max || value > userBalance
-            const label = isLastPreset && isPLO() ? `Pot` : betOptionLabel
-            return ({
-              label: isLastPreset && isPLO() && values.max === userBalance ? 'All-in' : label,
-              value: isLastPreset && isPLO() && values.max === userBalance ? userBalance : value,
-              disabled: isLastPreset && isPLO() && values.max === userBalance ? false : disabled,
-            })
+            const isLastPresetPLO = store.PokerTables.pokerTableSettings.currentSettings.betOptions.length === (index + 1) && isPLO()
+            const value = isLastPresetPLO ? values.max : betOptionValue * values.totalPotAmount
+            const disabled = isLastPresetPLO ? false : value > values.max || value > userBalance
+            const label = isLastPresetPLO
+              ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL)
+              : betOptionLabel
+            return ({ label, value, disabled })
           })
       }
+      Logger.info('presetLabels', presetLabels)
       return presetLabels
     }
 
     return (
-      <Animated.View ref={raiseActionRef} style={[styles.Container, { opacity }]}>
+      <View ref={raiseActionRef} style={styles.Container}>
         <CustomTouchableOpacity onPress={onCloseModal} activeOpacity={1}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
@@ -282,7 +294,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
             </View>
           </View>
         </CustomTouchableOpacity>
-      </Animated.View>
+      </View>
     )
   })
 )
