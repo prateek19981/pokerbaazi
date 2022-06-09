@@ -7,6 +7,7 @@ import { CardView, CustomImage } from '@components'
 import {
   images,
   trackCustomEvent,
+  trackEventCleverTap,
   TRACK_EVENTS,
 } from '@utils'
 import { makeStyles } from './cashier-other-item.styles'
@@ -27,6 +28,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
       navigation.navigate(navigateTo, JSON.parse(options))
     else {
       trackCustomEvent(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
       navigation.navigate(navigateTo)
     }
   }
