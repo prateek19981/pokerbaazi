@@ -228,7 +228,7 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Reset Password'} containerStyle={{ backgroundColor: 'transparent' }} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
@@ -248,6 +248,7 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
                 onSubmitEditing={() => {}}
                 rightIcon={false}
                 isUnderline={false}
+                style={styles.InputStyle}
               />
             </View>
             <View style={[styles.MT16, styles.InputWrapper]}>
@@ -263,6 +264,7 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
                 onSubmitEditing={() => {}}
                 rightIcon={false}
                 isUnderline={false}
+                style={styles.InputStyle}
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
@@ -300,7 +302,7 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
               <Text style={styles.OTPTitleText}>
                 {`Enter OTP sent to ***${userId?.slice(4)}`}
               </Text>
-              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
+              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={true} />
               <View style={styles.MiddleContainer}>
                 <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
                 {timerValue > 0 ? (
@@ -329,14 +331,9 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 containerStyle={styles.ButtonRadius}
-                linearGradientProps={{
-                  colors: [colors.palette.green2FC, colors.palette.green44A],
-                  start: { x: 0.5, y: 0 },
-                  end: { x: 0.5, y: 1 },
-                }}
-                ViewComponent={LinearGradient}
                 disabledTitleStyle={styles.DisabledTitleStyle}
               />
+
             </View>
           </View>
         </ScrollView>

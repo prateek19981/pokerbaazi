@@ -120,21 +120,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   OtpNumberViewText: {
-    color: isDark ? colors.palette.greyD3D : colors.palette.greyD3D,
+    color: colors.palette.greyD3D,
   } as TextStyle,
 
   OutputText: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.black,
-    fontSize: 16,
+    color: colors.palette.whiteEA,
+    fontSize: 30,
     fontFamily: fonts.semibold,
     textAlign: 'center',
   } as TextStyle,
 
   OutputView: {
-    height: 32,
-    width: 32,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.white,
-    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBF,
+    height: 50,
+    width: 50,
+    backgroundColor: colors.palette.black75,
+    borderColor: colors.palette.greyBF,
     borderWidth: 1,
     justifyContent: 'center',
     borderRadius: 4

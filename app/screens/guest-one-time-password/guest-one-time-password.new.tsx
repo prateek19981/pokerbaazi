@@ -21,6 +21,7 @@ import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { makeStyles } from './guest-one-time-password.new.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface LoginOneTimePasswordScreenProps {
   route: {
@@ -70,8 +71,8 @@ export const Otp = (props) => {
 
   const isFocus = (index) => {
     return hasFocus && index === value.length
-      ? { borderColor: '#041B67', borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
+      ? { borderColor: colors.palette.white, borderBottomWidth: 1 }
+      : { borderBottomWidth: 1, borderColor: colors.palette.black15 }
   }
 
   const copyClipboard = async () => {
@@ -192,10 +193,10 @@ export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswo
     }
 
     return (
-      <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
+      <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
         <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
         <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : null}
+          behavior={Device.isIOS ? 'padding' : null}
           style={styles.KeyboardView}
         >
           {isLoading ? (
@@ -221,9 +222,9 @@ export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswo
               <View style={styles.MiddleContainer}>
                 {timerValue > 0 ? (
                   <>
-                    <Text style={styles.NoOtpText}>Resend OTP</Text>
+                    <Text style={styles.NoOtpText}>Request a new OTP in</Text>
                     <View style={styles.TimerView}>
-                      <Text style={styles.TimerText}>in 0:{timerValue}s</Text>
+                      <Text style={styles.TimerText}>{timerValue}s</Text>
                     </View>
                   </>
                 ) : (

@@ -7,7 +7,7 @@ import {
   ScreenHeader,
   Button,
   CustomTouchableOpacity,
-  CustomImageBackground,
+  CustomImageBackground, CustomImage,
 } from '@components'
 import { Device, images, validate } from '@utils'
 import { useStores } from '@models'
@@ -65,7 +65,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Enter Email or Username'} containerStyle={{ backgroundColor: 'transparent' }} />
       <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -83,6 +83,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
                 autoFocus={false}
                 editable={!isLoading}
                 isUnderline={false}
+                style={styles.InputStyle}
               />
             </View>
             <Text style={styles.EmailDescriptive}>
@@ -99,12 +100,6 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}
-                ViewComponent={LinearGradient}
-                linearGradientProps={{
-                  colors: [colors.palette.green2FC, colors.palette.green44A],
-                  start: { x: 0.5, y: 0 },
-                  end: { x: 0.5, y: 1 },
-                }}
                 disabledTitleStyle={styles.DisabledTitleStyle}
               />
             </View>

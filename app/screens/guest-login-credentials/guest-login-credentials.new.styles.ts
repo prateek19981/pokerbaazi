@@ -1,5 +1,8 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
+
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -29,7 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginVertical: 5,
+    marginVertical: 10,
     marginHorizontal: 16,
     alignItems: 'center',
   } as ViewStyle,
@@ -148,7 +151,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -199,12 +202,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   KeyboardView: {
-    flex: 1
+    flex: 1,
+    paddingHorizontal: 20,
   },
 
   LoginButtonWrapperContainer: {
     marginTop: 12,
-    paddingHorizontal: 10,
   } as ViewStyle,
 
   MarginH10: {
@@ -247,12 +250,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   PasswordWrapper: {
-    marginTop: 16,
-    borderWidth: 1,
-    marginHorizontal: 16,
-    borderRadius: 4,
-    backgroundColor: colors.palette.white
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
   },
   SubmitIcon: { width: 16, height: 16, marginRight: 10 },
-  DisabledTitleStyle: { color: colors.palette.white }
+  DisabledTitleStyle: { color: colors.palette.white },
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    paddingRight: 8,
+  },
 })

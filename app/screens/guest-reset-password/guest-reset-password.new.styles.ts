@@ -1,6 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   KeyboardView: {
@@ -15,7 +18,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Form: {
     // paddingHorizontal: 10,
-    paddingTop: 20,
+    // paddingTop: 10,
     marginHorizontal: 16,
     marginTop: 24
   } as ViewStyle,
@@ -78,7 +81,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ChangeButton: {
     paddingTop: 9,
     paddingBottom: 8,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green2E,
     borderRadius: 5
   } as ViewStyle,
 
@@ -164,15 +167,33 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   InputWrapper: {
-    marginTop: 16,
-    borderWidth: 1,
-    borderRadius: 4,
-    backgroundColor: colors.palette.white
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
   },
   DisabledTitleStyle: { color: colors.palette.white },
   OTPTitleText: {
     color: colors.palette.grey909,
     fontSize: 12
-  }
-})
+  },
 
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    marginLeft: 10,
+    paddingRight: 8,
+  },
+})

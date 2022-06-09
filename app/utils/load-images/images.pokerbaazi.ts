@@ -776,7 +776,6 @@ export const images = {
   'secure_check': getSource(require('../../screens/guest-login-credentials/assets/secure_check.png')),
   'logo_with_title': getSource(require('../../screens/guest-login-mobile-number/assets/logo_with_title.png')),
   'login_bg_avatar': getSource(require('../../screens/guest-login-mobile-number/assets/login_bg_avatar.png')),
-  'truecaller_button_icon': getSource(require('../../components/truecaller-auth/assets/truecaller_button_icon.png')),
   'username_alert': getSource(require('../../screens/lobby-home/assets/alert.png')),
   'edit_username_home_tile_bg': getSource(require('../../screens/lobby-home/components/update-username-tile-view/assets/edit_username_home_tile_bg.png')),
   'update_username_avatar': getSource(require('../../screens/lobby-home/components/update-username-tile-view/assets/update_username_avatar.png')),

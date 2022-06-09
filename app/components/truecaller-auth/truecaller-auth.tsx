@@ -3,11 +3,11 @@ import { Text, TouchableOpacity, View } from 'react-native'
 
 import { TruecallerAuthService } from '../../services/truecaller-auth'
 import { styles } from './truecaller-auth.styles'
-import { CustomImage } from '@components'
-import { images } from '@utils'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
+import { Divider } from '../../screens/guest-login-mobile-number/components/divider/divider'
+import TrueCallerLogo from './assets/true-caller-logo.svg'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -25,7 +25,7 @@ export enum TRUECALLER_ERROR_CODES {
 }
 
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
-  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, isTruecallerUsable = false, errorStatus= false } = props
+  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, isTruecallerUsable = false, errorStatus = false } = props
   const [authError, setAuthError] = useState('')
   const [authData, setAuthData] = useState({})
   const store = useStores()
@@ -35,10 +35,10 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     buttonClicked && initiatedEvent && initiatedEvent()
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
-    if(error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
+    if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
     }
-    if(error && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK && error!== TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+    if (error && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
     }
     if (Object.keys(userData).length > 0) {
@@ -56,36 +56,39 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   }
 
   useEffect(() => {
-    if(!errorStatus && !truecallerPopupOccured) {
+    if (!errorStatus && !truecallerPopupOccured) {
       handleAuthenticate()
       updateTruecallerOcurredStatus()
     }
-  }, [errorStatus])  
+  }, [errorStatus])
 
   return (
     <>
       {
         isTruecallerUsable
           ? <View>
-            <TouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer} activeOpacity={0.8}>
-              <CustomImage source={images['truecaller_button_icon']} style={{ height: 22, width: 215 }} />
-            </TouchableOpacity>
-            {
-              showProfile
-                ? Object.keys(authData).map((item, index) =>
-                  <View key={`${item} - ${index}`} style={styles.TextContainer}>
-                    <Text>{`${item} - ${authData[item]}`}</Text>
-                  </View>
-                )
-                : null
-            }
-            {
-              authError && showProfile
-                ? <Text style={styles.ErrorText}>
-                  {authError}
-                </Text> : null
-            }
-          </View> : null
+              <Divider />
+              <TouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer} activeOpacity={0.8}>
+                <Text style={styles.ButtonText}>Get started with</Text>
+                <TrueCallerLogo width={84} height={16}/>
+              </TouchableOpacity>
+              {
+                showProfile
+                  ? Object.keys(authData).map((item, index) =>
+                    <View key={`${item} - ${index}`} style={styles.TextContainer}>
+                      <Text>{`${item} - ${authData[item]}`}</Text>
+                    </View>
+                  )
+                  : null
+              }
+              {
+                authError && showProfile
+                  ? <Text style={styles.ErrorText}>
+                    {authError}
+                  </Text> : null
+              }
+            </View>
+          : null
       }
     </>
   )

@@ -1,44 +1,35 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  View,
-  Text,
-  Keyboard,
-  Platform,
-  KeyboardAvoidingView,
-  ScrollView,
-  TextInput,
-} from 'react-native'
+import { Animated, Keyboard, KeyboardAvoidingView, ScrollView, StatusBar, Text, TextInput, View } from 'react-native'
 
 import {
-  Button,
+  AnimatedFastImage,
   CustomImage,
   CustomImageBackground,
-  CustomSafeAreaView,
-  CustomTouchableOpacity, LoadProgress,
+  CustomTouchableOpacity,
+  LoadProgress,
+  TruecallerAuth,
+  TruecallerAuthIOS,
 } from '@components'
 
-import { styles } from './guest-login-mobile-number.new.styles'
+import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
 import {
   addLoginEvent,
   countryCode,
   Device,
   getSignInParams,
   images,
+  initBranch,
   TRACK_EVENTS,
   trackCustomEvent,
   validate,
-  initBranch,
 } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 import { observer } from 'mobx-react-lite'
-import LinearGradient from 'react-native-linear-gradient'
 import { config } from '@config'
 import { translate } from '@translate'
-import { TruecallerAuth } from '../../components/truecaller-auth/truecaller-auth'
-import { TruecallerAuthService } from '../../services/truecaller-auth'
-import { TruecallerAuthIOS } from '../../components/truecaller-auth/truecaller-auth-ios'
+import { TruecallerAuthService } from '@services'
 
 interface Props {
   navigation: any,
@@ -57,6 +48,8 @@ const signInConstraints = {
 }
 
 const MAX_LENGTH = 10
+const keyboardHeight = new Animated.Value(0)
+const imageHeight = new Animated.Value(IMAGE_HEIGHT)
 
 export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((Props) => {
   const { navigation, route } = Props
@@ -78,7 +71,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const stores = useStores()
   const branchUnsubscribe = useRef(null)
 
-
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
@@ -90,13 +82,60 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }, [signUpCode])
 
   useEffect(() => {
+    StatusBar.setBarStyle('light-content', true)
+
+    const keyboardWillShowListener = (event) => {
+      Animated.parallel([
+        Animated.timing(keyboardHeight, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: event.endCoordinates.height
+        }),
+        Animated.timing(imageHeight, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: IMAGE_HEIGHT_SMALL
+        }),
+      ]).start()
+    }
+
+    const keyboardWillHideListener = (event) => {
+      Animated.parallel([
+        Animated.timing(keyboardHeight, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: 0,
+        }),
+        Animated.timing(imageHeight, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: IMAGE_HEIGHT,
+        }),
+      ]).start()
+    }
+    if (Device.isIOS) {
+      Keyboard.addListener('keyboardWillShow', keyboardWillShowListener)
+      Keyboard.addListener('keyboardWillHide', keyboardWillHideListener)
+    } else {
+      Keyboard.addListener('keyboardDidShow', keyboardWillShowListener)
+      Keyboard.addListener('keyboardDidHide', keyboardWillHideListener)
+    }
+    return () => {
+      if (Device.isIOS) {
+        Keyboard.removeAllListeners('keyboardWillShow')
+        Keyboard.removeAllListeners('keyboardWillHide')
+      } else {
+        Keyboard.removeAllListeners('keyboardDidShow')
+        Keyboard.removeAllListeners('keyboardDidHide')
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     (async () => {
       branchUnsubscribe.current = await initBranch(navigation, false)
-      if(Platform.OS === 'android') {
-        const isUsable = await TruecallerAuthService.isSDKUsable()
-        if(isUsable) {
-          setIsTrueCallerUsable(true)
-        }
+      if (Device.isAndroid && await TruecallerAuthService.isSDKUsable()) {
+        setIsTrueCallerUsable(true)
       }
     })()
     return branchUnsubscribe.current
@@ -165,7 +204,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
         addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
       }
     }
-    else{
+    else {
       setTruecallerErrorStatus(true)
     }
     setTruecallerLoading(false)
@@ -177,130 +216,103 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }
 
   const renderTruecallerComp = () => {
-    if(Platform.OS === 'android') {
-      if(isTruecallerUsable) {
-        return (
-          <TruecallerAuth
-            onSubmit={handleTrueCallerLogin}
-            initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
-            detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
-            deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-            isTruecallerUsable={isTruecallerUsable}
-            errorStatus={truecallerErrorStatus}
-          />
-        )
-      }
-      return null
+    if (Device.isAndroid && isTruecallerUsable) {
+      return (
+        <TruecallerAuth
+          onSubmit={handleTrueCallerLogin}
+          initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
+          detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
+          deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
+          isTruecallerUsable={isTruecallerUsable}
+          errorStatus={truecallerErrorStatus}
+        />
+      )
+    } else if (Device.isIOS) {
+      return (
+        <TruecallerAuthIOS
+          onSubmit={handleTrueCallerLogin}
+          initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
+          detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
+          deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
+          errorStatus={truecallerErrorStatus}
+        />
+      )
     }
-    return(
-      <TruecallerAuthIOS
-        onSubmit={handleTrueCallerLogin}
-        initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
-        detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
-        deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-        errorStatus={truecallerErrorStatus}
-      />
-    )
+    return null
   }
 
-
   return (
-    <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background_new']}>
-      <CustomSafeAreaView
-        accessibilityLabel={screenId}
-        testID={screenId}
-        style={styles.Container}
-        edges={Device.isIOS ? ['bottom'] : []}
-      >
-        <View style={styles.BgImageContainer}>
-          <CustomImage source={images['login_bg_avatar']} resizeMode={'contain'} style={styles.BgImage} />
-        </View>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} >
+    <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
+      <ScrollView keyboardShouldPersistTaps='handled' scrollEnabled={false} contentContainerStyle={styles.Container}>
+        <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
+          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleLogo, { height: imageHeight }]} />
+        </Animated.View>
+        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'position'} >
           {
             truecallerLoading
               ? <LoadProgress visible={true} />
-              : <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-                <View style={styles.LoginContainer}>
-                  <CustomImage resizeMode={'contain'} source={images['logo_with_title']} style={styles.TitleLogo} />
-                  <View style={styles.InputContainer}>
-                    <Text style={styles.CountryCode}>{countryCode}</Text>
-                    <TextInput
-                      placeholder={'Enter Mobile number'}
-                      keyboardType={'number-pad'}
-                      onChangeText={handleTextChange}
-                      style={styles.NumberInput}
-                      maxLength={MAX_LENGTH}
-                      autoFocus={false}
-                      value={mobile}
-                    />
+              : <View style={styles.LoginContainer}>
+                  <View>
+                    <View style={styles.InputContainer}>
+                      <TextInput
+                        style={[styles.CountryCode, styles.InputCommonText]}
+                        value={countryCode}
+                      />
+                      <TextInput
+                        placeholder={'Enter Mobile number'}
+                        placeholderTextColor={colors.palette.greyCC}
+                        keyboardType={'number-pad'}
+                        onChangeText={handleTextChange}
+                        style={[styles.NumberInput, styles.InputCommonText]}
+                        maxLength={MAX_LENGTH}
+                        autoFocus={false}
+                        value={mobile}
+                      />
+                    </View>
+                    <View style={styles.ReceiveOTPContainer}>
+                      <Text style={styles.DescriptiveText}>You’ll receive an OTP</Text>
+                      {
+                        inviteCode
+                          ? <View style={styles.InviteCodeContainer}>
+                            <Text style={[styles.DescriptiveText, { fontSize: 10 }]}>
+                              {inviteCode.slice(0, 5)}...
+                            </Text>
+                            <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{ top: 5, left: 10, right: 10, bottom: 10 }}>
+                              <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
+                            </CustomTouchableOpacity>
+                          </View> : null
+                      }
+                    </View>
+                    <View style={styles.LoginButtonWrapperContainer}>
+                      <CustomTouchableOpacity
+                        style={styles.StartButtonContainer}
+                        onPress={onSubmit}
+                        disabled={!mobile || mobile.length !== 10 || isLoading}
+                      >
+                        <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} />
+                        <Text style={styles.NextText}>Start Playing Securely</Text>
+                      </CustomTouchableOpacity>
+                    </View>
+                    { isTruecallerVisible && route?.name === 'GuestLoginMobileNumber' ? renderTruecallerComp() : null }
+                    <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s <Text style={styles.RegisterText}> T&Cs</Text></Text>
+                    </CustomTouchableOpacity>
+
                   </View>
-                  <View style={styles.ReceiveOTPContainer}>
-                    <Text style={styles.DescriptiveText}>
-                      You’ll receive an OTP
-                    </Text>
-                    {
-                      inviteCode ?
-                      <View style={styles.InviteCodeContainer}>
-                        <Text style={[styles.DescriptiveText, {fontSize: 10}]}>
-                          {inviteCode.slice(0,5)}...
-                        </Text>
-                        <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{top: 5, left: 10, right: 10, bottom: 10}}>
-                          <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
-                        </CustomTouchableOpacity>
-                      </View> : null
-                    }
-                  </View>
-                  <View style={styles.LoginButtonWrapperContainer}>
-                    <Button
-                      title="Start Playing Securely"
-                      type="solid"
-                      raised={true}
-                      disabled={!mobile || mobile.length !== 10 || isLoading}
-                      buttonStyle={styles.NextButtonContainer}
-                      disabledStyle={styles.NextButtonContainerDisabled}
-                      titleStyle={styles.NextText}
-                      onPress={onSubmit}
-                      loading={isLoading}
-                      ViewComponent={LinearGradient}
-                      linearGradientProps={{
-                        colors: [colors.palette.green2FC, colors.palette.green44A],
-                        start: { x: 0.5, y: 0 },
-                        end: { x: 0.5, y: 1 },
-                      }}
-                      disabledTitleStyle={styles.DisabledTitleStyle}
-                      icon={ <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} /> }
-                    />
-                  </View>
-                  {
-                    isTruecallerUsable && Platform.OS === 'android'
-                      ? <View style={styles.DividerContainer}>
-                        <View style={styles.DividerLine} />
-                        <View style={styles.OrTextContainer}>
-                          <Text style={styles.DividerText}>
-                            OR
-                          </Text>
-                        </View>
-                        <View style={styles.DividerLine} />
-                      </View> : null
-                  }
-                  { isTruecallerVisible && route?.name === 'GuestLoginMobileNumber' ? renderTruecallerComp() : null }
-                  <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-                    <Text style={styles.LoginText}>Log in with username & password</Text>
-                  </CustomTouchableOpacity>
-                  <View style={styles.FooterContainer}>
-                    <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s <Text style={styles.RegisterText}>T&Cs</Text></Text>
+                  <View style={styles.BottomActionContainer}>
+                    <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
+                      <Text style={[styles.ContactTextOne, styles.LeftAlign]}>Need Help?</Text>
+                      <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>Contact Us</Text>
+                    </CustomTouchableOpacity>
+                    <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
+                      <Text style={[styles.ContactTextOne, styles.RightAlign]}>Login Using</Text>
+                      <Text style={[styles.ContactTextTwo, styles.RightAlign]}>Password</Text>
                     </CustomTouchableOpacity>
                   </View>
-                </View>
-              </ScrollView>
+              </View>
           }
         </KeyboardAvoidingView>
-        <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={goToContactUs}>
-          <Text style={styles.ContactTextOne}>Need Help?</Text>
-          <Text style={styles.ContactTextTwo}>Contact Us</Text>
-        </CustomTouchableOpacity>
-      </CustomSafeAreaView>
-    </CustomImageBackground>
+      </ScrollView>
+  </CustomImageBackground>
   )
 })

@@ -8,4 +8,5 @@ interface OtpViewProps {
   resetOTP?: boolean
   autoFocussed?: boolean
   isOpen?: boolean
+  isForcedDark?: boolean
 }

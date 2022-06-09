@@ -17,6 +17,7 @@ import { useLoginCredentials } from './guest-login-credentials-hook'
 import { makeStyles } from './guest-login-credentials.new.styles'
 import { useTheme } from '@theme'
 import LinearGradient from 'react-native-linear-gradient'
+import { styles } from '../guest-login-mobile-number/guest-login-mobile-number.new.styles'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -99,7 +100,7 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']} >
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
       <ScreenHeader title={'Log In'} containerStyle={{ backgroundColor: 'transparent' }} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -118,12 +119,14 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
                 editable={!isLoading}
                 isUnderline={false}
                 errorTextStyle={styles.ErrorText}
+                style={styles.InputStyle}
               />
             </View>
             <View style={styles.PasswordWrapper}>
               <BetterInput
                 placeholderInsideTextInput={'Enter password'}
                 value={password}
+                style={styles.InputStyle}
                 returnKeyType={'done'}
                 secureTextEntry={true}
                 isError={errorMsgForPassword}
@@ -151,12 +154,6 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}
-                ViewComponent={LinearGradient}
-                linearGradientProps={{
-                  colors: [colors.palette.green2FC, colors.palette.green44A],
-                  start: { x: 0.5, y: 0 },
-                  end: { x: 0.5, y: 1 },
-                }}
                 disabledTitleStyle={styles.DisabledTitleStyle}
                 icon={ <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} /> }
               />
