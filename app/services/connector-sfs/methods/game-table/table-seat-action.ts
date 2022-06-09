@@ -175,6 +175,12 @@ function processUserRaiseAction(this: RoomHandler, params: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
 }
 
+function processUserInuseCaption(this:RoomHandler, params:any) {
+  // To update user return chips
+  const betChips = getBetChipsInfo.call(this, params)
+  this.fireAnimationEvent('table-player-balance', betChips)
+}
+
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
   AllIn: processUserAllInAction,
@@ -184,6 +190,7 @@ const ACTION_TO_PERFORM = {
   SB: processUserCallAction,
   BB: processUserCallAction,
   Straddle: processUserCallAction,
+  Inuse: processUserInuseCaption
 }
 
 async function processSeatAction(this: RoomHandler, params: any) {
