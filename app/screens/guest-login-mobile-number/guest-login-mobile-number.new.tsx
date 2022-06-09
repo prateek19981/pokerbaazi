@@ -126,11 +126,11 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     }
     return () => {
       if (Device.isIOS) {
-        Keyboard.removeAllListeners('keyboardWillShow')
-        Keyboard.removeAllListeners('keyboardWillHide')
+        Keyboard.removeListener('keyboardWillShow', keyboardWillShowListener)
+        Keyboard.removeListener('keyboardWillHide', keyboardWillHideListener)
       } else {
-        Keyboard.removeAllListeners('keyboardDidShow')
-        Keyboard.removeAllListeners('keyboardDidHide')
+        Keyboard.removeListener('keyboardDidShow', keyboardWillShowListener)
+        Keyboard.removeListener('keyboardDidHide', keyboardWillHideListener)
       }
     }
   }, [])

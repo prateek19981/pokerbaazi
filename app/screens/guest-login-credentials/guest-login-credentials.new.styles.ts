@@ -235,8 +235,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ErrorText: {
-    marginHorizontal: 10,
-    marginTop: 5,
+    // marginHorizontal: 10,
+    marginTop: 16,
     fontSize: 10,
     color: colors.palette.redFF,
     height: 44

@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
   BetterInput,
-  ScreenHeader,
   Button,
+  CustomImage,
+  CustomImageBackground,
   CustomTouchableOpacity,
-  CustomImageBackground, CustomImage,
+  ScreenHeader,
 } from '@components'
 import { images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
 import { useStores } from '@models'
@@ -16,8 +17,6 @@ import { useLoginCredentials } from './guest-login-credentials-hook'
 
 import { makeStyles } from './guest-login-credentials.new.styles'
 import { useTheme } from '@theme'
-import LinearGradient from 'react-native-linear-gradient'
-import { styles } from '../guest-login-mobile-number/guest-login-mobile-number.new.styles'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -26,7 +25,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: 2,
       maximum: 60,
-      message: '^Invalid email/username length',
+      message: '^Invalid email/username characters',
     },
   },
   password: {
@@ -34,7 +33,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: `^Your password must between ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
+      message: `^Your password must have ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
     },
   },
 }
@@ -137,6 +136,7 @@ export const GuestLoginCredentialsNew: React.FunctionComponent<LoginCredentialsP
                 editable={!isLoading}
                 maxLength={CODE_LENGTH.max}
                 isUnderline={false}
+                errorTextStyle={styles.ErrorText}
               />
             </View>
             <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
