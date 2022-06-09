@@ -6,7 +6,7 @@ export const IMAGE_HEIGHT = 300
 export const IMAGE_WIDTH = 300
 export const IMAGE_HEIGHT_SMALL = 0
 const BORDER_RADIUS = 6
-const BUTTON_HEIGHT = 44
+const BUTTON_HEIGHT = 48
 
 export const styles = StyleSheet.create({
   Container: {
@@ -178,7 +178,7 @@ export const styles = StyleSheet.create({
   InputContainer: {
     marginTop: 20,
     height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.black27,
+    backgroundColor: colors.palette.black50,
     width: '100%',
     flexDirection: 'row',
     alignItems: 'center',
