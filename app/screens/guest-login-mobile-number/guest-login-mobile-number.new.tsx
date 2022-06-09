@@ -1,12 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Animated, Keyboard, KeyboardAvoidingView, ScrollView, StatusBar, Text, TextInput, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Animated,
+  Keyboard,
+  KeyboardAvoidingView,
+  ScrollView,
+  StatusBar,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
 
 import {
   AnimatedFastImage,
   CustomImage,
   CustomImageBackground,
   CustomTouchableOpacity,
-  LoadProgress,
   TruecallerAuth,
   TruecallerAuthIOS,
 } from '@components'
@@ -51,6 +60,8 @@ const signInConstraints = {
 const MAX_LENGTH = 10
 const keyboardHeight = new Animated.Value(0)
 const imageHeight = new Animated.Value(IMAGE_HEIGHT)
+const imageOpacity = new Animated.Value(1)
+const imageLogoOpacity = new Animated.Value(0)
 
 export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((Props) => {
   const { navigation, route } = Props
@@ -100,6 +111,16 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
           duration: event.duration,
           toValue: IMAGE_HEIGHT_SMALL
         }),
+        Animated.timing(imageOpacity, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: 0,
+        }),
+        Animated.timing(imageLogoOpacity, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: 1,
+        }),
       ]).start()
     }
 
@@ -114,6 +135,16 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
           useNativeDriver: false,
           duration: event.duration,
           toValue: IMAGE_HEIGHT,
+        }),
+        Animated.timing(imageOpacity, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: 1,
+        }),
+        Animated.timing(imageLogoOpacity, {
+          useNativeDriver: false,
+          duration: event.duration,
+          toValue: 0,
         }),
       ]).start()
     }
@@ -260,12 +291,20 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <ScrollView keyboardShouldPersistTaps='handled' scrollEnabled={false} contentContainerStyle={styles.Container}>
         <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
-          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleLogo, { height: imageHeight }]} />
+          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
+          <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
         </Animated.View>
         <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'position'} >
           {
             truecallerLoading
-              ? <LoadProgress visible={true} />
+              ? <View style={styles.ActivityIndicator}>
+                <ActivityIndicator
+                  animating={true}
+                  hidesWhenStopped={true}
+                  color={colors.palette.white}
+                  size="large"
+                />
+                </View>
               : <View style={styles.LoginContainer}>
                   <View>
                     <View style={styles.InputContainer}>

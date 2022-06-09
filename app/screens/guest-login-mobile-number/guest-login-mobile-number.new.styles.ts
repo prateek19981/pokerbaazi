@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const IMAGE_HEIGHT = 300
 export const IMAGE_WIDTH = 300
-export const IMAGE_HEIGHT_SMALL = 80
+export const IMAGE_HEIGHT_SMALL = 0
 const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 44
 
@@ -143,8 +143,12 @@ export const styles = StyleSheet.create({
 
   BgImage: {
     width: 175,
-    height: 255
+    height: 255,
   },
+
+  ActivityIndicator: {
+    marginTop: -150,
+  } as ViewStyle,
 
   LoginContainer: {
     minHeight: Device.isIOS ? 200 : 200,
@@ -158,9 +162,17 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
 
-  TitleLogo: {
+  TitleImage: {
+    position: 'absolute',
     height: IMAGE_HEIGHT,
     width: IMAGE_WIDTH,
+  },
+
+  TitleLogo: {
+    position: 'absolute',
+    top: 0,
+    height: 60,
+    width: 300,
   },
 
   InputContainer: {
