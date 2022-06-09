@@ -62,7 +62,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
   return (
     <>
       {
-        !isUsable
+        isUsable
           ? <View>
               <Divider />
               <TouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>

@@ -8,7 +8,8 @@ import {
   TRACK_EVENTS,
   TIME_HANDS,
   DATE_FORMAT, getDeviceFingerprintId, Device,
-  getDateDifferenceWithInputFormat
+  getDateDifferenceWithInputFormat,
+  trackEventCleverTap
 } from '@utils'
 import { styles } from './post-signup-bonus.styles'
 import { useStores } from '@models'
@@ -57,7 +58,9 @@ export const PostSignupBonus = (props: Props) => {
 
   const onSubmit = async() => {
     setIsLoading(true)
-    trackCustomEvent(TRACK_EVENTS.INVITE_CODE_ENTERED_CASHIER, store.AuthStore)
+    trackCustomEvent(TRACK_EVENTS.INVITE_CODE_ENTERED_CASHIER, store.AuthStore, {
+      invite_code: bonusCode || ''
+    })
     const payload = {
       app_type: Device.appType,
       fingerprint_id: getDeviceFingerprintId() || '',
@@ -65,11 +68,18 @@ export const PostSignupBonus = (props: Props) => {
     }
     const apiResp = await store.UserStore.redeemPostSignupBonusCode(payload)
     if (apiResp && apiResp?.error) {
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore)
+      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
+        invite_code: bonusCode || ''
+      })
+      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
+        invite_code: bonusCode || ''
+      })
       setIsLoading(false)
       setErrorMsgBonusCode(apiResp?.error)
     } else {
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore)
+      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore, {
+        invite_code: bonusCode || ''
+      })
       navigation.goBack(null)
       store.UserStore.getProfileDetails(screenId, ['post_signup_bonus_code'])
       if (!apiResp?.data?.message) {

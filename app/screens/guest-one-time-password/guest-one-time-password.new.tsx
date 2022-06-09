@@ -1,12 +1,12 @@
-import React, { useEffect, useState, useCallback } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import {
   Clipboard,
   InteractionManager,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   Text,
-  TextInput, TouchableOpacity,
+  TextInput,
+  TouchableOpacity,
   View,
 } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'

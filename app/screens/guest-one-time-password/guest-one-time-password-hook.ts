@@ -11,7 +11,8 @@ import {
   MfaType,
   trackCustomEvent,
   TRACK_EVENTS,
-  enableBiometricsOnLogin
+  enableBiometricsOnLogin,
+  trackEventCleverTap
 } from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
@@ -157,6 +158,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
     } else if (apiStatus) {
       setLoading(false)
       trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {
         // Show error message and redirect back user to parent screen
