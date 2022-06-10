@@ -251,35 +251,14 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }
 
   const renderTruecallerComp = () => {
-    if (Device.isAndroid && isTruecallerUsable) {
+    if(Device.isAndroid && isTruecallerUsable) {
       return (
         <TruecallerAuth
           onSubmit={handleTrueCallerLogin}
-          initiatedEvent={() => {
-            trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
-            trackEventCleverTap(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
-          }}
-          detectedEvent={() => {
-            trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
-            trackEventCleverTap(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
-          }}deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-          isTruecallerUsable={isTruecallerUsable}
-          errorStatus={truecallerErrorStatus}
-        />
-      )
-    } else if (Device.isIOS) {
-      return (
-        <TruecallerAuthIOS
-          onSubmit={handleTrueCallerLogin}
-          initiatedEvent={() => {
-            trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
-            trackEventCleverTap(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
-          }}
-          detectedEvent={() => {
-            trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
-            trackEventCleverTap(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
-          }}
+          initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
+          detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
           deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
+          isTruecallerUsable={isTruecallerUsable}
           errorStatus={truecallerErrorStatus}
         />
       )
