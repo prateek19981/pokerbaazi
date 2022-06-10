@@ -5,7 +5,20 @@ import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer } from '@utils'
+import {
+  AppHaptics,
+  CustomSvg,
+  deeplinkNavigate,
+  Device,
+  images,
+  initBranch,
+  Storage,
+  TRACK_EVENTS,
+  trackCustomEvent,
+  trackScreenView,
+  AudioPlayer,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -585,12 +598,19 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }
 
+  const onPressJoinVip = async () => {
+    const mobile = store.UserStore.personalInformation.mobile
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    store.AppBannersStore.showBanner(true)
+  }
+
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         <ScreenHeader
           rightComponent={getRightComponent()}
           centerComponent={getCenterComponent()}
+          onPressJoinVip={onPressJoinVip}
           avatarImage={avatarImage}
           containerStyle={styles.HeaderContainer}
           showUsername={!specialThemeAnthemConfig?.enabled}
