@@ -35,11 +35,12 @@ export const AppBannersModel = types
         const response = yield Api.getAppBanner(payload)
         const homeScreenBanner = response?.msg?.homescreenBanner
         if (homeScreenBanner?.lastUpdatedTimestamp) {
-          const lastUpdatedTimestamp = getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
-
-          const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
-
           self.homeScreenBanner = homeScreenBanner
+
+          if (Device.isFree) return
+
+          const lastUpdatedTimestamp = getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+          const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow
 
           if (self.lastUpdatedBannerTimestamp !== lastUpdatedTimestamp) {
             self.lastUpdatedBannerTimestamp = lastUpdatedTimestamp

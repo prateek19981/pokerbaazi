@@ -195,14 +195,19 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButton} amountTextStyle={styles.AmountText} />
-      <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
-        <IconHeader icon='header-notification' color={isDark ? colors.palette.white : colors.palette.black} size={24} style={styles.TableRoundButton} />
-        {isNewNotificationsAvailable &&
-        <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
-          <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
-        </CustomSvg.Svg>}
-      </CustomTouchableOpacity>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton} amountTextStyle={Device.isFree ? null : styles.AmountText} />
+      {Device.isFull &&
+        <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
+          <IconHeader icon='header-notification'
+            color={isDark ? colors.palette.white : colors.palette.black}
+            size={24}
+            style={styles.TableRoundButton} />
+          {isNewNotificationsAvailable &&
+            <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
+              <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
+            </CustomSvg.Svg>}
+        </CustomTouchableOpacity>
+      }
     </View>
   )
 

@@ -1,26 +1,14 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, Animated, BackHandler, InteractionManager, View, NativeModules } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import { Alert, Animated, BackHandler, InteractionManager, NativeModules, View } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  AudioPlayerComponent,
-  CardView,
-  Carousel,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  IconHeader,
-  Nudge,
-  Pagination,
-  ScreenHeader, SwipeModal,
-  TinyCarousel,
-} from '@components'
+import { CardView, Carousel, HeaderAddCashButton, Pagination, ScreenHeader, TinyCarousel } from '@components'
 import {
   AppHaptics,
   CustomSvg,
   deeplinkNavigate,
-  Device, images,
+  Device,
   initBranch,
   Storage,
   TRACK_EVENTS,
@@ -28,7 +16,7 @@ import {
   trackScreenView,
 } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
 
@@ -77,11 +65,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const { avatarImage, totalPlayers, totalTournaments } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
-  const { lastTransaction } = store.PaymentStore
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
-  const [isVisible, setIsVisible] = useState(false)
 
   useFocusEffect(
     React.useCallback(() => {
@@ -144,7 +130,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   useEffect(() => {
     if (isFocused) {
       store.CashierStore.getCashierData('balance-home', false, false)
-      Device.isFull && store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
     }
   }, [isFocused])
 
@@ -218,40 +203,23 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
   const renderTinyItem = useCallback(({ item }) => { return (<TinyCard preset={item} />) }, [])
 
-  const renderTinyPagination = useCallback(
-    ({ data, animatedIndex }) => { return (<Pagination animatedIndex={animatedIndex} total={data.length} />) }, [])
-
-  const navigateToNotifications = () => { navigation.navigate('UserNotifications') }
-
-  const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
+  const renderTinyPagination = useCallback(({ data, animatedIndex }) => {
+    return (
+      <Pagination animatedIndex={animatedIndex} total={data.length} />
+    )
+  }, [])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance />
-      {
-        Device.isFull &&
-        <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
-          <IconHeader icon='header-notification'
-            color={colors.palette.white}
-            size={24}
-            style={styles.TableRoundButton} />
-          {isNewNotificationsAvailable &&
-            <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
-              <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
-            </CustomSvg.Svg>}
-        </CustomTouchableOpacity>
-      }
+      <HeaderAddCashButton showBalance amountTextStyle={{ color: colors.palette.white }}/>
     </View>
   )
-
-  const getCenterComponent = () => <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
 
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    setIsVisible(true)
+    store.AppBannersStore.showBanner(true)
   }
-  const closeJoinVipBannerModal = () => setIsVisible(false)
 
   return (
     <>
@@ -261,7 +229,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         </CustomSvg.Svg>
         <ScreenHeader
           rightComponent={getRightComponent()}
-          centerComponent={getCenterComponent()}
           onPressJoinVip={onPressJoinVip}
           avatarImage={avatarImage}
         />
@@ -291,7 +258,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         </CardView>
 
         {
-          Device.isFree && homeLobbyBanners?.length
+          homeLobbyBanners?.length
             ? <View style={styles.Banners}>
               <TinyCarousel tournamentBanners={homeLobbyBanners} height={90} showPaginationDots={false} />
             </View>
@@ -323,36 +290,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             renderItem={renderMainItem}
           />
         }
-        {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' && (
-          <Nudge
-            title={translate('lobbyHome.addCashNudge')}
-            description={translate('lobbyHome.topUpBalanceNow')}
-            actionText={translate('lobbyHome.retryNow')}
-            onAction={onRetryFailedPayment}
-            onClose={store.PaymentStore.clearLastTransaction}
-          />
-        )}
       </View>
-      <SwipeModal
-        onBackdropPress={closeJoinVipBannerModal}
-        onModalHide={closeJoinVipBannerModal}
-        showHeader={false}
-        animationOffset={-350}
-        containerStyle={styles.VipPopUp}
-        isVisible={isVisible}
-      >
-        <CustomImage
-            source={images['image_free_join_vip_pop']}
-            style={styles.BannerImage}
-            resizeMode={'contain'}
-        />
-        <CustomTouchableOpacity onPress={closeJoinVipBannerModal} style={styles.CrossIconStyle}>
-          <Icon name={'header-cross-filled-sharp'}
-            size={48}
-            color={colors.palette.white}
-            style={styles.CrossIconStyle} />
-        </CustomTouchableOpacity>
-      </SwipeModal>
     </>
   )
 })

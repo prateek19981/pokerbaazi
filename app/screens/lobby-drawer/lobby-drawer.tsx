@@ -139,18 +139,20 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity
-            style={styles.Button}
-            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false, })}
-          >
-            <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
-          </CustomTouchableOpacity>
+          <>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false, })}
+            >
+              <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+              <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
+              <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
+            </CustomTouchableOpacity>
+          </>
         )}
-        <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
-          <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
-          <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
-        </CustomTouchableOpacity>
         {Device.isFree && (
           <CustomTouchableOpacity
             style={styles.Button}

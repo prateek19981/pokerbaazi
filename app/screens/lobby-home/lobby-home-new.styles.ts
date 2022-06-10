@@ -214,6 +214,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 26
   } as ViewStyle,
 
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
   AmountText: {
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,

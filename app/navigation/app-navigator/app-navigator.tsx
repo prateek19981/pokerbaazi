@@ -160,7 +160,7 @@ const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
-const LobbyTabsNavigator = Device.isFree ? LobbyHome : observer((props) => {
+const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const getRewardsIcon = () => {
