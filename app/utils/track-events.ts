@@ -212,7 +212,8 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
       'username': parseString(username),
       'signUpCode': parseString(signUpCode),
       'version': parseString(deviceParams?.pack_version),
-      'buildType': parseString(deviceParams?.build_version)
+      'buildType': parseString(deviceParams?.build_version),
+      'deviceAdIdentifier': parseString(deviceParams?.device_ad_identifier)
     }
     event.logEvent().then(() => {})
   } catch (e) {
