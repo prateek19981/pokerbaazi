@@ -354,4 +354,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
   } as ViewStyle,
+
+  LowerStrip: {
+    height: 3,
+    width: 7,
+    backgroundColor: colors.palette.red0F,
+    position: 'absolute',
+    bottom: -1,
+    left: 0.25,
+    transform: [{ rotate: '13deg' }],
+  } as ViewStyle,
+
+  TurboContainer: {
+    position: 'absolute',
+    top: 0,
+    left: -5,
+  } as ViewStyle
 })

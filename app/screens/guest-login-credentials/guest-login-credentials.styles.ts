@@ -1,4 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
@@ -27,22 +28,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContactTextContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: 32,
-    width: 124,
-    alignSelf: 'center',
+    justifyContent: 'flex-end',
+    marginVertical: 5,
+    marginHorizontal: 16,
+    alignItems: 'center',
   } as ViewStyle,
 
   LoginWithPhoneNumber: {
     alignSelf: 'center',
     paddingHorizontal: 20,
-    marginTop: 30,
+    marginTop: 36,
   } as ViewStyle,
 
   LoginText: {
     color: colors.palette.blue01,
     fontSize: 14,
     lineHeight: 14,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   ContactTextOne: {
@@ -154,9 +156,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainerDisabled: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    // backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     justifyContent: 'center',
     alignItems: 'center',
+    opacity: 0.7
   } as ViewStyle,
 
   NextText: {
@@ -201,7 +204,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   LoginButtonWrapperContainer: {
-    marginBottom: 22,
     marginTop: 12,
     paddingHorizontal: 10,
   } as ViewStyle,
@@ -245,7 +247,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   PasswordWrapper: {
-    marginTop: 13,
-    marginBottom: 13
+    marginTop: 16,
+    borderWidth: 1,
+    marginHorizontal: 16,
+    borderRadius: 4,
+    backgroundColor: colors.palette.white
   }
 })

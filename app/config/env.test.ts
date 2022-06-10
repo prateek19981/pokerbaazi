@@ -109,5 +109,10 @@ export const coreEnv = {
     address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',
     useSSL: false,
     zone: 'PokerGame'
+  },
+
+  TRUECALLER_IOS_CONFIG: {
+    APP_KEY: 'D9jIO708a6aed82914df2a4977870bdb01e7f',
+    APP_LINKS: 'https://sife1dce1826484ad88589102898479e0c.truecallerdevs.com'
   }
 }

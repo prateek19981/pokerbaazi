@@ -21,7 +21,7 @@ const getScreenSize = (): string => {
   }
 }
 
-const getDeviceFingerprintId = (): string => {
+export const getDeviceFingerprintId = (): string => {
   try {
     return Device.uniqueId
   } catch (e) {

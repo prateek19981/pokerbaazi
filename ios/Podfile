@@ -35,6 +35,8 @@ def codegen_pre_install(installer, options={})
 end
 
 platform :ios, '11.0'
+use_frameworks!
+
 
 project 'NewPokerBase', {
   'DebugTest' => :debug,
@@ -50,6 +52,7 @@ project 'NewPokerBase', {
 }
 
 target 'NewPokerBase' do
+  pod 'TrueSDK'
   use_unimodules!(exclude: ['expo-splash-screen'])
   config = use_native_modules!
 
@@ -66,6 +69,7 @@ target 'NewPokerBase' do
   target 'CleverTapNotification' do
     pod 'CTNotificationService'
   end
+
 
   post_install do |installer|
     find_and_replace("Pods/RCT-Folly/folly/synchronization/DistributedMutex-inl.h",
@@ -85,5 +89,22 @@ target 'NewPokerBase' do
 
   # Pods for ShieldFraud
   pod 'ShieldFraud'
+
+  dynamic_frameworks = ['TrueSDK'] # <- swift libraries names
+
+  # Make all the other frameworks into static frameworks by overriding the static_framework? function to return true
+  pre_install do |installer|
+    installer.pod_targets.each do |pod|
+      if !dynamic_frameworks.include?(pod.name)
+        puts "Overriding the static_framework? method for #{pod.name}"
+        def pod.static_framework?;
+          true
+        end
+        def pod.build_type;
+          Pod::BuildType.static_library
+        end
+      end
+    end
+  end
 
 end

@@ -608,6 +608,7 @@ PODS:
   - ShieldFraud (1.5.13)
   - SimplFingerPrint (1.0.6)
   - SSZipArchive (2.2.3)
+  - TrueSDK (0.1.8)
   - UMAppLoader (2.2.0)
   - UMCore (7.1.2)
   - UMReactNativeAdapter (6.3.9):
@@ -709,6 +710,7 @@ DEPENDENCIES:
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
   - RNZipArchive (from `../node_modules/react-native-zip-archive`)
   - ShieldFraud
+  - TrueSDK
   - UMAppLoader (from `../node_modules/unimodules-app-loader/ios`)
   - "UMCore (from `../node_modules/@unimodules/core/ios`)"
   - "UMReactNativeAdapter (from `../node_modules/@unimodules/react-native-adapter/ios`)"
@@ -753,6 +755,7 @@ SPEC REPOS:
     - ShieldFraud
     - SimplFingerPrint
     - SSZipArchive
+    - TrueSDK
 
 EXTERNAL SOURCES:
   BVLinearGradient:
@@ -1052,12 +1055,13 @@ SPEC CHECKSUMS:
   ShieldFraud: 6f3d873421779df8cb48db7b799f23c2612b33b1
   SimplFingerPrint: 0ccbfb8dfa4f931863c6c8bf31f74d1aad4ad2ab
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
+  TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
   UMAppLoader: 21af63390e55c82e037fb9752d93114a80ecf16e
   UMCore: ce3a4faa010239063b8343895b29a6d97b01069d
   UMReactNativeAdapter: d03cefd0e4e4179ab8c490408589f1c8a6c8b785
   UMTaskManagerInterface: 2be431101b73604e64fbfffcf759336f9d8fccbb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
 
-PODFILE CHECKSUM: dd0e67dc3cd76a6229dafd622d5e908459d4412b
+PODFILE CHECKSUM: 463eb12c0d575237a1b9f7032519cb8d0ad6c51d
 
 COCOAPODS: 1.11.3

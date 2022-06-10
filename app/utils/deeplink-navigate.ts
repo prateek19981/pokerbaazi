@@ -21,7 +21,6 @@ const isAlert = (item) => {
 }
 
 export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
-
   if (isAlert(item)) {
     return
   }
@@ -37,7 +36,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   if (isLoggedIn) {
     if (
       item.redirectionParams.redirectionUrl &&
-      item.redirectionParams.redirectionUrl === "GuestRegisterInvite"
+      item.redirectionParams.redirectionUrl === "GuestLoginMobileNumber"
     ) {
       // Logger.warn('Cannot navigate to a pre-login screen since user is logged in')
       canNavigate = false
@@ -45,7 +44,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   } else {
     if (
       item.redirectionType === "SCREEN" &&
-      item.redirectionParams.redirectionUrl !== "GuestRegisterInvite"
+      item.redirectionParams.redirectionUrl !== "GuestLoginMobileNumber"
     ) {
       // Logger.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false

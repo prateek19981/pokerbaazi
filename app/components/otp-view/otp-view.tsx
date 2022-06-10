@@ -9,10 +9,10 @@ import { makeStyles } from './otp-view.styles'
 
 const Otp: FunctionComponent<OtpViewProps> = observer(props => {
 
+  const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true, isForcedDark = false } = props
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const styles = isForcedDark ? makeStyles(colors, isForcedDark) : makeStyles(colors, isDark)
 
-  const { isFocused = false, onOTPFilled, message = '', resetOTP, autoFocussed = true } = props
   const store = useStores()
 
   const { otp } = store.OtpStore

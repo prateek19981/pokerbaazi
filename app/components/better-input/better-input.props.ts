@@ -35,4 +35,5 @@ export interface BetterInputProps {
   onBlur?: () => void,
   focussed?: boolean,
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters' | undefined,
+  placeholderInsideTextInput?: string
 }

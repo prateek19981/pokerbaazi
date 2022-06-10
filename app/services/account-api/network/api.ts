@@ -138,6 +138,9 @@ import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
 import { GetPokerSchoolBadgeInfo } from '../api-invokes/get-school-badge-info'
 import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournament-reg-status'
+import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
+import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
+import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
 
 /**
  * Manages all requests to the API.
@@ -1126,5 +1129,26 @@ export class Api {
    */
   static async getOfflineTournamentRegStatus(params) {
     return new OfflineTournamentRegStatus().invoke(params)
+  }
+
+  /**
+   * Post User sign-in Truecaller
+   */
+  static async postUserSignInTrueCaller(payload) {
+    return new PostUserSigninTrueCaller().invoke(payload)
+  }
+
+  /**
+   * Get is username available
+   */
+  static async getIsUsernameAvailable(payload) {
+    return new GetIsUsernameAvailable().invoke(payload)
+  }
+
+  /**
+   * Post signup bonus code
+   */
+  static async postSignupBonusCode(payload) {
+    return new PostSignupBonusCode().invoke(payload)
   }
 }

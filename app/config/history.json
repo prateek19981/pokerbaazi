@@ -1,5 +1,41 @@
 [
   {
+    "time": "2022-06-09T11:43:45.460Z",
+    "version": "2.2.101+staging-test.soft",
+    "changes": [
+      "Animations"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.101.apk"
+  },
+  {
+    "time": "2022-06-09T10:51:31.704Z",
+    "version": "2.2.100+staging-test.soft",
+    "changes": [
+      "Design changes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.100.apk"
+  },
+  {
+    "time": "2022-06-09T09:11:06.136Z",
+    "version": "2.2.99+staging-test.soft",
+    "changes": [
+      "Clevertap events added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.99.apk"
+  },
+  {
+    "time": "2022-06-08T13:03:16.190Z",
+    "version": "2.2.98+staging-test.hard",
+    "changes": [
+      "Truecaller fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.98.apk"
+  },
+  {
     "time": "2022-06-08T09:47:30.167Z",
     "version": "2.2.97+staging-prod.hard",
     "changes": [

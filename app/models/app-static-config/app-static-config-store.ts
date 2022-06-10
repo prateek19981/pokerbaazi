@@ -25,6 +25,8 @@ import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
+import { updateUsernameHomeTileConfig } from './update-username_home-tile'
+
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -47,7 +49,8 @@ export const AppStaticConfigData = {
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
-  cashGameTagConfig
+  cashGameTagConfig,
+  updateUsernameHomeTileConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -87,7 +90,9 @@ export const AppStaticConfigModel = types
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
-    cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig)
+    cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
+    updateUsernameHomeTileConfig: types.frozen<any>(AppStaticConfigData.updateUsernameHomeTileConfig)
+
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -165,6 +170,8 @@ export const AppStaticConfigModel = types
 
           if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
+          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+
           if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
 
           if (data.loaderConfig) self.loaderConfig = data.loaderConfig
@@ -181,6 +188,8 @@ export const AppStaticConfigModel = types
 
           if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
+          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+
           if (homeConfig) {
             const sections = [...homeConfig.sections]
             if (self.leaderboardConfig.showBannerOnHome) {
@@ -194,6 +203,9 @@ export const AppStaticConfigModel = types
                 order: self.ftdHomeTileConfig.homeBannerOrder,
                 key: self.ftdHomeTileConfig.key,
               })
+            }
+            if (AppStaticConfigData.updateUsernameHomeTileConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.updateUsernameHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameHomeTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

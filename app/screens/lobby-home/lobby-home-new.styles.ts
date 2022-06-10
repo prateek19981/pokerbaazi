@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const HOME_BANNERS_MARGIN_H = 16
@@ -225,4 +225,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AmountText: {
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
+
+  CancelButton: {
+    borderColor: colors.palette.grey646,
+    backgroundColor: colors.palette.white,
+    borderWidth: 1
+  } as ViewStyle,
+
+  CancelButtonText: {
+    color: colors.palette.grey646,
+  } as TextStyle
 })

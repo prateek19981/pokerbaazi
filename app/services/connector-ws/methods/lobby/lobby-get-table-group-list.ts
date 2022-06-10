@@ -49,6 +49,7 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
             smallBlind: this.parseFloat(tableInfo.smallBlind),
             playersCount: this.parseInt(tableInfo.playersCount),
             minBuyIn: this.parseInt(tableInfo.minBuyIn),
+            isTurbo: this.parseBool(tableInfo.turbo),
             // TODO - Please uncomment next line when api are updated by game server team
             // cashGameTags: this.parseInt(tableInfo.cashGameTags),
             listType: gameVariant
@@ -59,7 +60,6 @@ function parseCashGameGroupListData(this: LobbyConnector, response: any) {
 
     result.list.sort((a, b) => this.parseInt(b.playersCount) - this.parseInt(a.playersCount))
   }
-
   return result
 }
 

@@ -20,7 +20,7 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
   )
   const referShareCustomMetadata = {
     redirection_type: 'SCREEN',
-    redirection_url: 'GuestRegisterInvite',
+    redirection_url: 'GuestLoginMobileNumber',
     sign_up_code: referralCode.referralCode,
   }
   trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,

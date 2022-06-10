@@ -143,11 +143,36 @@ export const TRACK_EVENTS = {
   POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
   POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
 
+  // TRUECALLER EVENTS
+  TRUECALLER_INITIATED_BY_USER: "Truecaller_initiated_by_User",
+  TRUECALLER_DETECTED: "Truecaller_detected",
+  TRUECALLER_ACCEPTED: "Trucaller_accepted",
+  TRUECALLER_DENIED: "Truecaller_denied",
+  TRUECALLER_LOGIN_SUCCESSFUL: "Truecaller_Login_Succesful",
+  TRUECALLER_SIGNUP_SUCCESSFUL: "Truecaller_signup_successful",
+
+  INVITE_CODE_APPLIED_DEEPLINK: "invite_code_applied_deeplink",
+  INVITE_CODE_CLICKED_CASHIER: "invite_code_clicked_cashier",
+  INVITE_CODE_ENTERED_CASHIER: "invite_code_entered_cashier",
+  INVITE_CODE_APPLIED_CASHIER: "invite_code_applied_cashier",
+  INVITE_CODE_INVALID_CASHIER: "invite_code_invalid_cashier",
+
+  ENTER_PHONE_NUMBER: "enter_phone_number",
+  OTP_SENT: "otp_sent",
+  OTP_VERIFICATION_UNSUCCESSFUL: "otp_verification_unsuccessful",
+  OTP_VERIFICATION_SUCCESSFUL: "otp_verification_successful",
+
   // POKER FREE EVENTS
   POKER_FREE_VIP_CLICKED: "VIP_banner_clicked",
 
   // APP OPEN SCRIPT
-  TVC_CAMPAIGN: "tvc_campaign"
+  TVC_CAMPAIGN: "tvc_campaign",
+
+  // Clevertap Events
+  COMPLETE_REGISTRATION: "complete_registration",
+  FIRST_DEPOSIT: "first_deposit",
+  JOIN_CASH_TABLE_SUCCESS: "join_cash_table_success",
+  TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess"
 }
 
 const parseString = (value:any) => {

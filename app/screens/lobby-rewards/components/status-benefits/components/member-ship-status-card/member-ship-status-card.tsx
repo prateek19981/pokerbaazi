@@ -30,7 +30,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
     'redirection_type': 'SCREEN',
-    'redirection_url': 'GuestRegisterInvite',
+    'redirection_url': 'GuestLoginMobileNumber',
     'sign_up_code': referralCode.referralCode,
   }
   const whatsAppShareUrl = translate(`inviteAndEarn.whatsAppShareUrl`)

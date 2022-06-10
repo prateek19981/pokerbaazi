@@ -1,0 +1,244 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+
+export const IMAGE_HEIGHT = 300
+export const IMAGE_WIDTH = 300
+export const IMAGE_HEIGHT_SMALL = 0
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
+
+export const styles = StyleSheet.create({
+  Container: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  BackgroundImageContainer: {
+    width: '100%',
+    height: '100%',
+  } as ImageStyle,
+
+  LoginButtonWrapperContainer: {
+    marginTop: 18,
+  } as ViewStyle,
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  NextButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.blue04,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  NextButtonContainerDisabled: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    justifyContent: 'center',
+    alignItems: 'center',
+    opacity: 0.7
+  } as ViewStyle,
+
+  NextText: {
+    color: colors.palette.white,
+    fontSize: 16,
+  } as TextStyle,
+
+  SubmitIcon: { width: 16, height: 16, marginRight: 10 },
+  DisabledTitleStyle: { color: colors.palette.white },
+  LoginWithPhoneNumber: {
+    alignSelf: 'center',
+    marginTop: 27,
+  } as ViewStyle,
+
+  LoginText: {
+    color: colors.palette.blue01,
+    fontSize: 14,
+    lineHeight: 16.8,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  RegisterBtnHitSlop: {
+    bottom: 15,
+    left: 15,
+    right: 15,
+    top: 15,
+  },
+
+  NotMemberText: {
+    fontSize: 10,
+    marginRight: 18,
+    color: colors.palette.greyA6A,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  RegisterText: {
+    fontSize: 10,
+    color: colors.palette.whiteEA,
+    textAlign: 'right',
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  BottomActionContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  LeftActionContainer: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  RightActionContainer: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  ContactTextOne: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ContactTextTwo: {
+    fontSize: 15,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  LeftAlign: {
+    textAlign: 'left',
+  } as TextStyle,
+
+  RightAlign: {
+    textAlign: 'right',
+  } as TextStyle,
+
+  Absolute: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+  },
+  Transparent: {
+    backgroundColor: 'white'
+  },
+
+  BgImageContainer: {
+    alignItems: 'center',
+    top: Device.isIOS ? (Device.insetTop || 10) : (Device.insetTop || 10),
+  },
+
+  BgImage: {
+    width: 175,
+    height: 255,
+  },
+
+  ActivityIndicator: {
+    marginTop: -150,
+  } as ViewStyle,
+
+  LoginContainer: {
+    minHeight: Device.isIOS ? 200 : 200,
+    borderTopRightRadius: 40,
+    borderTopLeftRadius: 40,
+    backgroundColor: colors.palette.white15,
+    paddingHorizontal: 30,
+    paddingTop: 10,
+    paddingBottom: Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14),
+    zIndex: 90,
+    justifyContent: 'space-between',
+  },
+
+  TitleImage: {
+    position: 'absolute',
+    height: IMAGE_HEIGHT,
+    width: IMAGE_WIDTH,
+  },
+
+  TitleLogo: {
+    position: 'absolute',
+    top: 0,
+    height: 60,
+    width: 300,
+  },
+
+  InputContainer: {
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black50,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  },
+
+  InputCommonText: {
+    height: BUTTON_HEIGHT,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  CountryCode: {
+    marginLeft: 22,
+    paddingHorizontal: 10,
+    backgroundColor: colors.palette.black15,
+    borderTopLeftRadius: BORDER_RADIUS,
+    borderBottomLeftRadius: BORDER_RADIUS,
+  },
+  NumberInput: {
+    marginLeft: 10,
+    paddingRight: 8,
+    width: '90%',
+  },
+  DescriptiveText: {
+    textAlign: 'left',
+    marginTop: 8,
+    marginLeft: 4,
+    color: colors.palette.greyA6A,
+    fontSize: 12,
+  },
+
+  FooterContainer: {
+    marginTop: 24,
+    marginBottom: 14,
+    alignItems: 'center',
+  },
+  CheckImage: {
+    height: 12,
+    width: 12,
+  },
+  InviteTitle: {
+    fontSize: 12,
+    color: colors.palette.white,
+    marginLeft: 6
+  },
+  CancelIcon: {
+    height: 16,
+    width: 16,
+    marginLeft: 2,
+    marginTop: 5,
+  },
+  InviteCodeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  ReceiveOTPContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  }
+})

@@ -182,4 +182,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 30,
   } as ImageStyle,
 
+  EditUsernameText: {
+    fontSize: 12,
+    marginRight: 4
+  },
+
+  EditUsernameIcon: {
+    width: 10,
+    height: 9,
+    tintColor: colors.palette.white
+  },
+
+  EditUsernameContainer: {
+    flexDirection: 'row',
+    marginTop: 8,
+    alignItems: 'center'
+  }
 })

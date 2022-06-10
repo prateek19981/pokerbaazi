@@ -29,8 +29,11 @@ export class GetProfileDetails implements BaseApiHandler {
       support_docs: supportDocs,
       daily_lb_winnings: dailyLbWinnings,
       lifetime_lb_winnings: lifetimeLbWinnings,
-      ftd_details: ftdDetails
+      ftd_details: ftdDetails,
+      username_status: userNameChangeDetails,
+      post_signup_bonus_code: postSignupBonus
     } = response.data
+
     let resultantObject = {}
     if (personalInfo) {
       const personalInformation = {
@@ -125,6 +128,21 @@ export class GetProfileDetails implements BaseApiHandler {
         ftdFeaturedCode: ftdDetails.ftd_featured_code || ''
       }
       resultantObject = { ...resultantObject, ftdBonus }
+    }
+    if (userNameChangeDetails) {
+      const userNameDetails = {
+        isChanged: userNameChangeDetails.is_changed || false,
+        sessionCount: userNameChangeDetails.session_count || null
+      }
+      resultantObject = { ...resultantObject, userNameDetails }
+    }
+
+    if (postSignupBonus) {
+      const postSignupBonusCode = {
+        isBonusApplicable: postSignupBonus.is_bonus_applicable || false,
+        bonusExpiry: postSignupBonus.bonus_expiry || ''
+      }
+      resultantObject = { ...resultantObject, postSignupBonusCode }
     }
     resultantObject = { ...resultantObject, dailyLbWinnings, lifetimeLbWinnings }
     return resultantObject

@@ -4,18 +4,35 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage } from '@components'
 
-import { images } from '@utils'
+import {
+  images,
+  trackCustomEvent,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+} from '@utils'
 import { makeStyles } from './cashier-other-item.styles'
 import { SectionCardProps } from './cashier-other-item.props'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
+import { BonusTimer } from '../bonus-timer/bonus-timer'
 
 export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors)
-  const { navigateTo, icon, title, description, options } = props
+  const store = useStores()
+  const { navigateTo, icon, title, description, options, timer } = props
 
-  const onPress = useRef(() => options ? navigation.navigate(navigateTo, JSON.parse(options)) : navigation.navigate(navigateTo)).current
+  const onPress = useRef(() => {
+    if (options)
+      navigation.navigate(navigateTo, JSON.parse(options))
+    else {
+      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
+      navigation.navigate(navigateTo)
+    }
+  }
+  ).current
 
   return (
     <CardView isTouchable={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
@@ -25,7 +42,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
         </View>
         <View style={styles.ButtonTextContainer}>
           <Text style={styles.OtherGreyStaticText}>{title}</Text>
-          <Text style={styles.OtherGreySubText}>{description}</Text>
+          <Text style={styles.OtherGreySubText}>{description} <BonusTimer timer={timer} /></Text>
         </View>
       </View>
       <View style={styles.ArrowContainer}>

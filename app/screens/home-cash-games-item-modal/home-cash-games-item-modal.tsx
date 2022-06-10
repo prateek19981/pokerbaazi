@@ -46,7 +46,7 @@ const ANIMATION_DURATION = 250
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId } = item || {}
+  const { gameId, isTurbo } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -183,6 +183,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       >
         <View style={styles.CardContainer}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
+          {isTurbo && <View style={styles.TurboContainer}>
+            <View style={styles.LowerStrip}/>
+            <CustomImage source={images['image_turbo_tag']} width={57} height={16}/>
+          </View>}
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>

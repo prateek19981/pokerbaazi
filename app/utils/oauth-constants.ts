@@ -3,6 +3,7 @@ export enum FlowType {
   ActivateLegacyUser = "ACTIVATE_LEGACY_USER",
   SignInCredential = "SIGN_IN_CREDENTIAL",
   SignUpOTP = "SIGN_UP_OTP",
+  SignINTrueCaller = "SIGN_IN_TRUECALLER"
 }
 
 export enum MfaType {

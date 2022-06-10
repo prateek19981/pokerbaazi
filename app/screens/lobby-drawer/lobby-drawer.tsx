@@ -1,5 +1,5 @@
 import React, { useCallback, FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Linking, ScrollView, Text, View } from 'react-native'
+import { Linking, ScrollView, Text, View, TouchableOpacity } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useDrawerStatus } from '@react-navigation/drawer'
@@ -26,7 +26,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation } = store.UserStore
+  const { personalInformation, userNameDetails } = store.UserStore
   const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
@@ -68,6 +68,8 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     ))
   }
 
+  const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
@@ -76,6 +78,16 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
             {userNickname}
           </Text>
+          {
+            !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3
+              ? <TouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+                <Text ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
+                  Edit Username
+                </Text>
+                <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
+              </TouchableOpacity>
+              : null
+          }
         </View>
         <View style={styles.ProfileArrow}>
           <Icon name={'lobby-drawer-arrow'} size={16} color={colors.palette.white} />

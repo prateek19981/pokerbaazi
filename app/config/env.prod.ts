@@ -103,5 +103,10 @@ export const coreEnv = {
     address: 'pokermainlobby.pokerbaazi.com:8443',
     useSSL: true,
     zone: 'PokerGame'
+  },
+
+  TRUECALLER_IOS_CONFIG: {
+    APP_KEY: 'R5kOxbd782c496edb4d538c4ef8649782a8bf',
+    APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
   }
 }

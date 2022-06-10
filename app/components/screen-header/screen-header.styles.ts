@@ -33,11 +33,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   IconAvatar: {
-    height: 32,
-    width: 32,
+    height: 36,
+    width: 36,
     borderColor: colors.palette.white,
-    borderRadius: 16,
-    borderWidth: 1.5,
+    borderRadius: 20,
+    borderWidth: 1,
   },
 
   UserAvatarComponentContainer: {
@@ -99,4 +99,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 28,
     width: 166
   } as ImageStyle,
+
+  UpdateUsernameNudge: {
+    position: 'absolute',
+    top: 2,
+    bottom: 0,
+    left: 22,
+    right: 0,
+    backgroundColor: colors.palette.redD74,
+    width: 12,
+    height: 12,
+    borderRadius: 6,
+  } as ViewStyle,
 })

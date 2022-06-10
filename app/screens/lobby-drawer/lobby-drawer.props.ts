@@ -5,5 +5,6 @@ export interface LobbyDrawerProps {
   userAvatarId?: number
   userNickname?: string
   userLevel?: string
-  userLevelImageId?: number
+  userLevelImageId?: number,
+  showUpdateUsernameNudge?: boolean
 }

@@ -153,7 +153,8 @@ export const apiErrorMessages = {
     'invalidEmail': 'Your given email is invalid',
     'emailIsRequired': 'Please verify your email before proceeding',
     'yourGivenEmailIsAlreadyExistsInOurRecord': 'This Email ID already exists',
-    'yourGivenEmailIsInvalid': 'Your given email is not valid'
+    'yourGivenEmailIsInvalid': 'Your given email is not valid',
+    'userNotExist': 'User Not Exists With Given Email Id.'
   },
   '422081': {
     'fallbackMessage': 'Maximum duration allowed is 3 months',
