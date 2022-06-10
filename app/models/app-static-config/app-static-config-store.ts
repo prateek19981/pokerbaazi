@@ -183,16 +183,16 @@ export const AppStaticConfigModel = types
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
-            if (AppStaticConfigData.leaderboardConfig.showBannerOnHome && !Device.isFree) {
+            if (self.leaderboardConfig.showBannerOnHome) {
               sections.push({
-                order: AppStaticConfigData.leaderboardConfig.homeBannerOrder,
-                key: AppStaticConfigData.leaderboardConfig.key,
+                order: self.leaderboardConfig.homeBannerOrder,
+                key: self.leaderboardConfig.key,
               })
             }
-            if (AppStaticConfigData.ftdHomeTileConfig.showBannerOnHome && !Device.isFree) {
+            if (self.ftdHomeTileConfig.showBannerOnHome) {
               sections.push({
-                order: AppStaticConfigData.ftdHomeTileConfig.homeBannerOrder,
-                key: AppStaticConfigData.ftdHomeTileConfig.key,
+                order: self.ftdHomeTileConfig.homeBannerOrder,
+                key: self.ftdHomeTileConfig.key,
               })
             }
             sections.sort((a, b) => a.order - b.order)
