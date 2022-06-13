@@ -3,10 +3,8 @@ package com.baazigames.newpoker.truecaller;
 import android.app.Activity;
 import android.content.Intent;
 import android.util.Log;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import androidx.fragment.app.FragmentActivity;
 
 import com.facebook.react.bridge.ActivityEventListener;
@@ -19,12 +17,9 @@ import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.WritableMap;
 import com.truecaller.android.sdk.ITrueCallback;
 import com.truecaller.android.sdk.TrueError;
-import com.truecaller.android.sdk.TrueException;
 import com.truecaller.android.sdk.TrueProfile;
 import com.truecaller.android.sdk.TruecallerSDK;
 import com.truecaller.android.sdk.TruecallerSdkScope;
-import com.truecaller.android.sdk.clients.VerificationCallback;
-import com.truecaller.android.sdk.clients.VerificationDataBundle;
 
 public class TruecallerAuthModule extends ReactContextBaseJavaModule {
 

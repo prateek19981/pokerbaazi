@@ -64,7 +64,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
   const tinyCarouselData = Object.keys(tinyCarousel || {})
 
   const { avatarImage, totalPlayers, totalTournaments } = store.AuthStore
-  const { isNewNotificationsAvailable } = store.UserNotificationsStore
 
   const { showStats, showImage } = getMainCardInfo()
   const branchUnsubscribe = useRef(null)
@@ -264,31 +263,36 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
             </View>
             : null
         }
-        {mainBanners.length === 1
-          ? <View style={styles.MainCarousel}>
-            <MainCard
-              customProps={mainBanners[0]}
-              preset={mainBanners[0].type}
-              totalPlayersStats={totalPlayersStats[mainBanners[0].type]}
-              onViewTapped={navigateTo}
-              onSeatTapped={() => {}}
-              showEyeButton={true}
-              showImage={showImage}
-              showStats={showStats}
-              toolTip={props.toolTip}
-            /></View>
-          : <Carousel
-            width={mainCarouselStyle.width}
-            itemWidth={mainCarouselStyle.itemWidth}
-            initialIndex={0}
-            data={mainBanners}
-            contentContainerStyle={styles.MainCarouselContent}
-            style={styles.MainCarousel}
-            autoplay={isFocused}
-            loop
-            interval={5000}
-            renderItem={renderMainItem}
-          />
+        {
+          mainBanners.length === 1
+            ? (
+            <View style={styles.MainCarousel}>
+              <MainCard
+                customProps={mainBanners[0]}
+                preset={mainBanners[0].type}
+                totalPlayersStats={totalPlayersStats[mainBanners[0].type]}
+                onViewTapped={navigateTo}
+                onSeatTapped={() => {}}
+                showEyeButton={true}
+                showImage={showImage}
+                showStats={showStats}
+                toolTip={props.toolTip}
+              />
+            </View>
+              ) : (
+                <Carousel
+                  width={mainCarouselStyle.width}
+                  itemWidth={mainCarouselStyle.itemWidth}
+                  initialIndex={0}
+                  data={mainBanners}
+                  contentContainerStyle={styles.MainCarouselContent}
+                  style={styles.MainCarousel}
+                  autoplay={isFocused}
+                  loop
+                  interval={5000}
+                  renderItem={renderMainItem}
+                />
+              )
         }
       </View>
     </>

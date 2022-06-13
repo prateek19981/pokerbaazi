@@ -144,7 +144,7 @@ android {
     }
 
     debugTest {
-      signingConfig signingConfigs.release
+      signingConfig signingConfigs.debug
       initWith debug
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.new"
