@@ -18,7 +18,7 @@ export const HowToPlayPokerModal: React.FunctionComponent<HowToPlayPokerModalPro
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const hideModal = () => store.AppStateStore.showInitialHowToPlayPokerModal(false)
+  const hideModal = () => store.AppStateStore.setShowInitialHowToPlayPoker(false)
 
   return (
     <SwipeModal
