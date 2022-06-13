@@ -8,17 +8,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   KeyboardView: {
     flex: 1,
-    // backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
+  ScreenHeaderContainer: {
+    backgroundColor: colors.transparent
   } as ViewStyle,
 
   ContentContainer: {
     flexGrow: 1,
-    // backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Form: {
-    // paddingHorizontal: 10,
-    // paddingTop: 10,
     marginHorizontal: 16,
     marginTop: 24
   } as ViewStyle,
