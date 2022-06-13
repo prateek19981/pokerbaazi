@@ -154,6 +154,7 @@ import {
 import { PostSignupBonus } from '../../screens/post-signup-bonus/post-signup-bonus'
 import { UsernameUpdateConfirmationWarningModal } from '../../screens/lobby-home/components/username-update-confirmation-modal/update-username-confirmation-warning-modal'
 import { UsernameNudge } from '../../screens/lobby-home/components/username-nudge/username-nudge'
+import { HowToPlayPokerModal } from '../../components/how-to-play-poker-modal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -416,6 +417,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
       <AuthorizationGame />
+      <HowToPlayPokerModal/>
     </>
   )
 })

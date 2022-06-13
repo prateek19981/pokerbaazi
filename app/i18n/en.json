@@ -699,6 +699,11 @@
       "somethingWentWrong": "Something went wrong. Please try again later."
     },
 
+    "howToPlay": {
+      "description":"Learn the fundamentals of poker like Hand Rankings, Gameplay, Table Positions and Actions in just minutes.",
+      "buttonTitle": "Visit 'How To Play' Page"
+    },
+
     "banners":{
       "bonusEarnedTitle": "The More, The Merrier",
       "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
