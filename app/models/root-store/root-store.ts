@@ -61,6 +61,9 @@ import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/f
 import { AppStateModel } from '../app-state/app-state'
 
 const rootStoreProps = {
+
+  AppStateStore: types.optional(AppStateModel, {}),
+
   NavigationState: types.frozen({ state: null }),
   DebuggerStore: types.optional(DebuggerModel, {}),
   ToasterStore: types.optional(ToasterModel, {}),
@@ -116,8 +119,6 @@ const rootStoreProps = {
   WinnersStore: types.optional(WinnersModel, WinnersData),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
   PaymentStore: types.optional(PaymentModel, PaymentData),
-
-  AppState: types.optional(AppStateModel, {})
 }
 
 const rootStoreVolatileProps = () => ({
