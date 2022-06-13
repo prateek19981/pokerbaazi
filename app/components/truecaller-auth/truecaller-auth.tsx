@@ -29,30 +29,30 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const [authError, setAuthError] = useState('')
   const [authData, setAuthData] = useState({})
   const store = useStores()
-  const { updateTruecallerOcurredStatus, truecallerPopupOccured = false, isTrueCallerUsable = false, setIsTrueCallerUsable } = store.AuthStore
+  const { truecallerPopupOccurred, isTrueCallerUsable } = store.AuthStore
 
   const handleAuthenticate = async (buttonClicked = false) => {
     buttonClicked && initiatedEvent && initiatedEvent()
-    const authResp = await TruecallerAuthService.authenticate()    
+    const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
-    
+
     if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
-      setIsTrueCallerUsable(true)
-      updateTruecallerOcurredStatus()
+      store.AuthStore.setIsTrueCallerUsable(true)
+      store.AuthStore.updateTruecallerOccurredStatus()
       return
     }
 
-    if (error && error === TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE) {
+    if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
-      setIsTrueCallerUsable(true)
-      updateTruecallerOcurredStatus()
+      store.AuthStore.setIsTrueCallerUsable(true)
+      store.AuthStore.updateTruecallerOccurredStatus()
       return
     }
 
     if (Object.keys(userData).length > 0) {
-      updateTruecallerOcurredStatus()
-      setIsTrueCallerUsable(true)
+      store.AuthStore.updateTruecallerOccurredStatus()
+      store.AuthStore.setIsTrueCallerUsable(true)
       detectedEvent && detectedEvent()
       setAuthData(userData)
       if (onSubmit) {
@@ -60,18 +60,18 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
       }
     } else {
       if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
-        setIsTrueCallerUsable(true)
-        updateTruecallerOcurredStatus()
+        store.AuthStore.setIsTrueCallerUsable(true)
+        store.AuthStore.updateTruecallerOccurredStatus()
         deniedEvent()
-      }else{
-        setIsTrueCallerUsable(false)
+      } else {
+        store.AuthStore.setIsTrueCallerUsable(false)
       }
       setAuthError(error)
     }
-  }    
+  }
 
   useEffect(() => {
-    if (!errorStatus && !truecallerPopupOccured) {      
+    if (!errorStatus && !truecallerPopupOccurred) {
       handleAuthenticate()
     }
   }, [errorStatus])

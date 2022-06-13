@@ -66,7 +66,7 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  truecallerPopupOccured: false,
+  truecallerPopupOccurred: false,
   isTrueCallerUsable: false
 })
 
@@ -572,11 +572,11 @@ const authSessionActions = (self) => ({
     })
   }),
 
-  updateTruecallerOcurredStatus: flow(function* () {
-    self.truecallerPopupOccured = true
+  updateTruecallerOccurredStatus: flow(function* () {
+    self.truecallerPopupOccurred = true
   }),
 
-  setIsTrueCallerUsable: flow(function* (status: boolean) {    
+  setIsTrueCallerUsable: flow(function* (status: boolean) {
     self.isTrueCallerUsable = status
   })
 })
@@ -974,7 +974,7 @@ const authSignUpInOTP = (self) => ({
   signInTrueCaller: flow(function* (userData: Record<any, any>) {
     try {
       Sentry.addBreadcrumb(`Trying to sign-in using Truecaller`)
-      if ( self.referralCode ) {
+      if (self.referralCode) {
         userData.extras['sign_up_code'] = self.referralCode
       }
       const result = yield Api.postUserSignInTrueCaller(userData)

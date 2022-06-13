@@ -28,7 +28,6 @@ import { PaymentModel, PaymentData } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
-import { StaticDataModel } from '../static'
 import { UserModel, UserStoreData } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
@@ -59,6 +58,7 @@ import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 import { DebuggerModel } from '../debugger/debugger-store'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { AppStateModel } from '../app-state/app-state'
 
 const rootStoreProps = {
   NavigationState: types.frozen({ state: null }),
@@ -105,7 +105,6 @@ const rootStoreProps = {
   LockedAmountStore: types.optional(LockedAmountModel, {}),
   PokerInsuranceStore: types.optional(PokerInsuranceModel, {}),
   PromoCardStore: types.optional(PromoCardModel, {}),
-  StaticStore: types.optional(StaticDataModel, {}),
   ChangePasswordStore: types.optional(ChangePasswordModel, {}),
   MyCareerStore: types.optional(MyCareerModel, {}),
   FTDBonusStore: types.optional(FTDBonusModel, {}),
@@ -116,7 +115,9 @@ const rootStoreProps = {
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, WinnersData),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
-  PaymentStore: types.optional(PaymentModel, PaymentData)
+  PaymentStore: types.optional(PaymentModel, PaymentData),
+
+  AppState: types.optional(AppStateModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

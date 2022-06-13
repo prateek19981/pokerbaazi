@@ -1,45 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Animated,
-  Keyboard,
-  KeyboardAvoidingView,
-  ScrollView,
-  StatusBar,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, ScrollView, StatusBar, Text, TextInput, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import {
-  AnimatedFastImage,
-  CustomImage,
-  CustomImageBackground,
-  CustomTouchableOpacity,
-  TruecallerAuth,
-  TruecallerAuthIOS,
-} from '@components'
-
-import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
-import {
-  addLoginEvent,
-  countryCode,
-  Device,
-  getSignInParams,
-  images,
-  initBranch,
-  TRACK_EVENTS,
-  trackCustomEvent,
-  trackEventCleverTap,
-  validate,
-} from '@utils'
+import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
+import { addLoginEvent, countryCode, Device, getSignInParams, images, initBranch, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useLoginMobile } from './guest-login-mobile-number-hook'
-import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 import { translate } from '@translate'
 import { TruecallerAuthService } from '@services'
+
+import { useLoginMobile } from './guest-login-mobile-number-hook'
+
+import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
 
 interface Props {
   navigation: any,
@@ -68,7 +41,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   const screenId = 'GuestLoginMobileNumberNew'
   const store = useStores()
-  const authDetails = store.AuthStore
   const { addListenForOTP } = store.OtpStore
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
@@ -85,7 +57,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
-      authDetails.setReferralCode(signUpCode)
+      store.AuthStore.setReferralCode(signUpCode)
       trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, stores.AuthStore, {
         invite_code: signUpCode || ''
       })
@@ -169,7 +141,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     (async () => {
       branchUnsubscribe.current = await initBranch(navigation, false)
       if (Device.isAndroid && await TruecallerAuthService.isSDKUsable()) {
-        authDetails.setIsTrueCallerUsable(true)
+        store.AuthStore.setIsTrueCallerUsable(true)
       }
     })()
     return branchUnsubscribe.current
@@ -177,10 +149,10 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   useEffect(() => {
     (async () => {
-      const mobile = await authDetails.getLastMobile()
+      const mobile = await store.AuthStore.getLastMobile()
       setMobile(mobile || '')
     })()
-  }, [authDetails])
+  }, [store.AuthStore])
 
   useEffect(() => {
     setIsTrueCallerVisible(true)
@@ -228,8 +200,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
     trackCustomEvent(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
-    const extras = await getSignInParams()
-    userData['extras'] = extras
+    userData.extras = await getSignInParams()
     const apiResp = await stores.AuthStore.signInTrueCaller(userData)
     if (apiResp && !apiResp?.error) {
       const isLoginSuccess = await stores.AuthStore.login()
@@ -246,11 +217,11 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   const cancelInviteCode = () => {
     setInviteCode('')
-    authDetails.setReferralCode('')
+    store.AuthStore.setReferralCode('')
   }
 
   const renderTruecallerComp = () => {
-    if(Device.isAndroid) {
+    if (Device.isAndroid) {
       return (
         <TruecallerAuth
           onSubmit={handleTrueCallerLogin}
