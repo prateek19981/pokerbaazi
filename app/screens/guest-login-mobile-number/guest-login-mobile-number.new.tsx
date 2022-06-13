@@ -74,7 +74,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [truecallerLoading, setTruecallerLoading] = useState(false)
-  const [isTruecallerUsable, setIsTrueCallerUsable] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
   const [truecallerErrorStatus, setTruecallerErrorStatus] = useState(false)
   const [isTruecallerVisible, setIsTrueCallerVisible] = useState(false)
@@ -170,7 +169,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     (async () => {
       branchUnsubscribe.current = await initBranch(navigation, false)
       if (Device.isAndroid && await TruecallerAuthService.isSDKUsable()) {
-        setIsTrueCallerUsable(true)
+        authDetails.setIsTrueCallerUsable(true)
       }
     })()
     return branchUnsubscribe.current
@@ -251,14 +250,13 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }
 
   const renderTruecallerComp = () => {
-    if(Device.isAndroid && isTruecallerUsable) {
+    if(Device.isAndroid) {
       return (
         <TruecallerAuth
           onSubmit={handleTrueCallerLogin}
           initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
           detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
           deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-          isTruecallerUsable={isTruecallerUsable}
           errorStatus={truecallerErrorStatus}
         />
       )

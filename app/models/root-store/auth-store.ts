@@ -66,7 +66,8 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  truecallerPopupOccured: false
+  truecallerPopupOccured: false,
+  isTrueCallerUsable: false
 })
 
 const authViews = (self) => ({
@@ -573,6 +574,10 @@ const authSessionActions = (self) => ({
 
   updateTruecallerOcurredStatus: flow(function* () {
     self.truecallerPopupOccured = true
+  }),
+
+  setIsTrueCallerUsable: flow(function* (status: boolean) {    
+    self.isTrueCallerUsable = status
   })
 })
 
@@ -892,7 +897,7 @@ const authSignUpInOTP = (self) => ({
   signUpOtp: flow(function* (signUpOtp: SignUpOtp) {
     if (signUpOtp.username) {
       delete signUpOtp.username
-    }    
+    }
     try {
       // check the server support for MFA
       // do a preliminary check on the front END
