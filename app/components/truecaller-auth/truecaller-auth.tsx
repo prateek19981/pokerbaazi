@@ -15,33 +15,44 @@ interface TruecallerAuthProps {
   detectedEvent?: () => void,
   deniedEvent?: () => void,
   showProfile?: boolean,
-  isTruecallerUsable: boolean
   errorStatus: boolean
 }
 
 export enum TRUECALLER_ERROR_CODES {
   ERROR_TYPE_NETWORK = "ERROR_TYPE_NETWORK",
   ERROR_TYPE_USER_DENIED = "ERROR_TYPE_USER_DENIED",
+  ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE"
 }
 
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
-  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, isTruecallerUsable = false, errorStatus = false } = props
+  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, errorStatus = false } = props
   const [authError, setAuthError] = useState('')
   const [authData, setAuthData] = useState({})
   const store = useStores()
-  const { updateTruecallerOcurredStatus, truecallerPopupOccured = false } = store.AuthStore
+  const { updateTruecallerOcurredStatus, truecallerPopupOccured = false, isTrueCallerUsable = false, setIsTrueCallerUsable } = store.AuthStore
 
   const handleAuthenticate = async (buttonClicked = false) => {
     buttonClicked && initiatedEvent && initiatedEvent()
-    const authResp = await TruecallerAuthService.authenticate()
+    const authResp = await TruecallerAuthService.authenticate()    
     const { data: userData = {}, error = '' } = authResp
+    
     if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
+      setIsTrueCallerUsable(true)
+      updateTruecallerOcurredStatus()
+      return
     }
-    if (error && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+
+    if (error && error === TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
+      setIsTrueCallerUsable(true)
+      updateTruecallerOcurredStatus()
+      return
     }
+
     if (Object.keys(userData).length > 0) {
+      updateTruecallerOcurredStatus()
+      setIsTrueCallerUsable(true)
       detectedEvent && detectedEvent()
       setAuthData(userData)
       if (onSubmit) {
@@ -49,23 +60,26 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
       }
     } else {
       if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
+        setIsTrueCallerUsable(true)
+        updateTruecallerOcurredStatus()
         deniedEvent()
+      }else{
+        setIsTrueCallerUsable(false)
       }
       setAuthError(error)
     }
-  }
+  }    
 
   useEffect(() => {
-    if (!errorStatus && !truecallerPopupOccured) {
+    if (!errorStatus && !truecallerPopupOccured) {      
       handleAuthenticate()
-      updateTruecallerOcurredStatus()
     }
   }, [errorStatus])
 
   return (
     <>
       {
-        isTruecallerUsable
+        isTrueCallerUsable
           ? <View>
               <Divider />
               <TouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer} activeOpacity={0.8}>
