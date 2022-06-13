@@ -1,10 +1,16 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors } from '@theme'
+import { ImageStyle } from 'react-native-fast-image'
 
 export const styles = StyleSheet.create({
   Container: {
+    flex: 1
+  } as ViewStyle,
 
-  },
+  KeyboardAvoidingView: {
+    flex: 1
+  } as ViewStyle,
+
   NextButtonContainer: {
     borderRadius: 4,
     minHeight: 35,
@@ -57,6 +63,21 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     borderColor: colors.palette.redF27
   } as ViewStyle,
+
+  NoteText: {
+    fontSize: 12,
+    color: colors.palette.gre7A7
+  } as TextStyle,
+
+  ImageContainer: {
+    alignItems: 'center',
+    marginTop: 54
+  } as ViewStyle,
+
+  BonusImage: {
+    height: 291,
+    width: 344
+  } as ImageStyle,
 
   SubmitButton: {
     height: 76,
