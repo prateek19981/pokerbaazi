@@ -15,7 +15,6 @@ import {
   ROOM_JOIN_ERROR,
   TABLE_QUIT_REASON,
 } from '@constants'
-import { translate } from '@translate'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 
 const pokerTableProps = {
@@ -91,6 +90,7 @@ const pokerTableModelHooks = (self) => ({
   beforeDetach: () => {
     try {
       Logger.log(`PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
+      roomManager.deleteRoom(self.uniquePlayerId)
       // self.connector?.removeListener('connected', self.connectedListener)
       self.connector?.removeListener('disconnected', self.disconnectedListener)
       self.connector?.removeListener('connection_failed', self.disconnectedListener)
@@ -690,7 +690,6 @@ const pokerTableModelHooks = (self) => ({
   },
 
   destroy: () => {
-    roomManager.deleteRoom(self.uniquePlayerId)
     destroy(self)
   },
 
