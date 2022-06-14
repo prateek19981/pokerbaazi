@@ -46,7 +46,7 @@ const ANIMATION_DURATION = 250
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, isTurbo } = item || {}
+  const { gameId } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -158,6 +158,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const isStraddle = item.straddle
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
+    const isTurbo = item.isTurbo
 
     return (
       <CardView
