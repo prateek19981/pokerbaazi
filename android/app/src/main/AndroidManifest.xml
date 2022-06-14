@@ -40,7 +40,7 @@
     android:theme="@style/AppTheme"
     android:requestLegacyExternalStorage="true"
     android:supportsRtl="false"
-    tools:replace="android:supportsRtl"
+    tools:replace="android:supportsRtl,android:allowBackup, android:usesCleartextTraffic"
     android:usesCleartextTraffic="true"
     tools:targetApi="28"
     tools:ignore="GoogleAppIndexingWarning"

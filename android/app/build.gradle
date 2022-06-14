@@ -161,6 +161,9 @@ android {
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     stagingProd {
@@ -215,6 +218,9 @@ android {
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     release {
@@ -414,6 +420,8 @@ dependencies {
   implementation 'com.android.installreferrer:installreferrer:2.2'
   implementation 'androidx.multidex:multidex:2.0.1'
   implementation 'com.shield.android:shield-fraud:1.5.+'
+  //Mandatory for haptik chatbot
+  implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
 
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.fbjni'

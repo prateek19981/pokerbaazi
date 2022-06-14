@@ -36,6 +36,13 @@ allprojects {
             url("$rootDir/../node_modules/jsc-android/dist")
         }
         maven { url 'https://maven.juspay.in/jp-build-packages/hyper-sdk/' }
+        maven {
+            url "https://artifactory.hellohaptik.com/artifactory/libs-release-local"
+            credentials {
+                username "haptik-sdk-user"
+                password "Hx8c664x9@Qmd&wE"
+            }
+        }
         google()
         jcenter()
         maven { url 'https://www.jitpack.io' }

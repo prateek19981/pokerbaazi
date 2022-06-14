@@ -8,6 +8,7 @@ import com.airbnb.android.react.lottie.LottiePackage;
 import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.detector.DetectorPackage;
+import com.baazigames.newpoker.haptikChatbot.HaptikChatbotPackage;
 import com.baazigames.newpoker.shield.ShieldPackage;
 import com.baazigames.newpoker.utils.UtilsPackage;
 import com.baazigames.newpoker.ctnotification.CTNotificationPackage;
@@ -41,6 +42,9 @@ import java.util.Iterator;
 import java.util.Map;
 import org.json.JSONObject;
 import javax.annotation.Nullable;
+
+import ai.haptik.android.wrapper.sdk.HaptikSDK;
+import ai.haptik.android.wrapper.sdk.model.InitData;
 import io.branch.rnbranch.RNBranchModule;
 
 public class MainApplication extends MultiDexApplication implements ReactApplication, CTPushNotificationListener {
@@ -64,6 +68,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       packages.add(new CTNotificationPackage());
       packages.add(new ShieldPackage());
       packages.add(new TruecallerAuthPackage());
+      packages.add(new HaptikChatbotPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.asList(
@@ -106,7 +111,12 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);
-
+    InitData initData = new InitData();
+    initData.setPrimaryColor("#041B67");
+    initData.setComposerPlaceholder("Type Message....");
+    initData.setNoHeader(true);
+    initData.setInitializeLanguage("en");
+    HaptikSDK.INSTANCE.init(this, initData);
   }
 
   protected List<ReactPackage> getPackages() {
