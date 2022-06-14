@@ -1,5 +1,5 @@
 import React, { useCallback, FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Linking, ScrollView, Text, View, TouchableOpacity } from 'react-native'
+import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { useDrawerStatus } from '@react-navigation/drawer'
@@ -80,12 +80,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </Text>
           {
             !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3
-              ? <TouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
+              ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
                 <Text ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
                   Edit Username
                 </Text>
                 <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
               : null
           }
         </View>

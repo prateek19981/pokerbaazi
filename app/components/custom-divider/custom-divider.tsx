@@ -1,8 +1,8 @@
 import React from 'react'
 import { Text, View } from 'react-native'
-import { styles } from './divider.styles'
+import { styles } from './custom-divider.styles'
 
-export const Divider = () => {
+export const CustomDivider = () => {
   return (
     <View style={styles.DividerContainer}>
       <View style={styles.DividerLine} />

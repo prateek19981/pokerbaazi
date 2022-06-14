@@ -1,12 +1,15 @@
 import React, { memo, useMemo, useState } from "react"
-import { Alert, Text, TouchableOpacity, ActivityIndicator, View } from 'react-native'
-import { Box } from '../components/box'
-import { styles } from '../check-services.styles'
-import { Updater } from '../../../../app/services/updater'
+import { Alert, Text, ActivityIndicator, View } from 'react-native'
+
+import { CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { config } from '@config'
-import { Sentry } from "@services"
+import { Sentry, Updater } from "@services"
 import { translate } from "@translate"
+
+import { Box } from '../components/box'
+
+import { styles } from '../check-services.styles'
 
 export interface UpdaterServiceProps {
 }
@@ -81,18 +84,18 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
       }
       headerRight={(
         !info ? (
-          <TouchableOpacity
+          <CustomTouchableOpacity
             onPress={onCheck}
             delayPressIn={0}
             activeOpacity={0.3}
             accessibilityRole="button"
           >
             <Text style={styles.AlignRight}> Update </Text>
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         ) : (
           <View style={styles.Row}>
             {!info.force && (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 onPress={onSkip}
                 delayPressIn={0}
                 activeOpacity={0.3}
@@ -100,29 +103,29 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
                 style={styles.MR20}
               >
                 <Text style={styles.AlignRight}> Skip </Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             )}
             {isDownload ? (
-              <TouchableOpacity
+              <CustomTouchableOpacity
                 onPress={onInstall}
                 delayPressIn={0}
                 activeOpacity={0.3}
                 accessibilityRole="button"
               >
                 <Text style={styles.AlignRight}> Install </Text>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
             ) : (
               progress > 0 ? (
                 <Text style={styles.AlignRight}> {Math.round(progress * 100)} % </Text>
               ) : (
-                <TouchableOpacity
+                <CustomTouchableOpacity
                   onPress={onDownload}
                   delayPressIn={0}
                   activeOpacity={0.3}
                   accessibilityRole="button"
                 >
                   <Text style={styles.AlignRight}> Download </Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               )
             )}
           </View>

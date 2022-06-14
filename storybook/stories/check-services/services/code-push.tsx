@@ -1,9 +1,13 @@
 import React, { useState } from 'react'
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native'
-import { Box } from '../components/box'
-import { styles } from '../check-services.styles'
-import { Sentry } from '@services'
+import { ActivityIndicator, Text } from 'react-native'
+
+import { CustomTouchableOpacity } from '@components'
 import { codePush } from '@utils'
+import { Sentry } from '@services'
+
+import { Box } from '../components/box'
+
+import { styles } from '../check-services.styles'
 
 export const CodePushScreen: React.FunctionComponent = () => {
   const [hasLoading, setLoading] = useState<boolean>(false)
@@ -39,14 +43,14 @@ export const CodePushScreen: React.FunctionComponent = () => {
           : (<ActivityIndicator animating size="small" style={styles.Loader}/>)
       }
       headerRight={(
-        <TouchableOpacity
+        <CustomTouchableOpacity
           onPress={onCheck}
           delayPressIn={0}
           activeOpacity={0.3}
           accessibilityRole="button"
         >
           <Text style={styles.UpdateText}>Update</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
     />
   )

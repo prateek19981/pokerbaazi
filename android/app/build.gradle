@@ -160,7 +160,7 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
-      resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "truecaller_partnerKey", '"aoYe33cf687bf577f43c393228c62d1da5a33"'
     }
 
     stagingProd {
@@ -406,6 +406,7 @@ dependencies {
   implementation project(':react-native-fs')
   implementation fileTree(dir: "libs", include: ["*.jar"])
   implementation "io.branch.sdk.android:library:5.0.14"
+  //noinspection GradleDynamicVersion
   implementation "com.facebook.react:react-native:+"  // From node_modules
   implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
   implementation 'com.facebook.android:facebook-share:9.0.0'
@@ -414,6 +415,7 @@ dependencies {
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   implementation 'androidx.multidex:multidex:2.0.1'
+  //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
 
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {

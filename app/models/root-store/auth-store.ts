@@ -48,8 +48,6 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  truecallerPopupOccurred: false,
-  isTrueCallerUsable: false
 })
 
 const authViews = (self) => ({
@@ -547,20 +545,12 @@ const authSessionActions = (self) => ({
     }
   }),
 
-  updateFirebaseDeviceToken: flow(function* (data) {
+  updateFirebaseDeviceToken: (data) => {
     Api.updateFirebaseDeviceToken({
       'device_token': data.deviceToken,
       'firebase_token': data.firebaseToken
     })
-  }),
-
-  updateTruecallerOccurredStatus: flow(function* () {
-    self.truecallerPopupOccurred = true
-  }),
-
-  setIsTrueCallerUsable: flow(function* (status: boolean) {
-    self.isTrueCallerUsable = status
-  })
+  }
 })
 
 const gameLoginActions = (self) => ({

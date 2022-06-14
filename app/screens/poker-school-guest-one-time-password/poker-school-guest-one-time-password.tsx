@@ -1,29 +1,19 @@
 import React, { useEffect, useState } from 'react'
-import {
-  Clipboard,
-  InteractionManager,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { colors } from '@theme'
 import { config } from '@config'
 import { FlowType, images, MfaType } from '@utils'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 import { useGuestOTPHook } from '../guest-one-time-password/guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { styles } from './poker-school-guest-one-time-password.styles'
-import { translate } from '@translate'
 
 export interface PokerSchoolLoginOneTimePasswordScreenProps {
   route: {
@@ -134,10 +124,10 @@ export const PokerSchoolOtp = (props) => {
         />
       </View>
       {flag && (
-        <TouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
+        <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
           <View style={styles.ContextText} />
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
       <View style={[styles.EnterTextView, labelStyle]}>
         <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
