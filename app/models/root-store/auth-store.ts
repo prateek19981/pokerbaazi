@@ -31,6 +31,7 @@ const authProps = {
   sessionId: types.maybeNull(types.string),
   userId: types.maybeNull(types.number),
   avatarId: types.optional(types.number, 1),
+  userNickname: types.optional(types.string, ''),
 }
 
 const authInstance = () => ({
@@ -38,7 +39,6 @@ const authInstance = () => ({
   isLoggedIn: false,
   isGameLoggedIn: false,
   autoLogout: false,
-  userNickname: '',
   userBalance: 0,
   userLevel: 'Bronze',
   totalPlayers: 0,
@@ -100,7 +100,6 @@ const authSessionActions = (self) => ({
 
         if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
         self.userId = Number(user.uid)
-        self.userNickname = user.displayName
         self.isLoggedIn = true
         self.isGameLoggedIn = false
         self.autoLogout = false

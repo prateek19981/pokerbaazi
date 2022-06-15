@@ -50,7 +50,8 @@ export async function initStore() {
           recentlyPlayedCashGames: snapshot.PokerTables.recentlyPlayedCashGames
         },
         AuthStore: {
-          avatarId: snapshot.AuthStore.avatarId
+          avatarId: snapshot.AuthStore.avatarId,
+          userNickname: snapshot.AuthStore.userNickname
         },
         AppBannersStore: snapshot.AppBannersStore,
         AppConfigStore: snapshot.AppConfigStore,

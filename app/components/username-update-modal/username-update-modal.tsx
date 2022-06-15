@@ -103,7 +103,8 @@ export const UsernameUpdateModal = observer(() => {
                   onChangeText={handleUsernameChange}
                   autoFocus={true}
                   editable={!isUpdateUsernameLoading}
-                  placeholderStyle={{ color: colors.palette.grey909 }}
+                  placeholderStyle={styles.InputPlaceholder}
+                  style={styles.Input}
                   isError={usernameErrorMessage}
                   maxLength={15}
                 />

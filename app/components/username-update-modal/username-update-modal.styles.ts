@@ -131,5 +131,14 @@ export const makeStyles = (colors, isDark) => ({
     lineHeight: 17,
     color: colors.palette.gre7A7,
     textAlign: 'center'
+  } as TextStyle,
+
+  Input: {
+    color: colors.palette.grey36
+  } as TextStyle,
+
+  InputPlaceholder: {
+    color: colors.palette.grey909
   } as TextStyle
+
 })
