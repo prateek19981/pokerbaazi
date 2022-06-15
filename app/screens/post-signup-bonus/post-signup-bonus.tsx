@@ -1,21 +1,13 @@
 import React, { useState } from 'react'
 import { View, Text, KeyboardAvoidingView, Platform } from 'react-native'
-import { BetterInput, Button, CardView, CustomImage, ScreenHeader } from '@components'
-import { colors } from '@theme'
-import {
-  images,
-  trackCustomEvent,
-  TRACK_EVENTS,
-  TIME_HANDS,
-  DATE_FORMAT, getDeviceFingerprintId, Device,
-  getDateDifferenceWithInputFormat,
-  trackEventCleverTap
-} from '@utils'
-import { styles } from './post-signup-bonus.styles'
+
+import { BetterInput, BonusTimer, Button, CardView, CustomImage, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { BonusTimer } from '../cashier-main/components/bonus-timer/bonus-timer'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
+import { images, trackCustomEvent, TRACK_EVENTS, TIME_HANDS, DATE_FORMAT, getDeviceFingerprintId, Device, getDateDifferenceWithInputFormat, trackEventCleverTap } from '@utils'
+
+import { styles } from './post-signup-bonus.styles'
 
 interface Props {
   navigation: any
@@ -48,7 +40,7 @@ export const PostSignupBonus = (props: Props) => {
       buttons: [
         {
           actionText: 'OKAY',
-          action: () => {  },
+          action: () => { },
         },
       ]
     }, {
@@ -92,13 +84,9 @@ export const PostSignupBonus = (props: Props) => {
   const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
 
   return (
-    <View style={{
-      flex: 1
-    }}>
-      <ScreenHeader
-        title={'Referral/Sign Up Bonus'}
-      />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{ flex: 1 }}>
+    <View style={styles.Container}>
+      <ScreenHeader title={'Referral/Sign Up Bonus'} />
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardAvoidingView}>
         <CardView style={styles.CardView}>
           <View style={styles.InputContainer}>
             <BetterInput
@@ -116,22 +104,11 @@ export const PostSignupBonus = (props: Props) => {
             />
           </View>
           <View style={styles.NoteContainer}>
-            <Text style={{
-              fontSize: 12,
-              color: colors.palette.gre7A7
-            }}>
-              Note: Code can be applied before <BonusTimer timer={timer} />
-            </Text>
+            <Text style={styles.NoteText}>Note: Code can be applied before <BonusTimer timer={timer} /></Text>
           </View>
         </CardView>
-        <View style={{
-          alignItems: 'center',
-          marginTop: 54
-        }}>
-          <CustomImage source={images['bonus_image']} style={{
-            height: 291,
-            width: 344
-          }} />
+        <View style={styles.ImageContainer}>
+          <CustomImage source={images['bonus_image']} style={styles.BonusImage} />
         </View>
         <View style={styles.SubmitButton}>
           <Button

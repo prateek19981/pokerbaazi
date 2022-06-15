@@ -27,6 +27,7 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         smallBlind: this.parseInt(source.smallBlind),
         bigBlind: this.parseInt(source.bigBlind),
         lobbyId: this.parseInt(source.lobbyId),
+        isTurbo: this.parseBool(table.turbo)
       })
 
     }

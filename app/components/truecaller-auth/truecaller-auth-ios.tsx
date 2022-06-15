@@ -1,12 +1,16 @@
 import React, { useEffect } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import { Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { Sentry } from '@services'
+
+import { useTruecallerAuthIOS } from '../../services/truecaller-auth/truecaller-auth-ios'
+import TrueCallerLogo from './assets/true-caller-logo.svg'
+
+import { CustomDivider } from '../custom-divider'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './truecaller-auth.styles'
-import { observer } from 'mobx-react-lite'
-import { useTruecallerAuthIOS } from '../../services/truecaller-auth/truecaller-auth-ios'
-import { Sentry } from '@services'
-import { Divider } from '../../screens/guest-login-mobile-number/components/divider/divider'
-import TrueCallerLogo from './assets/true-caller-logo.svg'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -18,8 +22,8 @@ interface TruecallerAuthProps {
 }
 
 export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
-  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, errorStatus = false } = props
-  const [isSDKUsable, authenticate, isUsable, isUsableError, authData, authError] = useTruecallerAuthIOS()
+  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, showProfile = false } = props
+  const [isSDKUsable, authenticate, isUsable, authData, authError] = useTruecallerAuthIOS()
 
   const handleAuthenticate = async () => {
     if (authData && Object.keys(authData).length > 0) {
@@ -28,12 +32,6 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
         onSubmit(authData)
       }
     }
-    //  else {
-    //   if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
-    //     deniedEvent()
-    //   }
-    //   setAuthError(error)
-    // }
   }
 
   useEffect(() => {
@@ -64,11 +62,11 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
       {
         isUsable
           ? <View>
-              <Divider />
-              <TouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>
+              <CustomDivider />
+              <CustomTouchableOpacity onPress={authenticateSDK} style={styles.ButtonContainer} activeOpacity={0.8}>
                 <Text style={styles.ButtonText}>Get started with</Text>
                 <TrueCallerLogo width={84} height={16}/>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
               {
                 showProfile
                   ? Object.keys(authData).map((item, index) =>

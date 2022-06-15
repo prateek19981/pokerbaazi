@@ -12,7 +12,7 @@ export const styles = StyleSheet.create({
 
   NextButtonContainerDisabled: {
     borderRadius: 5,
-    height: 50,
+    height: 42,
     justifyContent: 'center',
     alignItems: 'center',
     opacity: 0.4,
@@ -38,7 +38,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as ViewStyle,
 
-  Container: {justifyContent: 'flex-end'},
+  Container: { justifyContent: 'flex-end' },
   ModalContainer: {
     padding: 0,
     margin: 0
@@ -99,16 +99,26 @@ export const styles = StyleSheet.create({
     height: 12,
     marginRight: 5
   },
+
   NoteText: {
     fontSize: 10,
     color: colors.palette.gre7A7
-  },
+  } as TextStyle,
+
+  ErrorText: {
+    fontSize: 10,
+    color: colors.error,
+    marginHorizontal: 10,
+    height: 25,
+  } as TextStyle,
+
   ContinueButtonContainer: {
     marginTop: 4,
     height: 42,
     justifyContent: 'center',
     alignItems: 'center'
   },
+
   ContinueButtonText: {
     fontSize: 14,
     lineHeight: 17,

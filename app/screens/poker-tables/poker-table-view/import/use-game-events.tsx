@@ -1,4 +1,5 @@
 import { useCallback, useRef, useEffect } from 'react'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
@@ -13,7 +14,6 @@ import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 

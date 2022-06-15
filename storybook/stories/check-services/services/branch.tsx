@@ -1,10 +1,13 @@
 import React, { useEffect } from 'react'
-import { Alert, TouchableOpacity, Text, StyleSheet } from 'react-native'
+import { Alert, Text } from 'react-native'
+
+import { CustomTouchableOpacity } from '@components'
 import { RNBranch } from '@utils'
+
 import { Box } from '../components/box'
 import { styles } from '../check-services.styles'
-export interface BranchServiceProps {
-}
+
+export interface BranchServiceProps {}
 
 export const BranchService: React.FunctionComponent<BranchServiceProps> = () => {
   useEffect(() => {
@@ -22,14 +25,14 @@ export const BranchService: React.FunctionComponent<BranchServiceProps> = () => 
     <Box
       title={'BranchIO'}
       headerRight={(
-        <TouchableOpacity
+        <CustomTouchableOpacity
           onPress={send}
           delayPressIn={0}
           activeOpacity={0.3}
           accessibilityRole="button"
         >
           <Text style={styles.SendEvent}>Send Event</Text>
-        </TouchableOpacity>
+        </CustomTouchableOpacity>
       )}
     />
   )

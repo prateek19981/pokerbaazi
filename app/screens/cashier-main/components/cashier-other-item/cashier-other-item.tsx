@@ -2,23 +2,18 @@ import React, { useRef } from 'react'
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage } from '@components'
+import { BonusTimer, CardView, CustomImage } from '@components'
 
-import {
-  images,
-  trackCustomEvent,
-  trackEventCleverTap,
-  TRACK_EVENTS,
-} from '@utils'
-import { makeStyles } from './cashier-other-item.styles'
-import { SectionCardProps } from './cashier-other-item.props'
+import { images, trackCustomEvent, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { BonusTimer } from '../bonus-timer/bonus-timer'
+
+import { SectionCardProps } from './cashier-other-item.props'
+import { makeStyles } from './cashier-other-item.styles'
 
 export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
   const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
   const { navigateTo, icon, title, description, options, timer } = props

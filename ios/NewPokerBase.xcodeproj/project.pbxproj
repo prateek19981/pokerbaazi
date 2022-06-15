@@ -12,9 +12,8 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		21EF353226727A8D00E3193A /* DetectorModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 21EF353126727A8D00E3193A /* DetectorModule.m */; };
-		338929D004E80440120454B8 /* Pods_NewPokerBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 14599192782023B8DC892F9D /* Pods_NewPokerBase.framework */; };
-		3646D834894F411046208EA2 /* Pods_NewPokerBase_CleverTapNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 85B0DEB7A49C4CC6B762325F /* Pods_NewPokerBase_CleverTapNotification.framework */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
+		3D73A273F275F884EF54F2AC /* Pods_NewPokerBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2420BC3914A337A983174C4 /* Pods_NewPokerBase.framework */; };
 		5494BAEF26B198ED00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
 		5494BAF326B198ED00A262D5 /* CleverTapNotification.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
@@ -22,6 +21,7 @@
 		8474A30225C01FE600F49131 /* PokerBaaziStandardSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziStandardSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
+		89298980C2A88D3AE8032D97 /* Pods_NewPokerBase_CleverTapNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E835A700813FEE422F013A75 /* Pods_NewPokerBase_CleverTapNotification.framework */; };
 		B8347328283CDA37007515DE /* TruecallerAuthModule.m in Sources */ = {isa = PBXBuildFile; fileRef = B8347327283CDA37007515DE /* TruecallerAuthModule.m */; };
 		BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */ = {isa = PBXBuildFile; fileRef = BB3BE2A2282B80B800853717 /* ShieldModule.m */; };
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
@@ -36,20 +36,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = 5494BAEB26B198ED00A262D5;
 			remoteInfo = CleverTapNotification;
-		};
-		B829A78028451D3F0060A7B0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B829A77A28451D3F0060A7B0 /* TrueSDK.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 60DE88BC1E044CC30061C060;
-			remoteInfo = TrueSDK;
-		};
-		B829A78228451D3F0060A7B0 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = B829A77A28451D3F0060A7B0 /* TrueSDK.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 60DE88C51E044CC30061C060;
-			remoteInfo = TrueSDKTests;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -76,7 +62,6 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = NewPokerBase/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = NewPokerBase/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = NewPokerBase/main.m; sourceTree = "<group>"; };
-		14599192782023B8DC892F9D /* Pods_NewPokerBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NewPokerBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		211F246995218480F7D1394D /* Pods-NewPokerBase-CleverTapNotification.debugprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.debugprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.debugprodschool.xcconfig"; sourceTree = "<group>"; };
 		21EF353026727A6000E3193A /* DetectorModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DetectorModule.h; sourceTree = "<group>"; };
 		21EF353126727A8D00E3193A /* DetectorModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DetectorModule.m; sourceTree = "<group>"; };
@@ -93,7 +78,6 @@
 		5494BAF026B198ED00A262D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		61241D6CC4CEE50F1A75CE60 /* Pods-NewPokerBase.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugtest.xcconfig"; sourceTree = "<group>"; };
 		6587E8849003136998C04DDB /* Pods-NewPokerBase-CleverTapNotification.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.debugprod.xcconfig"; sourceTree = "<group>"; };
-		6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debug.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debug.xcconfig"; sourceTree = "<group>"; };
 		6D0A8E9B679C700878F5BC08 /* Pods-NewPokerBase-CleverTapNotification.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
 		7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.release.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.release.xcconfig"; sourceTree = "<group>"; };
 		7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingtest.xcconfig"; sourceTree = "<group>"; };
@@ -103,12 +87,10 @@
 		8474A30125C01FE600F49131 /* PokerBaaziStandardSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerBaaziStandardSplash.storyboard; path = NewPokerBase/PokerBaaziStandardSplash.storyboard; sourceTree = "<group>"; };
 		84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = BuildConfig.m; path = NewPokerBase/BuildConfig.m; sourceTree = "<group>"; };
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = BuildConfig.h; path = NewPokerBase/BuildConfig.h; sourceTree = "<group>"; };
-		85B0DEB7A49C4CC6B762325F /* Pods_NewPokerBase_CleverTapNotification.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NewPokerBase_CleverTapNotification.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		87B849FD660CB458C4556A9A /* Pods-NewPokerBase.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
 		90511AEB2A47B92749138295 /* Pods-NewPokerBase.debugprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugprodschool.xcconfig"; sourceTree = "<group>"; };
 		A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziRelease.entitlements; path = NewPokerBase/PokerBaaziRelease.entitlements; sourceTree = "<group>"; };
 		AEA5B14E93346D2EB0972315 /* Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.stagingtest.xcconfig"; sourceTree = "<group>"; };
-		B829A77A28451D3F0060A7B0 /* TrueSDK.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = TrueSDK.xcodeproj; path = "../../../Downloads/ios-sdk-0.1.8 2/TrueSDK.xcodeproj"; sourceTree = "<group>"; };
 		B8347327283CDA37007515DE /* TruecallerAuthModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TruecallerAuthModule.m; sourceTree = "<group>"; };
 		B8692EADE9F1858710473177 /* Pods-NewPokerBase-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		B87ED6792836222D00045FD6 /* TruecallerAuthModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TruecallerAuthModule.h; sourceTree = "<group>"; };
@@ -118,12 +100,11 @@
 		BBC67AF528085C8800B9C6A0 /* IOSUtils.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = IOSUtils.h; sourceTree = "<group>"; };
 		BBC67AF628085CB600B9C6A0 /* IOSUtils.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = IOSUtils.m; sourceTree = "<group>"; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
-		D01ED953C768AEAAD32E331B /* Pods-NewPokerBase.testing.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.testing.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.testing.xcconfig"; sourceTree = "<group>"; };
-		E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.staging.xcconfig"; path = "Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.staging.xcconfig"; sourceTree = "<group>"; };
+		D2420BC3914A337A983174C4 /* Pods_NewPokerBase.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NewPokerBase.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		E835A700813FEE422F013A75 /* Pods_NewPokerBase_CleverTapNotification.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_NewPokerBase_CleverTapNotification.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		EB6C05C7FEFB851D8ADD2120 /* Pods-NewPokerBase-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase-CleverTapNotification/Pods-NewPokerBase-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
 		ED050E20077B27C005901820 /* Pods-NewPokerBase.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.debugtestschool.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
 		FCF692F702398F7273B1D42D /* Pods-NewPokerBase.stagingtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-NewPokerBase.stagingtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-NewPokerBase/Pods-NewPokerBase.stagingtestschool.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -134,7 +115,7 @@
 			files = (
 				BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */,
 				BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */,
-				338929D004E80440120454B8 /* Pods_NewPokerBase.framework in Frameworks */,
+				3D73A273F275F884EF54F2AC /* Pods_NewPokerBase.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -142,7 +123,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3646D834894F411046208EA2 /* Pods_NewPokerBase_CleverTapNotification.framework in Frameworks */,
+				89298980C2A88D3AE8032D97 /* Pods_NewPokerBase_CleverTapNotification.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -175,9 +156,8 @@
 				BB7BE2842664A29800DDE3EF /* AdServices.framework */,
 				BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
-				ED2971642150620600B7C4FE /* JavaScriptCore.framework */,
-				14599192782023B8DC892F9D /* Pods_NewPokerBase.framework */,
-				85B0DEB7A49C4CC6B762325F /* Pods_NewPokerBase_CleverTapNotification.framework */,
+				D2420BC3914A337A983174C4 /* Pods_NewPokerBase.framework */,
+				E835A700813FEE422F013A75 /* Pods_NewPokerBase_CleverTapNotification.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -201,7 +181,6 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				B829A77A28451D3F0060A7B0 /* TrueSDK.xcodeproj */,
 				BB3BE2A2282B80B800853717 /* ShieldModule.m */,
 				BB3BE2A1282B803700853717 /* ShieldModule.h */,
 				B8347327283CDA37007515DE /* TruecallerAuthModule.m */,
@@ -233,22 +212,10 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
-		B829A77B28451D3F0060A7B0 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				B829A78128451D3F0060A7B0 /* TrueSDK.framework */,
-				B829A78328451D3F0060A7B0 /* TrueSDKTests.xctest */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 		D65327D7A22EEC0BE12398D9 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				6C2E3173556A471DD304B334 /* Pods-NewPokerBase.debug.xcconfig */,
 				7A4D352CD337FB3A3BF06240 /* Pods-NewPokerBase.release.xcconfig */,
-				E77AA7317246A4EDF96E6688 /* Pods-NewPokerBase.staging.xcconfig */,
-				D01ED953C768AEAAD32E331B /* Pods-NewPokerBase.testing.xcconfig */,
 				221E2B867885A36DBF9B38FB /* Pods-NewPokerBase.debugprod.xcconfig */,
 				61241D6CC4CEE50F1A75CE60 /* Pods-NewPokerBase.debugtest.xcconfig */,
 				7BF876B8B72CBB0FCB8D120C /* Pods-NewPokerBase.stagingtest.xcconfig */,
@@ -351,12 +318,6 @@
 			mainGroup = 83CBB9F61A601CBA00E9B192;
 			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = B829A77B28451D3F0060A7B0 /* Products */;
-					ProjectRef = B829A77A28451D3F0060A7B0 /* TrueSDK.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				13B07F861A680F5B00A75B9A /* NewPokerBase */,
@@ -364,23 +325,6 @@
 			);
 		};
 /* End PBXProject section */
-
-/* Begin PBXReferenceProxy section */
-		B829A78128451D3F0060A7B0 /* TrueSDK.framework */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.framework;
-			path = TrueSDK.framework;
-			remoteRef = B829A78028451D3F0060A7B0 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		B829A78328451D3F0060A7B0 /* TrueSDKTests.xctest */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.cfbundle;
-			path = TrueSDKTests.xctest;
-			remoteRef = B829A78228451D3F0060A7B0 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		13B07F8E1A680F5B00A75B9A /* Resources */ = {

@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
@@ -12,15 +12,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 13,
     marginHorizontal: 20,
     paddingVertical: 10,
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    //
-    // elevation: 5,
   } as ViewStyle,
 
   OptionDivider: {
@@ -32,7 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginVertical: 10,
+    marginTop: 25,
+    marginBottom: 20,
     marginHorizontal: 16,
     alignItems: 'center',
   } as ViewStyle,
@@ -101,16 +93,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
     borderRadius: 4,
-
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.23,
-    // shadowRadius: 2.62,
-    //
-    // elevation: 7,
   },
 
   GoogleSignInButton: {
@@ -235,7 +217,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ErrorText: {
-    // marginHorizontal: 10,
     marginTop: 16,
     fontSize: 10,
     color: colors.palette.redFF,

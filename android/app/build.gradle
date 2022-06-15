@@ -140,11 +140,11 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '632-bc6"'
-      resValue "string", "truecaller_partnerKey", '"4NFtS0059564458024a2188ddea0e3a1430b9"'
+      resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
     }
 
     debugTest {
-      signingConfig signingConfigs.release
+      signingConfig signingConfigs.debug
       initWith debug
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.new"
@@ -160,7 +160,7 @@ android {
       resValue "string", "clevertap_account_id", '"TEST-798-RK6-K75Z"'
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
-      resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "truecaller_partnerKey", '"aoYe33cf687bf577f43c393228c62d1da5a33"'
     }
 
     stagingProd {
@@ -187,7 +187,7 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '"632-bc6"'
-      resValue "string", "truecaller_partnerKey", '"4NFtS0059564458024a2188ddea0e3a1430b9"'
+      resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
     }
 
     stagingTest {
@@ -239,6 +239,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '"632-bc6"'
+      resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
     }
 
     debugProdFree {
@@ -405,6 +406,7 @@ dependencies {
   implementation project(':react-native-fs')
   implementation fileTree(dir: "libs", include: ["*.jar"])
   implementation "io.branch.sdk.android:library:5.0.14"
+  //noinspection GradleDynamicVersion
   implementation "com.facebook.react:react-native:+"  // From node_modules
   implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
   implementation 'com.facebook.android:facebook-share:9.0.0'
@@ -413,6 +415,7 @@ dependencies {
   //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   implementation 'androidx.multidex:multidex:2.0.1'
+  //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
 
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {

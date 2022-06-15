@@ -720,6 +720,7 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.png')),
   'image_more_merrier': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.png')),
   'image_earn_more': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
+  'image_how_to_play': getSource(require('../../screens/lobby-more-refer-a-friend/assets/how-to-play.png')),
 
   'image_placeholder': getSource(require('../../components/custom-image/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-image/assets/placeholder-image-transparent.png')),

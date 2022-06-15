@@ -33,7 +33,7 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
@@ -42,9 +42,7 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-// import { Logger } from '../../services/logger'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
-import { UsernameUpdateConfirmationModal } from './components/username-update-confirmation-modal/username-update-confirmation-modal'
 
 const recentlyPlayedCache = {}
 
@@ -52,7 +50,6 @@ export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
-
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
@@ -559,7 +556,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   useEffect(() => {
-    console.log(' isUpdateUsernameModalVisible ===> ', isUpdateUsernameModalVisible);
+    console.log(' isUpdateUsernameModalVisible ===> ', isUpdateUsernameModalVisible)
 
   }, [isUpdateUsernameModalVisible])
 
@@ -567,8 +564,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     setUsername(newUsername)
     setUsernameUpdateConfirmationVisible(true)
   }
-
-
 
   const renderSection = (section, index) => {
     if (section.key) {

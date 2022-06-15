@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 
-import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button } from '@components'
+import { BetterInput, CardView, CustomSafeAreaView, LoadProgress, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
 import { countryCode, Device, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -94,7 +94,7 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
             <View style={styles.AbsoluteCenter}>
               <LoadProgress visible={true} />
             </View>
-          )
+            )
           : (
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
               <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -128,14 +128,10 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
                     />
                   </View>
                 </CardView>
-                <TouchableOpacity
-                  activeOpacity={config.BUTTON_ACTIVE_OPACITY}
-                  style={styles.ContactTextContainer}
-                  onPress={goToContactUs}
-                >
+                <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={goToContactUs}>
                   <Text style={styles.ContactTextOne}>Need Help?</Text>
                   <Text style={styles.ContactTextTwo}>Contact Us</Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </ScrollView>
             </KeyboardAvoidingView>)
       }

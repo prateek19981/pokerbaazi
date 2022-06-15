@@ -1,35 +1,28 @@
 import React, { useEffect, useState } from 'react'
-import {
-  View,
-  Text,
-  TouchableOpacity,
-} from 'react-native'
-import { BetterInput, Button, CustomImage, SwipeModal } from '@components'
-import { colors } from '@theme'
-import { images } from '@utils'
-import { styles } from './username-nudge.styles'
-import { useStores } from '@models'
+import { View, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-interface Props {
-}
+import { BetterInput, Button, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { colors } from '@theme'
+import { images } from '@utils'
+import { useStores } from '@models'
 
-export const UsernameNudge = observer((props: Props) => {
+import { styles } from './username-nudge.styles'
+
+export const UsernameNudge = observer(() => {
   const store = useStores()
-  const { userNickname = '' } = store.AuthStore
   const [newUsername, setNewUsername] = useState('')
 
-  const { 
-    userNameDetails, 
-    usernameErrorMessage, 
-    setUsernameErrorMessage,
-    isUpdateUsernameModalVisible: isVisible,
-    setIsUpdateUsernameModalVisible: setIsVisible,
-    isUpdateUsernameLoading: isLoading,
-    setNewUsername: setUsername,
-    setUsernameUpdateConfirmationVisible,
+  const { userNickname = '' } = store.AuthStore
+  const {
+    userNameDetails,
+    usernameErrorMessage,
+    isUpdateUsernameModalVisible,
+    isUpdateUsernameLoading,
     isUsernameUpdateConfirmationVisible
   } = store.UserStore
+
+  const showUsernameUpdateModal = !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 && isUpdateUsernameModalVisible && !isUsernameUpdateConfirmationVisible
 
   useEffect(() => {
     if (userNickname) {
@@ -40,41 +33,37 @@ export const UsernameNudge = observer((props: Props) => {
   const handleUsernameChange = (text) => {
     if (text.match(/^[a-zA-Z0-9]*$/)) {
       setNewUsername(text)
-      if( text.length < 5 ) {
-        setUsernameErrorMessage('Minimum 5 characters are required in Username')
-      }else{
-        setUsernameErrorMessage('')
+      if (text.length < 5) {
+        store.UserStore.setUsernameErrorMessage('Minimum 5 characters are required in Username')
+      } else {
+        store.UserStore.setUsernameErrorMessage('')
       }
     }
   }
 
   const handleUpdateUsername = (newUsername) => {
-    setUsername(newUsername)
-    setUsernameUpdateConfirmationVisible(true)
+    store.UserStore.setNewUsername(newUsername)
+    store.UserStore.setUsernameUpdateConfirmationVisible(true)
   }
 
   const updateUsername = () => {
-    setIsVisible(false)
+    store.UserStore.setIsUpdateUsernameModalVisible(false)
     handleUpdateUsername(newUsername)
   }
 
   const updateSystemUsername = () => {
-    setIsVisible(false)
+    store.UserStore.setIsUpdateUsernameModalVisible(false)
     handleUpdateUsername(userNickname)
   }
 
-  const onModalHide = () => {
-  }  
-  
   return (
     <>
-    {!userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 && isVisible && !isUsernameUpdateConfirmationVisible ?
-          <SwipeModal 
-          isVisible={isVisible}
+    {
+      showUsernameUpdateModal
+        ? <SwipeModal
+          isVisible={true}
           enableSwipe={false}
-          onBackdropPress={onModalHide}
           slideDirection={'bottom'}
-          onModalHide={onModalHide}
           animationOffset={-500}
           showHeader={false}
           avoidKeyboard={true}
@@ -96,19 +85,16 @@ export const UsernameNudge = observer((props: Props) => {
                   placeholder={'Username'}
                   keyboardType={'email-address'}
                   value={newUsername}
-                  returnKeyType={'next'}
+                  returnKeyType={'done'}
                   descriptiveText="Max. 15 characters, No special characters "
                   onChangeText={handleUsernameChange}
-                  onSubmitEditing={() => console.log("")}
                   autoFocus={true}
-                  editable={!isLoading}
-                  placeholderStyle={{
-                    color: colors.palette.grey909
-                  }}
-                  errorText={usernameErrorMessage}
+                  editable={!isUpdateUsernameLoading}
+                  placeholderStyle={{ color: colors.palette.grey909 }}
                   isError={usernameErrorMessage}
                   maxLength={15}
                 />
+                <Text style={styles.ErrorText} numberOfLines={2}>{usernameErrorMessage}</Text>
               </View>
               <View style={styles.NoteContainer}>
                 <CustomImage source={images['image_info']} style={styles.NoteImage} />
@@ -121,19 +107,19 @@ export const UsernameNudge = observer((props: Props) => {
                   title="Save New Username"
                   type="solid"
                   raised={true}
-                  disabled={!newUsername || isLoading || newUsername === userNickname || !!usernameErrorMessage}
+                  disabled={!newUsername || isUpdateUsernameLoading || newUsername === userNickname || !!usernameErrorMessage}
                   buttonStyle={styles.NextButtonContainer}
                   disabledStyle={styles.NextButtonContainerDisabled}
                   titleStyle={styles.NextText}
                   onPress={updateUsername}
-                  loading={isLoading}
+                  loading={isUpdateUsernameLoading}
                   disabledTitleStyle={styles.DisabledTitleStyle}
                 />
-                <TouchableOpacity activeOpacity={0.7} onPress={updateSystemUsername} style={styles.ContinueButtonContainer}>
+                <CustomTouchableOpacity onPress={updateSystemUsername} style={styles.ContinueButtonContainer}>
                   <Text style={styles.ContinueButtonText}>
                     Continue With System Username
                   </Text>
-                </TouchableOpacity>
+                </CustomTouchableOpacity>
               </View>
             </View>
           </View>
