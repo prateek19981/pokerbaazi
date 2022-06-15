@@ -18,11 +18,8 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ImageStyle,
 
-  LoginButtonWrapperContainer: {
-    marginTop: 18,
-  } as ViewStyle,
-
   StartButtonContainer: {
+    marginTop: 18,
     borderRadius: BORDER_RADIUS,
     height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green2E,

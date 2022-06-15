@@ -1,7 +1,7 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors, isDark) => ({
   NextButtonContainer: {
     borderRadius: 5,
     height: 42,
@@ -38,7 +38,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as ViewStyle,
 
-  Container: { justifyContent: 'flex-end' },
+  Container: {
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
   ModalContainer: {
     padding: 0,
     margin: 0
@@ -53,13 +56,15 @@ export const styles = StyleSheet.create({
     padding: 24,
     minHeight: 390,
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   ChangeUsernameText: {
     fontSize: 16,
     lineHeight: 20,
     fontFamily: fonts.semibold,
     marginTop: 14
-  },
+  } as TextStyle,
+
   AlertContainer: {
     marginTop: 16,
     flexDirection: 'row',
@@ -69,7 +74,8 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 25,
     height: 24,
     borderRadius: 4
-  },
+  } as ViewStyle,
+
   AlertImage: {
     width: 16,
     height: 16,
@@ -93,7 +99,8 @@ export const styles = StyleSheet.create({
     minHeight: 32,
     borderRadius: 4,
     width: '100%'
-  },
+  } as ViewStyle,
+
   NoteImage: {
     width: 12,
     height: 12,
@@ -117,12 +124,12 @@ export const styles = StyleSheet.create({
     height: 42,
     justifyContent: 'center',
     alignItems: 'center'
-  },
+  } as ViewStyle,
 
   ContinueButtonText: {
     fontSize: 14,
     lineHeight: 17,
     color: colors.palette.gre7A7,
     textAlign: 'center'
-  }
+  } as TextStyle
 })

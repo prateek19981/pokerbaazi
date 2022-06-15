@@ -20,7 +20,7 @@ const usernamePasswordConstraints = {
   },
 }
 
-export interface GuestForgotPasswordProps {
+interface GuestForgotPasswordProps {
   navigation: any
 }
 

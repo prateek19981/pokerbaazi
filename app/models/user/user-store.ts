@@ -20,6 +20,11 @@ export const UserModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .volatile(() => ({ ...userInitialData }))
+  .views((self) => ({
+    get isUsernameChangeAllowed () {
+      return !self.userNameDetails?.isChanged && self.userNameDetails?.sessionCount && self.userNameDetails?.sessionCount < 3
+    }
+  }))
   .actions(self => ({
     /**
      *
@@ -164,7 +169,7 @@ export const UserModel = types
     setIsUpdateUsernameLoading: (status: boolean) => {
       self.isUpdateUsernameLoading = status
     },
-    setNewUsername: (username: string = '') => {
+    setNewUsername: (username = '') => {
       self.newUsername = username
     },
     setUsernameErrorMessage: (error: string) => {
@@ -317,7 +322,7 @@ export const UserModel = types
       try {
         self.isUpdatingProfileDetails = true
         yield Api.postProfileDetails(payload)
-        const profileDetails = yield self.getProfileDetails(screenId, fetchData || ['personal_info'])
+        const profileDetails = yield self.getProfileDetails(screenId, fetchData || ['personal_info', 'username_status'])
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
@@ -511,12 +516,15 @@ export const UserModel = types
         return false
       }
     }),
-    isUsernameAvailable: flow(function* (payload: any) {
+
+    isUsernameAvailable: flow(function* (username: string) {
       try {
-        const result = yield Api.getIsUsernameAvailable(payload)
+        const result = yield Api.getIsUsernameAvailable({ username })
         const data = result?.msg?.response?.data || {}
+        console.log('isUsernameAvailable - 1', result)
         return { data, error: '' }
       } catch (error) {
+        console.log('isUsernameAvailable - 2', error)
         return { data: '', error: error?.message }
       }
     }),
@@ -529,7 +537,7 @@ export const UserModel = types
           const apiError = resp?.error
           return { error: apiError?.message }
         }
-        if(data?.message) {
+        if (data?.message) {
           self.rootStore.ToasterStore.showSnackbar({
             status: SNACKBAR_STATUS.ERROR,
             error: data?.message,
@@ -537,7 +545,7 @@ export const UserModel = types
             translate: false
           })
         }
-        return {data: data, error: ''}
+        return { data: data, error: '' }
       } catch (apiError) {
         return { error: apiError?.message }
       }

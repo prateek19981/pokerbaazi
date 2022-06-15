@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity } from '@components'
 import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
 
@@ -73,7 +73,7 @@ const formReducer = (state, action) => {
 
 const SCREEN_ID = 'GuestResetPassword'
 
-export interface GuestResetPasswordProps {
+interface GuestResetPasswordProps {
   route: {
     params: {
       userId: string,

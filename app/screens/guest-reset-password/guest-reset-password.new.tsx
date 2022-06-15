@@ -73,7 +73,7 @@ const formReducer = (state, action) => {
 
 const SCREEN_ID = 'GuestResetPassword'
 
-export interface GuestResetPasswordProps {
+interface GuestResetPasswordProps {
   route: {
     params: {
       userId: string,

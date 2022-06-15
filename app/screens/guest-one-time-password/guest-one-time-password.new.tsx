@@ -13,7 +13,7 @@ import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legac
 
 import { makeStyles } from './guest-one-time-password.new.styles'
 
-export interface LoginOneTimePasswordScreenProps {
+interface LoginOneTimePasswordScreenProps {
   route: {
     params: {
       flowType: FlowType

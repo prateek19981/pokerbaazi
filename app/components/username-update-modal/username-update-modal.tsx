@@ -2,18 +2,29 @@ import React, { useEffect, useState } from 'react'
 import { View, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { images } from '@utils'
 import { useStores } from '@models'
 
-import { styles } from './username-nudge.styles'
+import { BetterInput } from '../better-input'
+import { Button } from '../rn-elements'
+import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { SwipeModal } from '../swipe-modal'
 
-export const UsernameNudge = observer(() => {
+import { makeStyles } from './username-update-modal.styles'
+
+export const UsernameUpdateModal = observer(() => {
   const store = useStores()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const [newUsername, setNewUsername] = useState('')
+  const [isCheckingUserName, setCheckingUserName] = useState(false)
 
   const { userNickname = '' } = store.AuthStore
+
   const {
     userNameDetails,
     usernameErrorMessage,
@@ -41,19 +52,21 @@ export const UsernameNudge = observer(() => {
     }
   }
 
-  const handleUpdateUsername = (newUsername) => {
-    store.UserStore.setNewUsername(newUsername)
+  const updateUsername = (username = userNickname) => {
+    store.UserStore.setNewUsername(username)
     store.UserStore.setUsernameUpdateConfirmationVisible(true)
   }
 
-  const updateUsername = () => {
-    store.UserStore.setIsUpdateUsernameModalVisible(false)
-    handleUpdateUsername(newUsername)
-  }
-
-  const updateSystemUsername = () => {
-    store.UserStore.setIsUpdateUsernameModalVisible(false)
-    handleUpdateUsername(userNickname)
+  const checkUsernameAvailability = async () => {
+    setCheckingUserName(true)
+    const result = await store.UserStore.isUsernameAvailable(newUsername)
+    setCheckingUserName(false)
+    if (result.error) {
+      store.UserStore.setUsernameErrorMessage(result.error)
+    } else {
+      store.UserStore.setIsUpdateUsernameModalVisible(false)
+      updateUsername(newUsername)
+    }
   }
 
   return (
@@ -107,15 +120,15 @@ export const UsernameNudge = observer(() => {
                   title="Save New Username"
                   type="solid"
                   raised={true}
-                  disabled={!newUsername || isUpdateUsernameLoading || newUsername === userNickname || !!usernameErrorMessage}
+                  disabled={!newUsername || isUpdateUsernameLoading || isCheckingUserName || newUsername === userNickname || !!usernameErrorMessage}
                   buttonStyle={styles.NextButtonContainer}
                   disabledStyle={styles.NextButtonContainerDisabled}
                   titleStyle={styles.NextText}
-                  onPress={updateUsername}
-                  loading={isUpdateUsernameLoading}
+                  onPress={checkUsernameAvailability}
+                  loading={isUpdateUsernameLoading || isCheckingUserName}
                   disabledTitleStyle={styles.DisabledTitleStyle}
                 />
-                <CustomTouchableOpacity onPress={updateSystemUsername} style={styles.ContinueButtonContainer}>
+                <CustomTouchableOpacity onPress={updateUsername} style={styles.ContinueButtonContainer}>
                   <Text style={styles.ContinueButtonText}>
                     Continue With System Username
                   </Text>

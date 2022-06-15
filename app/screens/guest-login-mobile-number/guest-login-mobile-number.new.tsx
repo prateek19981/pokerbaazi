@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, ScrollView, StatusBar, Text, TextInput, View } from 'react-native'
+import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
@@ -154,15 +154,13 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     navigation.navigate('BrowserView', {
       uri: Device.isSchool ? config.TERMS_OF_USE_SCHOOL : config.TERMS_OF_USE,
       title: translate("auth.termsAndCondition"),
-      showHeader: false
     })
   }).current
 
   const goToContactUs = useRef(() => {
     navigation.navigate('BrowserView', {
       uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
-      title: 'Contact Us',
-      showHeader: false
+      title: translate("auth.contactUs"),
     })
   }).current
 
@@ -197,12 +195,12 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
-      <ScrollView keyboardShouldPersistTaps='handled' scrollEnabled={false} contentContainerStyle={styles.Container}>
+      <View style={styles.Container}>
         <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
           <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
         </Animated.View>
-        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'position'} >
+        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'padding'}>
           {
             truecallerLoading
               ? <View style={styles.ActivityIndicator}>
@@ -231,7 +229,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       />
                     </View>
                     <View style={styles.ReceiveOTPContainer}>
-                      <Text style={styles.DescriptiveText}>You’ll receive an OTP</Text>
+                      <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
                       {
                         inviteCode
                           ? <View style={styles.InviteCodeContainer}>
@@ -244,16 +242,15 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                           </View> : null
                       }
                     </View>
-                    <View style={styles.LoginButtonWrapperContainer}>
                       <CustomTouchableOpacity
                         style={styles.StartButtonContainer}
                         onPress={onSubmit}
-                        disabled={!mobile || mobile.length !== 10 || isLoading}
+                        disabled={mobile.length !== 10 || isLoading}
                       >
-                        <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} />
-                        <Text style={styles.NextText}>Start Playing Securely</Text>
+                        <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
+                        <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
                       </CustomTouchableOpacity>
-                    </View>
+
                     <TruecallerAuth
                       onSubmit={handleTrueCallerLogin}
                       initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
@@ -268,18 +265,18 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                   </View>
                   <View style={styles.BottomActionContainer}>
                     <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
-                      <Text style={[styles.ContactTextOne, styles.LeftAlign]}>Need Help?</Text>
-                      <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>Contact Us</Text>
+                      <Text style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</Text>
+                      <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</Text>
                     </CustomTouchableOpacity>
                     <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-                      <Text style={[styles.ContactTextOne, styles.RightAlign]}>Login Using</Text>
-                      <Text style={[styles.ContactTextTwo, styles.RightAlign]}>Password</Text>
+                      <Text style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</Text>
+                      <Text style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</Text>
                     </CustomTouchableOpacity>
                   </View>
               </View>
           }
         </KeyboardAvoidingView>
-      </ScrollView>
+      </View>
   </CustomImageBackground>
   )
 })

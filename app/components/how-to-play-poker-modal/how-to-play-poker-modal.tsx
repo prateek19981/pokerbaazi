@@ -1,14 +1,20 @@
 import React from 'react'
-import { images } from '@utils'
-import { CustomButton, CustomImage, IconChip, SwipeModal } from '@components'
 import { Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import { images } from '@utils'
 import { config } from '@config'
 import { useTheme } from '@theme'
-import { useNavigation } from '@react-navigation/native'
-import { makeStyles } from './how-to-play-poker-modal.styles'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
+import { CustomButton } from '../custom-button'
+import { CustomImage } from '../custom-image'
+import { IconChip } from '../icon-chip'
+import { SwipeModal } from '../swipe-modal'
+
+import { makeStyles } from './how-to-play-poker-modal.styles'
 
 interface HowToPlayPokerModalProps {}
 

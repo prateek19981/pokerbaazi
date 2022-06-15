@@ -5,16 +5,24 @@ import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
+import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, trackCustomEvent, getBranchInstallParams } from '@utils'
-import { IconFooter, ScreenBlocker, ActiveTableBadge, BannerModal, BonusModal, CustomImage, PokerSchoolWelcomeModal, AppBlockModal } from '@components'
-
-import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
-import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
-import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
-
-import { Storybook } from '../../../storybook'
+import { useTheme } from '@theme'
+import {
+  IconFooter,
+  ScreenBlocker,
+  ActiveTableBadge,
+  BannerModal,
+  BonusModal,
+  CustomImage,
+  PokerSchoolWelcomeModal,
+  AppBlockModal,
+  UsernameUpdateConfirmationModal,
+  UsernameUpdateModal,
+  HowToPlayPokerModal
+} from '@components'
 
 import {
   AppDebug,
@@ -45,16 +53,9 @@ import {
   CashierCoinEnquiry,
   CashierCommission,
   GuestAutoLogout,
-  GuestLoginCredentials,
   GuestLoginMobileNumber,
-  GuestOneTimePassword,
-  GuestRegister,
   GuestRegisterInvite,
-  GuestResetPassword,
-  GuestResetPasswordSuccess,
   GuestVerifyMobile,
-  GuestWelcome,
-  GuestForgotPassword,
   GuestPasswordExpired,
   HomeCashGames,
   HomeCashGamesFilterModal,
@@ -139,22 +140,29 @@ import {
   PokerSchoolGuestPasswordExpired,
   PokerSchoolGuestActivateLegacyUser,
   PokerSchoolGuestAutoLogout,
+  GuestLoginCredentialsNew,
+  GuestLoginMobileNumberNew,
+  GuestOneTimePasswordNew,
+  GuestResetPasswordNew,
+  GuestForgotPasswordNew,
+  GuestResetPasswordSuccessNew,
+  PostSignupBonus,
+  // Need to remove after new login/signup flow confirmation
+  // GuestWelcome,
+  // GuestLoginCredentials,
+  // GuestOneTimePassword,
+  // GuestRegister,
+  // GuestResetPassword,
+  // GuestResetPasswordSuccess,
+  // GuestForgotPassword,
 } from '@screens'
+
+import { Storybook } from '../../../storybook'
+import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
+import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
+import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
+
 import * as styles from './app-navigator.styles'
-import { useTheme } from '@theme'
-import { BlurView } from '@react-native-community/blur'
-import { GuestLoginCredentialsNew } from '../../screens/guest-login-credentials/guest-login-credentials.new'
-import { GuestLoginMobileNumberNew } from '../../screens/guest-login-mobile-number/guest-login-mobile-number.new'
-import { GuestOneTimePasswordNew } from '../../screens/guest-one-time-password/guest-one-time-password.new'
-import { GuestResetPasswordNew } from '../../screens/guest-reset-password/guest-reset-password.new'
-import { GuestForgotPasswordNew } from '../../screens/guest-forgot-password/guest-forgot-password.new'
-import {
-  GuestResetPasswordSuccessNew
-} from '../../screens/guest-reset-password-success/guest-reset-password-success.new'
-import { PostSignupBonus } from '../../screens/post-signup-bonus/post-signup-bonus'
-import { UsernameUpdateConfirmationWarningModal } from '../../screens/lobby-home/components/username-update-confirmation-modal/update-username-confirmation-warning-modal'
-import { UsernameNudge } from '../../screens/lobby-home/components/username-nudge/username-nudge'
-import { HowToPlayPokerModal } from '../../components/how-to-play-poker-modal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -211,20 +219,12 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
-              style={{
-                height: 100,
-              }}
+              style={styles.tabBarBlurView}
               blurRadius={10}
               blurAmount={80}
               blurType={isDark ? darkBlurType : lightBlurType}
           />
-          : <View
-              style={{
-                height: 100,
-                backgroundColor: colors.bottomTabNavigatorBackgroundColor,
-                opacity: 0.95,
-              }}
-          />
+          : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
     }
   }, [colors, isDark])
@@ -412,8 +412,8 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
       <AppBlockModal />
       <BannerModal />
       <BonusModal/>
-      <UsernameNudge />
-      <UsernameUpdateConfirmationWarningModal />
+      <UsernameUpdateModal />
+      <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
       <AuthorizationGame />

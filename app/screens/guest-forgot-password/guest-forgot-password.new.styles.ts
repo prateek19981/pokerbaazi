@@ -5,6 +5,9 @@ const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  ScreenHeaderContainer: {
+    backgroundColor: colors.transparent
+  } as ViewStyle,
 
   CardWrapper: {
     borderRadius: 6,

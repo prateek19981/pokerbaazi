@@ -21,10 +21,6 @@ const buttonsConfig = {
   }
 }
 
-interface Props {
-  handleUpdateUsername?: (newUsername) => void
-}
-
 const BannerFooter = ({ config, handleUsername }) => {
   const { buttons } = config
   const navigation = useNavigation()
@@ -61,12 +57,18 @@ const BannerFooter = ({ config, handleUsername }) => {
   )
 }
 
-export const UpdateUsernameTileView = observer((props: Props) => {
-  const { handleUpdateUsername } = props
+export const UpdateUsernameTileView = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+
   const { userNickname = '' } = store.AuthStore
+
   const onContainerPress = () => navigation.navigate('DrawerMyInfo')
+
+  const useSystemUserName = (username = userNickname) => {
+    store.UserStore.setNewUsername(username)
+    store.UserStore.setUsernameUpdateConfirmationVisible(true)
+  }
 
   const TileView = () => (
     <View style={styles.ImageBgContentContainer}>
@@ -87,7 +89,7 @@ export const UpdateUsernameTileView = observer((props: Props) => {
       >
         <TileView />
       </ImageBackground>
-      <BannerFooter config={buttonsConfig} handleUsername={handleUpdateUsername} />
+      <BannerFooter config={buttonsConfig} handleUsername={useSystemUserName} />
     </CardView>
   )
 })

@@ -26,7 +26,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation, userNameDetails } = store.UserStore
+  const { personalInformation, isUsernameChangeAllowed } = store.UserStore
   const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
 
   const onPressLogout = useCallback(async () => {
@@ -79,7 +79,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             {userNickname}
           </Text>
           {
-            !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3
+            isUsernameChangeAllowed
               ? <CustomTouchableOpacity activeOpacity={0.9} onPress={handleEditIconPress} style={styles.EditUsernameContainer}>
                 <Text ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.EditUsernameText]}>
                   Edit Username

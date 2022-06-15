@@ -6,6 +6,10 @@ const BUTTON_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  ScreenHeaderContainer: {
+    backgroundColor: colors.transparent
+  } as ViewStyle,
+
   CardWrapper: {
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
@@ -230,6 +234,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: -10,
   },
 
+  EmailWrapper: {
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+    marginTop: 34
+  },
+
   PasswordWrapper: {
     marginTop: 20,
     height: BUTTON_HEIGHT,
@@ -237,8 +249,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: BORDER_RADIUS,
     justifyContent: 'center',
   },
-  SubmitIcon: { width: 16, height: 16, marginRight: 10 },
-  DisabledTitleStyle: { color: colors.palette.white },
+
+  SubmitIcon: {
+    width: 16, height: 16, marginRight: 10
+  },
+
+  DisabledTitleStyle: {
+    color: colors.palette.white
+  },
 
   StartButtonContainer: {
     borderRadius: BORDER_RADIUS,
