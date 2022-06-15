@@ -90,6 +90,8 @@ export const images = {
   'image_avatar_23': getSource(require('../../components/icon-avatar/assets/avatar-23.webp')),
   'image_avatar_24': getSource(require('../../components/icon-avatar/assets/avatar-24.webp')),
   'image_avatar_25': getSource(require('../../components/icon-avatar/assets/avatar-25.webp')),
+  'image_avatar_26': getSource(require('../../components/icon-avatar/assets/avatar-26.webp')),
+  'image_avatar_27': getSource(require('../../components/icon-avatar/assets/avatar-27.webp')),
   'image_door': getSource(require('../../screens/app-debug/assets/door.png')),
   'image_mode_prod': getSource(require('../../screens/app-debug/assets/mode-prod.png')),
   'image_mode_stage': getSource(require('../../screens/app-debug/assets/mode-stage.png')),
