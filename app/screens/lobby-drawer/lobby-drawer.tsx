@@ -17,7 +17,6 @@ import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import NewLottie from './assets/new-lottie.json'
 import { Logger } from '@services'
-import { HaptikChatbotServices } from '../../services/haptik-chatbot'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -221,13 +220,20 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => HaptikChatbotServices.userLoggedOut() }>
+              <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>Show Network Logs</Text>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button}
-                onPress={() => HaptikChatbotServices.launchCustomSignUpConversation(personalInformation.uuid, personalInformation.username, personalInformation.mobile.toString())
-                }>
+              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
+                uri: config.CHAT_BOT_URL
+                  .replace('__AUTH_CODE__', personalInformation.username)
+                  .replace('__USERNAME__', personalInformation.username)
+                  .replace('__EMAIL__', personalInformation.email)
+                  .replace('__MOBILE__', personalInformation.mobile)
+                  .replace('__AUTH_ID__', personalInformation.uuid),
+                title: 'Chat Bot',
+                showHeader: false
+              })}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
                 <Text style={styles.MenuItemText}>Open Chat Bot</Text>
               </CustomTouchableOpacity>

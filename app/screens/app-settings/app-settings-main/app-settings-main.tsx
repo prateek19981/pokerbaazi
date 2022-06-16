@@ -9,6 +9,7 @@ import { config } from '@config'
 import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
+import { HaptikChatbotServices } from '../../../services/haptik-chatbot'
 
 interface AppSettingsMainProps {}
 
@@ -180,15 +181,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       <CardView style={styles.NeedHelpContainer}>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
-          onPress={() => {
-            const { getProfileQueryString } = store.UserStore
-            const queryString = getProfileQueryString()
-            navigation.navigate('BrowserView', {
-              uri: `${config.CHAT_WITH_US}?${queryString}`,
-              title: 'Helpdesk',
-              showHeader: false,
-            })
-          }}>
+          onPress={() => HaptikChatbotServices.launchCustomSignUpConversation(personalInformation.uuid, personalInformation.username, personalInformation.mobile.toString())}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <Text style={styles.LabelNeedHelp}>Chat with us</Text>
         </CustomTouchableOpacity>

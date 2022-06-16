@@ -44,6 +44,7 @@ import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 import { config } from '@config'
 import { translate } from '@translate'
+import { HaptikChatbotServices } from '../../services/haptik-chatbot'
 
 const authProps = {
   sessionId: types.maybeNull(types.string),
@@ -472,6 +473,8 @@ const authSessionActions = (self) => ({
   }),
 
   logout: flow(function* () {
+    HaptikChatbotServices.userLoggedOut()
+
     yield self.clearUserSessionData()
 
     yield self.rootStore.appResetSession()
@@ -892,7 +895,7 @@ const authSignUpInOTP = (self) => ({
   signUpOtp: flow(function* (signUpOtp: SignUpOtp) {
     if (signUpOtp.username) {
       delete signUpOtp.username
-    }    
+    }
     try {
       // check the server support for MFA
       // do a preliminary check on the front END

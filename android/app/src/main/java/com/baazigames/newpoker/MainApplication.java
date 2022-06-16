@@ -114,7 +114,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     InitData initData = new InitData();
     initData.setPrimaryColor("#041B67");
     initData.setComposerPlaceholder("Type Message....");
-    initData.setNoHeader(true);
+    initData.setNoHeader(false);
     initData.setInitializeLanguage("en");
     HaptikSDK.INSTANCE.init(this, initData);
   }

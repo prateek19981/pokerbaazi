@@ -20,9 +20,9 @@ public class HaptikChatbotModule extends ReactContextBaseJavaModule {
     SignupData signupData = new SignupData();
     signupData.setAuthCode(userName);
     signupData.setAuthId(uuid);
+    signupData.setUserName(userName);
     signupData.setSignupType("third_party");
     signupData.setMobileNo(mobile);
-    HaptikSDK.INSTANCE.setLaunchMessage("Hello Baazigar", true);
     HaptikSDK.INSTANCE.loadConversation(signupData, response -> null);
   }
 
