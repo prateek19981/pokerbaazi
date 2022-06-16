@@ -26,8 +26,7 @@ import { SignInOtp } from '../../services/firebase-oauth/types/sign-in/sign-in-o
 import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-otp'
 import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
-import { config } from '@config'
-import { translate } from '@translate'
+
 import { HaptikChatbotServices } from '../../services/haptik-chatbot'
 
 const authProps = {
