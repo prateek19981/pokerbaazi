@@ -59,6 +59,7 @@ interface FieldProps {
   isDialogOpen?: boolean
   showInputField?: boolean
   showResendButton?: boolean
+  isEditable?: boolean
   onUserNameChange?: (username) => void
 }
 
@@ -127,6 +128,7 @@ const UsernameField = memo((props: FieldProps) => {
     actionCompleted = false,
     lowSpace = false,
     showEditOption = false,
+    isEditable,
     onEdit,
     isDialogOpen = false,
     showInputField = false,
@@ -136,11 +138,12 @@ const UsernameField = memo((props: FieldProps) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
   return (
     <View style={[styles.PersonalInfoContainers, lowSpace && styles.AddressSpace]}>
       <View style={styles.FieldLabelContainer}>
         <Text style={styles.Label}>{label}</Text>
-        {showEditOption && (
+        {isEditable && showEditOption && (
           <CustomTouchableOpacity style={styles.EditButtonContainer} onPress={onEdit}>
             <Text style={styles.LabelEditText}>Edit</Text>
             <EditIcon fill={'#FFFFFF'} />
@@ -148,23 +151,29 @@ const UsernameField = memo((props: FieldProps) => {
         )}
       </View>
       <View style={styles.FieldActionContainer}>
-        {!showInputField ? (<Text numberOfLines={1} style={styles.InfoText}>{value}</Text>)
-          : (
-            <TextInput numberOfLines={1}
-              style={styles.InputText}
-              keyboardType={'default'}
-              defaultValue={value}
-              maxLength={15}
-              autoFocus={true}
-              value={value}
-              onChangeText={onUserNameChange} />
-            )
+        {
+          !showInputField
+            ? (
+              <Text numberOfLines={1} style={styles.InfoText}>{value}</Text>
+              )
+            : (
+              <TextInput numberOfLines={1}
+                style={styles.InputText}
+                keyboardType={'default'}
+                defaultValue={value}
+                maxLength={15}
+                autoFocus={true}
+                value={value}
+                onChangeText={onUserNameChange} />
+              )
         }
-        {onPress && (
-          <CustomTouchableOpacity onPress={() => onPress(value)}>
-            <Text style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
-          </CustomTouchableOpacity>
-        )}
+        {
+          onPress ? (
+            <CustomTouchableOpacity onPress={() => onPress(value)}>
+              <Text style={[styles.VerifyText, isDialogOpen && !showResendButton ? styles.GreyText : actionCompleted && styles.GreenText]}>{actionText}</Text>
+            </CustomTouchableOpacity>
+          ) : null
+        }
       </View>
     </View>
   )
@@ -526,9 +535,10 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   actionText={ isUsernameChangeAllowed ? getUsernameActionText() : ''}
                   onPress={handleUsernameChange}
                   showEditOption={userNameEditStatus === USERNAME_CHANGE_STATUS.EDITABLE}
-                  showInputField={isUpdatingUsername}
+                  showInputField={isUsernameChangeAllowed && isUpdatingUsername}
                   onEdit={handleOnEditClick}
                   onUserNameChange={onUserNameChange}
+                  isEditable={isUsernameChangeAllowed}
                 />
 
                 {usernameErrorMsg !== '' && <Text style={styles.ErrorText}>{usernameErrorMsg}</Text>}

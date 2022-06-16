@@ -33,7 +33,7 @@ export const UsernameUpdateModal = observer(() => {
     isUsernameUpdateConfirmationVisible
   } = store.UserStore
 
-  const showUsernameUpdateModal = !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 && isUpdateUsernameModalVisible && !isUsernameUpdateConfirmationVisible
+  const showUsernameUpdateModal = userNickname && !userNameDetails?.isChanged && userNameDetails.sessionCount >= 1 && isUpdateUsernameModalVisible && !isUsernameUpdateConfirmationVisible
 
   const updateUsername = (username = userNickname) => {
     store.UserStore.setNewUsername(username)
