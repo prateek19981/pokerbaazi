@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { View, Text } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -35,23 +35,6 @@ export const UsernameUpdateModal = observer(() => {
 
   const showUsernameUpdateModal = !userNameDetails?.isChanged && userNameDetails?.sessionCount === 3 && isUpdateUsernameModalVisible && !isUsernameUpdateConfirmationVisible
 
-  useEffect(() => {
-    if (userNickname) {
-      setNewUsername(userNickname)
-    }
-  }, [userNickname])
-
-  const handleUsernameChange = (text) => {
-    if (text.match(/^[a-zA-Z0-9]*$/)) {
-      setNewUsername(text)
-      if (text.length < 5) {
-        store.UserStore.setUsernameErrorMessage('Minimum 5 characters are required in Username')
-      } else {
-        store.UserStore.setUsernameErrorMessage('')
-      }
-    }
-  }
-
   const updateUsername = (username = userNickname) => {
     store.UserStore.setNewUsername(username)
     store.UserStore.setUsernameUpdateConfirmationVisible(true)
@@ -68,6 +51,23 @@ export const UsernameUpdateModal = observer(() => {
       updateUsername(newUsername)
     }
   }
+
+  const handleUsernameChange = useRef((text) => {
+    if (text.match(/^[a-zA-Z0-9]*$/)) {
+      setNewUsername(text)
+      if (text.length < 5) {
+        store.UserStore.setUsernameErrorMessage('Minimum 5 characters are required in Username')
+      } else {
+        store.UserStore.setUsernameErrorMessage('')
+      }
+    }
+  }).current
+
+  useEffect(() => {
+    if (userNickname) {
+      setNewUsername(userNickname)
+    }
+  }, [userNickname])
 
   return (
     <>
@@ -129,7 +129,7 @@ export const UsernameUpdateModal = observer(() => {
                   loading={isUpdateUsernameLoading || isCheckingUserName}
                   disabledTitleStyle={styles.DisabledTitleStyle}
                 />
-                <CustomTouchableOpacity onPress={updateUsername} style={styles.ContinueButtonContainer}>
+                <CustomTouchableOpacity onPress={() => updateUsername()} style={styles.ContinueButtonContainer}>
                   <Text style={styles.ContinueButtonText}>
                     Continue With System Username
                   </Text>

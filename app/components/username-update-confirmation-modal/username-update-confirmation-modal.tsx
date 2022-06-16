@@ -30,18 +30,17 @@ export const UsernameUpdateConfirmationModal = observer(() => {
   const onConfirmPress = async () => {
     store.UserStore.setUsernameUpdateConfirmationVisible(false)
     store.UserStore.setIsUpdateUsernameLoading(true)
-    const resp = await store.UserStore.updateProfileDetails("screenId", {
+    const result = await store.UserStore.updateProfileDetails("screenId", {
       username: newUsername
     })
-
-    store.AuthStore.setIsUpdateUsernameLoading(false)
-    if (resp?.error) {
-      store.AuthStore.setIsUpdateUsernameModalVisible(true)
-      store.AuthStore.setUsernameErrorMessage(resp?.error)
+    if (result?.error) {
+      store.UserStore.setIsUpdateUsernameModalVisible(true)
+      store.UserStore.setUsernameErrorMessage(result?.error)
     } else {
-      store.AuthStore.changeUserNameStatusDetails()
       store.AuthStore.saveUsername(newUsername)
     }
+
+    store.UserStore.setIsUpdateUsernameLoading(false)
   }
 
   const buttons = [

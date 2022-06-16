@@ -73,15 +73,28 @@ export const initRemoteImages = () => {
   })
 }
 
-export const getAvatarIcon = avatarId => {
-  avatarId = parseInt(avatarId)
-  if (avatarId) {
-    if (avatarId > 0 && avatarId <= 25) {
-      return avatarId
-    } else {
-      return 1
-    }
+export const NUMBER_OF_AVATARS = 27
+
+export const getAvatarId = (avatarId = 1) => {
+  if (typeof avatarId === 'string') {
+    avatarId = parseInt(avatarId)
+  }
+
+  if (avatarId && avatarId > 0 && avatarId <= NUMBER_OF_AVATARS) {
+    return avatarId
   } else {
     return 1
+  }
+}
+
+export const getAvatarIcon = (avatarId = 1) => {
+  if (typeof avatarId === 'string') {
+    avatarId = parseInt(avatarId)
+  }
+
+  if (avatarId && avatarId > 0 && avatarId <= NUMBER_OF_AVATARS) {
+    return 'avatar-' + avatarId
+  } else {
+    return 'avatar-1'
   }
 }

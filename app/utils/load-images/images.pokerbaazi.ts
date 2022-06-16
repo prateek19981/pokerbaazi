@@ -528,6 +528,7 @@ export const images = {
   'welcome_carousel_banner_2': getSource(require('../../screens/guest-welcome/assets/welcome-carousel-banner-2.webp')),
   'welcome_carousel_banner_3': getSource(require('../../screens/guest-welcome/assets/welcome-carousel-banner-3.webp')),
   'welcome_carousel_banner_4': getSource(require('../../screens/guest-welcome/assets/welcome-carousel-banner-4.webp')),
+  'welcome_carousel_banner_5': getSource(require('../../screens/guest-welcome/assets/welcome-carousel-banner-5.webp')),
   'image_paper_plane': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/paper-plane.png')),
   'image_report_abuse': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/report-abuse.png')),
   'image_audio_note': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/audio-note.png')),

@@ -4,17 +4,7 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 
 import { CardView, Carousel, HeaderAddCashButton, Pagination, ScreenHeader, TinyCarousel } from '@components'
-import {
-  AppHaptics,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  initBranch,
-  Storage,
-  TRACK_EVENTS,
-  trackEventCleverTap,
-  trackScreenView,
-} from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, initBranch, Storage, TRACK_EVENTS, trackEventCleverTap, trackScreenView } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -96,6 +86,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       store.CashierStore.getPendingBonus(true)
+      store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
