@@ -7,9 +7,12 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
   if (source.cashGameGroupTables) {
     source.cashGameGroupTables.forEach(table => {
 
-      const isPrivate = this.parseInt(table.privateTable) !== 0
+      const isPrivate = !!this.parseInt(table.privateTable)
+      const hasNumberOfSeats = this.parseInt(table.maxPlayers) <= 8
 
-      !isPrivate && result.list.push({
+      const isTableSupported = !isPrivate && hasNumberOfSeats
+
+      isTableSupported && result.list.push({
         id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
         runItTwice: this.parseInt(table.runItTwiceTable) !== 0,
@@ -29,9 +32,7 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
         lobbyId: this.parseInt(source.lobbyId),
         isTurbo: this.parseBool(table.turbo)
       })
-
-    }
-    )
+    })
   }
 
   result.list.sort((a, b) => {
