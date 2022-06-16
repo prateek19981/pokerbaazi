@@ -1,6 +1,6 @@
 import { onSnapshot } from 'mobx-state-tree'
 
-import { Device, Storage } from '@utils'
+import { Storage } from '@utils'
 import { Sentry } from '@services'
 
 import { Environment } from '../environment'
@@ -50,7 +50,8 @@ export async function initStore() {
           recentlyPlayedCashGames: snapshot.PokerTables.recentlyPlayedCashGames
         },
         AuthStore: {
-          avatarId: snapshot.AuthStore.avatarId
+          avatarId: snapshot.AuthStore.avatarId,
+          userNickname: snapshot.AuthStore.userNickname
         },
         AppBannersStore: snapshot.AppBannersStore,
         AppConfigStore: snapshot.AppConfigStore,
@@ -64,6 +65,7 @@ export async function initStore() {
         AudioPlayerStore: snapshot.AudioPlayerStore,
         UserStore: snapshot.UserStore,
         BiometricsStore: snapshot.BiometricsStore,
+        AppStateStore: snapshot.AppStateStore,
       }
       Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
     })

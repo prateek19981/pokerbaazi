@@ -31,7 +31,7 @@ const usernamePasswordConstraints = {
   },
 }
 
-export interface LoginCredentialsProps {
+interface LoginCredentialsProps {
   navigation: any
 }
 

@@ -131,6 +131,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       useNativeDriver: true,
     }).start(() => {
       isFunction(props.onFinished) && props.onFinished()
+      store.AppStateStore.setSplashVisible(false)
       setRemove(true)
     })
   }, [visible])

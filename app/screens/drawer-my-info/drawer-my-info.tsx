@@ -2,23 +2,14 @@ import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'rea
 import { InteractionManager, ScrollView, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CardView,
-  IconAvatar,
-  CustomSafeAreaView,
-  LoadProgress,
-  ScreenHeader,
-  Button,
-  OtpView,
-  CustomTouchableOpacity,
-  CustomImage,
-} from '@components'
-import { DATE_FORMAT, Device, formatDate, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, IconAvatar, LoadProgress, OtpView, ScreenHeader } from '@components'
+import { DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { translate } from '@translate'
+import { DIALOG_STATE } from '@constants'
 
 import CardLockIcon from './assets/lock.svg'
 import ActiveMaleIcon from './assets/active-male-icon.svg'
@@ -31,8 +22,6 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
-import { DIALOG_STATE } from '@constants'
-import { images } from '../../utils/load-images/images.pokerbaazi'
 
 const GENDERS = [
   {
@@ -70,7 +59,7 @@ interface FieldProps {
   isDialogOpen?: boolean
   showInputField?: boolean
   showResendButton?: boolean
-  setUsername?: (username) => void
+  onUserNameChange?: (username) => void
 }
 
 const Field = memo((props: FieldProps) => {
@@ -93,7 +82,6 @@ const Field = memo((props: FieldProps) => {
     if (/^\d*$/.test(mobile)) {
       setNewMobile(mobile)
     }
-    // setErrorMsgForMobile('')
   }).current
 
   const { colors, isDark } = useTheme()
@@ -143,12 +131,8 @@ const UsernameField = memo((props: FieldProps) => {
     isDialogOpen = false,
     showInputField = false,
     showResendButton = false,
-    setUsername
+    onUserNameChange
   } = props
-
-  const onChangeUsername = useRef((text) => {
-    setUsername(text)
-  }).current
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -165,14 +149,16 @@ const UsernameField = memo((props: FieldProps) => {
       </View>
       <View style={styles.FieldActionContainer}>
         {!showInputField ? (<Text numberOfLines={1} style={styles.InfoText}>{value}</Text>)
-          : (<TextInput numberOfLines={1}
-            style={styles.InputText}
-            keyboardType={'default'}
-            defaultValue={value}
-            maxLength={15}
-            autoFocus={true}
-            value={value}
-            onChangeText={onChangeUsername} />)
+          : (
+            <TextInput numberOfLines={1}
+              style={styles.InputText}
+              keyboardType={'default'}
+              defaultValue={value}
+              maxLength={15}
+              autoFocus={true}
+              value={value}
+              onChangeText={onUserNameChange} />
+            )
         }
         {onPress && (
           <CustomTouchableOpacity onPress={() => onPress(value)}>
@@ -341,8 +327,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
 
-  const { avatarImage, userNickname, saveUsername } = store.AuthStore
-  const { personalInformation, addressProof, panCard, account, kycRemainingSteps, kycInfo, userNameDetails, changeUserNameStatusDetails } = store.UserStore
+  const { avatarImage, userNickname } = store.AuthStore
+  const { personalInformation, addressProof, panCard, account, kycRemainingSteps, kycInfo, isUsernameChangeAllowed } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
@@ -369,8 +355,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }, [userNickname])
 
   useEffect(() => {
-    setUserNameEditStatus(!userNameDetails?.isChanged && userNameDetails?.sessionCount !== null ? USERNAME_CHANGE_STATUS.EDITABLE : USERNAME_CHANGE_STATUS.NOT_EDITABLE)
-  }, [userNameDetails])
+    setUserNameEditStatus(isUsernameChangeAllowed ? USERNAME_CHANGE_STATUS.EDITABLE : USERNAME_CHANGE_STATUS.NOT_EDITABLE)
+  }, [isUsernameChangeAllowed])
 
   useEffect(() => {
     const task = InteractionManager.runAfterInteractions(() => {
@@ -414,11 +400,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           actionText: 'CONFIRM',
           action: async () => {
             setIsLoadingProfileDetails(true)
-            await store.UserStore.updateProfileDetails(screenId, {
-              username: newUsername
-            })
-            saveUsername(newUsername)
-            changeUserNameStatusDetails()
+            await store.UserStore.updateProfileDetails(screenId, { username: newUsername })
+            store.AuthStore.saveUsername(newUsername)
+            store.UserStore.changeUserNameStatusDetails()
             setIsLoadingProfileDetails(false)
             setUsernameAvailableStatus(false)
             setUsernameErrorMsg('')
@@ -432,26 +416,27 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   }
 
   const isUsernameValidated = async (username: string) => {
-    if (username && username !== userNickname) {
-      const resp = await store.UserStore.isUsernameAvailable({ username: username })
+    if (username !== userNickname) {
+      const resp = await store.UserStore.isUsernameAvailable(username)
       if (resp?.error) {
         setUsernameErrorMsg(resp?.error)
         setUsernameAvailableStatus(false)
         return false
+      } else {
+        setUsernameErrorMsg('')
+        setUsernameAvailableStatus(true)
+        return true
       }
-      setUsernameErrorMsg('')
-      setUsernameAvailableStatus(true)
-      return true
+    } else {
+      setUsernameErrorMsg('Username should be different from current one')
+      return false
     }
-    setUsernameErrorMsg('Username should be different from current one')
-    return false
   }
 
   const handleUsernameChange = async (editedUserName) => {
-    await setNewUsername(editedUserName)
-    const status = userNameEditStatus
-    if (!userNameDetails?.isChanged && userNameDetails?.sessionCount !== null) {
-      switch (status) {
+    setNewUsername(editedUserName)
+    if (isUsernameChangeAllowed) {
+      switch (userNameEditStatus) {
         case USERNAME_CHANGE_STATUS.NOT_EDITABLE:
           setUserNameEditStatus(USERNAME_CHANGE_STATUS.EDITABLE)
           break
@@ -460,7 +445,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
           break
         case USERNAME_CHANGE_STATUS.VALIDATE:
-          setIsUpdatingUsername(false)
           if (await isUsernameValidated(editedUserName)) {
             setUsernameErrorMsg('')
             setUserNameEditStatus(USERNAME_CHANGE_STATUS.SAVE)
@@ -490,7 +474,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const handleOnEditClick = async() => {
     setUsernameErrorMsg('')
     setUsernameAvailableStatus(false)
-    await setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
+    setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
     setIsUpdatingUsername(true)
   }
 
@@ -502,8 +486,11 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setUsernameAvailableStatus(false)
   }
 
-  const isUpdateUsernameConditionValid = () => {
-    return !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount <= 3
+  const onUserNameChange = (username) => {
+    setNewUsername(username)
+    setUsernameAvailableStatus(false)
+    setUserNameEditStatus(USERNAME_CHANGE_STATUS.VALIDATE)
+    setIsUpdatingUsername(true)
   }
 
   return (
@@ -533,41 +520,35 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   <Field label={'Name'}
                     value={`${personalInformation.firstName && (personalInformation.firstName.toLowerCase() !== 'none' && personalInformation.firstName.toLowerCase() !== 'null') ? personalInformation.firstName : ''} ${personalInformation.lastName && (personalInformation.lastName.toLowerCase() !== 'none' && personalInformation.lastName.toLowerCase() !== 'null') ? personalInformation.lastName : ''}`} />
                 </View>
-                <UsernameField label={'User Name'}
+                <UsernameField
+                  label={'User Name'}
                   value={newUsername}
-                  actionText={ !userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount <= 3 ? getUsernameActionText() : ''}
-                  onPress={ (text) => {
-                    handleUsernameChange(text)
-                  }}
-                  showEditOption={userNameEditStatus !== USERNAME_CHANGE_STATUS.EDITABLE && !userNameDetails?.isChanged && userNameDetails?.sessionCount <= 3}
+                  actionText={ isUsernameChangeAllowed ? getUsernameActionText() : ''}
+                  onPress={handleUsernameChange}
+                  showEditOption={userNameEditStatus === USERNAME_CHANGE_STATUS.EDITABLE}
                   showInputField={isUpdatingUsername}
                   onEdit={handleOnEditClick}
-                  setUsername={setNewUsername}
+                  onUserNameChange={onUserNameChange}
                 />
+
                 {usernameErrorMsg !== '' && <Text style={styles.ErrorText}>{usernameErrorMsg}</Text>}
+
                 {usernameAvailableStatus && <Text style={[styles.ErrorText, styles.GreenText]}>{`Username Available!`}</Text>}
-                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername === userNickname && isUpdateUsernameConditionValid()  ?
-                  <View style={styles.AlertContainer}>
-                    <CustomImage source={images['image_info']} style={styles.AlertImage} />
-                    <Text style={styles.AlerText}>
-                      You can only change your username once.
-                    </Text>
-                  </View> : null
+
+                {
+                  !usernameAvailableStatus && !usernameErrorMsg && isUsernameChangeAllowed
+                    ? <View style={styles.AlertContainer}>
+                        <CustomImage source={images['image_info']} style={styles.AlertImage} />
+                        <Text style={styles.AlertText}>
+                          {newUsername === userNickname ? 'You can only change your username once' : 'Should be 5-15 characters long and special character not allowed'}
+                        </Text>
+                    </View> : null
                 }
-                {!usernameAvailableStatus && usernameErrorMsg === '' && newUsername !== userNickname && isUpdateUsernameConditionValid() ?
-                  <View style={styles.AlertContainer}>
-                    <CustomImage source={images['image_info']} style={styles.AlertImage} />
-                    <Text style={styles.AlerText}>
-                      Should be 5-15 characters long and special character not allowed.
-                    </Text>
-                  </View> : null
+
+                {
+                  passwordStatus ? (<Field label={'Password'} value={'*********'} actionText={'CHANGE'} onPress={() => navigation.navigate('DrawerChangePassword')} />) : null
                 }
-                {passwordStatus ? (
-                  <Field label={'Password'}
-                    value={'*********'}
-                    actionText={'CHANGE'}
-                    onPress={() => navigation.navigate('DrawerChangePassword')} />
-                ) : null}
+
                 <Field label={'Phone Number'}
                   value={newMobile !== '' ? newMobile : (personalInformation.mobile ? String(personalInformation.mobile) : '')}
                   actionText={isUpdatingPhoneNumber ? (isOTPDialogOpen[screenId] ? 'RESEND OTP' : 'GET OTP') : 'VERIFIED'}
@@ -582,15 +563,12 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         store.OtpStore.requestOtp(screenId, payload)
                         setTimer(true)
                         isUpdatingPhoneNumber && store.OtpStore.toggleOTPDialog(screenId, true)
-                        // setIsUpdatingPhoneNumber(false)
                       } else {
                         setErrorMsg(translate('accountApi.mobileErrorMsg'))
-                        // setIsUpdatingPhoneNumber(false)
-                        // setShowResendButton(true)
                       }
                     }
                   }}
-                  showEditOption={!isOTPDialogOpen[screenId] && !sendingOTP}
+                  showEditOption={!isUpdatingPhoneNumber}
                   showInputField={isUpdatingPhoneNumber}
                   onEdit={() => setIsUpdatingPhoneNumber(true)}
                   isDialogOpen={isOTPDialogOpen[screenId]}
@@ -615,7 +593,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                         store.OtpStore.toggleOTPDialog(screenId, false)
                         setIsUpdatingPhoneNumber(false)
                       }
-                      // setIsDialogOpen(false)
                     }} />}
                 <Field label={'Email Address'}
                   value={personalInformation.email}

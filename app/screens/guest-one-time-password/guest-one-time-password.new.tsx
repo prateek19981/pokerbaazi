@@ -1,29 +1,19 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import {
-  Clipboard,
-  InteractionManager,
-  KeyboardAvoidingView,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
-import { FlowType, images, MfaType } from '@utils'
+import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
 import { makeStyles } from './guest-one-time-password.new.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
-export interface LoginOneTimePasswordScreenProps {
+interface LoginOneTimePasswordScreenProps {
   route: {
     params: {
       flowType: FlowType
@@ -39,7 +29,7 @@ export interface LoginOneTimePasswordScreenProps {
 export const Otp = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
+  const { shouldAutoFocus = true } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
@@ -155,44 +145,45 @@ export const Otp = (props) => {
   )
 }
 
-export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(
-  ({ route }) => {
-    const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark)
-    const rootStore = useStores()
-    const { removeListenForOTP, otp, setOTP, listenForOtp, isOtpRequesting, otpError } = rootStore.OtpStore
-    const [timerValue, setTimerValue] = useState(25)
-    const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '' } = route.params
-    const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
+export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const store = useStores()
+  const navigation = useNavigation()
 
-    const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-    useEffect(() => {
-      let timerInterval
-      if (timerValue > 0) {
-        timerInterval = setTimeout(() => {
-          setTimerValue(timerValue - 1)
-        }, 1000)
-      }
-      return () => {
-        clearTimeout(timerInterval)
-      }
-    }, [timerValue])
+  const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '' } = route.params
+  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
 
-    useEffect(() => {
-      return () => removeListenForOTP()
-    }, [])
+  const { otp } = store.OtpStore
+  const [timerValue, setTimerValue] = useState(25)
 
-    const onResendOtpPress = () => {
-      setTimerValue(25)
-      resendOtp()
+  useEffect(() => {
+    let timerInterval
+    if (timerValue > 0) {
+      timerInterval = setTimeout(() => {
+        setTimerValue(timerValue - 1)
+      }, 1000)
     }
-
-    const handleOnEditPress = () => {
-      navigation.goBack()
+    return () => {
+      clearTimeout(timerInterval)
     }
+  }, [timerValue])
 
-    return (
+  useEffect(() => {
+    return () => store.OtpStore.removeListenForOTP()
+  }, [])
+
+  const onResendOtpPress = () => {
+    setTimerValue(25)
+    resendOtp()
+  }
+
+  const handleOnEditPress = () => {
+    navigation.goBack()
+  }
+
+  return (
       <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
         <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
         <KeyboardAvoidingView
@@ -209,15 +200,13 @@ export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswo
                 </Text>
                 <View style={styles.NumberViewContainer}>
                   <Text style={styles.OtpNumberViewText}>{phoneNo}</Text>
-                  <TouchableOpacity onPress={handleOnEditPress}>
-                    <Text style={styles.EditText}>
-                      EDIT
-                    </Text>
-                  </TouchableOpacity>
+                  <CustomTouchableOpacity onPress={handleOnEditPress}>
+                    <Text style={styles.EditText}>EDIT</Text>
+                  </CustomTouchableOpacity>
                 </View>
               </View>
               <View style={styles.OtpContainer}>
-                <Otp onSubmit={submit} otp={otp} setOTP={setOTP} />
+                <Otp onSubmit={submit} otp={otp} setOTP={store.OtpStore.setOTP} />
               </View>
               <View style={styles.MiddleContainer}>
                 {timerValue > 0 ? (
@@ -237,6 +226,5 @@ export const GuestOneTimePasswordNew: React.FunctionComponent<LoginOneTimePasswo
           )}
         </KeyboardAvoidingView>
       </CustomImageBackground>
-    )
-  },
-)
+  )
+})

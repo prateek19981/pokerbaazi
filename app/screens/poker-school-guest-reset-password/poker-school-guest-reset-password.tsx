@@ -1,12 +1,11 @@
 import React, { useEffect, useReducer, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, TouchableOpacity, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomImage } from '@components'
+import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { config } from '@config'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from '../guest-reset-password/guest-reset-password-hook'
@@ -297,9 +296,9 @@ export const PokerSchoolGuestResetPassword: React.FunctionComponent<PokerSchoolG
                       </View>
                     </>
                   ) : (
-                    <TouchableOpacity activeOpacity={config.BUTTON_ACTIVE_OPACITY} onPress={onResendOtpPress}>
+                    <CustomTouchableOpacity onPress={onResendOtpPress}>
                       <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                    </TouchableOpacity>
+                    </CustomTouchableOpacity>
                   )}
                 </View>
               </View>

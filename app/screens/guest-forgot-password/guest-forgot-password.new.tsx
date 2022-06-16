@@ -2,19 +2,12 @@ import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  ScreenHeader,
-  Button,
-  CustomTouchableOpacity,
-  CustomImageBackground, CustomImage,
-} from '@components'
+import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground } from '@components'
 import { Device, images, validate } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './guest-forgot-password.new.styles'
-import { useTheme } from '@theme'
-import LinearGradient from 'react-native-linear-gradient'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -27,7 +20,7 @@ const usernamePasswordConstraints = {
   },
 }
 
-export interface GuestForgotPasswordProps {
+interface GuestForgotPasswordProps {
   navigation: any
 }
 
@@ -66,7 +59,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
 
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
-      <ScreenHeader title={'Enter Email or Username'} containerStyle={{ backgroundColor: 'transparent' }} />
+      <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
       <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
           <View style={styles.CardWrapper}>

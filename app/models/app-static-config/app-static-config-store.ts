@@ -27,7 +27,6 @@ import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
 import { updateUsernameHomeTileConfig } from './update-username_home-tile'
 
-
 export const AppStaticConfigData = {
   chatPhrases,
   voiceMaxDuration,

@@ -18,11 +18,8 @@ export const styles = StyleSheet.create({
     height: '100%',
   } as ImageStyle,
 
-  LoginButtonWrapperContainer: {
-    marginTop: 18,
-  } as ViewStyle,
-
   StartButtonContainer: {
+    marginTop: 18,
     borderRadius: BORDER_RADIUS,
     height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green2E,
@@ -133,7 +130,7 @@ export const styles = StyleSheet.create({
     right: 0,
   },
   Transparent: {
-    backgroundColor: 'white'
+    backgroundColor: colors.palette.white
   },
 
   BgImageContainer: {
@@ -193,25 +190,42 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  CountryCode: {
+  CountryCodeContainer: {
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black15,
     marginLeft: 22,
     paddingHorizontal: 10,
-    backgroundColor: colors.palette.black15,
-    borderTopLeftRadius: BORDER_RADIUS,
-    borderBottomLeftRadius: BORDER_RADIUS,
-  },
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CountryCode: {
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
   NumberInput: {
     marginLeft: 10,
     paddingRight: 8,
     width: '90%',
-  },
+  }as TextStyle,
+
   DescriptiveText: {
     textAlign: 'left',
     marginTop: 8,
     marginLeft: 4,
     color: colors.palette.greyA6A,
     fontSize: 12,
-  },
+  } as TextStyle,
+
+  InviteCodeText: {
+    textAlign: 'left',
+    marginTop: 8,
+    marginLeft: 4,
+    color: colors.palette.greyA6A,
+    fontSize: 10
+  } as TextStyle,
 
   FooterContainer: {
     marginTop: 24,

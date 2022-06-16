@@ -391,7 +391,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 5,
     tintColor: colors.palette.redF27
   },
-  AlerText: {
+  AlertText: {
     fontSize: 10,
     color: colors.palette.redF27,
     fontFamily: fonts.medium,

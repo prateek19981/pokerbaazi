@@ -15,7 +15,6 @@ export interface HomeCashGamesItemInterface {
   imageUrl?: string
   imageWidth?: number
   imageHeight?: number
-  isTurbo?: boolean
 }
 
 export interface ListItemProps {

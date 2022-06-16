@@ -1,13 +1,18 @@
-import React, { useEffect, useState } from 'react'
-import { Text, TouchableOpacity, View } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { Text, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import { TruecallerAuthService } from '../../services/truecaller-auth'
-import { styles } from './truecaller-auth.styles'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
-import { Divider } from '../../screens/guest-login-mobile-number/components/divider/divider'
+
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { CustomDivider } from '../custom-divider'
+
+import { TruecallerAuthService } from '../../services/truecaller-auth'
 import TrueCallerLogo from './assets/true-caller-logo.svg'
+
+import { styles } from './truecaller-auth.styles'
+import { Device } from '@utils'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -15,63 +20,81 @@ interface TruecallerAuthProps {
   detectedEvent?: () => void,
   deniedEvent?: () => void,
   showProfile?: boolean,
-  isTruecallerUsable: boolean
   errorStatus: boolean
 }
 
 export enum TRUECALLER_ERROR_CODES {
   ERROR_TYPE_NETWORK = "ERROR_TYPE_NETWORK",
   ERROR_TYPE_USER_DENIED = "ERROR_TYPE_USER_DENIED",
+  ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE"
 }
 
+let isModalShownOnce = false
+
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
-  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false, isTruecallerUsable = false, errorStatus = false } = props
+  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false } = props
+  const store = useStores()
+
   const [authError, setAuthError] = useState('')
   const [authData, setAuthData] = useState({})
-  const store = useStores()
-  const { updateTruecallerOcurredStatus, truecallerPopupOccured = false } = store.AuthStore
+  const [isTrueCallerUsable, setTrueCallerUsable] = useState(false)
+  const isAuthenticationInProgress = useRef(false)
+
+  const { isSplashVisible } = store.AppStateStore
+  const isAppMinimized = store.isAppMinimized
 
   const handleAuthenticate = async (buttonClicked = false) => {
-    buttonClicked && initiatedEvent && initiatedEvent()
+    isAuthenticationInProgress.current = true
+
+    buttonClicked && initiatedEvent?.()
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
+
     if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
-    }
-    if (error && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK && error !== TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+
+    } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
-    }
-    if (Object.keys(userData).length > 0) {
+
+    } else if (Object.keys(userData).length > 0) {
       detectedEvent && detectedEvent()
       setAuthData(userData)
-      if (onSubmit) {
-        onSubmit(userData)
-      }
+      onSubmit?.(userData)
+
     } else {
       if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
         deniedEvent()
       }
       setAuthError(error)
     }
+    isAuthenticationInProgress.current = false
   }
 
   useEffect(() => {
-    if (!errorStatus && !truecallerPopupOccured) {
+    if (!isSplashVisible && !isAuthenticationInProgress.current && !isModalShownOnce) {
+      isModalShownOnce = true
       handleAuthenticate()
-      updateTruecallerOcurredStatus()
     }
-  }, [errorStatus])
+  }, [isSplashVisible])
+
+  useEffect(() => {
+    (async () => {
+      if (!isAppMinimized) {
+        setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
+      }
+    })()
+  }, [isAppMinimized])
 
   return (
     <>
       {
-        isTruecallerUsable
+        isTrueCallerUsable
           ? <View>
-              <Divider />
-              <TouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer} activeOpacity={0.8}>
+              <CustomDivider />
+              <CustomTouchableOpacity onPress={() => handleAuthenticate(true)} style={styles.ButtonContainer}>
                 <Text style={styles.ButtonText}>Get started with</Text>
                 <TrueCallerLogo width={84} height={16}/>
-              </TouchableOpacity>
+              </CustomTouchableOpacity>
               {
                 showProfile
                   ? Object.keys(authData).map((item, index) =>
@@ -81,12 +104,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
                   )
                   : null
               }
-              {
-                authError && showProfile
-                  ? <Text style={styles.ErrorText}>
-                    {authError}
-                  </Text> : null
-              }
+              { authError && showProfile ? <Text style={styles.ErrorText}>{authError}</Text> : null }
             </View>
           : null
       }

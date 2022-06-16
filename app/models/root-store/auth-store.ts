@@ -1,34 +1,18 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import {
-  Device,
-  Storage,
-  getCommonParams,
-  addLoginEvent,
-  getAvatarIcon,
-  FlowType,
-} from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, getAvatarIcon, FlowType } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger, Sentry, SfsConnector } from '@services'
+import { config } from '@config'
+import { translate } from '@translate'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import ApiService from '../../services/account-api/network/api-service'
-import {
-  getFirebaseUser,
-  getFirebaseCustomClaimsUserId,
-  getFirebaseInstance,
-  initFirebase,
-  signOutFirebase,
-} from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { getFirebaseUser, getFirebaseCustomClaimsUserId, getFirebaseInstance, initFirebase, signOutFirebase } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { Api } from '../../services/account-api/network/api'
-import {
-  DEFAULT_MFA,
-  SERVER_MFA_SUPPORT,
-  SUPPORTED_API_CODE_MAX,
-  SUPPORTED_API_CODE_MIN,
-} from '../../services/firebase-oauth/config'
+import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from '../../services/firebase-oauth/config'
 import { signInMfaRequiredType, SignUpFlowTypes } from '../../services/firebase-oauth/api-types'
 import { MfaChannels } from '../../services/firebase-oauth/types/others/mfa-helper'
 import { SendOtp } from '../../services/firebase-oauth/types/others/send-otp'
@@ -50,6 +34,7 @@ const authProps = {
   sessionId: types.maybeNull(types.string),
   userId: types.maybeNull(types.number),
   avatarId: types.optional(types.number, 1),
+  userNickname: types.optional(types.string, ''),
 }
 
 const authInstance = () => ({
@@ -57,7 +42,6 @@ const authInstance = () => ({
   isLoggedIn: false,
   isGameLoggedIn: false,
   autoLogout: false,
-  userNickname: '',
   userBalance: 0,
   userLevel: 'Bronze',
   totalPlayers: 0,
@@ -67,7 +51,6 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
-  truecallerPopupOccured: false
 })
 
 const authViews = (self) => ({
@@ -120,7 +103,6 @@ const authSessionActions = (self) => ({
 
         if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
         self.userId = Number(user.uid)
-        self.userNickname = user.displayName
         self.isLoggedIn = true
         self.isGameLoggedIn = false
         self.autoLogout = false
@@ -567,16 +549,12 @@ const authSessionActions = (self) => ({
     }
   }),
 
-  updateFirebaseDeviceToken: flow(function* (data) {
+  updateFirebaseDeviceToken: (data) => {
     Api.updateFirebaseDeviceToken({
       'device_token': data.deviceToken,
       'firebase_token': data.firebaseToken
     })
-  }),
-
-  updateTruecallerOcurredStatus: flow(function* () {
-    self.truecallerPopupOccured = true
-  })
+  }
 })
 
 const gameLoginActions = (self) => ({
@@ -972,7 +950,7 @@ const authSignUpInOTP = (self) => ({
   signInTrueCaller: flow(function* (userData: Record<any, any>) {
     try {
       Sentry.addBreadcrumb(`Trying to sign-in using Truecaller`)
-      if ( self.referralCode ) {
+      if (self.referralCode) {
         userData.extras['sign_up_code'] = self.referralCode
       }
       const result = yield Api.postUserSignInTrueCaller(userData)
@@ -1180,28 +1158,35 @@ const userPassword = (self) => ({
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpVerificationExceeded',
-            })
+            }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
           case ERROR_CODES.OTP_EXPIRED: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.otpExpired',
-            })
+            }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
           case ERROR_CODES.INVALID_CREDENTIALS: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.changePasswordInvalidCurrentPassword',
-            })
+            }, { priority: ToasterPriority.HIGH })
+            return result.msg.errCode
+          }
+          case ERROR_CODES.OTP_INCORRECT: {
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.forgotPasswordWrongOtp',
+            }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
           default: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: result.msg.errMessage,
-            }, { translate: false })
+            }, { translate: false, priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
         }
@@ -1226,14 +1211,14 @@ const userPassword = (self) => ({
           message: result.msg?.errMessage,
         })}`)
         switch (result.msg?.errCode) {
-          case 422036: {
+          case ERROR_CODES.CURRENT_PASSWORD_INCORRECT: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.changePasswordInvalidCurrentPassword',
             })
             return result.msg.errCode
           }
-          case 422037: {
+          case ERROR_CODES.SAME_PASSWORD: {
             self.rootStore.ToasterStore.showSnackbar({
               status: SNACKBAR_STATUS.ERROR,
               error: 'accountApi.samePassword',

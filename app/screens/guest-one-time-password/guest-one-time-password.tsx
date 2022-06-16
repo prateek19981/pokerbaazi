@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { config } from '@config'
 import { FlowType, MfaType } from '@utils'
 import { useStores } from '@models'
@@ -14,7 +14,7 @@ import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legac
 
 import { makeStyles } from './guest-one-time-password.styles'
 
-export interface LoginOneTimePasswordScreenProps {
+interface LoginOneTimePasswordScreenProps {
   route: {
     params: {
       flowType: FlowType,

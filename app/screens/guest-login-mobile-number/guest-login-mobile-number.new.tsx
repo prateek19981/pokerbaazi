@@ -1,60 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Animated,
-  Keyboard,
-  KeyboardAvoidingView,
-  ScrollView,
-  StatusBar,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 
-import {
-  AnimatedFastImage,
-  CustomImage,
-  CustomImageBackground,
-  CustomTouchableOpacity,
-  TruecallerAuth,
-  TruecallerAuthIOS,
-} from '@components'
-
-import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
-import {
-  addLoginEvent,
-  countryCode,
-  Device,
-  getSignInParams,
-  images,
-  initBranch,
-  TRACK_EVENTS,
-  trackCustomEvent,
-  trackEventCleverTap,
-  validate,
-} from '@utils'
+import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
+import { addLoginEvent, countryCode, Device, getSignInParams, images, initBranch, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { useLoginMobile } from './guest-login-mobile-number-hook'
-import { observer } from 'mobx-react-lite'
 import { config } from '@config'
 import { translate } from '@translate'
-import { TruecallerAuthService } from '@services'
+
+import { useLoginMobile } from './guest-login-mobile-number-hook'
+
+import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
 
 interface Props {
   navigation: any,
   route: any
-}
-
-const signInConstraints = {
-  mobile: {
-    presence: true,
-    length: {
-      minimum: 10,
-      maximum: 10,
-      message: '^Invalid mobile number',
-    },
-  },
 }
 
 const MAX_LENGTH = 10
@@ -63,21 +24,17 @@ const imageHeight = new Animated.Value(IMAGE_HEIGHT)
 const imageOpacity = new Animated.Value(1)
 const imageLogoOpacity = new Animated.Value(0)
 
-export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((Props) => {
-  const { navigation, route } = Props
+export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((props) => {
+  const { navigation, route } = props
 
   const screenId = 'GuestLoginMobileNumberNew'
   const store = useStores()
-  const authDetails = store.AuthStore
   const { addListenForOTP } = store.OtpStore
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
-  const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [truecallerLoading, setTruecallerLoading] = useState(false)
-  const [isTruecallerUsable, setIsTrueCallerUsable] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
   const [truecallerErrorStatus, setTruecallerErrorStatus] = useState(false)
-  const [isTruecallerVisible, setIsTrueCallerVisible] = useState(false)
 
   const { signUpCode = '' } = route?.params || {}
   const stores = useStores()
@@ -86,7 +43,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
-      authDetails.setReferralCode(signUpCode)
+      store.AuthStore.setReferralCode(signUpCode)
       trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, stores.AuthStore, {
         invite_code: signUpCode || ''
       })
@@ -169,40 +126,28 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   useEffect(() => {
     (async () => {
       branchUnsubscribe.current = await initBranch(navigation, false)
-      if (Device.isAndroid && await TruecallerAuthService.isSDKUsable()) {
-        setIsTrueCallerUsable(true)
-      }
     })()
     return branchUnsubscribe.current
   }, [])
 
   useEffect(() => {
     (async () => {
-      const mobile = await authDetails.getLastMobile()
+      const mobile = await store.AuthStore.getLastMobile()
       setMobile(mobile || '')
     })()
-  }, [authDetails])
-
-  useEffect(() => {
-    setIsTrueCallerVisible(true)
-  }, [])
+  }, [store.AuthStore])
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    const error = validate(signInConstraints, { mobile })
-    if (error?.mobile) {
-      setErrorMsgForMobile(error.mobile[0])
-    } else {
-      trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
-      addListenForOTP()
-      submitLoginDetails(mobile)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
-        {
-          clicked_item_text: 'NEXT',
-          clicked_item_section: screenId,
-        }
-      )
-    }
+    trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
+    addListenForOTP()
+    submitLoginDetails(mobile)
+    trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+      {
+        clicked_item_text: 'NEXT',
+        clicked_item_section: screenId,
+      }
+    )
   }
 
   const onPressTermsAndConditions = useRef(() => {
@@ -212,25 +157,23 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     })
   }).current
 
-  const goToContactUs = () => {
+  const goToContactUs = useRef(() => {
     navigation.navigate('BrowserView', {
       uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
-      title: 'Contact Us',
+      title: translate("auth.contactUs"),
     })
-  }
+  }).current
 
-  const handleTextChange = (text) => {
+  const handleTextChange = useRef((text) => {
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
-    setErrorMsgForMobile('')
-  }
+  }).current
 
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
     trackCustomEvent(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
-    const extras = await getSignInParams()
-    userData['extras'] = extras
+    userData.extras = await getSignInParams()
     const apiResp = await stores.AuthStore.signInTrueCaller(userData)
     if (apiResp && !apiResp?.error) {
       const isLoginSuccess = await stores.AuthStore.login()
@@ -247,33 +190,17 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   const cancelInviteCode = () => {
     setInviteCode('')
-    authDetails.setReferralCode('')
-  }
-
-  const renderTruecallerComp = () => {
-    if(Device.isAndroid && isTruecallerUsable) {
-      return (
-        <TruecallerAuth
-          onSubmit={handleTrueCallerLogin}
-          initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
-          detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
-          deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-          isTruecallerUsable={isTruecallerUsable}
-          errorStatus={truecallerErrorStatus}
-        />
-      )
-    }
-    return null
+    store.AuthStore.setReferralCode('')
   }
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
-      <ScrollView keyboardShouldPersistTaps='handled' scrollEnabled={false} contentContainerStyle={styles.Container}>
+      <View style={styles.Container}>
         <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
           <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
         </Animated.View>
-        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'position'} >
+        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'padding'}>
           {
             truecallerLoading
               ? <View style={styles.ActivityIndicator}>
@@ -287,10 +214,9 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
               : <View style={styles.LoginContainer}>
                   <View>
                     <View style={styles.InputContainer}>
-                      <TextInput
-                        style={[styles.CountryCode, styles.InputCommonText]}
-                        value={countryCode}
-                      />
+                      <View style={styles.CountryCodeContainer}>
+                        <Text style={styles.CountryCode}>{countryCode}</Text>
+                      </View>
                       <TextInput
                         placeholder={'Enter Mobile number'}
                         placeholderTextColor={colors.palette.greyCC}
@@ -303,11 +229,11 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       />
                     </View>
                     <View style={styles.ReceiveOTPContainer}>
-                      <Text style={styles.DescriptiveText}>You’ll receive an OTP</Text>
+                      <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
                       {
                         inviteCode
                           ? <View style={styles.InviteCodeContainer}>
-                            <Text style={[styles.DescriptiveText, { fontSize: 10 }]}>
+                            <Text style={styles.InviteCodeText}>
                               {inviteCode.slice(0, 5)}...
                             </Text>
                             <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{ top: 5, left: 10, right: 10, bottom: 10 }}>
@@ -316,36 +242,41 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                           </View> : null
                       }
                     </View>
-                    <View style={styles.LoginButtonWrapperContainer}>
                       <CustomTouchableOpacity
                         style={styles.StartButtonContainer}
                         onPress={onSubmit}
-                        disabled={!mobile || mobile.length !== 10 || isLoading}
+                        disabled={mobile.length !== 10 || isLoading}
                       >
-                        <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} />
-                        <Text style={styles.NextText}>Start Playing Securely</Text>
+                        <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
+                        <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
                       </CustomTouchableOpacity>
-                    </View>
-                    { isTruecallerVisible && route?.name === 'GuestLoginMobileNumber' ? renderTruecallerComp() : null }
+
+                    <TruecallerAuth
+                      onSubmit={handleTrueCallerLogin}
+                      initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
+                      detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
+                      deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
+                      errorStatus={truecallerErrorStatus}
+                    />
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s <Text style={styles.RegisterText}> T&Cs</Text></Text>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
                     </CustomTouchableOpacity>
 
                   </View>
                   <View style={styles.BottomActionContainer}>
                     <CustomTouchableOpacity style={styles.LeftActionContainer} onPress={goToContactUs}>
-                      <Text style={[styles.ContactTextOne, styles.LeftAlign]}>Need Help?</Text>
-                      <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>Contact Us</Text>
+                      <Text style={[styles.ContactTextOne, styles.LeftAlign]}>{translate('auth.needHelp')}</Text>
+                      <Text style={[styles.ContactTextTwo, styles.LeftAlign]}>{translate("auth.contactUs")}</Text>
                     </CustomTouchableOpacity>
                     <CustomTouchableOpacity style={styles.RightActionContainer} onPress={() => navigation.navigate('GuestLoginCredentials')}>
-                      <Text style={[styles.ContactTextOne, styles.RightAlign]}>Login Using</Text>
-                      <Text style={[styles.ContactTextTwo, styles.RightAlign]}>Password</Text>
+                      <Text style={[styles.ContactTextOne, styles.RightAlign]}>{translate("auth.loginUsing")}</Text>
+                      <Text style={[styles.ContactTextTwo, styles.RightAlign]}>{translate("auth.password")}</Text>
                     </CustomTouchableOpacity>
                   </View>
               </View>
           }
         </KeyboardAvoidingView>
-      </ScrollView>
+      </View>
   </CustomImageBackground>
   )
 })

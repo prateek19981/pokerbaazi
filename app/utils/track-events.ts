@@ -246,6 +246,44 @@ const trackEventBranchRegistration = async (userId, username, signUpCode, method
   }
 }
 
+const trackEventBranchPurchase = async (userId, username, signUpCode, method, deviceParams) => {
+  try {
+    userId && RNBranch.default.setIdentity(parseString(userId))
+    const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.Purchase)
+    event.customData = {
+      'method': parseString(method),
+      'userId': parseString(userId),
+      'username': parseString(username),
+      'signUpCode': parseString(signUpCode),
+      'version': parseString(deviceParams?.pack_version),
+      'buildType': parseString(deviceParams?.build_version),
+      'deviceAdId': parseString(deviceParams?.device_ad_identifier)
+    }
+    event.logEvent().then(() => {})
+  } catch (e) {
+    Sentry.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+  }
+}
+
+const trackEventBranchAddToCart = async (userId, username, signUpCode, method, deviceParams) => {
+  try {
+    userId && RNBranch.default.setIdentity(parseString(userId))
+    const event = new RNBranch.BranchEvent(RNBranch.BranchEvent.AddToCart)
+    event.customData = {
+      'method': parseString(method),
+      'userId': parseString(userId),
+      'username': parseString(username),
+      'signUpCode': parseString(signUpCode),
+      'version': parseString(deviceParams?.pack_version),
+      'buildType': parseString(deviceParams?.build_version),
+      'deviceAdId': parseString(deviceParams?.device_ad_identifier)
+    }
+    event.logEvent().then(() => {})
+  } catch (e) {
+    Sentry.log(`trackEventBranchAddToCart: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+  }
+}
+
 const trackEventBranchLogin = async (userId, username, method, user, deviceParams) => {
   try {
     userId && RNBranch.default.setIdentity(parseString(userId))
@@ -255,7 +293,8 @@ const trackEventBranchLogin = async (userId, username, method, user, deviceParam
       'userId': parseString(userId),
       'username': parseString(username),
       'version': parseString(deviceParams?.pack_version),
-      'buildType': parseString(deviceParams?.build_version)
+      'buildType': parseString(deviceParams?.build_version),
+      'deviceAdId': parseString(deviceParams?.device_ad_identifier)
     }
     event.logEvent().then(() => {})
   } catch (e) {

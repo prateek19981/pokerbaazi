@@ -4,36 +4,12 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
-import {
-  AudioPlayerComponent,
-  CustomImage,
-  HeaderAddCashButton,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-  CustomImageBackground,
-  CustomScrollBar,
-  CustomTouchableOpacity,
-  LoadProgress,
-} from '@components'
-import {
-  AppHaptics,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  images,
-  initBranch,
-  Storage,
-  TRACK_EVENTS,
-  trackCustomEvent,
-  trackScreenView,
-  AudioPlayer,
-  trackEventCleverTap,
-} from '@utils'
+import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
@@ -42,9 +18,7 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-// import { Logger } from '../../services/logger'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
-import { UsernameUpdateConfirmationModal } from './components/username-update-confirmation-modal/username-update-confirmation-modal'
 
 const recentlyPlayedCache = {}
 
@@ -52,7 +26,6 @@ export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
   toolTip?: boolean
 }
-
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
@@ -77,14 +50,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
-  const {
-    ftdBonus,
-    userNameDetails,
-    isUpdateUsernameModalVisible,
-    isUpdateUsernameLoading,
-    setNewUsername: setUsername,
-    setUsernameUpdateConfirmationVisible
-  } = store.UserStore
+  const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
@@ -558,18 +524,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }
 
-  useEffect(() => {
-    console.log(' isUpdateUsernameModalVisible ===> ', isUpdateUsernameModalVisible);
-
-  }, [isUpdateUsernameModalVisible])
-
-  const handleUpdateUsername = (newUsername) => {
-    setUsername(newUsername)
-    setUsernameUpdateConfirmationVisible(true)
-  }
-
-
-
   const renderSection = (section, index) => {
     if (section.key) {
       switch (section.key) {
@@ -599,10 +553,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           )
 
         case "UPDATE_USERNAME_HOME_TILE":
-          if (!userNameDetails?.isChanged && userNameDetails?.sessionCount > 0 && userNameDetails?.sessionCount < 3) {
+          if (isUsernameChangeAllowed) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <UpdateUsernameTileView handleUpdateUsername={handleUpdateUsername} />
+                <UpdateUsernameTileView/>
               </View>
             )
           }
@@ -652,30 +606,28 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
-          isUpdateUsernameLoading
-            ? <LoadProgress visible={true} />
-            : <>
-              <ScreenHeader
-                rightComponent={getRightComponent()}
-                centerComponent={getCenterComponent()}
-                onPressJoinVip={onPressJoinVip}
-          avatarImage={avatarImage}
-          containerStyle={styles.HeaderContainer}
-          showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-          barStyle={'light-content'}
+          <>
+            <ScreenHeader
+              rightComponent={getRightComponent()}
+              centerComponent={getCenterComponent()}
+              onPressJoinVip={onPressJoinVip}
+              avatarImage={avatarImage}
+              containerStyle={styles.HeaderContainer}
+              showUsername={!specialThemeAnthemConfig?.enabled}
+              leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+              barStyle={'light-content'}
+            />
+            {renderHomeScreen()}
+            {lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
+              <Nudge
+                title={'Add cash and head to the felts'}
+                description={'Top-up your cash balance now!'}
+                actionText={'RETRY NOW'}
+                onAction={onRetryFailedPayment}
+                onClose={store.PaymentStore.clearLastTransaction}
               />
-              {renderHomeScreen()}
-              {lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
-                <Nudge
-                  title={'Add cash and head to the felts'}
-                  description={'Top-up your cash balance now!'}
-                  actionText={'RETRY NOW'}
-                  onAction={onRetryFailedPayment}
-                  onClose={store.PaymentStore.clearLastTransaction}
-                />
-              )}
-            </>
+            )}
+          </>
         }
       </CustomImageBackground>
     </View>

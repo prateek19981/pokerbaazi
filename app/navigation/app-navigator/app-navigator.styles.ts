@@ -17,14 +17,14 @@ export const baseModalConfig: NativeStackNavigationOptions = {
   presentation: Device.isIOS ? 'modal' : 'push',
   stackAnimation: Device.isIOS ? 'default' : 'fade',
   headerShown: false,
-  contentStyle: { backgroundColor: 'transparent' }
+  contentStyle: { backgroundColor: 'transparent' },
 }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
   animation: 'none',
   presentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
-  headerShown: false
+  headerShown: false,
 }
 
 export const drawerStyle: StyleProp<ViewStyle> = {
@@ -54,7 +54,7 @@ export const tabBarOptions: BottomTabNavigationOptions = {
   tabBarStyle: { justifyContent: 'flex-start', position: 'absolute' },
   lazy: true,
   headerShown: false,
-  tabBarItemStyle: { height: 45 }
+  tabBarItemStyle: { height: 45 },
 }
 
 export const schoolTabBarOptions: BottomTabNavigationOptions = {
@@ -66,10 +66,10 @@ export const schoolTabBarOptions: BottomTabNavigationOptions = {
   tabBarInactiveTintColor: colors.palette.gray,
   tabBarAllowFontScaling: false,
   // tabBarAdaptive: false,
-  tabBarStyle: { justifyContent: 'flex-start', },
+  tabBarStyle: { justifyContent: 'flex-start' },
   lazy: true,
   headerShown: false,
-  tabBarItemStyle: { height: 45 }
+  tabBarItemStyle: { height: 45 },
 }
 
 export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 15 }
@@ -89,5 +89,14 @@ export const rewardIcon: ViewStyle = {
   width: 10,
   backgroundColor: '#ffffff50',
   top: -6,
-  borderRadius: 5
+  borderRadius: 5,
+}
+
+export const tabBarBlurView: ViewStyle = {
+  height: 100,
+}
+
+export const tabBarNormalView: ViewStyle = {
+  height: 100,
+  opacity: 0.95,
 }

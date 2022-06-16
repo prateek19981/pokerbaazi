@@ -2,25 +2,15 @@ import React, { useEffect, useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  Button,
-  CardView,
-  ProgressBar,
-  ScreenHeader,
-  OtpView,
-  CustomTouchableOpacity,
-  CustomImageBackground,
-} from '@components'
+import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity, CustomImageBackground } from '@components'
 import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
 
 import { useResetPassword } from './guest-reset-password-hook'
 
 import { makeStyles } from './guest-reset-password.new.styles'
-import LinearGradient from 'react-native-linear-gradient'
 
 const CODE_LENGTH = { min: 8, max: 16 }
 
@@ -83,7 +73,7 @@ const formReducer = (state, action) => {
 
 const SCREEN_ID = 'GuestResetPassword'
 
-export interface GuestResetPasswordProps {
+interface GuestResetPasswordProps {
   route: {
     params: {
       userId: string,
@@ -229,7 +219,7 @@ export const GuestResetPasswordNew: React.FunctionComponent<GuestResetPasswordPr
 
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
-      <ScreenHeader title={'Reset Password'} containerStyle={{ backgroundColor: 'transparent' }} />
+      <ScreenHeader title={'Reset Password'} containerStyle={styles.ScreenHeaderContainer} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.KeyboardView}>

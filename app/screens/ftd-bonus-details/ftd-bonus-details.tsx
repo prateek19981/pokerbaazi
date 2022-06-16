@@ -1,9 +1,9 @@
 import React, { useCallback, useRef, useState } from 'react'
-import { FlatList, RefreshControl, View, TouchableOpacity, InteractionManager } from 'react-native'
+import { FlatList, RefreshControl, View, InteractionManager } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomImageBackground, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -140,9 +140,9 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         title={'Bonus release info'}
         onBackButtonPress={onBackButtonPress}
         rightComponent={
-          <TouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
+          <CustomTouchableOpacity onPress={onPress} style={styles.ScreenHeader}>
             <CustomImage style={styles.HeaderRightImage} source={images['image_info']} />
-          </TouchableOpacity>
+          </CustomTouchableOpacity>
         }
       />
       {isLoading && !isRefreshing ? (

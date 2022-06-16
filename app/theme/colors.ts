@@ -56,7 +56,7 @@ export const colors = {
   /**
    * Error messages and icons.
    */
-  error: palette.angry,
+  error: palette.redFF,
 
   /**
    * Storybook background for Text stories, or any stories where

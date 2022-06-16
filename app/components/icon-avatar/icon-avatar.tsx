@@ -33,6 +33,8 @@ export const icons = {
   'avatar-23': images['image_avatar_23'],
   'avatar-24': images['image_avatar_24'],
   'avatar-25': images['image_avatar_25'],
+  'avatar-26': images['image_avatar_26'],
+  'avatar-27': images['image_avatar_27'],
 }
 
 export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {

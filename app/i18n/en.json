@@ -7,11 +7,13 @@
     "alreadyUser": "Already a user?",
     "login": "Login"
   },
+
   "lobbyHome": {
     "addCashNudge": "Add cash and head to the felts",
     "topUpBalanceNow": "Top-up your cash balance now!",
     "retryNow": "RETRY NOW"
   },
+
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
@@ -574,7 +576,11 @@
     "signUpCodeMessage": "Use a code to claim your special bonus",
     "haveSignUpCode": "Got a Signup Code? Use it!",
     "signUpAndEarnBonus": "Sign Up and Claim Your Bonus",
-    "claimYourBonusOnRegistration": "Claim your bonus on registration"
+    "claimYourBonusOnRegistration": "Claim your bonus on registration",
+    "youWillReceiveOtp": "You’ll receive an OTP",
+    "startPlayingSecurely": "Start Playing Securely",
+    "loginUsing": "Login Using",
+    "password": "Password"
   },
 
   "bonusModal": {
@@ -699,6 +705,11 @@
       "somethingWentWrong": "Something went wrong. Please try again later."
     },
 
+    "howToPlay": {
+      "description":"Learn the fundamentals of poker like Hand Rankings, Gameplay, Table Positions and Actions in just minutes.",
+      "buttonTitle": "Visit 'How To Play' Page"
+    },
+
     "banners":{
       "bonusEarnedTitle": "The More, The Merrier",
       "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
@@ -775,8 +786,6 @@
     "youAreAlmostThere": "You are almost there!",
     "courseCompleted": "course completed",
     "shareBadgeAchievement": "Achievement Unlocked: I earned a badge for new beginnings in Poker! Many more to come including Gameplay & Strategies on the Poker School App. Join me and get your badge as well.https://pokerbaazi.app.link/uzkiWLOoCpb"
-
-
   },
 
   "mediaPlayer": {
@@ -820,6 +829,7 @@
     "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
 
   },
+
   "biometrics": {
     "activated": "Biometric login has been activated",
     "deactivated": "Biometric login has been deactivated"
