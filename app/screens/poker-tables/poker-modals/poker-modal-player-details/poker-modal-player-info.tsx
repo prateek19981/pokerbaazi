@@ -3,7 +3,7 @@ import { ScrollView, Text, TextInput, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 
@@ -43,19 +43,6 @@ interface PlayerInfoRef {
   hide: () => void,
   setPlayerInfoData: (infoData: PlayerInfoData) => void,
   setStatisticsData: (data, tourneyStats) => void
-}
-
-const getAvatarIcon = avatarId => {
-  avatarId = parseInt(avatarId)
-  if (avatarId) {
-    if (avatarId > 0 && avatarId <= 25) {
-      return 'avatar-' + avatarId
-    } else {
-      return 'avatar-1'
-    }
-  } else {
-    return 'avatar-1'
-  }
 }
 
 const formatStatsData = data => key => `${data[key] ?? 0}%`

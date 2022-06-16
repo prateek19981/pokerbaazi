@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, getAvatarIcon, FlowType } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
@@ -369,7 +369,7 @@ const authSessionActions = (self) => ({
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = getAvatarIcon(userSessionData?.['user_details']?.['avatar_id'])
+              self.avatarId = getAvatarId(userSessionData?.['user_details']?.['avatar_id'])
               // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
