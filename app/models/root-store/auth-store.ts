@@ -48,6 +48,7 @@ const authInstance = () => ({
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
   referralCode: '',
+  autoOpenTrueCallerModal: true
 })
 
 const authViews = (self) => ({
@@ -628,8 +629,15 @@ const authUserDataActions = (self) => ({
     self.userBalance = balance
     self.userPromoBalance = promoBalance
   },
+
   saveUsername: (username: string) => {
     self.userNickname = username
+  },
+
+  setAutoOpenTrueCallerModal: (value: boolean) => {
+    if (self.autoOpenTrueCallerModal !== value) {
+      self.autoOpenTrueCallerModal = value
+    }
   }
 
 })
