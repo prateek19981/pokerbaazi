@@ -2,7 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { getAvatarIcon } from '@utils'
+import { getAvatarId } from '@utils'
 
 export class GetProfileDetails implements BaseApiHandler {
   /**
@@ -47,7 +47,7 @@ export class GetProfileDetails implements BaseApiHandler {
         facebookId: personalInfo.fb_id || '',
         googleId: personalInfo.g_id || '',
         docUpdatedDate: personalInfo.document_updated_date,
-        avatarImg: getAvatarIcon(personalInfo.avatar_img),
+        avatarImg: getAvatarId(personalInfo.avatar_img),
         username: personalInfo.username,
         uuid: personalInfo.uuid,
       }

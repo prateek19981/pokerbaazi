@@ -1,6 +1,6 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarIcon, getQueryString, modifyCardsValue } from '@utils'
+import { getAvatarId, getQueryString, modifyCardsValue } from '@utils'
 
 import { API_PATH, API_OK } from '../network/api-constants'
 
@@ -43,7 +43,7 @@ export class GetWinnersUser implements BaseApiHandler {
     const winnerUserData = {
       userName: data.username,
       fullName: data.full_name,
-      image: getAvatarIcon(data.image || 0),
+      image: getAvatarId(data.image || 0),
       location: data.location || "-",
       mobile: mobile,
       regDate: data.reg_date || "-",

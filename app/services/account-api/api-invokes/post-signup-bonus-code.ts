@@ -1,8 +1,7 @@
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
-import { API_PATH, AUTH_API_TIMEOUT } from '../network/api-constants'
-import { getAvatarIcon } from '@utils'
+import { API_PATH } from '../network/api-constants'
 import { config } from '@config'
 
 export class PostSignupBonusCode implements BaseApiHandler {

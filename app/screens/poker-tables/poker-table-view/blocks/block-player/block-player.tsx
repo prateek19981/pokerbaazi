@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useMemo
 import { Animated, Easing, Text, TextInput, View, ViewStyle } from 'react-native'
 
 import { CustomImage, CustomImageBackground, CustomTouchableOpacity, IconAvatar } from '@components'
-import { Device, images, isNumber } from '@utils'
+import { Device, getAvatarIcon, images, isNumber } from '@utils'
 import { colors } from '@theme'
 
 import { BlockPlayerProps, BlockPlayerRef, PlayerProps } from './block-player.props'
@@ -10,15 +10,6 @@ import { scaleAvatar, styles } from './block-player.styles'
 import { useStores } from '@models'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
-
-const getAvatarIcon = (avatarId?: number) => {
-  let name = 'avatar-1'
-  if (avatarId && avatarId > 0 && avatarId <= 25) {
-    name = 'avatar-' + avatarId
-  }
-
-  return name
-}
 
 const and = (...args) => args.reduce((prev, c) => (prev ? Animated.multiply(prev, c) : c), null)
 

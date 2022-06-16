@@ -1,6 +1,5 @@
 import { BaseApiHandler, APIResult } from '../network/api-types'
 import ApiService from '../network/api-service'
-import { getAvatarIcon, getQueryString } from '@utils'
 import { config } from '@config'
 
 import { API_PATH, API_OK } from '../network/api-constants'
