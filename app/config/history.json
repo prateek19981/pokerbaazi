@@ -1,5 +1,15 @@
 [
   {
+    "time": "2022-06-16T08:32:54.369Z",
+    "version": "2.2.108+staging-test.soft",
+    "changes": [
+      "Pride Avatar added",
+      "Welcome screen BG updated"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.108.apk"
+  },
+  {
     "time": "2022-06-16T04:23:38.185Z",
     "version": "2.2.107+staging-test.hard",
     "changes": [
