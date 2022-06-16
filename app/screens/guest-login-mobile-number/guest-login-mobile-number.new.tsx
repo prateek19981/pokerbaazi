@@ -24,10 +24,11 @@ const imageHeight = new Animated.Value(IMAGE_HEIGHT)
 const imageOpacity = new Animated.Value(1)
 const imageLogoOpacity = new Animated.Value(0)
 
+const screenId = 'GuestLoginMobileNumberNew'
+
 export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((props) => {
   const { navigation, route } = props
 
-  const screenId = 'GuestLoginMobileNumberNew'
   const store = useStores()
   const { addListenForOTP } = store.OtpStore
   const { isLoading, submitLoginDetails } = useLoginMobile()
@@ -197,7 +198,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <View style={styles.Container}>
         <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
-          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_3']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
+          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_5']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
         </Animated.View>
         <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'padding'}>

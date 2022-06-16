@@ -1,6 +1,7 @@
 import React, { memo } from 'react'
 import { StatusBar, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
 
 import { palette, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
@@ -15,7 +16,7 @@ import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
 import { CustomImage } from '../custom-image'
 
-const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
+const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
   const {
     containerStyle,
     leftContainerStyle,
@@ -131,6 +132,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = (props) => {
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />
   )
-}
+})
 
 export const ScreenHeader = memo(HeaderView)

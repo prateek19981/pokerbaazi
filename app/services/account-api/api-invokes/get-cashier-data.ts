@@ -2,7 +2,7 @@ import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
 
 import { API_PATH } from '../network/api-constants'
-import { getAvatarIcon } from '@utils'
+import { getAvatarId } from '@utils'
 
 export class GetCashierData implements BaseApiHandler {
   /**
@@ -50,7 +50,7 @@ export class GetCashierData implements BaseApiHandler {
         facebookId: facebookId || '',
         googleId: googleId || '',
         docUpdatedDate,
-        avatarImg: getAvatarIcon(avatarImg)
+        avatarImg: getAvatarId(avatarImg)
       }
     }
 

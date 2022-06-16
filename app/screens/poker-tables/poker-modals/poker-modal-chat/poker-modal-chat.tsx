@@ -6,7 +6,7 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import { AnimatedFastImage, CircularProgress, CustomGradient, CustomImage, CustomTouchableOpacity, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
-import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEvent, getAvatarIcon } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -44,19 +44,6 @@ const CancelButton = props => {
       </CustomTouchableOpacity>
     </View>
   )
-}
-
-const getAvatarIcon = avatarId => {
-  avatarId = parseInt(avatarId)
-  if (avatarId) {
-    if (avatarId > 0 && avatarId <= 25) {
-      return 'avatar-' + avatarId
-    } else {
-      return 'avatar-1'
-    }
-  } else {
-    return 'avatar-1'
-  }
 }
 
 const RecordingAnimation = forwardRef((props, ref) => {

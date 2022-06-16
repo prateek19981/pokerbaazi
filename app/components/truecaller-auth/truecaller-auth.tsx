@@ -29,8 +29,6 @@ export enum TRUECALLER_ERROR_CODES {
   ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE"
 }
 
-let isModalShownOnce = false
-
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
   const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false } = props
   const store = useStores()
@@ -71,8 +69,8 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   }
 
   useEffect(() => {
-    if (!isSplashVisible && !isAuthenticationInProgress.current && !isModalShownOnce) {
-      isModalShownOnce = true
+    if (!isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
+      store.AuthStore.setAutoOpenTrueCallerModal(false)
       handleAuthenticate()
     }
   }, [isSplashVisible])

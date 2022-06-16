@@ -119,6 +119,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     (async () => {
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
+      store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
       branchUnsubscribe.current = await initBranch(navigation, true)
