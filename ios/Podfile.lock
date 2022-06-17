@@ -172,6 +172,8 @@ PODS:
     - GoogleUtilities/Logger
   - GTMSessionFetcher/Core (1.7.2)
   - hermes-engine (0.7.2)
+  - HPWebKit (0.2.2):
+    - SSZipArchive (~> 2.2)
   - hyper-sdk-react (2.0.19):
     - HyperSDK (= 2.1.0)
     - React
@@ -596,9 +598,9 @@ PODS:
     - React-Core
     - SSZipArchive (= 2.2.3)
   - Salvator (1.0.1)
-  - SDWebImage (5.12.5):
-    - SDWebImage/Core (= 5.12.5)
-  - SDWebImage/Core (5.12.5)
+  - SDWebImage (5.12.6):
+    - SDWebImage/Core (= 5.12.6)
+  - SDWebImage/Core (5.12.6)
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
@@ -636,6 +638,7 @@ DEPENDENCIES:
   - FBReactNativeSpec (from `../node_modules/react-native/React/FBReactNativeSpec`)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (~> 0.7.2)
+  - HPWebKit (= 0.2.2)
   - hyper-sdk-react (from `../node_modules/hyper-sdk-react`)
   - libevent (~> 2.1.12)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
@@ -740,6 +743,7 @@ SPEC REPOS:
     - GoogleUtilities
     - GTMSessionFetcher
     - hermes-engine
+    - HPWebKit
     - HyperSDK
     - JuspaySafeBrowser
     - JWT
@@ -971,6 +975,7 @@ SPEC CHECKSUMS:
   GoogleUtilities: e0913149f6b0625b553d70dae12b49fc62914fd1
   GTMSessionFetcher: 5595ec75acf5be50814f81e9189490412bad82ba
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
+  HPWebKit: a8f7ccbabe6ffeda2bfb486fea4781955db82c4d
   hyper-sdk-react: c38d969706f86e767d81ee5195618cb9bb6d33d8
   HyperSDK: 7ef111bab04ff1bd284c79aac56101ef2cb74e56
   JuspaySafeBrowser: 6fd559999983c05f4b99c10e391a251a2091dda6
@@ -1049,7 +1054,7 @@ SPEC CHECKSUMS:
   RNVectorIcons: da6fe858f5a65d7bbc3379540a889b0b12aa5976
   RNZipArchive: 3f89b114cfeb89dac027fc5c7afd7e58d3dc4ebf
   Salvator: e388abcd1c8a526aff3e952ed94219bb4e12c85f
-  SDWebImage: 0905f1b7760fc8ac4198cae0036600d67478751e
+  SDWebImage: a47aea9e3d8816015db4e523daff50cfd294499d
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 0c5cd63d714187b4a39c331c1f0eb04ba7868341
   ShieldFraud: 6f3d873421779df8cb48db7b799f23c2612b33b1
@@ -1062,6 +1067,6 @@ SPEC CHECKSUMS:
   UMTaskManagerInterface: 2be431101b73604e64fbfffcf759336f9d8fccbb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
 
-PODFILE CHECKSUM: 463eb12c0d575237a1b9f7032519cb8d0ad6c51d
+PODFILE CHECKSUM: a697f669e0bb3d10d7f1af9414329cfd3c265c41
 
 COCOAPODS: 1.11.3

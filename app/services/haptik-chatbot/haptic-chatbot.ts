@@ -1,12 +1,23 @@
 import { NativeModules } from 'react-native'
 
-export const HaptikChatbotServices = {
-  launchCustomSignUpConversation: (uuid, userName, mobile) => {
-    // return {"status": true}
-    return NativeModules.RNHapticChatbot.launchCustomSignUpConversation(uuid, userName, mobile)
+const HaptikChatBot = NativeModules.HaptikChatBot
+
+export const ChatBot = {
+  startChat: (uuid, userName, mobile, email) => {
+    HaptikChatBot.startChat({
+      uuid: String(uuid),
+      userName: String(userName),
+      mobile: String(mobile || ''),
+      email: String(email || ''),
+      signupType: 'third_party'
+    })
   },
 
-  userLoggedOut: () => {
-    return NativeModules.RNHapticChatbot.userLoggedOut()
+  startChatGuest: () => {
+    HaptikChatBot.startChatGuest()
+  },
+
+  logout: () => {
+    return HaptikChatBot.logout()
   }
 }

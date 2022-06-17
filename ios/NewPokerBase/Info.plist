@@ -199,5 +199,16 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+  <key>HaptikLib</key>
+  <dict>
+    <key>baseUrl</key>
+    <string>$(HAPTIC_BASE_URL)</string>
+    <key>businessID</key>
+    <string>$(HAPTIC_BUSINESS_ID)</string>
+    <key>clientID</key>
+    <string>$(HAPTIC_CLIENT_ID)</string>
+    <key>runEnvironment</key>
+    <string>$(HAPTIC_RUN_ENVIRONMENT)</string>
+  </dict>
 </dict>
 </plist>

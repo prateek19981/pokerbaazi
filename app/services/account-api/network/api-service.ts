@@ -41,11 +41,11 @@ const responseTransformer = (res, transformResponse) => {
     }
   }
 
-  let transformedResponse = (transformResponse && ['success', 'ok'].includes(res.status)) ? transformResponse(res) : res
+  let transformedResponse = (transformResponse && ['success', 'ok'].includes(res?.status)) ? transformResponse(res) : res
   if (typeof transformedResponse === 'string' || transformedResponse instanceof String) {
     transformedResponse = JSON.parse(`${transformedResponse}`)
   }
-  return res.status === 'success' ? { ...transformedResponse, status: res.status } : transformedResponse
+  return res?.status === 'success' ? { ...transformedResponse, status: res?.status } : transformedResponse
 }
 
 interface Options {
@@ -179,21 +179,21 @@ class ApiService {
       delete this.retryCounter[response?.config?.url]
       response.kind = API_OK
       return { ...response, data }
-    } else if (data && data.status === 'success') {
+    } else if (data?.status === 'success') {
       delete data.status
       delete this.retryCounter[response?.config?.url]
       response.kind = API_OK
       return { ...response, data }
-    } else if (response.status === 200) {
+    } else if (response?.status === 200) {
       delete this.retryCounter[response?.config?.url]
       response.kind = API_OK
       return { ...response, data }
-    } else if (response.status === 401) {
+    } else if (response?.status === 401) {
       delete this.retryCounter[response?.config?.url]
       return this.handleUnauthorizedError(response)
     } else {
       if (data.code === undefined) {
-        data.code = response.status
+        data.code = response?.status
       }
       return this.errorHandler(data)
     }

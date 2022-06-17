@@ -22,17 +22,12 @@
 
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
 #import "TrueSDK/TrueSDK.h"
+#import "UIKit/UIKit.h"
+#import "HPWebKit/HPWebKit.h"
 
 #if RCT_DEV
-#import <React/RCTDevLoadingView.h>
+  #import <React/RCTDevLoadingView.h>
 #endif
-
-@interface AppDelegate () <RCTBridgeDelegate>
-
-@property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
-@property (nonatomic, strong) NSDictionary *launchOptions;
-
-@end
 
 @implementation AppDelegate
 
@@ -83,12 +78,6 @@
   RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge moduleName:@"main" initialProperties:launchOptions];
   rootView.backgroundColor = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];
 
-  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-  UIViewController *rootViewController = [UIViewController new];
-  rootViewController.view = rootView;
-  self.window.rootViewController = rootViewController;
-  [self.window makeKeyAndVisible];
-
   // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
@@ -98,7 +87,6 @@
   [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-
   // App splash screen handling.
   NSBundle *mainBundle = [NSBundle mainBundle];
   NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
@@ -108,6 +96,18 @@
   } else {
     [RNBootSplash initWithStoryboard:@"PokerBaaziStandardSplash" rootView:rootView];
   }
+
+  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+
+  // keep a reference to the React Native VC
+  self.reactNativeViewController = [[UIViewController alloc] init];
+  self.reactNativeViewController.view = rootView;
+//  self.navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
+  self.window.rootViewController = self.reactNativeViewController;
+
+  [self.window makeKeyAndVisible];
+
+  [[HPKit sharedSDK] setup];
 
   return YES;
 }

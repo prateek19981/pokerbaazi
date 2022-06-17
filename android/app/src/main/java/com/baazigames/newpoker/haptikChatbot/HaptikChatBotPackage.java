@@ -1,5 +1,7 @@
 package com.baazigames.newpoker.haptikChatbot;
 
+import androidx.annotation.NonNull;
+
 import com.facebook.react.ReactPackage;
 import com.facebook.react.bridge.NativeModule;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -9,18 +11,20 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-public class HaptikChatbotPackage implements ReactPackage {
+public class HaptikChatBotPackage implements ReactPackage {
 
+  @NonNull
   @Override
-  public List<ViewManager> createViewManagers(ReactApplicationContext reactContext) {
+  public List<ViewManager> createViewManagers(@NonNull ReactApplicationContext reactContext) {
     return Collections.emptyList();
   }
 
+  @NonNull
   @Override
-  public List<NativeModule> createNativeModules(ReactApplicationContext reactContext) {
+  public List<NativeModule> createNativeModules(@NonNull ReactApplicationContext reactContext) {
     List<NativeModule> nativeModules = new ArrayList<>();
 
-    nativeModules.add(new HaptikChatbotModule(reactContext));
+    nativeModules.add(new HaptikChatBotModule(reactContext));
 
     return nativeModules;
   }

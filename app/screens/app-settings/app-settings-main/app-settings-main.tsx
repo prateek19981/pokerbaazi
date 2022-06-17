@@ -1,15 +1,16 @@
 import React, { FunctionComponent, useRef } from 'react'
 import { Alert, ScrollView, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
-import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
 import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { HaptikChatbotServices } from '../../../services/haptik-chatbot'
+import { ChatBot } from '@services'
+
+import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 
 interface AppSettingsMainProps {}
 
@@ -118,9 +119,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const RenderSettingsRow = ({ item, index, optionsLength }) => {
-    let disabled = item.disabled
+    const disabled = item.disabled
     if (item.key === 'biometrics' && !biometricsConfig.enabled) {
-      disabled = true
       return null
     }
     return (
@@ -181,7 +181,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       <CardView style={styles.NeedHelpContainer}>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
-          onPress={() => HaptikChatbotServices.launchCustomSignUpConversation(personalInformation.uuid, personalInformation.username, personalInformation.mobile.toString())}>
+          onPress={() => ChatBot.startChat(personalInformation?.uuid, personalInformation?.username, personalInformation?.mobile, personalInformation?.email)}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <Text style={styles.LabelNeedHelp}>Chat with us</Text>
         </CustomTouchableOpacity>
