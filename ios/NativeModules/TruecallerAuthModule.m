@@ -1,10 +1,3 @@
-//
-//  TruecallerAuthModule.m
-//  NewPokerBase
-//
-//  Created by Mohit Chandnani on 24/05/22.
-//
-
 #import <Foundation/Foundation.h>
 #import "TruecallerAuthModule.h"
 #import <React/RCTLog.h>

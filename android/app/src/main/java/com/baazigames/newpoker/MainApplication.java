@@ -1,20 +1,18 @@
 package com.baazigames.newpoker;
 
 import androidx.multidex.MultiDexApplication;
-import android.content.Context;
 
 import android.util.Log;
 import com.airbnb.android.react.lottie.LottiePackage;
 import com.baazigames.newpoker.config.BuildConfigPackage;
 import com.baazigames.newpoker.generated.BasePackageList;
 import com.baazigames.newpoker.detector.DetectorPackage;
-import com.baazigames.newpoker.haptikChatbot.HaptikChatbotPackage;
+import com.baazigames.newpoker.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.newpoker.shield.ShieldPackage;
 import com.baazigames.newpoker.utils.UtilsPackage;
 import com.baazigames.newpoker.ctnotification.CTNotificationPackage;
 import com.baazigames.newpoker.ctnotification.CTSaveNotification;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
-import com.facebook.react.ReactInstanceManager;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.clevertap.android.sdk.CleverTapAPI;
@@ -34,7 +32,6 @@ import com.baazigames.newpoker.truecaller.TruecallerAuthPackage;
 import org.unimodules.adapters.react.ModuleRegistryAdapter;
 import org.unimodules.adapters.react.ReactModuleRegistryProvider;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.HashMap;
@@ -68,7 +65,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
       packages.add(new CTNotificationPackage());
       packages.add(new ShieldPackage());
       packages.add(new TruecallerAuthPackage());
-      packages.add(new HaptikChatbotPackage());
+      packages.add(new HaptikChatBotPackage());
       // packages.add(new ModuleRegistryAdapter(mModuleRegistryProvider));
       // Add unimodules
       List<ReactPackage> unimodules = Arrays.asList(
@@ -111,12 +108,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);
-    InitData initData = new InitData();
-    initData.setPrimaryColor("#041B67");
-    initData.setComposerPlaceholder("Type Message....");
-    initData.setNoHeader(false);
-    initData.setInitializeLanguage("en");
-    HaptikSDK.INSTANCE.init(this, initData);
+    initialiseHaptikChatBot();
   }
 
   protected List<ReactPackage> getPackages() {
@@ -136,12 +128,12 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     private WritableMap getWritableMapFromMap(Map<String, ? extends Object> var1) {
       JSONObject extras = var1 != null ? new JSONObject(var1) : new JSONObject();
       WritableMap extrasParams = Arguments.createMap();
-      Iterator extrasKeys = extras.keys();
+      Iterator<String> extrasKeys = extras.keys();
       while (extrasKeys.hasNext()) {
         String key = null;
         String value = null;
         try {
-          key = extrasKeys.next().toString();
+          key = extrasKeys.next();
           value = extras.get(key).toString();
         } catch (Throwable t) {
           Log.e(TAG, t.getLocalizedMessage());
@@ -152,5 +144,14 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         }
       }
       return extrasParams;
+    }
+
+    private void initialiseHaptikChatBot(){
+      InitData initData = new InitData();
+      initData.setPrimaryColor("#041B67");
+      initData.setComposerPlaceholder("Type Message....");
+      initData.setNoHeader(false);
+      initData.setInitializeLanguage("en");
+      HaptikSDK.INSTANCE.init(this, initData);
     }
 }

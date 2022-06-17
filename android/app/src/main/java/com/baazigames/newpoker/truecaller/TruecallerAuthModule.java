@@ -21,6 +21,8 @@ import com.truecaller.android.sdk.TrueProfile;
 import com.truecaller.android.sdk.TruecallerSDK;
 import com.truecaller.android.sdk.TruecallerSdkScope;
 
+import java.util.Objects;
+
 public class TruecallerAuthModule extends ReactContextBaseJavaModule {
 
   private final ReactApplicationContext reactContext;
@@ -172,12 +174,13 @@ public class TruecallerAuthModule extends ReactContextBaseJavaModule {
 
   @ReactMethod
   public void isSDKUsable(Promise promise) {
+    WritableMap map = Arguments.createMap();
     try {
-      WritableMap map = Arguments.createMap();
       map.putBoolean("status", this.isTruecallerUsable());
       promise.resolve(map);
     } catch (Exception e) {
-      promise.reject(e);
+      map.putBoolean("status", false);
+      promise.resolve(map);
     }
   }
 
@@ -186,7 +189,7 @@ public class TruecallerAuthModule extends ReactContextBaseJavaModule {
     try {
       if (this.isTruecallerUsable()) {
         this.promise = promise;
-        TruecallerSDK.getInstance().getUserProfile((FragmentActivity) getCurrentActivity());
+        TruecallerSDK.getInstance().getUserProfile((FragmentActivity) Objects.requireNonNull(getCurrentActivity()));
       } else {
         WritableMap map = Arguments.createMap();
         map.putString("error", "APP_NOT_INSTALLED_OR_NOT_LOGGED_IN");

@@ -426,6 +426,10 @@ dependencies {
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
 
+  implementation "com.squareup.okhttp3:okhttp:4.9.2"
+  implementation "com.squareup.okhttp3:logging-interceptor:4.8.0"
+  implementation "com.squareup.okhttp3:okhttp-urlconnection:4.9.2"
+
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.fbjni'
   }
