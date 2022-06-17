@@ -46,7 +46,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const { recentlyPlayedCashGames } = store.PokerTables
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, userNickname = '' } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
@@ -554,7 +554,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           )
 
         case "UPDATE_USERNAME_HOME_TILE":
-          if (isUsernameChangeAllowed) {
+          if (isUsernameChangeAllowed && userNickname) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
                 <UpdateUsernameTileView/>
