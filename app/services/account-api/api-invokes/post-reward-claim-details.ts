@@ -1,6 +1,7 @@
+import { config } from '@config'
+
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
-
 import { API_PATH } from '../network/api-constants'
 
 export class PostRewardClaimDetails implements BaseApiHandler {
@@ -9,7 +10,7 @@ export class PostRewardClaimDetails implements BaseApiHandler {
    */
   async invoke(payload): Promise<DefaultResult> {
     const result = await ApiService.getInstance().post(API_PATH.MY_REWARDS_STORE_CLAIM, payload, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
+      baseURL: config.REWARDS_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

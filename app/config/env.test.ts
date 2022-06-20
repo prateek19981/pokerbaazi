@@ -23,6 +23,7 @@ export const coreEnv = {
   TRANSACTION_API: 'https://nxtgenapiqa.alphabetabox.com/txn',
   ACCOUNT_API: 'https://nxtgenapiqa.alphabetabox.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
+  REWARDS_API: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
 
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',

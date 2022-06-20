@@ -18,7 +18,6 @@ export class GetLeaderboardUsers implements BaseApiHandler {
     const queryString = getQueryString(params)
     const apiPath = isCash ? API_PATH.RETRIEVE_LEADERBOARD_USERS_V2 : API_PATH.RETRIEVE_LEADERBOARD_USERS
     const result = await ApiService.getInstance().get(`${apiPath}?${queryString}`, {
-      // baseURL: 'https://nxtgenapi.pokerbaazi.com/msc',
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result
