@@ -186,7 +186,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TouchableText: {} as TextStyle,
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
   } as ViewStyle,
 
@@ -198,7 +198,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 96,
     marginHorizontal: 7,
     marginTop: 20,
-    backgroundColor: 'transparent'
+    backgroundColor: colors.palette.transparent
   },
 
   ContentContainer: {
@@ -207,7 +207,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   KeyboardView: {
     flex: 1
   },
-  ScreenHeaderContainer: { backgroundColor: 'transparent' },
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.transparent,
+  },
   OTPTitle: {
     color: colors.palette.greyD3D,
     fontSize: 16,

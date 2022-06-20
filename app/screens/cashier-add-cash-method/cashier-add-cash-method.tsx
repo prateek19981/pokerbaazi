@@ -385,26 +385,17 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
             {Device.isAndroid && (isPaytmAppExist || paytmWallet) && (recommendedSection())}
             {cardStore.cardList && cardStore.cardList.length > 0 && cardPaymentMethod('VIEW SAVED CREDIT / DEBIT CARDS')}
-            <Text style={styles.SectionTitleText}>UPI</Text>
-            {availableApps && availableApps.length > 0 ? (
-              <PayOption
-                onMorePress={() => { navigation.navigate('CashierAddUpi') }}
-                optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
-                onOptionPress={onAvailableAppUpiPress}
-                blockedOption={getBlockedOptions(availableApps)}
-              />
-            ) : (
-              <AddNewButton
-                onPress={() => { navigation.navigate('CashierAddUpi') }}
-                title={isPayU ? 'PAY VIA UPI' : 'ADD A NEW UPI'}
-                subTitle={'You need to have a registered UPI ID'}
-                iconList={[
-                  { name: 'image_gpay', height: 12, width: 31 },
-                  { name: 'image_upi', height: 9, width: 32 },
-                  { name: 'image_phonepe', height: 10, width: 31 }
-                ]}
-              />
-            )}
+            {availableApps?.length ? (
+              <>
+                <Text style={styles.SectionTitleText}>UPI</Text>
+                <PayOption
+                  onMorePress={() => { navigation.navigate('CashierAddUpi') }}
+                  optionList={availableApps && (availableApps.map((app) => ({ ...app, name: app.appName }))).slice(0, 4)}
+                  onOptionPress={onAvailableAppUpiPress}
+                  blockedOption={getBlockedOptions(availableApps)}
+                />
+              </>
+            ) : null}
             {walletStore?.walletsList?.length > 0 && (
               <>
                 <Text style={styles.SectionTitleText}>WALLETS</Text>
