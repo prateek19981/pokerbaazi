@@ -94,11 +94,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  LottieNewTag: {
-    marginLeft: 4,
-    height: 40,
-  } as ViewStyle,
-
   HelpContainer: {
     justifyContent: 'flex-end',
     marginBottom: 24,

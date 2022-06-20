@@ -1,10 +1,9 @@
-import React, { useCallback, FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { useCallback, FunctionComponent, useState } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { useDrawerStatus } from '@react-navigation/drawer'
 
-import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
+import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -15,7 +14,6 @@ import SettingsIcon from './assets/settings-icon.svg'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import NewLottie from './assets/new-lottie.json'
 import { Logger } from '@services'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
@@ -38,17 +36,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
     Logger.toggleLogs()
     setLogsEnabled(Logger.logsEnabled)
   }, [])
-
-  const newRef = useRef(null)
-  const isDrawerOpen = useDrawerStatus() === 'open'
-
-  useEffect(() => {
-    if (isDrawerOpen) {
-      newRef && newRef.current && newRef.current.play()
-    } else {
-      newRef && newRef.current && newRef.current.pause()
-    }
-  }, [isDrawerOpen])
 
   const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
@@ -123,7 +110,6 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
-            <LottieView style={styles.LottieNewTag} source={NewLottie} autoPlay={false} loop={true} ref={newRef}/>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
