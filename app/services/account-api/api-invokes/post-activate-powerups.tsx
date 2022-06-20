@@ -1,8 +1,9 @@
+import { config } from '@config'
+import { getDeepClone } from '@utils'
+
 import ApiService from '../network/api-service'
 import { BaseApiHandler, DefaultResult } from '../network/api-types'
-
 import { API_PATH } from '../network/api-constants'
-import { getDeepClone } from '../../../utils/helper'
 
 export class PostActivatePowerUps implements BaseApiHandler {
   /**
@@ -10,7 +11,7 @@ export class PostActivatePowerUps implements BaseApiHandler {
    */
   async invoke(): Promise<DefaultResult> {
     const result = await ApiService.getInstance().post(`${API_PATH.MY_REWARDS_ACTIVATE_POWERUPS}`, {}, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
+      baseURL: config.REWARDS_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

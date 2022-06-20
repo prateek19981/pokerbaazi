@@ -140,7 +140,7 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '632-bc6"'
-      resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
     }
 
     debugTest {
