@@ -82,6 +82,7 @@ export const darkColors = {
 
   screenBackgroundColorLow: palette.black1C,
   screenBackgroundColorHigh: palette.black1C,
+  screenBackgroundColorGuest: palette.black00,
   screenHeadingTextColor: palette.white,
 
   cardViewSectionHeaderLabelColor: palette.white,

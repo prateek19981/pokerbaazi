@@ -43,7 +43,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     justifyContent: 'center',
+    backgroundColor: colors.screenBackgroundColorGuest,
   },
-  ProceedButton: { width: '100%'},
-  HeaderContainer: { backgroundColor: 'transparent' }
+  ProceedButton: { width: '100%' },
+  HeaderContainer: { backgroundColor: colors.palette.transparent }
 })

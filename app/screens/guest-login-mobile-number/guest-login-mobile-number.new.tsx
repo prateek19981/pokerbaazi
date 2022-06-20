@@ -196,12 +196,13 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   return (
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
+      <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
       <View style={styles.Container}>
-        <Animated.View style={[styles.BgImageContainer, { paddingBottom: keyboardHeight }]}>
+        <Animated.View style={styles.BgImageContainer}>
           <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_5']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
         </Animated.View>
-        <KeyboardAvoidingView behavior={Device.isIOS ? 'position' : 'padding'}>
+
           {
             truecallerLoading
               ? <View style={styles.ActivityIndicator}>
@@ -276,8 +277,9 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                   </View>
               </View>
           }
-        </KeyboardAvoidingView>
+
       </View>
+      </KeyboardAvoidingView>
   </CustomImageBackground>
   )
 })

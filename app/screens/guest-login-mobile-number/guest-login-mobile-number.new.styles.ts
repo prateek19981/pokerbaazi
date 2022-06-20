@@ -9,14 +9,19 @@ const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
 
 export const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    justifyContent: 'space-between',
-  },
   BackgroundImageContainer: {
     width: '100%',
     height: '100%',
+    backgroundColor: colors.screenBackgroundColorGuest,
   } as ImageStyle,
+
+  Container: {
+    flex: 1,
+  } as ViewStyle,
+
+  KeyboardContainer: {
+    flex: 1,
+  } as ViewStyle,
 
   StartButtonContainer: {
     marginTop: 18,
@@ -134,8 +139,9 @@ export const styles = StyleSheet.create({
   },
 
   BgImageContainer: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    top: Device.isIOS ? (Device.insetTop || 10) : (Device.insetTop || 10),
   },
 
   BgImage: {
@@ -160,14 +166,12 @@ export const styles = StyleSheet.create({
   },
 
   TitleImage: {
-    position: 'absolute',
     height: IMAGE_HEIGHT,
     width: IMAGE_WIDTH,
   },
 
   TitleLogo: {
     position: 'absolute',
-    top: 0,
     height: 60,
     width: 300,
   },
