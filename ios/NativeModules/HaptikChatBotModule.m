@@ -6,6 +6,8 @@
 
   RCT_EXTERN_METHOD(startChatGuest)
 
+  RCT_EXTERN_METHOD(logout)
+
 @end
 
 
