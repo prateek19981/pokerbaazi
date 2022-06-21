@@ -1,20 +1,22 @@
-import React, { useCallback, FunctionComponent, useState } from 'react'
-import { Linking, ScrollView, Text, View } from 'react-native'
+import React, { FunctionComponent, useRef } from 'react'
+import { ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, getDisplayVersion, images, isHermes } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
 import SettingsIcon from './assets/settings-icon.svg'
 
+import { SocialMediaIcons } from './components/social-media-icons'
+import { DebugItems } from './components/debug-items'
+
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { Logger } from '@services'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -24,36 +26,17 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation, isUsernameChangeAllowed } = store.UserStore
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
+  const { isUsernameChangeAllowed } = store.UserStore
+  const { rewardsConfig } = store.AppStaticConfigStore
 
-  const onPressLogout = useCallback(async () => {
-    await store.AuthStore.logout()
-  }, [])
+  const onPressLogout = useRef(() => {
+    store.AuthStore.logout()
+  }).current
 
-  const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
-  const onPressToggleLogs = useCallback(async () => {
-    Logger.toggleLogs()
-    setLogsEnabled(Logger.logsEnabled)
-  }, [])
-
-  const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
+  const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
-  }, [])
-
-  const handleOnPress = (item) => {
-    trackEventCleverTap(TRACK_EVENTS.SOCIAL_MEDIA_ITEM_CLICK.replace('_ITEM_', item.key), store.AuthStore)
-    Linking.openURL(item.redirectionUrl)
-  }
-
-  const renderSocialMediaIcons = () => {
-    return socialMedia.map(item => (
-      <CustomTouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
-        <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
-      </CustomTouchableOpacity>
-    ))
-  }
+  }).current
 
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
 
@@ -179,66 +162,17 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Terms of Use</Text>
           </CustomTouchableOpacity>
         )}
-        {
-          !Device.isRelease && (
-            <>
-              <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('FantasyGameView')}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Show Network Logs</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
-                uri: config.CHAT_BOT_URL
-                  .replace('__AUTH_CODE__', personalInformation.username)
-                  .replace('__USERNAME__', personalInformation.username)
-                  .replace('__EMAIL__', personalInformation.email)
-                  .replace('__MOBILE__', personalInformation.mobile)
-                  .replace('__AUTH_ID__', personalInformation.uuid),
-                title: 'Chat Bot',
-                showHeader: false
-              })}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Open Chat Bot</Text>
-              </CustomTouchableOpacity>
-            </>
-          )
-        }
+
+        <DebugItems navigateToScreen={onPressNavigateToScreen}/>
+
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
         </CustomTouchableOpacity>
       </ScrollView>
-      {
-        socialMedia?.length ? (
-          <>
-            <Divider style={styles.Divider} />
-            <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
-          </>
-        ) : null
-      }
+
+      <SocialMediaIcons/>
+
       <CustomTouchableOpacity
         style={styles.HelpContainer}
         onPress={() => {
