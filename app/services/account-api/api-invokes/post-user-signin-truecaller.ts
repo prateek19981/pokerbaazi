@@ -9,8 +9,8 @@ export class PostUserSigninTrueCaller implements BaseApiHandler {
    * Function to invoke POST API for User Signin TrueCaller
    */
   async invoke(payload): Promise<AuthResult> {
-    const result = await ApiService.getInstance().post(`https://nxtgenapiqa.alphabetabox.com/oauth/user/signin/truecaller`, payload, {
-      // baseURL: config.AUTH_URL,
+    const result = await ApiService.getInstance().post(API_PATH.USER_SIGNIN_TRUECALLER, payload, {
+      baseURL: config.AUTH_URL,
       extras: {
         timeout: AUTH_API_TIMEOUT,
         app_instance_id: await getAppInstanceId(),

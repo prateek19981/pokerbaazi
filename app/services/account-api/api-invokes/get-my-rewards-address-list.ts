@@ -1,6 +1,7 @@
+import { config } from '@config'
+
 import ApiService from '../network/api-service'
 import { BaseApiHandler } from '../network/api-types'
-
 import { API_PATH } from '../network/api-constants'
 
 export class GetMyRewardsAddressList implements BaseApiHandler {
@@ -10,7 +11,7 @@ export class GetMyRewardsAddressList implements BaseApiHandler {
    */
   async invoke() {
     const result = await ApiService.getInstance().get(API_PATH.MY_REWARDS_STORE_ADDRESS_LIST, {
-      baseURL: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
+      baseURL: config.REWARDS_API,
       transformResponse: this.transformResponse
     })
     const { data = {}, kind = '' } = result

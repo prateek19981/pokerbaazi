@@ -41,14 +41,16 @@ class HaptikChatBotModule : NSObject {
       do{
         let appDelegate = UIApplication.shared.delegate as? AppDelegate
         let launchController = appDelegate?.reactNativeViewController
-//        let navigationController = UINavigationController(rootViewController: launchController!)
-//        UINavigationController * navigationController = [[UINavigationController alloc] initWithRootViewController:launchController];
         try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: nil)
-        
       } catch {
         print("Haptik Error : \(error)")
       }
     }
+  }
+  
+  @objc
+  func logout() -> Void {
+    HPKit.sharedSDK.clearConversation()
   }
   
   @objc
