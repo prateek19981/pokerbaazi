@@ -157,7 +157,7 @@ import {
   // GuestForgotPassword,
 } from '@screens'
 
-import { Storybook } from '../../../storybook'
+// import { Storybook } from '../../../storybook'
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
@@ -543,16 +543,17 @@ const MainStackNavigator = observer((props) => {
   )
 })
 
-const DebugTabsNavigator = (props) => {
+const DebugStackNavigator = (props) => {
   return (
     <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       <DebugStack.Screen name='AppDebug' component={AppDebug} options={styles.mainScreenConfig}/>
-      <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
+      {/* Commenting Storybook as facing issues in the latest react native on app load */}
+      {/* <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/> */}
       <DebugStack.Screen name='MainStack' component={MainStackNavigator} options={styles.mainScreenConfig}/>
     </DebugStack.Navigator>
   )
 }
 
 export const RootNavigator = Device.isDebug
-  ? DebugTabsNavigator
+  ? DebugStackNavigator
   : MainStackNavigator

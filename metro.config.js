@@ -8,7 +8,7 @@ module.exports = {
     getTransformOptions: () => ({
       transform: {
         experimentalImportSupport: false,
-        inlineRequires: false,
+        inlineRequires: true,
       },
     }),
   },

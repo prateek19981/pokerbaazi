@@ -20,10 +20,16 @@
   **[] $VALUES;
   public *;
 }
+
+# react-native-svg
 -keep public class com.horcrux.svg.** {*;}
 
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient { com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context); }
--keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info { java.lang.String getId(); boolean isLimitAdTrackingEnabled(); }
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient {
+  com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context);
+}
+-keep class com.google.android.gms.ads.identifier.AdvertisingIdClient$Info {
+  java.lang.String getId(); boolean isLimitAdTrackingEnabled();
+}
 
 # react-native-view-pdf
 -keep class com.shockwave.**
