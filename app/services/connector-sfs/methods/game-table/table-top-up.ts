@@ -1,12 +1,10 @@
-import { TOPUP_REQUEST } from '../sfs-connector-methods'
+import { LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
-
-  // const reJoin = { timestamp: null }
 
   const gameState: any = {}
   gameState.topUpMessage = this.parseString(response.message)
@@ -28,22 +26,25 @@ function processTopUp(this: RoomHandler, response) {
   this.fireAnimationEvent('table-top-up-show-status', gameState)
 
 }
-async function topUpRequest(this: RoomHandler, topupAmount) {
+async function topUpRequest(this: RoomHandler, topupAmount, uniquePlayerId, roomName) {
   try {
     const data = {
       topupAmount: topupAmount,
+      id: uniquePlayerId
     }
     const response: any = await this.emitAsync(
-      TOPUP_REQUEST,
+      LOBBY_TOPUP_REQUEST,
       data,
-      this.room.name,
-      [{
-        triggerAction: TOPUP_REQUEST,
-        processMethod: processTopUp,
-      }],
+      roomName,
+      [
+        {
+          triggerAction: LOBBY_TOPUP_REQUEST,
+          processMethod: processTopUp,
+        }
+      ],
       10000,
     )
-    return response[TOPUP_REQUEST]
+    return response[LOBBY_TOPUP_REQUEST]
   } catch (err) {
     Logger.error(err)
   }
@@ -52,6 +53,9 @@ async function topUpRequest(this: RoomHandler, topupAmount) {
 export default {
   requestMethod: topUpRequest,
   responseHandlers: [{
+    triggerAction: LOBBY_TOPUP_REQUEST,
+    processMethod: processTopUp,
+  }, {
     triggerAction: TOPUP_REQUEST,
     processMethod: processTopUp,
   }],
