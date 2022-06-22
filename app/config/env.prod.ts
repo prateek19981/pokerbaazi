@@ -13,8 +13,7 @@ export const coreEnv = {
   CAREER_STATS_API: 'https://nxtgenapi.pokerbaazi.com/ps/stats',
 
   // New firebase authentication end point
-  // AUTH_URL: 'https://nxtgenapi.pokerbaazi.com',
-  AUTH_URL: 'http://poc1-oauth-nlb-f456fc7ef5623e5a.elb.ap-south-1.amazonaws.com:4005',
+  AUTH_URL: 'https://nxtgenapi.pokerbaazi.com',
   GAME_LOGIN_URL: 'https://nxtgenapi.pokerbaazi.com',
   AUTH_LOCATION_CHECK_URL: 'https://nxtgenapi.pokerbaazi.com',
 
