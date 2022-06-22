@@ -824,9 +824,9 @@
   "blockedMessages" : {
     "locationBlockedTitle": "Access Restricted",
     "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
-    "deviceParamsBlockedTitle": "Access Restricted",
-    "deviceParamBlockedMessage": "Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.",
-    "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
+    "deviceParamsBlockedTitle": "Oops! Something Went Wrong",
+    "deviceParamBlockedMessage": "We recommend connecting to PokerBaazi support and resolving the issue",
+    "deviceParamBlockedSubMessage": ""
 
   },
 

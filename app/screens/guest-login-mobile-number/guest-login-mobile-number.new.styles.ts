@@ -223,6 +223,13 @@ export const styles = StyleSheet.create({
     fontSize: 12,
   } as TextStyle,
 
+  ErrorText: {
+    textAlign: 'right',
+    marginTop: 8,
+    color: colors.palette.red4E,
+    fontSize: 12,
+  } as TextStyle,
+
   InviteCodeText: {
     textAlign: 'left',
     marginTop: 8,

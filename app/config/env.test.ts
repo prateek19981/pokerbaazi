@@ -17,6 +17,7 @@ export const coreEnv = {
 
   // New firebase authentication end point
   AUTH_URL: 'https://nxtgenapiqa.alphabetabox.com',
+  GAME_LOGIN_URL: 'https://nxtgenapiqa.alphabetabox.com',
   AUTH_LOCATION_CHECK_URL: 'https://wewillhuntyoudown.alphabetabox.com',
 
   // Account api end point

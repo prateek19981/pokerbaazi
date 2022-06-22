@@ -3,7 +3,18 @@ import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar,
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
-import { addLoginEvent, countryCode, Device, getSignInParams, images, initBranch, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import {
+  addLoginEvent,
+  countryCode,
+  Device,
+  getSignInParams,
+  images,
+  initBranch,
+  TRACK_EVENTS,
+  trackCustomEvent,
+  trackEventCleverTap,
+  validate,
+} from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -26,6 +37,17 @@ const imageLogoOpacity = new Animated.Value(0)
 
 const screenId = 'GuestLoginMobileNumberNew'
 
+const signInConstraints = {
+  mobile: {
+    presence: true,
+    length: {
+      minimum: 10,
+      maximum: 10,
+      message: '^Invalid mobile number',
+    },
+  }
+}
+
 export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observer((props) => {
   const { navigation, route } = props
 
@@ -33,6 +55,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const { addListenForOTP } = store.OtpStore
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
+  const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [truecallerLoading, setTruecallerLoading] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
   const [truecallerErrorStatus, setTruecallerErrorStatus] = useState(false)
@@ -139,16 +162,21 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }, [store.AuthStore])
 
   const onSubmit = async () => {
-    Keyboard.dismiss()
-    trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
-    addListenForOTP()
-    submitLoginDetails(mobile)
-    trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
-      {
-        clicked_item_text: 'NEXT',
-        clicked_item_section: screenId,
-      }
-    )
+    const error = validate(signInConstraints, { mobile })
+    if (error?.mobile) {
+      setErrorMsgForMobile(error.mobile[0])
+    } else {
+      Keyboard.dismiss()
+      trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
+      addListenForOTP()
+      submitLoginDetails(mobile)
+      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+        {
+          clicked_item_text: 'NEXT',
+          clicked_item_section: screenId,
+        }
+      )
+    }
   }
 
   const onPressTermsAndConditions = useRef(() => {
@@ -166,6 +194,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }).current
 
   const handleTextChange = useRef((text) => {
+    setErrorMsgForMobile('')
     if (/^\d*$/.test(text)) {
       setMobile(text)
     }
@@ -232,6 +261,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                     </View>
                     <View style={styles.ReceiveOTPContainer}>
                       <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
+                      {errorMsgForMobile ? <Text style={styles.ErrorText}>{errorMsgForMobile}</Text> : null}
                       {
                         inviteCode
                           ? <View style={styles.InviteCodeContainer}>
@@ -247,7 +277,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       <CustomTouchableOpacity
                         style={styles.StartButtonContainer}
                         onPress={onSubmit}
-                        disabled={mobile.length !== 10 || isLoading}
+                        disabled={isLoading}
                       >
                         <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
                         <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
