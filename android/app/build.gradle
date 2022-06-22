@@ -141,6 +141,9 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '632-bc6"'
       resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     debugTest {
@@ -191,6 +194,9 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     stagingTest {
@@ -246,6 +252,9 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     debugProdFree {
