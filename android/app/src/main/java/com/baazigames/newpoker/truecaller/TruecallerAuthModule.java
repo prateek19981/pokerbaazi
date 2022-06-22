@@ -36,8 +36,12 @@ public class TruecallerAuthModule extends ReactContextBaseJavaModule {
         @Override
         public void onActivityResult(Activity activity, int requestCode, int resultCode, Intent intent) {
           super.onActivityResult(activity, requestCode, resultCode, intent);
-          if (requestCode == TruecallerSDK.SHARE_PROFILE_REQUEST_CODE) {
-            TruecallerSDK.getInstance().onActivityResultObtained((FragmentActivity) activity, requestCode, resultCode, intent);
+          try{
+            if (requestCode == TruecallerSDK.SHARE_PROFILE_REQUEST_CODE) {
+              TruecallerSDK.getInstance().onActivityResultObtained((FragmentActivity) activity, requestCode, resultCode, intent);
+            }
+          } catch (Exception exception){
+            Log.e("TruecallerAuthModule",exception.toString());
           }
         }
       });

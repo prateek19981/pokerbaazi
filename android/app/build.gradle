@@ -418,6 +418,10 @@ dependencies {
   //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
 
+  api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
+  api("com.squareup.okhttp3:okhttp")              // No version!
+  api("com.squareup.okhttp3:logging-interceptor") // No version!
+
   debugImplementation("com.facebook.flipper:flipper:${FLIPPER_VERSION}") {
     exclude group:'com.facebook.fbjni'
   }
