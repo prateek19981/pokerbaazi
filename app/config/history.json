@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-06-22T17:08:35.764Z",
+    "version": "2.2.123+release.hard",
+    "changes": [
+      "Login/Signup experience improved"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.123.apk"
+  },
+  {
     "time": "2022-06-22T14:22:56.479Z",
     "version": "2.2.122+staging-prod.hard",
     "changes": [
