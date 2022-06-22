@@ -346,7 +346,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonText: {
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.white : colors.palette.blue04,
     fontSize: 12,
     lineHeight: 19,
   } as TextStyle,
@@ -357,7 +357,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HorizontalLine: {
     height: 1,
-    backgroundColor: colors.palette.greyBEB,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.greyBEB,
     marginBottom: 8,
   } as ViewStyle,
 
