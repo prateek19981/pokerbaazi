@@ -102,8 +102,9 @@
   // keep a reference to the React Native VC
   self.reactNativeViewController = [[UIViewController alloc] init];
   self.reactNativeViewController.view = rootView;
-//  self.navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
-  self.window.rootViewController = self.reactNativeViewController;
+  UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
+  navigationController.navigationBarHidden = true;
+  self.window.rootViewController = navigationController;
 
   [self.window makeKeyAndVisible];
 

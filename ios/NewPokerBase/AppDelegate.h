@@ -7,6 +7,7 @@
 
 #import <UserNotifications/UNUserNotificationCenter.h>
 #import <CleverTap.h>
+#import "RNScreens/RNSScreen.h"
 
 @interface AppDelegate : UMAppDelegateWrapper <UIApplicationDelegate, RCTBridgeDelegate, UNUserNotificationCenterDelegate>
 
