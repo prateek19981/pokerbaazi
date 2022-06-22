@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-06-22T10:01:17.212Z",
+    "version": "2.2.120+staging-prod.soft",
+    "changes": [
+      "Truecaller support added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.120.apk"
+  },
+  {
     "time": "2022-06-21T04:14:47.440Z",
     "version": "2.2.119+staging-prod.hard",
     "changes": [

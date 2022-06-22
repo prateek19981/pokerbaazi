@@ -15,7 +15,7 @@ export class GameLogin implements BaseApiHandler {
       `${API_PATH.GET_LOGIN_TOKEN}`,
       gameLoginParams,
       {
-        baseURL: config.AUTH_URL,
+        baseURL: config.GAME_LOGIN_URL,
         transformResponse: this.transformResponse,
         transformRequest: this.transformRequest,
       },
