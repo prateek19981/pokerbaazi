@@ -36,8 +36,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const handleNavigate = useRef((item) => {
     if (item.key === 'helpdesk') {
-      const { getProfileQueryString } = store.UserStore
-      const queryString = getProfileQueryString()
+      const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
     } else if (item.navigateTo) {

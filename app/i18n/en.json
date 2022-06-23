@@ -288,7 +288,8 @@
     "postSignupBonusCodeMsg": "Note: Code can be applied before ",
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
-    "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started"
+    "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
+    "somethingWentWrong": "Something went wrong. Please try again"
   },
 
   "authApi": {
@@ -824,9 +825,9 @@
   "blockedMessages" : {
     "locationBlockedTitle": "Access Restricted",
     "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
-    "deviceParamsBlockedTitle": "Access Restricted",
-    "deviceParamBlockedMessage": "Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.",
-    "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
+    "deviceParamsBlockedTitle": "Something isn’t right!",
+    "deviceParamBlockedMessage": "Looks like there has been some activity that our system does not agree with. Please contact support.",
+    "deviceParamBlockedSubMessage": ""
 
   },
 

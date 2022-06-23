@@ -26,7 +26,8 @@ interface TruecallerAuthProps {
 export enum TRUECALLER_ERROR_CODES {
   ERROR_TYPE_NETWORK = "ERROR_TYPE_NETWORK",
   ERROR_TYPE_USER_DENIED = "ERROR_TYPE_USER_DENIED",
-  ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE"
+  ERROR_TYPE_INVALID_ACCOUNT_STATE = "ERROR_TYPE_INVALID_ACCOUNT_STATE",
+  APP_NOT_INSTALLED_OR_NOT_LOGGED_IN = "APP_NOT_INSTALLED_OR_NOT_LOGGED_IN"
 }
 
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
@@ -51,19 +52,18 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
 
-    } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE) {
+    } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
 
+    } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+      deniedEvent?.()
+      setAuthError?.(error)
     } else if (Object.keys(userData).length > 0) {
       detectedEvent && detectedEvent()
       setAuthData(userData)
       onSubmit?.(userData)
-
     } else {
-      if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
-        deniedEvent()
-      }
-      setAuthError(error)
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
     }
     isAuthenticationInProgress.current = false
   }
