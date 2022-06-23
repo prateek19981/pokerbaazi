@@ -94,14 +94,12 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
+    const queryString = store.UserStore.getProfileQueryString()
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
+    const queryString = store.UserStore.getProfileQueryString()
     navigation.navigate('BrowserView', {
       uri: `${config.CHAT_WITH_US}?${queryString}`,
       title: 'Helpdesk',

@@ -39,8 +39,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
     if (item.key === 'poker-school') {
       Linking.openURL(item.navigationParams.uri)
     } else if (item.key === 'helpdesk') {
-      const { getProfileQueryString } = store.UserStore
-      const queryString = getProfileQueryString()
+      const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
     } else {
@@ -85,8 +84,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
           onPress={() => {
-            const { getProfileQueryString } = store.UserStore
-            const queryString = getProfileQueryString()
+            const queryString = store.UserStore.getProfileQueryString()
             navigation.navigate('BrowserView', {
               uri: `${config.CHAT_WITH_US}?${queryString}`,
               title: 'Helpdesk',
