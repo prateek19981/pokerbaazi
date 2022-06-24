@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
@@ -9,136 +10,154 @@ import { useStores } from '@models'
 import { CustomButton } from '../custom-button'
 import { CustomImage } from '../custom-image'
 import { SwipeModal } from '../swipe-modal'
-
-import { makeStyles } from './how-to-play-poker-modal.styles'
-import { CustomImageBackground } from '../custom-image-background'
 import { ProgressBar } from '../progress-bar'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
+import { makeStyles } from './how-to-play-poker-modal.styles'
+
 interface HowToPlayPokerModalProps {}
 
+const data = [
+  { imageSource: images['image_poker_learning_1'], showProgress: true },
+  { imageSource: images['image_poker_learning_2'], showProgress: true },
+  { imageSource: images['image_poker_learning_3'], showProgress: true },
+  { imageSource: images['image_poker_learning_4'], showProgress: true },
+  { imageSource: images['image_poker_learning_5'], showProgress: true },
+  { imageSource: images['image_poker_learning_6'], showProgress: true },
+  { imageSource: images['image_poker_learning_7'], showProgress: true },
+  { imageSource: images['image_poker_learning_8'], showProgress: true },
+  { imageSource: images['image_poker_learning_9'], showProgress: false },
+]
+
 const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observer(() => {
+
   const store = useStores()
-  const { showInitialHowToPlayPoker, isHowToPlayVisible } = store.AppStateStore
+  const navigation = useNavigation()
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const [show, setShow] = useState(showInitialHowToPlayPoker || false)
 
-  const data = [
-    images['image_poker_learning_1'],
-    images['image_poker_learning_2'],
-    images['image_poker_learning_3'],
-    images['image_poker_learning_4'],
-    images['image_poker_learning_5'],
-    images['image_poker_learning_6'],
-    images['image_poker_learning_7'],
-    images['image_poker_learning_8'],
-    images['image_poker_learning_9'],
-  ]
+  const { showHowToPlayPokerModal } = store.AppStateStore
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+  const imageRefs = useRef([]).current
+
+  const progress = Math.round(100 / data.length) * (currentImageIndex)
+
+  const currentItem = data[currentImageIndex]
+  const isFirstItem = currentImageIndex === 0
+  const isLastItem = currentImageIndex === data.length - 1
+
+  const onPreviousPress = useCallback(() => {
+    if (currentImageIndex) {
+      setCurrentImageIndex(currentImageIndex - 1)
+    }
+  }, [currentImageIndex])
+
+  const onNextPress = useCallback(() => {
+    if (currentImageIndex < data.length - 1) {
+      setCurrentImageIndex(currentImageIndex + 1)
+    }
+  }, [currentImageIndex])
+
+  const closeTutorial = useRef(() => {
+    store.AppStateStore.setShowHowToPlayPokerModal(false)
+    setCurrentImageIndex(0)
+  }).current
+
+  const onOpenTablesPress = useRef(() => {
+    closeTutorial()
+    navigation.navigate('HomePracticeGames', { tab: 'TAB2' })
+  }).current
+
+  const onStartLearnPress = useRef(() => {
+    setCurrentImageIndex(1)
+  }).current
 
   useEffect(() => {
-    if ((show || isHowToPlayVisible) === true) {
+    if (store.AppStateStore.showInitialHowToPlayPoker) {
+      store.AppStateStore.setShowHowToPlayPokerModal(true)
+      store.AppStateStore.setShowInitialHowToPlayPoker(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (showHowToPlayPokerModal) {
       trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
     }
-  }, [!isHowToPlayVisible, !showInitialHowToPlayPoker])
+  }, [showHowToPlayPokerModal])
 
-  const handleCurrentImageIndex = () => {
-    const newPointer = currentImageIndex === data.length - 1 ? 0 : currentImageIndex + 1
-    setCurrentImageIndex(newPointer)
-  }
+  useEffect(() => {
+    imageRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
+  }, [currentImageIndex])
 
-  const previousSlide = () => {
-    if (currentImageIndex === 0 || currentImageIndex === 1) return
-    const newPointer = currentImageIndex - 1
-    setCurrentImageIndex(newPointer)
-  }
-
-  const nextSlide = () => {
-    handleCurrentImageIndex()
-  }
-
-  const startLearn = () => {
-    store.AppStateStore.setShowInitialHowToPlayPoker(false)
-    setShow(true)
-    handleCurrentImageIndex()
-  }
-
-  const onCross = () => {
-    store.AppStateStore.setShowInitialHowToPlayPoker(false)
-    store.AppStateStore.setHowToPlayVisible(false)
-    setShow(false)
-    setCurrentImageIndex(0)
-  }
-
-  const progress =
-    currentImageIndex === 0 ? Math.round(100 / data.length) : Math.round(100 / data.length) * (currentImageIndex + 1)
+  const BackgroundImages = useMemo(() => {
+    return data.map((item, index) => (
+      <CustomImage key={`image-${index}`} ref={ref => { imageRefs[index] = ref }} source={item.imageSource} style={styles.ImageBackground}/>
+    ))
+  }, [])
 
   return (
     <SwipeModal
       showHeader={false}
       enableSwipe={false}
-      isVisible={show || isHowToPlayVisible}
+      isVisible={showHowToPlayPokerModal}
       modalStyle={styles.Modal}
       animationOffset={-450}
     >
       <View style={styles.Container}>
-        <CustomImageBackground
-          source={data[currentImageIndex]}
-          style={styles.ImageBackground}
-        >
-          <View style={styles.InnerContainer}>
-            {!(currentImageIndex + 1 === data.length) && (
+
+        {BackgroundImages}
+
+        <View style={styles.InnerContainer}>
+          {
+            currentItem.showProgress ? (
               <ProgressBar
                 progress={progress}
                 width={Device.screenWidth}
                 style={styles.ProgressBar}
                 progressStyle={styles.ProgressDone}
               />
-            )}
-            {
-              <Icon
-                name={'header-cross'}
-                size={24}
-                color={colors.palette.greyBDB}
-                style={styles.CrossIcon}
-                onPress={onCross}
+            ) : null
+          }
+          <Icon
+            name={'header-cross'}
+            size={24}
+            color={colors.palette.greyBDB}
+            style={styles.CrossIcon}
+            onPress={closeTutorial}
+          />
+        </View>
+        <>
+          {
+            isFirstItem ? (
+              <View style={styles.FirstScreenButtonContainer}>
+                <Text style={styles.SkipTutorial} onPress={closeTutorial}>Skip Tutorial</Text>
+                <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
+                  <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
+                </CustomTouchableOpacity>
+              </View>
+            ) : isLastItem ? (
+              <CustomButton
+                containerStyle={styles.LastScreenButton}
+                onPress={onOpenTablesPress}
+                title={'Head over to the tables'}
+                titleStyle={styles.LastScreenButtonText}
               />
-            }
-          </View>
-          <>{currentImageIndex + 1 === data.length ? (
-            <CustomButton
-              containerStyle={styles.LastScreenButton}
-              onPress={onCross}
-              title={'Head over to the tables'}
-              titleStyle={styles.LastScreenButtonText}
-            />
-          ) : currentImageIndex === 0 ? (
-            <View
-              style={styles.FirstScreenButtonContainer}
-            >
-              <Text style={styles.SkipTutorial} onPress={onCross}>
-                Skip Tutorial
-              </Text>
-              <CustomTouchableOpacity style={styles.StartLearnButton} onPress={startLearn}>
-                <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
-              </CustomTouchableOpacity>
-            </View>
-          ) : (
-            <View
-              style={styles.SlideButtonContainer}
-            >
-              <Icon
-                onPress={previousSlide}
-                name={'play-circle'}
-                size={30}
-                color={colors.palette.whiteE1}
-                style={styles.PreviousButton}
-              />
-              <Icon onPress={nextSlide} name={'play-circle'} size={30} color={colors.palette.green30} />
-            </View>
-          )}</>
-        </CustomImageBackground>
+            ) : (
+              <View style={styles.SlideButtonContainer}>
+                <Icon
+                  onPress={onPreviousPress}
+                  name={'play-circle'}
+                  size={30}
+                  color={colors.palette.whiteE1}
+                  style={styles.PreviousButton}
+                />
+                <Icon onPress={onNextPress} name={'play-circle'} size={30} color={colors.palette.green30} />
+              </View>
+            )
+          }
+        </>
       </View>
     </SwipeModal>
   )

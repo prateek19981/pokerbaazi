@@ -4,15 +4,15 @@ import { observer } from 'mobx-react-lite'
 
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
+import { Device } from '@utils'
+import { TruecallerAuthService } from '@services'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { CustomDivider } from '../custom-divider'
 
-import { TruecallerAuthService } from '../../services/truecaller-auth'
 import TrueCallerLogo from './assets/true-caller-logo.svg'
 
 import { styles } from './truecaller-auth.styles'
-import { Device } from '@utils'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
@@ -49,21 +49,28 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
 
-    if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
-
-    } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
-
-    } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
-      deniedEvent?.()
-      setAuthError?.(error)
-    } else if (Object.keys(userData).length > 0) {
+    if (userData && Object.keys(userData).length > 0) {
       detectedEvent && detectedEvent()
       setAuthData(userData)
       onSubmit?.(userData)
+
     } else {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
+      if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED && deniedEvent) {
+        deniedEvent()
+        if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
+          buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
+
+        } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
+          buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
+
+        } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+          deniedEvent?.()
+          setAuthError?.(error)
+        } else {
+          buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
+        }
+        setAuthError(error)
+      }
     }
     isAuthenticationInProgress.current = false
   }

@@ -2,15 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomSafeAreaView,
-  ScreenHeader,
-  StatusBar,
-  RNSnapCarousel,
-  CustomTouchableOpacity,
-} from '@components'
+import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel, CustomTouchableOpacity } from '@components'
 import { Device, images, initBranch, TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -99,7 +91,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   useEffect(() => {
     (async () => {
-      branchUnsubscribe.current = await initBranch(navigation, false)
+      branchUnsubscribe.current = await initBranch(navigation, store)
     })()
     return branchUnsubscribe.current
   }, [])

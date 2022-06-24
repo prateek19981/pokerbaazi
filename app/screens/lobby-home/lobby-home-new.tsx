@@ -119,13 +119,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     (async () => {
-      store.AppStateStore.checkAppSession()
+      store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
-      branchUnsubscribe.current = await initBranch(navigation, true)
+      branchUnsubscribe.current = await initBranch(navigation, store)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
@@ -134,7 +134,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+              deeplinkNavigate(navigation, item, store)
             } catch (err) {
               Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
@@ -143,7 +143,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       }
 
       if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
+        deeplinkNavigate(navigation, iosNotification, store)
         Storage.remove('IOS_NOTIFICATION', false)
       }
       setLoaded(true)
@@ -170,7 +170,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         bannerType: sectionName
       }
     )
-    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
+    deeplinkNavigate(navigation, data, store)
   }
 
   const navigateToNotifications = () => {

@@ -41,7 +41,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
       ) : (
         <ScrollView>
           {info.mainBanner?.uri && (
-            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, info.mainBanner?.deeplinkParams, true)}>
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, info.mainBanner?.deeplinkParams, store)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}
@@ -61,7 +61,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
           {info.primaryCTA?.primaryCTAAvailable && (
             <CustomTouchableOpacity
               style={styles.PrimaryCTAButton}
-              onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, true)}
+              onPress={() => deeplinkNavigate(navigation, info.primaryCTA.deeplinkParams, store)}
             >
               <Text style={styles.PrimaryCTAText}>{info.primaryCTA.primaryCTATitle}</Text>
             </CustomTouchableOpacity>
@@ -73,7 +73,7 @@ export const Info: React.FunctionComponent<SpecialSeriesInfoProps> = observer(()
                 {!(bannerGroup.subTitle === "") && <Text style={styles.BannerSubTitle}>{bannerGroup.subTitle}</Text>}
                 <ScrollView style={styles.BannerScrollableView} horizontal={bannerGroup.scrollType === 'horizontal'}>
                   {bannerGroup.banners.map(banner => (
-                    <CustomTouchableOpacity key={banner.imageUri} onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, true)}>
+                    <CustomTouchableOpacity key={banner.imageUri} onPress={() => deeplinkNavigate(navigation, banner.deeplinkParams, store)}>
                       <CustomImage
                         resizeMode={'contain'}
                         style={[

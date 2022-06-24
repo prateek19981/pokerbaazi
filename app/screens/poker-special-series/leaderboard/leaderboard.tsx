@@ -122,7 +122,7 @@ export const Leaderboard: React.FunctionComponent<SpecialSeriesLeaderboardProps>
       ) : (
         <>
           {leaderboard?.mainBanner?.uri && (
-            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, true)}>
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, leaderboard.mainBanner?.deeplinkParams, store)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}

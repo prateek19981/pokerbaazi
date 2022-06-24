@@ -9,6 +9,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     Container: {
       backgroundColor: colors.inverseLoaderColor,
+      height: '100%',
+      justifyContent: 'space-between',
     } as ViewStyle,
 
     HowToPlayButtonLeft: {
@@ -34,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     ImageBackground: {
       width: '100%',
       height: '100%',
-      justifyContent: 'space-between',
+      position: 'absolute'
     } as ImageStyle,
 
     InnerContainer: {

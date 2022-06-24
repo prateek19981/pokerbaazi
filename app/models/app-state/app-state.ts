@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
-import { appSessionDuration } from './app-session-duration-config'
+
+const APP_SESSION_DURATION = 1800000
 
 export const AppStateModel = types
   .model('AppStateModel', {
@@ -8,9 +9,8 @@ export const AppStateModel = types
     lastSessionTimeStamp: types.optional(types.number, 0),
   })
   .volatile(() => ({
-    // REMOVE volatile state and enable the props to persist the state
     isSplashVisible: true,
-    isHowToPlayVisible: false,
+    showHowToPlayPokerModal: false,
   }))
   .actions((self) => ({
     setShowInitialHowToPlayPoker: (value: boolean) => {
@@ -18,16 +18,17 @@ export const AppStateModel = types
         self.showInitialHowToPlayPoker = value
       }
     },
-    setHowToPlayVisible: (status: boolean) => {
-      self.isHowToPlayVisible = status
+    setShowHowToPlayPokerModal: (value: boolean) => {
+      if (self.showHowToPlayPokerModal !== value) {
+        self.showHowToPlayPokerModal = value
+      }
     },
-    checkAppSession: () => {
+    updateAppSessionCount: () => {
       const date = Date.now()
-      if (date - self.lastSessionTimeStamp > appSessionDuration) {
+      if (date - self.lastSessionTimeStamp > APP_SESSION_DURATION) {
         self.lastSessionTimeStamp = date
         self.appSessionCount += 1
       }
-      return self.lastSessionTimeStamp
     },
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {

@@ -90,7 +90,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
 
       trackScreenView("Home")
       await store.UserStore.getProfileDetails("Home", ['personal_info'])
-      branchUnsubscribe.current = await initBranch(navigation, true)
+      branchUnsubscribe.current = await initBranch(navigation, store)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
@@ -99,7 +99,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+              deeplinkNavigate(navigation, item, store)
             } catch (err) {
               Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
@@ -108,7 +108,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       }
 
       if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
+        deeplinkNavigate(navigation, iosNotification, store)
         Storage.remove('IOS_NOTIFICATION', false)
       }
     })()
@@ -147,7 +147,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
       if (Device.isFree && data?.locked) {
         showDialog()
       } else if (data?.onTap?.redirectionType) {
-        deeplinkNavigate(navigation, data.onTap, store.AuthStore.isLoggedIn)
+        deeplinkNavigate(navigation, data.onTap, store)
       }
 
     })

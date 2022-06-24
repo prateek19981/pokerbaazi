@@ -34,11 +34,11 @@ def codegen_pre_install(installer, options={})
   end
 end
 
-platform :ios, '11.0'
+platform :ios, '12.0'
 use_frameworks!
 
 
-project 'NewPokerBase', {
+project 'PokerBaazi', {
   'DebugTest' => :debug,
   'DebugProd' => :debug,
   'StagingTest' => :release,
@@ -51,7 +51,7 @@ project 'NewPokerBase', {
   'ReleaseSchool' => :release,
 }
 
-target 'NewPokerBase' do
+target 'PokerBaazi' do
 
   use_unimodules!(exclude: ['expo-splash-screen'])
   config = use_native_modules!
@@ -91,7 +91,7 @@ target 'NewPokerBase' do
   pod 'ShieldFraud'
 
   pod 'TrueSDK'
-  pod 'HPWebKit', '0.2.2'
+  pod 'HPWebKit'
 
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
@@ -100,7 +100,7 @@ target 'NewPokerBase' do
   pre_install do |installer|
     installer.pod_targets.each do |pod|
       if !dynamic_frameworks.include?(pod.name)
-#         puts "Overriding the static_framework? method for #{pod.name}"
+        # puts "Overriding the static_framework? method for #{pod.name}"
         def pod.static_framework?;
           true
         end

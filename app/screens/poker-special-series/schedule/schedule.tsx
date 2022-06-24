@@ -99,7 +99,7 @@ export const Schedule: React.FunctionComponent<SpecialSeriesScheduleProps> = obs
         <LoadProgress visible />
       ) : (
         <>
-          <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, true)}>
+          <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, schedule.mainBanner?.deeplinkParams, store)}>
             <CustomImage
               resizeMode={'contain'}
               style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}

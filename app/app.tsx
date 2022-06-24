@@ -269,7 +269,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             if (event?.data) {
               const item = JSON.parse(event.data)
               if (item) {
-                deeplinkNavigate(appNavRef.current, item, store.AuthStore.isLoggedIn)
+                deeplinkNavigate(appNavRef.current, item, store)
               }
 
               if (Device.isIOS) {

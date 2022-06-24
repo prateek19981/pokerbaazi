@@ -141,7 +141,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '632-bc6"'
       resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
-      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
     }
@@ -194,7 +194,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
-      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
     }
@@ -252,7 +252,7 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
-      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
       resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
       resValue "string", "haptik_business_id", '"5443"'
     }
@@ -434,14 +434,6 @@ dependencies {
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
-
-  implementation "com.squareup.okhttp3:okhttp:4.9.2"
-  implementation "com.squareup.okhttp3:logging-interceptor:4.8.0"
-  implementation "com.squareup.okhttp3:okhttp-urlconnection:4.9.2"
-
-  api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
-  api("com.squareup.okhttp3:okhttp")              // No version!
-  api("com.squareup.okhttp3:logging-interceptor") // No version!
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!

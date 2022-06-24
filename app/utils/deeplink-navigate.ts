@@ -20,7 +20,9 @@ const isAlert = (item) => {
   return false
 }
 
-export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+export const deeplinkNavigate = async (navigation, item, store) => {
+  const isLoggedIn = store.AuthStore.isLoggedIn
+
   if (isAlert(item)) {
     return
   }

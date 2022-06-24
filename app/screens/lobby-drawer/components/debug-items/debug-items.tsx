@@ -11,18 +11,20 @@ import { config } from '@config'
 
 import { makeStyles } from './debug-items.styles'
 
-export const DebugItems = observer(({ navigateToScreen }:any) => {
+export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
-  const { personalInformation, rewardsConfig, zoomGameConfig, biometricsConfig, chatBotConfig } = store.AppStaticConfigStore
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { rewardsConfig, zoomGameConfig, biometricsConfig, chatBotConfig } = store.AppStaticConfigStore
+  const { personalInformation } = store.UserStore
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
 
   const openChatBot = useCallback(() => {
     const { uuid, username, mobile, email } = personalInformation
-
+    closeDrawer?.()
     if (chatBotConfig.enabled) {
       ChatBot.startChat(uuid, username, mobile, email)
     } else {

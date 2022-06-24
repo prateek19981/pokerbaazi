@@ -32,7 +32,7 @@ class HaptikChatBotModule : NSObject {
     }
 
     let customSetting = HPCustomBuilder.build { (builder) in
-      builder.noHeader = true
+      builder.noHeader = false
     }
 
     HPKit.sharedSDK.setCustomSettings(settings: customSetting)
@@ -50,7 +50,7 @@ class HaptikChatBotModule : NSObject {
 
   @objc
   func logout() -> Void {
-    HPKit.sharedSDK.clearConversation()
+    HPKit.sharedSDK.logout()
   }
 
   @objc

@@ -286,12 +286,9 @@ export const UserModel = types
 
     /** account-api-invokes call for withdraw money */
     postKycVerifyEmailOtp: flow(function* (screenId: string, otp: number, callback: FunctionType) {
-      const payload = {
-        'otp': otp,
-      }
       self.rootStore.OtpStore.setOtpError(false)
       try {
-        yield Api.postKycVerifyEmailOtp(payload)
+        yield Api.postKycVerifyEmailOtp({ otp })
         callback && callback()
         yield self.getKycRemainingSteps()
         self.rootStore.ToasterStore.showSnackbar({
@@ -545,7 +542,7 @@ export const UserModel = types
             translate: false
           })
         }
-        return { data: data, error: '' }
+        return { data, error: '' }
       } catch (apiError) {
         return { error: apiError?.message }
       }

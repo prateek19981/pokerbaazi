@@ -47,7 +47,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
             ? <CustomTouchableOpacity
               onPress={() => {
                 AudioPlayer.playClickSound()
-                deeplinkNavigate(navigation, item, true)
+                deeplinkNavigate(navigation, item, store)
                 trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: item.name || "",

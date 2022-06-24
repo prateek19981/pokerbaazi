@@ -183,7 +183,7 @@ export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
 }
 
-const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
+const handleBranchDeeplink = (navigation, params, store) => {
   if (params.redirection_type) {
     const branchDeepLinkItem = {
       redirectionType: '',
@@ -219,7 +219,7 @@ const handleBranchDeeplink = (navigation, params, isLoggedIn) => {
       params.redirection_type === "GAMELISTING" ||
       params.redirection_type === "SCREEN"
     ) {
-      deeplinkNavigate(navigation, branchDeepLinkItem, isLoggedIn).then(() => {})
+      deeplinkNavigate(navigation, branchDeepLinkItem, store)
     } else {
       // Do nothing as this kind of redirection, our app does not support
       Logger.warn('This kind of redirection, our app currently does not support', params)
@@ -433,16 +433,16 @@ export const trackEventLogin = async (userId, username, user, method) => {
 export const generateBranchObjectLink = async (title, contentDescription, customMetadata, feature, channel, campaign, desktopUrl) => {
   const branchUniversalObject = await RNBranch.default.createBranchUniversalObject('canonicalIdentifier', {
     locallyIndex: true,
-    title: title,
-    contentDescription: contentDescription,
+    title,
+    contentDescription,
     contentMetadata: {
-      customMetadata: customMetadata,
+      customMetadata,
     },
   })
   const linkProperties = {
-    feature: feature,
-    channel: channel,
-    campaign: campaign,
+    feature,
+    channel,
+    campaign,
   }
   const controlParams = {
     $desktop_url: desktopUrl
@@ -452,7 +452,7 @@ export const generateBranchObjectLink = async (title, contentDescription, custom
   return { branchUniversalObject, url }
 }
 
-export const initBranch = async (navigation, isLoggedIn) => {
+export const initBranch = async (navigation, store) => {
   return RNBranch.default.subscribe(async ({ error, params, /* uri */ }) => {
     if (error) {
       Logger.error('Branch --> Error: ' + error)
@@ -481,7 +481,7 @@ export const initBranch = async (navigation, isLoggedIn) => {
     // const image = params.$og_image_url
 
     // Now push the view for this URL
-    handleBranchDeeplink(navigation, params, isLoggedIn)
+    handleBranchDeeplink(navigation, params, store)
   })
 }
 
@@ -525,6 +525,5 @@ export const trackScreenView = (screenView: string) => {
 }
 
 export const getBranchInstallParams = async () => {
-  const installParams = await RNBranch.default.getFirstReferringParams()
-  return installParams
+  return await RNBranch.default.getFirstReferringParams()
 }

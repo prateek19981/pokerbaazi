@@ -45,6 +45,58 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.119.apk"
   },
   {
+    "time": "2022-06-22T17:08:35.764Z",
+    "version": "2.2.123+release.hard",
+    "changes": [
+      "Login/Signup experience improved",
+      "Hey Baazigars!",
+      "Thank you for showing love and making Texas Hold'em Championship a great success",
+      "Congratulations to all the winners 🥂",
+      "",
+      "Improvements:",
+      "Now with Trucaller Login you can securely login to your account with just 1 click",
+      "Grind on! 💰"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.123.apk"
+  },
+  {
+    "time": "2022-06-22T14:22:56.479Z",
+    "version": "2.2.122+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.122.apk"
+  },
+  {
+    "time": "2022-06-22T13:48:12.832Z",
+    "version": "2.2.121+staging-test.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.121.apk"
+  },
+  {
+    "time": "2022-06-22T10:01:17.212Z",
+    "version": "2.2.120+staging-prod.soft",
+    "changes": [
+      "Truecaller support added"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.120.apk"
+  },
+  {
+    "time": "2022-06-21T04:14:47.440Z",
+    "version": "2.2.119+staging-prod.hard",
+    "changes": [
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.119.apk"
+  },
+  {
     "time": "2022-06-20T15:49:46.506Z",
     "version": "2.2.118+staging-test.hard",
     "changes": [
