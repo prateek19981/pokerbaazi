@@ -27,6 +27,7 @@ import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
+import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -51,6 +52,7 @@ export const AppStaticConfigData = {
   practiceGamesConfig,
   cashGameTagConfig,
   updateUsernameConfig,
+  howToPlayPokerTileConfig,
   chatBotConfig
 }
 
@@ -88,6 +90,7 @@ export const AppStaticConfigModel = types
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
@@ -171,6 +174,8 @@ export const AppStaticConfigModel = types
 
           if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
+          if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
+
           if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 
           if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
@@ -207,6 +212,9 @@ export const AppStaticConfigModel = types
             }
             if (AppStaticConfigData.updateUsernameConfig.showBannerOnHome) {
               sections.push({ order: AppStaticConfigData.updateUsernameConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameConfig.key })
+            }
+            if (AppStaticConfigData.howToPlayPokerTileConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.howToPlayPokerTileConfig.homeBannerOrder, key: AppStaticConfigData.howToPlayPokerTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

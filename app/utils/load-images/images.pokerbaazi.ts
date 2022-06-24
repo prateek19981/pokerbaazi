@@ -723,7 +723,6 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.png')),
   'image_more_merrier': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.png')),
   'image_earn_more': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.png')),
-  'image_how_to_play': getSource(require('../../screens/lobby-more-refer-a-friend/assets/how-to-play.png')),
 
   'image_placeholder': getSource(require('../../components/custom-image/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-image/assets/placeholder-image-transparent.png')),
@@ -789,5 +788,17 @@ export const images = {
   'bonus_image': getSource(require('../../screens/post-signup-bonus/assets/bonus_image.png')),
   'circular_check': getSource(require('../../screens/guest-login-mobile-number/assets/circular_check.png')),
   'image_welcome_background_new': getSource(require('../../screens/guest-login-mobile-number/assets/login_bg_new.png')),
-  'cancel_blue': getSource(require('../../screens/guest-login-mobile-number/assets/cancel_blue.png'))
+  'cancel_blue': getSource(require('../../screens/guest-login-mobile-number/assets/cancel_blue.png')),
+  'how_to_play_tile_background': getSource(require('../../screens/lobby-home/components/how-to-play-tile-view/assets/banner-illustration.webp')),
+  'how_to_play_tile_arrow': getSource(require('../../screens/lobby-home/components/how-to-play-tile-view/assets/button-arrow.webp')),
+  'learn_and_earn_button': getSource(require('../../components/how-to-play-poker-modal/assets/button.webp')),
+  'image_poker_learning_1': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-1.webp')),
+  'image_poker_learning_2': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-2.webp')),
+  'image_poker_learning_3': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-3.webp')),
+  'image_poker_learning_4': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-4.webp')),
+  'image_poker_learning_5': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-5.webp')),
+  'image_poker_learning_6': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-6.webp')),
+  'image_poker_learning_7': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-7.webp')),
+  'image_poker_learning_8': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-8.webp')),
+  'image_poker_learning_9': getSource(require('../../components/how-to-play-poker-modal/assets/tutorial-page-9.webp'))
 }

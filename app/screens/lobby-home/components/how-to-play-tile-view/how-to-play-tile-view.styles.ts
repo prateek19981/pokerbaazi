@@ -1,0 +1,39 @@
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device/index'
+
+export const styles = StyleSheet.create({
+  Container: {
+    elevation: 0,
+    justifyContent: 'center',
+    backgroundColor: colors.transparent,
+    marginHorizontal: 16
+  } as ViewStyle,
+
+  ContentContainer: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  Arrow: {
+    top: 0,
+    bottom: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'absolute',
+    zIndex: 1,
+  } as ViewStyle,
+
+  ContainerImage: {
+    height: 80,
+    width: Device.windowWidth - 54,
+    alignItems: 'flex-end',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Magician: {
+    width: 112,
+    height: 112
+  } as ViewStyle,
+
+})
