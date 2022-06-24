@@ -32,12 +32,14 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     helperText1 += ` - ${personalInformation.email}`
   }
 
-  const handleNavigate = useRef((item) => {
+  const handleNavigate = useRef(async (item) => {
     if (item.key === 'helpdesk') {
       const { getProfileQueryString } = store.UserStore
       const queryString = getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
+    } else if (item.key === 'logout') {
+      await store.AuthStore.logout()
     } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }

@@ -748,6 +748,7 @@ export const images = {
   'more_careers_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-careers-icon.webp')),
   'more_helpdesk_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-helpdesk-icon.webp')),
   'more_legality_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-legality-icon.webp')),
+  'more_logout_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-logout-icon.webp')),
   'more_poker_school_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-poker-school-icon.webp')),
   'more_privacy_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-privacy-icon.webp')),
   'more_responsible_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-responsible-icon.webp')),
@@ -779,15 +780,13 @@ export const images = {
 
   'secure_check': getSource(require('../../screens/guest-login-credentials/assets/secure_check.png')),
   'logo_with_title': getSource(require('../../screens/guest-login-mobile-number/assets/logo_with_title.png')),
-  'login_bg_avatar': getSource(require('../../screens/guest-login-mobile-number/assets/login_bg_avatar.png')),
+  'signup_brand_logo': getSource(require('../../screens/guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
   'username_alert': getSource(require('../../screens/lobby-home/assets/alert.png')),
-  'edit_username_home_tile_bg': getSource(require('../../screens/lobby-home/components/update-username-tile-view/assets/edit_username_home_tile_bg.png')),
-  'update_username_avatar': getSource(require('../../screens/lobby-home/components/update-username-tile-view/assets/update_username_avatar.png')),
+  'edit_username_home_tile_bg': getSource(require('../../screens/lobby-home/components/update-username-tile-view/assets/edit_username_home_tile_bg.webp')),
   'username_update_success': getSource(require('../../screens/guest-reset-password-success/assets/verified.png')),
   'edit_icon': getSource(require('../../screens/lobby-drawer/assets/edit_icon.png')),
   'post_signup_bonus_icon': getSource(require('../../screens/post-signup-bonus/assets/post_signup_bonus_icon.png')),
   'bonus_image': getSource(require('../../screens/post-signup-bonus/assets/bonus_image.png')),
   'circular_check': getSource(require('../../screens/guest-login-mobile-number/assets/circular_check.png')),
-  'image_welcome_background_new': getSource(require('../../screens/guest-login-mobile-number/assets/login_bg_new.png')),
   'cancel_blue': getSource(require('../../screens/guest-login-mobile-number/assets/cancel_blue.png'))
 }

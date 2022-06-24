@@ -2,8 +2,11 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const IMAGE_HEIGHT = 300
-export const IMAGE_WIDTH = 300
+const PADDING_TOP = 10
+const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
+const MAX_BOTTOM_HEIGHT = 400
+export const IMAGE_HEIGHT = Device.screenHeight - PADDING_BOTTOM - PADDING_TOP - MAX_BOTTOM_HEIGHT
+export const IMAGE_WIDTH = IMAGE_HEIGHT * 0.66
 export const IMAGE_HEIGHT_SMALL = 0
 const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
@@ -159,10 +162,11 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 40,
     backgroundColor: colors.palette.white15,
     paddingHorizontal: 30,
-    paddingTop: 10,
-    paddingBottom: Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14),
+    paddingTop: PADDING_TOP,
+    paddingBottom: PADDING_BOTTOM,
     zIndex: 90,
     justifyContent: 'space-between',
+    // maxHeight: 370,
   },
 
   TitleImage: {
