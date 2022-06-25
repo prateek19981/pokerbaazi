@@ -3,7 +3,7 @@ import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar,
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
-import { addLoginEvent, countryCode, Device, getSignInParams, images, initBranch, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
+import { addLoginEvent,addRegisterEvent, countryCode, Device,  images, initBranch,SignInMethods, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -37,8 +37,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const { navigation, route } = props
 
   const store = useStores()
-
-  const { addListenForOTP } = store.OtpStore
 
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
@@ -134,15 +132,12 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
       setErrorMsgForMobile(error.mobile[0])
     } else {
       Keyboard.dismiss()
-      trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
-      addListenForOTP()
+      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore, {
+        clicked_item_text: 'Start Playing Securely',
+        clicked_item_section: screenId,
+      })
+      store.OtpStore.addListenForOTP()
       submitLoginDetails(mobile)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
-        {
-          clicked_item_text: 'NEXT',
-          clicked_item_section: screenId,
-        }
-      )
     }
   }
 
@@ -170,13 +165,14 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
     trackCustomEvent(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
-    userData.extras = await getSignInParams()
-    const apiResp = await store.AuthStore.signInTrueCaller(userData)
-    if (apiResp && !apiResp?.error) {
-      const isLoginSuccess = await store.AuthStore.login()
-      if (isLoginSuccess) {
-        trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, store.AuthStore)
-        addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
+
+    const result = await store.AuthStore.signInTrueCaller(userData)
+
+    if (result?.success) {
+      if (result?.authType === 'login') {
+        addLoginEvent(SignInMethods.SignInTrueCaller)
+      } else {
+        addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
     else {
@@ -210,52 +206,47 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                 />
               </View>
               : <View style={styles.LoginContainer}>
-                <View>
-                  <View style={styles.InputContainer}>
-                    <View style={styles.CountryCodeContainer}>
-                      <Text style={styles.CountryCode}>{countryCode}</Text>
+                  <View>
+                    <View style={styles.InputContainer}>
+                      <View style={styles.CountryCodeContainer}>
+                        <Text style={styles.CountryCode}>{countryCode}</Text>
+                      </View>
+                      <TextInput
+                        placeholder={'Enter Mobile number'}
+                        placeholderTextColor={colors.palette.greyCC}
+                        keyboardType={'number-pad'}
+                        onChangeText={handleTextChange}
+                        style={[styles.NumberInput, styles.InputCommonText]}
+                        maxLength={MAX_LENGTH}
+                        autoFocus={false}
+                        value={mobile}
+                      />
                     </View>
-                    <TextInput
-                      placeholder={'Enter Mobile number'}
-                      placeholderTextColor={colors.palette.greyCC}
-                      keyboardType={'number-pad'}
-                      onChangeText={handleTextChange}
-                      style={[styles.NumberInput, styles.InputCommonText]}
-                      maxLength={MAX_LENGTH}
-                      autoFocus={false}
-                      value={mobile}
-                    />
-                  </View>
-                  <View style={styles.ReceiveOTPContainer}>
-                    <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
-                    {errorMsgForMobile ? <Text style={styles.ErrorText}>{errorMsgForMobile}</Text> : null}
-                    {
-                      inviteCode
-                        ? <View style={styles.InviteCodeContainer}>
-                          <Text style={styles.InviteCodeText}>
-                            {inviteCode.slice(0, 5)}...
-                          </Text>
-                          <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{ top: 5, left: 10, right: 10, bottom: 10 }}>
-                            <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
-                          </CustomTouchableOpacity>
-                        </View> : null
-                    }
-                  </View>
-                  <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} disabled={isLoading}>
-                    <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
-                    <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
-                  </CustomTouchableOpacity>
+                    <View style={styles.ReceiveOTPContainer}>
+                      <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
+                      {errorMsgForMobile ? <Text style={styles.ErrorText}>{errorMsgForMobile}</Text> : null}
+                      {
+                        inviteCode
+                          ? <View style={styles.InviteCodeContainer}>
+                            <Text style={styles.InviteCodeText}>
+                              {inviteCode.slice(0, 5)}...
+                            </Text>
+                            <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{ top: 5, left: 10, right: 10, bottom: 10 }}>
+                              <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
+                            </CustomTouchableOpacity>
+                          </View> : null
+                      }
+                    </View>
+                      <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} disabled={isLoading}>
+                        <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
+                        <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                      </CustomTouchableOpacity>
 
-                   <TruecallerAuth
-                    onSubmit={handleTrueCallerLogin}
-                    initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
-                    detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
-                    deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-                    errorStatus={truecallerErrorStatus}
-                   />
-                  <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                    <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
-                  </CustomTouchableOpacity>
+                    <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
+
+                    <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
+                    </CustomTouchableOpacity>
 
                 </View>
                 <View style={styles.BottomActionContainer}>

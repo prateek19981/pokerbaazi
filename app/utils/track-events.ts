@@ -16,19 +16,8 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 export const TRACK_EVENTS = {
-  USER_REGISTER: 'user_register',
-  USER_REGISTRATION_FAILED: 'user_registration_failed',
-  USER_LOGIN: 'user_login',
-  PAGE_LOAD: 'page_load',
-  HOME_BANNER_CLOSE: 'home_banner_close',
-  HOME_BANNER_PRESS: 'home_banner_press',
-  MORE_TAB_PRESS: 'more_tab_press',
-  PROFILE_MENU_PRESS: 'profile_menu_press',
-  KYC_BANNER_PRESS: 'kyc_banner_press',
 
-  TEMPLATE_CHAT_MESSAGE_POSTED: "template_chat_message_posted",
   RAF_INVITE_AND_EARN: "raf_invite_and_earn",
-  RAF_INVITE_AND_EARN_USER_STAYED_10S: "raf_invite_and_earn_user_stayed_10s",
   RAF_MORE_OPTIONS: "raf_more_options",
   RAF_WHATSAPP: "raf_whatsapp",
   RAF_CODE_COPY: "raf_code_copy",
@@ -47,7 +36,6 @@ export const TRACK_EVENTS = {
   CASH_GAME_SEAT_TAKEN: "cash_game_seat_taken",
   TOURNAMENT_SEAT_TAKEN: "tournament_seat_taken",
   FREE_CASH_GAME_SEAT_TAKEN: "free_cash_game_seat_taken",
-  FREE_TOURNAMENT_SEAT_TAKEN: "free_tournament_seat_taken",
   RAF_SCREEN_OPEN: "raf_screen_open",
   REGISTRATION: "registration",
   BAAZI_FAIR_PLAY_CLICK: "baazi_fair_play_click",
@@ -104,10 +92,11 @@ export const TRACK_EVENTS = {
   LOGIN_BUTTON_CLICK: 'login_button_click',
   ENTER_CODE_BUTTON_CLICK: 'enter_code_button_click',
   SIGN_UP_DETAILS_ENTERED: 'sign_up_details_entered',
-  SIGN_UP: 'sign_up',
+  SIGNUP: 'sign_up',
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',
+  SIGNUP_SUCCESS: 'SIGNUP_SUCCESS',
 
   ADD_CASH_BUTTON_CLICK: 'add_cash_button_click',
   WITHDRAW_BUTTON_CLICK: 'withdraw_button_click',
@@ -145,10 +134,10 @@ export const TRACK_EVENTS = {
   // TRUECALLER EVENTS
   TRUECALLER_INITIATED_BY_USER: "truecaller_initiated_by_user",
   TRUECALLER_DETECTED: "truecaller_detected",
-  TRUECALLER_ACCEPTED: "trucaller_accepted",
+  TRUECALLER_ACCEPTED: "truecaller_accepted",
   TRUECALLER_DENIED: "truecaller_denied",
-  TRUECALLER_LOGIN_SUCCESSFUL: "truecaller_login_succesful",
-  TRUECALLER_SIGNUP_SUCCESSFUL: "truecaller_signup_successful",
+  TRUECALLER_LOGIN_SUCCESSFUL: "login_successful_truecaller",
+  TRUECALLER_SIGNUP_SUCCESSFUL: "signup_successful_truecaller",
 
   INVITE_CODE_APPLIED_DEEPLINK: "invite_code_applied_deeplink",
   INVITE_CODE_CLICKED_CASHIER: "invite_code_clicked_cashier",
@@ -156,7 +145,6 @@ export const TRACK_EVENTS = {
   INVITE_CODE_APPLIED_CASHIER: "invite_code_applied_cashier",
   INVITE_CODE_INVALID_CASHIER: "invite_code_invalid_cashier",
 
-  ENTER_PHONE_NUMBER: "enter_phone_number",
   OTP_SENT: "otp_sent",
   OTP_VERIFICATION_UNSUCCESSFUL: "otp_verification_unsuccessful",
   OTP_VERIFICATION_SUCCESSFUL: "otp_verification_successful",
@@ -168,8 +156,6 @@ export const TRACK_EVENTS = {
   TVC_CAMPAIGN: "tvc_campaign",
 
   // Clevertap Events
-  COMPLETE_REGISTRATION: "complete_registration",
-  FIRST_DEPOSIT: "first_deposit",
   JOIN_CASH_TABLE_SUCCESS: "join_cash_table_success",
   TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess"
 }
@@ -352,6 +338,20 @@ const trackEventCleverTapOnBoard = async (userId: string|number, username: strin
   CleverTap.onUserLogin(onBoardData)
 }
 
+export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}) => {
+  const deviceParams = await getCommonParams()
+
+  CleverTap.recordEvent(eventName,
+    {
+      userName: parseString(authDetails.userNickname),
+      userId: parseString(authDetails?.userId),
+      timeStamp: Date.now(),
+      ...deviceParams,
+      ...extraParams
+    }
+  )
+}
+
 const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
     Identity: userId,
@@ -376,22 +376,8 @@ const trackEventCleverTapRegistration = async (userId: string|number, username: 
     SOURCE: '',
     LANDING_PAGE_URL: '',
   }
+  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps)
 
-  CleverTap.recordEvent('SIGNUP_SUCCESS', eventProps)
-
-}
-
-export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}) => {
-  const deviceParams = await getCommonParams()
-  CleverTap.recordEvent(eventName,
-    {
-      userName: parseString(authDetails.userNickname),
-      userId: parseString(authDetails?.userId),
-      timeStamp: Date.now(),
-      ...deviceParams,
-      ...extraParams
-    }
-  )
 }
 
 export const trackCustomEventFB = async (eventName:string, authDetails, params?:any) => {
@@ -406,19 +392,19 @@ export const trackCustomEventFB = async (eventName:string, authDetails, params?:
 
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '') => {
   const deviceParams = await getCommonParams()
-  await trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
-  await trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
-  await trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
-  await trackEventCleverTapRegistration(userId, username, user, signUpCode)
-  await trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
+  trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
+  trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams)
+  trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
+  trackEventCleverTapRegistration(userId, username, user, signUpCode)
+  trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
 }
 
 export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
-  await trackEventBranchLogin(userId, username, method, user, deviceParams)
-  await trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  await trackEventShieldLogin(userId, username, method, user, deviceParams)
-  await trackEventCleverTapOnBoard(userId, username, user)
+  trackEventBranchLogin(userId, username, method, user, deviceParams)
+  trackEventFirebaseLogin(userId, username, method, user, deviceParams)
+  trackEventShieldLogin(userId, username, method, user, deviceParams)
+  trackEventCleverTapOnBoard(userId, username, user)
 }
 //
 // export const shareBranch = async (branchUniversalObject, messageHeader, messageBody) => {

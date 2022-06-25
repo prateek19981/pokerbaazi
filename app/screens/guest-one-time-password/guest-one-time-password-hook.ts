@@ -12,7 +12,8 @@ import {
   trackCustomEvent,
   TRACK_EVENTS,
   enableBiometricsOnLogin,
-  trackEventCleverTap
+  trackEventCleverTap,
+  SignInMethods,
 } from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
@@ -77,19 +78,19 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
   const addAuthEventTracker = () => {
     switch (flowType) {
       case FlowType.SignInOtp:
-        addLoginEvent('signUpInMethods.signInPhoneNumber').then(() => {})
+        addLoginEvent(SignInMethods.SignInPhoneNumber)
         break
       case FlowType.SignInCredential:
-        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        addLoginEvent(SignInMethods.SignInCredentials)
         break
       case FlowType.SignUpOTP:
-        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code']).then(() => {})
+        addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
       case FlowType.ActivateLegacyUser:
-        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        addLoginEvent(SignInMethods.SignInCredentials)
         break
-      case FlowType.SignINTrueCaller:
-        addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
+      case FlowType.SignInTrueCaller:
+        addLoginEvent(SignInMethods.SignInTrueCaller)
     }
   }
 
@@ -146,7 +147,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
           await rootStore.AuthStore.saveCredentials(creds.userKey, creds.pass)
-        } else if (flowType === FlowType.SignInOtp) {
+        } else if ([FlowType.SignInOtp, FlowType.SignUpOTP].includes(flowType)) {
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
