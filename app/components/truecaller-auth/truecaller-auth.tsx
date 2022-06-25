@@ -76,7 +76,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   }
 
   useEffect(() => {
-    if (!isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
+    if (Device.isAndroid && !isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
       store.AuthStore.setAutoOpenTrueCallerModal(false)
       handleAuthenticate()
     }

@@ -19,6 +19,7 @@
 		5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
 		54AA154D27109A4C00297375 /* PokerSchoolSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */; };
 		54B06A77285F487C00A71EE9 /* HaptikChatBotModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */; };
+		54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 54D1E3392866EDDC00C22200 /* IOSUtils.m */; };
 		8474A30225C01FE600F49131 /* PokerBaaziStandardSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziStandardSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
@@ -78,6 +79,8 @@
 		5494BAEE26B198ED00A262D5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		5494BAF026B198ED00A262D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaptikChatBotModule.swift; sourceTree = "<group>"; };
+		54D1E3392866EDDC00C22200 /* IOSUtils.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IOSUtils.m; sourceTree = "<group>"; };
+		54D1E33A2866EDDC00C22200 /* IOSUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IOSUtils.h; sourceTree = "<group>"; };
 		61241D6CC4CEE50F1A75CE60 /* Pods-PokerBaazi.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtest.xcconfig"; sourceTree = "<group>"; };
 		6587E8849003136998C04DDB /* Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig"; sourceTree = "<group>"; };
 		6D0A8E9B679C700878F5BC08 /* Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
@@ -165,6 +168,8 @@
 		5426A19E285B856600645145 /* NativeModules */ = {
 			isa = PBXGroup;
 			children = (
+				54D1E33A2866EDDC00C22200 /* IOSUtils.h */,
+				54D1E3392866EDDC00C22200 /* IOSUtils.m */,
 				BB3BE2A2282B80B800853717 /* ShieldModule.m */,
 				BB3BE2A1282B803700853717 /* ShieldModule.h */,
 				B87ED6792836222D00045FD6 /* TruecallerAuthModule.h */,
@@ -571,6 +576,7 @@
 				84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */,
 				5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */,
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
+				54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */,
 				BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				37E334872586364A00268BED /* generate-bridging-header.swift in Sources */,

@@ -1,11 +1,10 @@
 import { ActivityIndicator, Text, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Device } from '@baazi-games/rn-utils-device'
 
 import { CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 

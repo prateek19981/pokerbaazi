@@ -99,7 +99,6 @@ export const TRACK_EVENTS = {
   SOCIAL_MEDIA_ITEM_CLICK: "social_media__ITEM__click",
   APP_APPEARANCE_CHANGE: "app_appearance_change",
 
-  // NEW EVENTS
   APP_OPEN: 'app_open',
   SIGN_UP_BUTTON_CLICK: 'sign_up_button_click',
   LOGIN_BUTTON_CLICK: 'login_button_click',
@@ -144,12 +143,12 @@ export const TRACK_EVENTS = {
   POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
 
   // TRUECALLER EVENTS
-  TRUECALLER_INITIATED_BY_USER: "Truecaller_initiated_by_User",
-  TRUECALLER_DETECTED: "Truecaller_detected",
-  TRUECALLER_ACCEPTED: "Trucaller_accepted",
-  TRUECALLER_DENIED: "Truecaller_denied",
-  TRUECALLER_LOGIN_SUCCESSFUL: "Truecaller_Login_Succesful",
-  TRUECALLER_SIGNUP_SUCCESSFUL: "Truecaller_signup_successful",
+  TRUECALLER_INITIATED_BY_USER: "truecaller_initiated_by_user",
+  TRUECALLER_DETECTED: "truecaller_detected",
+  TRUECALLER_ACCEPTED: "trucaller_accepted",
+  TRUECALLER_DENIED: "truecaller_denied",
+  TRUECALLER_LOGIN_SUCCESSFUL: "truecaller_login_succesful",
+  TRUECALLER_SIGNUP_SUCCESSFUL: "truecaller_signup_successful",
 
   INVITE_CODE_APPLIED_DEEPLINK: "invite_code_applied_deeplink",
   INVITE_CODE_CLICKED_CASHIER: "invite_code_clicked_cashier",

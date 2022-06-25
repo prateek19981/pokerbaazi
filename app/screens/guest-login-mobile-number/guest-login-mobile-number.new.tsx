@@ -241,22 +241,18 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                         </View> : null
                     }
                   </View>
-                  <CustomTouchableOpacity
-                    style={styles.StartButtonContainer}
-                    onPress={onSubmit}
-                    disabled={isLoading}
-                  >
+                  <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} disabled={isLoading}>
                     <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
                     <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
                   </CustomTouchableOpacity>
 
-                  <TruecallerAuth
+                   <TruecallerAuth
                     onSubmit={handleTrueCallerLogin}
                     initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
                     detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
                     deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
                     errorStatus={truecallerErrorStatus}
-                  />
+                   />
                   <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
                     <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
                   </CustomTouchableOpacity>

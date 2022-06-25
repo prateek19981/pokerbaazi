@@ -518,10 +518,8 @@ export const UserModel = types
       try {
         const result = yield Api.getIsUsernameAvailable({ username })
         const data = result?.msg?.response?.data || {}
-        console.log('isUsernameAvailable - 1', result)
         return { data, error: '' }
       } catch (error) {
-        console.log('isUsernameAvailable - 2', error)
         return { data: '', error: error?.message }
       }
     }),

@@ -2,12 +2,9 @@
 <Workspace
    version = "1.0">
    <FileRef
-      location = "group:/Users/bhupendrajoshi/Projects/new-poker-base/ios/PokerBaazi.xcodeproj">
+      location = "group:PokerBaazi.xcodeproj">
    </FileRef>
    <FileRef
       location = "group:Pods/Pods.xcodeproj">
-   </FileRef>
-   <FileRef
-      location = "group:PokerBaazi.xcodeproj">
    </FileRef>
 </Workspace>

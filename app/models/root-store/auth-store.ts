@@ -1203,7 +1203,9 @@ const userPassword = (self) => ({
 
   changePassword: flow(function* (creds: ChangePassword) {
     try {
-      const result = yield Api.putChangePassword(creds)
+      const commonParams = yield getCommonParams()
+
+      const result = yield Api.putChangePassword({ ...creds, ...commonParams })
       if (result.msg.status === API_OK) {
         self.rootStore.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.SUCCESS,
