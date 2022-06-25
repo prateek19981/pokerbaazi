@@ -73,14 +73,11 @@ export const styles = StyleSheet.create({
 
   RegisterBtnHitSlop: {
     bottom: 15,
-    left: 15,
-    right: 15,
     top: 15,
   },
 
   NotMemberText: {
     fontSize: 10,
-    marginRight: 18,
     color: colors.palette.greyA6A,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -246,6 +243,8 @@ export const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 14,
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   CheckImage: {
     height: 12,

@@ -208,7 +208,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   },
   ScreenHeaderContainer: {
-    backgroundColor: colors.palette.transparent,
+    backgroundColor: colors.palette.black00,
   },
   OTPTitle: {
     color: colors.palette.greyD3D,

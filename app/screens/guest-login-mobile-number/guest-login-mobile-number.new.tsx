@@ -227,10 +227,10 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
       <View style={styles.Container}>
-        <Animated.View style={styles.BgImageContainer}>
+        <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
           <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
-        </Animated.View>
+        </CustomTouchableOpacity>
 
           {
             truecallerLoading
@@ -291,7 +291,8 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       errorStatus={truecallerErrorStatus}
                     />
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>
+                      <Text style={styles.RegisterText}> T&Cs</Text>
                     </CustomTouchableOpacity>
 
                   </View>
