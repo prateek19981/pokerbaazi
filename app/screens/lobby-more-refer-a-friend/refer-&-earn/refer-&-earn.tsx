@@ -27,6 +27,7 @@ import { onShare } from '../components/share/share'
 
 import { makeStyles } from './refer-&-earn.styles'
 import { useTheme } from '@theme'
+import { WinnersTestimonials } from './components/winner-testimonials-carousel/winner-testimonials-carousel'
 
 const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
   const store = useStores()
@@ -39,6 +40,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const navigation = useNavigation()
   const { activeTab } = props
   const { referralCode, showHowItWorksSection } = store.ReferralStore
+  const { rafTestimonial = [] } = store.AppConfigStore
   const timerRef = useRef(null)
 
   const openEarnMoreModal = () => modalEarnMoreRef.current?.show()
@@ -179,6 +181,12 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
             )}
 
             {renderInviteNowButton()}
+
+            {/* Testimonial Section */}
+
+            {rafTestimonial.length ? <ScrollView showsVerticalScrollIndicator={false} style={styles.TestimonialContainer}>
+              <WinnersTestimonials testimonials={rafTestimonial} />
+            </ScrollView> : null}
 
             {/* Private Table Card */}
             {renderBottomBanner('image_byot', 'Start a Private Table', () => handleNavigation('HomePrivateGames'))}

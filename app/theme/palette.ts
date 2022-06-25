@@ -405,6 +405,7 @@ export const palette = {
   blue4F: '#4FC6F3',
   blue77: '#7761FF',
   blue1E: '#1ED6FF',
+  blue9C: '#C9DBFF',
 
   red: '#FF0000',
   red45: '#DD4545',
@@ -500,4 +501,8 @@ export const palette = {
   silver: '#5D5D5D',
   golden: '#766300',
   platinum: '#3F3F3F',
+
+  primaryColor: '#0076E3',
+
+
 }
