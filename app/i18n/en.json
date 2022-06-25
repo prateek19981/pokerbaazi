@@ -312,7 +312,8 @@
     "socialFacebook": "FACEBOOK",
     "socialGoogle": "GOOGLE",
     "socialApple": "APPLE",
-    "autoLogin": "AUTO_LOGIN"
+    "autoLogin": "AUTO_LOGIN",
+    "signInTrueCaller": "TRUE_CALLER"
   },
   "emptyStateMessages": {
     "noTournamentsAvailableHeading": "No tournaments available",

@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, trackCustomEvent, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
@@ -99,7 +99,7 @@ const authSessionActions = (self) => ({
         // const profileResponse = yield Api.getProfileDetails(params)
         // self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
 
-        if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
+        if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
         self.userId = Number(user.uid)
         self.isLoggedIn = true
         self.isGameLoggedIn = false
@@ -364,7 +364,7 @@ const authSessionActions = (self) => ({
                 return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
-              if (autoLogin) addLoginEvent('signUpInMethods.autoLogin').then(() => {})
+              if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
@@ -839,6 +839,8 @@ const authSignUpInOTP = (self) => ({
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
         if (!apiStatus?.error) {
           Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
+          trackCustomEvent(TRACK_EVENTS.OTP_SENT, self)
+          trackEventCleverTap(TRACK_EVENTS.OTP_SENT, self)
           return ({ 'mfa_flow': 'CUSTOM_MFA' })
         } else {
           const error = apiStatus.error
@@ -953,13 +955,23 @@ const authSignUpInOTP = (self) => ({
   signInTrueCaller: flow(function* (userData: Record<any, any>) {
     try {
       Sentry.addBreadcrumb(`Trying to sign-in using Truecaller`)
-      if (self.referralCode) {
-        userData.extras['sign_up_code'] = self.referralCode
-      }
+      userData.extras = yield getSignInParams()
+
+      if (self.referralCode) userData.extras.sign_up_code = self.referralCode
+
       const result = yield Api.postUserSignInTrueCaller(userData)
       const response = self.validateResponse(result.msg)
+
       if (response?.data && !response?.error) {
-        return self.makeFirebaseSession(response.data)
+        yield self.makeFirebaseSession(response.data)
+        const success = yield self.login()
+        const decodedData = parseJwt(response.data)
+
+        return {
+          success,
+          authType: decodedData?.claims?.cst_auth_type
+        }
+
       } else {
         const apiError = response.error
         self.handleError(apiError, 'signInTruecallerFailed', 'signInTruecaller')
