@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { countryCode, Device, FlowType, MfaType, trackCustomEvent, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { countryCode, Device, FlowType, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
@@ -13,8 +13,6 @@ export const useLoginMobile = () => {
     setLoading(true)
     try {
       const apiStatus = await signInSendOtp(phone, countryCode)
-      trackCustomEvent(TRACK_EVENTS.OTP_SENT, rootStore.AuthStore)
-      trackEventCleverTap(TRACK_EVENTS.OTP_SENT, rootStore.AuthStore)
       setLoading(false)
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {

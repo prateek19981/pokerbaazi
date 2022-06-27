@@ -3,10 +3,18 @@ export enum FlowType {
   ActivateLegacyUser = "ACTIVATE_LEGACY_USER",
   SignInCredential = "SIGN_IN_CREDENTIAL",
   SignUpOTP = "SIGN_UP_OTP",
-  SignINTrueCaller = "SIGN_IN_TRUECALLER"
+  SignInTrueCaller = "SIGN_IN_TRUECALLER"
 }
 
 export enum MfaType {
   FirebaseMfa = "FIREBASE_MFA",
   CustomMfa = "CUSTOM_MFA"
+}
+
+export const SignInMethods = {
+  SignInPhoneNumber: "signUpInMethods.signInPhoneNumber",
+  SignInCredentials: "signUpInMethods.signInCredentials",
+  SignUpNormal: "signUpInMethods.signUpNormal",
+  SignInTrueCaller: "signUpInMethods.signInTrueCaller",
+  AutoLogin: "signUpInMethods.autoLogin"
 }

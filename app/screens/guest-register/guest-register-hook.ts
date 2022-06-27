@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
-import { addRegisterEvent, countryCode, Device, FlowType, getSignUpParams, MfaType } from '@utils'
+import { addRegisterEvent, countryCode, Device, FlowType, getSignUpParams, MfaType, SignInMethods } from '@utils'
 import { useStores } from '@models'
 
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -36,7 +36,7 @@ export const useRegisterHook = () => {
       const isLoginSuccess = await store.AuthStore.login()
       if (isLoginSuccess) {
         setSuccessful(true)
-        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code'], screenId)
+        addRegisterEvent(SignInMethods.SignUpNormal, creds.extras['sign_up_code'], screenId)
       }
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
       setSuccessful(true)

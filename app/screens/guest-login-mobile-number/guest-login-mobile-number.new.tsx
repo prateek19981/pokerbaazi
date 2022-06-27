@@ -20,11 +20,12 @@ import {
 } from '@components'
 import {
   addLoginEvent,
+  addRegisterEvent,
   countryCode,
   Device,
-  getSignInParams,
   images,
   initBranch,
+  SignInMethods,
   TRACK_EVENTS,
   trackCustomEvent,
   trackEventCleverTap,
@@ -65,7 +66,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const { navigation, route } = props
 
   const store = useStores()
-  const { addListenForOTP } = store.OtpStore
+
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
@@ -74,17 +75,16 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const [truecallerErrorStatus, setTruecallerErrorStatus] = useState(false)
 
   const { signUpCode = '' } = route?.params || {}
-  const stores = useStores()
   const branchUnsubscribe = useRef(null)
 
   useEffect(() => {
     if (signUpCode) {
       setInviteCode(signUpCode)
       store.AuthStore.setReferralCode(signUpCode)
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, stores.AuthStore, {
+      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
         invite_code: signUpCode || ''
       })
-      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, stores.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
         invite_code: signUpCode || ''
       })
     }
@@ -160,15 +160,12 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
       setErrorMsgForMobile(error.mobile[0])
     } else {
       Keyboard.dismiss()
-      trackCustomEvent(TRACK_EVENTS.ENTER_PHONE_NUMBER, store.AuthStore)
-      addListenForOTP()
+      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore, {
+        clicked_item_text: 'Start Playing Securely',
+        clicked_item_section: screenId,
+      })
+      store.OtpStore.addListenForOTP()
       submitLoginDetails(mobile)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
-        {
-          clicked_item_text: 'NEXT',
-          clicked_item_section: screenId,
-        }
-      )
     }
   }
 
@@ -196,13 +193,14 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
     trackCustomEvent(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
-    userData.extras = await getSignInParams()
-    const apiResp = await stores.AuthStore.signInTrueCaller(userData)
-    if (apiResp && !apiResp?.error) {
-      const isLoginSuccess = await stores.AuthStore.login()
-      if (isLoginSuccess) {
-        trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, store.AuthStore)
-        addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
+
+    const result = await store.AuthStore.signInTrueCaller(userData)
+
+    if (result?.success) {
+      if (result?.authType === 'login') {
+        addLoginEvent(SignInMethods.SignInTrueCaller)
+      } else {
+        addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
     else {
@@ -267,22 +265,13 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                           </View> : null
                       }
                     </View>
-                      <CustomTouchableOpacity
-                        style={styles.StartButtonContainer}
-                        onPress={onSubmit}
-                        disabled={isLoading}
-                      >
+                      <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} disabled={isLoading}>
                         <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
                         <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
                       </CustomTouchableOpacity>
 
-                    <TruecallerAuth
-                      onSubmit={handleTrueCallerLogin}
-                      initiatedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)}
-                      detectedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)}
-                      deniedEvent={() => trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)}
-                      errorStatus={truecallerErrorStatus}
-                    />
+                    <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
+
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
                       <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>
                       <Text style={styles.RegisterText}> T&Cs</Text>
