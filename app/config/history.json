@@ -1,5 +1,17 @@
 [
   {
+    "time": "2022-06-27T07:21:55.803Z",
+    "version": "2.2.126+staging-test.hard",
+    "changes": [
+      "Haptik chatbot implemented",
+      "How to play poker modal added",
+      "RAF caraousal added",
+      "Bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.126.apk"
+  },
+  {
     "time": "2022-06-25T14:06:37.938Z",
     "version": "2.2.125+release.hard",
     "changes": [
