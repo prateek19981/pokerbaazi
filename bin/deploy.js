@@ -175,7 +175,10 @@ async function enquireUser() {
     type: 'editor',
     name: 'changes',
     message: 'What are the changes introduced by this update?\n\n',
-    default: () => console.log(''), // Adds a line break
+    default: () => {
+      console.log('') // Adds a line break
+      return 'Performance improvements & bug fixes'
+    },
     filter: (text) => {
       const list = text.split('\n').map(line => line.trim()).filter(line => line.length)
       changesList.push(...list)
