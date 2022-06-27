@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "p-b-brand-splash.jpg",
+      "filename" : "p-b-shahid-splash.jpg",
       "idiom" : "iphone",
       "scale" : "1x"
     },
     {
-      "filename" : "p-b-brand-splash@2x.jpg",
+      "filename" : "p-b-shahid-splash@2x.jpg",
       "idiom" : "iphone",
       "scale" : "2x"
     },
     {
-      "filename" : "p-b-brand-splash@3x.jpg",
+      "filename" : "p-b-shahid-splash@3x.jpg",
       "idiom" : "iphone",
       "scale" : "3x"
     }
