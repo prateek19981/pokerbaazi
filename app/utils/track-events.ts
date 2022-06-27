@@ -84,6 +84,8 @@ export const TRACK_EVENTS = {
   TINY_CAROUSEL_CLICKED: "TINY_CAROUSEL_CLICKED",
   HOME_SCREEN_ITEM_CLICKED: "HOME_SCREEN_ITEM_CLICKED",
   RECENTLY_PLAYED_CASH_ITEM_CLICKED: "RECENTLY_PLAYED_CASH_ITEM_CLICKED",
+  HOW_TO_PLAY_POKER_CLICKED: "HOW_TO_PLAY_POKER_CLICKED",
+
   SOCIAL_MEDIA_ITEM_CLICK: "social_media__ITEM__click",
   APP_APPEARANCE_CHANGE: "app_appearance_change",
 
@@ -157,7 +159,8 @@ export const TRACK_EVENTS = {
 
   // Clevertap Events
   JOIN_CASH_TABLE_SUCCESS: "join_cash_table_success",
-  TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess"
+  TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess",
+
 }
 
 const parseString = (value:any) => {

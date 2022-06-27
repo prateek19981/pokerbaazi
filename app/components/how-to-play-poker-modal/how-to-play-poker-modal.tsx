@@ -83,7 +83,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   useEffect(() => {
     if (showHowToPlayPokerModal) {
-      trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_CLICKED, store.AuthStore)
     }
   }, [showHowToPlayPokerModal])
 

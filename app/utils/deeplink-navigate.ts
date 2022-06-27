@@ -80,6 +80,10 @@ export const deeplinkNavigate = async (navigation, item, store) => {
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }
+  } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
+    if (item.redirectionParams.redirectionUrl === 'HOW_TO_PLAY_POKER') {
+      store.AppStateStore.setShowHowToPlayPokerModal(true)
+    }
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {
