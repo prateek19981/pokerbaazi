@@ -4,10 +4,6 @@ import { Device } from '@utils'
 
 const PADDING_TOP = 10
 const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
-const MAX_BOTTOM_HEIGHT = 400
-export const IMAGE_HEIGHT = Device.screenHeight - PADDING_BOTTOM - PADDING_TOP - MAX_BOTTOM_HEIGHT
-export const IMAGE_WIDTH = IMAGE_HEIGHT * 0.66
-export const IMAGE_HEIGHT_SMALL = 0
 const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
 
@@ -167,8 +163,8 @@ export const styles = StyleSheet.create({
   },
 
   TitleImage: {
-    height: IMAGE_HEIGHT,
-    width: IMAGE_WIDTH,
+    height: '85%',
+    width: '100%',
   },
 
   TitleLogo: {
