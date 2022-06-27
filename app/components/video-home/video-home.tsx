@@ -8,15 +8,24 @@ import { Logger } from '@baazi-games/rn-services-logger/index'
 import Video from 'react-native-video'
 import FullScreenIcon from './assets/full-screen-icon.svg'
 import CloseIcon from './assets/close-icon.svg'
+import { useStores } from '@models'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
+  const store = useStores()
+
+  const homeVideoConfig = store.AppStaticConfigStore.homeVideoConfig
+  const videoAspectRatio = homeVideoConfig.videoAspectRatio
+  const videoWidth = 200
+  const videoHeight = Math.round(videoWidth / videoAspectRatio)
 
   const videoRef = useRef(null)
-  const [isBuffering, setIsBuffering] = useState(true)
+  const [isBuffering, setIsBuffering] = useState(false)
   const [isClosed, setIsClosed] = useState(false)
+  const [isMaximised, setIsMaximised] = useState(false)
 
   const onBuffer = useCallback((state) => {
     Logger.info('state', state)
@@ -29,6 +38,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
+    setIsClosed(true)
   }, [])
 
   const onVideoProgress = useCallback((progress) => {
@@ -36,26 +46,37 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
   }, [])
 
   const onFullScreen = () => {
-    videoRef?.current.presentFullscreenPlayer()
-    videoRef?.current.seek(0)
+    if (Device.isAndroid) {
+      if (!isMaximised) {
+        videoRef?.current.seek(0)
+      }
+      setIsMaximised(!isMaximised)
+    } else {
+      videoRef?.current.presentFullscreenPlayer()
+      videoRef?.current.seek(0)
+    }
   }
 
-  if (isClosed) {
+  if (!homeVideoConfig.videoUrl || isClosed || !homeVideoConfig.videoEnabled) {
     return null
   }
 
   return (
-    <View style={styles.VideoContainer}>
-      <Video source={{ uri: "https://mobile.alphabetabox.com/config/assets/videos/brand-video.mp4" }} // Can be a URL or a local file.
-        ref={videoRef} // Store reference
-        onBuffer={onBuffer} // Callback when remote video is buffering
-        onError={onError} // Callback when video cannot be loaded
-        onVideoProgress={onVideoProgress}
+    <View style={[
+      isMaximised ? styles.VideoContainerFull : styles.VideoContainer,
+      { width: isMaximised ? Device.screenWidth : videoWidth, height: isMaximised ? Device.screenHeight : videoHeight }
+    ]}>
+      <Video
+        source={{ uri: homeVideoConfig.videoUrl }}
+        ref={videoRef}
+        onBuffer={onBuffer}
+        onError={onError}
+        // onProgress={onVideoProgress}
         style={styles.VideoStyle}
         paused={false}
         muted={false}
         repeat={true}
-        pictureInPicture={true}
+        resizeMode={'cover'}
       />
       <CustomTouchableOpacity style={styles.PlayStyle} onPress={() => setIsClosed(true)}>
         <CloseIcon width={18} height={18} />
@@ -65,8 +86,8 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
       </CustomTouchableOpacity>
       {isBuffering
         ? <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'large'} color={colors.palette.white}/>
-          </View>
+          <ActivityIndicator size={'large'} color={colors.palette.white}/>
+        </View>
         : null
       }
     </View>

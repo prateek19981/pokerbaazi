@@ -26,6 +26,7 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
 import { updateUsernameHomeTileConfig } from './update-username_home-tile'
+import { homeVideoConfig } from './home-video-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -49,7 +50,8 @@ export const AppStaticConfigData = {
   biometricsConfig,
   practiceGamesConfig,
   cashGameTagConfig,
-  updateUsernameHomeTileConfig
+  updateUsernameHomeTileConfig,
+  homeVideoConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -90,7 +92,8 @@ export const AppStaticConfigModel = types
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
-    updateUsernameHomeTileConfig: types.frozen<any>(AppStaticConfigData.updateUsernameHomeTileConfig)
+    updateUsernameHomeTileConfig: types.frozen<any>(AppStaticConfigData.updateUsernameHomeTileConfig),
+    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig)
 
   })
   .extend(withRootStore)
@@ -147,6 +150,7 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
       try {
+        self.homeVideoConfig = homeVideoConfig
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
@@ -188,6 +192,8 @@ export const AppStaticConfigModel = types
           if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
           if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+
+          if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
