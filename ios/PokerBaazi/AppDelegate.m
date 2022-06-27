@@ -94,7 +94,7 @@
   if([appType isEqualToString : @"school"]){
     [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
   } else {
-    [RNBootSplash initWithStoryboard:@"PokerBaaziStandardSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PBShahidSplash" rootView:rootView];
   }
 
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];

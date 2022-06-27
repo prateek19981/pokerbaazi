@@ -7,7 +7,7 @@ const BUTTON_HEIGHT = 48
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScreenHeaderContainer: {
-    backgroundColor: colors.transparent
+    backgroundColor: colors.palette.black00
   } as ViewStyle,
 
   CardWrapper: {
@@ -147,7 +147,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    opacity: 0.7
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   NextText: {

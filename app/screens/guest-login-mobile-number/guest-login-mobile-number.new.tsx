@@ -1,9 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Animated,
+  Keyboard,
+  KeyboardAvoidingView,
+  StatusBar,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
-import { addLoginEvent,addRegisterEvent, countryCode, Device,  images, initBranch,SignInMethods, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
+import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -11,16 +20,15 @@ import { translate } from '@translate'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
-import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
+import { styles } from './guest-login-mobile-number.new.styles'
 
 interface Props {
   navigation: any,
   route: any
 }
 
-const screenId = 'GuestLoginMobileNumberNew'
-
 const MAX_LENGTH = 10
+const screenId = 'GuestLoginMobileNumberNew'
 
 const signInConstraints = {
   mobile: {
@@ -47,8 +55,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   const { signUpCode = '' } = route?.params || {}
 
-  const keyboardHeight = useRef(new Animated.Value(0)).current
-  const imageHeight = useRef(new Animated.Value(IMAGE_HEIGHT)).current
   const imageOpacity = useRef(new Animated.Value(1)).current
   const imageLogoOpacity = useRef(new Animated.Value(0)).current
 
@@ -80,16 +86,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
       const animateViews = (keyboardOpening, event) => {
         Animated.parallel([
-          Animated.timing(keyboardHeight, {
-            useNativeDriver: false,
-            duration: event.duration,
-            toValue: keyboardOpening ? event.endCoordinates.height : 0
-          }),
-          Animated.timing(imageHeight, {
-            useNativeDriver: false,
-            duration: event.duration,
-            toValue: keyboardOpening ? IMAGE_HEIGHT_SMALL : IMAGE_HEIGHT
-          }),
           Animated.timing(imageOpacity, {
             useNativeDriver: false,
             duration: event.duration,
@@ -190,10 +186,10 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
         <View style={styles.Container}>
-          <Animated.View style={styles.BgImageContainer}>
-            <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_5']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
+          <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+            <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
             <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
-          </Animated.View>
+          </CustomTouchableOpacity>
 
           {
             truecallerLoading
@@ -245,7 +241,8 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                     <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
 
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>
+                      <Text style={styles.RegisterText}> T&Cs</Text>
                     </CustomTouchableOpacity>
 
                 </View>

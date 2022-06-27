@@ -72,7 +72,7 @@ export const UpdateUsernameTileView = observer(() => {
 
   const TileView = () => (
     <View style={styles.ImageBgContentContainer}>
-      <CustomImage resizeMode={'contain'} source={images['update_username_avatar']} style={styles.WinningHeaderIcon} />
+      <CustomImage resizeMode={'contain'} source={images['image_avatar_18']} style={styles.WinningHeaderIcon} />
       <View style={styles.WinningTitleContainer}>
         <Text style={styles.TitleText}>Hey, change your username?</Text>
         <Text style={styles.WinningSubTitleText}>{`${userNickname} is your current username.`}</Text>

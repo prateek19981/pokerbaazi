@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScreenHeaderContainer: {
-    backgroundColor: colors.transparent
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   ContentContainer: {
@@ -89,7 +89,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: 9,
     paddingBottom: 8,
     borderRadius: 5,
-    opacity: 0.7
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   ButtonRadius: {

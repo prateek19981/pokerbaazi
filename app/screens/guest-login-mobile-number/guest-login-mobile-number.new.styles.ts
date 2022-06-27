@@ -2,9 +2,8 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const IMAGE_HEIGHT = 300
-export const IMAGE_WIDTH = 300
-export const IMAGE_HEIGHT_SMALL = 0
+const PADDING_TOP = 10
+const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
 const BORDER_RADIUS = 6
 const BUTTON_HEIGHT = 48
 
@@ -70,14 +69,11 @@ export const styles = StyleSheet.create({
 
   RegisterBtnHitSlop: {
     bottom: 15,
-    left: 15,
-    right: 15,
     top: 15,
   },
 
   NotMemberText: {
     fontSize: 10,
-    marginRight: 18,
     color: colors.palette.greyA6A,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -159,15 +155,16 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 40,
     backgroundColor: colors.palette.white15,
     paddingHorizontal: 30,
-    paddingTop: 10,
-    paddingBottom: Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14),
+    paddingTop: PADDING_TOP,
+    paddingBottom: PADDING_BOTTOM,
     zIndex: 90,
     justifyContent: 'space-between',
+    // maxHeight: 370,
   },
 
   TitleImage: {
-    height: IMAGE_HEIGHT,
-    width: IMAGE_WIDTH,
+    height: '85%',
+    width: '100%',
   },
 
   TitleLogo: {
@@ -242,6 +239,8 @@ export const styles = StyleSheet.create({
     marginTop: 24,
     marginBottom: 14,
     alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
   },
   CheckImage: {
     height: 12,
