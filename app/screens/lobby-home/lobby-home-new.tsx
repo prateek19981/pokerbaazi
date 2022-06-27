@@ -170,7 +170,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         bannerType: sectionName
       }
     )
-    deeplinkNavigate(navigation, data, store)
+    deeplinkNavigate(navigation, data, store, sectionName)
   }
 
   const navigateToNotifications = () => {

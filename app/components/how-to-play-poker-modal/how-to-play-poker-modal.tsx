@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -18,15 +18,15 @@ import { makeStyles } from './how-to-play-poker-modal.styles'
 interface HowToPlayPokerModalProps {}
 
 const data = [
-  { imageSource: images['image_poker_learning_1'], showProgress: true },
-  { imageSource: images['image_poker_learning_2'], showProgress: true },
-  { imageSource: images['image_poker_learning_3'], showProgress: true },
-  { imageSource: images['image_poker_learning_4'], showProgress: true },
-  { imageSource: images['image_poker_learning_5'], showProgress: true },
-  { imageSource: images['image_poker_learning_6'], showProgress: true },
-  { imageSource: images['image_poker_learning_7'], showProgress: true },
-  { imageSource: images['image_poker_learning_8'], showProgress: true },
-  { imageSource: images['image_poker_learning_9'], showProgress: false },
+  { imageSource: images['image_poker_learning_1'] },
+  { imageSource: images['image_poker_learning_2'] },
+  { imageSource: images['image_poker_learning_3'] },
+  { imageSource: images['image_poker_learning_4'] },
+  { imageSource: images['image_poker_learning_5'] },
+  { imageSource: images['image_poker_learning_6'] },
+  { imageSource: images['image_poker_learning_7'] },
+  { imageSource: images['image_poker_learning_8'] },
+  { imageSource: images['image_poker_learning_9'] },
 ]
 
 const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observer(() => {
@@ -41,10 +41,10 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const imageRefs = useRef([]).current
+  const currentImageIndexRef = useRef(0)
 
   const progress = Math.round(100 / data.length) * (currentImageIndex)
 
-  const currentItem = data[currentImageIndex]
   const isFirstItem = currentImageIndex === 0
   const isSecondImage = currentImageIndex === 1
   const isLastItem = currentImageIndex === data.length - 1
@@ -52,18 +52,27 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const onPreviousPress = useCallback(() => {
     if (currentImageIndex) {
       setCurrentImageIndex(currentImageIndex - 1)
+      currentImageIndexRef.current = currentImageIndexRef.current - 1
     }
   }, [currentImageIndex])
 
   const onNextPress = useCallback(() => {
     if (currentImageIndex < data.length - 1) {
       setCurrentImageIndex(currentImageIndex + 1)
+      currentImageIndexRef.current = currentImageIndexRef.current + 1
     }
   }, [currentImageIndex])
 
   const closeTutorial = useRef(() => {
     store.AppStateStore.setShowHowToPlayPokerModal(false)
     setCurrentImageIndex(0)
+  }).current
+
+  const onSkipPress = useRef(() => {
+    closeTutorial()
+    const eventData = { screenNumber: currentImageIndexRef.current }
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
+    trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
   }).current
 
   const onOpenTablesPress = useRef(() => {
@@ -81,12 +90,6 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
       store.AppStateStore.setShowInitialHowToPlayPoker(false)
     }
   }, [])
-
-  useEffect(() => {
-    if (showHowToPlayPokerModal) {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_CLICKED, store.AuthStore)
-    }
-  }, [showHowToPlayPokerModal])
 
   useEffect(() => {
     imageRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
@@ -117,7 +120,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
         <View style={styles.InnerContainer}>
           {
-            currentItem.showProgress ? (
+            !isLastItem ? (
               <ProgressBar
                 progress={progress}
                 width={Device.screenWidth}
@@ -131,14 +134,14 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
             size={24}
             color={colors.palette.greyBDB}
             style={styles.CrossIcon}
-            onPress={closeTutorial}
+            onPress={onSkipPress}
           />
         </View>
         <>
           {
             isFirstItem ? (
               <View style={styles.FirstScreenButtonContainer}>
-                <Text style={styles.SkipTutorial} onPress={closeTutorial}>Skip Tutorial</Text>
+                <Text style={styles.SkipTutorial} onPress={onSkipPress}>Skip Tutorial</Text>
                 <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
                   <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
                 </CustomTouchableOpacity>
@@ -164,11 +167,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
                 <View style={styles.SlideButtonTextContainer}>
                   {isSecondImage ? (
                     <>
-                      <CustomImage
-                        source={images['image_poker_learning_previous']}
-                        height={43.15}
-                        width={76}
-                      />
+                      <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
                       <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
                     </>
                   ) : null}

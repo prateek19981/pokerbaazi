@@ -1,4 +1,6 @@
 import { Alert, Linking } from 'react-native'
+import { Device } from '@baazi-games/rn-utils-device'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 import { config } from '@config'
 import { colors } from '@theme'
@@ -6,9 +8,8 @@ import { GAME_LIST_TYPE } from '@constants'
 import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
-import { Device } from '@baazi-games/rn-utils-device'
 import { openFullInternalBrowser } from './in-app-browser'
-import { parseBool } from '@baazi-games/js-common-utils'
+import { TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from './track-events'
 
 const isAlert = (item) => {
   if (
@@ -21,14 +22,14 @@ const isAlert = (item) => {
   return false
 }
 
-export const deeplinkNavigate = async (navigation, item, store) => {
+export const deeplinkNavigate = async (navigation, item, store, source = '') => {
   const isLoggedIn = store.AuthStore.isLoggedIn
 
   if (isAlert(item)) {
     return
   }
 
-  if (item.redirectionType === "CHAT_BOT") {
+  if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes('CHAT_BOT')) {
     const { personalInformation } = store.UserStore
     const { uuid, username, mobile, email } = personalInformation
     const { chatBotConfig } = store.AppStaticConfigStore
@@ -43,15 +44,18 @@ export const deeplinkNavigate = async (navigation, item, store) => {
         showHeader: false,
       })
     }
+    return
   }
 
   if (item.redirectionType && item.redirectionType === "EXIT") {
     navigation.goBack()
     return
   }
+
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
+
   let canNavigate = true
   if (isLoggedIn) {
     if (
@@ -101,6 +105,8 @@ export const deeplinkNavigate = async (navigation, item, store) => {
   } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
 
     if (item.redirectionParams.redirectionUrl === 'HOW_TO_PLAY_POKER') {
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
+      trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
       store.AppStateStore.setShowHowToPlayPokerModal(true)
     }
 

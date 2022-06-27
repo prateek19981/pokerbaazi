@@ -180,14 +180,18 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         }
         <View style={styles.PaddingBottom} />
       </ScrollView>
-      <CardView style={styles.NeedHelpContainer}>
-        <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-          style={styles.NeedHelp}
-          onPress={openChatBot}>
-          <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <Text style={styles.LabelNeedHelp}>Chat with us</Text>
-        </CustomTouchableOpacity>
-      </CardView>
+      {
+        userNickname ? (
+          <CardView style={styles.NeedHelpContainer}>
+            <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+              style={styles.NeedHelp}
+              onPress={openChatBot}>
+              <Icon name={'more-help'} size={18} color={colors.palette.white} />
+              <Text style={styles.LabelNeedHelp}>Chat with us</Text>
+            </CustomTouchableOpacity>
+          </CardView>
+        ) : null
+      }
     </View>
   )
 })

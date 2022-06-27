@@ -196,6 +196,8 @@ export const AppStaticConfigModel = types
 
           if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 
+          if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
+
           if (homeConfig) {
             const sections = [...homeConfig.sections]
             if (self.leaderboardConfig.showBannerOnHome) {

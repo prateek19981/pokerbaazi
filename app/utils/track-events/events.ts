@@ -75,7 +75,6 @@ export const TRACK_EVENTS = {
   TINY_CAROUSEL_CLICKED: "TINY_CAROUSEL_CLICKED",
   HOME_SCREEN_ITEM_CLICKED: "HOME_SCREEN_ITEM_CLICKED",
   RECENTLY_PLAYED_CASH_ITEM_CLICKED: "RECENTLY_PLAYED_CASH_ITEM_CLICKED",
-  HOW_TO_PLAY_POKER_CLICKED: "HOW_TO_PLAY_POKER_CLICKED",
 
   SOCIAL_MEDIA_ITEM_CLICK: "social_media__ITEM__click",
   APP_APPEARANCE_CHANGE: "app_appearance_change",
@@ -126,6 +125,8 @@ export const TRACK_EVENTS = {
   TRUECALLER_DENIED: "truecaller_denied",
   TRUECALLER_LOGIN_SUCCESSFUL: "login_successful_truecaller",
   TRUECALLER_SIGNUP_SUCCESSFUL: "signup_successful_truecaller",
+  HOW_TO_PLAY_POKER_STARTED: "how_to_play_started",
+  HOW_TO_PLAY_POKER_SKIPPED: "How_to_play_skipped",
 
   INVITE_CODE_APPLIED_DEEPLINK: "invite_code_applied_deeplink",
   INVITE_CODE_CLICKED_CASHIER: "invite_code_clicked_cashier",
