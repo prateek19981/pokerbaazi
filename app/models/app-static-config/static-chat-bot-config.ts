@@ -1,3 +1,3 @@
 export const chatBotConfig = {
-  enabled: true
+  haptikEnabled: true
 }

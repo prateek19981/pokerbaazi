@@ -40,3 +40,7 @@ export const parseJwt = (token) => {
   }
   return null
 }
+
+export const parseString = (value:any) => {
+  return String(value ?? '')
+}

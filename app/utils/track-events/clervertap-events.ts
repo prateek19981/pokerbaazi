@@ -1,0 +1,59 @@
+import { CleverTap } from '../../services/clevertap'
+import { getCommonParams } from '../oauth-params'
+import { parseString } from '../helper'
+import { TRACK_EVENTS } from './events'
+
+export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+  const onBoardData: any = {
+    Identity: userId,
+    Name: username,
+    Email: user?.email || '',
+    Phone: user?.phoneNumber || '',
+    medium: 'App',
+    signUpCode: signUpCode || ''
+  }
+
+  CleverTap.onUserLogin(onBoardData)
+}
+
+export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}) => {
+  const deviceParams = await getCommonParams()
+
+  CleverTap.recordEvent(eventName,
+    {
+      userName: parseString(authDetails.userNickname),
+      userId: parseString(authDetails?.userId),
+      timeStamp: Date.now(),
+      ...deviceParams,
+      ...extraParams
+    }
+  )
+}
+
+export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+  const onBoardData: any = {
+    Identity: userId,
+    Name: username,
+    Email: user?.email || '',
+    Phone: user?.phoneNumber || '',
+    signUpCode: signUpCode || '',
+    medium: 'App'
+  }
+
+  CleverTap.onUserLogin(onBoardData)
+
+  const eventProps: any = {
+    USER_ID: onBoardData.Identity,
+    USERNAME: onBoardData.Name,
+    EMAIL: onBoardData.Email,
+    PHONE: onBoardData.Phone,
+    SIGN_UP_CODE: onBoardData.signUpCode,
+    ON_BOARDING_MEDIUM: onBoardData.medium,
+    MODE: '',
+    CHANNEL: '',
+    SOURCE: '',
+    LANDING_PAGE_URL: '',
+  }
+  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps)
+
+}

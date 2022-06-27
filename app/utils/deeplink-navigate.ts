@@ -3,6 +3,7 @@ import { Alert, Linking } from 'react-native'
 import { config } from '@config'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
+import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
 import { Device } from '@baazi-games/rn-utils-device'
@@ -25,6 +26,23 @@ export const deeplinkNavigate = async (navigation, item, store) => {
 
   if (isAlert(item)) {
     return
+  }
+
+  if (item.redirectionType === "CHAT_BOT") {
+    const { personalInformation } = store.UserStore
+    const { uuid, username, mobile, email } = personalInformation
+    const { chatBotConfig } = store.AppStaticConfigStore
+
+    if (chatBotConfig?.haptikEnabled) {
+      ChatBot.startChat(uuid, username, mobile, email)
+    } else {
+      const queryString = store.UserStore.getProfileQueryString()
+      navigation.navigate('BrowserView', {
+        uri: `${config.CHAT_WITH_US}?${queryString}`,
+        title: 'Helpdesk',
+        showHeader: false,
+      })
+    }
   }
 
   if (item.redirectionType && item.redirectionType === "EXIT") {
@@ -81,9 +99,11 @@ export const deeplinkNavigate = async (navigation, item, store) => {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }
   } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
+
     if (item.redirectionParams.redirectionUrl === 'HOW_TO_PLAY_POKER') {
       store.AppStateStore.setShowHowToPlayPokerModal(true)
     }
+
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {

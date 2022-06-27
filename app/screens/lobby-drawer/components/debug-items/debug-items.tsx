@@ -1,45 +1,31 @@
 import { Text } from 'react-native'
-import React, { useCallback, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { Device, images } from '@utils'
-import { ChatBot, Logger } from '@services'
-import { config } from '@config'
+import { deeplinkNavigate, Device, images } from '@utils'
+import { Logger } from '@services'
 
 import { makeStyles } from './debug-items.styles'
 
 export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => {
   const store = useStores()
+  const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, chatBotConfig } = store.AppStaticConfigStore
-  const { personalInformation } = store.UserStore
+  const { rewardsConfig, zoomGameConfig, biometricsConfig } = store.AppStaticConfigStore
 
   const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
 
-  const openChatBot = useCallback(() => {
-    const { uuid, username, mobile, email } = personalInformation
+  const openChatBot = useRef(() => {
     closeDrawer?.()
-    if (chatBotConfig.enabled) {
-      ChatBot.startChat(uuid, username, mobile, email)
-    } else {
-      navigateToScreen('BrowserView', {
-        uri: config.CHAT_BOT_URL
-          .replace('__AUTH_CODE__', username)
-          .replace('__USERNAME__', username)
-          .replace('__EMAIL__', email)
-          .replace('__MOBILE__', mobile)
-          .replace('__AUTH_ID__', uuid),
-        title: 'Chat Bot',
-        showHeader: false
-      })
-    }
-  }, [personalInformation, chatBotConfig])
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
 
   const onPressToggleLogs = useRef(() => {
     Logger.toggleLogs()

@@ -6,9 +6,8 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, deeplinkNavigate, images } from '@utils'
 import { useStores } from '@models'
-import { ChatBot } from '@services'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 
@@ -64,6 +63,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
   }
+
+  const openChatBot = useRef(() => {
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
 
   const RenderProfileComponent = ({ item }) => {
     return (
@@ -180,7 +183,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       <CardView style={styles.NeedHelpContainer}>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
-          onPress={() => ChatBot.startChat(personalInformation?.uuid, personalInformation?.username, personalInformation?.mobile, personalInformation?.email)}>
+          onPress={openChatBot}>
           <Icon name={'more-help'} size={18} color={colors.palette.white} />
           <Text style={styles.LabelNeedHelp}>Chat with us</Text>
         </CustomTouchableOpacity>
