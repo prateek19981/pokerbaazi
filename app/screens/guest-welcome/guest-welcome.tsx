@@ -133,6 +133,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
               <Carousel
                 layout={'default'}
                 data={finalCarouselItems}
+                doubleStack={false}
                 sliderWidth={Device.screenWidth}
                 itemWidth={Device.screenWidth}
                 renderItem={renderWelcomeCarousel}

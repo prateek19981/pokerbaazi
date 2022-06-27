@@ -92,6 +92,7 @@ export const PokerSchoolGuestWelcome: React.FunctionComponent<PokerSchoolLoginWe
               <Carousel
                 layout={'default'}
                 data={schoolCarouselItems}
+                doubleStack={false}
                 sliderWidth={Device.screenWidth}
                 itemWidth={Device.screenWidth}
                 renderItem={renderWelcomeCarousel}

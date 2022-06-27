@@ -13,34 +13,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
     } as ViewStyle,
 
-    HowToPlayButtonLeft: {
-      height: 37,
-      alignSelf: 'center',
-      backgroundColor: colors.palette.green22,
-      borderColor: colors.palette.green22,
-    } as ViewStyle,
-
-    HowToPlayButtonRight: {
-      height: 37,
-      alignSelf: 'center',
-      backgroundColor: colors.palette.green22,
-      borderColor: colors.palette.green22,
-    } as ViewStyle,
-
-    ButtonTitle: {
-      fontSize: 14,
-      lineHeight: 16.8,
-      color: colors.palette.white,
-    } as TextStyle,
-
     ImageBackground: {
+      backgroundColor: colors.palette.blue4B,
       width: '100%',
       height: '100%',
       position: 'absolute'
     } as ImageStyle,
 
     InnerContainer: {
-      marginTop: Device.horizontalScale(43)
+      flex: 1,
+      marginTop: Device.horizontalScale(38)
     } as ViewStyle,
 
     ProgressBar: {
@@ -54,15 +36,15 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     CrossIcon: {
       alignSelf: 'flex-end',
-      top: 8,
-      right: 12
+      top: Device.horizontalScale(8),
+      right: Device.verticalScale(12)
     } as ViewStyle,
 
     LastScreenButton: {
       height: 44,
       width: Device.screenWidth - 64,
       alignSelf: 'center',
-      bottom: 66,
+      bottom: Device.horizontalScale(50),
       backgroundColor: colors.palette.green22,
       borderColor: colors.palette.green22,
     } as ViewStyle,
@@ -74,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     FirstScreenButtonContainer: {
-      bottom: 40,
+      bottom: Device.horizontalScale(30),
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -100,10 +82,21 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     SlideButtonContainer: {
+      width: Device.screenWidth,
+      marginBottom: 2,
+      bottom: Device.horizontalScale(150),
+      alignContent: 'center',
       flexDirection: 'row',
       justifyContent: 'space-between',
-      alignItems: 'center',
-      bottom: Device.horizontalScale(180),
+      paddingHorizontal: 12,
+    } as ViewStyle,
+
+    SlideButtonTextContainer: {
+      width: Device.screenWidth,
+      height: 48,
+      bottom: Device.horizontalScale(150),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
       paddingHorizontal: 13,
     } as ViewStyle,
 

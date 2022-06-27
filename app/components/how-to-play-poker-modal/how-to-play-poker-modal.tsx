@@ -46,6 +46,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const currentItem = data[currentImageIndex]
   const isFirstItem = currentImageIndex === 0
+  const isSecondImage = currentImageIndex === 1
   const isLastItem = currentImageIndex === data.length - 1
 
   const onPreviousPress = useCallback(() => {
@@ -93,7 +94,12 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const BackgroundImages = useMemo(() => {
     return data.map((item, index) => (
-      <CustomImage key={`image-${index}`} ref={ref => { imageRefs[index] = ref }} source={item.imageSource} style={styles.ImageBackground}/>
+      <CustomImage key={`image-${index}`}
+        ref={ref => { imageRefs[index] = ref }}
+        source={item.imageSource}
+        style={styles.ImageBackground}
+        resizeMode={'contain'}
+      />
     ))
   }, [])
 
@@ -141,11 +147,11 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
               <CustomButton
                 containerStyle={styles.LastScreenButton}
                 onPress={onOpenTablesPress}
-                title={'Head over to the tables'}
+                title={'HEAD OVER TO THE TABLES'}
                 titleStyle={styles.LastScreenButtonText}
               />
             ) : (
-              <View style={styles.SlideButtonContainer}>
+              <><View style={styles.SlideButtonContainer}>
                 <Icon
                   onPress={onPreviousPress}
                   name={'play-circle'}
@@ -155,6 +161,19 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
                 />
                 <Icon onPress={onNextPress} name={'play-circle'} size={30} color={colors.palette.green30} />
               </View>
+                <View style={styles.SlideButtonTextContainer}>
+                  {isSecondImage ? (
+                    <>
+                      <CustomImage
+                        source={images['image_poker_learning_previous']}
+                        height={43.15}
+                        width={76}
+                      />
+                      <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
+                    </>
+                  ) : null}
+                </View>
+              </>
             )
           }
         </>
