@@ -26,6 +26,8 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const videoRef = useRef(null)
   const [isBuffering, setIsBuffering] = useState(false)
   const [isMaximised, setIsMaximised] = useState(false)
+  const [audioEnabled, setAudioEnabled] = useState(false)
+  const [isPlaying, setIsPlaying] = useState(true)
 
   useEffect(() => {
     Logger.info('homeVideoConfig', { homeVideoConfig, count: store.AppStateStore.videoPlayedCount })
@@ -53,6 +55,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
+    setIsPlaying(false)
   }, [])
 
   const onVideoProgress = useCallback((progress) => {
@@ -60,16 +63,22 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   }, [])
 
   const onClose = () => {
+    setAudioEnabled(false)
+    setIsPlaying(false)
     store.AppStateStore.setShowVideoPlayer(false, "")
   }
 
   const onFullScreen = () => {
     if (Device.isAndroid) {
       if (!isMaximised) {
+        setAudioEnabled(true)
         videoRef?.current.seek(0)
+      } else {
+        setAudioEnabled(false)
       }
       setIsMaximised(!isMaximised)
     } else {
+      setAudioEnabled(true)
       videoRef?.current.presentFullscreenPlayer()
       videoRef?.current.seek(0)
     }
@@ -88,20 +97,23 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
         source={{ uri: store.AppStateStore.lastPlayedVideoUrl }}
         ref={videoRef}
         onBuffer={onBuffer}
+        onVideoBuffer={onBuffer}
         onError={onError}
         // onProgress={onVideoProgress}
         style={styles.VideoStyle}
-        paused={false}
-        muted={false}
+        paused={!isPlaying}
+        muted={!audioEnabled}
         repeat={true}
-        resizeMode={'cover'}
+        resizeMode={'contain'}
       />
-      <CustomTouchableOpacity style={styles.PlayStyle} onPress={onClose}>
-        <CloseIcon width={18} height={18} />
-      </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.SoundStyle} onPress={onFullScreen}>
-        <FullScreenIcon width={24} height={24} />
-      </CustomTouchableOpacity>
+      <View style={[styles.ButtonsContainer, isMaximised && styles.ButtonsContainerFullScreen]}>
+        <CustomTouchableOpacity style={styles.PlayStyle} onPress={onClose}>
+          <CloseIcon fill={colors.palette.white} width={18} height={18} />
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity style={styles.SoundStyle} onPress={onFullScreen}>
+          <FullScreenIcon color={colors.palette.white} fill={colors.palette.white} width={24} height={24} />
+        </CustomTouchableOpacity>
+      </View>
       {isBuffering
         ? <View style={styles.LoaderContainer}>
           <ActivityIndicator size={'large'} color={colors.palette.white}/>

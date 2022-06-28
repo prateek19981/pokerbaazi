@@ -155,7 +155,6 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
       try {
-        self.homeVideoConfig = homeVideoConfig
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
