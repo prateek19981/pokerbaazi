@@ -1,5 +1,6 @@
-import React, { FunctionComponent, useCallback, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
+import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { VideoHomeProps } from './video-home.props'
@@ -11,7 +12,7 @@ import CloseIcon from './assets/close-icon.svg'
 import { useStores } from '@models'
 import { Device } from '@baazi-games/rn-utils-device'
 
-export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
+export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => {
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -24,8 +25,22 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
 
   const videoRef = useRef(null)
   const [isBuffering, setIsBuffering] = useState(false)
-  const [isClosed, setIsClosed] = useState(false)
   const [isMaximised, setIsMaximised] = useState(false)
+
+  useEffect(() => {
+    Logger.info('homeVideoConfig', { homeVideoConfig, count: store.AppStateStore.videoPlayedCount })
+    if (homeVideoConfig?.videoEnabled && homeVideoConfig?.videoUrl) {
+      if (homeVideoConfig?.videoUrl === store.AppStateStore.lastPlayedVideoUrl) {
+        if (store.AppStateStore.videoPlayedCount < homeVideoConfig.videoPlayCount) {
+          store.AppStateStore.setShowVideoPlayer(true, homeVideoConfig?.videoUrl)
+          store.AppStateStore.updateVideoPlayedCount()
+        }
+      } else {
+        store.AppStateStore.updateVideoPlayedCount(true)
+        store.AppStateStore.setShowVideoPlayer(true, homeVideoConfig?.videoUrl)
+      }
+    }
+  }, [homeVideoConfig])
 
   const onBuffer = useCallback((state) => {
     Logger.info('state', state)
@@ -38,12 +53,15 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
-    setIsClosed(true)
   }, [])
 
   const onVideoProgress = useCallback((progress) => {
     Logger.info('progress', progress)
   }, [])
+
+  const onClose = () => {
+    store.AppStateStore.setShowVideoPlayer(false, "")
+  }
 
   const onFullScreen = () => {
     if (Device.isAndroid) {
@@ -57,7 +75,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
     }
   }
 
-  if (!homeVideoConfig.videoUrl || isClosed || !homeVideoConfig.videoEnabled) {
+  if (!store.AppStateStore.showVideoPlayer || !store.AppStateStore.lastPlayedVideoUrl) {
     return null
   }
 
@@ -67,7 +85,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
       { width: isMaximised ? Device.screenWidth : videoWidth, height: isMaximised ? Device.screenHeight : videoHeight }
     ]}>
       <Video
-        source={{ uri: homeVideoConfig.videoUrl }}
+        source={{ uri: store.AppStateStore.lastPlayedVideoUrl }}
         ref={videoRef}
         onBuffer={onBuffer}
         onError={onError}
@@ -78,7 +96,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
         repeat={true}
         resizeMode={'cover'}
       />
-      <CustomTouchableOpacity style={styles.PlayStyle} onPress={() => setIsClosed(true)}>
+      <CustomTouchableOpacity style={styles.PlayStyle} onPress={onClose}>
         <CloseIcon width={18} height={18} />
       </CustomTouchableOpacity>
       <CustomTouchableOpacity style={styles.SoundStyle} onPress={onFullScreen}>
@@ -92,4 +110,4 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = (props) => {
       }
     </View>
   )
-}
+})

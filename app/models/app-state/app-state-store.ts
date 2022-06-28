@@ -7,10 +7,13 @@ export const AppStateModel = types
     showInitialHowToPlayPoker: types.optional(types.boolean, true),
     appSessionCount: types.optional(types.number, 0),
     lastSessionTimeStamp: types.optional(types.number, 0),
+    lastPlayedVideoUrl: types.optional(types.string, ""),
+    videoPlayedCount: types.optional(types.number, 0),
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
+    showVideoPlayer: false,
   }))
   .actions((self) => ({
     setShowInitialHowToPlayPoker: (value: boolean) => {
@@ -33,6 +36,21 @@ export const AppStateModel = types
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {
         self.isSplashVisible = value
+      }
+    },
+    setShowVideoPlayer: (value: boolean, videoUrl: string) => {
+      if (self.showVideoPlayer !== value) {
+        self.showVideoPlayer = value
+      }
+      if (self.showVideoPlayer) {
+        self.lastPlayedVideoUrl = videoUrl
+      }
+    },
+    updateVideoPlayedCount: (reset = false) => {
+      if (reset) {
+        self.videoPlayedCount = 1
+      } else {
+        self.videoPlayedCount++
       }
     },
   }))
