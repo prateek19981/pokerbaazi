@@ -216,20 +216,23 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
               <CustomButton
                 containerStyle={styles.LastScreenButton}
                 onPress={onOpenTablesPress}
-                title={'HEAD OVER TO THE TABLES'}
+                title={'HEAD OVER TO THE PRACTICE TABLES'}
                 titleStyle={styles.LastScreenButtonText}
               />
             ) : (
               <>
                 <View style={styles.SlideButtonContainer}>
-                <Icon
-                  onPress={onPreviousPress}
-                  name={'play-circle'}
-                  size={30}
-                  color={colors.palette.whiteE1}
-                  style={styles.PreviousButton}
-                />
-                <Icon onPress={onNextPress} name={'play-circle'} size={30} color={colors.palette.green30} />
+                  <CustomTouchableOpacity onPress={onPreviousPress} style={styles.SlideButtonInnerContainer}>
+                    <Icon
+                      name={'play-circle'}
+                      size={30}
+                      color={colors.palette.whiteE1}
+                      style={styles.PreviousButton}
+                    />
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity onPress={onNextPress} style={styles.SlideButtonInnerContainer}>
+                    <Icon name={'play-circle'} size={30} color={colors.palette.green30} />
+                  </CustomTouchableOpacity>
               </View>
                 <View style={styles.SlideButtonTextContainer}>
                   {

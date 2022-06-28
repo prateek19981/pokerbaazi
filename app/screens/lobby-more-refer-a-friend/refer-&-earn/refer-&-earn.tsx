@@ -182,11 +182,11 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
             {renderInviteNowButton()}
 
-            {/* Testimonial Section */}
+            {/* Testimonial Section add once images ready */}
 
-            {rafTestimonial.length ? <ScrollView showsVerticalScrollIndicator={false} style={styles.TestimonialContainer}>
-              <WinnersTestimonials testimonials={rafTestimonial} />
-            </ScrollView> : null}
+            {/* {rafTestimonial.length ? <ScrollView showsVerticalScrollIndicator={false} style={styles.TestimonialContainer}> */}
+            {/*  <WinnersTestimonials testimonials={rafTestimonial} /> */}
+            {/* </ScrollView> : null} */}
 
             {/* Private Table Card */}
             {renderBottomBanner('image_byot', 'Start a Private Table', () => handleNavigation('HomePrivateGames'))}

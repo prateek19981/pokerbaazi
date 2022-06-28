@@ -95,12 +95,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     SlideButtonContainer: {
       width: Device.screenWidth,
-      marginBottom: 2,
       bottom: Device.horizontalScale(150),
       alignContent: 'center',
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingHorizontal: 12,
     } as ViewStyle,
 
     SlideButtonTextContainer: {
@@ -109,10 +107,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       bottom: Device.horizontalScale(150),
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingHorizontal: 13,
+      paddingHorizontal: 7,
     } as ViewStyle,
 
     PreviousButton: {
       transform: [{ rotate: '-180deg' }]
+    } as ViewStyle,
+
+    SlideButtonInnerContainer: {
+      height: 50,
+      width: 50,
+      justifyContent: 'center',
+      alignItems: 'center'
     } as ViewStyle,
   })
