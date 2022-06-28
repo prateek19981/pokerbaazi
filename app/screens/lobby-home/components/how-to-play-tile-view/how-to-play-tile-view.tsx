@@ -17,7 +17,7 @@ export const HowToPlayTile = () => {
       <View style={styles.ContentContainer}>
         <CustomImageBackground
           source={images['how_to_play_tile_background']}
-          resizeMode={'stretch'}
+          resizeMode={'cover'}
           style={styles.ContainerImage}
         >
           <LottieView source={require('./assets/learn-and-earn.json')} style={styles.Magician} autoPlay loop />

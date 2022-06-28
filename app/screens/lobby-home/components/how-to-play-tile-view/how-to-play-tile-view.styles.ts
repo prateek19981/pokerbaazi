@@ -28,7 +28,9 @@ export const styles = StyleSheet.create({
     height: 80,
     width: Device.windowWidth - 54,
     alignItems: 'flex-end',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    borderRadius: 10,
+    overflow: 'hidden',
   } as ViewStyle,
 
   Magician: {
