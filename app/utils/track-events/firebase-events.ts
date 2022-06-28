@@ -7,23 +7,30 @@ import { config } from '@config'
 import { Storage } from '../storage'
 import { Sentry } from '../../services/sentry'
 import { parseString } from '../helper'
+import { trackCustomEvent } from './track-events'
+import { TRACK_EVENTS } from './events'
+import { SignInMethods } from '../oauth-constants'
 
 export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
 }
 
-export const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams) => {
+export const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams, screenId) => {
+  const eventData = { clicked_item_text: '', clicked_item_section: screenId, invite_code_used: !!signUpCode || "", invite_code: signUpCode }
   try {
     if (userId) {
       await analytics().setUserId(parseString(userId))
     }
-    await analytics().logSignUp({ method: parseString(method) })
+    await analytics().logSignUp({ method: parseString(method), ...eventData })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
+
+  trackCustomEvent(TRACK_EVENTS.SIGNUP_SUCCESS, { username, userId, isLoggedIn: true }, eventData)
 }
 
 export const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
+
   try {
     if (userId) {
       await analytics().setUserId(parseString(userId))
@@ -32,6 +39,17 @@ export const trackEventFirebaseLogin = async (userId, username, method, user, de
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
+
+  let eventMethod = ""
+
+  if (method === SignInMethods.SignInPhoneNumber) eventMethod = "signInPhoneNumber"
+  else if (method === SignInMethods.SignInCredentials) eventMethod = "signInEmail"
+  else if (method === SignInMethods.SignUpNormal) eventMethod = "signUpPhoneNumber"
+  else if (method === SignInMethods.SignInTrueCaller) eventMethod = "signInTrueCaller"
+
+  const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method: eventMethod }
+  trackCustomEvent(TRACK_EVENTS.LOGIN, { userId: userId, isLoggedIn: true }, eventData)
+
 }
 
 export const loadFirebaseMessagingTokenFromAsync = async () => {
