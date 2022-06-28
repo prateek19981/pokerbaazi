@@ -42,7 +42,19 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'flex-end',
     marginBottom: 36,
+    alignItems: 'center',
   },
+
+  StatusContainerView: {
+    backgroundColor: colors.palette.black60,
+    padding: 20,
+    borderRadius: 12,
+    minWidth: 150,
+    minHeight: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
 
   StatusLabel: {
     color: STARTER_COLOR,
