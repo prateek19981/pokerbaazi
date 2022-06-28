@@ -21,7 +21,6 @@ import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
-import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
@@ -195,7 +194,7 @@ export const AppStaticConfigModel = types
 
           if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
 
-          if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
+          if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
           if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
