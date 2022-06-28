@@ -39,5 +39,11 @@ export const moreConfig = [
       { key: 'terms-of-use', title: "Terms of Use", iconColor: colors.palette.blueAFE, iconName: "more_terms_icon", navigateTo: "BrowserView", navigationParams: { uri: config.TERMS_OF_USE, title: 'Terms of Use' } },
       { key: 'legality', title: "Legality", iconColor: colors.palette.blueAFE, iconName: "more_legality_icon", navigateTo: "BrowserView", navigationParams: { uri: config.LEGALITY, title: 'Legality' } },
     ]
+  },
+  {
+    key: 'more-options-3',
+    items: [
+      { key: 'logout', title: "Logout", iconColor: colors.palette.red4E, iconName: "more_logout_icon", navigateTo: "", navigationParams: {} },
+    ]
   }
 ]

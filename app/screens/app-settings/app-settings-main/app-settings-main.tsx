@@ -1,14 +1,15 @@
 import React, { FunctionComponent, useRef } from 'react'
 import { Alert, ScrollView, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
-import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, images } from '@utils'
-import { useNavigation } from '@react-navigation/native'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, deeplinkNavigate, images } from '@utils'
 import { useStores } from '@models'
+
+import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 
 interface AppSettingsMainProps {}
 
@@ -32,12 +33,13 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     helperText1 += ` - ${personalInformation.email}`
   }
 
-  const handleNavigate = useRef((item) => {
+  const handleNavigate = useRef(async (item) => {
     if (item.key === 'helpdesk') {
-      const { getProfileQueryString } = store.UserStore
-      const queryString = getProfileQueryString()
+      const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
+    } else if (item.key === 'logout') {
+      await store.AuthStore.logout()
     } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
@@ -63,6 +65,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
   }
+
+  const openChatBot = useRef(() => {
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+  }).current
 
   const RenderProfileComponent = ({ item }) => {
     return (
@@ -117,9 +123,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   }
 
   const RenderSettingsRow = ({ item, index, optionsLength }) => {
-    let disabled = item.disabled
+    const disabled = item.disabled
     if (item.key === 'biometrics' && !biometricsConfig.enabled) {
-      disabled = true
       return null
     }
     return (
@@ -177,22 +182,18 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         }
         <View style={styles.PaddingBottom} />
       </ScrollView>
-      <CardView style={styles.NeedHelpContainer}>
-        <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-          style={styles.NeedHelp}
-          onPress={() => {
-            const { getProfileQueryString } = store.UserStore
-            const queryString = getProfileQueryString()
-            navigation.navigate('BrowserView', {
-              uri: `${config.CHAT_WITH_US}?${queryString}`,
-              title: 'Helpdesk',
-              showHeader: false,
-            })
-          }}>
-          <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <Text style={styles.LabelNeedHelp}>Chat with us</Text>
-        </CustomTouchableOpacity>
-      </CardView>
+      {
+        userNickname ? (
+          <CardView style={styles.NeedHelpContainer}>
+            <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+              style={styles.NeedHelp}
+              onPress={openChatBot}>
+              <Icon name={'more-help'} size={18} color={colors.palette.white} />
+              <Text style={styles.LabelNeedHelp}>Chat with us</Text>
+            </CustomTouchableOpacity>
+          </CardView>
+        ) : null
+      }
     </View>
   )
 })

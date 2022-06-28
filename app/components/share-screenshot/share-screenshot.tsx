@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Alert, Text, View } from 'react-native'
 
-import { Device, CaptureShot, RNShare, RNFbsdk } from '@utils'
-import { Sentry } from '@services'
+import { Device, CaptureShot, RNShare } from '@utils'
+import { Sentry, RNFbsdk } from '@services'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { SwipeModal } from '../swipe-modal/swipe-modal'

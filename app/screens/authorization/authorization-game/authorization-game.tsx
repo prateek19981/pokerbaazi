@@ -1,12 +1,14 @@
+import { ActivityIndicator, Text, View } from 'react-native'
 import React, { useEffect, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
+
 import { CustomTouchableOpacity, GenericErrorLottie } from '@components'
-import { ActivityIndicator, Text, View } from 'react-native'
-import { images } from '@utils'
+import { useStores } from '@models'
+import { Device, images } from '@utils'
 import { useTheme } from '@theme'
-import { makeStyles } from './authorization-game.styles'
 import { translate } from '@translate'
+
+import { makeStyles } from './authorization-game.styles'
 
 const AuthorizationErrorModal = ({ onLogout, onRetry, isRetrying, errorMessage }) => {
   const { colors, isDark } = useTheme()
@@ -62,7 +64,7 @@ export const AuthorizationGame = observer(() => {
     } else if (checkSession.success) {
       setErrorMessage(".")
       setGameLoginNetworkError(false)
-      store.AuthStore.checkUserLocation()
+      !Device.isDebug && store.AuthStore.checkUserLocation()
     } else {
       if (checkSession?.errorMessage) {
         setErrorMessage(checkSession?.errorMessage)

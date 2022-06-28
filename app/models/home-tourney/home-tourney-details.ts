@@ -151,6 +151,7 @@ export const HomeTourneyDetailsModel = types
         if (response.success) {
           self.setRegStatus(response.data)
         }
+        return response
 
       }),
 

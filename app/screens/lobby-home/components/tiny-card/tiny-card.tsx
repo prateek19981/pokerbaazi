@@ -39,7 +39,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
               style={styles.TinyCarouselItem}
               key={`lottie-${index}`}
               onPress={() => {
-                deeplinkNavigate(navigation, tinyCarouselItem, true)
+                deeplinkNavigate(navigation, tinyCarouselItem, store)
                 trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: tinyCarouselItem.name || "",

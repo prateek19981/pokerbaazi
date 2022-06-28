@@ -19,6 +19,7 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
+import { HowToPlayTile } from './components/how-to-play-tile-view/how-to-play-tile-view'
 
 const recentlyPlayedCache = {}
 
@@ -52,6 +53,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { list } = store.HomeCashGamesGroupsStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
+  const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
   const branchUnsubscribe = useRef(null)
@@ -123,12 +125,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     (async () => {
+      store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
-      branchUnsubscribe.current = await initBranch(navigation, true)
+      branchUnsubscribe.current = await initBranch(navigation, store)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
@@ -137,7 +140,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+              deeplinkNavigate(navigation, item, store)
             } catch (err) {
               Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
@@ -146,7 +149,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       }
 
       if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
+        deeplinkNavigate(navigation, iosNotification, store)
         Storage.remove('IOS_NOTIFICATION', false)
       }
       setLoaded(true)
@@ -173,7 +176,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         bannerType: sectionName
       }
     )
-    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
+    deeplinkNavigate(navigation, data, store, sectionName)
   }
 
   const navigateToNotifications = () => {
@@ -551,6 +554,18 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               <LeaderboardDailyWinnings type={'home'}/>
             </View>
           )
+
+        case "HOW_TO_PLAY_POKER_TILE":
+          if (appSessionCount <= 3) {
+            return (
+              <View key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <HowToPlayTile />
+              </View>
+            )
+          }
+          return null
 
         case "FTD_HOME_TILE":
           return (

@@ -17,7 +17,7 @@ PODS:
     - JWT (~> 3.0.0-beta.12)
     - React-Core
     - SSZipArchive (~> 2.2.2)
-  - CTNotificationService (0.1.4)
+  - CTNotificationService (0.1.5)
   - DoubleConversion (1.1.6)
   - EXConstants (11.0.2):
     - ExpoModulesCore
@@ -172,6 +172,8 @@ PODS:
     - GoogleUtilities/Logger
   - GTMSessionFetcher/Core (1.7.2)
   - hermes-engine (0.7.2)
+  - HPWebKit (0.3.0):
+    - SSZipArchive (~> 2.2)
   - hyper-sdk-react (2.0.19):
     - HyperSDK (= 2.1.0)
     - React
@@ -205,7 +207,7 @@ PODS:
     - RNPermissions
   - Permission-Microphone (3.0.3):
     - RNPermissions
-  - PromisesObjC (2.1.0)
+  - PromisesObjC (2.1.1)
   - RCT-Folly (2020.01.13.00):
     - boost-for-react-native
     - DoubleConversion
@@ -601,16 +603,16 @@ PODS:
     - React-Core
     - SSZipArchive (= 2.2.3)
   - Salvator (1.0.1)
-  - SDWebImage (5.12.5):
-    - SDWebImage/Core (= 5.12.5)
-  - SDWebImage/Core (5.12.5)
+  - SDWebImage (5.12.6):
+    - SDWebImage/Core (= 5.12.6)
+  - SDWebImage/Core (5.12.6)
   - SDWebImageWebPCoder (0.6.1):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.7)
   - Sentry (7.11.0):
     - Sentry/Core (= 7.11.0)
   - Sentry/Core (7.11.0)
-  - ShieldFraud (1.5.13)
+  - ShieldFraud (1.5.14)
   - SimplFingerPrint (1.0.6)
   - SSZipArchive (2.2.3)
   - TrueSDK (0.1.8)
@@ -641,6 +643,7 @@ DEPENDENCIES:
   - FBReactNativeSpec (from `../node_modules/react-native/React/FBReactNativeSpec`)
   - glog (from `../node_modules/react-native/third-party-podspecs/glog.podspec`)
   - hermes-engine (~> 0.7.2)
+  - HPWebKit
   - hyper-sdk-react (from `../node_modules/hyper-sdk-react`)
   - libevent (~> 2.1.12)
   - lottie-react-native (from `../node_modules/lottie-react-native`)
@@ -746,6 +749,7 @@ SPEC REPOS:
     - GoogleUtilities
     - GTMSessionFetcher
     - hermes-engine
+    - HPWebKit
     - HyperSDK
     - JuspaySafeBrowser
     - JWT
@@ -952,7 +956,7 @@ SPEC CHECKSUMS:
   clevertap-react-native: 97ccd6512b94fe034c126340b8eb677f28e5baa1
   CocoaLumberjack: 543c79c114dadc3b1aba95641d8738b06b05b646
   CodePush: b51b7ac64c07d4eacfc8cc5750a1dd28adbf2528
-  CTNotificationService: 43d6e66c78bc338bde3db173d615d8cde5f104f7
+  CTNotificationService: 844eb0cf5a6260b76e05420dde49312b72c5ad7c
   DoubleConversion: cf9b38bf0b2d048436d9a82ad2abe1404f11e7de
   EXConstants: 4cb52b6d8f636c767104a44bf7db3873e9c01a6f
   EXFileSystem: 0a04aba8da751b9ac954065911bcf166503f8267
@@ -979,6 +983,7 @@ SPEC CHECKSUMS:
   GoogleUtilities: e0913149f6b0625b553d70dae12b49fc62914fd1
   GTMSessionFetcher: 5595ec75acf5be50814f81e9189490412bad82ba
   hermes-engine: 7d97ba46a1e29bacf3e3c61ecb2804a5ddd02d4f
+  HPWebKit: a11905b6251e1a532d8f35398c32fd3602e83d2c
   hyper-sdk-react: c38d969706f86e767d81ee5195618cb9bb6d33d8
   HyperSDK: 7ef111bab04ff1bd284c79aac56101ef2cb74e56
   JuspaySafeBrowser: 6fd559999983c05f4b99c10e391a251a2091dda6
@@ -990,7 +995,7 @@ SPEC CHECKSUMS:
   nanopb: a0ba3315591a9ae0a16a309ee504766e90db0c96
   Permission-AppTrackingTransparency: 7e4612104f43441744dc472d5b258daee5b71f7b
   Permission-Microphone: 4372dde5ea1c078ced685c5805ba5b505ede0395
-  PromisesObjC: 99b6f43f9e1044bd87a95a60beff28c2c44ddb72
+  PromisesObjC: ab77feca74fa2823e7af4249b8326368e61014cb
   RCT-Folly: dff1f53b28d3c73f68ac7cbf10367dd414b8fa3b
   RCTRequired: 6d3e854f0e7260a648badd0d44fc364bc9da9728
   RCTTypeSafety: c1f31d19349c6b53085766359caac425926fafaa
@@ -1058,10 +1063,10 @@ SPEC CHECKSUMS:
   RNVectorIcons: da6fe858f5a65d7bbc3379540a889b0b12aa5976
   RNZipArchive: 3f89b114cfeb89dac027fc5c7afd7e58d3dc4ebf
   Salvator: e388abcd1c8a526aff3e952ed94219bb4e12c85f
-  SDWebImage: 0905f1b7760fc8ac4198cae0036600d67478751e
+  SDWebImage: a47aea9e3d8816015db4e523daff50cfd294499d
   SDWebImageWebPCoder: d0dac55073088d24b2ac1b191a71a8f8d0adac21
   Sentry: 0c5cd63d714187b4a39c331c1f0eb04ba7868341
-  ShieldFraud: 6f3d873421779df8cb48db7b799f23c2612b33b1
+  ShieldFraud: 16b9d70afb7975473b7f4154af542c5915d8daaf
   SimplFingerPrint: 0ccbfb8dfa4f931863c6c8bf31f74d1aad4ad2ab
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
   TrueSDK: 6845b0387144212913ec8fd851f4a57998c1ea21
@@ -1071,6 +1076,6 @@ SPEC CHECKSUMS:
   UMTaskManagerInterface: 2be431101b73604e64fbfffcf759336f9d8fccbb
   Yoga: 575c581c63e0d35c9a83f4b46d01d63abc1100ac
 
-PODFILE CHECKSUM: 463eb12c0d575237a1b9f7032519cb8d0ad6c51d
+PODFILE CHECKSUM: 2e8663d9ee9c7108b11ed49f8e846fda082aadba
 
 COCOAPODS: 1.11.3

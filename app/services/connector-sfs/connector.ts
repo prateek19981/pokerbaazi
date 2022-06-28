@@ -518,6 +518,9 @@ export class SfsConnector extends SfSBaseConnector {
   getUserStatistics = userStatistics.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   quitLobby = zoomLobbyQuitGame.requestMethod
+  userSitOut = sitOut.requestMethod
+  getUserTopUpAvailability = topUpLoad.requestMethod
+  topUpUserChips = topUp.requestMethod
 
   get isConnected() {
     return this.connected
@@ -578,6 +581,7 @@ export class SfsConnector extends SfSBaseConnector {
 
     return new Promise((resolve, reject) => {
       if (!this.sfs?.isConnected || !this.isConnected) {
+        let timer = null
         const listeners = {
           success: (data) => {
             listeners.remove()
@@ -585,12 +589,14 @@ export class SfsConnector extends SfSBaseConnector {
           },
 
           failure: (data) => {
-            listeners.remove()
-            const message =
-              data?.errorCode === 7
-                ? 'No seats available. Please chose another stake or try again in sometime'
-                : 'Oops! Something seems to be off. Please try again in sometime'
-            reject(message)
+            if (![3, 21].includes(data?.errorCode)) {
+              listeners.remove()
+              const message =
+                data?.errorCode === 7
+                  ? 'No seats available. Please chose another stake or try again in sometime'
+                  : 'Oops! Something seems to be off. Please try again in sometime'
+              reject(message)
+            }
           },
 
           remove: () => {
@@ -598,15 +604,22 @@ export class SfsConnector extends SfSBaseConnector {
             this.off('disconnected', listeners.failure)
             this.off('connection_failed', listeners.failure)
             this.off('login_failure', listeners.failure)
+            timer && clearTimeout(timer)
           },
         }
+
+        timer = setTimeout(() => {
+          listeners.remove()
+          reject(new Error('Connection to server timed out. Please try again in sometime'))
+        }, 15000)
 
         this.once('login_success', listeners.success)
         this.once('disconnected', listeners.failure)
         this.once('connection_failed', listeners.failure)
-        this.once('login_failure', listeners.failure)
+        this.on('login_failure', listeners.failure)
 
         this.initSFS(username, firebaseToken)
+
       } else {
         resolve({ isSuccess: true })
       }
@@ -631,6 +644,8 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
       [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
       [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
+      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
+      [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
     }
   }
 
@@ -770,7 +785,6 @@ export class SfsConnector extends SfSBaseConnector {
   async onLogin(evtParams: any) {
     Logger.log(`Login successful! for ${this.address}`)
 
-    this.willReconnect = false
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
     this.connected = true
@@ -780,9 +794,11 @@ export class SfsConnector extends SfSBaseConnector {
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
       const response: any = await this.joinRoomRequest(this.LOBBY_ROOM_NAME)
       if (response.success) {
-        this.emit('login_success', evtParams)
+        this.emit('login_success', { reconnected: this.willReconnect, ...evtParams })
       }
     }
+
+    this.willReconnect = false
 
     if (!sfsLoginDetails.sessionId || this.address === SFS_LOBBY_CONNECTOR_PORT) {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
@@ -896,6 +912,7 @@ export class SfsConnector extends SfSBaseConnector {
     // Error code 7 server full
     // Error code 21 session expire
     const willReconnect = [3, 21].includes(evtParams.errorCode)
+    Logger.log(`will reconnect - ${willReconnect}`)
     this.disconnect(willReconnect)
 
     Logger.log(`Login failure:  ${evtParams.errorMessage} - ${evtParams.errorCode} - address: ${this.address}`)

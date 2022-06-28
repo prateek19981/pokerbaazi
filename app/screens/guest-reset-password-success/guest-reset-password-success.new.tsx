@@ -15,7 +15,7 @@ export const GuestResetPasswordSuccessNew: React.FunctionComponent = observer(()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background_new']}>
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']}>
       <ScreenHeader showBackButton={false} containerStyle={styles.HeaderContainer} />
       <View style={styles.ContentContainer}>
         <CustomImage source={images['username_update_success']} style={styles.icon}/>

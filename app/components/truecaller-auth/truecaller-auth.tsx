@@ -4,21 +4,18 @@ import { observer } from 'mobx-react-lite'
 
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
+import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { TruecallerAuthService } from '@services'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { CustomDivider } from '../custom-divider'
 
-import { TruecallerAuthService } from '../../services/truecaller-auth'
 import TrueCallerLogo from './assets/true-caller-logo.svg'
 
 import { styles } from './truecaller-auth.styles'
-import { Device } from '@utils'
 
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
-  initiatedEvent?: () => void,
-  detectedEvent?: () => void,
-  deniedEvent?: () => void,
   showProfile?: boolean,
   errorStatus: boolean
 }
@@ -31,11 +28,9 @@ export enum TRUECALLER_ERROR_CODES {
 }
 
 export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = observer((props) => {
-  const { onSubmit = null, initiatedEvent = null, detectedEvent = null, deniedEvent = null, showProfile = false } = props
+  const { onSubmit } = props
   const store = useStores()
 
-  const [authError, setAuthError] = useState('')
-  const [authData, setAuthData] = useState({})
   const [isTrueCallerUsable, setTrueCallerUsable] = useState(false)
   const isAuthenticationInProgress = useRef(false)
 
@@ -45,31 +40,32 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const handleAuthenticate = async (buttonClicked = false) => {
     isAuthenticationInProgress.current = true
 
-    buttonClicked && initiatedEvent?.()
+    buttonClicked && trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
 
-    if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
-
-    } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
-
-    } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
-      deniedEvent?.()
-      setAuthError?.(error)
-    } else if (Object.keys(userData).length > 0) {
-      detectedEvent && detectedEvent()
-      setAuthData(userData)
-      onSubmit?.(userData)
-    } else {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
-    }
     isAuthenticationInProgress.current = false
+
+    if (userData && Object.keys(userData).length > 0) {
+      onSubmit(userData)
+
+    } else {
+      if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
+        buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
+
+      } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
+        buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
+
+      } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+        trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)
+      } else {
+        // buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
+      }
+    }
   }
 
   useEffect(() => {
-    if (!isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
+    if (Device.isAndroid && !isSplashVisible && !isAuthenticationInProgress.current && store.AuthStore.autoOpenTrueCallerModal) {
       store.AuthStore.setAutoOpenTrueCallerModal(false)
       handleAuthenticate()
     }
@@ -83,6 +79,12 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     })()
   }, [isAppMinimized])
 
+  useEffect(() => {
+    if (isTrueCallerUsable) {
+      trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
+    }
+  }, [isTrueCallerUsable])
+
   return (
     <>
       {
@@ -93,16 +95,6 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
                 <Text style={styles.ButtonText}>Get started with</Text>
                 <TrueCallerLogo width={84} height={16}/>
               </CustomTouchableOpacity>
-              {
-                showProfile
-                  ? Object.keys(authData).map((item, index) =>
-                    <View key={`${item} - ${index}`} style={styles.TextContainer}>
-                      <Text>{`${item} - ${authData[item]}`}</Text>
-                    </View>
-                  )
-                  : null
-              }
-              { authError && showProfile ? <Text style={styles.ErrorText}>{authError}</Text> : null }
             </View>
           : null
       }

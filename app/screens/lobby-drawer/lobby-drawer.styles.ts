@@ -10,9 +10,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Divider: {
-    // height: 5,
-    // backgroundColor: '#144354',
-    // backgroundColor: 'red',
+    height: 0.5,
   } as ViewStyle,
 
   UserInfoContainer: {

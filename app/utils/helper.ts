@@ -1,3 +1,6 @@
+import { Buffer } from 'buffer'
+import { Sentry } from '../services/sentry'
+
 export const camelize = (str) => {
   return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
 }
@@ -27,4 +30,17 @@ export const stringifyArray = (arrText = []) => {
     arr.pop()
   }
   return arr.join(", ")
+}
+
+export const parseJwt = (token) => {
+  try {
+    return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
+  } catch (error) {
+    Sentry.log('Token Parsing error', error)
+  }
+  return null
+}
+
+export const parseString = (value:any) => {
+  return String(value ?? '')
 }

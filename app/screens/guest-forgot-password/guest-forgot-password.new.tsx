@@ -31,8 +31,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { requestOtp } = rootStore.OtpStore
+  const store = useStores()
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -44,7 +43,7 @@ export const GuestForgotPasswordNew: React.FunctionComponent<GuestForgotPassword
     if (error?.emailUsername) {
       setErrorMsgForEmailUsername(error.emailUsername[0])
     } else {
-      const otpSent = await requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
+      const otpSent = await store.OtpStore.requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
       if (otpSent) navigation.navigate('GuestResetPassword', { userId: emailUsername.toLowerCase() })
     }

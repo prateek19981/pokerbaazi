@@ -25,8 +25,10 @@ import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
-import { updateUsernameHomeTileConfig } from './update-username_home-tile'
 import { homeVideoConfig } from './home-video-config'
+import { updateUsernameConfig } from './static-update-username-config'
+import { chatBotConfig } from './static-chat-bot-config'
+import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -50,8 +52,10 @@ export const AppStaticConfigData = {
   biometricsConfig,
   practiceGamesConfig,
   cashGameTagConfig,
-  updateUsernameHomeTileConfig,
   homeVideoConfig,
+  updateUsernameConfig,
+  howToPlayPokerTileConfig,
+  chatBotConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -88,13 +92,14 @@ export const AppStaticConfigModel = types
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
-    updateUsernameHomeTileConfig: types.frozen<any>(AppStaticConfigData.updateUsernameHomeTileConfig),
-    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig)
-
+    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
+    updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
+    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -173,7 +178,9 @@ export const AppStaticConfigModel = types
 
           if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
-          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+          if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
+
+          if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 
           if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
 
@@ -191,7 +198,7 @@ export const AppStaticConfigModel = types
 
           if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
-          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+          if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
           if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
@@ -209,8 +216,11 @@ export const AppStaticConfigModel = types
                 key: self.ftdHomeTileConfig.key,
               })
             }
-            if (AppStaticConfigData.updateUsernameHomeTileConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.updateUsernameHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameHomeTileConfig.key })
+            if (AppStaticConfigData.updateUsernameConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.updateUsernameConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameConfig.key })
+            }
+            if (AppStaticConfigData.howToPlayPokerTileConfig.showBannerOnHome) {
+              sections.push({ order: AppStaticConfigData.howToPlayPokerTileConfig.homeBannerOrder, key: AppStaticConfigData.howToPlayPokerTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }

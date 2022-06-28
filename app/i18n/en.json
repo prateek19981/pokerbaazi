@@ -312,7 +312,8 @@
     "socialFacebook": "FACEBOOK",
     "socialGoogle": "GOOGLE",
     "socialApple": "APPLE",
-    "autoLogin": "AUTO_LOGIN"
+    "autoLogin": "AUTO_LOGIN",
+    "signInTrueCaller": "TRUE_CALLER"
   },
   "emptyStateMessages": {
     "noTournamentsAvailableHeading": "No tournaments available",
@@ -580,6 +581,8 @@
     "claimYourBonusOnRegistration": "Claim your bonus on registration",
     "youWillReceiveOtp": "You’ll receive an OTP",
     "startPlayingSecurely": "Start Playing Securely",
+    "cancelInviteCodeHeader": "Remove invite code?",
+    "cancelInviteCodeMessage": "You can always add your invite code later on the cashier page",
     "loginUsing": "Login Using",
     "password": "Password"
   },
@@ -626,8 +629,7 @@
     "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "unlockedTooltipContent": "Total amount that has been released out of the total available bonus.",
     "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code.",
-    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger.",
-    "fbPixelEvent": "https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=DEPOSIT_AMOUNT"
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger."
   },
 
   "pokerSchoolApi": {

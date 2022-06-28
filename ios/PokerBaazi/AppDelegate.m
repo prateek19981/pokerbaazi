@@ -1,0 +1,141 @@
+#import "AppDelegate.h"
+
+#import <React/RCTBridge.h>
+#import <React/RCTBundleURLProvider.h>
+#import <React/RCTRootView.h>
+
+#import <UMReactNativeAdapter/UMNativeModulesProxy.h>
+#import <UMReactNativeAdapter/UMModuleRegistryAdapter.h>
+
+#import "RNBootSplash.h"
+
+#import <UMCore/UMModuleRegistry.h>
+#import <UMCore/UMModuleRegistryProvider.h>
+
+#import <Firebase.h>
+#import <UserNotifications/UserNotifications.h>
+
+#import <CodePush/CodePush.h>
+#import <RNBranch/RNBranch.h>
+#import <FBSDKCoreKit/FBSDKCoreKit.h>
+#import <FBSDKLoginKit/FBSDKLoginKit.h>
+
+#import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
+#import "TrueSDK/TrueSDK.h"
+#import "UIKit/UIKit.h"
+#import "HPWebKit/HPWebKit.h"
+
+#if RCT_DEV
+  #import <React/RCTDevLoadingView.h>
+#endif
+
+@implementation AppDelegate
+
+- (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
+{
+
+  // Register WebP format support
+  [[SDImageCodersManager sharedManager] addCoder:[SDImageWebPCoder sharedCoder]];
+
+  // Clear keychain on first run in case of reinstallation
+  // -- NOTE --
+  // WHY? - Firebase maintains user's session in iOS keychain. On iOS after uninstalling the app and then reinstalling, Firebase session is still maintained which is a security flaw since the keychain associated with app is still present.
+  // HOW? - We detect if it is the first launch of the app and if it is, we delete all the keychains associated with that app
+  if (![[NSUserDefaults standardUserDefaults] objectForKey:@"FirstRun"]) {
+    [[NSUserDefaults standardUserDefaults] setValue:@"NotFirstRun" forKey:@"FirstRun"];
+    [[NSUserDefaults standardUserDefaults] synchronize];
+
+    // Delete values from keychain here
+    NSArray *secItemClasses = @[(__bridge id)kSecClassGenericPassword,
+                         (__bridge id)kSecClassInternetPassword,
+                         (__bridge id)kSecClassCertificate,
+                         (__bridge id)kSecClassKey,
+                         (__bridge id)kSecClassIdentity];
+    for (id secItemClass in secItemClasses) {
+      NSDictionary *spec = @{(__bridge id)kSecClass: secItemClass};
+      SecItemDelete((__bridge CFDictionaryRef)spec);
+    }
+  }
+
+  // Firebase
+  if ([FIRApp defaultApp] == nil) {
+    [FIRApp configure];
+  }
+
+  [[FBSDKApplicationDelegate sharedInstance] application:application
+                           didFinishLaunchingWithOptions:launchOptions];
+
+  self.moduleRegistryAdapter = [[UMModuleRegistryAdapter alloc] initWithModuleRegistryProvider:[[UMModuleRegistryProvider alloc] init]];
+
+  RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
+
+  // https://github.com/facebook/react-native/issues/16376#issuecomment-350523177
+  #if RCT_DEV
+    [bridge moduleForClass:[RCTDevLoadingView class]];
+  #endif
+
+  // https://github.com/CleverTap/clevertap-react-native/issues/31#issuecomment-897535311 - initialProperties launchOptions
+  RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge moduleName:@"main" initialProperties:launchOptions];
+  rootView.backgroundColor = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];
+
+  // Define UNUserNotificationCenter
+  UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
+  center.delegate = self;
+  // BranchIO
+  [RNBranch useTestInstance];
+  [[Branch getInstance] setRequestMetadataKey:@"$clevertap_attribution_id" value:[[CleverTap sharedInstance] profileGetCleverTapAttributionIdentifier]];
+  [RNBranch initSessionWithLaunchOptions:self.launchOptions isReferrable:YES];
+  [CleverTap autoIntegrate];
+  [super application:application didFinishLaunchingWithOptions:launchOptions];
+  // App splash screen handling.
+  NSBundle *mainBundle = [NSBundle mainBundle];
+  NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
+
+  if([appType isEqualToString : @"school"]){
+    [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
+  } else {
+    [RNBootSplash initWithStoryboard:@"PBShahidSplash" rootView:rootView];
+  }
+
+  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+
+  // keep a reference to the React Native VC
+  self.reactNativeViewController = [[UIViewController alloc] init];
+  self.reactNativeViewController.view = rootView;
+  UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
+  navigationController.navigationBarHidden = true;
+  self.window.rootViewController = navigationController;
+
+  [self.window makeKeyAndVisible];
+
+  [[HPKit sharedSDK] setup];
+
+  return YES;
+}
+
+- (NSArray<id<RCTBridgeModule>> *)extraModulesForBridge:(RCTBridge *)bridge
+{
+  NSArray<id<RCTBridgeModule>> *extraModules = [_moduleRegistryAdapter extraModulesForBridge:bridge];
+  // If you'd like to export some custom RCTBridgeModules that are not Expo modules, add them here!
+  return extraModules;
+}
+
+- (NSURL *)sourceURLForBridge:(RCTBridge *)bridge {
+ #ifdef DEBUG
+  return [[RCTBundleURLProvider sharedSettings] jsBundleURLForBundleRoot:@"index" fallbackResource:nil];
+ #else
+    return [CodePush bundleURL];
+ #endif
+}
+
+-(BOOL)application:(UIApplication *)application continueUserActivity:(NSUserActivity *)userActivity restorationHandler:(void (^)(NSArray *restorableObjects))restorationHandler {
+  [[TCTrueSDK sharedManager] application:application continueUserActivity:userActivity restorationHandler:restorationHandler];
+  return [RNBranch continueUserActivity:userActivity];
+}
+//Called when a notification is delivered to a foreground app.
+-(void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler
+{
+  completionHandler(UNAuthorizationOptionSound | UNAuthorizationOptionAlert | UNAuthorizationOptionBadge);
+}
+
+@end

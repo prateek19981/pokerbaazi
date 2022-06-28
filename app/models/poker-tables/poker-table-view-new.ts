@@ -862,6 +862,21 @@ const pokerTableEventActions = (self) => ({
   async getGameHandHistory() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async userSitOut(doSitOut, sitOutType) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async getUserTopUpAvailability(seatId, isOverride) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async topUpUserChips(topupAmount) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
   }
 
 })

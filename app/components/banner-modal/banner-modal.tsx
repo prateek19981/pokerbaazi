@@ -36,7 +36,7 @@ export const BannerModal: FunctionComponent = observer(() => {
 
   const onBannerPress = useRef(() => {
     closeBannerModal()
-    deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, true).then(() => {})
+    deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
   }).current
 
   if (!homeScreenBanner) return null

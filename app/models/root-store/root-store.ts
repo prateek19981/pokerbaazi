@@ -58,7 +58,8 @@ import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
 import { DebuggerModel } from '../debugger/debugger-store'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { AppStateModel } from '../app-state/app-state'
+import { AppStateModel } from '../app-state/app-state-store'
+import { setAuthToken } from '../../services/account-api/utils'
 
 const rootStoreProps = {
 
@@ -161,14 +162,14 @@ const rootAppStateActions = (self) => {
       if (self.sfsMainLobbyConnector !== value) {
         self.sfsMainLobbyConnector = value
         if (value) {
-          self.sfsMainLobbyConnector?.on('login_success', () => {
+          self.sfsMainLobbyConnector?.on('login_success', ({ reconnected }) => {
             self.setSfsLobbyConnected(true)
             Logger.log(`Main Lobby login success root store`)
             Logger.log(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
               Logger.log(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
-              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
-                // self.zoomLobbyConnector[address].onReconnect()
+              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address] && reconnected && !self.PokerTables.openTables.length) {
+                self.zoomLobbyConnector[address].onReconnect()
               }
             })
           })
@@ -182,7 +183,8 @@ const rootAppStateActions = (self) => {
             Logger.log(`Main Lobby Disconnected - ${reason}`)
             const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
-              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
+              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
+              setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
@@ -251,6 +253,11 @@ const rootAppStateActions = (self) => {
               delete self.isZoomLobbyConnected[address]
             }
             // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
+          })
+          self.zoomLobbyConnector[address].on('login_failure', (data) => {
+            if ([3, 21].includes(data.errorCode)) {
+              self.sfsMainLobbyConnector.disconnect(true)
+            }
           })
         }
       }

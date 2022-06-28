@@ -113,7 +113,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
   const session = lobbyConnector.getSession()
 
   const source = response.classObj
-  let userSeatId = null
+  let userSeatId = -1
   let userInGame = false
 
   if (source.details) {

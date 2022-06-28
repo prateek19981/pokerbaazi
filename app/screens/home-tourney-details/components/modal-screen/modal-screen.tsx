@@ -15,22 +15,13 @@ export interface ModalScreenProps {
   tourney: TourneyType
   buyIn: number
   isUserRegistered: boolean
-  setTourneyRegistration: (action, tourneyId, serverId, gameType, serverUrl, userName) => Promise<void>
   ticketAvailable: boolean
   tourneyCoinType: number
   showPromoBalanceText: boolean
 }
 
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
-  const {
-    tourney,
-    buyIn,
-    isUserRegistered,
-    setTourneyRegistration,
-    ticketAvailable,
-    tourneyCoinType,
-    showPromoBalanceText,
-  } = props
+  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText } = props
   const store = useStores()
   const modalRef = useRef(null)
 
@@ -96,8 +87,10 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         buyIn: buyIn
       },
     )
-    await setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
-    !isUserRegistered && trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+    const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
+    if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
+      !isUserRegistered && trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+    }
     hide()
     setLoading(false)
   }

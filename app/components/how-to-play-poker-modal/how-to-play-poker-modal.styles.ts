@@ -1,69 +1,118 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Modal: {
-      flexGrow: 1,
-    } as ViewStyle,
-
-    ModalContainer: {
-      justifyContent: 'flex-end'
+      justifyContent: 'center',
     } as ViewStyle,
 
     Container: {
-      borderRadius: 16,
-      backgroundColor: colors.inverseWhiteBlackColor,
+      backgroundColor: colors.inverseLoaderColor,
+      height: '100%',
+      justifyContent: 'space-between',
     } as ViewStyle,
 
-    HeaderLine: {
-      marginTop: 8,
-      borderTopWidth: 3,
-      borderColor: colors.palette.grey9D,
-      alignSelf: 'center',
-      width: 25,
-      borderRadius: 4,
-      marginBottom: 23,
+    ImageContainer: {
+      width: '100%',
+      height: '100%',
+      position: 'absolute'
     } as ViewStyle,
 
-    DataContainer: {
-      flexGrow: 1,
-      flexDirection: 'row',
-      marginHorizontal: 27
-    } as ViewStyle,
+    ImageBackground: {
+      width: '100%',
+      height: '100%',
+      position: 'absolute'
+    } as ImageStyle,
 
-    InfoContainer: {
+    ImageHeader: {
+      width: '100%',
+      height: 68,
+      position: 'absolute',
+      marginTop: Device.horizontalScale(38),
+    } as ImageStyle,
+
+    InnerContainer: {
       flex: 1,
-      marginLeft: 24
+      marginTop: Device.horizontalScale(38)
     } as ViewStyle,
 
-    HeaderText: {
-      fontSize: 18,
-      lineHeight: 22,
-      fontWeight: '600',
-      color: isDark ? colors.palette.white : colors.palette.grey777
-    } as TextStyle,
+    ProgressBar: {
+      height: 8,
+      backgroundColor: colors.palette.green03,
+    } as ViewStyle,
 
-    DescriptionText: {
-      fontSize: 10,
-      lineHeight: 12,
-      marginTop: 16,
-      color: isDark ? colors.palette.white : colors.palette.grey777
-    } as TextStyle,
+    ProgressDone: {
+      backgroundColor: colors.palette.orangeEB,
+    } as ViewStyle,
 
-    HowToPlayButton: {
-      height: 37,
-      width: Device.screenWidth - 94,
+    CrossIcon: {
+      alignSelf: 'flex-end',
+      top: Device.horizontalScale(8),
+      right: Device.verticalScale(12)
+    } as ViewStyle,
+
+    LastScreenButton: {
+      height: 44,
+      width: Device.screenWidth - 64,
       alignSelf: 'center',
-      marginTop: 24,
-      marginBottom: 44,
+      bottom: 40,
       backgroundColor: colors.palette.green22,
       borderColor: colors.palette.green22,
     } as ViewStyle,
 
-    ButtonTitle: {
+    LastScreenButtonText: {
       fontSize: 14,
-      lineHeight: 16.8,
+      lineHeight: 17,
       color: colors.palette.white
     } as TextStyle,
+
+    FirstScreenButtonContainer: {
+      bottom: Device.horizontalScale(30),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginHorizontal: 32,
+    } as ViewStyle,
+
+    SkipTutorial: {
+      color: colors.palette.white,
+      fontSize: 16,
+      lineHeight: 20,
+      letterSpacing: 0.5
+    } as TextStyle,
+
+    StartLearnButton: {
+      alignSelf: 'center',
+      shadowColor: colors.palette.shadowColor,
+      shadowOffset: {
+        width: 0,
+        height: 4,
+      },
+      shadowOpacity: 0.2,
+      shadowRadius: 6,
+    } as ViewStyle,
+
+    SlideButtonContainer: {
+      width: Device.screenWidth,
+      marginBottom: 2,
+      bottom: Device.horizontalScale(150),
+      alignContent: 'center',
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 12,
+    } as ViewStyle,
+
+    SlideButtonTextContainer: {
+      width: Device.screenWidth,
+      height: 48,
+      bottom: Device.horizontalScale(150),
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 13,
+    } as ViewStyle,
+
+    PreviousButton: {
+      transform: [{ rotate: '-180deg' }]
+    } as ViewStyle,
   })

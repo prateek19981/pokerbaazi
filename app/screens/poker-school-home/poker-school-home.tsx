@@ -113,7 +113,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }, [])
 
   const navigateTo = (data) => {
-    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
+    deeplinkNavigate(navigation, data, store)
   }
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })

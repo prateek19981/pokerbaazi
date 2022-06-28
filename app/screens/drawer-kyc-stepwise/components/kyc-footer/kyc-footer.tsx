@@ -6,6 +6,7 @@ import { CustomTouchableOpacity } from '@components'
 import { config } from '@config'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
+import { deeplinkNavigate } from '@utils'
 
 import { makeStyles } from './kyc-footer.styles'
 
@@ -19,19 +20,12 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   const store = useStores()
 
   const goToFaq = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
+    const queryString = store.UserStore.getProfileQueryString()
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
-    navigation.navigate('BrowserView', {
-      uri: `${config.CHAT_WITH_US}?${queryString}`,
-      title: 'Helpdesk',
-      showHeader: false,
-    })
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }
 
   return (

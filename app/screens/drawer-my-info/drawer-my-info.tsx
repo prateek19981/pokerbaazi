@@ -3,7 +3,7 @@ import { InteractionManager, ScrollView, Text, TextInput, TouchableWithoutFeedba
 import { useNavigation } from '@react-navigation/native'
 
 import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, IconAvatar, LoadProgress, OtpView, ScreenHeader } from '@components'
-import { DATE_FORMAT, Device, formatDate, images } from '@utils'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
@@ -693,16 +693,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     }
                   </CardView>
                   <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
-                  <CustomTouchableOpacity style={styles.Link}
-                    onPress={() => {
-                      const { getProfileQueryString } = store.UserStore
-                      const queryString = getProfileQueryString()
-                      navigation.navigate('BrowserView', {
-                        uri: `${config.CHAT_WITH_US}?${queryString}`,
-                        title: 'Helpdesk',
-                        showHeader: false,
-                      })
-                    }}>
+                  <CustomTouchableOpacity style={styles.Link} onPress={() => deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)} >
                     <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
                   </CustomTouchableOpacity>
                 </>

@@ -137,7 +137,7 @@ export const Offers: React.FunctionComponent<SpecialSeriesOffersProps> = observe
       ) : (
         <>
           {offers?.mainBanner?.uri && (
-            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, true)}>
+            <CustomTouchableOpacity onPress={() => deeplinkNavigate(navigation, offers.mainBanner?.deeplinkParams, store)}>
               <CustomImage
                 resizeMode={'contain'}
                 style={{ width: MAIN_BANNER_WIDTH, height: MAIN_BANNER_HEIGHT }}

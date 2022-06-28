@@ -271,7 +271,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         tourney={tourney}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
-        setTourneyRegistration={store.HomeTourneysDetails.setTourneyRegistration}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
         showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}

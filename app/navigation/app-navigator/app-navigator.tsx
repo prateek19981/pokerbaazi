@@ -409,6 +409,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
+      <HowToPlayPokerModal/>
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />

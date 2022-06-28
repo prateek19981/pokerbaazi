@@ -175,13 +175,13 @@ export const styles = StyleSheet.create({
   PieChartDescriptionText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 11,
+    fontSize: 10,
   } as TextStyle,
 
   HandsPlayedText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 13,
     marginTop: 4,
   } as TextStyle,
 

@@ -224,6 +224,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   const updateInitStatus = useCallback((statusLabel: string) => {
     if (initStatusLabel.current) {
       initStatusLabel.current.setNativeProps({ text: statusLabel })
+      initStatusLabel.current.setNativeProps({ display: statusLabel ? 'flex' : 'none' })
       fadeInStatus()
     }
   }, [])
@@ -296,17 +297,19 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
         <CustomImage style={styles.SplashImage as unknown} source={images['image_splash']} resizeMode={'contain'} onLoad={() => setLoaded(true)}/>
       </Animated.View>
       <Animated.View style={[styles.StatusContainer, animation.Status]}>
-        <ActivityIndicator
-          style={styles.StatusIndicator}
-          size="small"
-          color={STARTER_COLOR}
-        />
-        <TextInput
-          style={styles.StatusLabel}
-          ref={initStatusLabel}
-          value={''}
-          editable={false}
-        />
+        <View style={styles.StatusContainerView}>
+          <ActivityIndicator
+            style={styles.StatusIndicator}
+            size="small"
+            color={STARTER_COLOR}
+          />
+          <TextInput
+            style={styles.StatusLabel}
+            ref={initStatusLabel}
+            value={''}
+            editable={false}
+          />
+        </View>
       </Animated.View>
       <Animated.View style={[styles.FailedDialogContainer, animation.Failed]}>
         {
