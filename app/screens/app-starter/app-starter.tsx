@@ -125,6 +125,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [timeline])
 
   const hide = useCallback(async () => {
+    timeline.setValue(STEPS.STATUS_END)
     Animated.timing(visible, {
       toValue: 0,
       duration: timing.quick,
