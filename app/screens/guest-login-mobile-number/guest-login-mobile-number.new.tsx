@@ -1,8 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
+import {
+  ActivityIndicator,
+  Animated,
+  Keyboard,
+  KeyboardAvoidingView,
+  StatusBar,
+  Text,
+  TextInput,
+  View,
+} from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
+import {
+  AnimatedFastImage,
+  CustomImage,
+  CustomImageBackground,
+  CustomTouchableOpacity,
+  TruecallerAuth,
+} from '@components'
 import {
   addLoginEvent,
   addRegisterEvent,
@@ -23,7 +38,7 @@ import { translate } from '@translate'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
-import { IMAGE_HEIGHT, IMAGE_HEIGHT_SMALL, styles } from './guest-login-mobile-number.new.styles'
+import { styles } from './guest-login-mobile-number.new.styles'
 
 interface Props {
   navigation: any,
@@ -31,8 +46,6 @@ interface Props {
 }
 
 const MAX_LENGTH = 10
-const keyboardHeight = new Animated.Value(0)
-const imageHeight = new Animated.Value(IMAGE_HEIGHT)
 const imageOpacity = new Animated.Value(1)
 const imageLogoOpacity = new Animated.Value(0)
 
@@ -82,16 +95,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
     const keyboardWillShowListener = (event) => {
       Animated.parallel([
-        Animated.timing(keyboardHeight, {
-          useNativeDriver: false,
-          duration: event.duration,
-          toValue: event.endCoordinates.height
-        }),
-        Animated.timing(imageHeight, {
-          useNativeDriver: false,
-          duration: event.duration,
-          toValue: IMAGE_HEIGHT_SMALL
-        }),
         Animated.timing(imageOpacity, {
           useNativeDriver: false,
           duration: event.duration,
@@ -107,16 +110,6 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
     const keyboardWillHideListener = (event) => {
       Animated.parallel([
-        Animated.timing(keyboardHeight, {
-          useNativeDriver: false,
-          duration: event.duration,
-          toValue: 0,
-        }),
-        Animated.timing(imageHeight, {
-          useNativeDriver: false,
-          duration: event.duration,
-          toValue: IMAGE_HEIGHT,
-        }),
         Animated.timing(imageOpacity, {
           useNativeDriver: false,
           duration: event.duration,
@@ -225,10 +218,10 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
       <KeyboardAvoidingView style={styles.KeyboardContainer} behavior={Device.isIOS ? 'padding' : 'padding'}>
       <View style={styles.Container}>
-        <Animated.View style={styles.BgImageContainer}>
-          <AnimatedFastImage resizeMode={'contain'} source={images['welcome_carousel_banner_5']} style={[styles.TitleImage, { height: imageHeight, opacity: imageOpacity }]} />
+        <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
+          <AnimatedFastImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
           <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
-        </Animated.View>
+        </CustomTouchableOpacity>
 
           {
             truecallerLoading
@@ -280,7 +273,8 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                     <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
 
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
-                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s<Text style={styles.RegisterText}> T&Cs</Text></Text>
+                      <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>
+                      <Text style={styles.RegisterText}> T&Cs</Text>
                     </CustomTouchableOpacity>
 
                   </View>
