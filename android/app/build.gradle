@@ -267,6 +267,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"SCnxodaa915558a284de28920cc0943598673"'
     }
 
     debugTestFree {
@@ -279,6 +280,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
+      resValue "string", "truecaller_partnerKey", '"ZrfUT661552f4bd854826ab91679f7bbe754c"'
     }
 
     stagingProdFree {
@@ -292,6 +294,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
     }
 
     stagingTestFree {
@@ -305,6 +308,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
+      resValue "string", "truecaller_partnerKey", '"7lOTK2554d87186c0495f8c2fac33238144f0"'
     }
 
     releaseFree {
@@ -322,6 +326,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
     }
 
     debugProdSchool {
@@ -334,6 +339,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"IIXkHbea677c6f0bc478087c76506d3003711"'
     }
 
     debugTestSchool {
@@ -346,6 +352,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
+      resValue "string", "truecaller_partnerKey", '"hN2MD6e0db1e4bb9749439ece972d5aa7de08"'
     }
 
     stagingProdSchool {
@@ -359,6 +366,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"37Oawe3a900596a3d4d47bf0d175b841ebbf8"'
     }
 
     stagingTestSchool {
@@ -372,6 +380,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
+      resValue "string", "truecaller_partnerKey", '"CpHtGadc8aab450934e51b062f8bbd48e444e"'
     }
 
     releaseSchool {
@@ -389,6 +398,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"ecaDQ899b462228c04046b0444d42c6fe7bca"'
     }
   }
 
