@@ -255,11 +255,17 @@ export const styles = StyleSheet.create({
     height: 16,
     width: 16,
     marginLeft: 2,
-    marginTop: 5,
+    marginTop: 7,
   },
   InviteCodeContainer: {
     flexDirection: 'row',
     alignItems: 'center'
+  },
+  InviteCodeHitSlop: {
+    top: 5,
+    left: 10,
+    right: 10,
+    bottom: 10
   },
   ReceiveOTPContainer: {
     flexDirection: 'row',

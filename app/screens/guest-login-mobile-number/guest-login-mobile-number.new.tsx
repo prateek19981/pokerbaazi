@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import {
   ActivityIndicator,
+  Alert,
   Animated,
   Keyboard,
   KeyboardAvoidingView,
@@ -178,8 +179,22 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
   }
 
   const cancelInviteCode = () => {
-    setInviteCode('')
-    store.AuthStore.setReferralCode('')
+    Alert.alert(
+      translate('auth.cancelInviteCodeHeader'),
+      translate('auth.cancelInviteCodeMessage'), [{
+        text: "Cancel",
+        style: "default",
+        onPress: () => null
+      },
+      {
+        text: "Remove",
+        style: 'destructive',
+        onPress: () => {
+          setInviteCode('')
+          store.AuthStore.setReferralCode('')
+        }
+      }]
+    )
   }
 
   return (
@@ -221,16 +236,12 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                     <View style={styles.ReceiveOTPContainer}>
                       <Text style={styles.DescriptiveText}>{translate('auth.youWillReceiveOtp')}</Text>
                       {errorMsgForMobile ? <Text style={styles.ErrorText}>{errorMsgForMobile}</Text> : null}
-                      {
-                        inviteCode
-                          ? <View style={styles.InviteCodeContainer}>
-                            <Text style={styles.InviteCodeText}>
-                              {inviteCode.slice(0, 5)}...
-                            </Text>
-                            <CustomTouchableOpacity onPress={cancelInviteCode} hitSlop={{ top: 5, left: 10, right: 10, bottom: 10 }}>
-                              <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
-                            </CustomTouchableOpacity>
-                          </View> : null
+                      { inviteCode
+                        ? <CustomTouchableOpacity style={styles.InviteCodeContainer} onPress={cancelInviteCode} hitSlop={styles.InviteCodeHitSlop}>
+                            <Text style={styles.InviteCodeText}>{inviteCode}</Text>
+                            <CustomImage source={images['cancel_blue']} style={styles.CancelIcon} />
+                          </CustomTouchableOpacity>
+                        : null
                       }
                     </View>
                       <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} disabled={isLoading}>

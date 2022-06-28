@@ -581,6 +581,8 @@
     "claimYourBonusOnRegistration": "Claim your bonus on registration",
     "youWillReceiveOtp": "You’ll receive an OTP",
     "startPlayingSecurely": "Start Playing Securely",
+    "cancelInviteCodeHeader": "Remove invite code?",
+    "cancelInviteCodeMessage": "You can always add your invite code later on the cashier page",
     "loginUsing": "Login Using",
     "password": "Password"
   },
