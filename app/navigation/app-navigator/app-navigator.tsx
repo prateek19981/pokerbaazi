@@ -21,7 +21,8 @@ import {
   AppBlockModal,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
-  HowToPlayPokerModal
+  HowToPlayPokerModal,
+  VideoHome,
 } from '@components'
 
 import {
@@ -418,6 +419,8 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <PokerSetTables />
       <AuthorizationGame />
+      <HowToPlayPokerModal/>
+      <VideoHome />
     </>
   )
 })

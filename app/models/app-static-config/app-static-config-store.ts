@@ -25,6 +25,7 @@ import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameTagConfig } from './cash-game-tag-config'
+import { homeVideoConfig } from './home-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
@@ -51,6 +52,7 @@ export const AppStaticConfigData = {
   biometricsConfig,
   practiceGamesConfig,
   cashGameTagConfig,
+  homeVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
   chatBotConfig
@@ -95,6 +97,7 @@ export const AppStaticConfigModel = types
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
+    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
   })
@@ -152,6 +155,7 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     fetchAppStaticConfig: flow(function* () {
       try {
+        self.homeVideoConfig = homeVideoConfig
         const response = yield Api.getAppStaticConfig()
         const data = response?.msg
         if (data) {
@@ -194,9 +198,9 @@ export const AppStaticConfigModel = types
 
           if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
-          if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
-
           if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
+
+          if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]

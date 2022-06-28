@@ -87,6 +87,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     })()
   }, [store.isLobbyConnected, isFocused])
 
+  useEffect(() => {
+    (async () => {
+      await AudioPlayer.playSoundNew('brandAudioSmall')
+    })()
+  }, [])
+
   const onPress = useRef((item) => {
     trackCustomEvent(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
       {

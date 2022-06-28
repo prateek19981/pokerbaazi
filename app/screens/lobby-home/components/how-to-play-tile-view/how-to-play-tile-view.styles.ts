@@ -35,7 +35,8 @@ export const styles = StyleSheet.create({
 
   Magician: {
     width: 112,
-    height: 112
+    height: 112,
+    paddingTop: 4
   } as ViewStyle,
 
 })
