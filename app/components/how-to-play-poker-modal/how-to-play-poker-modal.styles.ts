@@ -13,11 +13,23 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
     } as ViewStyle,
 
-    ImageBackground: {
-      backgroundColor: colors.palette.blue4B,
+    ImageContainer: {
       width: '100%',
       height: '100%',
       position: 'absolute'
+    } as ViewStyle,
+
+    ImageBackground: {
+      width: '100%',
+      height: '100%',
+      position: 'absolute'
+    } as ImageStyle,
+
+    ImageHeader: {
+      width: '100%',
+      height: 100,
+      position: 'absolute',
+      marginTop: Device.horizontalScale(38),
     } as ImageStyle,
 
     InnerContainer: {

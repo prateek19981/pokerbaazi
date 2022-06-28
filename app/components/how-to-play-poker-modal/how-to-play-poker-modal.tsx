@@ -14,19 +14,56 @@ import { ProgressBar } from '../progress-bar'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { makeStyles } from './how-to-play-poker-modal.styles'
+import { ResizeMode } from 'react-native-fast-image'
 
 interface HowToPlayPokerModalProps {}
 
 const data = [
-  { imageSource: images['image_poker_learning_1'] },
-  { imageSource: images['image_poker_learning_2'] },
-  { imageSource: images['image_poker_learning_3'] },
-  { imageSource: images['image_poker_learning_4'] },
-  { imageSource: images['image_poker_learning_5'] },
-  { imageSource: images['image_poker_learning_6'] },
-  { imageSource: images['image_poker_learning_7'] },
-  { imageSource: images['image_poker_learning_8'] },
-  { imageSource: images['image_poker_learning_9'] },
+  {
+    imageSource: images['tutorial_page_hand_ranking'],
+    headerSource: images['tutorial_page_hand_ranking_header'],
+    backgroundSource: images['tutorial_page_hand_ranking_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_1'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_2'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_3'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_4'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_5'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_6'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_7'],
+    backgroundSource: images['tutorial_page_table_bg'],
+    resizeMode: 'contain'
+  },
+  {
+    imageSource: images['tutorial_page_8'],
+    resizeMode: 'cover'
+  },
 ]
 
 const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observer(() => {
@@ -40,7 +77,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const { showHowToPlayPokerModal } = store.AppStateStore
 
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
-  const imageRefs = useRef([]).current
+  const tutorialRefs = useRef([]).current
   const currentImageIndexRef = useRef(0)
 
   const progress = Math.round(100 / data.length) * (currentImageIndex)
@@ -65,7 +102,6 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const closeTutorial = useRef(() => {
     store.AppStateStore.setShowHowToPlayPokerModal(false)
-    setCurrentImageIndex(0)
   }).current
 
   const onSkipPress = useRef(() => {
@@ -92,17 +128,46 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }, [])
 
   useEffect(() => {
-    imageRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
+    if (showHowToPlayPokerModal) {
+      setCurrentImageIndex(0)
+    }
+  }, [showHowToPlayPokerModal])
+
+  useEffect(() => {
+    tutorialRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
   }, [currentImageIndex])
 
-  const BackgroundImages = useMemo(() => {
+  const TutorialComponent = useMemo(() => {
     return data.map((item, index) => (
-      <CustomImage key={`image-${index}`}
-        ref={ref => { imageRefs[index] = ref }}
-        source={item.imageSource}
-        style={styles.ImageBackground}
-        resizeMode={'contain'}
-      />
+      <View style={styles.ImageContainer} key={`tutorial-${index}`} ref={ref => { tutorialRefs[index] = ref }}>
+        {
+          item.backgroundSource ? (
+            <CustomImage
+              source={item.backgroundSource}
+              style={styles.ImageBackground}
+              resizeMode={'cover'}
+            />
+          ) : null
+        }
+        {
+          item.headerSource ? (
+            <CustomImage
+              source={item.headerSource}
+              style={styles.ImageHeader}
+              resizeMode={'cover'}
+            />
+          ) : null
+        }
+        {
+          item.imageSource ? (
+            <CustomImage key={`background-${index}`}
+              source={item.imageSource}
+              style={styles.ImageBackground}
+              resizeMode={item.resizeMode as ResizeMode}
+            />
+          ) : null
+        }
+      </View>
     ))
   }, [])
 
@@ -116,11 +181,11 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     >
       <View style={styles.Container}>
 
-        {BackgroundImages}
+        {TutorialComponent}
 
         <View style={styles.InnerContainer}>
           {
-            !isLastItem ? (
+            (!isLastItem && !isFirstItem) ? (
               <ProgressBar
                 progress={progress}
                 width={Device.screenWidth}
@@ -129,6 +194,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
               />
             ) : null
           }
+
           <Icon
             name={'header-cross'}
             size={24}
@@ -154,7 +220,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
                 titleStyle={styles.LastScreenButtonText}
               />
             ) : (
-              <><View style={styles.SlideButtonContainer}>
+              <>
+                <View style={styles.SlideButtonContainer}>
                 <Icon
                   onPress={onPreviousPress}
                   name={'play-circle'}
@@ -165,12 +232,14 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
                 <Icon onPress={onNextPress} name={'play-circle'} size={30} color={colors.palette.green30} />
               </View>
                 <View style={styles.SlideButtonTextContainer}>
-                  {isSecondImage ? (
-                    <>
-                      <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
-                      <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
-                    </>
-                  ) : null}
+                  {
+                    isSecondImage ? (
+                      <>
+                        <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
+                        <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
+                      </>
+                    ) : null
+                  }
                 </View>
               </>
             )

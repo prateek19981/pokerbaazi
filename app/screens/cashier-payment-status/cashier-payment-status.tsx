@@ -137,13 +137,17 @@ export const CashierPaymentStatus = observer(() => {
           {paymentStatus === PAYMENT_STATUS.SUCCESS ? (
             <View style={styles.CenterFlex}>
               <View style={styles.PixelEventContainer}>
-                <BrowserView route={{
-                  params: {
-                    uri: Device.isProd ? translate('cashier.fbPixelEvent').replace('DEPOSIT_AMOUNT', totalAmount) : "",
-                    showHeader: false,
-                    shouldStartLoad: false
-                  },
-                }}/>
+                {
+                  Device.isProd ? (
+                    <BrowserView route={{
+                      params: {
+                        uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace('__TRANSACTION_ID__', paymentParameters.txnid),
+                        showHeader: false,
+                        shouldStartLoad: false
+                      },
+                    }} />
+                  ) : null
+                }
               </View>
               <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true} />
             </View>
