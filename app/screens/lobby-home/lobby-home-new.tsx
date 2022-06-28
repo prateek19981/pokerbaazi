@@ -146,6 +146,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         deeplinkNavigate(navigation, iosNotification, store)
         Storage.remove('IOS_NOTIFICATION', false)
       }
+
+      if (store.AppStateStore.showInitialHowToPlayPoker) {
+        navigation.navigate('HowToPlayPokerModal')
+      }
+
       setLoaded(true)
     })()
     return () => {

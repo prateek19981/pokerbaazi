@@ -9,7 +9,6 @@ import { useStores } from '@models'
 
 import { CustomButton } from '../custom-button'
 import { CustomImage } from '../custom-image'
-import { SwipeModal } from '../swipe-modal'
 import { ProgressBar } from '../progress-bar'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
@@ -74,8 +73,6 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { showHowToPlayPokerModal } = store.AppStateStore
-
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const tutorialRefs = useRef([]).current
   const currentImageIndexRef = useRef(0)
@@ -101,7 +98,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }, [currentImageIndex])
 
   const closeTutorial = useRef(() => {
-    store.AppStateStore.setShowHowToPlayPokerModal(false)
+    navigation.goBack()
   }).current
 
   const onSkipPress = useRef(() => {
@@ -121,17 +118,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }).current
 
   useEffect(() => {
-    if (store.AppStateStore.showInitialHowToPlayPoker) {
-      store.AppStateStore.setShowHowToPlayPokerModal(true)
-      store.AppStateStore.setShowInitialHowToPlayPoker(false)
-    }
+    store.AppStateStore.setShowInitialHowToPlayPoker(false)
   }, [])
-
-  useEffect(() => {
-    if (showHowToPlayPokerModal) {
-      setCurrentImageIndex(0)
-    }
-  }, [showHowToPlayPokerModal])
 
   useEffect(() => {
     tutorialRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
@@ -172,84 +160,76 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }, [])
 
   return (
-    <SwipeModal
-      showHeader={false}
-      enableSwipe={false}
-      isVisible={showHowToPlayPokerModal}
-      modalStyle={styles.Modal}
-      animationOffset={-450}
-    >
-      <View style={styles.Container}>
+    <View style={styles.Container}>
 
-        {TutorialComponent}
+      {TutorialComponent}
 
-        <View style={styles.InnerContainer}>
-          {
-            (!isLastItem && !isFirstItem) ? (
-              <ProgressBar
-                progress={progress}
-                width={Device.screenWidth}
-                style={styles.ProgressBar}
-                progressStyle={styles.ProgressDone}
-              />
-            ) : null
-          }
-
-          <Icon
-            name={'header-cross'}
-            size={24}
-            color={colors.palette.greyBDB}
-            style={styles.CrossIcon}
-            onPress={onSkipPress}
+      <View style={styles.InnerContainer}>
+       {
+        (!isLastItem && !isFirstItem) ? (
+          <ProgressBar
+            progress={progress}
+            width={Device.screenWidth}
+            style={styles.ProgressBar}
+            progressStyle={styles.ProgressDone}
           />
-        </View>
-        <>
-          {
-            isFirstItem ? (
-              <View style={styles.FirstScreenButtonContainer}>
-                <Text style={styles.SkipTutorial} onPress={onSkipPress}>Skip Tutorial</Text>
-                <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
-                  <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
-                </CustomTouchableOpacity>
-              </View>
-            ) : isLastItem ? (
-              <CustomButton
-                containerStyle={styles.LastScreenButton}
-                onPress={onOpenTablesPress}
-                title={'HEAD OVER TO THE PRACTICE TABLES'}
-                titleStyle={styles.LastScreenButtonText}
-              />
-            ) : (
-              <>
-                <View style={styles.SlideButtonContainer}>
-                  <CustomTouchableOpacity onPress={onPreviousPress} style={styles.SlideButtonInnerContainer}>
-                    <Icon
-                      name={'play-circle'}
-                      size={30}
-                      color={colors.palette.whiteE1}
-                      style={styles.PreviousButton}
-                    />
-                  </CustomTouchableOpacity>
-                  <CustomTouchableOpacity onPress={onNextPress} style={styles.SlideButtonInnerContainer}>
-                    <Icon name={'play-circle'} size={30} color={colors.palette.green30} />
-                  </CustomTouchableOpacity>
-              </View>
-                <View style={styles.SlideButtonTextContainer}>
-                  {
-                    isSecondImage ? (
-                      <>
-                        <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
-                        <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
-                      </>
-                    ) : null
-                  }
-                </View>
-              </>
-            )
-          }
-        </>
+        ) : null
+       }
+
+        <Icon
+          name={'header-cross'}
+          size={24}
+          color={colors.palette.greyBDB}
+          style={styles.CrossIcon}
+          onPress={onSkipPress}
+        />
       </View>
-    </SwipeModal>
+      <>
+        {
+          isFirstItem ? (
+            <View style={styles.FirstScreenButtonContainer}>
+              <Text style={styles.SkipTutorial} onPress={onSkipPress}>Skip Tutorial</Text>
+              <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
+                <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
+              </CustomTouchableOpacity>
+            </View>
+          ) : isLastItem ? (
+            <CustomButton
+              containerStyle={styles.LastScreenButton}
+              onPress={onOpenTablesPress}
+              title={'HEAD OVER TO THE PRACTICE TABLES'}
+              titleStyle={styles.LastScreenButtonText}
+            />
+          ) : (
+            <>
+              <View style={styles.SlideButtonContainer}>
+                <CustomTouchableOpacity onPress={onPreviousPress} style={styles.SlideButtonInnerContainer}>
+                  <Icon
+                    name={'play-circle'}
+                    size={30}
+                    color={colors.palette.whiteE1}
+                    style={styles.PreviousButton}
+                  />
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={onNextPress} style={styles.SlideButtonInnerContainer}>
+                  <Icon name={'play-circle'} size={30} color={colors.palette.green30} />
+                </CustomTouchableOpacity>
+            </View>
+              <View style={styles.SlideButtonTextContainer}>
+                {
+                  isSecondImage ? (
+                    <>
+                      <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
+                      <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
+                    </>
+                  ) : null
+                }
+              </View>
+            </>
+          )
+        }
+      </>
+    </View>
   )
 })
 

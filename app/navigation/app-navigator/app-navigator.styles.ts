@@ -9,6 +9,14 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
   animation: Device.isIOS ? 'default' : 'fade',
 }
 
+export const modalConfig: NativeStackNavigationOptions = {
+  animation: Device.isIOS ? 'slide_from_bottom' : 'slide_from_bottom',
+  presentation: Device.isIOS ? 'modal' : 'push',
+  stackAnimation: Device.isIOS ? 'default' : 'fade',
+  headerShown: false,
+  contentStyle: { backgroundColor: 'transparent' },
+}
+
 export const fadeScreenConfig: NativeStackNavigationOptions = {
   animation: 'fade',
 }

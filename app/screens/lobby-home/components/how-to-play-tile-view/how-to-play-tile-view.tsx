@@ -6,11 +6,11 @@ import { useStores } from '@models'
 import { images } from '@utils'
 
 import { styles } from './how-to-play-tile-view.styles'
+import { useNavigation } from '@react-navigation/native'
 
 export const HowToPlayTile = () => {
-  const store = useStores()
-
-  const onContainerPress = () => store.AppStateStore.setShowHowToPlayPokerModal(true)
+  const navigation = useNavigation()
+  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal')
 
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
