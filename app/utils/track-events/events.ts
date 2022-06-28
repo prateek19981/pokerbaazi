@@ -84,7 +84,6 @@ export const TRACK_EVENTS = {
   LOGIN_BUTTON_CLICK: 'login_button_click',
   ENTER_CODE_BUTTON_CLICK: 'enter_code_button_click',
   SIGN_UP_DETAILS_ENTERED: 'sign_up_details_entered',
-  SIGNUP: 'sign_up',
   LOGIN_MOBILE_ENTERED: 'login_mobile_entered',
   LOGIN_EMAIL_DETAILS_ENTERED: 'login_email_details_entered',
   LOGIN: 'login',
