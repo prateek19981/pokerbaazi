@@ -18,8 +18,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const styles = makeStyles(colors)
   const store = useStores()
 
-  const homeVideoConfig = store.AppStaticConfigStore.homeVideoConfig
-  const videoAspectRatio = homeVideoConfig.videoAspectRatio
+  const { videoUrl, videoEnabled, videoAspectRatio, videoPlayCount } = store.AppStaticConfigStore.homeVideoConfig
   const videoWidth = 200
   const videoHeight = Math.round(videoWidth / videoAspectRatio)
 
@@ -30,19 +29,18 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const [isPlaying, setIsPlaying] = useState(true)
 
   useEffect(() => {
-    Logger.info('homeVideoConfig', { homeVideoConfig, count: store.AppStateStore.videoPlayedCount })
-    if (homeVideoConfig?.videoEnabled && homeVideoConfig?.videoUrl) {
-      if (homeVideoConfig?.videoUrl === store.AppStateStore.lastPlayedVideoUrl) {
-        if (store.AppStateStore.videoPlayedCount < homeVideoConfig.videoPlayCount) {
-          store.AppStateStore.setShowVideoPlayer(true, homeVideoConfig?.videoUrl)
+    if (videoEnabled && videoUrl) {
+      if (videoUrl === store.AppStateStore.lastPlayedVideoUrl) {
+        if (store.AppStateStore.videoPlayedCount < videoPlayCount) {
+          store.AppStateStore.setShowVideoPlayer(true, videoUrl)
           store.AppStateStore.updateVideoPlayedCount()
         }
       } else {
         store.AppStateStore.updateVideoPlayedCount(true)
-        store.AppStateStore.setShowVideoPlayer(true, homeVideoConfig?.videoUrl)
+        store.AppStateStore.setShowVideoPlayer(true, videoUrl)
       }
     }
-  }, [homeVideoConfig])
+  }, [videoUrl])
 
   const onBuffer = useCallback((state) => {
     Logger.info('state', state)
