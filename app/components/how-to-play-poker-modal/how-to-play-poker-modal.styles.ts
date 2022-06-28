@@ -27,7 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     ImageHeader: {
       width: '100%',
-      height: 100,
+      height: 68,
       position: 'absolute',
       marginTop: Device.horizontalScale(38),
     } as ImageStyle,
@@ -56,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 44,
       width: Device.screenWidth - 64,
       alignSelf: 'center',
-      bottom: Device.horizontalScale(50),
+      bottom: 40,
       backgroundColor: colors.palette.green22,
       borderColor: colors.palette.green22,
     } as ViewStyle,
