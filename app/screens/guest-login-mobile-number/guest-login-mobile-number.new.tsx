@@ -76,7 +76,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
         invite_code: signUpCode || ''
       })
     }
-  }, [signUpCode])
+  }, [signUpCode, route?.params])
 
   useEffect(() => {
     (async () => {
