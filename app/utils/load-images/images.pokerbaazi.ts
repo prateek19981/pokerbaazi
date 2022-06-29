@@ -791,6 +791,9 @@ export const images = {
   'how_to_play_tile_background': getSource(require('../../screens/lobby-home/components/how-to-play-tile-view/assets/banner-illustration.webp')),
   'how_to_play_tile_arrow': getSource(require('../../screens/lobby-home/components/how-to-play-tile-view/assets/button-arrow.webp')),
 
+  'close_icon': getSource(require('../../components/video-home/assets/close-icon.webp')),
+  'full_screen_icon': getSource(require('../../components/video-home/assets/full-screen-icon.webp')),
+
   'learn_and_earn_button': getSource(require('../../components/how-to-play-poker-modal/assets/learn-earn-button.webp')),
   'image_poker_learning_previous': getSource(require('../../components/how-to-play-poker-modal/assets/previous.webp')),
   'image_poker_learning_next': getSource(require('../../components/how-to-play-poker-modal/assets/next.webp')),
