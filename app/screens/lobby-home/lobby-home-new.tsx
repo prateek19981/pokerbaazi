@@ -147,7 +147,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         Storage.remove('IOS_NOTIFICATION', false)
       }
 
-      if (store.AppStateStore.showInitialHowToPlayPoker) {
+      if (store.AppStateStore.showHowToPlayPokerModal) {
         navigation.navigate('HowToPlayPokerModal')
       }
 

@@ -118,10 +118,6 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }).current
 
   useEffect(() => {
-    store.AppStateStore.setShowInitialHowToPlayPoker(false)
-  }, [])
-
-  useEffect(() => {
     tutorialRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
   }, [currentImageIndex])
 

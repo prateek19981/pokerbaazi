@@ -1,15 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  Keyboard,
-  KeyboardAvoidingView,
-  StatusBar,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
@@ -169,6 +159,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
       if (result?.authType === 'login') {
         addLoginEvent(SignInMethods.SignInTrueCaller)
       } else {
+        store.AppStateStore.setShowHowToPlayPokerModal(true)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
