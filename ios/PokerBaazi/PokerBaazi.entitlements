@@ -21,9 +21,5 @@
 	<array>
 		<string>group.com.baazigames.pokerbaazi</string>
 	</array>
-	<key>keychain-access-groups</key>
-	<array>
-		<string>$(AppIdentifierPrefix)hansel_public_key</string>
-	</array>
 </dict>
 </plist>
