@@ -349,7 +349,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         titleColor={colors.palette.black}
         barStyle={'dark-content'}
         containerStyle={styles.HeaderContainer}
-        rightComponent={getRightComponent()}
+        /* uncomment next line for badge module */
+        // rightComponent={getRightComponent()}
       />
       {
         isLoading

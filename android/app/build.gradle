@@ -142,7 +142,7 @@ android {
       resValue "string", "clevertap_token", '632-bc6"'
       resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
-      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
     }
 
@@ -195,7 +195,7 @@ android {
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
-      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
     }
 
@@ -253,7 +253,7 @@ android {
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
       resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
-      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
       resValue "string", "haptik_business_id", '"5443"'
     }
 

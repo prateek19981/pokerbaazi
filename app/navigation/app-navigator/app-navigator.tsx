@@ -164,6 +164,21 @@ import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
 
 import * as styles from './app-navigator.styles'
+import {
+  PokerSchoolGuestForgotPasswordNew
+} from '../../screens/poker-school-guest-forgot-password/poker-school-guest-forgot-password.new'
+import {
+  PokerSchoolGuestLoginCredentialsNew
+} from '../../screens/poker-school-guest-login-credentials/poker-school-guest-login-credentials.new'
+import {
+  PokerSchoolGuestLoginMobileNumberNew
+} from '../../screens/poker-school-guest-login-mobile-number/poker-school-guest-login-mobile-number.new'
+import {
+  PokerSchoolGuestOneTimePasswordNew
+} from '../../screens/poker-school-guest-one-time-password/poker-school-guest-one-time-password.new'
+import {
+  PokerSchoolGuestResetPasswordNew
+} from '../../screens/poker-school-guest-reset-password/poker-school-guest-reset-password.new'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -447,7 +462,8 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
-      <PokerSchoolWelcomeModal/>
+      {/* Uncomment next line for badge module */}
+      {/* <PokerSchoolWelcomeModal/> */}
       <PokerSetTables />
       <AuthorizationGame />
     </>
@@ -501,17 +517,17 @@ const GuestSchoolStackNavigator = observer((props) => {
       {store.AuthStore.autoLogout && (
         <GuestStack.Screen name='PokerSchoolGuestAutoLogout' component={PokerSchoolGuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
-      <GuestStack.Screen name='PokerSchoolGuestWelcome' component={PokerSchoolGuestWelcome} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestLoginCredentials' component={PokerSchoolGuestLoginCredentials} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestLoginMobileNumber' component={PokerSchoolGuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestOneTimePassword' component={PokerSchoolGuestOneTimePassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestRegister' component={PokerSchoolGuestRegister} options={styles.mainScreenConfig}/>
+      {/* <GuestStack.Screen name='PokerSchoolGuestWelcome' component={PokerSchoolGuestWelcome} options={styles.mainScreenConfig}/> */}
+      <GuestStack.Screen name='PokerSchoolGuestLoginMobileNumber' component={PokerSchoolGuestLoginMobileNumberNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestOneTimePassword' component={PokerSchoolGuestOneTimePasswordNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestRegister' component={PokerSchoolGuestLoginMobileNumberNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestLoginCredentials' component={PokerSchoolGuestLoginCredentialsNew} options={styles.mainScreenConfig}/>
       {/* <GuestStack.Screen name='GuestRegisterInvite' component={GuestRegisterInvite} options={styles.mainScreenConfig}/> */}
-      <GuestStack.Screen name='PokerSchoolGuestResetPassword' component={PokerSchoolGuestResetPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestResetPasswordSuccess' component={PokerSchoolGuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestResetPassword' component={PokerSchoolGuestResetPasswordNew} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestResetPasswordSuccess' component={GuestResetPasswordSuccessNew} options={styles.mainScreenConfig}/>
       {/* <GuestStack.Screen name='GuestVerifyMobile' component={GuestVerifyMobile} options={styles.mainScreenConfig}/> */}
       <GuestStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestForgotPassword' component={PokerSchoolGuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestStack.Screen name='PokerSchoolGuestForgotPassword' component={PokerSchoolGuestForgotPasswordNew} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='PokerSchoolGuestActivateLegacyUser' component={PokerSchoolGuestActivateLegacyUser} options={styles.mainScreenConfig}/>
       <GuestStack.Screen name='PokerSchoolGuestPasswordExpired' component={PokerSchoolGuestPasswordExpired} options={styles.mainScreenConfig}/>
     </GuestStack.Navigator>

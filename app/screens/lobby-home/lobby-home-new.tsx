@@ -639,7 +639,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               barStyle={'light-content'}
             />
             {renderHomeScreen()}
-            {lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
+            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
               <Nudge
                 title={'Add cash and head to the felts'}
                 description={'Top-up your cash balance now!'}
