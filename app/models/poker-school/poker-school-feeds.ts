@@ -18,16 +18,16 @@ export const PokerSchoolFeedsModel = types
       let tempFilters = []
       self.feedFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
       feeds.forEach(feed => {
-        if (feed?.gameType !== 'null') {
+        if (feed?.gameType && feed?.gameType !== 'null') {
           tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : feed.gameType, type: 'gameType' })
         }
-        if (feed?.audience !== 'null') {
+        if (feed?.audience && feed?.audience !== 'null') {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
         }
-        if (feed?.tags?.tag1 !== 'null') {
+        if (feed?.tags?.tag1 && feed?.tags?.tag1 !== 'null') {
           tempFilters.push({ name: feed.tags?.tag1?.toLowerCase(), title: feed.tags?.tag1, type: 'tags' })
         }
-        if (feed?.tags?.tag2 !== 'null') {
+        if (feed?.tags?.tag2 && feed?.tags?.tag2 !== 'null') {
           tempFilters.push({ name: feed.tags?.tag2?.toLowerCase(), title: feed.tags?.tag2, type: 'tags' })
         }
       })
@@ -42,7 +42,7 @@ export const PokerSchoolFeedsModel = types
         return
       }
       filters.forEach(filter => {
-        tempFilters = [...tempFilters, ...self.feeds.filter((feed) => (feed.gameType.toLowerCase() === filter || feed.audience.toLowerCase() === filter || feed.tags?.tag1?.toLowerCase() === filter || feed.tags?.tag2?.toLowerCase() === filter))]
+        tempFilters = [...tempFilters, ...self.feeds.filter((feed) => (feed?.gameType.toLowerCase() === filter || feed?.audience.toLowerCase() === filter || feed.tags?.tag1.toLowerCase() === filter || feed.tags?.tag2.toLowerCase() === filter))]
       })
       self.filteredFeeds = uniqBy(tempFilters, 'feedId')
     },

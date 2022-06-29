@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "poker-school-splash.jpg",
+      "filename" : "poker-school-new-splash.jpg",
       "idiom" : "iphone",
       "scale" : "1x"
     },
     {
-      "filename" : "poker-school-splash@2x.jpg",
+      "filename" : "poker-school-new-splash@2x.jpg",
       "idiom" : "iphone",
       "scale" : "2x"
     },
     {
-      "filename" : "poker-school-splash@3x.jpg",
+      "filename" : "poker-school-new-splash@3x.jpg",
       "idiom" : "iphone",
       "scale" : "3x"
     }

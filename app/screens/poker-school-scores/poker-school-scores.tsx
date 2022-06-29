@@ -215,7 +215,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
           <Text style={styles.ScoreDetailsValue}>{questionnaireScore[score]}</Text>
         </View>)}
       </View>
-      {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null}
+      {/* uncomment next line for badge module */}
+      {/* {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null} */}
       <View style={styles.Buttons}>
         <Button
           title={translate(`pokerSchoolStatic.next`)}
@@ -248,7 +249,8 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
       item={nextItem}
       onPress={onShowModalHandler}
     />
-      {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData} isVisible={modalVisible} onHideModal={onHideLearningModal}/> : null}
+      {/* uncomment next line for badge module */}
+      {/* {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData} isVisible={modalVisible} onHideModal={onHideLearningModal}/> : null} */}
     </>
     }
   </CustomSafeAreaView>

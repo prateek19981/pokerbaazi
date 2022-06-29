@@ -136,7 +136,8 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
             ))}
           </View>
           <ScrollView style={styles.ScrollContainer}>
-          {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null}
+          {/* uncomment next line for badge module */}
+          {/* {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null} */}
           {nextItem !== null && (
             <>
               <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
@@ -165,9 +166,10 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
           </ScrollView>
         </>}
       </View>
-      {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData}
-        isVisible={isVisible}
-        onHideModal={onHideLearningModal} /> : null}
+      {/* uncomment next line for badge module */}
+      {/* {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData} */}
+      {/*  isVisible={isVisible} */}
+      {/*  onHideModal={onHideLearningModal} /> : null} */}
     </View>
   )
 })
