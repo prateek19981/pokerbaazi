@@ -245,8 +245,14 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       }
                     </View>
                     <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
-                      <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
-                      <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                      {
+                        isLoading
+                          ? <ActivityIndicator color={colors.palette.white} />
+                          : <>
+                              <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
+                              <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                            </>
+                      }
                     </CustomTouchableOpacity>
 
                     <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
