@@ -33,6 +33,7 @@ class HaptikChatBotModule : NSObject {
 
     let customSetting = HPCustomBuilder.build { (builder) in
       builder.noHeader = false
+      builder.privacyPolicyUrl = (options["privacyPolicyUrl"] as? String)!
     }
 
     HPKit.sharedSDK.setCustomSettings(settings: customSetting)
