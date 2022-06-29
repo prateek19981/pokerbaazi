@@ -4,7 +4,7 @@ const APP_SESSION_DURATION = 1800000
 
 export const AppStateModel = types
   .model('AppStateModel', {
-    appSessionCount: types.optional(types.number, 0),
+    appSessionCount: types.optional(types.number, 1000),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
@@ -26,6 +26,11 @@ export const AppStateModel = types
       if (date - self.lastSessionTimeStamp > APP_SESSION_DURATION) {
         self.lastSessionTimeStamp = date
         self.appSessionCount += 1
+      }
+    },
+    setAppSessionCount: (value: number) => {
+      if (self.appSessionCount !== value) {
+        self.appSessionCount = value
       }
     },
     setSplashVisible: (value: boolean) => {
