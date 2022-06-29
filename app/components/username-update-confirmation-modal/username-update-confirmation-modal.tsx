@@ -30,9 +30,7 @@ export const UsernameUpdateConfirmationModal = observer(() => {
   const onConfirmPress = async () => {
     store.UserStore.setUsernameUpdateConfirmationVisible(false)
     store.UserStore.setIsUpdateUsernameLoading(true)
-    const result = await store.UserStore.updateProfileDetails("screenId", {
-      username: newUsername
-    })
+    const result = await store.UserStore.updateProfileDetails("screenId", { username: newUsername })
     if (result?.error) {
       store.UserStore.setIsUpdateUsernameModalVisible(true)
       store.UserStore.setUsernameErrorMessage(result?.error)

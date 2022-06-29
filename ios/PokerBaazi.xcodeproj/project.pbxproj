@@ -645,9 +645,9 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -689,9 +689,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 500668337563975;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -794,9 +794,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 578496056538134;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
-				HAPTIC_BASE_URL = "https://staging.hellohaptik.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
+				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -909,9 +909,9 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -1096,9 +1096,9 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
-				HAPTIC_BASE_URL = "https://staging.hellohaptik.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
+				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -1274,9 +1274,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 1986716021515237;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -1410,9 +1410,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 378086333414385;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
-				HAPTIC_BASE_URL = "https://staging.hellohaptik.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
+				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -1546,9 +1546,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 1986716021515237;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -2057,9 +2057,9 @@
 					"FB_SONARKIT_ENABLED=1",
 				);
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.88513268070-rhhjhu49kturv4fak0ulkr22fndcsk2g";
-				HAPTIC_BASE_URL = "https://staging.hellohaptik.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
+				HAPTIK_BASE_URL = "https://staging.hellohaptik.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				HAPTIC_RUN_ENVIRONMENT = 1;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
@@ -2162,9 +2162,9 @@
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "arm64 $(inherited)";
 				FACEBOOK_APP_ID = 500668337563975;
 				GOOGLE_REVERSE_CLIENT_ID = "com.googleusercontent.apps.845609414838-kdsmitskk4ohcekh785t9d9pfaldgv1j";
-				HAPTIC_BASE_URL = "https://api.haptikapi.com/";
-				HAPTIC_BUSINESS_ID = 5443;
-				HAPTIC_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
+				HAPTIK_BASE_URL = "https://api.haptikapi.com/";
+				HAPTIK_BUSINESS_ID = 5443;
+				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				HAPTIC_RUN_ENVIRONMENT = 0;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
