@@ -18,7 +18,14 @@ import {
   CustomTouchableOpacity,
   HeaderSchoolLearningButton,
 } from '@components'
-import { DATE_FORMAT, images, transformDateTime, deeplinkNavigate, randomNumberGenerator, trackEventCleverTap } from '@utils'
+import {
+  DATE_FORMAT,
+  images,
+  transformDateTime,
+  deeplinkNavigate,
+  randomNumberGenerator,
+  trackEventCleverTap, AudioPlayer,
+} from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -29,6 +36,7 @@ import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
 import { styles } from './poker-school-home.styles'
+import { UpdateUsernameTileView } from '../lobby-home/components/update-username-tile-view/update-username-tile-view'
 
 export interface SchoolHomeProps {}
 
@@ -60,13 +68,17 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     // homeScreenFeedsHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, userNickname = '' } = store.AuthStore
+  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
+  const { isUsernameChangeAllowed } = store.UserStore
 
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
     (async () => {
       setIsLoading(true)
+      const params = ['username_status', 'personal_info']
+      await store.UserStore.getProfileDetails("Home", params)
       await store.PokerSchoolStore.fetchUserProgress()
       await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
       await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
@@ -102,15 +114,17 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
-  useEffect(() => {
-    if (isFocused) {
-      store.PokerSchoolStore.Badge.fetchHeaderBadge('badgeStatus')
-    }
-  }, [isFocused])
+  { /* uncomment next lines for fetching the badge data */ }
 
-  useEffect(() => {
-    (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
-  }, [])
+  // useEffect(() => {
+  //   if (isFocused) {
+  //     store.PokerSchoolStore.Badge.fetchHeaderBadge('badgeStatus')
+  //   }
+  // }, [isFocused])
+  //
+  // useEffect(() => {
+  //   (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
+  // }, [])
 
   const navigateTo = (data) => {
     deeplinkNavigate(navigation, data, store)
@@ -290,6 +304,13 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         return <FreeLessonHome />
       case 'banner':
         return <BannerHome />
+      case 'userNameUpdateTile':
+        if (isUsernameChangeAllowed && userNickname) {
+          return (
+              <UpdateUsernameTileView/>
+          )
+        }
+        return null
       default:
         return null
     }
@@ -347,8 +368,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       <ScreenHeader
         avatarImage={avatarImage}
         titleColor={colors.palette.black}
-        barStyle={'dark-content'}
+        barStyle={'light-content'}
         containerStyle={styles.HeaderContainer}
+        showUsername={!specialThemeAnthemConfig?.enabled}
+        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
         /* uncomment next line for badge module */
         // rightComponent={getRightComponent()}
       />

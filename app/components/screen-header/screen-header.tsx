@@ -77,7 +77,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
-          {totalOnlinePlayers && totalOnlinePlayers > 100
+          {!Device.isSchool && totalOnlinePlayers && totalOnlinePlayers > 100
             ? <View style={styles.OnlinePlayerCountContainer}>
             <View style={styles.OnlineIcon}/>
             <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</Text>
@@ -92,6 +92,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     <View style={styles.FreeAvatar}>
       <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress} >
         <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
+        {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
       <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}><CustomImage style={styles.VipImage} source={images['image_free_join_vip']}/></CustomTouchableOpacity>
     </View>
