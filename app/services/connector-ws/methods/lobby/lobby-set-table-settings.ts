@@ -12,10 +12,10 @@ function processTableSettings(this: LobbyConnector, response: any) {
   this.fireDataEvent('lobby-table-settings', gameState)
 }
 
-async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number) {
+async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number, usernameUpdated?:boolean) {
   const session = this.getSession()
 
-  const response: any = await this.emitAsync(
+  await this.emitAsync(
     'ThemeEngineRequest', {
       userId: session.USER_ID,
       sessionId: session.SESSION_ID,
@@ -32,6 +32,7 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
         soundType: 1,
         showHandStrength: showHandStrength ? 1 : 0,
         autoMuck: autoMuck ? 1 : 0,
+        usernameUpdated: usernameUpdated ? 1 : 0
       }
     }, [{
       triggerAction: 'ThemeEngineResponse',

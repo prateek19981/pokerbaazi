@@ -74,11 +74,11 @@
 	<key>HaptikLib</key>
 	<dict>
 		<key>baseUrl</key>
-		<string>$(HAPTIC_BASE_URL)</string>
+		<string>$(HAPTIK_BASE_URL)</string>
 		<key>businessID</key>
-		<string>$(HAPTIC_BUSINESS_ID)</string>
+		<string>$(HAPTIK_BUSINESS_ID)</string>
 		<key>clientID</key>
-		<string>$(HAPTIC_CLIENT_ID)</string>
+		<string>$(HAPTIK_CLIENT_ID)</string>
 		<key>runEnvironment</key>
 		<string>$(HAPTIC_RUN_ENVIRONMENT)</string>
 	</dict>

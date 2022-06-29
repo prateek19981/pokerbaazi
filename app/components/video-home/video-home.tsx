@@ -103,6 +103,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
         muted={!audioEnabled}
         repeat={true}
         resizeMode={'contain'}
+        ignoreSilentSwitch={"ignore"}
       />
       <View style={[styles.ButtonsContainer, isMaximised && styles.ButtonsContainerFullScreen]}>
         <CustomTouchableOpacity style={styles.PlayStyle} onPress={onClose}>
