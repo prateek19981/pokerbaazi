@@ -197,5 +197,13 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     marginLeft: -16,
-  } as ViewStyle
+  } as ViewStyle,
+
+  LeftContainerSmall: {
+    width: 100
+  } as ViewStyle,
+
+  LeftContainerLarge: {
+    width: 200
+  } as ViewStyle,
 })

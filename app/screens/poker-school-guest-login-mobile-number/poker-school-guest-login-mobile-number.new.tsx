@@ -203,7 +203,7 @@ export const PokerSchoolGuestLoginMobileNumberNew: React.FunctionComponent<Props
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
             <AnimatedFastImage resizeMode={'contain'} source={images['poker_school_signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
-            <AnimatedFastImage resizeMode={'contain'} source={images['logo_with_title']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
+            <AnimatedFastImage resizeMode={'contain'} source={images['poker_school_logo']} style={[styles.TitleLogo, { opacity: imageLogoOpacity }]} />
           </CustomTouchableOpacity>
 
           {
@@ -218,8 +218,6 @@ export const PokerSchoolGuestLoginMobileNumberNew: React.FunctionComponent<Props
               </View>
               : <View style={styles.LoginContainer}>
                   <View>
-                    <CustomImage source={images['poker_school_logo']} style={{ height: 65, width: 189, alignSelf: 'center' }}/>
-
                     <View style={styles.InputContainer}>
                       <View style={styles.CountryCodeContainer}>
                         <Text style={styles.CountryCode}>{countryCode}</Text>

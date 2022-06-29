@@ -464,8 +464,9 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
       {/* <PokerSchoolWelcomeModal/> */}
+      <UsernameUpdateModal />
+      <UsernameUpdateConfirmationModal/>
       <PokerSetTables />
-      <AuthorizationGame />
     </>
   )
 })

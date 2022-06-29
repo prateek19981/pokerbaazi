@@ -35,6 +35,9 @@ export const UserModel = types
 
       if (personalInformation) {
         self.personalInformation = personalInformation
+        if (personalInformation.username) {
+          self.rootStore.AuthStore.saveUsername(personalInformation.username)
+        }
       }
       if (addressProof) {
         self.addressProof = addressProof
