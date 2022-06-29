@@ -123,7 +123,7 @@ export default {
   HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
   POKERBAAZI_SCHOOL_PLAY_STORE: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school',
-  SECURITY_PP: 'https://www.pokerbaazi.com/privacy-policy',
+  SECURITY_PRIVACY_POLICY: 'https://www.pokerbaazi.com/privacy-policy',
   RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification',
   JOBS: 'https://www.pokerbaazi.com/careers',
   ABOUT_US: 'https://www.pokerbaazi.com/aboutus',
