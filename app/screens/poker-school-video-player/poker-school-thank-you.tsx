@@ -59,7 +59,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     (async () => {
       setIsLoading(true)
       const rating = await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
-      await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
+      // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
       setUserRating(rating)
       setIsLoading(false)
     })()

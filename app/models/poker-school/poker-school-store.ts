@@ -120,7 +120,7 @@ const schoolRootStoreActions = (self) => ({
     self.Courses.clearVideosData()
     self.Feeds.clearFeedsData()
     self.Home.clearHomeData()
-    self.Badge.clearBadgeData()
+    // self.Badge.clearBadgeData()
     self.clearUserProgressData()
   }
 })

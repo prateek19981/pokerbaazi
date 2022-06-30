@@ -56,7 +56,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       await store.PokerSchoolStore.Quiz.fetchQuestionnaire(screenId, quizId, quizType)
       await store.PokerSchoolStore.Quiz.getQuestionnaireScore(screenId, quizId)
-      await store.PokerSchoolStore.Badge.fetchEarnedBadge()
+      // await store.PokerSchoolStore.Badge.fetchEarnedBadge()
     }
     store.PokerSchoolStore.Courses.getNextItemFromActiveList(quizId)
   }
@@ -79,11 +79,12 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     }
   }, [props.route?.params])
 
-  useEffect(() => {
-    return () => {
-      store.PokerSchoolStore.Badge.resetBadgeAchieved()
-    }
-  }, [])
+  {/* uncomment  next line for badge module*/}
+  // useEffect(() => {
+  //   return () => {
+  //     store.PokerSchoolStore.Badge.resetBadgeAchieved()
+  //   }
+  // }, [])
 
   const getUserAnswers = () => {
     const scores = questionnaireData.map((question, index) => <View
@@ -168,9 +169,9 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     Alert.alert('To be discussed')
   }
 
-  useEffect(() => {
-    store.PokerSchoolStore.Badge.getEarnedBadge()
-  }, [])
+  // useEffect(() => {
+  //   store.PokerSchoolStore.Badge.getEarnedBadge()
+  // }, [])
 
   const onShowLearningModal = (item) => {
     store.PokerSchoolStore.Badge.getBadgeModalData(item, 'View Badge')
