@@ -467,6 +467,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
       <PokerSetTables />
+      <AuthorizationGame/>
     </>
   )
 })
