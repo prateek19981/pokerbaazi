@@ -31,12 +31,16 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
+    overflow: 'hidden',
   },
 
   LoaderContainer: {
+    position: 'absolute',
     justifyContent: 'center',
     alignItems: 'center',
-    alignContent: 'center'
+    alignContent: 'center',
+    width: '100%',
+    height: '100%',
   } as ViewStyle,
 
   ButtonsContainer: {
@@ -45,7 +49,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    paddingVertical: 10,
+    paddingVertical: 16,
     alignContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
@@ -55,11 +59,20 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 24,
   } as ViewStyle,
 
-  PlayStyle: {
+  ButtonHitSlop: {
+    top: 16,
+    bottom: 16,
+    left: 16,
+    right: 16
+  },
 
+  CloseStyle: {
+    width: 18,
+    height: 18,
   } as ViewStyle,
 
-  SoundStyle: {
-
+  ExpandStyle: {
+    width: 18,
+    height: 18,
   } as ViewStyle
 })

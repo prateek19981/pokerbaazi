@@ -92,7 +92,7 @@
   NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
 
   if([appType isEqualToString : @"school"]){
-    [RNBootSplash initWithStoryboard:@"PokerSchoolNewSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
   } else {
     [RNBootSplash initWithStoryboard:@"PBShahidSplash" rootView:rootView];
   }

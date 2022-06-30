@@ -118,10 +118,6 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }).current
 
   useEffect(() => {
-    store.AppStateStore.setShowInitialHowToPlayPoker(false)
-  }, [])
-
-  useEffect(() => {
     tutorialRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
   }, [currentImageIndex])
 
@@ -203,17 +199,15 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
           ) : (
             <>
               <View style={styles.SlideButtonContainer}>
-                <CustomTouchableOpacity onPress={onPreviousPress} style={styles.SlideButtonInnerContainer}>
-                  <Icon
-                    name={'play-circle'}
-                    size={30}
-                    color={colors.palette.whiteE1}
-                    style={styles.PreviousButton}
-                  />
+
+                <CustomTouchableOpacity onPress={onPreviousPress} style={styles.SlideButtonInnerContainer} debounceDelay={0}>
+                  <Icon name={'play-circle'} size={30} color={colors.palette.whiteE1} style={styles.PreviousButton} />
                 </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={onNextPress} style={styles.SlideButtonInnerContainer}>
+
+                <CustomTouchableOpacity onPress={onNextPress} style={styles.SlideButtonInnerContainer} debounceDelay={0}>
                   <Icon name={'play-circle'} size={30} color={colors.palette.green30} />
                 </CustomTouchableOpacity>
+
             </View>
               <View style={styles.SlideButtonTextContainer}>
                 {

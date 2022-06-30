@@ -7,10 +7,10 @@ import { VideoHomeProps } from './video-home.props'
 import { makeStyles } from './video-home.style'
 import { Logger } from '@baazi-games/rn-services-logger/index'
 import Video from 'react-native-video'
-import FullScreenIcon from './assets/full-screen-icon.svg'
-import CloseIcon from './assets/close-icon.svg'
 import { useStores } from '@models'
 import { Device } from '@baazi-games/rn-utils-device'
+import { CustomImage } from '../custom-image'
+import { images } from '@utils'
 
 export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => {
 
@@ -25,8 +25,6 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const videoRef = useRef(null)
   const [isBuffering, setIsBuffering] = useState(false)
   const [isMaximised, setIsMaximised] = useState(false)
-  const [audioEnabled, setAudioEnabled] = useState(false)
-  const [isPlaying, setIsPlaying] = useState(true)
 
   useEffect(() => {
     if (videoEnabled && videoUrl) {
@@ -53,32 +51,40 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
-    setIsPlaying(false)
+    videoRef?.current.setNativeProps({ paused: true })
   }, [])
 
-  const onVideoProgress = useCallback((progress) => {
-    Logger.info('progress', progress)
+  const onFullscreenPlayerDidPresent = useCallback((state) => {
+    Logger.info('onFullscreenPlayerDidPresent', state)
+    videoRef?.current.seek(0)
+    videoRef?.current.setNativeProps({ muted: false })
+    videoRef?.current.setNativeProps({ paused: false })
+  }, [])
+
+  const onFullscreenPlayerDidDismiss = useCallback((state) => {
+    Logger.info('onFullscreenPlayerDidDismiss', state)
+    videoRef?.current.setNativeProps({ paused: false })
+    videoRef?.current.setNativeProps({ muted: false })
   }, [])
 
   const onClose = () => {
-    setAudioEnabled(false)
-    setIsPlaying(false)
+    videoRef?.current.setNativeProps({ muted: true })
+    videoRef?.current.setNativeProps({ paused: true })
     store.AppStateStore.setShowVideoPlayer(false, "")
   }
 
   const onFullScreen = () => {
     if (Device.isAndroid) {
       if (!isMaximised) {
-        setAudioEnabled(true)
+        videoRef?.current.setNativeProps({ muted: false })
         videoRef?.current.seek(0)
+        videoRef?.current.setNativeProps({ controls: true })
       } else {
-        setAudioEnabled(false)
+        videoRef?.current.setNativeProps({ controls: false })
       }
       setIsMaximised(!isMaximised)
     } else {
-      setAudioEnabled(true)
       videoRef?.current.presentFullscreenPlayer()
-      videoRef?.current.seek(0)
     }
   }
 
@@ -97,26 +103,28 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
         onBuffer={onBuffer}
         onVideoBuffer={onBuffer}
         onError={onError}
-        // onProgress={onVideoProgress}
         style={styles.VideoStyle}
-        paused={!isPlaying}
-        muted={!audioEnabled}
+        paused={false}
+        muted={true}
         repeat={true}
         resizeMode={'contain'}
         ignoreSilentSwitch={"ignore"}
+        onFullscreenPlayerDidPresent={onFullscreenPlayerDidPresent}
+        onFullscreenPlayerDidDismiss={onFullscreenPlayerDidDismiss}
+        controls={Device.isAndroid}
       />
       <View style={[styles.ButtonsContainer, isMaximised && styles.ButtonsContainerFullScreen]}>
-        <CustomTouchableOpacity style={styles.PlayStyle} onPress={onClose}>
-          <CloseIcon fill={colors.palette.white} width={18} height={18} />
+        <CustomTouchableOpacity hitSlop={styles.ButtonHitSlop} onPress={onClose}>
+          <CustomImage style={styles.CloseStyle} source={images['close_icon']} />
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.SoundStyle} onPress={onFullScreen}>
-          <FullScreenIcon color={colors.palette.white} fill={colors.palette.white} width={24} height={24} />
+        <CustomTouchableOpacity hitSlop={styles.ButtonHitSlop} onPress={onFullScreen}>
+          <CustomImage style={styles.ExpandStyle} source={images['full_screen_icon']} />
         </CustomTouchableOpacity>
       </View>
       {isBuffering
         ? <View style={styles.LoaderContainer}>
-          <ActivityIndicator size={'large'} color={colors.palette.white}/>
-        </View>
+            <ActivityIndicator size={'large'} color={colors.palette.white}/>
+          </View>
         : null
       }
     </View>

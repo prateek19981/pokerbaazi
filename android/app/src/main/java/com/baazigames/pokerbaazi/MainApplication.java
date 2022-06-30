@@ -47,8 +47,6 @@ import java.util.Objects;
 
 import javax.annotation.Nullable;
 
-import ai.haptik.android.wrapper.sdk.HaptikSDK;
-import ai.haptik.android.wrapper.sdk.model.InitData;
 import io.branch.rnbranch.RNBranchModule;
 
 public class MainApplication extends MultiDexApplication implements ReactApplication, CTPushNotificationListener {
@@ -139,7 +137,6 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();
     sharedI18nUtilInstance.forceRTL(this, false);
     sharedI18nUtilInstance.allowRTL(this, false);
-    initialiseHaptikChatBot();
   }
 
   protected List<ReactPackage> getPackages() {
@@ -175,14 +172,5 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         }
       }
       return extrasParams;
-    }
-
-    private void initialiseHaptikChatBot(){
-      InitData initData = new InitData();
-      initData.setPrimaryColor("#041B67");
-      initData.setComposerPlaceholder("Type Message....");
-      initData.setNoHeader(false);
-      initData.setInitializeLanguage("en");
-      HaptikSDK.INSTANCE.init(this, initData);
     }
 }

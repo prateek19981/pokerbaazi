@@ -896,6 +896,8 @@ const authSignUpInOTP = (self) => ({
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Signup using OTP success`)
+        self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
+        self.rootStore.AppStateStore.setAppSessionCount(0)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error

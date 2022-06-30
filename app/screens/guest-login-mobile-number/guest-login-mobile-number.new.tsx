@@ -1,15 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  ActivityIndicator,
-  Alert,
-  Animated,
-  Keyboard,
-  KeyboardAvoidingView,
-  StatusBar,
-  Text,
-  TextInput,
-  View,
-} from 'react-native'
+import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, StatusBar, Text, TextInput, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
@@ -169,6 +159,8 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
       if (result?.authType === 'login') {
         addLoginEvent(SignInMethods.SignInTrueCaller)
       } else {
+        store.AppStateStore.setShowHowToPlayPokerModal(true)
+        store.AppStateStore.setAppSessionCount(0)
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
@@ -245,8 +237,14 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
                       }
                     </View>
                     <CustomTouchableOpacity style={styles.StartButtonContainer} onPress={onSubmit} debounceDelay={2000} disabled={isLoading}>
-                      <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
-                      <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                      {
+                        isLoading
+                          ? <ActivityIndicator color={colors.palette.white} />
+                          : <>
+                              <CustomImage source = {images['secure_check']} style={styles.SubmitIcon} />
+                              <Text style={styles.NextText}>{translate("auth.startPlayingSecurely")}</Text>
+                            </>
+                      }
                     </CustomTouchableOpacity>
 
                     <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />

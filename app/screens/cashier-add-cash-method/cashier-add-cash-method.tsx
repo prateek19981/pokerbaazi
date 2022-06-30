@@ -9,17 +9,18 @@ import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, Transactio
 import { useStores } from '@models'
 import { config } from '@config'
 import { Juspay } from '@services'
+import { useTheme } from '@theme'
 
 import { AddedCardList, AddNewButton, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
-import { useTheme } from '@theme'
 
 const InternetBanking = [
   { img: images['image_axis'], name: 'AXIS', code: 'NB_AXIS', transactionSuccessRate: TransactionSuccessRate.GOOD },
   { img: images['image_icici'], name: 'ICICI', code: 'NB_ICICI', transactionSuccessRate: TransactionSuccessRate.GOOD },
   { img: images['image_kotak'], name: 'KOTAK', code: 'NB_KOTAK', transactionSuccessRate: TransactionSuccessRate.GOOD },
-  { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  { img: images['image_yes'], name: 'YES', code: 'NB_YESB', transactionSuccessRate: TransactionSuccessRate.GOOD },
+  // { img: images['image_sbi'], name: 'SBI', alternateName: 'State Bank of India', code: 'NB_SBI', transactionSuccessRate: TransactionSuccessRate.GOOD },
 ]
 
 const ScreenId = 'Cashier.AddCashMethod'
@@ -35,34 +36,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
-  const rootStore = useStores()
+  const store = useStores()
   const juspay = Juspay.getInstance()
 
   const [isLoading, setLoading] = useState(false)
   const [isJuspayInitiateFailed, setJuspayInitiateFailedStatus] = useState(false)
   const [depositInProcess, setDepositProcessStatus] = useState(false)
 
-  const {
-    amount,
-    depositCash,
-    paymentMethods,
-    getPaymentStoreData,
-    updateSelectedPaymentMethod,
-    paymentUrl,
-    paymentParameters,
-    clearPaymentState,
-    selectedPaymentMode,
-    updateAppliedDepositCode,
-    juspayCustomerId,
-    availableApps,
-    updateAvailableApps,
-    updateTransactionId,
-    updateSelectedNetBankingOption,
-    updateSelectedWallet,
-    deleteCard,
-    appliedDepositCode
-  } = rootStore.PaymentStore
-  const { showSnackbar } = rootStore.ToasterStore
+  const { amount, paymentMethods, paymentUrl, paymentParameters, selectedPaymentMode, juspayCustomerId, availableApps, appliedDepositCode } = store.PaymentStore
 
   const { cardStore, netBankingStore, walletStore } = paymentMethods
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -79,8 +60,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const juspayErrorListener = useCallback(({ juspayError, isAborted }) => {
-    clearPaymentState(false, isAborted)
-    showSnackbar({
+    store.PaymentStore.clearPaymentState(false, isAborted)
+    store.ToasterStore.showSnackbar({
       id: ScreenId,
       status: SNACKBAR_STATUS.ERROR,
       error: 'accountApi.juspayError',
@@ -89,8 +70,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [])
 
   const juspaySuccessListener = useCallback((payload) => {
-    clearPaymentState(true)
-    updateTransactionId(payload.orderId)
+    store.PaymentStore.clearPaymentState(true)
+    store.PaymentStore.updateTransactionId(payload.orderId)
     navigation.navigate('CashierPaymentStatus')
   }, [])
 
@@ -98,11 +79,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     (async () => {
       setLoading(true)
       juspay.init(juspayErrorListener, juspaySuccessListener)
-      const paymentMode = await getPaymentStoreData(ScreenId)
+      const paymentMode = await store.PaymentStore.getPaymentStoreData(ScreenId)
       if (PaymentModes.JUSPAY === paymentMode) {
         await initiateHyperSdk()
         const { availableApps = [] } = await juspay.getAvailableApps()
-        updateAvailableApps(availableApps)
+        store.PaymentStore.updateAvailableApps(availableApps)
       }
       setLoading(false)
     })()
@@ -110,13 +91,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [])
 
   useEffect(() => {
-    netBankingStore.bankList.map((bank) => {
+    netBankingStore.bankList.forEach((bank) => {
       const { label, value, transactionSuccessRate } = bank
-      InternetBanking.map((quickBank, index) => {
-        const isAlternateName = quickBank.alternateName && ((label || '').toUpperCase()).includes(quickBank.alternateName.toUpperCase())
-        if (((label || '').toUpperCase()).includes(quickBank.name.toUpperCase()) || isAlternateName) {
-          InternetBanking[index].code = value
-          InternetBanking[index].transactionSuccessRate = transactionSuccessRate
+      InternetBanking.forEach((quickBank) => {
+        if (((label || '').toUpperCase()).includes(quickBank.name.toUpperCase())) {
+          quickBank.code = value
+          quickBank.transactionSuccessRate = transactionSuccessRate
         }
         return true
       })
@@ -127,12 +107,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
     })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
+    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await store.PaymentStore.depositCash(ScreenId)
     if (clientTokenExpiry > +new Date() && orderId && isJuspayMode) {
       await cb?.(clientAuthToken, orderId)
     }
@@ -140,9 +120,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onNetBankingPress = async (bank) => {
-    if (isPayU) updateSelectedNetBankingOption(bank)
-    updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
@@ -156,9 +136,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onWalletPress = async (wallet) => {
-    if (isPayU) updateSelectedWallet(wallet)
-    updateSelectedPaymentMethod(PaymentMethods.WALLET)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    if (isPayU) store.PaymentStore.updateSelectedWallet(wallet)
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
@@ -172,8 +152,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onSavedCardPay = async (card) => {
-    updateSelectedPaymentMethod(PaymentMethods.CARD)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
@@ -189,7 +169,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onDeleteCard = (card) => {
     const { paymentOptionId } = card
 
-    rootStore.ToasterStore.showDialog({
+    store.ToasterStore.showDialog({
       id: ScreenId,
       status: DialogStatus.REQUESTED,
       header: 'accountApi.removeCardHeader',
@@ -205,9 +185,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           actionText: 'YES',
           action: async () => {
             setDepositProcessStatus(true)
-            const deleted = await deleteCard(ScreenId, paymentOptionId)
+            const deleted = await store.PaymentStore.deleteCard(ScreenId, paymentOptionId)
             if (deleted) {
-              await getPaymentStoreData(ScreenId)
+              await store.PaymentStore.getPaymentStoreData(ScreenId)
             }
             setDepositProcessStatus(false)
           }
@@ -219,8 +199,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onAvailableAppUpiPress = async (app) => {
-    updateSelectedPaymentMethod(PaymentMethods.UPI)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
@@ -234,7 +214,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onPaytmAllInOne = async () => {
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: 'Pay',
         selected_amount: amount,
@@ -271,14 +251,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
       navigation.navigate('CashierPaymentStatus')
-      rootStore.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-      updateAppliedDepositCode('')
+      store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
+      store.PaymentStore.updateAppliedDepositCode('')
     }
   }
 
   const onPayUWebBackPress = () => {
-    clearPaymentState()
-    showSnackbar({ id: ScreenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.youAbortedTransaction' })
+    store.PaymentStore.clearPaymentState()
+    store.ToasterStore.showSnackbar({ id: ScreenId, status: SNACKBAR_STATUS.ERROR, error: 'accountApi.youAbortedTransaction' })
     navigation.goBack()
   }
 
@@ -303,7 +283,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         ...paymentMethodOptions,
         onNavigationStateChange: onWebViewStateChange
       })
-      clearPaymentState(true)
+      store.PaymentStore.clearPaymentState(true)
     }
   }, [paymentUrl])
 

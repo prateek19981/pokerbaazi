@@ -1,4 +1,5 @@
 import { NativeModules } from 'react-native'
+import { config } from '@config'
 
 const HaptikChatBot = NativeModules.HaptikChatBot
 
@@ -9,7 +10,8 @@ export const ChatBot = {
       userName: String(userName),
       mobile: String(mobile || ''),
       email: String(email || ''),
-      signupType: 'third_party'
+      signupType: 'third_party',
+      privacyPolicyUrl: config.SECURITY_PRIVACY_POLICY
     })
   },
 
