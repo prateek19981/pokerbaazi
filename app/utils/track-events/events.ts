@@ -125,7 +125,7 @@ export const TRACK_EVENTS = {
   TRUECALLER_LOGIN_SUCCESSFUL: "login_successful_truecaller",
   TRUECALLER_SIGNUP_SUCCESSFUL: "signup_successful_truecaller",
   HOW_TO_PLAY_POKER_STARTED: "how_to_play_started",
-  HOW_TO_PLAY_POKER_SKIPPED: "How_to_play_skipped",
+  HOW_TO_PLAY_POKER_SKIPPED: "how_to_play_skipped",
 
   INVITE_CODE_APPLIED_DEEPLINK: "invite_code_applied_deeplink",
   INVITE_CODE_CLICKED_CASHIER: "invite_code_clicked_cashier",
