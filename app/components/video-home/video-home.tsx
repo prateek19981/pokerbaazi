@@ -10,7 +10,7 @@ import Video from 'react-native-video'
 import { useStores } from '@models'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CustomImage } from '../custom-image'
-import { images } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
 
 export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => {
 
@@ -56,18 +56,33 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
 
   const onFullscreenPlayerDidPresent = useCallback((state) => {
     Logger.info('onFullscreenPlayerDidPresent', state)
+    trackCustomEvent(
+      TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
+      store.AuthStore,
+      { video_url: store.AppStateStore.lastPlayedVideoUrl }
+    )
     videoRef?.current.seek(0)
     videoRef?.current.setNativeProps({ muted: false })
     videoRef?.current.setNativeProps({ paused: false })
   }, [])
 
   const onFullscreenPlayerDidDismiss = useCallback((state) => {
+    trackCustomEvent(
+      TRACK_EVENTS.HOME_VIDEO_MINIMIZE_CLICKED,
+      store.AuthStore,
+      { video_url: store.AppStateStore.lastPlayedVideoUrl }
+    )
     Logger.info('onFullscreenPlayerDidDismiss', state)
     videoRef?.current.setNativeProps({ paused: false })
     videoRef?.current.setNativeProps({ muted: false })
   }, [])
 
   const onClose = () => {
+    trackCustomEvent(
+      TRACK_EVENTS.HOME_VIDEO_CLOSE_CLICKED,
+      store.AuthStore,
+      { video_url: store.AppStateStore.lastPlayedVideoUrl }
+    )
     videoRef?.current.setNativeProps({ muted: true })
     videoRef?.current.setNativeProps({ paused: true })
     store.AppStateStore.setShowVideoPlayer(false, "")
@@ -76,10 +91,20 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const onFullScreen = () => {
     if (Device.isAndroid) {
       if (!isMaximised) {
+        trackCustomEvent(
+          TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
+          store.AuthStore,
+          { video_url: store.AppStateStore.lastPlayedVideoUrl }
+        )
         videoRef?.current.setNativeProps({ muted: false })
         videoRef?.current.seek(0)
         videoRef?.current.setNativeProps({ controls: true })
       } else {
+        trackCustomEvent(
+          TRACK_EVENTS.HOME_VIDEO_MINIMIZE_CLICKED,
+          store.AuthStore,
+          { video_url: store.AppStateStore.lastPlayedVideoUrl }
+        )
         videoRef?.current.setNativeProps({ controls: false })
       }
       setIsMaximised(!isMaximised)

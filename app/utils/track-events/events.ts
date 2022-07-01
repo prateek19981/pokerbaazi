@@ -147,5 +147,10 @@ export const TRACK_EVENTS = {
   JOIN_CASH_TABLE_SUCCESS: "join_cash_table_success",
   TOURNAMENT_REGISTRATION_SUCCESS: "tournament_registration_sucess",
 
+  // Video Player Events
+  HOME_VIDEO_MAXIMIZE_CLICKED: "home_video_maximize_clicked",
+  HOME_VIDEO_MINIMIZE_CLICKED: "home_video_minimize_clicked",
+  HOME_VIDEO_CLOSE_CLICKED: "home_video_close_clicked",
+
   ...TRACK_EVENTS_SCHOOL
 }
