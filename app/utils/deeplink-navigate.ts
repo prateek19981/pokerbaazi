@@ -9,7 +9,6 @@ import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
 import { openFullInternalBrowser } from './in-app-browser'
-import { TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from './track-events'
 
 const isAlert = (item) => {
   if (
@@ -81,6 +80,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
     navigation.navigate(
       item.redirectionParams.redirectionUrl.trim(), {
+        source,
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
         signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',
         ...item.redirectionParams.extraParams
@@ -92,6 +92,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
       } else {
         navigation.push('BrowserView', {
+          source,
           uri: item.redirectionParams.redirectionUrl,
           title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
           showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
@@ -104,11 +105,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     }
   } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
 
-    if (item.redirectionParams.redirectionUrl === 'HOW_TO_PLAY_POKER') {
-      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
-      trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
-      store.AppStateStore.setShowHowToPlayPokerModal(true)
-    }
+    // Can be used to open any modal in the app
 
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
