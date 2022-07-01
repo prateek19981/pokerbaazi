@@ -2,7 +2,6 @@ import React from 'react'
 import { View } from 'react-native'
 
 import { CardView, CustomImage, CustomImageBackground, LottieView } from '@components'
-import { useStores } from '@models'
 import { images } from '@utils'
 
 import { styles } from './how-to-play-tile-view.styles'
@@ -10,7 +9,7 @@ import { useNavigation } from '@react-navigation/native'
 
 export const HowToPlayTile = () => {
   const navigation = useNavigation()
-  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal')
+  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal', { source: 'HOME_TILE' })
 
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>

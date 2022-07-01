@@ -148,7 +148,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       }
 
       if (store.AppStateStore.showHowToPlayPokerModal) {
-        navigation.navigate('HowToPlayPokerModal')
+        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
       }
 
       setLoaded(true)

@@ -65,7 +65,7 @@ const data = [
   },
 ]
 
-const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observer(() => {
+const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observer((props:any) => {
 
   const store = useStores()
   const navigation = useNavigation()
@@ -120,6 +120,13 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   useEffect(() => {
     tutorialRefs.forEach((item, index) => item.setNativeProps({ opacity: currentImageIndex === index ? 1 : 0 }))
   }, [currentImageIndex])
+
+  useEffect(() => {
+    const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
+
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
+    trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
+  }, [])
 
   const TutorialComponent = useMemo(() => {
     return data.map((item, index) => (
