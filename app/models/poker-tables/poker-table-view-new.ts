@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector } from '@services'
+import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -626,7 +626,7 @@ const pokerTableModelHooks = (self) => ({
           // yield self.connector.joinRoomRequest(self.roomId)
         } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
-            yield self.connector.joinRoomRequest(self.roomId)
+            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId))
           } else {
             self.connector.connected = false
             self.connect()
