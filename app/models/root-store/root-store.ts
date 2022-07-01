@@ -1,6 +1,6 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, trackScreenView } from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView } from '@utils'
 import { SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
@@ -275,7 +275,7 @@ const rootNavStateActions = (self) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
       if (previousRouteName !== currentRouteName) {
-        trackScreenView(currentRouteName)
+        trackScreenView(currentRouteName.includes('table-') ? TRACK_EVENTS.POKER_TABLE_SCREEN_NAME : currentRouteName)
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName
