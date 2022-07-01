@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-07-01T10:56:44.877Z",
+    "version": "2.2.144+release.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.144.apk"
+  },
+  {
     "time": "2022-07-01T10:04:03.266Z",
     "version": "2.2.143+staging-test.soft",
     "changes": [
