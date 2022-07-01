@@ -3,8 +3,10 @@
     "time": "2022-06-29T16:53:56.117Z",
     "version": "2.2.142+release.hard",
     "changes": [
-      "New users will be greeted with an interactive how to play tutorial to get you started on your Poker journey",
-      "Adding funds using SBI net banking support has been withdrawn temporarily due to a stalemate",
+      "🤩 Guess who's the new Baazigar in town 🤩",
+      "Your favorite star just joined the PokerBaazi family",
+      "🃏🃏 Remember You Hold The Cards on PokerBaazi",
+      "",
       "Asian Poker Tour is here! Register and enjoy the experience of the best in Asia joining hands with the best in India!"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
@@ -38,34 +40,15 @@
     "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.136.apk"
   },
   {
-    "time": "2022-06-28T05:35:16.193Z",
-    "version": "2.2.129+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.129.apk"
-  },
-  {
-    "time": "2022-06-25T14:06:37.938Z",
-    "version": "2.2.125+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.125.apk"
-  },
-  {
     "time": "2022-06-22T17:08:35.764Z",
     "version": "2.2.123+release.hard",
     "changes": [
-      "Login/Signup experience improved",
       "Hey Baazigars!",
       "Thank you for showing love and making Texas Hold'em Championship a great success",
       "Congratulations to all the winners 🥂",
       "",
       "Improvements:",
-      "Now with Trucaller Login you can securely login to your account with just 1 click",
+      "Now with Truecaller Login you can securely login to your account with just 1 click",
       "Grind on! 💰"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
