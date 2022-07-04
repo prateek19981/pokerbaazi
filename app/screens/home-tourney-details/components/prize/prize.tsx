@@ -89,7 +89,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                     false,
                     true,
                   )}`}</Text>
-                  <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 3, false)}%)`}</Text>
+                  <Text style={styles.TextPrimaryPercent}>{`(${fixedToDecimal(item.winPercent, 3, true, false)}%)`}</Text>
                 </View>
               )
           }
@@ -174,7 +174,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                   false,
                   true,
                 )}`}</Text>
-                <Text style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 3, false)}%)`}</Text>
+                <Text style={styles.LinearGradientPercent}>{`(${fixedToDecimal(currentUser.winPercent, 3, true, false)}%)`}</Text>
               </View>
               )
           }
