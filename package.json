@@ -32,7 +32,7 @@
     "clean": "./bin/clean.sh"
   },
   "dependencies": {
-    "@baazi-games/js-common-utils": "0.2.0",
+    "@baazi-games/js-common-utils": "0.2.1",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-utils-biometrics": "0.1.5",
     "@baazi-games/rn-utils-device": "0.1.9",
