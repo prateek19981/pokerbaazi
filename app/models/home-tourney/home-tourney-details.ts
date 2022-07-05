@@ -2,6 +2,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { Api, Logger, Sentry } from '@services'
 import { translate } from '@translate'
+import { TourneyType } from '@constants'
 
 const initialState = {
   isLoading: true,
@@ -97,7 +98,9 @@ export const HomeTourneyDetailsModel = types
   .actions(self => {
 
     return {
-      getTourneyDetails: flow(function*(tourneyId: number, serverId: string, gameType: number, serverUrl: string) {
+      getTourneyDetails: flow(function*(tourney:TourneyType) {
+
+        const { tourneyId, serverId, serverUrl } = tourney
 
         self.isLoading = true
 
@@ -127,7 +130,7 @@ export const HomeTourneyDetailsModel = types
         try {
 
           yield self.env.tourneyConnector.connect()
-          yield self.env.tourneyConnector.getTourneyDetails(tourneyId, gameType)
+          yield self.env.tourneyConnector.getTourneyDetails(tourneyId)
 
         } catch (error) {
           Sentry.log(`Get tourney details: ${error}, tourneyId: ${tourneyId}, serverId: ${serverId}`)
