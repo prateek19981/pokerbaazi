@@ -1,12 +1,12 @@
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Device } from '@utils'
+import { codePush, Device } from '@utils'
 
 import { Sentry } from '../sentry'
 import { Api } from '../account-api/network/api'
 
-import { UpdaterInfo, Options } from './types'
+import { Options, UpdaterInfo } from './types'
 import { UpdaterCodePush } from './update-code-push'
 import { UpdaterApk } from './update-apk'
 import { UpdaterIpa } from './update-ipa'
@@ -21,20 +21,27 @@ export class Updater {
     this.driver = null
   }
 
+  /**
+   * If any update between current version and latest version is a force or a hard,
+   * then current update should be force or a hard update.
+   * */
+  private isForceHardByKey(currentVersion, historyResponse, key: 'force' | 'hard') {
+    const latestVersionByKey = historyResponse?.msg?.find(item => item.version.includes(key))?.version
+    return !!(
+      latestVersionByKey &&
+      semverParse(latestVersionByKey)?.version &&
+      satisfies(semverParse(latestVersionByKey)?.version, `> ${semverParse(currentVersion)?.version}`)
+    )
+  }
+
   private async getLatestVersion() {
     const response = await Api.getAppInfo(`${this.options.url}?timestamp=${Date.now()}`)
 
-    const currentVersion = semverParse(this.options.version)
     const latestVersion = semverParse(Device.isIOS ? response.msg.ipa_version : response.msg.apk_version)
 
-    if (satisfies(currentVersion.version, `>= ${latestVersion.version}`)) {
-      this.info = null
-      return null
-    }
+    const isHard = latestVersion.build.includes('hard')
 
-    const isSoft = latestVersion.build.includes('soft')
-
-    if (!isSoft && this.options.storeUrl) {
+    if (isHard && this.options.storeUrl) {
       try {
         const storeResponse = await Api.getAppInfo(`${this.options.storeUrl}&timestamp=${Date.now()}`)
         if (storeResponse.msg.results && storeResponse.msg.results.length) {
@@ -51,35 +58,31 @@ export class Updater {
     }
   }
 
-  public async checkForUpdate() {
+  public async checkForUpdate(getFullChangeLog = false) {
     const { enabled } = this.options
 
     try {
       const currentVersion = semverParse(this.options.version)
-      let remoteVersion = await this.getLatestVersion()
+      const remoteVersion = await this.getLatestVersion()
       if (!remoteVersion) return null
 
-      const historyResponse = await Api.getAppInfo(`${this.options.history}?timestamp=${Date.now()}`)
-      const isSoft = remoteVersion.build.includes('soft')
-      if (isSoft) {
-        const latestBinaryVersion = semverParse(historyResponse?.msg?.find(item => item.version.includes('hard'))?.version)
-        if (satisfies(latestBinaryVersion.version, `> ${currentVersion.version}`)) {
-          remoteVersion = latestBinaryVersion
-          enabled.app = false
-        }
+      const hasLatestVersion = satisfies(currentVersion.version, `>= ${remoteVersion.version}`)
+
+      if (hasLatestVersion && !getFullChangeLog) {
+        this.info = null
+        return null
       }
 
-      const historyRange = historyResponse?.msg?.filter(
-        (item) => satisfies(item.version, `<= ${remoteVersion.version} > ${currentVersion.version}`)
-      )
+      const historyResponse = await Api.getAppInfo(`${this.options.history}?timestamp=${Date.now()}`)
+      enabled.app = !hasLatestVersion && !this.isForceHardByKey(currentVersion, historyResponse, 'hard')
 
+      const historyRange = historyResponse?.msg
       const historyCurrent = historyRange.find((item) => satisfies(item.version, `${remoteVersion.version}`))
-
       if (!historyCurrent) {
         return null
       }
 
-      if (isSoft && enabled.app) {
+      if (enabled.app) {
         this.driver = new UpdaterCodePush(this.options, historyCurrent)
       } else if (enabled.apk) {
         this.driver = new UpdaterApk(this.options, historyCurrent)
@@ -87,7 +90,7 @@ export class Updater {
         this.driver = new UpdaterIpa(this.options, historyCurrent)
       }
 
-      if (!this.driver || !await this.driver.checkForUpdate(remoteVersion)) {
+      if (!hasLatestVersion && (!this.driver || !await this.driver.checkForUpdate(remoteVersion))) {
         this.driver = null
         this.info = null
         return null
@@ -96,8 +99,9 @@ export class Updater {
       this.info = Object.assign({}, remoteVersion, {
         promo: historyRange,
         type: this.driver.type,
-        force: remoteVersion.build.includes('force'),
-        enabled: true
+        force: this.isForceHardByKey(currentVersion, historyResponse, 'force'),
+        enabled: !hasLatestVersion,
+        silentUpdate: enabled.app && !this.isForceHardByKey(currentVersion, historyResponse, 'force'),
       })
 
       return Object.assign({}, this.info)
@@ -117,6 +121,17 @@ export class Updater {
   public async install() {
     if (this.driver) {
       await this.driver.install()
+    }
+  }
+
+  public async downloadAndInstallSilently(params) {
+    try {
+      if (this.driver && this.type === 'code-push') {
+        await this.driver.download(params)
+        await this.driver.install(codePush.default.InstallMode.ON_NEXT_RESTART)
+      }
+    } catch (error) {
+      Sentry.log(`downloadAndInstallSilently ERROR: ${JSON.stringify(error)}`)
     }
   }
 

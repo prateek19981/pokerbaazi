@@ -148,6 +148,7 @@ import {
   GuestForgotPasswordNew,
   GuestResetPasswordSuccessNew,
   PostSignupBonus,
+  AppSettingsUpdates,
   // Need to remove after new login/signup flow confirmation
   // GuestWelcome,
   // GuestLoginCredentials,
@@ -423,6 +424,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsUpdates' component={AppSettingsUpdates} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HowToPlayPokerModal' component={HowToPlayPokerModal} options={styles.modalConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>

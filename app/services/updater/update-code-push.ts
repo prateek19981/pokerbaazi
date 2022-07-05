@@ -1,5 +1,7 @@
 import { codePush } from '@utils'
 import { UpdateInfo, Version, Options } from './types'
+import semverParse from 'semver/functions/parse'
+import satisfies from 'semver/functions/satisfies'
 
 export class UpdaterCodePush {
   public type: string
@@ -14,7 +16,11 @@ export class UpdaterCodePush {
 
   async checkForUpdate (remoteVersion: Version) {
     this.remotePackage = await codePush.default.checkForUpdate()
-    return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === remoteVersion.raw
+    if (this.remotePackage?.downloadUrl) {
+      const codePushVersion = semverParse(this.remotePackage.description)
+      return satisfies(codePushVersion.version, `= ${remoteVersion.version}`)
+    }
+    return false
   }
 
   download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
@@ -34,7 +40,7 @@ export class UpdaterCodePush {
     return this.localPackage
   }
 
-  install = async () => {
-    return this.localPackage.install(codePush.default.InstallMode.IMMEDIATE)
+  install = async (installMode = codePush.default.InstallMode.IMMEDIATE) => {
+    return this.localPackage.install(installMode)
   }
 }
