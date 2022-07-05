@@ -18,7 +18,7 @@ const screenId = 'PokerModalBuyIn'
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
 const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-  const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
+  const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide, buyInPercent } = props
   const navigation = useNavigation()
   const store = useStores()
 
@@ -53,14 +53,20 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   const promoBalanceTextErrorCase = useRef<TextInput>(null)
   const messageCode = useRef(0)
 
+  const getBuyInPercentValue = (minBuyIn: number, maxBuyIn: number) =>{
+    return minBuyIn + (maxBuyIn - minBuyIn)*(buyInPercent/100)
+  }
+
   const setCountDown = useRef(value => {
     countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
     circularProgressRef.current && circularProgressRef.current.animate(100 * value / buyInData.reserveTimer, 500)
   }).current
 
-  const setBuyInInput = useRef(value => {
-    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
-  }).current
+  const setBuyInInput = (value, handleBuyInPercent= false) => {
+    const {minBuyIn,maxBuyIn} = buyInData
+    const buyInValue = getBuyInPercentValue(minBuyIn, maxBuyIn)
+    inputRef.current && inputRef.current.setNativeProps({ text: handleBuyInPercent? `${buyInValue}`:`${value}` })
+  }
 
   const setMessageCode = useRef(value => {
     messageCode.current = value
@@ -128,13 +134,14 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
   }).current
 
-  const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
+  const setBuyInData = (minBuyIn: number, maxBuyIn: number) => {
+    const buyInValue = getBuyInPercentValue(minBuyIn, maxBuyIn)
     buyInData.minBuyIn = minBuyIn
     buyInData.maxBuyIn = maxBuyIn
-    setSliderContent(maxBuyIn)
+    setSliderContent(buyInValue)
     sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
-    sliderRef.current.setValue(maxBuyIn)
-  }).current
+    sliderRef.current.setValue(buyInValue)
+  }
 
   const setBalance = useRef((balance: number) => {
     balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
@@ -186,9 +193,6 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     onModalHide()
     if (buyInData.reserveTimer) {
       await unReserveSeat()
-      setBuyInInput(buyInData.maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
-      setSliderContent(buyInData.maxBuyIn)
     }
   }
 
@@ -423,6 +427,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     gameSmallBlind: null,
     gameId: null,
     reservedSeatId: null,
+    buyInPercent: 100
   })
 
   const vibrate = useCallback(() => {
@@ -490,7 +495,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       buyInModalRef.current && buyInModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
       buyInModalRef.current && buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
       buyInModalRef.current && buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
-      buyInModalRef.current && buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
+      buyInModalRef.current && buyInModalRef.current.setBuyInInput(roundedMaxBuyIn, true)
 
       let count = reserveSeatTimer
       buyInModalRef.current && buyInModalRef.current.setCountDown(count)
@@ -540,9 +545,16 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       gameSmallBlind,
       gameId,
     } = gameState.state
+    const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
+    const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
+    let buyInPercent = data.buyInPercent
+    if(cashGameBuyInPercent[key]){
+      buyInPercent = cashGameBuyInPercent[key]
+    }
 
     setData({
       ...data,
+      buyInPercent,
       gameBigBlind,
       gameSmallBlind,
       gameId,
@@ -588,6 +600,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       joinGame={joinGame}
       gameBigBlind={data.gameBigBlind}
       gameSmallBlind={data.gameSmallBlind}
+      buyInPercent={data.buyInPercent}
       gameId={data.gameId}
       onModalHide={hide}
     />

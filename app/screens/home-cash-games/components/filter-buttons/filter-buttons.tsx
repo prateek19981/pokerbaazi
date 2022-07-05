@@ -41,7 +41,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
     }
     if (filter.key === 'vip') {
-      filters[index].enabled = store.AppStaticConfigStore.cashGameTagConfig.enabled
+      filters[index].enabled = store.AppStaticConfigStore.cashGameConfig.enabled
     }
   })
 
@@ -73,10 +73,10 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
 
   useEffect(() => {
-    if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+    if (!store.AppStaticConfigStore.cashGameConfig.enabled) {
       filterDetails.applyFilter({ vip: false })
     }
-  }, [store.AppStaticConfigStore.cashGameTagConfig.enabled])
+  }, [store.AppStaticConfigStore.cashGameConfig.enabled])
 
   const onPressButtonFilter = (index) => {
     const animatedButton = buttons[index]
