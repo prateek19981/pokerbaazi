@@ -72,7 +72,7 @@ export class UpdaterApk {
     }
   }
 
-  install = async () => {
+  install = async (installMode: any = "") => {
     if (this.type === 'app-store') {
       await Linking.openURL(this.info.apk_url)
     } else {

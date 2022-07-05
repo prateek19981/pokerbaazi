@@ -54,13 +54,13 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   const messageCode = useRef(0)
 
   const setCountDown = useRef(value => {
-    countDownRef.current && countDownRef.current.setNativeProps({ text: `${value}` })
-    circularProgressRef.current && circularProgressRef.current.animate(100 * value / buyInData.reserveTimer, 500)
+    countDownRef.current?.setNativeProps({ text: `${value}` })
+    circularProgressRef.current?.animate(100 * value / buyInData.reserveTimer, 500)
   }).current
 
-  const setBuyInInput = useRef(value => {
-    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
-  }).current
+  const setBuyInInput = (value) => {
+    inputRef.current?.setNativeProps({ text: `${value}` })
+  }
 
   const setMessageCode = useRef(value => {
     messageCode.current = value
@@ -78,18 +78,18 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
 
   const setReserveSeatMessage = useRef(msg => {
     buyInData.reserveSeatActionMessage = `${msg}`
-    reserveSeatMsgRef.current && reserveSeatMsgRef.current.setNativeProps({ text: `${msg}` })
+    reserveSeatMsgRef.current?.setNativeProps({ text: `${msg}` })
   }).current
 
   const setIsLoading = useRef(loading => {
     if (loading) {
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: true })
+      loaderRef.current?.setNativeProps({ animating: true })
       errorFalseRef.current.setNativeProps({ display: 'none' })
       errorTrueRef.current.setNativeProps({ display: 'none' })
       addCashButtonRef.current.setNativeProps({ display: 'none' })
       closeButtonRef.current.setNativeProps({ display: 'none' })
     } else {
-      loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+      loaderRef.current?.setNativeProps({ animating: false })
       if (buyInData.reserveTimer) {
         errorFalseRef.current.setNativeProps({ display: 'flex' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
@@ -128,17 +128,17 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
   }).current
 
-  const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
+  const setBuyInData = (minBuyIn: number, maxBuyIn: number, initialBuyIn: number) => {
     buyInData.minBuyIn = minBuyIn
     buyInData.maxBuyIn = maxBuyIn
-    setSliderContent(maxBuyIn)
-    sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
-    sliderRef.current.setValue(maxBuyIn)
-  }).current
+    setSliderContent(initialBuyIn)
+    sliderRef.current?.setSliderRange(minBuyIn, maxBuyIn)
+    sliderRef.current?.setValue(initialBuyIn)
+  }
 
   const setBalance = useRef((balance: number) => {
-    balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-    balanceTextErrorRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
   }).current
 
   const setSliderValue = useRef((value: number) => {
@@ -159,10 +159,10 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       }
       if (value < buyInData.minBuyIn) {
         setSliderContent(buyInData.minBuyIn)
-        sliderRef.current.setValue(buyInData.minBuyIn)
+        sliderRef.current?.setValue(buyInData.minBuyIn)
       } else {
         setSliderContent(value)
-        sliderRef.current.setValue(value)
+        sliderRef.current?.setValue(value)
       }
     }
 
@@ -178,17 +178,14 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     }
 
     setBuyInInput(buyInData.sliderContent)
-    sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+    sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
   }
 
   const closeModal = async () => {
-    loaderRef.current && loaderRef.current.setNativeProps({ animating: false })
+    loaderRef.current?.setNativeProps({ animating: false })
     onModalHide()
     if (buyInData.reserveTimer) {
       await unReserveSeat()
-      setBuyInInput(buyInData.maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
-      setSliderContent(buyInData.maxBuyIn)
     }
   }
 
@@ -411,19 +408,19 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
   const joinGameInPressed = useRef<boolean>(false)
   const currGameState = useRef(null)
 
-  const resetTimer = useRef(() => {
-    buyInModalRef.current && buyInModalRef.current.setCountDown(0)
-    timer.current && clearInterval(timer.current)
-
-    buyInModalRef.current?.hide()
-  }).current
-
   const [data, setData] = useState({
     gameBigBlind: null,
     gameSmallBlind: null,
     gameId: null,
     reservedSeatId: null,
   })
+
+  const resetTimer = useRef(() => {
+    buyInModalRef.current?.setCountDown(0)
+    timer.current && clearInterval(timer.current)
+
+    buyInModalRef.current?.hide()
+  }).current
 
   const vibrate = useCallback(() => {
     try {
@@ -467,43 +464,43 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       trackCustomEventFB(eventName, store.AuthStore,
         {
           roomId: table.roomId,
-          buyIn: buyIn,
+          buyIn,
         })
     }
     resetTimer()
   }).current
 
   const updateModalUI = useRef(data => {
-    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, messageCode } = data
+    const { reserveSeatMessage = '', userStake, reserveSeatTimer, gameMinBuyIn, gameMaxBuyIn, initialBuyIn, messageCode } = data
 
     const roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     const roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
-    buyInModalRef.current && buyInModalRef.current.setMessageCode(messageCode)
+    buyInModalRef.current?.setMessageCode(messageCode)
 
-    if (userStake || userStake === 0) { buyInModalRef.current && buyInModalRef.current.setBalance(userStake) }
+    if (userStake || userStake === 0) { buyInModalRef.current?.setBalance(userStake) }
 
-    buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage(reserveSeatMessage || '')
-    buyInModalRef.current && buyInModalRef.current.setReserveTimer(reserveSeatTimer)
+    buyInModalRef.current?.setReserveSeatMessage(reserveSeatMessage || '')
+    buyInModalRef.current?.setReserveTimer(reserveSeatTimer)
 
     if (reserveSeatTimer) {
-      buyInModalRef.current && buyInModalRef.current.setMinBuyInRef(roundedMinBuyIn)
-      buyInModalRef.current && buyInModalRef.current.setMaxBuyInRef(roundedMaxBuyIn)
-      buyInModalRef.current && buyInModalRef.current.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn)
-      buyInModalRef.current && buyInModalRef.current.setSliderContent(roundedMaxBuyIn)
-      buyInModalRef.current && buyInModalRef.current.setBuyInInput(roundedMaxBuyIn)
+      buyInModalRef.current?.setMinBuyInRef(roundedMinBuyIn)
+      buyInModalRef.current?.setMaxBuyInRef(roundedMaxBuyIn)
+      buyInModalRef.current?.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn, initialBuyIn)
+      buyInModalRef.current?.setSliderContent(initialBuyIn)
+      buyInModalRef.current?.setBuyInInput(initialBuyIn)
 
       let count = reserveSeatTimer
-      buyInModalRef.current && buyInModalRef.current.setCountDown(count)
+      buyInModalRef.current?.setCountDown(count)
 
       timer.current = setInterval(() => {
-        if (count > 0) { buyInModalRef.current && buyInModalRef.current.setCountDown(count--) } else { resetTimer() }
+        if (count > 0) { buyInModalRef.current?.setCountDown(count--) } else { resetTimer() }
       }, 1000)
     }
 
-    buyInModalRef.current && buyInModalRef.current.setIsLoading(false)
+    buyInModalRef.current?.setIsLoading(false)
   }).current
 
-  const setBuyInData = (data) => {
+  const updateBuyInData = (data) => {
     const { reserveSeatTimer, reserveSeatMessage, reservedSeatId } = data
     if ((reserveSeatTimer || reserveSeatMessage) && reservedSeatId >= 0) {
       vibrate()
@@ -515,64 +512,62 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
   }
 
+  const getInitialBuyIn = (buyInData, buyInPercent) => {
+    return Math.round(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
+  }
+
   const show = async (gameState, seatId: number, autoOpen = false, tableIndex: { current: number }) => {
-    gameState.setState(table.roomId, {
-      isBuyInOpen: true,
-    })
-    sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex.current, true, 75)
-    sharedComponents.tabs.current && sharedComponents.tabs.current.setTabTimer(tableIndex.current, '!')
+    gameState.setState(table.roomId, { isBuyInOpen: true })
+
+    sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
+    sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
     StatusBar.setHidden(false)
     currGameState.current = gameState
-    buyInModalRef.current && buyInModalRef.current.setIsLoading(true)
+    buyInModalRef.current?.setIsLoading(true)
 
-    buyInModalRef?.current && buyInModalRef.current.show()
+    buyInModalRef.current?.show()
 
     joinGameInPressed.current = false
-    buyInModalRef.current && buyInModalRef.current.setReserveSeatMessage('')
+    buyInModalRef.current?.setReserveSeatMessage('')
     if (gameState.state?.isPrivateTable) {
-      buyInModalRef.current && buyInModalRef.current.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
+      buyInModalRef.current?.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
     } else {
-      buyInModalRef.current && buyInModalRef.current.setPromoBalanceText('')
+      buyInModalRef.current?.setPromoBalanceText('')
     }
 
-    const {
-      gameBigBlind,
-      gameSmallBlind,
-      gameId,
-    } = gameState.state
+    const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
+    const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
+    const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
 
-    setData({
-      ...data,
-      gameBigBlind,
-      gameSmallBlind,
-      gameId,
-    })
+    const buyInPercent = cashGameBuyInPercent[key] ?? 100
 
     if (!autoOpen && seatId >= 0) {
       const buyInData = await table.c.reserveSeat(seatId, true)
       if (buyInData) {
-        setBuyInData(buyInData)
+        buyInData.initialBuyIn = getInitialBuyIn(buyInData, buyInPercent)
+        updateBuyInData(buyInData)
       }
-
     } else {
-      setBuyInData(gameState.state)
+      gameState.state.initialBuyIn = getInitialBuyIn(gameState.state, buyInPercent)
+      updateBuyInData(gameState.state)
     }
+
+    setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
+
   }
 
-  const hide = () => {
+  const hide = useRef(() => {
     resetTimer()
-    currGameState.current.setState(table.roomId, {
-      isBuyInOpen: false,
-    })
+    currGameState.current?.setState(table.roomId, { isBuyInOpen: false })
 
     const tableIndex = store.PokerTables.openTables.findIndex(currTable => currTable === table)
     if (tableIndex >= 0) {
-      sharedComponents.tabs.current && sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 75)
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false, 75)
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()
     buyInModalRef.current?.hide()
-  }
+  }).current
 
   useEffect(() => {
     return () => resetTimer()

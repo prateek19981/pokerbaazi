@@ -2,13 +2,13 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { CashLimitModel } from './cash-limit-store'
-import { OFCLimitModel } from './ofc-limit-store'
+import { OfcLimitModel } from './ofc-limit-store'
 import { withRootStore } from '../../extensions/with-root-store'
 
 export const TableLimitModel = types
   .model('TableLimitStore', {
     CashLimitStore: CashLimitModel,
-    OfcLimitStore: OFCLimitModel,
+    OfcLimitStore: OfcLimitModel,
   }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,

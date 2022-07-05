@@ -24,7 +24,7 @@ import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
-import { cashGameTagConfig } from './cash-game-tag-config'
+import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
@@ -53,7 +53,7 @@ export const AppStaticConfigData = {
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
-  cashGameTagConfig,
+  cashGameConfig,
   homeVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
@@ -98,7 +98,7 @@ export const AppStaticConfigModel = types
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
-    cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
+    cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
@@ -107,8 +107,8 @@ export const AppStaticConfigModel = types
   .views((self) => ({
     get cashGameListTags() {
       let tableTags = {}
-      if (self.cashGameTagConfig.enabled) {
-        self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
+      if (self.cashGameConfig.tagsEnabled) {
+        self.cashGameConfig?.tagInfo?.forEach(tagInfoItem => {
           const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
           tableTags = {
             ...tableTags,
@@ -121,6 +121,20 @@ export const AppStaticConfigModel = types
         })
       }
       return tableTags
+    },
+    get cashGameBuyInPercent() {
+      let buyInData = {}
+      if (self.cashGameConfig.buyInEnabled) {
+        self.cashGameConfig?.buyInInfo?.forEach(buyIn => {
+          const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
+          buyInData = {
+            ...buyInData,
+            [key]: buyIn.buyInPercent
+          }
+        })
+      }
+
+      return buyInData
     }
   }))
   .actions((self) => ({
@@ -193,7 +207,7 @@ export const AppStaticConfigModel = types
 
           if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
 
-          if (data.cashGameTagConfig) self.cashGameTagConfig = data.cashGameTagConfig
+          if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
 
           if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
 
