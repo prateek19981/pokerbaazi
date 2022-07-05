@@ -104,7 +104,7 @@ export const AppStaticConfigModel = types
   .views((self) => ({
     get cashGameListTags() {
       let tableTags = {}
-      if (self.cashGameConfig.enabled) {
+      if (self.cashGameConfig.tagsEnabled) {
         self.cashGameConfig?.tagInfo?.forEach(tagInfoItem => {
           const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
           tableTags = {
@@ -121,7 +121,7 @@ export const AppStaticConfigModel = types
     },
     get cashGameBuyInPercent() {
       let buyInData = {}
-      if (self.cashGameConfig.enabled) {
+      if (self.cashGameConfig.buyInEnabled) {
         self.cashGameConfig?.buyInInfo?.forEach(buyIn => {
           const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
           buyInData = {
@@ -131,7 +131,7 @@ export const AppStaticConfigModel = types
         })
       }
 
-    return buyInData
+      return buyInData
     }
   }))
   .actions((self) => ({

@@ -9,7 +9,6 @@ export interface PokerModalBuyInComponentProps {
   gameSmallBlind: number
   gameId: number
   onModalHide: () => void
-  buyInPercent: number
 }
 
 export interface PokerModalBuyInProps {

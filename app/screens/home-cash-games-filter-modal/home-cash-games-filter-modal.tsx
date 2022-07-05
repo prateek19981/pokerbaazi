@@ -51,7 +51,7 @@ export const HomeCashGamesFilterModal = observer(() => {
 
   blindsFilterValues.forEach((filter, index) => {
     if (filter.key === 'vip') {
-      blindsFilterValues[index].enabled = store.AppStaticConfigStore.cashGameConfig.enabled
+      blindsFilterValues[index].enabled = store.AppStaticConfigStore.cashGameConfig.tagsEnabled
     }
   })
 
@@ -122,10 +122,10 @@ export const HomeCashGamesFilterModal = observer(() => {
   }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
 
   useEffect(() => {
-    if (!store.AppStaticConfigStore.cashGameConfig.enabled) {
+    if (!store.AppStaticConfigStore.cashGameConfig.tagsEnabled) {
       applyFilter({ vip: false })
     }
-  }, [store.AppStaticConfigStore.cashGameConfig.enabled])
+  }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
 
   const renderFirstFilterSection = () => {
     return (

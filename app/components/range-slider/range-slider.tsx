@@ -386,17 +386,11 @@ export const RangeSlider = React.memo(
 
     useEffect(() => {
       setSliderRange(sliderMin, sliderMax)
-    }, [sliderMin, sliderMax, step, snapping])
+    }, [sliderMin, sliderMax])
 
-    // useEffect(() => {
-    //   if (!isGestureActive.current) {
-    //     currentMaxValue.current = valueMax
-    //     currentOffsetMax.current =
-    //       Math.round((valueMax - _sliderMin.current) * pointToValueRatio.current) - maxAnimationValue.current
-    //     const animationRangeMaxValue = maxAnimationValue.current + currentOffsetMax.current - minimumDifference.current
-    //     setMinSliderMaxOffset(animationRangeMaxValue)
-    //   }
-    // }, [valueMax])
+    useEffect(() => {
+      setSliderRange(_sliderMin.current, _sliderMax.current)
+    }, [step])
 
     useEffect(() => {
       isNumber(value) && setValue(value)
