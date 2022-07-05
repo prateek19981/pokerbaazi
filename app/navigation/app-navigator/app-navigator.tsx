@@ -192,6 +192,7 @@ const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
+const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
@@ -262,6 +263,52 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   )
 })
 
+const LobbyFreeTabsNavigator = observer((props) => {
+  const { colors, isDark } = useTheme()
+
+  const getTabOptions = useCallback((icon, label) => {
+    const getTextColor = (focused) => ({
+      color: focused
+        ? colors.bottomTabNavigatorIconColorActive
+        : colors.bottomTabNavigatorIconColorInactive
+    })
+
+    const getTabIcon = focused => {
+      switch (icon) {
+        case 'footer-refer':
+          return <CustomImage source={images['image_reward_icon']} width={22} height={22} />
+        default:
+          return <IconFooter icon={icon} active={focused} />
+      }
+    }
+
+    return {
+      tabBarIcon: ({ focused }) => getTabIcon(focused),
+      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarShowLabel: true,
+      tabBarBackground: () => (
+        Device.isIOS
+          ? <BlurView
+            style={styles.tabBarBlurView}
+            blurRadius={10}
+            blurAmount={80}
+            blurType={isDark ? darkBlurType : lightBlurType}
+          />
+          : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
+      ),
+    }
+  }, [colors, isDark])
+
+  return (
+    <LobbyFreeTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
+      <LobbyFreeTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyFreeTabs.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={getTabOptions('footer-more', 'Profile')}/>
+      <LobbyFreeTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
+      <LobbyFreeTabs.Screen name='More' component={AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
+    </LobbyFreeTabs.Navigator>
+  )
+})
+
 const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
@@ -301,6 +348,13 @@ const LobbyDrawerNavigator = observer((props) => {
 
   const drawerContent = useCallback(() => <LobbyDrawer />, [])
 
+  let tabsNavigator = LobbyTabsNavigator
+  if (Device.isFree) {
+    tabsNavigator = LobbyFreeTabsNavigator
+  } else if (Device.isSchool) {
+    tabsNavigator = LobbySchoolTabsNavigator
+  }
+
   return (
     <LobbyMenu.Navigator
       screenOptions={styles.drawerContentOptions}
@@ -308,7 +362,7 @@ const LobbyDrawerNavigator = observer((props) => {
       defaultStatus={'closed'}
       {...props}
     >
-      <LobbyMenu.Screen name='AppDrawer' component={Device.isSchool ? LobbySchoolTabsNavigator : LobbyTabsNavigator} options={styles.drawerScreenOptions} />
+      <LobbyMenu.Screen name='AppDrawer' component={tabsNavigator} options={styles.drawerScreenOptions} />
     </LobbyMenu.Navigator>
   )
 
@@ -387,7 +441,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='FTDBonusDetails' component={FTDBonusDetails} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
+        {!Device.isFree && <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>}
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name='DrawerMyTickets' component={DrawerMyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyTicketsDetails' component={DrawerMyTicketsDetails} options={styles.mainScreenConfig}/>

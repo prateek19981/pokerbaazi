@@ -2,8 +2,19 @@ import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'rea
 import { InteractionManager, ScrollView, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, IconAvatar, LoadProgress, OtpView, ScreenHeader } from '@components'
-import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
+import {
+  Button,
+  CardView,
+  CustomImage,
+  CustomSafeAreaView,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  OtpView,
+  ScreenHeader,
+} from '@components'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
@@ -502,9 +513,32 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setIsUpdatingUsername(true)
   }
 
+  const onPressJoinVip = async () => {
+    const mobile = store.UserStore.personalInformation.mobile
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    store.AppBannersStore.showBanner(true)
+  }
+
+  const getRightComponent = () => (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+    </View>
+  )
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
+      {
+        Device.isFree
+          ? <ScreenHeader
+              rightComponent={getRightComponent()}
+              onPressJoinVip={onPressJoinVip}
+              avatarImage={avatarImage}
+              containerStyle={styles.HeaderContainer}
+              showUsername={false}
+              leftContainerStyle={styles.LeftContainerLarge}
+            />
+          : <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
+      }
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {sendingOTP ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)

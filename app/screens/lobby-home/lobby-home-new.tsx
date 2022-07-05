@@ -555,7 +555,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           )
 
         case "HOW_TO_PLAY_POKER_TILE":
-          if (appSessionCount <= 3) {
+          if (!Device.isFull || appSessionCount <= 3) {
             return (
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}

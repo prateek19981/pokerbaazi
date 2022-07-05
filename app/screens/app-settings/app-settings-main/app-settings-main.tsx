@@ -6,10 +6,18 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, deeplinkNavigate, images } from '@utils'
+import {
+  BIOMETRICS_RESPONSE,
+  BIOMETRICS_STATUS,
+  checkBiometrics,
+  deeplinkNavigate,
+  images, TRACK_EVENTS,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface AppSettingsMainProps {}
 
@@ -163,12 +171,19 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     )
   }
 
+  const onPressJoinVip = async () => {
+    const mobile = store.UserStore.personalInformation.mobile
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    store.AppBannersStore.showBanner(true)
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
         avatarImage={store.AuthStore.avatarImage}
-        containerStyle={styles.HeaderContainer}
-        rightComponent={<HeaderAddCashButton/>}
+        containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
+        onPressJoinVip={onPressJoinVip}
+        rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
       />
       <ScrollView contentContainerStyle={styles.FlatListContainer}>
         {

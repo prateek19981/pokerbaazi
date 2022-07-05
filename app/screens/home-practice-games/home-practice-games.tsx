@@ -94,7 +94,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      {Device.isFull && <HeaderAddCashButton/>}
+      <HeaderAddCashButton showBalance={!Device.isFull} addChipsButtonStyle={!Device.isFull ? styles.AddCashButtonFree : null} amountTextStyle={Device.isFull ? null : styles.AmountText}/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}

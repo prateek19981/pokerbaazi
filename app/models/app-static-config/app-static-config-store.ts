@@ -16,6 +16,7 @@ import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
+import { moreFreeConfig } from './static-more-free-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
@@ -28,6 +29,7 @@ import { homeVideoConfig } from './home-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -44,6 +46,7 @@ export const AppStaticConfigData = {
   homeConfigDefault,
   loaderConfig,
   moreConfig,
+  moreFreeConfig,
   leaderboardConfig,
   ftdHomeTileConfig,
   zoomGameConfig,
@@ -80,7 +83,7 @@ export const AppStaticConfigModel = types
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
-    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
+    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : AppTheme.DARK),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -245,7 +248,7 @@ export const AppStaticConfigModel = types
     },
 
     getMoreOptions: function () {
-      self.moreConfig = moreConfig
+      self.moreConfig = Device.isFree ? moreFreeConfig : moreConfig
       return self.moreConfig
     },
   }))

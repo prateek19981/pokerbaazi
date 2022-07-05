@@ -94,7 +94,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}><CustomImage style={styles.VipImage} source={images['image_free_join_vip']}/></CustomTouchableOpacity>
+      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
+        <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']}/>
+      </CustomTouchableOpacity>
     </View>
   )
 

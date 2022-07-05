@@ -43,6 +43,10 @@ export const styles = StyleSheet.create({
 
   FlatListFooter: {
     height: Device.isIOS ? 280 : 420
-  }
+  },
+
+  FreeHowToPlayPoker: {
+    marginTop: 16,
+  } as ViewStyle
 
 })
