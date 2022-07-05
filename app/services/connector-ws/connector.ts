@@ -22,6 +22,10 @@ import lobbyRefreshBalance from './methods/lobby/lobby-refresh-balance'
 import lobbyGetUserInfo from './methods/lobby/lobby-get-user-info'
 import lobbySetTableSettings from './methods/lobby/lobby-set-table-settings'
 import lobbySetUserAvatar from './methods/lobby/lobby-set-user-avatar'
+import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
+import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
+import lobbyUpdateSessionData from './methods/lobby/lobby-update-session-data'
+import lobbyUpdateResponsibleGaming from './methods/lobby/lobby-update-responsible-gaming-data'
 
 import tableShowNoBalancePopUp from './methods/table/table-show-no-balance-pop-up'
 import tableDetailsForSpectators from './methods/table/table-details-for-spectator'
@@ -90,9 +94,6 @@ import tourneyRejoinTable from './methods/tourney/tourney-rejoin-table'
 import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user-registration-status'
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
-
-import lobbyRefreshCashGameList from './methods/lobby/lobby-refresh-cash-game-list'
-import lobbyTourneyRefreshList from './methods/lobby/lobby-refresh-tourney-list'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -497,6 +498,8 @@ export class LobbyConnector extends BaseConnector {
   setTableSettings = lobbySetTableSettings.requestMethod
   setUserAvatar = lobbySetUserAvatar.requestMethod
   getUserBalance = lobbyRefreshBalance.requestMethod
+  updateSessionData = lobbyUpdateSessionData.requestMethod
+  updateResponsibleGamingData = lobbyUpdateResponsibleGaming.requestMethod
 
   private readonly _session: SessionData
 

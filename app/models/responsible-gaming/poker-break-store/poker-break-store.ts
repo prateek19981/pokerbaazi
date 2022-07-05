@@ -1,22 +1,22 @@
-import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../../services/account-api/network/api'
-import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
+import { Api } from '@services'
+
 import { withRootStore } from '../../extensions/with-root-store'
+import { withEnvironment } from '../../extensions/with-environment'
 
 const options = types.model('options', {
   label: types.string,
   value: types.string,
 })
 
-const PokerBreakStore = types
+export const PokerBreakModel = types
   .model('PokerBreakStore', {
     pokerBreakOptionList: types.array(options),
-    // selectedOption: options,
     defaultOption: options,
   })
   .extend(withRootStore)
+  .extend(withEnvironment)
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: false,
@@ -41,7 +41,7 @@ const PokerBreakStore = types
       self.selectedOption = { label, value }
     }
 
-    const getPokerBreakData = flow(function* (screenId: string) {
+    const getPokerBreakData = flow(function* () {
       self.isPokerBreakDataLoading = true
       try {
         const data = yield Api.getPokerBreakData()
@@ -63,13 +63,12 @@ const PokerBreakStore = types
       try {
         self.isPostPokerBreakDataLoading = true
         yield Api.putResponsibleGamingData(updatedSelectedValue)
+        self.env.lobbyConnector.updateResponsibleGamingData()
         self.isPostPokerBreakDataLoading = false
         updateSelfExclusionStatus(true)
       } catch (error) {
         self.isPostPokerBreakDataLoading = false
         self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
-        // TODO: Logout user
-        // rootStore.userStore.logout()
       }
     })
 
@@ -82,5 +81,3 @@ const PokerBreakStore = types
       updateSelfExclusionStatus
     }
   })
-
-export default PokerBreakStore

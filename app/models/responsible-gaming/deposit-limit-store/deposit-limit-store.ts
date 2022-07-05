@@ -1,10 +1,11 @@
 import { clone, flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../../services/account-api/network/api'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { cooldownDaysCalculator } from '@utils'
+import { Api } from '@services'
+
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
-import { cooldownDaysCalculator } from '@utils'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -30,11 +31,11 @@ const errors = types.model('errors', {
   depositLimitAmount: errorTypes,
 })
 
-const DepositLimitStore = types
+export const DepositLimitModel = types
   .model('DepositLimitStore', {
     originalStore: depositStore,
     editStore: depositStore,
-    errors: errors,
+    errors,
     updatedDate: types.string,
     isWinningPlayer: types.boolean,
   })
@@ -331,5 +332,3 @@ const DepositLimitStore = types
       resetEditStore,
     }
   })
-
-export default DepositLimitStore
