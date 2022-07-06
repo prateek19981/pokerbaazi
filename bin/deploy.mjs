@@ -1,8 +1,8 @@
+import inquirer from 'inquirer'
 const { exec } = require('child_process')
 const fs = require('fs')
 const path = require('path')
 const chalk = require('chalk')
-const inquirer = require('inquirer')
 const semver = require('semver')
 
 const packageFile = path.resolve(__dirname, '../package.json')
