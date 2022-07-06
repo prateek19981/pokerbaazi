@@ -1,15 +1,15 @@
 import React, { useRef } from 'react'
+import { observer } from 'mobx-react-lite'
 
+import { CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
-
-import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-
-import { styles } from './table-chat-button.styles'
 import { TRACK_EVENTS, trackCustomEvent } from '@utils'
 import { useStores } from '@models'
-import { CustomTouchableOpacity } from '@components'
-import { observer } from 'mobx-react-lite'
+
+import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+
+import { styles } from './table-chat-button.styles'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
@@ -48,15 +48,11 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     })
   }
 
-  const handleChatState = () => {
-    !gameState.state?.isChatBlocked ? handleChatSidebar() : handleBlockedChat()
-  }
-
   if (isZoomGame) {
     return null
   } else {
     return (
-      <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatState}>
+      <CustomTouchableOpacity style={styles.ButtonChat} onPress={gameState.state?.isChatBlocked ? handleBlockedChat : handleChatSidebar }>
         <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )

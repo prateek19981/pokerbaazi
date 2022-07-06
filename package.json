@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.144+release.hard",
+  "version": "2.2.145+staging-test.hard",
   "main": "node_modules/expo/AppEntry.js",
   "hyperSdkIOSVersion": "2.1.0",
   "scripts": {
@@ -26,7 +26,7 @@
     "test": "jest",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "reset": "./bin/reset.sh",
-    "deploy": "node ./bin/deploy.js",
+    "deploy": "node ./bin/deploy.mjs",
     "splash": "node ./bin/splash.js",
     "resize": "./assets/resize.sh",
     "clean": "./bin/clean.sh"

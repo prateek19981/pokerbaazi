@@ -163,15 +163,14 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   this.fireDataEvent('tourney-main-tourney-details', data)
 }
 
-async function getTourneyDetails(this: TourneyConnector, tourneyId, gameType) {
+async function getTourneyDetails(this: TourneyConnector, tournamentId) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
   try {
     const response: any = await this.emitAsync(
       'TournamentDetailsRequest', {
-        tournamentId: tourneyId,
-        gameType: gameType,
+        tournamentId,
         userId: session.USER_ID,
         sessionId: session.SESSION_ID
       }

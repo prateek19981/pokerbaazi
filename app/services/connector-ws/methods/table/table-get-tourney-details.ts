@@ -7,19 +7,37 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     prizeList: [],
     playerEntriesList: [],
     tableList: [],
-    winnerList: [],
     isAddOnAvailable: false,
     gameLevel: 0
   }
 
   const result = { data: { }, success: true }
+  console.log(JSON.stringify(response))
 
-  if (source.tournamentPriceList) {
-    data.prizeList = source.tournamentPriceList.map(ele => ({
-      label: this.parseString(ele.lable),
-      visible: this.parseString(ele.visible) === 'true',
-      value: this.parseString(ele.value),
-    }))
+  if (source.tournamentWinnerList) {
+    data.prizeList = source.tournamentWinnerList.map(winner => {
+      const prizeAmount = this.parseFloat(winner.value?.split(' ')[0])
+      return ({
+        amount: prizeAmount,
+        rank: this.parseInt(winner.rank),
+        userName: this.parseString(winner.userName),
+        userId: this.parseInt(winner.userId),
+        dealDone: this.parseBool(winner.dealMakingAccepted),
+        isPrizeTicket: prizeAmount === 0 || (source.parentTourneyDetails?.length && prizeAmount === 1),
+        winPercent: this.parseFloat((prizeAmount / source.details.tournmentPrize) * 100)
+      })
+    })
+  } else if (source.tournamentPriceList) {
+    data.prizeList = source.tournamentPriceList.map(prize => {
+      const prizeAmount = this.parseFloat(prize.value?.split(' ')[0])
+      return ({
+        amount: prizeAmount,
+        rank: this.parseString(prize.lable),
+        isPrizeTicket: isNaN(+prizeAmount) || ((prize.value || '').toLowerCase()).includes('ticket'),
+        winPercent: this.parseFloat((prizeAmount / source.details.tournmentPrize) * 100)
+      })
+    })
+
   }
 
   if (source.tournamentPlayerList) {
@@ -88,18 +106,6 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
     }))
   }
 
-  const winnerList = source.tournamentWinnerList
-
-  if (winnerList) {
-    data.winnerList = winnerList.map(winner => ({
-      rank: this.parseInt(winner.rank),
-      playerName: this.parseString(winner.userName),
-      winAmount: this.parseFloat(winner.prizeDetails)
-    }))
-  } else {
-    data.winnerList = null
-  }
-
   data.isAddOnAvailable = this.parseBool(mainTourneyDetails.addonAvailable)
   data.gameLevel = this.parseInt(mainTourneyDetails.level)
 
@@ -117,7 +123,7 @@ async function getTourneyDetails(this: TableConnector, tourneyId: number, gameTy
     const response: any = await this.emitAsync(
       'TournamentDetailsRequest', {
         tournamentId: tourneyId,
-        gameType: gameType,
+        gameType,
         userId: session.USER_ID,
         sessionId: session.SESSION_ID
       }
