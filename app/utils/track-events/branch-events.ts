@@ -189,5 +189,5 @@ export const initBranch = async (navigation, store) => {
 }
 
 export const getBranchInstallParams = async () => {
-  return await RNBranch.default.getFirstReferringParams()
+  return await RNBranch.default.getLatestReferringParams()
 }
