@@ -33,6 +33,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
 
   const TAB_WITH = windowWidth / state.routes.length
   const store = useStores()
+  const playStoreHideDetails = store.AppStaticConfigStore?.playStoreHideDetails
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -95,7 +96,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
       </CardView>
 
       <View style={styles.CarouselContainer}>
-        <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} from={GAME_LIST_TYPE.PRACTICE_GAME} />
+        {playStoreHideDetails ? null : <TinyCarousel tournamentBanners={store?.AppConfigStore?.freerRollList} from={GAME_LIST_TYPE.PRACTICE_GAME} />}
       </View>
 
     </View>

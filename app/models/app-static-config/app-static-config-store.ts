@@ -1,6 +1,9 @@
 import { camelCase } from 'lodash'
 import { types, flow } from 'mobx-state-tree'
 
+import satisfies from 'semver/functions/satisfies'
+import semverParse from 'semver/functions/parse'
+
 import { Api, Sentry } from '@services'
 import { config } from '@config'
 
@@ -29,6 +32,7 @@ import { homeVideoConfig } from './home-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
+import { freeAppConfig } from './free-app-config'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppStaticConfigData = {
@@ -57,7 +61,8 @@ export const AppStaticConfigData = {
   homeVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
-  chatBotConfig
+  chatBotConfig,
+  freeAppConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -95,6 +100,7 @@ export const AppStaticConfigModel = types
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
+    freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
@@ -135,6 +141,9 @@ export const AppStaticConfigModel = types
       }
 
       return buyInData
+    },
+    get playStoreHideDetails() {
+      return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(self.freeAppConfig?.approvedVersion).version}`)
     }
   }))
   .actions((self) => ({
@@ -194,6 +203,8 @@ export const AppStaticConfigModel = types
           if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
           if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
+
+          if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
 
           if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 

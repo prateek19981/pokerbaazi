@@ -205,12 +205,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
     </View>
   )
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   return (
     <>
       <View style={styles.Container}>
@@ -219,7 +213,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(props => {
         </CustomSvg.Svg>
         <ScreenHeader
           rightComponent={getRightComponent()}
-          onPressJoinVip={onPressJoinVip}
           avatarImage={avatarImage}
         />
         <CardView

@@ -160,6 +160,10 @@ export const CashierModel = types
   .actions(self => ({
     claimPracticeChips: flow(function*(screenId: string) {
       try {
+        if (Device.isFree) {
+          trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
+          trackCustomEvent(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
+        }
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
         const dynamicValues = {
@@ -175,10 +179,6 @@ export const CashierModel = types
         })
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
-        if (Device.isFree) {
-          trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
-          trackCustomEvent(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
-        }
       } catch (error) {
         if (error.code === 422095) {
           Sentry.log(`Claim practice chips: ${error}`)

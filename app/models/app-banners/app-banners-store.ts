@@ -4,6 +4,7 @@ import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
 import { config } from '@config'
 
 import { Api } from '../../services/account-api/network/api'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AppBannersModel = types
   .model('AppBanners', {
@@ -11,6 +12,7 @@ export const AppBannersModel = types
     lastShownBannerTimestamp: types.maybe(types.number),
     timesBannerShown: types.maybe(types.number),
   })
+  .extend(withRootStore)
   .volatile(() => ({
     homeScreenBanner: null,
     isVisible: false,
@@ -37,7 +39,7 @@ export const AppBannersModel = types
         if (homeScreenBanner?.lastUpdatedTimestamp) {
           self.homeScreenBanner = homeScreenBanner
 
-          if (Device.isFree) return
+          if (self.rootStore.AppStaticConfigStore.playStoreHideDetails) return
 
           const lastUpdatedTimestamp = getMillis(homeScreenBanner.lastUpdatedTimestamp, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
           const bannerMaxTimesAllowed = config.APP_REMOTE_BANNERS.maxTimesBannerShouldShow

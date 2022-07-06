@@ -617,12 +617,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -631,7 +625,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             <ScreenHeader
               rightComponent={getRightComponent()}
               centerComponent={getCenterComponent()}
-              onPressJoinVip={onPressJoinVip}
               avatarImage={avatarImage}
               containerStyle={styles.HeaderContainer}
               showUsername={!specialThemeAnthemConfig?.enabled}

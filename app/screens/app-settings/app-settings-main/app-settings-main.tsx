@@ -171,18 +171,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     )
   }
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
         avatarImage={store.AuthStore.avatarImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
-        onPressJoinVip={onPressJoinVip}
         rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
         centerComponent={<></>}
       />

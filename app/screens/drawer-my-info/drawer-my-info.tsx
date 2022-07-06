@@ -513,12 +513,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setIsUpdatingUsername(true)
   }
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
@@ -532,7 +526,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
           ? <ScreenHeader
               rightComponent={getRightComponent()}
               centerComponent={<></>}
-              onPressJoinVip={onPressJoinVip}
               avatarImage={avatarImage}
               containerStyle={styles.HeaderContainer}
               showUsername={false}

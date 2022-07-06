@@ -34,7 +34,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const { avatarImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
-  const cashierBanners = store?.AppConfigStore?.cashierBanners
+  const cashierBanners = store.AppConfigStore.cashierBanners
+  const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
@@ -68,15 +69,11 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     await initCashierInfo(true)
   }, [])
 
-  const onWithdrawPress = (isCommission = false, text, section) => {
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
-      {
-        clicked_item_text: text,
-        clicked_item_section: section
-      }
-    )
+  const onWithdrawPress = () => {
+    const mobile = store.UserStore.personalInformation.mobile
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    trackCustomEvent(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, {})
     store.AppBannersStore.showBanner(true)
-    console.log('Withdraw Pressed')
   }
 
   const onClaimPracticeChipsPress = () => {
@@ -93,7 +90,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
             <Text style={styles.TotalBalance}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</Text>
           </View>
         </View>
-        <CustomTouchableOpacity onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={styles.FreeWithdrawButton}>
+        <CustomTouchableOpacity onPress={onWithdrawPress} style={styles.FreeWithdrawButton}>
           <Text style={styles.ButtonText}>{translate('cashier.withdraw')}</Text>
         </CustomTouchableOpacity>
       </CardView>
@@ -117,12 +114,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     )
   }
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
@@ -134,7 +125,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
       <ScreenHeader
         rightComponent={getRightComponent()}
         centerComponent={<></>}
-        onPressJoinVip={onPressJoinVip}
         avatarImage={avatarImage}
         containerStyle={styles.HeaderContainer}
         showUsername={false}
@@ -145,10 +135,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
           ? <LoadProgress visible={true} />
           : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
               <ProfileCard containerStyle={{ marginHorizontal: 16 }}/>
-              <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
-              <CashBalanceSection/>
+              {playStoreHideDetails ? null
+                : <>
+                    <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
+                    <CashBalanceSection/>
+                  </>
+              }
               <OtherBalanceSection/>
-              <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
+              {playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>}
               <View style={styles.PaddingBottom} />
             </ScrollView>
       }

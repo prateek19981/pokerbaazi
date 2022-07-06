@@ -139,6 +139,7 @@ export const TRACK_EVENTS = {
 
   // POKER FREE EVENTS
   POKER_FREE_VIP_CLICKED: "VIP_banner_clicked",
+  POKER_FREE_WITHDRAW_CLICKED: "WITHDRAW_clicked",
 
   // APP OPEN SCRIPT
   TVC_CAMPAIGN: "tvc_campaign",
