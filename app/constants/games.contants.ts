@@ -10,6 +10,14 @@ export const GameVariants = {
   '20': '6 PLO',
 }
 
+export const GameVariantsImages = {
+  '1': 'image_game_type_logo_1',
+  '2': 'image_game_type_logo_2',
+  '17': 'image_game_type_logo_17',
+  '18': 'image_game_type_logo_18',
+  '20': 'image_game_type_logo_20',
+}
+
 export const GameVariantColorPresets = {
   // 1 - Hold'em
   '1': {

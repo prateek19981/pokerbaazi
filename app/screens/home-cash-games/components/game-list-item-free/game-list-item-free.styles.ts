@@ -23,8 +23,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 80,
     borderTopLeftRadius: CARD_BORDER_RADIUS,
     borderBottomLeftRadius: CARD_BORDER_RADIUS,
-    backgroundColor: colors.palette.red4E
+    backgroundColor: isDark ? colors.palette.black2F : colors.palette.black46,
+    padding: 6,
   } as ViewStyle,
+
+  GameTypeImage: {
+    width: '100%',
+    height: '100%'
+  } as ImageStyle,
 
   GameDetailsContainer: {
     flex: 1,

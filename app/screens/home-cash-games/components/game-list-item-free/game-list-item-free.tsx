@@ -1,11 +1,9 @@
 import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
+import { CardView, CustomImage } from '@components'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariantsImages } from '@constants'
 import { useTheme } from '@theme'
-
-import Presets from './game-list-item-free.presets'
 import { ListItemProps } from './game-list-item-free.props'
 import { makeStyles } from './game-list-item-free.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
@@ -39,6 +37,17 @@ const DataItem = (props:any) => {
         }
       </View>
       <Text style={styles.ContentText}>{label}</Text>
+    </View>
+  )
+}
+
+const GameTypeBadge = (props:any) => {
+  const { styles, gameId } = props
+  const imageSource = (GameVariantsImages[gameId] || GameVariantsImages[1])
+
+  return (
+    <View style={styles.GameTypeContainer}>
+      <CustomImage style={styles.GameTypeImage} resizeMode={'contain'} source={images[imageSource]} />
     </View>
   )
 }
@@ -93,7 +102,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       onPress={onItemPress}
       style={styles.CardView}
     >
-      <View style={styles.GameTypeContainer}></View>
+      <GameTypeBadge gameId={gameId} styles={styles}/>
       <View style={styles.GameDetailsContainer}>
         <View style={styles.ContentContainer}>
           { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles}/>) }
