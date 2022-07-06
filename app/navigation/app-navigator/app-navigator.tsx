@@ -303,7 +303,7 @@ const LobbyFreeTabsNavigator = observer((props) => {
   return (
     <LobbyFreeTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyFreeTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
-      <LobbyFreeTabs.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={getTabOptions('footer-more', 'Profile')}/>
+      <LobbyFreeTabs.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={getTabOptions('footer-profile', 'Profile')}/>
       <LobbyFreeTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyFreeTabs.Screen name='More' component={AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
     </LobbyFreeTabs.Navigator>
