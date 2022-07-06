@@ -1,10 +1,11 @@
 import inquirer from 'inquirer'
-const { exec } = require('child_process')
-const fs = require('fs')
-const path = require('path')
-const chalk = require('chalk')
-const semver = require('semver')
+import { exec } from 'child_process'
+import fs  from 'fs'
+import path  from 'path'
+import chalk  from 'chalk'
+import semver  from 'semver'
 
+const __dirname = path.dirname('./') + '/new-poker-base'
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
