@@ -190,7 +190,7 @@ export const AppStaticConfigModel = types
           self.bannedState = cashierConfig?.bannedStates
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.socialMedia = socialLinkConfig
-          self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
+          if (data.apiErrorMessages) self.apiErrorMessages = data.apiErrorMessages
 
           if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
@@ -242,11 +242,11 @@ export const AppStaticConfigModel = types
                 key: self.ftdHomeTileConfig.key,
               })
             }
-            if (AppStaticConfigData.updateUsernameConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.updateUsernameConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameConfig.key })
+            if (self.updateUsernameConfig.showBannerOnHome) {
+              sections.push({ order: self.updateUsernameConfig.homeBannerOrder, key: self.updateUsernameConfig.key })
             }
-            if (AppStaticConfigData.howToPlayPokerTileConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.howToPlayPokerTileConfig.homeBannerOrder, key: AppStaticConfigData.howToPlayPokerTileConfig.key })
+            if (self.howToPlayPokerTileConfig.showBannerOnHome) {
+              sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
