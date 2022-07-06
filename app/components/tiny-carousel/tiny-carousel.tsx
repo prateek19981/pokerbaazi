@@ -72,9 +72,9 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => {
-      return (<View style={styles.PaginationContainer}>
+      return data?.length > 1 ? (<View style={styles.PaginationContainer}>
         <Pagination animatedIndex={animatedIndex} total={data.length} />
-      </View>)
+      </View>) : null
     },
     [],
   )

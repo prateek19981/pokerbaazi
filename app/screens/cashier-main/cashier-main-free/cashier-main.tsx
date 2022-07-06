@@ -34,7 +34,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const { avatarImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
-  const cashierBanners = store?.AppConfigStore?.homeTinyCarousel
+  const cashierBanners = store?.AppConfigStore?.cashierBanners
 
   const initCashierInfo = async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setLoading
@@ -133,6 +133,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
+        centerComponent={<></>}
         onPressJoinVip={onPressJoinVip}
         avatarImage={avatarImage}
         containerStyle={styles.HeaderContainer}

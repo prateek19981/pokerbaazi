@@ -184,6 +184,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
         onPressJoinVip={onPressJoinVip}
         rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
+        centerComponent={<></>}
       />
       <ScrollView contentContainerStyle={styles.FlatListContainer}>
         {

@@ -531,6 +531,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
         Device.isFree
           ? <ScreenHeader
               rightComponent={getRightComponent()}
+              centerComponent={<></>}
               onPressJoinVip={onPressJoinVip}
               avatarImage={avatarImage}
               containerStyle={styles.HeaderContainer}
