@@ -198,7 +198,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         <View style={styles.PaddingBottom} />
       </ScrollView>
       {
-        userNickname ? (
+        userNickname && Device.isFull ? (
           <CardView style={styles.NeedHelpContainer}>
             <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
               style={styles.NeedHelp}

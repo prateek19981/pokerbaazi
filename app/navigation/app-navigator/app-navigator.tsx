@@ -529,12 +529,14 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
 })
 
 const SwitchTabsNavigator = observer((props) => {
+  const { colors } = useTheme()
   return (
     <SwitchTabs.Navigator
       screenOptions={{ lazy: false, swipeEnabled: false }}
       backBehavior={'none'}
       // removeClippedSubviews={false}
       tabBar={() => null}
+      sceneContainerStyle={{ backgroundColor: colors.headerColor }}
       {...props}
     >
       <SwitchTabs.Screen name='HomeNavigator' component={Device.isSchool ? LobbySchoolStackNavigator : LobbyStackNavigator}/>
