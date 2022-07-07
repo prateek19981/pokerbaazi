@@ -17,6 +17,8 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { makeStyles } from './cashier-main.styles'
+import { HowToPlayTile } from '../../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
+import { SNACKBAR_STATUS } from '@constants'
 
 export interface CashierMainFreeProps {}
 
@@ -54,6 +56,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   useFocusEffect(
     useCallback(() => {
       (async () => {
+        !playStoreHideDetails && store.AppBannersStore.showBanner(true)
         await initCashierInfo()
       })()
       return () => {
@@ -73,7 +76,11 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
     trackCustomEvent(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, {})
-    store.AppBannersStore.showBanner(true)
+    if (totalBalance < 100) {
+      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.postWithdrawAmountAtLeastFailed' })
+    } else {
+      store.AppBannersStore.showBanner(true)
+    }
   }
 
   const onClaimPracticeChipsPress = () => {
@@ -142,6 +149,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
                   </>
               }
               <OtherBalanceSection/>
+              <HowToPlayTile />
               {playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>}
               <View style={styles.PaddingBottom} />
             </ScrollView>

@@ -17,7 +17,7 @@
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
-    "postWithdrawAmountAtLeastFailed": "The amount must be at least 100",
+    "postWithdrawAmountAtLeastFailed": "Minimum withdrawal amount must be at least 100",
     "postTransferAmountAtLeastFailed": "The amount must be at least 1",
     "postWithdrawMaxAmountFailed": "The amount may not be greater than 999999",
     "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",

@@ -50,6 +50,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       containerStyle={styles.Modal}
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}
+      inOutAnimation={'spring'}
     >
       <CustomTouchableOpacity style={styles.Container} activeOpacity={0.95} onPress={onBannerPress}>
         { homeScreenBanner?.imageUri &&

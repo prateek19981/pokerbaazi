@@ -33,6 +33,7 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
+import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const GENDERS = [
   {
@@ -669,6 +670,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   })}
                 </View>
               </CardView>
+              {!Device.isFull ? <HowToPlayTile /> : null}
               {
                 Device.isFull &&
                 <>

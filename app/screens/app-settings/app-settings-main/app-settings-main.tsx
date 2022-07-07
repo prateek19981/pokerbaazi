@@ -1,19 +1,20 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Alert, ScrollView, Text, View } from 'react-native'
+import { Alert, Linking, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, ScreenHeader, Switch } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  IconAvatar,
+  ScreenHeader,
+  Switch,
+} from '@components'
 import { Icon, palette, useTheme } from '@theme'
 import { config } from '@config'
-import {
-  BIOMETRICS_RESPONSE,
-  BIOMETRICS_STATUS,
-  checkBiometrics,
-  deeplinkNavigate,
-  images, TRACK_EVENTS,
-  trackEventCleverTap,
-} from '@utils'
+import { BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, checkBiometrics, deeplinkNavigate, images } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
@@ -41,17 +42,30 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     helperText1 += ` - ${personalInformation.email}`
   }
 
-  const handleNavigate = useRef(async (item) => {
+  const handleNavigate = async (item) => {
     if (item.key === 'helpdesk') {
       const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
     } else if (item.key === 'logout') {
-      await store.AuthStore.logout()
+      Alert.alert("Logout", "Are you sure you want to logout?", [
+        {
+          text: 'Cancel',
+          style: 'default',
+          onPress: () => null
+        },
+        {
+          text: 'Logout',
+          style: 'destructive',
+          onPress: () => store.AuthStore.logout()
+        }
+      ])
+    } else if (item.key === 'poker-school' && Device.isAndroid) {
+      Linking.openURL(item.navigationParams.uri).then(() => {})
     } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
-  }).current
+  }
 
   const onToggleBiometrics = async (value: boolean) => {
     const biometricsResponse: BIOMETRICS_RESPONSE = await checkBiometrics()
