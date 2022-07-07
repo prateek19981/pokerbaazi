@@ -254,7 +254,7 @@ function getBountyInfo(this: TableConnector, response: any) {
       result.seats.push({
         showBounty: this.parseBool(user.showBountyDetails),
         bountyAmount: this.parseInt(user.bountyAmount),
-        seatId: seatId
+        seatId
       })
     }
   }
@@ -298,6 +298,7 @@ function getFreeRollTourneyDetails(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response: any) {
+  console.log('SpectatorResponse', JSON.stringify(response))
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }
@@ -332,7 +333,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   gameState.gameLevel = gameLevel
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
-  gameState.isChatBlocked = false
+  gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

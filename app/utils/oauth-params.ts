@@ -137,25 +137,27 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
-const getGameLoginParams = async () => {
-  const gameLoginParams: GameLoginApiRequest = {
+const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
+  return {
     app_type_info: { app_type: Device.appType, device_type: 2 },
     app_version_info: { build_version: getBuildVersion(), pack_version: getPackVersion() },
-    device_identifiers: { device_ad_identifier: await getDeviceAdId(), device_fingerprint: getDeviceFingerprintId(), device_unique_id: getDeviceId() },
+    device_identifiers: {
+      device_ad_identifier: await getDeviceAdId(),
+      device_fingerprint: getDeviceFingerprintId(),
+      device_unique_id: getDeviceId()
+    },
     device_info: { device_model: getDeviceModel(), operating_system: getOS(), screen_size: getScreenSize() }
   }
-  return gameLoginParams
 }
 
 const getGameLoginLocationCheckParams = async (loginRefNo): Promise<BaaziLocationCheck> => {
-  const gameLoginLocationCheckParams: BaaziLocationCheck = {
+  return {
     app_type: Device.appType,
     login_ref_no: loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
     installed_apps: await AndroidUtils.getApps()
   }
-  return gameLoginLocationCheckParams
 }
 
 export { getSignInParams, getSignUpParams, getCommonParams, getGameLoginParams, getGameLoginLocationCheckParams }
