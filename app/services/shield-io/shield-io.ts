@@ -20,7 +20,7 @@ export const Shield = {
   },
 
   getSessionId: async () => {
-    let sessionId = ""
+    let sessionId = ''
     try {
       sessionId = await ShieldModule.getSessionId()
       // Logger.info('shield sessionId', sessionId)

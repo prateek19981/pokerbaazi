@@ -1,7 +1,6 @@
 package com.baazigames.pokerbaazi;
 
 import android.content.Context;
-import android.util.Log;
 
 import androidx.multidex.MultiDexApplication;
 
@@ -15,6 +14,7 @@ import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackag
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
+import com.baazigames.pokerbaazi.utils.Logger;
 import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
@@ -164,7 +164,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
           key = extrasKeys.next();
           value = extras.get(key).toString();
         } catch (Throwable t) {
-          Log.e(TAG, t.getLocalizedMessage());
+          Logger.e(TAG, t.getLocalizedMessage(), false);
         }
 
         if (key != null && value != null) {

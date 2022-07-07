@@ -1,10 +1,9 @@
 package com.baazigames.pokerbaazi.nativemodules.shield;
 
-import android.util.Log;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.baazigames.pokerbaazi.utils.Logger;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
@@ -23,6 +22,8 @@ import java.util.Objects;
 public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCallback<JSONObject> {
 
   private final ReactApplicationContext reactContext;
+  private String siteID;
+  private String secretKey;
 
   ShieldModule(ReactApplicationContext context) {
     super(context);
@@ -39,30 +40,40 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
     try {
       return Shield.getInstance() != null;
     } catch (IllegalStateException e) {
+      Logger.i("ShieldModule","SHIELD_NOT_INITIALISED");
       return false;
+    }
+  }
+
+  @ReactMethod
+  public void initShield(String siteID, String secretKey) {
+    Logger.i("ShieldModule", "Initializing Shield");
+    try {
+      if (!isShieldInitialized()) {
+        this.siteID = siteID;
+        this.secretKey = secretKey;
+        Shield shield = new Shield.Builder(Objects.requireNonNull(reactContext.getCurrentActivity()), siteID, secretKey)
+          .registerDeviceShieldCallback(this) // register callback
+          .build();
+        Shield.setSingletonInstance(shield);
+      }
+      Logger.i("ShieldModule", "Shield Initialized");
+    } catch (IllegalStateException e) {
+      Logger.i("ShieldModule - SHIELD_INIT_ERROR", e.getLocalizedMessage());
     }
   }
 
   @ReactMethod(isBlockingSynchronousMethod = true)
   public String getSessionId() {
+    Logger.i("ShieldModule - getSessionId", "Getting session id");
+    if(!isShieldInitialized()){
+      initShield(this.siteID,this.secretKey);
+    }
     if (isShieldInitialized()) {
       return Shield.getInstance().getSessionId();
     }
+    Logger.i("ShieldModule - getSessionId", "Shield Not Initialized", true);
     return "";
-  }
-
-  @ReactMethod
-  public void initShield(String siteID, String key) {
-    try {
-      if (!isShieldInitialized()) {
-        Shield shield = new Shield.Builder(Objects.requireNonNull(reactContext.getCurrentActivity()), siteID, key)
-          .registerDeviceShieldCallback(this) // register callback
-          .build();
-        Shield.setSingletonInstance(shield);
-      }
-    } catch (IllegalStateException e) {
-       Log.d("SHIELD initShield ERROR", e.getLocalizedMessage());
-    }
   }
 
   @ReactMethod
@@ -75,10 +86,10 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
         }
         Shield.getInstance().sendAttributes(screenName, data);
       } else {
-         Log.e("Shield sendAttributes", "Shield Not Initialized");
+        Logger.i("ShieldModule - sendAttributes", "Shield Not Initialized");
       }
     } catch (IllegalStateException e) {
-      Log.e("Shield sendAttributes", e.toString());
+      Logger.i("ShieldModule - sendAttributes", e.getLocalizedMessage());
     }
   }
 

@@ -156,6 +156,7 @@ export const palette = {
   white03: 'rgba(255,255,255,0.3)',
   white48: 'rgba(255, 255, 255, 0.48)',
   whiteEA: '#EAEAEA',
+  whiteA1: '#89BCA1',
 
   grey: '#707070',
   grey21: '#212426',
@@ -487,6 +488,8 @@ export const palette = {
   yellowFFB: '#FFB50D',
   yellowFE: '#FEE45A',
   yellow68: '#FFEB68',
+  yellow3D: '#FFDB3D',
+  yellow89: '#FEC049',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',

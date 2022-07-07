@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -23,6 +23,39 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const navigation = useNavigation()
 
   const { gameState, table } = props
+  const fetchLeaderBoardData = async (showLeaderboardData = false) =>{
+    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
+
+    if(data) {
+      const { groupId } = data
+      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
+      
+      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+      store.LeaderboardStore.updateCashPromotion(cashPromotion)
+      store.LeaderboardStore.setHeaderOnClick(groupId)
+      store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
+      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
+      
+      if(showLeaderboardData){
+        const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
+        const { paidPlaces, userData } = leaderboard
+        const promotionType = store.LeaderboardStore.selectedCashPromotion?.promotionType?.replace('_',' ')
+        
+        table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+          paidPlaces: paidPlaces || 0,
+          userRank: userData?.rank || 0,
+          promotionType: promotionType || '',
+        })
+      }
+    }
+    return data
+  }
+  
+  useEffect(()=>{
+    if(table.initialized && !table.blocksReady){
+      fetchLeaderBoardData(true)
+    }
+  },[table.initialized, table.blocksReady])
 
   const handleOpenLeaderboard = useCallback(async() => {
     trackCustomEvent(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
@@ -38,20 +71,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       },
     )
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-
-    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
-
-    if (data?.leaderboardId) {
-      const { leaderboardId, groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
-
-      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
-      store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.setHeaderOnClick(groupId)
-      store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
-
-      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
-
+    const leaderboardData = await fetchLeaderBoardData()
+    if (leaderboardData?.leaderboardId) {
+      const { leaderboardId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState.state?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',

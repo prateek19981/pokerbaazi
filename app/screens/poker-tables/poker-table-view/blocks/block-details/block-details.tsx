@@ -5,13 +5,19 @@ import { colors } from '@theme'
 import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
+import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
-
     const gameNameRef = useRef<TextInput>(null)
     const gameInfoRef = useRef<TextInput>(null)
     const timerInfo = useRef<TextInput>(null)
+    const rankRef = useRef<TextInput>(null)
+    const rankTextRef = useRef<TextInput>(null)
+    const rankValueRef = useRef<TextInput>(null)
+    const paidPlacesRef = useRef<TextInput>(null)
+    const promotionTypeRef = useRef<TextInput>(null)
+    
     const details = useRef({
       gameName: '',
       gameSmallBlind: 0,
@@ -22,7 +28,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       timerTournament: false,
       timerTournamentRemainingMinutes: 0,
       timerTournamentRemainingLevel: 0,
-      gameId: 1
+      gameId: 1,
     })
 
     const setData = useRef((data) => {
@@ -37,7 +43,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         gameId,
         timerTournamentRemainingMinutes,
         timerTournamentRemainingLevel,
-        timerTournament
+        timerTournament,
       } = details.current
 
       const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
@@ -60,9 +66,32 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         gameInfoRef.current.setNativeProps({ display: 'none' })
         gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}` })
       }
+      
     }).current
 
-    useImperativeHandle(ref, () => ({ setData }))
+    const setLeaderboardData = useRef((leaderboardData) => {
+      const { userRank, paidPlaces, promotionType } = leaderboardData
+      if(userRank) {
+        rankTextRef.current.setNativeProps({ text: `Rank` })
+        rankValueRef.current.setNativeProps({ text: `${userRank}` })
+        promotionTypeRef.current.setNativeProps({ text: `${promotionType || ''}` })
+      }
+      else{
+        rankRef.current.setNativeProps({ display: 'none' })
+      }
+      if(paidPlaces){
+        paidPlacesRef.current.setNativeProps({ text: `| ${paidPlaces} Paid` })
+      }
+      else{
+        paidPlacesRef.current.setNativeProps({ display: 'none' })
+      }
+    }).current
+
+    useImperativeHandle(ref, () => ({ setData, setLeaderboardData }))
+
+    const tableRankPaidPlacesProps = {
+      rankRef, promotionTypeRef, rankTextRef, rankValueRef, paidPlacesRef
+    }
 
     return (
       <View style={styles.Container}>
@@ -78,6 +107,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
+        <TableRankAndPaidPlaces {...tableRankPaidPlacesProps} />
         <TextInput
           ref={timerInfo}
           editable={false}
