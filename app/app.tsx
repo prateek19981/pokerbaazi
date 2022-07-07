@@ -242,9 +242,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             starterRef.current.disconnect()
           } else {
             // Initial checks complete
-            if (Device.isFull) {
-              Shield.initShieldModule()
-            }
+            Shield.initShieldModule()
             await startApp()
           }
         }
