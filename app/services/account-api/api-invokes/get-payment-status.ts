@@ -22,9 +22,10 @@ export class GetPaymentStatus implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data } = response
+    console.log("get payment status", data)
+    console.log("tickets", data.deposit_code_offers?.tickets)
     const tickets = (data.deposit_code_offers?.tickets || []).map((ticket) => {
-      const [name] = Object.values(ticket)
-      return name
+      return { name: ticket.name, startDate: ticket.start_date }
     })
 
     return {
