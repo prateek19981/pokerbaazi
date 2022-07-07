@@ -134,4 +134,7 @@ export const colors = {
   loaderColor: palette.white,
   inverseLoaderColor: palette.black,
   paginationDotsColor: palette.black,
+
+  scrollIndicatorColor: palette.blue04,
+  scrollIndicatorBackgroundColor: palette.greyD3
 }

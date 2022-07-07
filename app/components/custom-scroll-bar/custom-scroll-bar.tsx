@@ -1,13 +1,10 @@
 import * as React from 'react'
 import { Animated, View } from 'react-native'
-
 import { CustomScrollBarStateProps } from './custom-scroll-bar.props'
-import { makeStyles } from './custom-scroll-bar.styles'
 import { useTheme } from '@theme'
 
 export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps> = (props) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
 
   const {
     wholeWidth,
@@ -17,8 +14,8 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
     indicatorHeight = 4,
     containerWidth = 100,
     containerHeight = 4,
-    indicatorColor = colors.palette.blue04,
-    backgroundColor = colors.palette.greyD3,
+    indicatorColor = colors.scrollIndicatorColor,
+    backgroundColor = colors.scrollIndicatorBackgroundColor,
     borderRadius = 100
   } = props
 
@@ -26,15 +23,15 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
 
   return (
     <View style={{
-      backgroundColor: backgroundColor,
+      backgroundColor,
       height: containerHeight,
       width: containerWidth,
-      borderRadius: borderRadius,
+      borderRadius,
     }}>
       <Animated.View style={{
         backgroundColor: indicatorColor,
         height: indicatorHeight,
-        borderRadius: borderRadius,
+        borderRadius,
         width: indicatorWidth,
         transform: [{
           translateX: indicator.interpolate({
