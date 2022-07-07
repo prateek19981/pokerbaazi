@@ -10,7 +10,7 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
 }
 
 export const modalConfig: NativeStackNavigationOptions = {
-  animation: Device.isIOS ? 'slide_from_bottom' : 'slide_from_bottom',
+  animation: Device.isIOS ? 'slide_from_bottom' : 'default',
   presentation: Device.isIOS ? 'modal' : 'push',
   stackAnimation: Device.isIOS ? 'default' : 'fade',
   headerShown: false,

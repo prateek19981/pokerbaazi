@@ -176,7 +176,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           navigation.navigate('BrowserView', {
             uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
-            showHeader: false,
+            showHeader: !Device.isFull,
           })
         }}
         disabled={Device.isSchool}

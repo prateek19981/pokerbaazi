@@ -190,6 +190,7 @@ const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 const MainStack = createNativeStackNavigator()
 const LobbyStack = !Device.isSchool ? createNativeStackNavigator() : null
 const LobbySchoolStack = Device.isSchool ? createNativeStackNavigator() : null
+const LobbyFreeStack = Device.isFree ? createNativeStackNavigator() : null
 const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
@@ -496,6 +497,75 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
   )
 })
 
+const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
+  const store = useStores()
+  const blockerRef = useRef(null)
+
+  const show = useCallback(() => {
+    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+  }, [blockerRef])
+
+  const hide = useCallback(() => {
+    blockerRef.current && blockerRef.current.hide(200)
+  }, [blockerRef])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (store.lobbyConnector) {
+        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('disconnect', show)
+      }
+    }
+
+  }, [store.lobbyConnector])
+
+  return (
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+      <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+        <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesFilterModal' component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourneyBlindsModal' component={HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourneyFilterModal' component={HomeTourneyFilterModal} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGames' component={HomeCashGames} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourney' component={HomeTourney} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourneyDetails' component={HomeTourneyDetails} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='TourneySatelliteListing' component={TourneySatelliteListing} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomePracticeGames' component={HomePracticeGames} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourneyRegistered' component={HomeTourneyRegistered} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeNavigationModal' component={HomeNavigationModal} options={styles.fadeModalConfig}/>
+        <LobbyFreeStack.Screen name='BrowserView' component={BrowserView} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbyFreeStack.Screen name='DrawerAccountSecurity' component={DrawerAccountSecurity} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='DrawerChangePassword' component={DrawerChangePassword} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='UserNotifications' component={HomeNotifications}/>
+        <LobbyFreeStack.Screen name='DrawerAddEmail' component={DrawerAddEmail} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeTourneySatelliteExplanation' component={HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+        <LobbyFreeStack.Screen name='AppSettingsTheme' component={AppSettingsTheme} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='AppSettingsGame' component={AppSettingsGame} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='AppSettingsUpdates' component={AppSettingsUpdates} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HowToPlayPokerModal' component={HowToPlayPokerModal} options={styles.modalConfig}/>
+      </LobbyFreeStack.Navigator>
+      <ActiveTableBadge/>
+      <AppBlockModal />
+      <BannerModal />
+      <UsernameUpdateModal />
+      <UsernameUpdateConfirmationModal/>
+      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <PokerSetTables />
+      <AuthorizationGame />
+      <VideoHome />
+    </>
+  )
+})
+
 const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => {
   return (
     <>
@@ -531,6 +601,10 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
 
 const SwitchTabsNavigator = observer((props) => {
   const { colors } = useTheme()
+  let stackNavigatorComponent = LobbyStackNavigator
+  if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
+  else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
+
   return (
     <SwitchTabs.Navigator
       screenOptions={{ lazy: false, swipeEnabled: false }}
@@ -540,7 +614,7 @@ const SwitchTabsNavigator = observer((props) => {
       sceneContainerStyle={{ backgroundColor: colors.headerColor }}
       {...props}
     >
-      <SwitchTabs.Screen name='HomeNavigator' component={Device.isSchool ? LobbySchoolStackNavigator : LobbyStackNavigator}/>
+      <SwitchTabs.Screen name='HomeNavigator' component={stackNavigatorComponent}/>
       <SwitchTabs.Screen name='PokerTableMain' component={PokerTableMain}/>
     </SwitchTabs.Navigator>
   )

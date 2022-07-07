@@ -8,7 +8,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     Container: {
-      backgroundColor: colors.inverseLoaderColor,
+      backgroundColor: colors.loaderColor,
       height: '100%',
       justifyContent: 'space-between',
     } as ViewStyle,
