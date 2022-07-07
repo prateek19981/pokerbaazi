@@ -777,8 +777,11 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})
-      } else if (event === "table-common-message-modal-hide") {
+      } else if (event === 'table-common-message-modal-hide') {
         modals.commonMessage.current?.hide()
+      }
+      else if (event === 'table-details-show-leaderboard-data') {
+        blocks.details.current?.setLeaderboardData(params)
       }
     } catch (e) {
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)

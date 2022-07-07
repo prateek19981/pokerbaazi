@@ -156,6 +156,8 @@ export const images = {
   'image_no_color': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/notes-no-color.png')),
   'image_thumb_slider_gameplay': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png')),
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
+  'image_promotion_type_background': getSource(require('../../screens/poker-tables/poker-table-view/assets/promotion-type-background.webp')),
+  'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),
   'image_tab_10c': getSource(require('../../components/icon-card/assets/tab/10C.png')),
   'image_tab_10d': getSource(require('../../components/icon-card/assets/tab/10D.png')),
   'image_tab_10h': getSource(require('../../components/icon-card/assets/tab/10H.png')),
