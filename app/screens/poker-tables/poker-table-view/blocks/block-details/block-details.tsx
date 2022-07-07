@@ -12,11 +12,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
     const gameNameRef = useRef<TextInput>(null)
     const gameInfoRef = useRef<TextInput>(null)
     const timerInfo = useRef<TextInput>(null)
-    const rankRef = useRef<TextInput>(null)
-    const rankTextRef = useRef<TextInput>(null)
-    const rankValueRef = useRef<TextInput>(null)
-    const paidPlacesRef = useRef<TextInput>(null)
-    const promotionTypeRef = useRef<TextInput>(null)
+    const rankAndPaidPlacesRef = useRef(null)
     
     const details = useRef({
       gameName: '',
@@ -69,29 +65,11 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       
     }).current
 
-    const setLeaderboardData = useRef((leaderboardData) => {
-      const { userRank, paidPlaces, promotionType } = leaderboardData
-      if(userRank) {
-        rankTextRef.current.setNativeProps({ text: `Rank` })
-        rankValueRef.current.setNativeProps({ text: `${userRank}` })
-        promotionTypeRef.current.setNativeProps({ text: `${promotionType || ''}` })
-      }
-      else{
-        rankRef.current.setNativeProps({ display: 'none' })
-      }
-      if(paidPlaces){
-        paidPlacesRef.current.setNativeProps({ text: `| ${paidPlaces} Paid` })
-      }
-      else{
-        paidPlacesRef.current.setNativeProps({ display: 'none' })
-      }
+    const handleLeaderboardData = useRef((params) => {
+      rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
     }).current
 
-    useImperativeHandle(ref, () => ({ setData, setLeaderboardData }))
-
-    const tableRankPaidPlacesProps = {
-      rankRef, promotionTypeRef, rankTextRef, rankValueRef, paidPlacesRef
-    }
+    useImperativeHandle(ref, () => ({ setData, handleLeaderboardData }))
 
     return (
       <View style={styles.Container}>
@@ -107,7 +85,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
-        <TableRankAndPaidPlaces {...tableRankPaidPlacesProps} />
+        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
         <TextInput
           ref={timerInfo}
           editable={false}

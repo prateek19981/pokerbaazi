@@ -781,7 +781,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.commonMessage.current?.hide()
       }
       else if (event === 'table-details-show-leaderboard-data') {
-        blocks.details.current?.setLeaderboardData(params)
+        blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)

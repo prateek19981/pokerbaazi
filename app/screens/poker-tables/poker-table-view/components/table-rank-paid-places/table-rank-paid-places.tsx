@@ -1,31 +1,54 @@
 import { TextInput, View } from 'react-native'
-import React, { MutableRefObject } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
 import { styles } from './table-rank-paid-places.styles'
 import { CustomImage, CustomImageBackground } from '@components'
 import { images } from '@utils'
+import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
 
-interface TableRankAndPaidPlacesProps {
-  rankRef: MutableRefObject<TextInput>
-  rankTextRef: MutableRefObject<TextInput>
-  rankValueRef: MutableRefObject<TextInput>
-  paidPlacesRef: MutableRefObject<TextInput>
-  promotionTypeRef: MutableRefObject<TextInput>
-}
+export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
+  props: TableRankAndPaidPlacesProps,
+  ref: Ref<TableRankAndPaidPlacesRef>,
+) => {
+  const rankRef = useRef(null)
+  const rankTextRef = useRef<TextInput>(null)
+  const rankValueRef = useRef<TextInput>(null)
+  const paidPlacesRef = useRef<TextInput>(null)
+  const promotionTypeRef = useRef<TextInput>(null)
 
-export const TableRankAndPaidPlaces: React.FunctionComponent<TableRankAndPaidPlacesProps> = ( props ) => {
-   const { rankRef, promotionTypeRef, rankTextRef, rankValueRef, paidPlacesRef } = props
+  useEffect(()=>{
+      rankRef.current.setNativeProps({ display: 'none' })
+  },[])
 
-   return (
-      <View style={styles.Center} ref={rankRef}>
-         <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
-            <TextInput ref={promotionTypeRef} style={styles.PromotionType} />
-         </CustomImageBackground>
-         <View style={styles.RankAndTotalPaid}>
-            <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} />
-            <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-            <TextInput ref={rankValueRef} style={styles.Rank} />
-            <TextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} />
-         </View>
+  const setLeaderboardData = useRef((leaderboardData) => {
+    const { userRank, paidPlaces, promotionType } = leaderboardData
+    if (userRank) {
+      rankTextRef.current.setNativeProps({ text: `Rank` })
+      rankValueRef.current.setNativeProps({ text: `${userRank}` })
+      promotionTypeRef.current.setNativeProps({ text: `${promotionType || ''}` })
+      rankRef.current.setNativeProps({ display: 'flex' })
+    } else {
+      rankRef.current.setNativeProps({ display: 'none' })
+    }
+    if (paidPlaces) {
+      paidPlacesRef.current.setNativeProps({ text: `| ${paidPlaces} Paid` })
+    } else {
+      paidPlacesRef.current.setNativeProps({ display: 'none' })
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ setLeaderboardData }))
+
+  return (
+    <View style={styles.Center} ref={rankRef}>
+      <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
+        <TextInput ref={promotionTypeRef} style={styles.PromotionType} />
+      </CustomImageBackground>
+      <View style={styles.RankAndTotalPaid}>
+        <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} />
+        <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
+        <TextInput ref={rankValueRef} style={styles.Rank} />
+        <TextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} />
       </View>
-   )
-}
+    </View>
+  )
+})

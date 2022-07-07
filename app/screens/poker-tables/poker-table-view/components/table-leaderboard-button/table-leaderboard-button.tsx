@@ -35,7 +35,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       store.LeaderboardStore.setHeaderOnClick(groupId)
       store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
       store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
-      
+
       if(showLeaderboardData){
         const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
         const { paidPlaces, userData } = leaderboard
