@@ -53,10 +53,13 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     }
   }, [])
 
+  useEffect(() => {
+    !playStoreHideDetails && store.AppBannersStore.showBanner(true)
+  }, [])
+
   useFocusEffect(
     useCallback(() => {
       (async () => {
-        !playStoreHideDetails && store.AppBannersStore.showBanner(true)
         await initCashierInfo()
       })()
       return () => {

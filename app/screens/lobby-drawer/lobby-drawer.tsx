@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -131,18 +131,29 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
         </CustomTouchableOpacity>
         {Device.isFree && (
-          <CustomTouchableOpacity
-            style={styles.Button}
-            onPress={() =>
-              onPressNavigateToScreen('BrowserView', {
-                uri: config.HOW_TO_PLAY_POKER,
-                title: 'How To Play Poker',
-              })
-            }
-          >
-            <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>How To Play Poker</Text>
-          </CustomTouchableOpacity>
+          <>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() =>
+                onPressNavigateToScreen('BrowserView', {
+                  uri: config.HOW_TO_PLAY_POKER,
+                  title: 'How To Play Poker',
+                })
+              }
+            >
+              <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>How To Play Poker</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() =>
+                Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE).then(() => {})
+              }
+            >
+              <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Poker School</Text>
+            </CustomTouchableOpacity>
+          </>
         )}
         {Device.isFree && (
           <CustomTouchableOpacity
