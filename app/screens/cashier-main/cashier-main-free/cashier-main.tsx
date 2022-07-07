@@ -106,7 +106,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const OtherBalanceSection = () => {
     return (
-      <CardView style={styles.CardView}>
+      <CardView style={[styles.CardView, { marginBottom: 16 }]}>
         <View>
           <Text style={styles.TotalBalanceLabel}>Practice Chips</Text>
           <View style={styles.TotalBalanceContainer}>

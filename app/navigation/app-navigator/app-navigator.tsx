@@ -247,11 +247,9 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
     }
   }, [colors, isDark])
 
-  const HomeComponent = useRef(store.AppStaticConfigStore.homeConfig.isNewHomeScreenEnabled ? LobbyHomeNew : LobbyHome).current
-
   return (
     <LobbyTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbyTabs.Screen name='Home' component={HomeComponent} options={getTabOptions('footer-home', 'Home')} />
+      <LobbyTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
       {
         store.AppStaticConfigStore.rewardsConfig.rewardsEnabled
           ? <LobbyTabs.Screen name='Rewards' component={LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
@@ -266,6 +264,8 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
 
 const LobbyFreeTabsNavigator = observer((props) => {
   const { colors, isDark } = useTheme()
+  const store = useStores()
+  const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
@@ -304,6 +304,7 @@ const LobbyFreeTabsNavigator = observer((props) => {
     <LobbyFreeTabs.Navigator {...props} screenOptions={styles.tabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbyFreeTabs.Screen name='Home' component={LobbyHomeNew} options={getTabOptions('footer-home', 'Home')} />
       <LobbyFreeTabs.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={getTabOptions('footer-profile', 'Profile')}/>
+      {!playStoreHideDetails && <LobbyFreeTabs.Screen name='Winners' component={LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />}
       <LobbyFreeTabs.Screen name='Cashier' component={CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
       <LobbyFreeTabs.Screen name='More' component={AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
     </LobbyFreeTabs.Navigator>

@@ -670,10 +670,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   })}
                 </View>
               </CardView>
-              {!Device.isFull ? <HowToPlayTile /> : null}
               {
-                Device.isFull &&
-                <>
+                Device.isFull
+                  ? <>
                   <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
                   <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
                     {kycRemainingSteps.kycRemainingStep === 0 ? (
@@ -727,6 +726,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
                   </CustomTouchableOpacity>
                 </>
+                  : <View style={{ marginTop: 16 }}><HowToPlayTile /></View>
               }
             </View>
           </TouchableWithoutFeedback>
