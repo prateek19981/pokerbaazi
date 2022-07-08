@@ -11,6 +11,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.palette.black00,
     justifyContent: 'flex-start',
+    elevation: 6,
+    zIndex: 11,
   } as ViewStyle,
 
   VideoContainerFull: {
@@ -21,6 +23,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.palette.black00,
     justifyContent: 'flex-start',
+    elevation: 6,
+    zIndex: 11,
   } as ViewStyle,
 
   VideoStyle: {
