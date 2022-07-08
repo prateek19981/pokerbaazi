@@ -5,7 +5,7 @@ import { BetterInput, BonusTimer, Button, CardView, CustomImage, ScreenHeader } 
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 import { translate } from '@translate'
-import { images, trackCustomEvent, TRACK_EVENTS, TIME_HANDS, DATE_FORMAT, getDeviceFingerprintId, Device, getDateDifferenceWithInputFormat, trackEventCleverTap } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS, TIME_HANDS, DATE_FORMAT, getDeviceFingerprintId, Device, getDateDifferenceWithInputFormat, trackEventCleverTap } from '@utils'
 
 import { styles } from './post-signup-bonus.styles'
 
@@ -50,7 +50,7 @@ export const PostSignupBonus = (props: Props) => {
 
   const onSubmit = async() => {
     setIsLoading(true)
-    trackCustomEvent(TRACK_EVENTS.INVITE_CODE_ENTERED_CASHIER, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_ENTERED_CASHIER, store.AuthStore, {
       invite_code: bonusCode || ''
     })
     const payload = {
@@ -60,7 +60,7 @@ export const PostSignupBonus = (props: Props) => {
     }
     const apiResp = await store.UserStore.redeemPostSignupBonusCode(payload)
     if (apiResp && apiResp?.error) {
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
         invite_code: bonusCode || ''
       })
       trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
@@ -69,7 +69,7 @@ export const PostSignupBonus = (props: Props) => {
       setIsLoading(false)
       setErrorMsgBonusCode(apiResp?.error)
     } else {
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_APPLIED_CASHIER, store.AuthStore, {
         invite_code: bonusCode || ''
       })
       navigation.goBack(null)

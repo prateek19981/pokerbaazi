@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
-import { images, trackCustomEvent, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS, validate, getAppInstanceId, Device } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import {
@@ -83,7 +83,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
   const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
 
   const onSuccess = () => {
-    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_ENTERED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }
@@ -115,7 +115,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
       app_type: Device.appType
     }
     setIsLoading(true)
-    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }
@@ -155,7 +155,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     }
 
     setIsLoading(true)
-    trackCustomEvent(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_BANK_DETAILS_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }

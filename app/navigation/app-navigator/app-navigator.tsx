@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEvent, getBranchInstallParams } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, getBranchInstallParams } from '@utils'
 import { useTheme } from '@theme'
 import {
   IconFooter,
@@ -17,7 +17,6 @@ import {
   BannerModal,
   BonusModal,
   CustomImage,
-  PokerSchoolWelcomeModal,
   AppBlockModal,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -72,7 +71,6 @@ import {
   Referral,
   TourneySatelliteListing,
   LeaderboardUserModal,
-  LobbyHome,
   LobbyHomeNew,
   LobbyDrawer,
   LobbyRewards,
@@ -130,14 +128,6 @@ import {
   AppSettingsTheme,
   AppSettingsGame,
   PokerSchoolLearning,
-  PokerSchoolGuestWelcome,
-  PokerSchoolGuestLoginCredentials,
-  PokerSchoolGuestLoginMobileNumber,
-  PokerSchoolGuestOneTimePassword,
-  PokerSchoolGuestRegister,
-  PokerSchoolGuestForgotPassword,
-  PokerSchoolGuestResetPassword,
-  PokerSchoolGuestResetPasswordSuccess,
   PokerSchoolGuestPasswordExpired,
   PokerSchoolGuestActivateLegacyUser,
   PokerSchoolGuestAutoLogout,
@@ -673,7 +663,7 @@ const MainStackNavigator = observer((props) => {
   const store = useStores()
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
-    trackCustomEvent(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
       utm_source: installParams['~channel'] || '',
       utm_medium: installParams['~feature'] || '',
       utm_campaign: installParams['~campaign'] || ''
@@ -681,7 +671,7 @@ const MainStackNavigator = observer((props) => {
   }
 
   useEffect(() => {
-    trackCustomEvent(TRACK_EVENTS.APP_OPEN, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.APP_OPEN, store.AuthStore)
     appOpenScript()
   }, [])
 

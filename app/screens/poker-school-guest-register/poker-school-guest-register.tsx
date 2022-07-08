@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { countryCode, Device, images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { countryCode, Device, images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -53,13 +53,9 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
 
   const [mobile, setMobile] = useState('')
   const [username, setUsername] = useState('')
-  const [signUpCode, setSignUpCode] = useState('')
-
-  const [signUpCodeEnabled, setSignUpCodeEnabled] = useState(false)
 
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [errorMsgForUsername, setErrorMsgForUsername] = useState('')
-  const [errorMsgForSignUpCode, setErrorMsgForSignUpCode] = useState('')
 
   const onChangeMobile = useRef(mobile => {
     if (/^\d*$/.test(mobile)) {
@@ -73,15 +69,6 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
       setUsername(username)
       setErrorMsgForUsername('')
     }
-  }).current
-
-  const onChangeSignUpCode = useRef(signUpCode => {
-    setSignUpCode(signUpCode)
-    setErrorMsgForSignUpCode('')
-  }).current
-
-  const onPressSignUpCode = useRef(() => {
-    setSignUpCodeEnabled(true)
   }).current
 
   const onPressContactUs = useRef(() => {
@@ -100,7 +87,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
 
   const onPressRegister = useRef(() => {
     navigation.navigate('PokerSchoolGuestLoginMobileNumber')
-    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: translate('auth.login'),
         clicked_item_section: screenId,
@@ -117,18 +104,18 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
     } else {
       // Form is validated, proceed next
       addListenForOTP()
-      submitSignUpDetails(mobile, username.toLowerCase(), signUpCode, screenId)
+      submitSignUpDetails(mobile, username.toLowerCase(), '', screenId)
     }
   }
 
   React.useEffect(() => {
     if (isSuccessful === true) {
-      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
           clicked_item_section: "",
-          invite_code_used: !!signUpCode || "",
-          invite_code: signUpCode
+          invite_code_used: "false",
+          invite_code: ""
         }
       )
     }
@@ -166,7 +153,7 @@ export const PokerSchoolGuestRegister: React.FunctionComponent<PokerSchoolGuestR
                 <BetterInput
                   placeholder={translate('auth.userName')}
                   value={username}
-                  returnKeyType={signUpCodeEnabled ? 'next' : 'done'}
+                  returnKeyType={'done'}
                   descriptiveText={translate('auth.userNameMessage')}
                   isError={errorMsgForUsername || validationErrors['username']}
                   errorText={errorMsgForUsername || validationErrors['username']}

@@ -4,7 +4,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -61,7 +61,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const onAvatarPress = async () => {
     AudioPlayer.playClickSound()
-    trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
@@ -90,7 +90,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    trackCustomEvent(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, {})
+    trackCustomEventFirebase(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, {})
     store.AppBannersStore.showBanner(true)
   }
 

@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
 
@@ -31,7 +31,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -46,7 +46,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
     updateSelectedPaymentMethod('wallet')
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
         clicked_item_text: 'Search for Wallet',
         selected_amount: amount,

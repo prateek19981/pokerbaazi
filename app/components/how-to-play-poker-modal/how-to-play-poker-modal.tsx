@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -105,7 +105,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     closeTutorial()
     const eventData = { screenNumber: currentImageIndexRef.current }
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
-    trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
+    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
   }).current
 
   const onOpenTablesPress = useRef(() => {
@@ -125,7 +125,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
-    trackCustomEvent(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
+    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
   }, [])
 
   const TutorialComponent = useMemo(() => {

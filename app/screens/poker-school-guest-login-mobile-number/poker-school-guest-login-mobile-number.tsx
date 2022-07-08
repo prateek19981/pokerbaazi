@@ -2,15 +2,8 @@ import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CustomSafeAreaView,
-  ScreenHeader,
-  Button,
-  CustomTouchableOpacity,
-  CustomImage,
-} from '@components'
-import { countryCode, Device, images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImage } from '@components'
+import { countryCode, Device, images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
 
@@ -60,7 +53,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<PokerSch
     } else {
       addListenForOTP()
       submitLoginDetails(mobile)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'NEXT',
           clicked_item_section: screenId,

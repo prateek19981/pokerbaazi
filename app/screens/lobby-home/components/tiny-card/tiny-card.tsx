@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomGradient, CustomTouchableOpacity } from '@components'
-import { deeplinkNavigate, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { deeplinkNavigate, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -40,7 +40,7 @@ export const TinyCard: React.FunctionComponent<Props> = memo(
               key={`lottie-${index}`}
               onPress={() => {
                 deeplinkNavigate(navigation, tinyCarouselItem, store)
-                trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
+                trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: tinyCarouselItem.name || "",
                     buttonText: tinyCarouselItem.buttonText || "",

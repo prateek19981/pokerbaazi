@@ -1,6 +1,6 @@
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB, trackCustomEvent } from '@utils'
+import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import Share from 'react-native-share'
 
 export const onShare = async (store: any, trackEvent = false, text, section) => {
@@ -23,7 +23,7 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
     redirection_url: 'GuestLoginMobileNumber',
     sign_up_code: referralCode.referralCode,
   }
-  trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+  trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore,
     {
       clicked_item_text: text,
       clicked_item_section: section,

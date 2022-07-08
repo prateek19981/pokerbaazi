@@ -6,7 +6,7 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import { AnimatedFastImage, CircularProgress, CustomGradient, CustomImage, CustomTouchableOpacity, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
-import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEvent, getAvatarIcon } from '@utils'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEventFirebase, getAvatarIcon } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -375,7 +375,7 @@ const PokerModalChatComponent = memo(
       actionModalRef.current = true
       actionSheetRef.current?.show()
       Keyboard.dismiss()
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_TEMPLATE_ICON_CLICKED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_ICON_CLICKED, store.AuthStore)
     }
 
     const closeOptionSheet = () => {
@@ -472,7 +472,7 @@ const PokerModalChatComponent = memo(
           replyToMessage: replyInfo.current.replyMessage,
         }),
       }
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, { chatMessage: `${inputText.current}` })
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, { chatMessage: `${inputText.current}` })
       await onSendPress(data)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
@@ -517,7 +517,7 @@ const PokerModalChatComponent = memo(
       onSendPress(data).then()
       closeActionSheet()
       replyInfo.current = null
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {

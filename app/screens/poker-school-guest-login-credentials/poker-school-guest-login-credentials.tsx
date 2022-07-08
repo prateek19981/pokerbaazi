@@ -3,8 +3,8 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { observer } from 'mobx-react-lite'
 import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CustomSafeAreaView, ScreenHeader, Button, CustomImage, CustomTouchableOpacity } from '@components'
-import { Device, images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { BetterInput, ScreenHeader, Button, CustomImage, CustomTouchableOpacity } from '@components'
+import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 
 import { useLoginCredentials } from '../guest-login-credentials/guest-login-credentials-hook'
@@ -70,7 +70,7 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<PokerScho
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'SUBMIT',
           clicked_item_section: screenId,

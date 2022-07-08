@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer, trackEventCleverTap } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -88,7 +88,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [store.isLobbyConnected, isFocused])
 
   const onPress = useRef((item) => {
-    trackCustomEvent(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
       {
         ...item
       },
@@ -168,7 +168,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEvent(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
       {
         bannerName: data.name || "",
         bannerText: data.buttonText || "",

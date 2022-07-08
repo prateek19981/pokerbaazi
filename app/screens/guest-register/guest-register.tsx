@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomImage, CustomTouchableOpacity } from '@components'
-import { countryCode, Device, validate, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { countryCode, Device, validate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -109,7 +109,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   const onPressLogin = useRef(() => {
     navigation.navigate('GuestLoginMobileNumber')
-    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: translate('auth.login'),
         clicked_item_section: screenId,
@@ -132,7 +132,7 @@ export const GuestRegister: React.FunctionComponent<GuestRegisterProps> = observ
 
   useEffect(() => {
     if (isSuccessful === true) {
-      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: translate('auth.registerButton'),
           clicked_item_section: "",

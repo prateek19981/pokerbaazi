@@ -9,7 +9,7 @@ import {
   getSignInParams,
   getSignUpParams,
   MfaType,
-  trackCustomEvent,
+  trackCustomEventFirebase,
   TRACK_EVENTS,
   enableBiometricsOnLogin,
   trackEventCleverTap,
@@ -142,7 +142,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
     const apiStatus = await method()
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // Sign in / sign up operation success, Redirect user to dashboard
-      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
       const isLoginSuccess = await rootStore.AuthStore.login()
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
@@ -158,7 +158,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       }
     } else if (apiStatus) {
       setLoading(false)
-      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       trackEventCleverTap(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {

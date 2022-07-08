@@ -4,7 +4,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Device, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -162,7 +162,7 @@ export const CashierModel = types
       try {
         if (Device.isFree) {
           trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
-          trackCustomEvent(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
+          trackCustomEventFirebase(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
         }
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()

@@ -7,7 +7,7 @@ import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, Head
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
@@ -133,7 +133,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       handleJoinZoomLobby(item)
     }
     else {
-      trackCustomEvent(
+      trackCustomEventFirebase(
         item.coinType === COIN_TYPE.CASH
           ? TRACK_EVENTS.CASH_STAKE_SELECTED
           : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),

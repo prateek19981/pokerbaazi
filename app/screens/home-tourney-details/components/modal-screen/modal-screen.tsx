@@ -2,7 +2,7 @@ import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from '
 import { ActivityIndicator, Text, View } from 'react-native'
 
 import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
@@ -77,7 +77,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     setButtonDisabled(true)
     const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
-    trackCustomEvent(isUserRegistered ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
+    trackCustomEventFirebase(isUserRegistered ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
       store.AuthStore,
       {
         tournamentId: tourney.tourneyId,

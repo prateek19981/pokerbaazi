@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { TruecallerAuthService } from '@services'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
@@ -40,7 +40,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const handleAuthenticate = async (buttonClicked = false) => {
     isAuthenticationInProgress.current = true
 
-    buttonClicked && trackCustomEvent(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
+    buttonClicked && trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
 
@@ -57,7 +57,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
         buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
 
       } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
-        trackCustomEvent(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)
+        trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)
       } else {
         // buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
       }
@@ -81,7 +81,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
 
   useEffect(() => {
     if (isTrueCallerUsable) {
-      trackCustomEvent(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
     }
   }, [isTrueCallerUsable])
 

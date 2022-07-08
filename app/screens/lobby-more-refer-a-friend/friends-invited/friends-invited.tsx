@@ -10,7 +10,7 @@ import {
   images,
   TIME_HANDS,
   TRACK_EVENTS,
-  trackCustomEvent,
+  trackCustomEventFirebase,
 } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -101,7 +101,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
       const title =
         typeof stages === 'string' ? stages : activeStage?.releaseMethod ? activeStage.releaseMethod : activeStage.title
       const referrerName = store.AuthStore.userNickname
-      trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore,
         {
           clicked_item_text: "Nudge",
           clicked_item_section: "Friends Invited",

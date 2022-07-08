@@ -4,7 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, Device, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -107,7 +107,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -122,7 +122,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
         selected_amount: amount,
@@ -138,7 +138,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onWalletPress = async (wallet) => {
     if (isPayU) store.PaymentStore.updateSelectedWallet(wallet)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
@@ -153,7 +153,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onSavedCardPay = async (card) => {
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: card?.name || PaymentMethods.CARD,
         selected_amount: amount,
@@ -200,7 +200,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onAvailableAppUpiPress = async (app) => {
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
@@ -214,7 +214,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onPaytmAllInOne = async () => {
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: 'Pay',
         selected_amount: amount,

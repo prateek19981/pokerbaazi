@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { countryCode, Device, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
+import { countryCode, Device, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
 import { config } from '@config'
 
 import WalletIcon from './assets/wallet-icon.svg'
@@ -82,7 +82,7 @@ export const GuestRegisterInvite: React.FunctionComponent<GuestRegisterInvitePro
 
   React.useEffect(() => {
     if (isSuccessful === true) {
-      trackCustomEvent(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.SIGN_UP_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: "REGISTER",
           clicked_item_section: "",

@@ -10,9 +10,9 @@ import Video from 'react-native-video'
 import { useStores } from '@models'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CustomImage } from '../custom-image'
-import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
-export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => {
+export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -56,7 +56,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
 
   const onFullscreenPlayerDidPresent = useCallback((state) => {
     Logger.info('onFullscreenPlayerDidPresent', state)
-    trackCustomEvent(
+    trackCustomEventFirebase(
       TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
       store.AuthStore,
       { video_url: store.AppStateStore.lastPlayedVideoUrl }
@@ -67,7 +67,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   }, [])
 
   const onFullscreenPlayerDidDismiss = useCallback((state) => {
-    trackCustomEvent(
+    trackCustomEventFirebase(
       TRACK_EVENTS.HOME_VIDEO_MINIMIZE_CLICKED,
       store.AuthStore,
       { video_url: store.AppStateStore.lastPlayedVideoUrl }
@@ -78,7 +78,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   }, [])
 
   const onClose = () => {
-    trackCustomEvent(
+    trackCustomEventFirebase(
       TRACK_EVENTS.HOME_VIDEO_CLOSE_CLICKED,
       store.AuthStore,
       { video_url: store.AppStateStore.lastPlayedVideoUrl }
@@ -91,7 +91,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
   const onFullScreen = () => {
     if (Device.isAndroid) {
       if (!isMaximised) {
-        trackCustomEvent(
+        trackCustomEventFirebase(
           TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
           store.AuthStore,
           { video_url: store.AppStateStore.lastPlayedVideoUrl }
@@ -100,7 +100,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer((props) => 
         videoRef?.current.seek(0)
         videoRef?.current.setNativeProps({ controls: true })
       } else {
-        trackCustomEvent(
+        trackCustomEventFirebase(
           TRACK_EVENTS.HOME_VIDEO_MINIMIZE_CLICKED,
           store.AuthStore,
           { video_url: store.AppStateStore.lastPlayedVideoUrl }

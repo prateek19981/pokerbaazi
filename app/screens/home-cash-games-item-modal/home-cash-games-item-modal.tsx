@@ -10,7 +10,7 @@ import {
   Device,
   images,
   TRACK_EVENTS,
-  trackCustomEvent,
+  trackCustomEventFirebase,
   trackEventCleverTap,
 } from '@utils'
 import { useStores } from '@models'
@@ -71,7 +71,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     // Otherwise, it's it will display over the game table!
     AudioPlayer.playClickSound()
     if (item) {
-      trackCustomEvent(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
           averageStack: item.averageStack,
           bigBlind: item.bigBlind,

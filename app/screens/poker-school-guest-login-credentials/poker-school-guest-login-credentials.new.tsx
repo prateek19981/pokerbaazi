@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CustomImage, CustomImageBackground, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 
 import { useLoginCredentials } from '../guest-login-credentials/guest-login-credentials-hook'
@@ -72,7 +72,7 @@ export const PokerSchoolGuestLoginCredentialsNew: React.FunctionComponent<LoginC
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'Login securely',
           clicked_item_section: screenId,

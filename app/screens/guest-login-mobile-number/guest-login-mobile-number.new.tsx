@@ -3,7 +3,7 @@ import { ActivityIndicator, Alert, Animated, Keyboard, KeyboardAvoidingView, Sta
 import { observer } from 'mobx-react-lite'
 
 import { AnimatedFastImage, CustomImage, CustomImageBackground, CustomTouchableOpacity, TruecallerAuth } from '@components'
-import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap, validate } from '@utils'
+import { addLoginEvent, addRegisterEvent, countryCode, Device, images, initBranch, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -59,7 +59,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
     if (signUpCode) {
       setInviteCode(signUpCode)
       store.AuthStore.setReferralCode(signUpCode)
-      trackCustomEvent(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
         invite_code: signUpCode || ''
       })
       trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
@@ -119,7 +119,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
       setErrorMsgForMobile(error.mobile[0])
     } else {
       Keyboard.dismiss()
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore, {
         clicked_item_text: 'Start Playing Securely',
         clicked_item_section: screenId,
       })
@@ -151,7 +151,7 @@ export const GuestLoginMobileNumberNew: React.FunctionComponent<Props> = observe
 
   const handleTrueCallerLogin = async(userData) => {
     setTruecallerLoading(true)
-    trackCustomEvent(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_ACCEPTED, store.AuthStore)
 
     const result = await store.AuthStore.signInTrueCaller(userData)
 

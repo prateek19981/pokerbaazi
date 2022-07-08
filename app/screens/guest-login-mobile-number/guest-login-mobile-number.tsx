@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { countryCode, Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { countryCode, Device, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { config } from '@config'
 import { useStores } from '@models'
 
@@ -57,7 +57,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<LoginMobileNumberPr
     } else {
       addListenForOTP()
       submitLoginDetails(mobile)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_MOBILE_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'NEXT',
           clicked_item_section: screenId,

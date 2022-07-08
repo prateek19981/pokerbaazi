@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel, CustomTouchableOpacity } from '@components'
-import { Device, images, initBranch, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Device, images, initBranch, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -37,7 +37,7 @@ export const PokerSchoolGuestWelcome: React.FunctionComponent<PokerSchoolLoginWe
 
   const onLoginPress = useRef(() => {
     navigation.navigate('PokerSchoolGuestLoginMobileNumber')
-    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Login',
         clicked_item_section: screenId,
@@ -47,7 +47,7 @@ export const PokerSchoolGuestWelcome: React.FunctionComponent<PokerSchoolLoginWe
 
   const onRegisterPress = useRef(() => {
     navigation.navigate('PokerSchoolGuestRegister')
-    trackCustomEvent(TRACK_EVENTS.SIGN_UP_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.SIGN_UP_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Register',
         clicked_item_section: screenId,

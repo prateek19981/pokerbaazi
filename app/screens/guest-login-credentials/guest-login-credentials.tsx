@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 
 import { useLoginCredentials } from './guest-login-credentials-hook'
@@ -72,7 +72,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'SUBMIT',
           clicked_item_section: screenId,

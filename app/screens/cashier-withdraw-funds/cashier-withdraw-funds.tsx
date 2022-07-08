@@ -14,7 +14,7 @@ import {
   OtpModal,
   ScreenHeader,
 } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, trackCustomEvent, TRACK_EVENTS, transformDateTime } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -199,7 +199,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdraw = async () => {
     Keyboard.dismiss()
     if (withdrawalAmount !== "")
-      trackCustomEvent(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_AMOUNT_ENTERED, store.AuthStore,
         {
           clicked_item_text: 'WITHDRAW',
           selected_amount: withdrawalAmount
@@ -216,7 +216,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           {
             actionText: 'PROCEED',
             action: () => {
-              trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
                 {
                   clicked_item_text: 'PROCEED'
                 }
@@ -226,7 +226,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           },
           {
             actionText: 'CANCEL',
-            action: () => { trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+            action: () => { trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
               {
                 clicked_item_text: 'CANCEL'
               }
@@ -296,7 +296,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [isOtpRequesting[screenId]])
 
   const onWithdrawDone = () => {
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore,
       {
         clicked_item_text: 'SUBMIT',
         selected_amount: withdrawalAmount

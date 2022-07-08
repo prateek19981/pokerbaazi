@@ -7,10 +7,6 @@ import { trackCustomEventFB } from './facebook-events'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
 
-export const trackCustomEvent = (eventName: string, authDetails: any, eventData: any = {}) => {
-  trackCustomEventFirebase(authDetails, eventName, eventData)
-}
-
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
 }
@@ -25,7 +21,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
 
   if (method === SignInMethods.SignInTrueCaller) {
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userNickname: username, userId })
-    trackCustomEvent(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userId })
+    trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userId })
   }
 
 }
@@ -39,7 +35,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
 
   if (method === SignInMethods.SignInTrueCaller) {
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId })
-    trackCustomEvent(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userId })
+    trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userId })
   }
 
 }

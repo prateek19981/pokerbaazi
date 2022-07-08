@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomSafeAreaView, ScreenHeader, StatusBar, RNSnapCarousel, CustomTouchableOpacity } from '@components'
-import { Device, images, initBranch, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Device, images, initBranch, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -61,7 +61,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   const onLoginPress = useRef(() => {
     navigation.navigate('GuestLoginMobileNumber')
-    trackCustomEvent(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.LOGIN_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Login',
         clicked_item_section: screenId,
@@ -71,7 +71,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   const onRegisterPress = useRef(() => {
     navigation.navigate('GuestRegister')
-    trackCustomEvent(TRACK_EVENTS.SIGN_UP_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.SIGN_UP_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Register',
         clicked_item_section: screenId,
@@ -81,7 +81,7 @@ export const GuestWelcome: React.FunctionComponent<LoginWelcomeScreenProps> = ()
 
   const onEnterCodePress = useRef(() => {
     navigation.navigate('GuestLoginMobileNumber')
-    trackCustomEvent(TRACK_EVENTS.ENTER_CODE_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.ENTER_CODE_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: 'Enter Code',
         clicked_item_section: screenId,

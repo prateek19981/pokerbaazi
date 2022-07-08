@@ -9,7 +9,7 @@ import {
   images,
   TIME_HANDS,
   TRACK_EVENTS,
-  trackCustomEvent,
+  trackCustomEventFirebase,
   DATE_FORMAT,
   getDateDifferenceWithInputFormat,
 } from '@utils'
@@ -106,7 +106,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isBonusTileVisible, setIsBonusTileVisible] = useState(true)
 
   const isMounted = useRef(false)
 
@@ -219,7 +218,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }, [])
 
   const onNavigation = () => {
-    trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
       {
         clicked_item_text: 'PROCEED'
       }
@@ -228,7 +227,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }
 
   const onWithdrawPress = (isCommission = false, text, section) => {
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: text,
         clicked_item_section: section
@@ -252,7 +251,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           {
             actionText: 'CANCEL',
             action: () => {
-              trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
                 {
                   clicked_item_text: 'CANCEL'
                 }
@@ -270,7 +269,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }
 
   const onAddCashPress = (text, section) => {
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: text,
         clicked_item_section: section

@@ -11,7 +11,7 @@ import { CashierRafModal, TransactionList } from './components'
 
 import { makeStyles } from './cashier-transactions.styles'
 import { useTheme } from '@theme'
-import { trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 const screenId = 'MyTransaction'
 
@@ -62,7 +62,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   }).current
 
   const onOtpSubmit = useRef((otp) => {
-    trackCustomEvent(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: "REVERT",
       withdraw_transaction_id: revertData.transactionId.toString()
     })

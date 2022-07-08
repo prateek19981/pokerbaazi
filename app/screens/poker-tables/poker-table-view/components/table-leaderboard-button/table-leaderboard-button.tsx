@@ -1,10 +1,10 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -58,7 +58,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   }, [table.initialized, table.blocksReady])
 
   const handleOpenLeaderboard = useCallback(async() => {
-    trackCustomEvent(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

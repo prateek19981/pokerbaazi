@@ -3,7 +3,7 @@ import { Animated, Easing, InteractionManager, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
@@ -54,7 +54,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useCallback(() => {
     InteractionManager.runAfterInteractions(() => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
-      trackCustomEvent(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
     })
   }, [])
 

@@ -12,7 +12,7 @@ import {
   ScreenHeader,
   TinyCarousel,
 } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -78,7 +78,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const onWithdrawPress = () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    trackCustomEvent(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, {})
+    trackCustomEventFirebase(TRACK_EVENTS.POKER_FREE_WITHDRAW_CLICKED, store.AuthStore, {})
     if (totalBalance < 100) {
       store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.postWithdrawAmountAtLeastFailed' })
     } else {
