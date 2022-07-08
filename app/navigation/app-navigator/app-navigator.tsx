@@ -139,14 +139,6 @@ import {
   GuestResetPasswordSuccessNew,
   PostSignupBonus,
   AppSettingsUpdates,
-  // Need to remove after new login/signup flow confirmation
-  // GuestWelcome,
-  // GuestLoginCredentials,
-  // GuestOneTimePassword,
-  // GuestRegister,
-  // GuestResetPassword,
-  // GuestResetPasswordSuccess,
-  // GuestForgotPassword,
 } from '@screens'
 
 import { Storybook } from '../../../storybook'
@@ -189,7 +181,7 @@ const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
-const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
+const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const getRewardsIcon = () => {
@@ -253,7 +245,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   )
 })
 
-const LobbyFreeTabsNavigator = observer((props) => {
+const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
   const { colors, isDark } = useTheme()
   const store = useStores()
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
@@ -361,7 +353,7 @@ const LobbyDrawerNavigator = observer((props) => {
 
 })
 
-const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
+const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
 
@@ -434,7 +426,7 @@ const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
         <LobbyStack.Screen name='CashLeaderboardListing' component={CashLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CompleteLeaderboardListing' component={CompleteLeaderboardListing} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='FTDBonusDetails' component={FTDBonusDetails} options={styles.mainScreenConfig} />
-        {!Device.isFree && <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>}
+        <LobbyStack.Screen name='DrawerMyInfo' component={DrawerMyInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyInfoModal' component={DrawerMyInfoModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name='DrawerMyTickets' component={DrawerMyTickets} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyTicketsDetails' component={DrawerMyTicketsDetails} options={styles.mainScreenConfig}/>

@@ -46,7 +46,6 @@ export * from './drawer-kyc-stepwise/drawer-kyc-stepwise'
 export * from './drawer-kyc-wrapper/drawer-kyc-wrapper'
 
 export * from './lobby-drawer/lobby-drawer'
-export * from './lobby-home/lobby-home'
 export * from './lobby-home/lobby-home-new'
 export * from './lobby-rewards/lobby-rewards'
 export * from './lobby-winners/lobby-winners'
