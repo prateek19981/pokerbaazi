@@ -72,7 +72,6 @@ import {
   Referral,
   TourneySatelliteListing,
   LeaderboardUserModal,
-  LobbyHome,
   LobbyHomeNew,
   LobbyDrawer,
   LobbyRewards,
@@ -149,14 +148,6 @@ import {
   GuestResetPasswordSuccessNew,
   PostSignupBonus,
   AppSettingsUpdates,
-  // Need to remove after new login/signup flow confirmation
-  // GuestWelcome,
-  // GuestLoginCredentials,
-  // GuestOneTimePassword,
-  // GuestRegister,
-  // GuestResetPassword,
-  // GuestResetPasswordSuccess,
-  // GuestForgotPassword,
 } from '@screens'
 
 import { Storybook } from '../../../storybook'

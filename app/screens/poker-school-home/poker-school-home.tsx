@@ -114,8 +114,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
-  { /* uncomment next lines for fetching the badge data */ }
-
+  // TODO: uncomment next lines for fetching the badge data
   // useEffect(() => {
   //   if (isFocused) {
   //     store.PokerSchoolStore.Badge.fetchHeaderBadge('badgeStatus')
