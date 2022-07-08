@@ -83,7 +83,7 @@ export class Updater {
       }
 
       if (enabled.app) {
-        this.driver = new UpdaterCodePush(this.options, historyCurrent)
+        this.driver = UpdaterCodePush.getInstance(this.options, historyCurrent)
       } else if (enabled.apk) {
         this.driver = new UpdaterApk(this.options, historyCurrent)
       } else if (enabled.ipa) {
@@ -111,9 +111,9 @@ export class Updater {
     }
   }
 
-  public download(params) {
+  public download(store) {
     if (this.driver && this.type !== 'app-store') {
-      return this.driver.download(params)
+      return this.driver.download(store)
     }
     return null
   }

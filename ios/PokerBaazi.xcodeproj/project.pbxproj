@@ -660,6 +660,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -705,6 +707,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -810,6 +814,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -924,6 +930,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -1111,6 +1119,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
 				PRODUCT_NAME = "Poker School";
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -1290,6 +1300,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -1426,6 +1438,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
 				PRODUCT_NAME = "Poker School";
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -1562,6 +1576,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -2072,6 +2088,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -2178,6 +2196,8 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
+				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
+				SHIELD_SITE_ID = 5652d95874b2247ded9e12f222687a4d1d5c6a21;
 				SWIFT_OBJC_BRIDGING_HEADER = "PokerBaazi-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";

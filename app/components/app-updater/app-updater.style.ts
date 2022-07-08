@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -27,14 +27,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UpdateStatus: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     textAlign: 'center',
   },
 
   UpdateStatusProgress: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     textAlign: 'center',
     width: 50,
   },
@@ -42,14 +42,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContainerProgress: {
     borderRadius: 7,
     borderWidth: 1,
-    borderColor: colors.palette.black00,
+    borderColor: colors.inverseBlackWhiteColor,
     backgroundColor: colors.palette.transparent,
     marginBottom: 20
   },
 
   Progress: {
     borderRadius: 7,
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.inverseBlackWhiteColor,
   },
 
   // Changelog styles

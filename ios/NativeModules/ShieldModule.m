@@ -5,10 +5,12 @@ RCT_EXPORT_MODULE(ShieldModule);
 
 static BOOL isShieldInitialized = NO;
 
-RCT_EXPORT_METHOD(initShield: (NSString *)siteID secretKey: (NSString *)secretKey)
+RCT_EXPORT_METHOD(initShield)
 {
   @try {
     if (!isShieldInitialized) {
+      NSString *siteID = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"shield_site_id"];
+      NSString *secretKey = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"shield_secret_key"];
       Configuration *config = [[Configuration alloc] initWithSiteId:siteID secretKey:secretKey];
       config.deviceShieldCallback = self;
       [Shield setUpWith:config];

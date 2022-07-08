@@ -95,6 +95,8 @@ android {
     multiDexEnabled true
     resValue 'string', "CODE_PUSH_APK_BUILD_TIME", String.format("\"%d\"", System.currentTimeMillis())
     buildConfigField 'String', "TAG", '"POKERBAAZI"'
+    buildConfigField 'String', "SHIELD_SITE_ID", '"5652d95874b2247ded9e12f222687a4d1d5c6a21"'
+    buildConfigField 'String', "SHIELD_SECRET_KEY", '"2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21"'
   }
   splits {
     abi {
@@ -131,7 +133,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
@@ -154,7 +156,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'

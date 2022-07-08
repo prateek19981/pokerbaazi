@@ -1,5 +1,4 @@
 import { NativeModules } from 'react-native'
-import { config } from '@config'
 import { Sentry } from '../sentry'
 
 export enum ShieldEventsName {
@@ -13,7 +12,7 @@ export const Shield = {
 
   initShieldModule: () => {
     try {
-      ShieldModule.initShield(config.SHIELD_CONFIG.SITE_ID, config.SHIELD_CONFIG.SECRET_KEY)
+      ShieldModule.initShield()
     } catch (err) {
       Sentry.log(`ShieldModule Error initShield: ${err}`)
     }

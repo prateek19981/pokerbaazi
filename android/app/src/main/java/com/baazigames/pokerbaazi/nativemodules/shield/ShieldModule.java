@@ -3,6 +3,7 @@ package com.baazigames.pokerbaazi.nativemodules.shield;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.baazigames.pokerbaazi.BuildConfig;
 import com.baazigames.pokerbaazi.utils.Logger;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
@@ -22,8 +23,6 @@ import java.util.Objects;
 public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCallback<JSONObject> {
 
   private final ReactApplicationContext reactContext;
-  private String siteID;
-  private String secretKey;
 
   ShieldModule(ReactApplicationContext context) {
     super(context);
@@ -46,13 +45,12 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
   }
 
   @ReactMethod
-  public void initShield(String siteID, String secretKey) {
+  public void initShield() {
     Logger.i("ShieldModule", "Initializing Shield");
     try {
       if (!isShieldInitialized()) {
-        this.siteID = siteID;
-        this.secretKey = secretKey;
-        Shield shield = new Shield.Builder(Objects.requireNonNull(reactContext.getCurrentActivity()), siteID, secretKey)
+        Shield shield = new Shield.Builder(
+          Objects.requireNonNull(reactContext.getCurrentActivity()), BuildConfig.SHIELD_SITE_ID, BuildConfig.SHIELD_SECRET_KEY)
           .registerDeviceShieldCallback(this) // register callback
           .build();
         Shield.setSingletonInstance(shield);
@@ -67,7 +65,7 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
   public String getSessionId() {
     Logger.i("ShieldModule - getSessionId", "Getting session id");
     if(!isShieldInitialized()){
-      initShield(this.siteID,this.secretKey);
+      initShield();
     }
     if (isShieldInitialized()) {
       return Shield.getInstance().getSessionId();

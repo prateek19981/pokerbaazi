@@ -193,5 +193,9 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+	<key>shield_site_id</key>
+	<string>$(SHIELD_SITE_ID)</string>
+	<key>shield_secret_key</key>
+	<string>$(SHIELD_SECRET_KEY)</string>
 </dict>
 </plist>

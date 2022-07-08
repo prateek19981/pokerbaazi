@@ -117,10 +117,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [timeline])
 
   const checkForUpdate = useRef(async () => {
-    console.log(' starter checkForUpdate')
-
     const updateResponse = await appUpdaterRef.current.checkForUpdate()
-    console.log('updateResponse', updateResponse)
     timeline.setValue(STEPS.STATUS_END)
     return updateResponse
   }).current

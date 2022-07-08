@@ -42,17 +42,19 @@ export class UpdaterApk {
     return true
   }
 
-  download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
+  download = async (store) => {
     if (this.type === 'app-store') {
       return null
     } else {
       const fromUrl = this.info.apk_url
       const toFile = `${RNFS.CachesDirectoryPath}/NewApp.apk`
-      const progress = (p) => onProgress && onProgress({
-        progress: p.bytesWritten / p.contentLength,
-        receivedBytes: p.bytesWritten,
-        totalBytes: p.contentLength
-      })
+      const progress = (progress) => {
+        store?.AppUpdateStore.setDownloadProgress({
+          progress: Math.round(progress.bytesWritten / progress.contentLength * 100),
+          receivedBytes: progress.bytesWritten,
+          totalBytes: progress.contentLength,
+        })
+      }
 
       const remotePackage = await RNFS.downloadFile({
         fromUrl,
@@ -61,7 +63,8 @@ export class UpdaterApk {
         background: true,
         progressDivider: 1,
       }).promise
-      onProgress && onProgress({
+
+      store.AppUpdateStore.setDownloadProgress({
         progress: 1,
         receivedBytes: remotePackage.bytesWritten,
         totalBytes: remotePackage.bytesWritten,
