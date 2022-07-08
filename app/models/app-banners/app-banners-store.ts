@@ -16,15 +16,20 @@ export const AppBannersModel = types
   .volatile(() => ({
     homeScreenBanner: null,
     isVisible: false,
+    isMinimised: false,
   }))
   .actions(self => ({
     setVisible: visible => {
       self.isVisible = visible
     },
-    showBanner: (resetCount = false) => {
+    toggleMinimise: () => {
+      self.isMinimised = !self.isMinimised
+    },
+    showBanner: (resetCount = false, isMinimised = false) => {
       self.lastShownBannerTimestamp = Date.now()
       self.timesBannerShown = resetCount ? 1 : self.timesBannerShown + 1
       self.isVisible = true
+      self.isMinimised = isMinimised
     },
   }))
   .actions(self => ({
@@ -46,11 +51,11 @@ export const AppBannersModel = types
 
           if (self.lastUpdatedBannerTimestamp !== lastUpdatedTimestamp) {
             self.lastUpdatedBannerTimestamp = lastUpdatedTimestamp
-            self.showBanner(true)
+            self.showBanner(true, true)
           } else if (getFormattedDate(Date.now()) !== getFormattedDate(self.lastShownBannerTimestamp)) {
-            self.showBanner(true)
+            self.showBanner(true, true)
           } else if (self.timesBannerShown < bannerMaxTimesAllowed) {
-            self.showBanner()
+            self.showBanner(false, true)
           }
         }
       } catch (err) {

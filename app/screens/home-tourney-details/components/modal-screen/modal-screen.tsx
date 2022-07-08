@@ -1,15 +1,14 @@
 import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 
-import { CustomImage, SwipeModal } from '@components'
+import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
+import { translate } from '@translate'
+import { TourneyType } from '@constants'
 
 import { makeStyles } from './modal-screen.styles'
-import { translate } from '@translate'
-import { CustomTouchableOpacity } from '../../../../components/custom-touchable-opacity'
-import { TourneyType } from '@constants'
 
 export interface ModalScreenProps {
   tourney: TourneyType
@@ -89,7 +88,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     )
     const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
     if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
-      !isUserRegistered && trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
     hide()
     setLoading(false)
