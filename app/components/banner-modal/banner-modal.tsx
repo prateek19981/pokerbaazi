@@ -10,14 +10,14 @@ import { CustomImage } from '../custom-image'
 import { SwipeModal } from '../swipe-modal'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
-import { styles } from './banner-modal.styles'
+import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
 
-  const { homeScreenBanner, isVisible } = store.AppBannersStore
+  const { homeScreenBanner, isVisible, isMinimised } = store.AppBannersStore
   const [imageLoaded, setImageLoaded] = useState(false)
   const bannerState = useRef({ visible: false }).current
 
@@ -34,10 +34,14 @@ export const BannerModal: FunctionComponent = observer(() => {
     store.AppBannersStore.setVisible(false)
   }).current
 
-  const onBannerPress = useRef(() => {
-    closeBannerModal()
-    deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
-  }).current
+  const onBannerPress = () => {
+    if (isMinimised) {
+      store.AppBannersStore.toggleMinimise()
+    } else {
+      closeBannerModal()
+      deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
+    }
+  }
 
   if (!homeScreenBanner) return null
 
@@ -46,13 +50,14 @@ export const BannerModal: FunctionComponent = observer(() => {
       onBackdropPress={closeBannerModal}
       onModalHide={closeBannerModal}
       showHeader={false}
-      animationOffset={-350}
-      containerStyle={styles.Modal}
+      animationOffset={0}
+      containerStyle={styles.ParentContainer}
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}
       inOutAnimation={'fade'}
+      modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
-      <CustomTouchableOpacity style={styles.Container} activeOpacity={0.95} onPress={onBannerPress}>
+      <CustomTouchableOpacity style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
         { homeScreenBanner?.imageUri &&
             <CustomImage
               source={{ uri: homeScreenBanner.imageUri }}
@@ -62,8 +67,8 @@ export const BannerModal: FunctionComponent = observer(() => {
             />
         }
       </CustomTouchableOpacity>
-      <CustomTouchableOpacity onPress={closeBannerModal} style={styles.CrossIconStyle}>
-        <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} style={styles.CrossIconStyle}/>
+      <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} onPress={closeBannerModal} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}>
+        <Icon name={'header-cross-filled-sharp'} size={!isMinimised ? CROSS_ICON_SIZE : CROSS_ICON_MINI_SIZE} color={colors.palette.white} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}/>
       </CustomTouchableOpacity>
     </SwipeModal>
   )
