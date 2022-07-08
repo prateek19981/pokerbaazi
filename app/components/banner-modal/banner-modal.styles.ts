@@ -18,7 +18,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalMini: {
-    position: 'absolute',
     bottom: 90,
     right: 10,
     width: BANNER_MINI_WIDTH,
@@ -28,7 +27,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Modal: {
-    position: 'absolute',
     width: Device.screenWidth,
     height: Device.screenHeight,
     backgroundColor: colors.palette.transparent,
