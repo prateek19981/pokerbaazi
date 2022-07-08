@@ -18,6 +18,7 @@ export const BannerModal: FunctionComponent = observer(() => {
   const store = useStores()
 
   const { homeScreenBanner, isVisible, isMinimised } = store.AppBannersStore
+  const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
   const [imageLoaded, setImageLoaded] = useState(false)
   const bannerState = useRef({ visible: false }).current
 
@@ -39,7 +40,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       store.AppBannersStore.toggleMinimise()
     } else {
       closeBannerModal()
-      deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
+      !playStoreHideDetails && deeplinkNavigate(navigation, store.AppBannersStore.homeScreenBanner, store)
     }
   }
 
