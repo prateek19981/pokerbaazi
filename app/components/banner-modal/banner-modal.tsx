@@ -58,7 +58,7 @@ export const BannerModal: FunctionComponent = observer(() => {
       inOutAnimation={'fade'}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
-      <CustomTouchableOpacity style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
+      <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
         { homeScreenBanner?.imageUri &&
             <CustomImage
               source={{ uri: homeScreenBanner.imageUri }}
