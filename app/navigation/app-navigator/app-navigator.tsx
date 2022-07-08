@@ -527,7 +527,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={!Device.isAndroid}/>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesFilterModal' component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
