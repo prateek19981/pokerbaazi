@@ -199,7 +199,7 @@ const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
-const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
+const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const getRewardsIcon = () => {
@@ -263,7 +263,7 @@ const LobbyTabsNavigator = Device.isFree ? LobbyHomeNew : observer((props) => {
   )
 })
 
-const LobbyFreeTabsNavigator = observer((props) => {
+const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
   const { colors, isDark } = useTheme()
   const store = useStores()
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
@@ -371,7 +371,7 @@ const LobbyDrawerNavigator = observer((props) => {
 
 })
 
-const LobbyStackNavigator = Device.isSchool ? null : observer((props) => {
+const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef(null)
 
@@ -527,7 +527,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 
   return (
     <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={!Device.isAndroid}/>
       <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyDrawerNavigator} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGamesFilterModal' component={HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
