@@ -1,19 +1,13 @@
 import React, { useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import {
-  BetterInput,
-  ScreenHeader,
-  Button,
-  CustomImage,
-  CustomTouchableOpacity,
-} from '@components'
-import { images, validate } from '@utils'
+import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground } from '@components'
+import { Device, images, validate } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
-import { styles } from './poker-school-guest-forgot-password.styles'
+import { makeStyles } from './poker-school-guest-forgot-password.styles'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -26,17 +20,18 @@ const usernamePasswordConstraints = {
   },
 }
 
-export interface PokerSchoolGuestForgotPasswordProps {
+interface GuestForgotPasswordProps {
   navigation: any
 }
 
-const SCREEN_ID = 'GuestForgotPassword'
+const SCREEN_ID = 'PokerSchoolGuestForgotPassword'
 const NO_SPACES_REGEX = /^\S*$/
 
-export const PokerSchoolGuestForgotPassword: React.FunctionComponent<PokerSchoolGuestForgotPasswordProps> = observer(({ navigation }) => {
+export const PokerSchoolGuestForgotPassword: React.FunctionComponent<GuestForgotPasswordProps> = observer(({ navigation }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { requestOtp } = rootStore.OtpStore
+  const store = useStores()
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -45,12 +40,10 @@ export const PokerSchoolGuestForgotPassword: React.FunctionComponent<PokerSchool
     Keyboard.dismiss()
     setIsLoading(true)
     const error = validate(usernamePasswordConstraints, { emailUsername })
-    if (!isEmpty(error)) {
-      if (error.emailUsername) {
-        setErrorMsgForEmailUsername(error.emailUsername[0])
-      }
+    if (error?.emailUsername) {
+      setErrorMsgForEmailUsername(error.emailUsername[0])
     } else {
-      const otpSent = await requestOtp(SCREEN_ID, { 'uuid': emailUsername.toLowerCase() })
+      const otpSent = await store.OtpStore.requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
       if (otpSent) navigation.navigate('PokerSchoolGuestResetPassword', { userId: emailUsername.toLowerCase() })
     }
@@ -63,66 +56,53 @@ export const PokerSchoolGuestForgotPassword: React.FunctionComponent<PokerSchool
     }
   }
 
-  // edges={Device.isIOS ? ['bottom'] : []}
   return (
-    <View style={styles.Container}>
-      <ScreenHeader title={'Forgot password'} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardContainer}>
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+      <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
+      <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <View style={styles.ScreenContainer}>
-            <View style={styles.PokerSchoolLogoTextContainer}>
-              <CustomImage style={styles.PokerSchoolLogo} source={images['poker_school_logo']} />
-              <View style={styles.PokerSchoolTextContainer}>
-                <Text style={styles.PokerSchoolText}>Poker School:</Text>
-                <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
-              </View>
-            </View>
-            <Text style={styles.WelcomeText}>Welcome back, Let’s get back to learning</Text>
-            <View style={styles.InputContainer}>
+          <View style={styles.CardWrapper}>
+            <View style={styles.InputWrapper}>
               <BetterInput
-                placeholder={'Username or Email'}
+                placeholderInsideTextInput={'Enter username or email'}
                 keyboardType={'email-address'}
                 value={emailUsername}
                 returnKeyType={'next'}
-                descriptiveText='An OTP will be sent to your registered email id'
                 isError={errorMsgForEmailUsername}
                 errorText={errorMsgForEmailUsername}
                 onChangeText={handleEmailUsernameChange}
                 onSubmitEditing={onSubmit}
                 autoFocus={false}
                 editable={!isLoading}
+                isUnderline={false}
+                style={styles.InputStyle}
               />
-              <View style={styles.NextButtonContainer}>
-                <Button
-                  title='CONTINUE'
-                  type='solid'
-                  raised={true}
-                  disabled={!emailUsername || isLoading}
-                  buttonStyle={styles.NextButton}
-                  titleStyle={styles.NextText}
-                  onPress={onSubmit}
-                  loading={isLoading}
-                />
-              </View>
             </View>
-            <View style={styles.RegisterContainer}>
-              <CustomTouchableOpacity
-                hitSlop={styles.RegisterBtnHitSlop}
-                onPress={() => navigation.navigate('PokerSchoolGuestRegister')}
-              >
-                <Text style={styles.NotMemberText}>Not a member?</Text>
-                <Text style={styles.RegisterText}>Register</Text>
-              </CustomTouchableOpacity>
+            <Text style={styles.EmailDescriptive}>
+              An OTP will be sent to your registered email
+            </Text>
+            <View style={styles.LoginButtonWrapperContainer}>
+              <Button
+                title='Continue'
+                type='solid'
+                raised={true}
+                disabled={!emailUsername || isLoading}
+                buttonStyle={styles.NextButtonContainer}
+                disabledStyle={styles.NextButtonContainerDisabled}
+                titleStyle={styles.NextText}
+                onPress={onSubmit}
+                loading={isLoading}
+                disabledTitleStyle={styles.DisabledTitleStyle}
+              />
             </View>
           </View>
-          <CustomImage resizeMode={'contain'}
-            style={styles.TopLeftBGImage}
-            source={images['poker_school_heart_image']} />
-          <CustomImage resizeMode={'contain'}
-            style={styles.BottomRightBGImage}
-            source={images['poker_school_coin_card']} />
+          <View style={styles.RegisterContainer}>
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
+              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
+            </CustomTouchableOpacity>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </CustomImageBackground>
   )
 })

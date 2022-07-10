@@ -1,45 +1,21 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
-  Container: {
-    flex: 1,
-    backgroundColor: colors.palette.greyFA,
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  ContentContainer: {
+    marginHorizontal: 18,
+    alignItems: 'center',
   } as ViewStyle,
-
-  KeyboardContainer: {
-    flex: 1,
-    backgroundColor: colors.palette.white
-  } as ViewStyle,
-
-  ScrollContainer: {
-    flexGrow: 1,
-    paddingHorizontal: 42,
-    paddingTop: 52,
-  } as ViewStyle,
-
-  ScreenContainer: {
-    flex: 1,
-    zIndex: 1
-  } as ViewStyle,
-
-  Icon: {
-    alignSelf: 'center'
-  } as ImageStyle,
-
-  PasswordResetText: {
-    marginTop: 18,
-    marginBottom: 32,
-    fontSize: 14,
-    color: colors.palette.black,
-    textAlign: 'center',
-    lineHeight: 17
-  } as TextStyle,
 
   ChangeButton: {
     backgroundColor: colors.palette.blue04,
-    borderRadius: 10,
+    borderRadius: 5,
     height: 50,
+  } as ViewStyle,
+
+  ButtonRadius: {
+    borderRadius: 5
   } as ViewStyle,
 
   ChangeButtonText: {
@@ -50,22 +26,25 @@ export const styles = StyleSheet.create({
     lineHeight: 23
   } as TextStyle,
 
-  ButtonRadius: {
-    borderRadius: 10
-  } as ViewStyle,
+  label: {
+    marginTop: 32,
+    marginBottom: 37,
+    fontSize: 14,
+    color: colors.palette.greyA6A,
+    textAlign: 'center',
+    paddingHorizontal: 18,
+  } as TextStyle,
 
-  TopLeftBGImage: {
-    position: 'absolute',
-    top: 0,
-    width: 70,
-    height: 133,
-  } as ImageStyle,
-
-  BottomRightBGImage: {
-    position: 'absolute',
-    bottom: 0,
-    right: -23,
-    width: 409,
-    height: 409,
-  } as ImageStyle,
+  icon: {
+    width: 40,
+    height: 37,
+    alignSelf: 'center'
+  },
+  Container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: colors.screenBackgroundColorGuest,
+  },
+  ProceedButton: { width: '100%' },
+  HeaderContainer: { backgroundColor: colors.palette.black00 }
 })

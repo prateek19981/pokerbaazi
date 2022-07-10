@@ -5,13 +5,13 @@ import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
 import { countryCode, Device, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
 import { config } from '@config'
-
-import WalletIcon from './assets/wallet-icon.svg'
-import { useRegisterHook } from '../guest-register/guest-register-hook'
-
-import { makeStyles } from './guest-register-invite.styles'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
+
+import WalletIcon from './assets/wallet-icon.svg'
+import { useRegisterHook } from './guest-register-hook'
+
+import { makeStyles } from './guest-register-invite.styles'
 
 export interface GuestRegisterInviteProps {
   route?: any

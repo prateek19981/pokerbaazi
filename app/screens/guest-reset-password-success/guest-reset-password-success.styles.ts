@@ -2,16 +2,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  KeyboardView: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
-  } as ViewStyle,
 
   ContentContainer: {
-    flexGrow: 1,
-    paddingHorizontal: 30,
-    marginTop: 32,
-    backgroundColor: colors.screenBackgroundColorLow,
+    marginHorizontal: 18,
+    alignItems: 'center',
   } as ViewStyle,
 
   ChangeButton: {
@@ -36,12 +30,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 32,
     marginBottom: 37,
     fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black,
+    color: colors.palette.greyA6A,
     textAlign: 'center',
     paddingHorizontal: 18,
   } as TextStyle,
 
   icon: {
+    width: 40,
+    height: 37,
     alignSelf: 'center'
   },
+  Container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: colors.screenBackgroundColorGuest,
+  },
+  ProceedButton: { width: '100%' },
+  HeaderContainer: { backgroundColor: colors.palette.black00 }
 })

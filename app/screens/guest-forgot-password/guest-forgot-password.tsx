@@ -2,12 +2,12 @@ import React, { useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { Device, validate } from '@utils'
+import { BetterInput, ScreenHeader, Button, CustomTouchableOpacity, CustomImageBackground } from '@components'
+import { Device, images, validate } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './guest-forgot-password.styles'
-import { useTheme } from '@theme'
 
 const usernamePasswordConstraints = {
   emailUsername: {
@@ -31,8 +31,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { requestOtp } = rootStore.OtpStore
+  const store = useStores()
   const [emailUsername, setEmailUsername] = useState('')
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -44,7 +43,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
     if (error?.emailUsername) {
       setErrorMsgForEmailUsername(error.emailUsername[0])
     } else {
-      const otpSent = await requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
+      const otpSent = await store.OtpStore.requestOtp(SCREEN_ID, { "uuid": emailUsername.toLowerCase() })
       setIsLoading(false)
       if (otpSent) navigation.navigate('GuestResetPassword', { userId: emailUsername.toLowerCase() })
     }
@@ -58,27 +57,33 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
   }
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Enter Email or Username'} />
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+      <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
       <KeyboardAvoidingView behavior={Device.isIOS ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.CardWrapper}>
-            <BetterInput
-              placeholder={'Username or Email'}
-              keyboardType={'email-address'}
-              value={emailUsername}
-              returnKeyType={'next'}
-              descriptiveText='An OTP will be sent to your registered email id'
-              isError={errorMsgForEmailUsername}
-              errorText={errorMsgForEmailUsername}
-              onChangeText={handleEmailUsernameChange}
-              onSubmitEditing={onSubmit}
-              autoFocus={false}
-              editable={!isLoading}
-            />
+          <View style={styles.CardWrapper}>
+            <View style={styles.InputWrapper}>
+              <BetterInput
+                placeholderInsideTextInput={'Enter username or email'}
+                keyboardType={'email-address'}
+                value={emailUsername}
+                returnKeyType={'next'}
+                isError={errorMsgForEmailUsername}
+                errorText={errorMsgForEmailUsername}
+                onChangeText={handleEmailUsernameChange}
+                onSubmitEditing={onSubmit}
+                autoFocus={false}
+                editable={!isLoading}
+                isUnderline={false}
+                style={styles.InputStyle}
+              />
+            </View>
+            <Text style={styles.EmailDescriptive}>
+              An OTP will be sent to your registered email
+            </Text>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
-                title='CONTINUE'
+                title='Continue'
                 type='solid'
                 raised={true}
                 disabled={!emailUsername || isLoading}
@@ -87,17 +92,17 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}
+                disabledTitleStyle={styles.DisabledTitleStyle}
               />
             </View>
-          </CardView>
+          </View>
           <View style={styles.RegisterContainer}>
-            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestRegister')}>
-              <Text style={styles.NotMemberText}>Not a member?</Text>
-              <Text style={styles.RegisterText}>Register</Text>
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
+              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </CustomSafeAreaView>
+    </CustomImageBackground>
   )
 })

@@ -1,68 +1,25 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
 
-  KeyboardContainer: {
-    flex: 1
-  } as ViewStyle,
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
-  ScrollContainer: {
-    flexGrow: 1,
-    backgroundColor: colors.palette.white
-  } as ViewStyle,
-
-  ScreenContainer: {
+  KeyboardView: {
     flex: 1,
-    zIndex: 1
   } as ViewStyle,
 
-  PokerSchoolLogoTextContainer: {
-    marginTop: 48,
-    flexDirection: 'row',
-    justifyContent: 'center'
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
-  PokerSchoolLogo: {
-    height: 62,
-    width: 56,
-  } as ImageStyle,
-
-  PokerSchoolTextContainer: {
-    justifyContent: 'center',
-    marginLeft: 8
+  ContentContainer: {
+    flexGrow: 1,
   } as ViewStyle,
-
-  PokerSchoolText: {
-    fontFamily: fonts.regular,
-    fontWeight: '700',
-    fontSize: 16,
-    lineHeight: 20,
-    color: colors.palette.black00
-  } as TextStyle,
-
-  PokerSchoolSubText: {
-    fontFamily: fonts.regular,
-    fontWeight: '300',
-    fontSize: 12,
-    lineHeight: 16,
-    color: colors.palette.black00
-  } as TextStyle,
-
-  WelcomeText: {
-    marginTop: 8,
-    fontFamily: fonts.regular,
-    fontWeight: '400',
-    fontSize: 12,
-    lineHeight: 24,
-    textAlign: 'center',
-    color: colors.palette.grey999
-  } as TextStyle,
 
   Form: {
-    paddingHorizontal: 10,
-    paddingTop: 20,
-    marginHorizontal: 20,
+    marginHorizontal: 16,
     marginTop: 24
   } as ViewStyle,
 
@@ -78,7 +35,6 @@ export const styles = StyleSheet.create({
 
   PasswordStrengthMeter: {
     marginTop: 16,
-    paddingHorizontal: 10,
     marginBottom: 5,
     display: 'flex',
     flex: 1,
@@ -102,7 +58,6 @@ export const styles = StyleSheet.create({
 
   ContainerPasswordStrength: {
     flexDirection: 'row',
-    marginHorizontal: 10,
     marginTop: 10,
     justifyContent: 'space-between'
   } as ViewStyle,
@@ -121,43 +76,33 @@ export const styles = StyleSheet.create({
 
   ChangeButtonContainer: {
     marginVertical: 18,
-    paddingLeft: 10,
-    paddingRight: 6
   } as ViewStyle,
 
   ChangeButton: {
     paddingTop: 9,
     paddingBottom: 8,
-    backgroundColor: colors.palette.blue04,
-    borderRadius: 10,
-    height: 50
+    backgroundColor: colors.palette.green2E,
+    borderRadius: 5
+  } as ViewStyle,
+
+  ChangeButtonDisabled: {
+    paddingTop: 9,
+    paddingBottom: 8,
+    borderRadius: 5,
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   ButtonRadius: {
-    borderRadius: 10
+    borderRadius: 5
   } as ViewStyle,
 
-  TopLeftBGImage: {
-    position: 'absolute',
-    top: 0,
-    width: 70,
-    height: 133,
-  } as ImageStyle,
-
-  BottomRightBGImage: {
-    position: 'absolute',
-    bottom: 0,
-    right: -23,
-    width: 409,
-    height: 409,
-  } as ImageStyle,
-
   ChangeButtonText: {
+    fontSize: 16,
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontWeight: '400',
-    fontSize: 16,
-    lineHeight: 22
+    textAlign: 'center',
+    lineHeight: 23
   } as TextStyle,
 
   PasswordFailureText: {
@@ -186,7 +131,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   OtpContainer: {
-    marginTop: 16,
+    marginTop: 28,
   },
 
   labelStyle: {
@@ -201,7 +146,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.redC2,
+    color: colors.palette.greyC8,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,
@@ -214,6 +159,42 @@ export const styles = StyleSheet.create({
   ResendOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue01,
+    color: colors.palette.greyC8,
   } as TextStyle,
+
+  Container: {
+    backgroundColor: colors.screenBackgroundColorGuest,
+    flex: 1,
+  } as ViewStyle,
+
+  InputWrapper: {
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  },
+  DisabledTitleStyle: { color: colors.palette.white },
+  OTPTitleText: {
+    color: colors.palette.grey909,
+    fontSize: 12
+  },
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    marginLeft: 10,
+    paddingRight: 8,
+  },
 })

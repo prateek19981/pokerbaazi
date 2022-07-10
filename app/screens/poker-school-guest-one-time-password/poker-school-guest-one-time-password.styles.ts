@@ -1,137 +1,26 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
-  Container: {
-    backgroundColor: colors.palette.white,
-    flex: 1,
-  } as ViewStyle,
-
-  KeyboardContainer: {
-    flex: 1
-  } as ViewStyle,
-
-  ScrollContainer: {
-    flexGrow: 1,
-  } as ViewStyle,
-
-  ScreenContainer: {
-    flex: 1,
-    zIndex: 1
-  } as ViewStyle,
-
-  PokerSchoolLogoTextContainer: {
-    marginTop: 56,
-    alignItems: 'center'
-  } as ViewStyle,
-
-  PokerSchoolLogo: {
-    height: 84,
-    width: 84,
-  } as ImageStyle,
-
-  OtpNumber: {
-    alignItems: 'center',
-    marginTop: 12,
-  } as ViewStyle,
-
-  OtpContainer: {
-    // height: 96,
-    marginTop: 42,
-    marginHorizontal: 7,
-  } as ViewStyle,
-
-  ResendOTPContainer: {
-    flexDirection: 'row',
-    marginTop: 33,
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  BottomContainerView: {
     justifyContent: 'center',
-  } as ViewStyle,
-
-  NoOtpText: {
-    fontSize: 12,
-    lineHeight: 24,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey8B,
-  } as TextStyle,
-
-  TimerText: {
-    color: colors.palette.blue2D,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 24,
-  } as TextStyle,
-
-  ResendOtpText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.blue2D,
-    lineHeight: 24,
-  } as TextStyle,
-
-  NeedHelpContactNavigation: {
+    marginTop: 38,
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignSelf: 'center',
-    marginTop: 28,
     width: 124,
+    alignSelf: 'center',
   } as ViewStyle,
-
-  NeedHelpText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.grey9B,
-  } as TextStyle,
 
   ContactUsText: {
     paddingLeft: 2,
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue2D,
+    color: colors.palette.blue01,
   } as TextStyle,
 
-  TopLeftBGImage: {
-    position: 'absolute',
-    top: 0,
-    width: 70,
-    height: 133,
-  } as ImageStyle,
-
-  BottomRightBGImage: {
-    position: 'absolute',
-    bottom: 0,
-    right: -23,
-    width: 409,
-    height: 409,
-  } as ImageStyle,
-
-  // OTP container styling
-  NumberContainer: {
-    justifyContent: 'space-between',
-    alignItems: 'center',
+  ContainerView: {
+    flexDirection: 'row',
+    marginBottom: 15,
   } as ViewStyle,
-
-  HiddenTextInputContainer: {
-    position: 'absolute',
-    left: 0,
-    bottom: 0,
-    right: 0,
-    top: '51%',
-    width: '100%',
-    height: 32,
-    color: colors.palette.green00,
-    lineHeight: 1,
-    fontSize: 1,
-    zIndex: 100,
-  } as ViewStyle,
-
-  TextInput: {
-    flex: 1,
-    marginHorizontal: 24,
-    fontSize: 1,
-    lineHeight: 0,
-    backgroundColor: colors.palette.transparent,
-    color: colors.palette.transparent,
-  } as TextStyle,
 
   ContextClickableView: {
     top: 10,
@@ -143,12 +32,6 @@ export const styles = StyleSheet.create({
     width: 55,
     height: 32,
   } as ViewStyle,
-
-  PasteText: {
-    backgroundColor: colors.palette.grey36,
-    borderRadius: 2,
-    padding: 5,
-  } as TextStyle,
 
   ContextText: {
     width: 0,
@@ -166,45 +49,17 @@ export const styles = StyleSheet.create({
     marginLeft: 8,
   } as TextStyle,
 
-  EnterTextView: {
-    alignItems: 'center',
-    marginTop: 13,
-    marginBottom: 21,
-  } as ViewStyle,
-
   EnterText: {
     color: colors.palette.grey9B,
     fontSize: 12,
     lineHeight: 14,
   } as TextStyle,
 
-  ContainerView: {
-    flexDirection: 'row',
+  EnterTextView: {
+    alignItems: 'center',
+    marginTop: 13,
+    marginBottom: 21,
   } as ViewStyle,
-
-  TextOutput: {
-    flex: 1,
-    flexDirection: 'row',
-    marginHorizontal: 34,
-    justifyContent: 'space-evenly',
-  } as TextStyle,
-
-  OutputView: {
-    width: 28,
-    height: 28,
-    borderWidth: 1,
-    borderRadius: 4,
-    justifyContent: 'center',
-    borderColor: colors.palette.greyBF,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
-
-  OutputText: {
-    color: colors.palette.black,
-    fontSize: 14,
-    fontWeight: '400',
-    textAlign: 'center',
-  } as TextStyle,
 
   ErrorText: {
     color: colors.palette.redAE,
@@ -216,4 +71,159 @@ export const styles = StyleSheet.create({
     marginTop: -28,
     marginBottom: 4,
   } as TextStyle,
+
+  HiddenTextInputContainer: {
+    position: 'absolute',
+    left: 0,
+    bottom: 0,
+    right: 0,
+    top: '15%',
+    width: '100%',
+    color: colors.palette.green00,
+    lineHeight: 10,
+    fontSize: 10,
+    zIndex: 100,
+  } as ViewStyle,
+
+  MiddleContainer: {
+    marginTop: 21,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  NeedHelpText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey9B,
+  } as TextStyle,
+
+  NoOtpText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey8B,
+  } as TextStyle,
+
+  NumberView: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginTop: 40
+  } as ViewStyle,
+
+  OtpInputContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  OtpNumberView: {
+    alignItems: 'center',
+    marginTop: 27,
+  } as ViewStyle,
+
+  OtpNumberViewText: {
+    color: colors.palette.greyD3D,
+  } as TextStyle,
+
+  OutputText: {
+    color: colors.palette.whiteEA,
+    fontSize: 30,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+  } as TextStyle,
+
+  OutputView: {
+    height: 50,
+    width: 50,
+    backgroundColor: colors.palette.black75,
+    borderColor: colors.palette.greyBF,
+    borderWidth: 1,
+    justifyContent: 'center',
+    borderRadius: 4
+  } as ViewStyle,
+
+  PasteText: {
+    backgroundColor: colors.palette.grey36,
+    borderRadius: 2,
+    padding: 5,
+  } as TextStyle,
+
+  ResendOtpText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  Root: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TextInput: {
+    flex: 1,
+    marginHorizontal: 24,
+    fontSize: 1,
+    lineHeight: 0,
+    backgroundColor: colors.palette.transparent,
+    color: colors.palette.transparent,
+  } as TextStyle,
+
+  TextOutput: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'space-evenly',
+  } as TextStyle,
+
+  TimerText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
+  TimerView: {
+    marginLeft: 6,
+  } as ViewStyle,
+
+  TouchableText: {} as TextStyle,
+
+  Container: {
+    backgroundColor: colors.screenBackgroundColorGuest,
+    flex: 1,
+  } as ViewStyle,
+
+  LoginHeader: {
+    zIndex: 1000,
+  },
+
+  OtpContainer: {
+    height: 96,
+    marginHorizontal: 7,
+    marginTop: 20,
+    backgroundColor: colors.palette.transparent
+  },
+
+  ContentContainer: {
+    flexGrow: 1,
+  },
+  KeyboardView: {
+    flex: 1
+  },
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00,
+  },
+  OTPTitle: {
+    color: colors.palette.greyD3D,
+    fontSize: 16,
+    lineHeight: 20
+  },
+  NumberViewContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12
+  },
+  EditText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    marginLeft: 8,
+    color: colors.palette.white
+  }
 })

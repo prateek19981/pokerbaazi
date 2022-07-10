@@ -25,14 +25,9 @@ export const images = {
   'image_Intermediate_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/intermediate-bazigar.png')),
   'image_Expert_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/expert-bazigar.png')),
 
-  'poker_school_image_welcome_background': getSource(require('../../screens/guest-welcome/assets/guest-welcome-background.png')),
+  'poker_school_image_welcome_background': getSource(require('../../screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
   'poker_school_signup_brand_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
-  'image_pokerschool_logo': getSource(require('../../screens/poker-school-guest-welcome/assets/pokerbaazi-logo.png')),
-  'welcome_carousel_pokerschool_banner_1': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-1.webp')),
-  'welcome_carousel_pokerschool_banner_2': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-2.webp')),
-  'welcome_carousel_pokerschool_banner_3': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-3.webp')),
 
-  'poker_school_logo_register': getSource(require('../../screens/poker-school-guest-register/assets/poker-school-logo-register.png')),
   'poker_school_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-logo.png')),
   'poker_school_coin_card': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.webp')),
   'poker_school_heart_image': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),

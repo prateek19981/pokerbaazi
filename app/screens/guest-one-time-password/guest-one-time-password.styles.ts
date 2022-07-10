@@ -77,12 +77,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    top: '51%',
+    top: '15%',
     width: '100%',
-    height: 32,
     color: colors.palette.green00,
-    lineHeight: 1,
-    fontSize: 1,
+    lineHeight: 10,
+    fontSize: 10,
     zIndex: 100,
   } as ViewStyle,
 
@@ -108,6 +107,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'column',
     justifyContent: 'space-between',
     alignItems: 'center',
+    marginTop: 40
   } as ViewStyle,
 
   OtpInputContainer: {
@@ -120,23 +120,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   OtpNumberViewText: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    color: colors.palette.greyD3D,
   } as TextStyle,
 
   OutputText: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.black,
-    fontSize: 14,
-    fontWeight: '400',
+    color: colors.palette.whiteEA,
+    fontSize: 30,
+    fontFamily: fonts.semibold,
     textAlign: 'center',
   } as TextStyle,
 
   OutputView: {
-    height: 32,
-    width: 32,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.white,
-    borderColor: isDark ? colors.palette.black27 : colors.palette.greyBF,
+    height: 50,
+    width: 50,
+    backgroundColor: colors.palette.black75,
+    borderColor: colors.palette.greyBF,
     borderWidth: 1,
     justifyContent: 'center',
+    borderRadius: 4
   } as ViewStyle,
 
   PasteText: {
@@ -148,7 +149,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ResendOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue01,
+    color: colors.palette.white,
   } as TextStyle,
 
   Root: {
@@ -173,20 +174,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.redC2,
-    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
     fontSize: 12,
   } as TextStyle,
 
   TimerView: {
-    width: 70,
-    flexDirection: 'row',
+    marginLeft: 6,
   } as ViewStyle,
 
   TouchableText: {} as TextStyle,
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
   } as ViewStyle,
 
@@ -198,16 +198,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 96,
     marginHorizontal: 7,
     marginTop: 20,
-
-    // shadowColor: '#000',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-
-    // elevation: 5,
+    backgroundColor: colors.palette.transparent
   },
 
   ContentContainer: {
@@ -216,4 +207,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   KeyboardView: {
     flex: 1
   },
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00,
+  },
+  OTPTitle: {
+    color: colors.palette.greyD3D,
+    fontSize: 16,
+    lineHeight: 20
+  },
+  NumberViewContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 12
+  },
+  EditText: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    marginLeft: 8,
+    color: colors.palette.white
+  }
 })

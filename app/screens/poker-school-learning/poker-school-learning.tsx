@@ -3,19 +3,14 @@ import { FlatList, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  GenericErrorLottie,
-  LoadProgress,
-  ScreenHeader,
-  StatusBar,
-  PokerSchoolCourseProgressCard
-} from '@components'
+import { GenericErrorLottie, LoadProgress, ScreenHeader, StatusBar, PokerSchoolCourseProgressCard } from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { styles } from './poker-school-learning.style'
 import { translate } from '@translate'
 import { images, randomNumberGenerator } from '@utils'
+
+import { styles } from './poker-school-learning.styles'
 
 export interface PokerSchoolLearningProps {}
 
@@ -27,7 +22,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
   const [refreshing, setRefreshing] = useState(false)
   const randomNumberRef = useRef(randomNumberGenerator())
 
-  // Do not remove videoStatus variable, it it being used to update progress here
+  // Do not remove videoStatus variable, it is being used to update progress here
   const { learningCourses, learningCoursesChapterDetails, videoStatus } = store.PokerSchoolStore.Courses
 
   useEffect(() => {

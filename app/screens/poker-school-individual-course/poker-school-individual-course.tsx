@@ -3,25 +3,17 @@ import { View, Text, ScrollView, RefreshControl, InteractionManager } from 'reac
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  Button,
-  CustomSafeAreaView,
-  LoadProgress,
-  ScreenHeader,
-  PokerSchoolCourseCard,
-  GenericErrorLottie,
-} from '@components'
+import { Button, CustomSafeAreaView, LoadProgress, ScreenHeader, PokerSchoolCourseCard, GenericErrorLottie, ReadMoreReadLess } from '@components'
 import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 import ChapterIcon from '../poker-school-courses/assets/chapter-icon.svg'
 import QuizIcon from '../poker-school-courses/assets/quiz-icon.svg'
 import Video from '../poker-school-courses/assets/video-icon.svg'
 
-import { styles } from './poker-school-individual-course.style'
-import { translate } from '@translate'
-import { ReadMoreReadLess } from '../../components/read-more-read-less/read-more-read-less'
+import { styles } from './poker-school-individual-course.styles'
 
 export interface SchoolIndividualCourseProps {
   route: {

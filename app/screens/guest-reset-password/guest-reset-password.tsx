@@ -2,8 +2,8 @@ import React, { useEffect, useReducer, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, Button, CardView, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity } from '@components'
-import { Device, getPasswordStrength, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
+import { BetterInput, Button, ProgressBar, ScreenHeader, OtpView, CustomTouchableOpacity, CustomImageBackground } from '@components'
+import { Device, getPasswordStrength, images, PasswordStrengthType, PasswordValidationRules, validate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
@@ -199,47 +199,51 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const getPasswordStatusStyle = (status) => {
     switch (status) {
       case PasswordStrengthType.WEAK:
-        return colors.palette.red
+        return colors.palette.green00C
       case PasswordStrengthType.GOOD:
-        return colors.palette.yellowFA
+        return colors.palette.green00C
       case PasswordStrengthType.STRONG:
-        return colors.palette.greenA7
+        return colors.palette.green00C
       default:
-        return colors.palette.red
+        return colors.palette.greyA2
     }
   }
 
   const getPasswordStatusColor = (flag) => {
     if (flag) {
-      return isDark ? colors.palette.green22 : colors.palette.blue04
+      return isDark ? colors.palette.green22 : colors.palette.green00C
     } else {
       return isDark ? colors.palette.greyA2 : colors.palette.greyA2
     }
   }
 
   return (
-    <>
-      <ScreenHeader title={'Reset Password'} />
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+      <ScreenHeader title={'Reset Password'} containerStyle={styles.ScreenHeaderContainer} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : null}
         style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.Form}>
-            <BetterInput
-              placeholder={'New Password'}
-              value={formState.inputValues.newPassword}
-              maxLength={CODE_LENGTH.max}
-              returnKeyType={'next'}
-              secureTextEntry={true}
-              isError={formState.inputValidities.newPassword}
-              errorText={formState.inputValidities.newPassword}
-              onChangeText={textChangeHandler.bind(null, 'newPassword')}
-              onSubmitEditing={() => {}}
-              rightIcon={false}
-            />
-            <View style={styles.MT16}>
+          <View style={styles.Form}>
+            <View style={styles.InputWrapper}>
               <BetterInput
-                placeholder={'Confirm New Password'}
+                placeholderInsideTextInput={'New Password'}
+                value={formState.inputValues.newPassword}
+                maxLength={CODE_LENGTH.max}
+                returnKeyType={'next'}
+                secureTextEntry={true}
+                isError={formState.inputValidities.newPassword}
+                errorText={formState.inputValidities.newPassword}
+                onChangeText={textChangeHandler.bind(null, 'newPassword')}
+                onSubmitEditing={() => {}}
+                rightIcon={false}
+                isUnderline={false}
+                style={styles.InputStyle}
+              />
+            </View>
+            <View style={[styles.MT16, styles.InputWrapper]}>
+              <BetterInput
+                placeholderInsideTextInput={'Confirm Password'}
                 value={formState.inputValues.confirmPassword}
                 maxLength={CODE_LENGTH.max}
                 returnKeyType={'done'}
@@ -249,6 +253,8 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 onChangeText={textChangeHandler.bind(null, 'confirmPassword')}
                 onSubmitEditing={() => {}}
                 rightIcon={false}
+                isUnderline={false}
+                style={styles.InputStyle}
               />
             </View>
             <View style={styles.PasswordStrengthMeter}>
@@ -283,7 +289,10 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
               })}
             </View>
             <View style={styles.OtpContainer}>
-              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} />
+              <Text style={styles.OTPTitleText}>
+                {`Enter OTP sent to ***${userId?.slice(4)}`}
+              </Text>
+              <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={true} />
               <View style={styles.MiddleContainer}>
                 <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
                 {timerValue > 0 ? (
@@ -302,7 +311,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
             </View>
             <View style={styles.ChangeButtonContainer}>
               <Button
-                title='RESET PASSWORD'
+                title='Reset Password'
                 type='solid'
                 raised={true}
                 disabled={isFormValid() || isLoading || isLoadingOtp}
@@ -312,11 +321,13 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                 titleStyle={styles.ChangeButtonText}
                 onPress={onSubmit}
                 containerStyle={styles.ButtonRadius}
+                disabledTitleStyle={styles.DisabledTitleStyle}
               />
+
             </View>
-          </CardView>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </>
+    </CustomImageBackground>
   )
 })

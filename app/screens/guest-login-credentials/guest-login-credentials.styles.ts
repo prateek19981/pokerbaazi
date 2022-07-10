@@ -1,7 +1,14 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
 
   CardWrapper: {
     backgroundColor: colors.cardViewBackgroundColor,
@@ -9,15 +16,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 13,
     marginHorizontal: 20,
     paddingVertical: 10,
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    //
-    // elevation: 5,
   } as ViewStyle,
 
   OptionDivider: {
@@ -29,7 +27,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContactTextContainer: {
     flexDirection: 'row',
     justifyContent: 'flex-end',
-    marginVertical: 5,
+    marginTop: 25,
+    marginBottom: 20,
     marginHorizontal: 16,
     alignItems: 'center',
   } as ViewStyle,
@@ -43,19 +42,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LoginText: {
     color: colors.palette.blue01,
     fontSize: 14,
-    lineHeight: 14,
     fontFamily: fonts.medium
   } as TextStyle,
 
   ContactTextOne: {
     fontSize: 12,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey90,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyA6A,
   } as TextStyle,
 
   ContactTextTwo: {
     paddingLeft: 2,
     fontSize: 12,
     color: colors.palette.blue01,
+    marginLeft: 1
   } as TextStyle,
 
   FacebookButtonContainer: {
@@ -98,16 +97,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginRight: 10,
     borderRadius: 4,
-
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.23,
-    // shadowRadius: 2.62,
-    //
-    // elevation: 7,
   },
 
   GoogleSignInButton: {
@@ -148,18 +137,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextButtonContainerDisabled: {
-    borderRadius: 5,
-    height: 50,
-    // backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    borderRadius: 4,
+    height: 48,
     justifyContent: 'center',
     alignItems: 'center',
-    opacity: 0.7
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   NextText: {
@@ -169,21 +158,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NotMemberText: {
     fontSize: 13,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey57,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyA6A,
     marginRight: 18,
   } as TextStyle,
 
   RegisterContainer: {
     flex: 1,
-    alignItems: 'flex-end',
+    alignItems: 'center',
     flexDirection: 'column-reverse',
-    paddingBottom: 14,
+    paddingBottom: 30,
   } as ViewStyle,
 
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
+    color: isDark ? colors.palette.whiteEA : colors.palette.whiteEA,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right',
@@ -200,12 +189,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   KeyboardView: {
-    flex: 1
+    flex: 1,
+    paddingHorizontal: 20,
   },
 
   LoginButtonWrapperContainer: {
     marginTop: 12,
-    paddingHorizontal: 10,
   } as ViewStyle,
 
   MarginH10: {
@@ -217,7 +206,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorGuest,
     flex: 1,
   } as ViewStyle,
 
@@ -233,10 +222,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ErrorText: {
-    marginHorizontal: 10,
-    marginTop: 5,
+    marginTop: 16,
     fontSize: 10,
     color: colors.palette.redFF,
+    height: 44
   } as TextStyle,
 
   TextInput: {
@@ -246,11 +235,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: -10,
   },
 
+  EmailWrapper: {
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+    marginTop: 34
+  },
+
   PasswordWrapper: {
-    marginTop: 16,
-    borderWidth: 1,
-    marginHorizontal: 16,
-    borderRadius: 4,
-    backgroundColor: colors.palette.white
-  }
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  },
+
+  SubmitIcon: {
+    width: 16, height: 16, marginRight: 10
+  },
+
+  DisabledTitleStyle: {
+    color: colors.palette.white
+  },
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    paddingRight: 8,
+  },
 })

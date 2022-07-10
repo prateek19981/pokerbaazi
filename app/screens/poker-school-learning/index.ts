@@ -1,1 +1,1 @@
-export * from '../poker-school-learning/poker-school-learning'
+export * from './poker-school-learning'
