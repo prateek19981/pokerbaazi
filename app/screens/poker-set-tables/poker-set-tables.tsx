@@ -127,7 +127,7 @@ export const PokerSetTables = observer(() => {
                 store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
               }
             } else {
-              store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
+              store.zoomLobbyConnector[address]?.removeListener('zoomLobbyConnector', handleTourneyStarting)
             }
           })
         }
@@ -135,7 +135,7 @@ export const PokerSetTables = observer(() => {
       } else {
         if (Object.keys(store.zoomLobbyConnector).length > 0) {
           Object.keys(store.zoomLobbyConnector).forEach((address) => {
-            store.zoomLobbyConnector[address].removeListener('zoomLobbyConnector', handleTourneyStarting)
+            store.zoomLobbyConnector[address]?.removeListener('zoomLobbyConnector', handleTourneyStarting)
           })
         }
       }
