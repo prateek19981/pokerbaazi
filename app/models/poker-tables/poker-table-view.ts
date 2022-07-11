@@ -1,7 +1,7 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR } from '@constants'
+import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -16,7 +16,8 @@ const pokerTableProps = {
   tourneyId: types.integer,
   lobbyId: types.integer,
   serverId: types.integer,
-  serverUrl: types.string
+  serverUrl: types.string,
+  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -359,6 +360,10 @@ const pokerTableViews = (self) => ({
 
   get isEventQueueEnabled() {
     return self.rootStore.PokerTables.isEventQueueEnabled
+  },
+
+  get numberOfCards() {
+    return GameVariantsCards[self.gameType]
   },
 
 })

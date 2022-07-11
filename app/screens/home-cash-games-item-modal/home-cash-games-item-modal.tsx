@@ -101,6 +101,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameType: item.gameType,
             lobbyId: lobbyId.cashGames,
             serverUrl: item.serverUrl,
+            numberOfSeats: item.maxPlayersCount,
             gameId,
             gameTitle
           }],
