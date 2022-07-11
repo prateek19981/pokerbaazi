@@ -113,7 +113,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
     }
   }
 
-  if (!store.AppStateStore.showVideoPlayer || !store.AppStateStore.lastPlayedVideoUrl) {
+  if (!store.AppStateStore.showVideoPlayer || !store.AppStateStore.lastPlayedVideoUrl || Device.isDebug) {
     return null
   }
 
