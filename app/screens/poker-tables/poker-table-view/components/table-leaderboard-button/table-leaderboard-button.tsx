@@ -23,40 +23,20 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const navigation = useNavigation()
 
   const { gameState, table } = props
-  const fetchLeaderBoardData = async (showLeaderboardData = false) => {
-    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
 
-    if (data) {
-      const { groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
-
-      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion?.leaderboardGroup.find(group => group.id === groupId))
-      store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.setHeaderOnClick(groupId)
-      store.LeaderboardStore.updateCashListData(cashPromotion?.leaderboardGroup)
-      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
-
-      if (showLeaderboardData) {
-        const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
-        const { paidPlaces, userData } = leaderboard
-        const promotionType = store.LeaderboardStore.selectedCashPromotion?.promotionType?.replace('_', ' ')
-
-        table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
-          paidPlaces: paidPlaces || 0,
-          userRank: userData?.rank || 0,
-          promotionType: promotionType || '',
-        })
-      }
+  const fetchLeaderBoardData = async () =>{
+    const data = await store.LeaderboardStore.fetchLeaderBoardData(table, gameState?.state?.gameBigBlind)
+    const { paidPlaces, userRank, promotionType } = data
+    if(userRank){
+      table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+        paidPlaces,
+        userRank,
+        promotionType,
+      })
     }
     return data
   }
-
-  useEffect(() => {
-    if (table.initialized && !table.blocksReady) {
-      fetchLeaderBoardData(true)
-    }
-  }, [table.initialized, table.blocksReady])
-
+  
   const handleOpenLeaderboard = useCallback(async() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
