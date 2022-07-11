@@ -298,7 +298,6 @@ function getFreeRollTourneyDetails(this: TableConnector, response: any) {
 }
 
 function processSpectatorDetails(this: TableConnector, response: any) {
-  console.log('SpectatorResponse', JSON.stringify(response))
   const gameState: any = { }
   const dealerState: any = { }
   const gameSplitPots: any = { }

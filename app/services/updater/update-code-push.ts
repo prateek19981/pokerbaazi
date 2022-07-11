@@ -27,7 +27,6 @@ export class UpdaterCodePush {
 
   async checkForUpdate (remoteVersion: Version) {
     this.remotePackage = await codePush.default.checkForUpdate()
-    console.log('checkForUpdate=========>', remoteVersion, this.remotePackage)
     if (this.remotePackage?.downloadUrl) {
       const codePushVersion = semverParse(this.remotePackage.description)
       return satisfies(codePushVersion.version, `= ${remoteVersion.version}`)
@@ -44,7 +43,6 @@ export class UpdaterCodePush {
   }
 
   syncStatusChangedCallback = (status: codePush.default.SyncStatus) => {
-    console.log('syncStatusChangedCallback', { status })
     if (![codePush.default.SyncStatus.SYNC_IN_PROGRESS, codePush.default.SyncStatus.DOWNLOADING_PACKAGE].includes(status)) {
       this.promisesResolvers.forEach(promisesResolver => promisesResolver())
     }
@@ -53,14 +51,12 @@ export class UpdaterCodePush {
   download = async (store, installMode = codePush.default.InstallMode.IMMEDIATE) => {
     return new Promise((resolve) => {
       this.promisesResolvers.push(resolve)
-      console.log('download start')
       this.store = store
       codePush.default.sync(
         { installMode },
         this.syncStatusChangedCallback,
         this.downloadProgressCallback
       )
-      console.log('download')
     })
   }
 

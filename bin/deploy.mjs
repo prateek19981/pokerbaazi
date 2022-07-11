@@ -87,8 +87,6 @@ function welcomeUser() {
 }
 
 async function explainUser() {
-  // console.log('');
-  console.log('This utility will: ')
   console.log('')
   console.log('  1) Collect information about a new release (version and changes)')
   console.log('  2) Save release info: package.json, package-lock.json, history.json')

@@ -17,7 +17,6 @@ export const AppSettingsUpdates: FunctionComponent<AppSettingsUpdatesProps> = ()
   useEffect(() => {
     (async () => {
       try {
-        console.log('screen checkForUpdate')
         await appUpdaterRef.current.checkForUpdate()
       } catch (err) {
         Sentry.log(`Error in checking for updates: ${err}`)

@@ -1069,8 +1069,6 @@ async function init(this: TableConnector, isShiftingTable?: boolean) {
       },
     )
 
-    console.log('TABLE_INIT', JSON.stringify(response))
-
     processInitDetails.call(this, response, isShiftingTable)
   } catch (err) {
     // Handle Error

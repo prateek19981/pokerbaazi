@@ -158,7 +158,6 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   const [showDebugVersion, setShowDebugVersion] = useState(false)
 
   const onUpdatePress = async (type) => {
-    console.log('onUpdatePress')
     store.AppUpdateStore.setDownloading(true)
     try {
       await update.download(store)
