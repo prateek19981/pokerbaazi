@@ -220,8 +220,12 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
                 {
                   isSecondImage ? (
                     <>
+                      <CustomTouchableOpacity onPress={onPreviousPress} debounceDelay={0}>
                       <CustomImage source={images['image_poker_learning_previous']} height={43.15} width={76} />
+                      </CustomTouchableOpacity>
+                      <CustomTouchableOpacity onPress={onNextPress} debounceDelay={0}>
                       <CustomImage source={images['image_poker_learning_next']} height={43.15} width={75} />
+                      </CustomTouchableOpacity>
                     </>
                   ) : null
                 }
