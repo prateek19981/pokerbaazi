@@ -128,7 +128,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
           <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
         </CustomTouchableOpacity>
-        <Text style={styles.VersionChangelogTitle}>Version Changelog</Text>
+        <Text style={styles.VersionChangelogTitle}>Version Changelog (Current Version - {getPackVersion()})</Text>
       </>
     )
   }, [isDark])

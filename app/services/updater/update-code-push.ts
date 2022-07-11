@@ -50,13 +50,13 @@ export class UpdaterCodePush {
     }
   }
 
-  download = async (store) => {
+  download = async (store, installMode = codePush.default.InstallMode.IMMEDIATE) => {
     return new Promise((resolve) => {
       this.promisesResolvers.push(resolve)
       console.log('download start')
       this.store = store
       codePush.default.sync(
-        { installMode: codePush.default.InstallMode.IMMEDIATE },
+        { installMode },
         this.syncStatusChangedCallback,
         this.downloadProgressCallback
       )

@@ -113,7 +113,7 @@ export class Updater {
 
   public download(store) {
     if (this.driver && this.type !== 'app-store') {
-      return this.driver.download(store)
+      return this.driver.download(store, '')
     }
     return null
   }
@@ -127,8 +127,8 @@ export class Updater {
   public async downloadAndInstallSilently(params) {
     try {
       if (this.driver && this.type === 'code-push') {
-        await this.driver.download(params)
-        await this.driver.install(codePush.default.InstallMode.ON_NEXT_RESTART)
+        await this.driver.download(params, codePush.default.InstallMode.ON_NEXT_RESTART)
+        // await this.driver.install(codePush.default.InstallMode.ON_NEXT_RESTART)
       }
     } catch (error) {
       Sentry.log(`downloadAndInstallSilently ERROR: ${JSON.stringify(error)}`)
