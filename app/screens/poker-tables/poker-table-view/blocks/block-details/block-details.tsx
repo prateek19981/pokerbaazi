@@ -6,6 +6,7 @@ import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
+import { useStores } from '@models'
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
@@ -13,7 +14,8 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
     const gameInfoRef = useRef<TextInput>(null)
     const timerInfo = useRef<TextInput>(null)
     const rankAndPaidPlacesRef = useRef(null)
-    
+    const store = useStores()
+
     const details = useRef({
       gameName: '',
       gameSmallBlind: 0,
@@ -65,7 +67,20 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       
     }).current
 
-    const handleLeaderboardData = useRef((params) => {
+    const handleLeaderboardData = useRef(async (params) => {
+      const { fetchLeaderboard, table, bigBlind } = params
+      if (fetchLeaderboard) {
+        const data = await store.LeaderboardStore.fetchLeaderBoardData(table, bigBlind)
+        const { paidPlaces, userRank, promotionType } = data
+        if (userRank) {
+          params = {
+            ...params,
+            paidPlaces,
+            userRank,
+            promotionType,
+          }
+        }
+      }
       rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
     }).current
 

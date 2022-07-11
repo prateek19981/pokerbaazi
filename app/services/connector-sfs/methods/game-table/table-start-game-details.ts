@@ -104,6 +104,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     extraTime.timestamp = params.timestamp
 
     this.fireDataEvent('table-start-game', gameState)
+    this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
     this.fireAnimationEvent('table-dealer-show', dealerState)
     if (userInGame && isExtraTimeEnabled) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
