@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { TruecallerAuthService } from '@services'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
@@ -40,7 +40,10 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   const handleAuthenticate = async (buttonClicked = false) => {
     isAuthenticationInProgress.current = true
 
-    buttonClicked && trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
+    if (buttonClicked) {
+      trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
+    }
     const authResp = await TruecallerAuthService.authenticate()
     const { data: userData = {}, error = '' } = authResp
 
@@ -82,6 +85,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   useEffect(() => {
     if (isTrueCallerUsable) {
       trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
     }
   }, [isTrueCallerUsable])
 
