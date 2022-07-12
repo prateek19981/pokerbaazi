@@ -40,19 +40,11 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
     sharedComponents?.chat.current && sharedComponents?.chat.current.show(gameState)
   }).current
 
-  const handleBlockedChat = () => {
-    sharedComponents.commonModal.current?.show({
-      buttons: [{ label: 'Okay', handler: sharedComponents.commonModal.current?.hide }],
-      message: 'You have been blocked due to Misconduct',
-      header: 'Blocked',
-    })
-  }
-
   if (isZoomGame) {
     return null
   } else {
     return (
-      <CustomTouchableOpacity style={styles.ButtonChat} onPress={gameState.state?.isChatBlocked ? handleBlockedChat : handleChatSidebar }>
+      <CustomTouchableOpacity style={styles.ButtonChat} onPress={handleChatSidebar}>
         <Icon name={'table-chat'} size={26} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )
