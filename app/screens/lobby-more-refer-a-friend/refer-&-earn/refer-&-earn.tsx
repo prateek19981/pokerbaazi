@@ -39,7 +39,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
   const { tabChange, setActiveTab, onPressBonusInfoIcon } = props
   const navigation = useNavigation()
   const { activeTab } = props
-  const { referralCode, showHowItWorksSection } = store.ReferralStore
+  const { referralCode } = store.ReferralStore
   const { rafTestimonial = [] } = store.AppConfigStore
   const timerRef = useRef(null)
 
@@ -91,7 +91,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     tabChange(tabName)
   }
 
-  const renderNoFriendsInvitedCard = () => {
+  const NoFriendsInvitedCard = () => {
     return (
       <CardView style={styles.NoFriendsInvitedBanner}>
         <CustomImage source={images['image_earn_more']} style={styles.EarnMoreBanner} />
@@ -99,7 +99,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     )
   }
 
-  const renderInviteNowButton = () => {
+  const InviteNowButton = () => {
     return (
       <CustomTouchableButton viewStyle={styles.NudgeButton} onPress={() => onShare(store, true, translate('inviteAndEarn.referAndEarn.inviteNow'), "Refer & Earn")}>
         <Text style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.inviteNow')}</Text>
@@ -107,10 +107,10 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     )
   }
 
-  const renderBottomBanner = (image, buttonText, cb) => {
+  const BottomBanner = ({ image, buttonText, onPress }) => {
     return (
       <CustomImageBackground source={images[image]} style={styles.FriendsEarningBanner}>
-        <CustomTouchableOpacity style={styles.ViewAllBannerButton} onPress={cb}>
+        <CustomTouchableOpacity style={styles.ViewAllBannerButton} onPress={onPress}>
           <Text style={styles.ViewAllButtonText}>{buttonText}</Text>
           <CustomImage source={images['images_arrow_right']} width={22} height={15} />
         </CustomTouchableOpacity>
@@ -118,7 +118,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     )
   }
 
-  const renderWithdrawAndEarnMoreButton = () => {
+  const WithdrawAndEarnMoreButton = () => {
     return (
       <View style={styles.Row}>
         <CustomTouchableButton
@@ -144,63 +144,55 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
   return (
     <>
-      <EarnMoreModal
-        ref={modalEarnMoreRef}
-        hideEarnMoreModal={hideEarnMoreModal}
-        onTabChange={handleTabChange}
-      />
-      <ScrollView
-        stickyHeaderIndices={[1]}
-        refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}
-      >
+      <EarnMoreModal ref={modalEarnMoreRef} hideEarnMoreModal={hideEarnMoreModal} onTabChange={handleTabChange} />
+      <ScrollView stickyHeaderIndices={[1]} refreshControl={<RefreshControl refreshing={pageRefresh} onRefresh={onRefresh} />}>
         <InviteBanner />
         <View>
           <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
         </View>
 
-        {isLoading && !pageRefresh ? (
-          <View style={styles.LoaderContainer}>
-            <LoadProgress />
-          </View>
-        ) : (
-          <View style={styles.Container}>
-            {/* How It Works */}
-            {showHowItWorksSection && <HowItWorks setActiveTab={setActiveTab} />}
+        {
+          isLoading && !pageRefresh ? (
+            <View style={styles.LoaderContainer}><LoadProgress /></View>
+          ) : (
+            <View style={styles.Container}>
+              {/* How It Works */}
+              <HowItWorks setActiveTab={setActiveTab} />
 
-            {referralCode.friendsInvited > 0 ? (
-              <>
-                <BonusEarnedBanner onPressBonusInfoIcon={onPressBonusInfoIcon}/>
+              {
+                referralCode.friendsInvited ? (
+                  <>
+                    <BonusEarnedBanner onPressBonusInfoIcon={onPressBonusInfoIcon}/>
 
-                {renderWithdrawAndEarnMoreButton()}
+                    <WithdrawAndEarnMoreButton/>
 
-                {/*  Invite More Section */}
-                <FriendsInvitedBanner />
-              </>
-            ) : (
-              renderNoFriendsInvitedCard()
-            )}
+                    {/*  Invite More Section */}
+                    <FriendsInvitedBanner />
+                  </>
+                ) : (
+                  <NoFriendsInvitedCard/>
+                )
+              }
 
-            {renderInviteNowButton()}
+              <InviteNowButton/>
 
-            {/* Testimonial Section add once images ready */}
+              <WinnersTestimonials testimonials={rafTestimonial} />
 
-            {/* {rafTestimonial.length ? <ScrollView showsVerticalScrollIndicator={false} style={styles.TestimonialContainer}> */}
-            {/*  <WinnersTestimonials testimonials={rafTestimonial} /> */}
-            {/* </ScrollView> : null} */}
+              {/* Private Table Card */}
+              <BottomBanner image={'image_byot'} buttonText={'Start a Private Table'} onPress={() => handleNavigation('HomePrivateGames')}/>
 
-            {/* Private Table Card */}
-            {renderBottomBanner('image_byot', 'Start a Private Table', () => handleNavigation('HomePrivateGames'))}
+              {/* Friends Earnings Card */}
+              {
+                referralCode.friendsInvited
+                  ? <BottomBanner image={'image_check_earnings'} buttonText={'View Now'} onPress={() => tabChange('Friends')}/>
+                  : null
+              }
 
-            {/* Friends Earnings Card */}
-            {referralCode.friendsInvited > 0 &&
-              renderBottomBanner('image_check_earnings', 'View Now', () => tabChange('Friends'))}
+              {/* My Coins Card */}
+              <BottomBanner image={'image_withdrawable_earnings'} buttonText={'Check Now'} onPress={() => handleNavigation('CashierCommission')}/>
 
-            {/* My Coins Card */}
-            {renderBottomBanner('image_withdrawable_earnings', 'Check Now', () =>
-              handleNavigation('CashierCommission'),
-            )}
-          </View>
-        )}
+            </View>
+          )}
       </ScrollView>
     </>
   )

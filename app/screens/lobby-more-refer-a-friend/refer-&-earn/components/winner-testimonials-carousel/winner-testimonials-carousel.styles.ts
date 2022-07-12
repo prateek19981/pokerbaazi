@@ -10,6 +10,12 @@ const PAGINATION_DOT_SIZE = 10
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  Container: {
+    paddingBottom: 35,
+    backgroundColor: colors.palette.whiteFA,
+    marginHorizontal: -16,
+  } as ViewStyle,
+
   WinnerTestimonialText: {
     fontSize: 16,
     fontFamily: fonts.semibold,

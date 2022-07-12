@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useEffect, useState } from 'reac
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText, OtpModal } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
@@ -18,6 +18,8 @@ const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
 interface SelfExclusionProps {}
 
+const screenId = 'SelfExclusion'
+
 export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -26,6 +28,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
+  const [isButtonClickabled, setIsButtonClickabled] = useState(false)
   const rootStore = useStores()
   const {
     pokerBreakOptionList,
@@ -33,9 +36,11 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     updateSelectedOption,
     postPokerBreakData,
     isSelfExcluded,
-    updateSelfExclusionStatus
+    updateSelfExclusionStatus,
   } = rootStore.ResponsibleGamingStore.PokerBreakStore
   const authDetails = rootStore.AuthStore
+  const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = rootStore.OtpStore
+  const { kycRemainingSteps, personalInformation } = rootStore.UserStore
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
   const onCloseSelectPicker = () => {
@@ -49,11 +54,18 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     }
   }, [isSelfExcluded])
 
+  useEffect(() => {
+    if (isOtpRequesting[screenId]) {
+      otpRequest()
+    }
+  }, [isOtpRequesting[screenId]])
+
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
     setIsDatePicked(label === CUSTOM)
     label && updateSelectedOption({ label, value })
     Device.isAndroid && setShowDatePicker(value === CUSTOM)
+    setIsButtonClickabled(true)
   }, [items])
 
   useEffect(() => {
@@ -66,22 +78,34 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   const onDatePicked = () => {
     setShowDatePicker(false)
     setIsDatePicked(true)
+    setIsButtonClickabled(true)
   }
 
   const onBackDropOrCancelDatePicker = () => {
     setShowDatePicker(false)
     updateSelectedOption(DEFAULT_OPTION)
+    setIsButtonClickabled(true)
   }
 
   const onSubmit = () => {
-    postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+    isButtonClickabled && otpRequest()
+    // postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+  }
+
+  const otpRequest = () => {
+    const payload = { 'send_for': 'poker-break' }
+    !sendingOTP && rootStore.OtpStore.requestOtp(screenId, payload)
+  }
+
+  const onOTPSubmit = (otp) => {
+    otp && postPokerBreakData('SelfExclusion', dateFormatToSave(date), otp)
   }
 
   const dateTillExclusion = () => {
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
       const [amount, unit] = selectedOption.label.split(' ')
-      tillDate = addWithDate( null, amount, unit, DATE_FORMAT.YYYY_MM_DD )
+      tillDate = addWithDate(null, amount, unit, DATE_FORMAT.YYYY_MM_DD)
     } else if (isDatePicked) {
       tillDate = dateFormatToShown(date)
     }
@@ -99,9 +123,9 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
           style={{
             pickerView: styles.InputAndroidContainer,
-            pickerText: styles.InputAndroidPicker
+            pickerText: styles.InputAndroidPicker,
           }}
-          onPress={() => setShow(true)}/>
+          onPress={() => setShow(true)} />
         <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
         <DatePicker
           date={date}
@@ -111,15 +135,24 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
-        <CustomTouchableOpacity onPress={onSubmit} style={styles.Button}>
-          <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
+        <CustomTouchableOpacity onPress={onSubmit} style={isButtonClickabled ? styles.Button : styles.ButtonDisabled}>
+          <Text style={styles.ButtonText}>GET OTP & SELF EXCLUDE</Text>
         </CustomTouchableOpacity>
         <Text style={styles.FooterText}>
-        By clicking self exclude, I confirm my self-exclusion and agree to
+          By clicking self exclude, I confirm my self-exclusion and agree to
           <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-        of Responsible Gaming
+          of Responsible Gaming
         </Text>
       </CardView>
+      <OtpModal
+        enabled={isOTPDialogOpen[screenId]}
+        phoneNo={String(personalInformation.mobile)}
+        email={personalInformation.email}
+        onOTPSubmit={onOTPSubmit}
+        onResend={otpRequest}
+        onClose={() => rootStore.OtpStore.toggleOTPDialog(screenId, false)}
+        isIncorrectOtp={otpError}
+      />
       <>
         <CustomPicker
           items={items || []}
@@ -135,7 +168,8 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           showPickerText={true}
           onPress={() => {
             onCloseSelectPicker()
-            setShow(false) }}
+            setShow(false)
+          }}
           text={selectedOption.label}
         />
       </>

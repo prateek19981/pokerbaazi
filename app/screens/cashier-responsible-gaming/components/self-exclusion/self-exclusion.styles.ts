@@ -50,6 +50,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 28,
     marginBottom: 13
   } as ViewStyle,
+  ButtonDisabled: {
+    backgroundColor: colors.palette.greyBDB,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    marginTop: 28,
+    marginBottom: 13
+  } as ViewStyle,
 
   ButtonText: {
     fontFamily: fonts.regular,

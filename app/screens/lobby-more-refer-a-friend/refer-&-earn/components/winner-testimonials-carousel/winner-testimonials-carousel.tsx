@@ -48,7 +48,7 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
 
   if (testimonials?.length) {
     return (
-      <>
+      <View style={styles.Container}>
         <Text style={styles.WinnerTestimonialText}>Winner's Testimonial</Text>
         <RNSnapCarousel.Carousel
           layout={'stack'}
@@ -69,7 +69,7 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
           vertical={false}
         />
         <Pagination />
-      </>
+      </View>
     )
   } else {
     return null

@@ -4,6 +4,7 @@ import { Api } from '@services'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const options = types.model('options', {
   label: types.string,
@@ -55,10 +56,11 @@ export const PokerBreakModel = types
       }
     })
 
-    const postPokerBreakData = flow(function* (screenId: string, customDate: string) {
+    const postPokerBreakData = flow(function* (screenId: string, customDate: string, otp: number) {
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': customDate
+        'custom_date': customDate,
+        'otp': otp
       }
       try {
         self.isPostPokerBreakDataLoading = true
@@ -68,7 +70,15 @@ export const PokerBreakModel = types
         updateSelfExclusionStatus(true)
       } catch (error) {
         self.isPostPokerBreakDataLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
+          self.rootStore.OtpStore.setOtpError(true)
+        } else {
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'selfExclusionFailed',
+            sentryLogText: 'putResponsibleGamingData',
+          })
+        }
       }
     })
 
@@ -78,6 +88,6 @@ export const PokerBreakModel = types
       getPokerBreakData,
       postPokerBreakData,
       onCancelClick,
-      updateSelfExclusionStatus
+      updateSelfExclusionStatus,
     }
   })

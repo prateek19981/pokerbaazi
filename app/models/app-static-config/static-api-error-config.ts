@@ -275,6 +275,7 @@ export const apiErrorMessages = {
   '450002': { 'fallbackMessage': 'Ip blocked permanently ' },
   '500001': { 'fallbackMessage': 'Database connection error' },
   '600001': { 'fallbackMessage': 'Mobile No already verified' },
+  '422194': { 'fallbackMessage': 'Poker break limit exceeded.\tPoker break can be applied only once in a financial year\tTable Limit' },
   '45444': {
     'fallbackMessage': 'Unable to process your request. Please try again after some time',
     'errorValidatingTheTransactionKey': 'Error validating the transaction key',

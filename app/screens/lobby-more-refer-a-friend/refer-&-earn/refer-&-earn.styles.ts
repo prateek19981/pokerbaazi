@@ -83,10 +83,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 14,
     marginRight: 8
-  },
-  TestimonialContainer: {
-    paddingBottom: 35,
-    backgroundColor: colors.palette.whiteFA,
-    marginHorizontal: -16,
-  } as ViewStyle,
+  }
 })
