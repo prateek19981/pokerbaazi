@@ -373,6 +373,8 @@ function processStartGame(this: TableConnector, response: any) {
     timestamp: null
   }
 
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
+
   gameState.userSeatId = userSeatId
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
@@ -414,6 +416,9 @@ function processStartGame(this: TableConnector, response: any) {
 
   bountyHide.timestamp = response.classObj.timestamp
 
+  shiftSeats.userSeatId = userSeatId
+  shiftSeats.timestamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
@@ -431,6 +436,9 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 
+  if (userSeatId !== null && userSeatId !== -1) {
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
+  }
   this.fireAnimationEvent('table-player-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
   this.fireAnimationEvent('table-player-balance', betChips)
