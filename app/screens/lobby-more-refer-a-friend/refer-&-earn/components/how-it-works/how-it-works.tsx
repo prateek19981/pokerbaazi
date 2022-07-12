@@ -17,43 +17,47 @@ const HowItWorks: React.FunctionComponent<HowItWorksProps> = observer((props) =>
   const store = useStores()
   const { setActiveTab } = props
 
-  const { hideHowItWorksSection } = store.ReferralStore
+  const { hideHowItWorksSection, showHowItWorksSection } = store.ReferralStore
 
-  return (
-    <View style={styles.HowItWorksContainer}>
-      <Text style={styles.HowItWorksHeading}>{translate('inviteAndEarn.hiw.title')}</Text>
-      <Text style={styles.HowItWorksSubHeading}>
-        Invite friends and <Text style={styles.EarnMoreText}>earn upto 1 LAC</Text> with their every move
-      </Text>
-      <View style={styles.HowItWorksBonusBlock}>
-        <CustomImage
-          source={images['image_refer_hiw_performance']}
-          style={styles.HowItWorksBonusImage}
-          resizeMode={'cover'}
-        />
-        <View>
-          <Text style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionTwoHeading')}</Text>
-          <Text style={styles.HowItWorksEarningText} numberOfLines={2}>
-            Continue earning upto <Text style={styles.EarnMoreText}>1 LAC per friend</Text> while they play
-          </Text>
+  if (showHowItWorksSection) {
+    return (
+      <View style={styles.HowItWorksContainer}>
+        <Text style={styles.HowItWorksHeading}>{translate('inviteAndEarn.hiw.title')}</Text>
+        <Text style={styles.HowItWorksSubHeading}>
+          Invite friends and <Text style={styles.EarnMoreText}>earn upto 1 LAC</Text> with their every move
+        </Text>
+        <View style={styles.HowItWorksBonusBlock}>
+          <CustomImage
+            source={images['image_refer_hiw_performance']}
+            style={styles.HowItWorksBonusImage}
+            resizeMode={'cover'}
+          />
+          <View>
+            <Text style={styles.HowItWorksText}>{translate('inviteAndEarn.hiw.sectionTwoHeading')}</Text>
+            <Text style={styles.HowItWorksEarningText} numberOfLines={2}>
+              Continue earning upto <Text style={styles.EarnMoreText}>1 LAC per friend</Text> while they play
+            </Text>
+          </View>
+        </View>
+        <View style={styles.HowItWorksFooter}>
+          <CustomTouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
+            <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.gotIt')}</Text>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity
+            style={styles.HowItWorksButton}
+            onPress={() => {
+              setActiveTab('HowItWorks')
+              hideHowItWorksSection()
+            }}
+          >
+            <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.tellMeMore')}</Text>
+          </CustomTouchableOpacity>
         </View>
       </View>
-      <View style={styles.HowItWorksFooter}>
-        <CustomTouchableOpacity style={styles.HowItWorksButton} onPress={hideHowItWorksSection}>
-          <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.gotIt')}</Text>
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity
-          style={styles.HowItWorksButton}
-          onPress={() => {
-            setActiveTab('HowItWorks')
-            hideHowItWorksSection()
-          }}
-        >
-          <Text style={styles.HowItWorksButtonText}>{translate('inviteAndEarn.hiw.tellMeMore')}</Text>
-        </CustomTouchableOpacity>
-      </View>
-    </View>
-  )
+    )
+  } else {
+    return null
+  }
 })
 
 export default HowItWorks
