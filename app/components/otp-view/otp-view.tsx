@@ -65,7 +65,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer(props => {
     React.useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         if (!autoFocussed) return
-        if (isFocused) {
+        if (isFocused && autoFocus.current) {
           autoFocus.current.focus()
         } else {
           // setValue('')
