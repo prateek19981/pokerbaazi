@@ -227,7 +227,7 @@ const ChatItem = memo((props: ChatItemProps) => {
             style={[
               styles.ReplyChatImg,
               {
-                opacity: opacity,
+                opacity,
                 transform: [{ translateX: Animated.subtract(translateX, 30) }],
               },
             ]}
@@ -907,7 +907,7 @@ const PokerModalChatComponent = memo(
                 <Text style={styles.MessageOptionText}>Copy</Text>
               </CustomTouchableOpacity>
             </View>
-            <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
+            <Animated.View style={[styles.InputContainer, { width }]} ref={inputContainerRef}>
               <CustomGradient
                 colors={[colors.palette.grey2B, colors.palette.grey45]}
                 useAngle={true}
@@ -1003,7 +1003,7 @@ const PokerModalChatComponent = memo(
           <CustomImage source={images['image_block_sign']} style={styles.BlockSignImage}/>
           <View style={styles.ChatBlockContainer}>
             <Text style={styles.BlockTitle}>You have been blocked due to Misconduct</Text>
-            <Text style={styles.BlockDescription}>Please wait for 24 hours or contact support.</Text>
+            <Text style={styles.BlockDescription}>Please contact support.</Text>
           </View>
         </View>
         <SwipeModal
