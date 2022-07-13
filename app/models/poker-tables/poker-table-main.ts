@@ -151,6 +151,7 @@ const pokerTableMainActions = (self) => ({
       if (!self.canJoinTables) return null
       // Create new table instance
       const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
 

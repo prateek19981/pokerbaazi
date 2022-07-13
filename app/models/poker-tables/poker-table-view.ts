@@ -17,7 +17,6 @@ const pokerTableProps = {
   lobbyId: types.integer,
   serverId: types.integer,
   serverUrl: types.string,
-  numberOfSeats: types.number
 }
 
 const pokerTableInstances = () => ({
@@ -61,6 +60,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
+
+  /** @param numberOfSeats: {types.number} */
+  numberOfSeats: 0,
 
 })
 
@@ -277,8 +279,12 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
-  setTableClosed(isTableClosed:boolean) {
-    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  setTableClosed(value:boolean) {
+    if (value !== self.isTableClosed) self.isTableClosed = value
+  },
+
+  setNumberOfSeats(value:number) {
+    if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
 })
 

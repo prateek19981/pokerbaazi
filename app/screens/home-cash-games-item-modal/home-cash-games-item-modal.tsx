@@ -22,9 +22,10 @@ import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
 
 const arrFilters = [
-  { title: 'Heads Up', key: 'headsUp' },
-  { title: 'Run it twice', key: 'runItTwice' },
-  { title: 'Hide full tables', key: 'hideFullTables' }
+  // { title: 'Heads Up', key: 'headsUp' },
+  { title: '🔥 Turbo Tables', key: 'turbo' },
+  { title: 'Compulsory Run It Twice', key: 'runItTwice' },
+  { title: 'Hide Full Tables', key: 'hideFullTables' }
 ]
 
 const ITEM_HEIGHT = 65
@@ -43,6 +44,34 @@ enum lobbyId {
 }
 
 const ANIMATION_DURATION = 250
+
+const GameTag = (props:any) => {
+  const { styles, isDark, item } = props
+
+  let showCustomTag = false
+  let imageTag = ''
+  if (item?.isTurbo) {
+    showCustomTag = true
+    imageTag = isDark ? 'image_turbo_tag_dark' : 'image_turbo_tag_light'
+  } else if (item?.maxPlayersCount === 2) {
+    showCustomTag = true
+    imageTag = isDark ? 'image_heads_up_tag_dark' : 'image_heads_up_tag_light'
+  }
+
+  return showCustomTag ? (
+    <View style={styles.TurboContainer}>
+      <CustomImage resizeMode={'contain'} source={images[imageTag]} width={77} height={22}/>
+    </View>
+  ) : null
+}
+
+const GameTagBg = (props:any) => {
+  const { styles, item } = props
+
+  return item?.isTurbo
+    ? <CustomImage resizeMode={'contain'} style={styles.TurboBackgroundImg} source={images['image_turbo_tag_bg']} />
+    : null
+}
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
@@ -156,7 +185,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const currentPlayersCount = item.currentPlayersCount
     const maxPlayersCount = item.maxPlayersCount
     const isRIT = item.runItTwice
-    const isStraddle = item.straddle
+    const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
     const isTurbo = item.isTurbo
@@ -185,19 +214,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       >
         <View style={styles.CardContainer}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
-          {isTurbo && <View style={styles.TurboContainer}>
-            <View style={styles.LowerStrip}/>
-            <CustomImage source={images['image_turbo_tag']} width={57} height={16}/>
-          </View>}
+          <GameTag styles={styles} isDark={isDark} item={item} />
           <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</Text>
             <Text style={styles.TableDetailsValues}>Avg Stack</Text>
-          </View>
-          <View style={styles.TableDetailsContainer}>
-            <View style={styles.TableContentIcon}>
-              {isStraddle && (<CustomImage source={images['straddle_icon']} height={16} width={16}/>)}
-            </View>
-            <Text style={styles.TableDetailsValuesRit}>{isStraddle ? 'Straddle' : '' }</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
@@ -212,14 +232,22 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             <Text style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</Text>
           </View>
           <View style={styles.TableDetailsContainer}>
+            <View style={styles.MinBuyinContainer}>
+              <CustomImage style={styles.MinBuyinIcon} source={images['stakes_icon']} height={18} width={18} />
+              <Text style={styles.TableDetails}>{item?.minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</Text>
+            </View>
+            <Text style={styles.TableDetailsValues}>Min Buy-in</Text>
+          </View>
+          <View style={styles.TableDetailsContainer}>
             <Text style={styles.TableDetails}>
               {item && currentPlayersCount}/{item && maxPlayersCount}
             </Text>
             <Text style={styles.TableDetailsValues}>Players</Text>
           </View>
           <View style={styles.BottomTableDetailsContainer}>
-            <View style={styles.Arrow} onStartShouldSetResponder={() => true} />
+            <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
           </View>
+          <GameTagBg styles={styles} item={item} />
         </View>
       </CardView>
     )
@@ -257,7 +285,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         </>
       )
     }
-    return <ActivityIndicator size="large" animating={true} color={colors.palette.black30} />
+    return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
   }
 
   const renderContent = () => {

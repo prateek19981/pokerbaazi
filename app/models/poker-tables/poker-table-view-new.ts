@@ -57,6 +57,7 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
+  numberOfSeats: 0,
 })
 
 const pokerTableGameState = (self) => ({
@@ -787,8 +788,12 @@ const pokerTableSetActions = (self) => ({
     if (isShiftingTable !== self.isShiftingTable) self.isShiftingTable = isShiftingTable
   },
 
-  setTableClosed(isTableClosed:boolean) {
-    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  setTableClosed(value:boolean) {
+    if (value !== self.isTableClosed) self.isTableClosed = value
+  },
+
+  setNumberOfSeats(value:number) {
+    if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
 })
 

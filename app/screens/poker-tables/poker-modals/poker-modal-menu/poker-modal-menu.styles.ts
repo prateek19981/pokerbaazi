@@ -111,6 +111,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  InfoIconContainer: {
+    marginLeft: 6
+  } as ViewStyle,
+
+  InfoIconContainerHitSlop: {
+    right: 10,
+    bottom: 10,
+    top: 10
+  },
+
   MenuItemText: {
     marginLeft: 17,
     fontSize: 14,

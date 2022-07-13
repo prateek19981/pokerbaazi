@@ -759,7 +759,11 @@ export const images = {
   'image_ftd_release': getSource(require('../../components/how-to-card/assets/image-ftd-release.png')),
   'my_career_score': getSource(require('../../screens/lobby-game-profile/assets/score.png')),
   'my_career_clock': getSource(require('../../screens/lobby-game-profile/assets/clock.png')),
-  'image_turbo_tag': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag.png')),
+  'image_turbo_tag_light': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-light.webp')),
+  'image_turbo_tag_dark': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-dark.webp')),
+  'image_turbo_tag_bg': getSource(require('../../screens/home-cash-games-item-modal/assets/turbo-tag-bg.webp')),
+  'image_heads_up_tag_light': getSource(require('../../screens/home-cash-games-item-modal/assets/heads-up-tag-light.webp')),
+  'image_heads_up_tag_dark': getSource(require('../../screens/home-cash-games-item-modal/assets/heads-up-tag-dark.webp')),
 
   'secure_check': getSource(require('../../screens/guest-login-credentials/assets/secure_check.png')),
   'logo_with_title': getSource(require('../../screens/guest-login-mobile-number/assets/logo_with_title.webp')),
