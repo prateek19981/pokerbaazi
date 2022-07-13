@@ -57,7 +57,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const onOtpSubmitHandler = async (otp) => {
     setIsLoading(true)
     const payload = {
-      'otp': otp,
+      otp,
       'status': twoStepStatus !== 2
     }
     otp && await store.TwoFactorVerificationStore.updateTwoStepVerificationStatus(screenId, payload, () => {
@@ -77,7 +77,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} isModal={true} />
       {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingTwoStepStatus ? (<View style={styles.TwoStepLoader}><LoadProgress visible={true} /></View>)
         : (<View style={styles.CardContainer}>

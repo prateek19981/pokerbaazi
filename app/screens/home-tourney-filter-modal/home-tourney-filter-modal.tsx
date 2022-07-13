@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
+import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
 import { Device } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
@@ -206,22 +206,10 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
   //   )
   // }
 
-  const getLeftComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  )
-
   const getRightComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemRightHeaderContainer} onPress={onClear}>
+    <CustomTouchableOpacity onPress={onClear}>
       <Text style={styles.ClearAllButton}>Clear All</Text>
     </CustomTouchableOpacity>
-  )
-
-  const getCenterComponent = () => (
-    <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>Filters</Text>
-    </View>
   )
 
   const renderFifthFilterSection = () => {
@@ -297,11 +285,11 @@ export const HomeTourneyFilterModal: FunctionComponent<HomeTourneyFilterModalPro
         <View style={styles.CloseHandleContainer} />
       </View>
       <View style={styles.ModalContainer}>
-        <Header
-          leftComponent={getLeftComponent()}
-          centerComponent={getCenterComponent()}
+        <ScreenHeader
+          title={'Filters'}
           rightComponent={getRightComponent()}
           containerStyle={styles.HeaderContainer}
+          isModal={true}
         />
         <View style={styles.FilterCategory}>
           <Animated.View style={styles.FilterOptions}>

@@ -33,6 +33,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     backButtonColor = palette.white,
     titleColor = palette.white,
     barStyle = 'light-content',
+    isModal = false
   } = props
 
   const navigation = useNavigation()
@@ -52,7 +53,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
-      icon='header-back'
+      icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
       size={34}
       color={backButtonColor}
       style={styles.IconBack}
@@ -135,6 +136,9 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       containerStyle={[styles.Container, Device.isAndroid && {
         paddingTop: StatusBar.currentHeight,
         height: 50 + StatusBar.currentHeight,
+      }, Device.isIOS && isModal && {
+        paddingTop: 0,
+        height: 60,
       }, containerStyle]}
       leftComponent={leftComponent || ((avatarImage && Device.isFree) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}

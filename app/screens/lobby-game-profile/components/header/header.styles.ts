@@ -20,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 32,
     width: 32,
     position: 'absolute',
-    top: 52,
+    top: 22,
     left: 22,
     zIndex: 12
   } as ViewStyle,
@@ -113,7 +113,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 24,
     marginTop: 4,
     position: 'absolute',
-    top: 52,
+    top: 22,
     left: 0,
     right: 0,
     textAlign: 'center'

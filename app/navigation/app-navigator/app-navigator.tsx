@@ -317,7 +317,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='DrawerHandHistory' component={Screens.DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistorySession' component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='DrawerMyCareer' component={Screens.LobbyGameProfile} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='DrawerMyCareer' component={Screens.LobbyGameProfile} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='DrawerAddEmail' component={Screens.DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierPaymentStatus' component={Screens.CashierPaymentStatus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierNetBanking' component={Screens.CashierNetBanking} options={styles.mainScreenConfig}/>
@@ -337,9 +337,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='PostSignupBonus' component={Screens.PostSignupBonus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-        <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>

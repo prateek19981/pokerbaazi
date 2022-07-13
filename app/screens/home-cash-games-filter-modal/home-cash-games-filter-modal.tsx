@@ -9,7 +9,7 @@ import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
 import { Device } from '@utils'
-import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, Header } from '@components'
+import { CheckBox, CustomSafeAreaView, CustomTouchableOpacity, ScreenHeader } from '@components'
 
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
@@ -241,22 +241,10 @@ export const HomeCashGamesFilterModal = observer(() => {
     return <View />
   }
 
-  const getLeftComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  )
-
   const getRightComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemRightHeaderContainer} onPress={onClear}>
+    <CustomTouchableOpacity onPress={onClear}>
       <Text style={styles.ClearAllButton}>Clear All</Text>
     </CustomTouchableOpacity>
-  )
-
-  const getCenterComponent = () => (
-    <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>Filters</Text>
-    </View>
   )
 
   const getSelectedGameType = () => {
@@ -272,11 +260,11 @@ export const HomeCashGamesFilterModal = observer(() => {
         <View style={styles.CloseHandleContainer} />
       </View>
       <View style={styles.ContentContainer}>
-        <Header
-          leftComponent={getLeftComponent()}
-          centerComponent={getCenterComponent()}
+        <ScreenHeader
+          title={'Filters'}
           rightComponent={getRightComponent()}
           containerStyle={styles.HeaderContainer}
+          isModal={true}
         />
 
         <View style={styles.FilterCategory}>

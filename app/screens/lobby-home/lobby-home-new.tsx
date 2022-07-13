@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl } from 'react-native'
+import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl, StatusBar } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
@@ -191,6 +191,15 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       isInitialDataFetched.current = true
     }
   }, [isFocused])
+
+  useEffect(() => {
+    StatusBar.setBarStyle(
+      isFocused
+        ? (isDark ? 'light-content' : 'dark-content')
+        : 'light-content',
+      false
+    )
+  }, [isFocused, isDark])
 
   useEffect(() => {
     if (isLoaded) {
@@ -629,7 +638,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               containerStyle={styles.HeaderContainer}
               showUsername={!specialThemeAnthemConfig?.enabled}
               leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-              barStyle={'light-content'}
+              barStyle={isDark ? 'light-content' : 'dark-content'}
             />
             {renderHomeScreen()}
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (

@@ -54,6 +54,7 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
         containerStyle={styles.HeaderContainer}
         title={'App Appearance'}
         titleColor={colors.headerTitleColor}
+        isModal={true}
       />
       <View style={styles.ThemeSection}>
         <CardView style={styles.CardView}>

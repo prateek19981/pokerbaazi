@@ -3,7 +3,13 @@ import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text,
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, Header, IconHighlightActiveTable } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomTouchableOpacity,
+  IconHighlightActiveTable,
+  ScreenHeader,
+} from '@components'
 import {
   AudioPlayer,
   convertNumberToCommasKLC,
@@ -156,24 +162,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     }
   }, [])
 
-  const getLeftComponent = () => (
-    <CustomTouchableOpacity style={styles.ItemLeftHeaderContainer} onPress={() => navigation.goBack()}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  )
-
   const getRightComponent = () => (
-    <View style={styles.ItemRightHeaderContainer}>
-      <Text style={styles.RightComponent}>
-        {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
-      </Text>
-    </View>
-  )
-
-  const getCenterComponent = () => (
-    <View style={styles.ItemCenterHeaderContainer}>
-      <Text style={styles.TitleText}>{gameTitle}</Text>
-    </View>
+    <Text style={styles.RightComponent}>
+      {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : `No table`}
+    </Text>
   )
 
   const getItemLayout = useCallback((data, index) => {
@@ -358,11 +350,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   return (
     <View style={styles.Container}>
-      <Header
-        leftComponent={getLeftComponent()}
-        centerComponent={getCenterComponent()}
+      <ScreenHeader
         rightComponent={getRightComponent()}
+        title={gameTitle}
         containerStyle={styles.HeaderContainer}
+        isModal={true}
       />
       <View style={styles.ContentContainer}>
         <View style={styles.ModalWrapper}>
