@@ -32,6 +32,7 @@ import { GetReferralList } from '../api-invokes/get-referrallist'
 import { GetWithdrawableBalance } from '../api-invokes/get-withdrawable-balance'
 import { PostWithdrawAmount } from '../api-invokes/post-withdraw-amount'
 import { PutDepositLimitData } from '../api-invokes/put-deposit-limit-data'
+import { PostDeclarationForm } from '../api-invokes/post-declaration-form'
 import { PutResponsibleGamingData } from '../api-invokes/put-responsible-gaming-data'
 import { SendOTP } from '../api-invokes/send-otp'
 import { UpdateTwoStepVerificationStatus } from '../api-invokes/update-two-step-verification-status'
@@ -141,6 +142,7 @@ import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournamen
 import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
+import { PostPokerBreakOTPVerify } from '../api-invokes/get-poker-break-otp-verify'
 
 /**
  * Manages all requests to the API.
@@ -207,6 +209,13 @@ export class Api {
   }
 
   /**
+   * Verify OTP for self exclursion
+   */
+  static async postPokerBreakOTPVerify(params: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostPokerBreakOTPVerify().invoke(params)
+  }
+
+  /**
    * Get payment gateway data
    */
   static async getPaymentGateway(): Promise<Types.APIResult> {
@@ -235,6 +244,13 @@ export class Api {
    */
   static async putDepositLimitData(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new PutDepositLimitData().invoke(payload)
+  }
+
+  /**
+   * Post declaration form image
+   */
+  static async postDeclarationForm(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostDeclarationForm().invoke(payload)
   }
 
   /**

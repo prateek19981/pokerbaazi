@@ -38,6 +38,7 @@ export const API_PATH = {
   /* Uses msc api endpoint */
   CASHIER_BALANCES: '/user/cashier/balances',
   CHANGE_DEPOSIT_LIMIT: '/user/responsible-gaming/deposit-limit',
+  POST_DECLARATION_FORM: '/user/responsible-gaming/upload',
   CHANGE_POKER_BREAK: '/user/responsible-gaming',
   CHANGE_TWO_STEP_VERIFICATION: '/user/change-two-step',
   LOGIN: '/user/login',
@@ -46,6 +47,7 @@ export const API_PATH = {
   RETRIEVE_KYC_STATUS: '/user/kyc/status',
   RETRIEVE_KYC_URL: '/user/kyc/init',
   RETRIEVE_POKER_BREAK: '/user/responsible-gaming',
+  VERIFY_OTP_POKER_BREAK: '/user/responsible-gaming/verify-otp',
   RETRIEVE_PROFILE: '/user/profile',
   UPDATE_ACCOUNT_DETAILS: '/user/kyc/verify-bank-acc',
   UPDATE_DOC_DETAILS: '/user/kyc/verify-doc',

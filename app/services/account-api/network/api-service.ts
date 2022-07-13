@@ -420,8 +420,8 @@ class ApiService {
         baseURL: options?.baseURL,
         cancelToken: source.token,
         headers: API_CONFIG.headers,
+        transformRequest: (data, headers) => options?.transformRequest ? options.transformRequest(data, headers) : data,
         transformResponse: (res) => responseTransformer(res, options?.transformResponse),
-
         // validateStatus returns the response in case of error
         validateStatus: () => true,
       }).then((response) => {

@@ -290,7 +290,9 @@
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
     "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
-    "somethingWentWrong": "Something went wrong. Please try again"
+    "somethingWentWrong": "Something went wrong. Please try again",
+    "confirmLimitChangesHeader": "Confirm Limit changes.",
+    "confirmLimitChangesMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same."
   },
 
   "authApi": {
@@ -842,5 +844,15 @@
   "zoomGame": {
     "startingZoom":"Zoom starting",
     "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
+  },
+
+  "responsibleGaming": {
+    "depositLimitChangeHeader": "Confirm Limit changes",
+    "depositLimitChangeMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
+    "depositLimitChangeRequestedHeader": "Request submitted",
+    "depositLimitChangeRequestedMessage": "Your request to increase daily limit had been successfull, we’ll update you soon regarding the same via email.",
+    "responsibleGamingDeclaration": {
+      "depositLimit": "I acknowledge that I have been playing poker(a ‘games of skill’) on PokerBaazi and have acquired the requisite skill set to play.\nI  declare  &  affirm  that  I  have  appropriate  financial  standing  to  play  on PokerBaazi with such increased deposit limit and doing so will not have any negative impact on my personal life and relations.\nI understand the financial and other risks that may be involved in playing poker as a ‘games of skill’ with such increased deposit limit on  PokerBaazi.I affirm  that  I  will  not  hold  PokerBaazi/  Baazi  Networks  Private  Limited responsible in any manner for any financial loss(es) and any other loss(es)that I might incur while playing with such increased deposit limit on PokerBaazi.\nI  further  declare  and  affirm  that  I  am  well-versed  and  updatedwith  the Responsible Gaming guidelines read with Terms & Conditions (Terms of Use), Privacy  Policy  and  all  other  rules,  regulations  that  are  uploaded  on PokerBaazi.\nI, thereby, knowingly, unequivocally and voluntarily affirm that I am giving this  Declaration  without  any  pressure  or  coercion  from  PokerBaazi/Baazi Networks  Private  Limited  andthe  contents  of  this  Declaration shall  be considered to be final & binding upon emailing this Declaration."
+    }
   }
 }

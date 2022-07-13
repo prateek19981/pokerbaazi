@@ -206,7 +206,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 18,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green22,
     width: '50%',
     alignSelf: 'center'
   } as ViewStyle,
@@ -243,5 +243,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.inverseWhiteBlackColor,
     paddingTop: 15,
     paddingBottom: 20
-  } as ViewStyle
+  } as ViewStyle,
+
+  CancelButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.greyFC
+  } as ViewStyle,
+
+  CancelText: {
+    color: colors.palette.greyFC
+  } as TextStyle,
 })
