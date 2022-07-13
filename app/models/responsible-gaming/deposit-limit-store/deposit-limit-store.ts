@@ -187,7 +187,7 @@ const actions = self => ({
         weekly_amt_limit: updatedLimit['Transaction amount/week'],
         weekly_no_of_trans: updatedLimit['Transaction count/week'],
       }
-      if (response?.status === 'success') {
+      if (response?.kind === 'ok') {
         self.updateDepositLimit(payload)
       } else {
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
