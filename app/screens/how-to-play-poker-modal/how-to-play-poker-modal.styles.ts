@@ -75,13 +75,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginHorizontal: 32,
     } as ViewStyle,
 
-    SkipTutorial: {
-      color: colors.palette.white,
-      fontSize: 16,
-      lineHeight: 20,
-      letterSpacing: 0.5
-    } as TextStyle,
-
     StartLearnButton: {
       alignSelf: 'center',
       shadowColor: colors.palette.shadowColor,

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
@@ -97,19 +97,24 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     }
   }, [currentImageIndex])
 
-  const closeTutorial = useRef(() => {
+  const closeTutorial = useRef((isSkipping) => {
+    if (isSkipping) {
+      const eventData = { screenNumber: currentImageIndexRef.current }
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+      trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+    } else {
+      trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore)
+    }
     navigation.goBack()
   }).current
 
-  const onSkipPress = useRef(() => {
-    closeTutorial()
-    const eventData = { screenNumber: currentImageIndexRef.current }
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
-    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_POKER_SKIPPED, store.AuthStore, eventData)
-  }).current
+  const onSkipPress = () => {
+    closeTutorial(!isLastItem)
+  }
 
   const onOpenTablesPress = useRef(() => {
-    closeTutorial()
+    closeTutorial(false)
     navigation.navigate('HomePracticeGames', { tab: 'TAB2' })
   }).current
 
@@ -124,8 +129,15 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   useEffect(() => {
     const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
 
-    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
-    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_POKER_STARTED, store.AuthStore, { source })
+    trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
+    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
+    return () => {
+      if (!isLastItem) {
+        const eventData = { screenNumber: currentImageIndexRef.current }
+        trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+        trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
+      }
+    }
   }, [])
 
   const TutorialComponent = useMemo(() => {
@@ -191,9 +203,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
         {
           isFirstItem ? (
             <View style={styles.FirstScreenButtonContainer}>
-              <Text style={styles.SkipTutorial} onPress={onSkipPress}>Skip Tutorial</Text>
               <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
-                <CustomImage source={images['learn_and_earn_button']} width={151} height={40} />
+                <CustomImage source={images['start_tutorial']} width={333} height={52} />
               </CustomTouchableOpacity>
             </View>
           ) : isLastItem ? (
