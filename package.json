@@ -26,10 +26,11 @@
     "test": "jest",
     "adb": "adb reverse tcp:9090 tcp:9090 && adb reverse tcp:3000 tcp:3000 && adb reverse tcp:9001 tcp:9001 && adb reverse tcp:8081 tcp:8081",
     "reset": "./bin/reset.sh",
+    "resize": "./assets/resize.sh",
+    "clean": "./bin/clean.sh",
     "deploy": "node ./bin/deploy.mjs",
     "splash": "node ./bin/splash.js",
-    "resize": "./assets/resize.sh",
-    "clean": "./bin/clean.sh"
+    "images": "node ./bin/images.mjs"
   },
   "dependencies": {
     "@baazi-games/js-common-utils": "0.2.3",
