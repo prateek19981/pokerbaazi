@@ -781,7 +781,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.commonMessage.current?.hide()
       }
       else if (event === 'table-details-show-leaderboard-data') {
-        params = { ...params, table, bigBlind: gameState?.state?.gameBigBlind }
+        params = { ...params, table, bigBlind: gameState?.state?.gameBigBlind, userSeated: gameState?.state?.userSeated }
         blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {

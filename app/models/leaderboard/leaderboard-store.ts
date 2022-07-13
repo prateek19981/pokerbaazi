@@ -257,13 +257,13 @@ export const LeaderboardModel = types
         self.updateLeaderboardTypeDetails('cash')
         const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
         const { paidPlaces, userData } = leaderboard
-        const promotionType = self.selectedCashPromotion?.promotionType?.replace('_',' ')
+        const promotionName = self.selectedCashPromotion?.promotionName
         
         data = { 
           ...data,
           paidPlaces: paidPlaces || 0,
           userRank: userData?.rank || 0,
-          promotionType: promotionType || '',
+          promotionName: promotionName || '',
         }
       }
       return data

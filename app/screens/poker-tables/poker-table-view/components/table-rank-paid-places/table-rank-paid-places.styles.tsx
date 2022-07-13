@@ -10,14 +10,15 @@ export const styles = StyleSheet.create({
   CashRoyaleBackground: {
     marginTop: 6 * Device.tableScale,
     height: 16 * Device.tableScale,
+    width: Device.screenWidth / 3.2,
+    alignItems: 'center',
     justifyContent: 'center',
   },
 
-  PromotionType: {
+  promotionName: {
     color: colors.palette.yellow3D,
     fontSize: 10,
     fontFamily: fonts.regular,
-    textTransform: 'uppercase',
   },
 
   RankAndTotalPaid: {

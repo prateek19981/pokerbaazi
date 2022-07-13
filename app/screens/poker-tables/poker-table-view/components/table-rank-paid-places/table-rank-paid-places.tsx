@@ -13,18 +13,18 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   const rankTextRef = useRef<TextInput>(null)
   const rankValueRef = useRef<TextInput>(null)
   const paidPlacesRef = useRef<TextInput>(null)
-  const promotionTypeRef = useRef<TextInput>(null)
+  const promotionNameRef = useRef<TextInput>(null)
 
   useEffect(()=>{
       rankRef.current.setNativeProps({ display: 'none' })
   },[])
 
   const setLeaderboardData = useRef((leaderboardData) => {
-    const { userRank, paidPlaces, promotionType } = leaderboardData
-    if (userRank) {
+    const { userRank, paidPlaces, promotionName, userSeated } = leaderboardData
+    if (userRank && userSeated) {
       rankTextRef.current.setNativeProps({ text: `Rank` })
       rankValueRef.current.setNativeProps({ text: `${userRank}` })
-      promotionTypeRef.current.setNativeProps({ text: `${promotionType || ''}` })
+      promotionNameRef.current.setNativeProps({ text: `${promotionName.toUpperCase() || ''}` })
       rankRef.current.setNativeProps({ display: 'flex' })
     } else {
       rankRef.current.setNativeProps({ display: 'none' })
@@ -41,7 +41,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   return (
     <View style={styles.Center} ref={rankRef}>
       <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
-        <TextInput ref={promotionTypeRef} style={styles.PromotionType} />
+        <TextInput ref={promotionNameRef} style={styles.promotionName} />
       </CustomImageBackground>
       <View style={styles.RankAndTotalPaid}>
         <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} />
