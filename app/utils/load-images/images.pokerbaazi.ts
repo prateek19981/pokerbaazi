@@ -782,7 +782,7 @@ export const images = {
   'close_icon': getSource(require('../../components/video-home/assets/close-icon.webp')),
   'full_screen_icon': getSource(require('../../components/video-home/assets/full-screen-icon.webp')),
 
-  'learn_and_earn_button': getSource(require('../../screens/how-to-play-poker-modal/assets/learn-earn-button.webp')),
+  'start_tutorial': getSource(require('../../screens/how-to-play-poker-modal/assets/start-tutorial.webp')),
   'image_poker_learning_previous': getSource(require('../../screens/how-to-play-poker-modal/assets/previous.webp')),
   'image_poker_learning_next': getSource(require('../../screens/how-to-play-poker-modal/assets/next.webp')),
   'tutorial_page_1': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-1.webp')),
