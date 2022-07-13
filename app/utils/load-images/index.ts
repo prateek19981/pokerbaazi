@@ -73,7 +73,7 @@ export const initRemoteImages = () => {
   })
 }
 
-export const NUMBER_OF_AVATARS = 27
+export const NUMBER_OF_AVATARS = 25
 
 export const getAvatarId = (avatarId = 1) => {
   if (typeof avatarId === 'string') {
