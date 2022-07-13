@@ -114,6 +114,15 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
+          <CustomTouchableOpacity
+            style={styles.Button}
+            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'Baazi Fair Play' })}
+          >
+            <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
+            <Text style={styles.MenuItemText}>RNG Certificate</Text>
+          </CustomTouchableOpacity>
+        )}
+        {Device.isFull && (
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
             <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>Hand History</Text>
@@ -121,7 +130,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         )}
         <CustomTouchableOpacity
           style={styles.Button}
-          onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false, })}
+          onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}
         >
           <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
@@ -134,12 +143,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <>
             <CustomTouchableOpacity
               style={styles.Button}
-              onPress={() =>
-                onPressNavigateToScreen('BrowserView', {
-                  uri: config.HOW_TO_PLAY_POKER,
-                  title: 'How To Play Poker',
-                })
-              }
+              onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' })}
             >
               <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
               <Text style={styles.MenuItemText}>How To Play Poker</Text>
