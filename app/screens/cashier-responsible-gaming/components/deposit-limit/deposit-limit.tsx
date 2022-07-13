@@ -284,6 +284,41 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     },
   ]
 
+  const showIncreaseLimitConfirmPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.confirmLimitChangesHeader',
+      message: 'responsibleGaming.confirmLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelButton, text: styles.CancelText },
+        },
+        {
+          actionText: 'AGREE',
+          action: () => postDepositLimitData(screenId),
+        },
+      ],
+    })
+  }
+  const showIncreaseLimitSurityPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.surityLimitChangesHeader',
+      message: 'responsibleGaming.surityLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'OKAY',
+          action: () => showIncreaseLimitConfirmPopup(),
+        },
+      ],
+    })
+  }
+
   const saveUpdatedLimit = () => {
     let hasError = false
     let hasChanges = false
@@ -296,20 +331,15 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       })
     })
     if (!hasError && hasChanges) {
-      /*
-      {"limitPerDay": {"depositLimitAmount": "75005", "numberOfTransactions": "10"}, "limitPerMonth": {"depositLimitAmount": "1800120", "numberOfTransactions": "120"}, "limitPerTransaction": {"depositLimitAmount": "16050", "numberOfTransactions": "1"}, "limitPerWeek": {"depositLimitAmount": "450030", "numberOfTransactions": "40"}}
-      */
-
-      console.log('on submit: ', depositLevel, editStore.limitPerDay.depositLimitAmount)
       let showDeclarationForm = false
       switch (depositLevel) {
         case 'CAT A': {
-          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
+          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 6))
             showDeclarationForm = true
           break
         }
         case 'CAT B': {
-          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
+          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 6))
             showDeclarationForm = true
           break
         }
@@ -320,25 +350,10 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       }
       setEditableBoolean(DEFAULT_EDIT_STATE)
       showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
-        : store.ToasterStore.showDialog({
-          id: 'screenId',
-          status: DIALOG_STATE.REQUESTED,
-          header: 'accountApi.confirmLimitChangesHeader',
-          message: 'accountApi.confirmLimitChangesMessage',
-          note: null,
-          buttons: [
-            {
-              actionText: 'CANCEL',
-              style: { button: styles.CancelButton, text: styles.CancelText },
-            },
-            {
-              actionText: 'AGREE',
-              action: () => postDepositLimitData(screenId),
-            },
-          ]
-        })
+        : showIncreaseLimitSurityPopup()
     }
   }
+
 
   const hasValueChanged = () => {
     let hasChanges = false

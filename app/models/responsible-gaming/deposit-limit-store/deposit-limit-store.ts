@@ -215,7 +215,7 @@ const actions = self => ({
     const WEEK_LOWER_THAN_PER_DAY = 'weekLowerThanPerDay'
     const MONTH_LOWER_THAN_WEEK = 'monthLowerThanWeek'
     const minValue = 0
-    const maxValue = 500000
+    const maxValue = 1000000
     const config = {
       numberOfTransactions: {
         NUMBER_OF_DAY_IN_WEEK: 4,
