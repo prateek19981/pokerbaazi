@@ -3,15 +3,16 @@ import { Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { Icon, useTheme } from '@theme'
-import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { TourneyListItem } from '../tourney-list-item'
-import { RecyclerView, LayoutProvider } from '../recycler-view'
+// import { RecyclerView, LayoutProvider } from '../recycler-view'
 
 import { makeStyles } from './tourney-list.styles'
 import { TourneysListProps } from './tourney-list.props'
+import { CustomFlashlist } from '../custom-flashlist'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -28,11 +29,11 @@ const titleDetails = [
   { title: 'Started/Finished', icon: 'started-finished-icon' }
 ]
 
-const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
-const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
+// const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
+// const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
 
-const TITLE_HEIGHT = 25 + 8 // height + marginVertical
-const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
+// const TITLE_HEIGHT = 25 + 8 // height + marginVertical
+// const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
@@ -159,22 +160,32 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     )
   }
 
-  const layoutProvider = useMemo(() => new LayoutProvider(
-    (index) => data[index]?.itemType,
-    (type, dim) => {
-      dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
-      dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-    }), [data])
+  // const layoutProvider = useMemo(() => new LayoutProvider(
+  //   (index) => data[index]?.itemType,
+  //   (type, dim) => {
+  //     dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
+  //     dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
+  //   }), [data])
 
   return (
     <View style={styles.Container}>
-      <RecyclerView
+      {/* <RecyclerView
         isLoading={isPlaceholderVisible}
         data={data}
         layoutProvider={layoutProvider}
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}
+        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
+        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+      /> */}
+      <CustomFlashlist
+        isLoading={isPlaceholderVisible}
+        data={data}
+        renderItem={renderItem}
+        isRefreshing={isRefreshing}
+        onRefresh={onRefresh}
+        keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
       />
