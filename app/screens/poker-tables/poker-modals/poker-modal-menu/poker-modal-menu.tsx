@@ -176,6 +176,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     commonModalRef.current?.hide()
   }
 
+  const onInfoIconPress = (messageKey, headerKey) => {
+    if (commonModalRef?.current) {
+      commonModalRef.current.show({
+        message: translate(messageKey),
+        header: translate(headerKey),
+        buttons: [
+          { label: 'Okay', handler: hideCommonModal },
+        ],
+      })
+    }
+  }
+
   const leaveSeatHandler = async () => {
     hideCommonModal()
     gameState.setState(table.activeTable.roomId, {
@@ -560,6 +572,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Straddle</Text>
+              <CustomTouchableOpacity onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')} style={styles.InfoIconContainer} hitSlop={styles.InfoIconContainerHitSlop}>
+                <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
+              </CustomTouchableOpacity>
             </View>
             <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
           </CustomTouchableOpacity>
