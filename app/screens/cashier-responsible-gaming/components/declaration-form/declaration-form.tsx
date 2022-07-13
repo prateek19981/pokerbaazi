@@ -54,8 +54,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
   const onSubmit = useRef(() => {
     CaptureShot.captureRef(containerRef.current, {
       format: 'jpg',
-      quality: 0.7,
-      snapshotContentContainer: true
+      quality: 0.7
 
     }).then(async (uri: string) => {
       setLoading(true)
@@ -74,33 +73,35 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
     <>
       <ScreenHeader title={'Declaration Form'} />
       <CaptureShot.ViewShot style={styles.Container}>
-        <ScrollView ref={containerRef} style={styles.ScrollView} contentContainerStyle={styles.ScrollViewContentContainer} showsVerticalScrollIndicator={false}>
-          <Text style={styles.DeclarationText}>
-            I <Text style={styles.UserText}>{firstName + ' ' + lastName}</Text> known via username
-            <Text style={styles.UserText}> {userNickname}</Text> here by declare that I am increasing below limit(s) to
-          </Text>
-          <View style={styles.DataList}>
-            {
-              updatedLimitsKeys.map((key, index) => (
-                <View key={key} style={index === updatedLimitsKeys.length - 1 ? styles.DataContainerNoBorder : styles.DataContainer}>
-                  <Text style={styles.DataKey}>{key}</Text>
-                  <Text style={styles.DataText}>₹{addCommasToNumber(updatedLimits[key])}</Text>
-                </View>
-              ))
-            }
-          </View>
-          <View style={styles.TermsContainer}>
-            <Text style={styles.TermsTitle}>Terms and conditions</Text>
-            <Text style={styles.TermsText}>
-              {translate(`responsibleGaming.responsibleGamingDeclaration.depositLimit`)}
+        <ScrollView style={styles.ScrollView}>
+          <View style={styles.SubContainer} ref={containerRef} collapsable={false}>
+            <Text style={styles.DeclarationText}>
+              I <Text style={styles.UserText}>{firstName + ' ' + lastName}</Text> known via username
+              <Text style={styles.UserText}> {userNickname}</Text> here by declare that I am increasing below limit(s) to
             </Text>
-            <View style={styles.CheckBoxContainer}>
-              <CustomTouchableOpacity onPress={() => setAcceptedTerms((prev) => !prev)} style={styles.CheckBox}>
-                {acceptedTerms ? <View style={styles.Check} /> : null}
-              </CustomTouchableOpacity>
-              <Text style={styles.AcceptText}>
-                I <Text style={styles.BoldText}>{firstName + ' ' + lastName}</Text>, have read and agreed to terms and conditions.
+            <View style={styles.DataList}>
+              {
+                updatedLimitsKeys.map((key, index) => (
+                  <View key={key} style={index === updatedLimitsKeys.length - 1 ? styles.DataContainerNoBorder : styles.DataContainer}>
+                    <Text style={styles.DataKey}>{key}</Text>
+                    <Text style={styles.DataText}>₹{addCommasToNumber(updatedLimits[key])}</Text>
+                  </View>
+                ))
+              }
+            </View>
+            <View style={styles.TermsContainer}>
+              <Text style={styles.TermsTitle}>Terms and conditions</Text>
+              <Text style={styles.TermsText}>
+                {translate(`responsibleGaming.responsibleGamingDeclaration.depositLimit`)}
               </Text>
+              <View style={styles.CheckBoxContainer}>
+                <CustomTouchableOpacity onPress={() => setAcceptedTerms((prev) => !prev)} style={styles.CheckBox}>
+                  {acceptedTerms ? <View style={styles.Check} /> : null}
+                </CustomTouchableOpacity>
+                <Text style={styles.AcceptText}>
+                  I <Text style={styles.BoldText}>{firstName + ' ' + lastName}</Text>, have read and agreed to terms and conditions.
+                </Text>
+              </View>
             </View>
           </View>
         </ScrollView>

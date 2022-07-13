@@ -11,9 +11,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  ScrollViewContentContainer: {
+  SubContainer: {
     paddingHorizontal: 16,
-    paddingVertical: 16
+    paddingVertical: 16,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   LoaderContainer: {
