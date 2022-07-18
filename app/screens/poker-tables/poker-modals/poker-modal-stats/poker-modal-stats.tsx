@@ -2,7 +2,7 @@ import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef,
 import { ActivityIndicator, Text, View } from 'react-native'
 
 import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, FlatList, getPercent, images } from '@utils'
+import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -197,7 +197,7 @@ const PokerModalStatsComponent = memo(
             {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
           </Text>
           <Text numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
-            {convertNumberToCommasKLC(item.buyIn, false, true, false)}
+            {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
           </Text>
           <Text
             numberOfLines={1}
