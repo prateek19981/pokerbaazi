@@ -142,7 +142,6 @@ import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournamen
 import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
-import { PostPokerBreakOTPVerify } from '../api-invokes/get-poker-break-otp-verify'
 
 /**
  * Manages all requests to the API.
@@ -206,13 +205,6 @@ export class Api {
    */
   static async getPokerBreakData(): Promise<Types.APIResult> {
     return new GetPokerBreakData().invoke()
-  }
-
-  /**
-   * Verify OTP for self exclursion
-   */
-  static async postPokerBreakOTPVerify(params: Types.ObjectInterface): Promise<Types.APIResult> {
-    return new PostPokerBreakOTPVerify().invoke(params)
   }
 
   /**

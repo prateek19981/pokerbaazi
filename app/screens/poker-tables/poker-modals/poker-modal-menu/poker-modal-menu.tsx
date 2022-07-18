@@ -567,7 +567,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             )
           })}
 
-        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && (
+        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && !gameState?.state?.isSitOut && gameState?.state?.userInGame && (
           <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />

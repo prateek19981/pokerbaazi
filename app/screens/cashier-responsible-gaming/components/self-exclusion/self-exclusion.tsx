@@ -8,6 +8,7 @@ import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
 
 import { makeStyles } from './self-exclusion.styles'
+import { DIALOG_STATE } from '@constants'
 
 const CUSTOM = 'c'
 
@@ -25,7 +26,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { pokerBreakOptionList, selectedOption, isSelfExcluded, isOtpVerified } = store.ResponsibleGamingStore.PokerBreakStore
+  const {
+    pokerBreakOptionList,
+    selectedOption,
+    isSelfExcluded,
+    isOtpVerified,
+  } = store.ResponsibleGamingStore.PokerBreakStore
   const authDetails = store.AuthStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { personalInformation } = store.UserStore
@@ -62,12 +68,48 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   }
 
   const otpRequest = () => {
-    const payload = { 'send_for': 'poker-break' }
+    let sentTo
+    personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
+    const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
     !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
+  }
+  const showSuccessPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.SUCCESS,
+      message: 'responsibleGaming.successPokerBreakMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'OKAY',
+          action: () => {
+            store.ResponsibleGamingStore.PokerBreakStore.updateSelfExclusionStatus(false)
+            authDetails.logout()
+          },
+        },
+      ],
+    })
   }
 
   const onSubmit = () => {
-    isButtonClickable && otpRequest()
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.confirmPokerBreakHeader',
+      message: 'responsibleGaming.confirmPokerBreakMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'I AGREE, GET OTP',
+          action: () => isButtonClickable && otpRequest(),
+        },
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelButton, text: styles.CancelText },
+        },
+
+      ],
+    })
     // store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData('SelfExclusion', dateFormatToSave(date))
   }
 
@@ -93,8 +135,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
 
   useEffect(() => {
     if (isSelfExcluded) {
-      store.ResponsibleGamingStore.PokerBreakStore.updateSelfExclusionStatus(false)
-      authDetails.logout()
+      showSuccessPopup()
     }
   }, [isSelfExcluded])
 

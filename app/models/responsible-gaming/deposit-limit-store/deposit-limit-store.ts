@@ -155,8 +155,19 @@ const actions = self => ({
     }
   }),
 
-  updateDepositLimit: flow(function *(payload) {
+  updateDepositLimit: flow(function *(updatedLimit:any) {
     try {
+      const payload = {
+        daily_amt_limit: updatedLimit['Transaction amount/day'],
+        daily_no_of_trans: updatedLimit['Transaction count/day'],
+        // declaration_form: 'declarationFormFileName',
+        monthly_amt_limit: updatedLimit['Transaction amount/month'],
+        monthly_no_of_trans: updatedLimit['Transaction count/month'],
+        operation_type: "increase",
+        transaction_amt_limit: updatedLimit['Transaction amount'],
+        weekly_amt_limit: updatedLimit['Transaction amount/week'],
+        weekly_no_of_trans: updatedLimit['Transaction count/week'],
+      }
       yield Api.putDepositLimitData(payload)
       self.rootStore.ToasterStore.showDialog({
         id: 'DeclarationForm',
@@ -168,31 +179,6 @@ const actions = self => ({
       })
     }
     catch (error) {
-      self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
-    }
-  }),
-
-  postDeclarationImage: flow(function*(imageUri:string, updatedLimit:any) {
-    try {
-      const declarationFormFileName = `${self.rootStore.AuthStore.userNickname}_${getFormattedDate(Date.now(), DATE_FORMAT.YYYY_MM_DD_HH_mm_ss_)}.jpg`
-      const response = yield Api.postDeclarationForm({ imageUri, fileName: declarationFormFileName })
-      const payload = {
-        daily_amt_limit: updatedLimit['Transaction amount/day'],
-        daily_no_of_trans: updatedLimit['Transaction count/day'],
-        declaration_form: declarationFormFileName,
-        monthly_amt_limit: updatedLimit['Transaction amount/month'],
-        monthly_no_of_trans: updatedLimit['Transaction count/month'],
-        operation_type: "increase",
-        transaction_amt_limit: updatedLimit['Transaction amount'],
-        weekly_amt_limit: updatedLimit['Transaction amount/week'],
-        weekly_no_of_trans: updatedLimit['Transaction count/week'],
-      }
-      if (response?.kind === 'ok') {
-        self.updateDepositLimit(payload)
-      } else {
-        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
-      }
-    } catch (error) {
       self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
     }
   }),

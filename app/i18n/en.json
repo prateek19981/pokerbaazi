@@ -290,7 +290,7 @@
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
     "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
-    "somethingWentWrong": "Something went wrong. Please try again",
+    "somethingWentWrong": "Something went wrong. Please try again"
   },
 
   "authApi": {
@@ -856,7 +856,11 @@
     },
     "confirmLimitChangesHeader": "Confirm Limit changes.",
     "confirmLimitChangesMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
+    "confirmPokerBreakHeader": "Are you sure, you want a break?",
+    "confirmPokerBreakMessage": "Please note during this period, you will be unable to access your PokerBaazi client. Your time-out will be irreversible for the selected duration",
+    "successPokerBreakMessage": "Your poker break has been successfully enabled",
     "surityLimitChangesHeader": "Are you sure, you want to change limit?",
     "surityLimitChangesMessage": "Please, note that once you change the limit, you will be restricted to play the games only within those limits."
+
   }
 }

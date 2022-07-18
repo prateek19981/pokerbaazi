@@ -58,22 +58,6 @@ export const PokerBreakModel = types
       }
     })
 
-    const verifyPokerBreakOTP = flow(function* (screenId: string, otp:number) {
-      const params = {
-        'otp': otp,
-      }
-      try {
-        self.isOtpVerifying = true
-        self.isOtpVerified = false
-        const data = yield Api.postPokerBreakOTPVerify(params)
-        self.isOtpVerifying = false
-        self.isOtpVerified = true
-      } catch (error) {
-        self.isOtpVerifying = false
-        self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
-      }
-    })
-
     const postPokerBreakData = flow(function* (screenId: string, customDate: string, otp: number) {
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
@@ -107,6 +91,5 @@ export const PokerBreakModel = types
       postPokerBreakData,
       onCancelClick,
       updateSelfExclusionStatus,
-      verifyPokerBreakOTP
     }
   })

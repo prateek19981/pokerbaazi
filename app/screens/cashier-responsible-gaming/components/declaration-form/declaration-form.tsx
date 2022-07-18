@@ -8,8 +8,6 @@ import { addCommasToNumber, CaptureShot } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { SnackbarStatus } from '@constants'
-import { Sentry } from '@services'
 
 import { makeStyles } from './declaration-form.styles'
 
@@ -52,19 +50,8 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
   }, [])
 
   const onSubmit = useRef(() => {
-    CaptureShot.captureRef(containerRef.current, {
-      format: 'jpg',
-      quality: 0.7
-
-    }).then(async (uri: string) => {
-      setLoading(true)
-      await store.ResponsibleGamingStore.DepositLimitStore.postDeclarationImage(uri, updatedLimits)
+      store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit(updatedLimits)
       setLoading(false)
-
-    }).catch((err) => {
-      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
-      Sentry.log('Error', err)
-    })
   }).current
 
   const updatedLimitsKeys = Object.keys(updatedLimits)
@@ -72,7 +59,6 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
   return (
     <>
       <ScreenHeader title={'Declaration Form'} />
-      <CaptureShot.ViewShot style={styles.Container}>
         <ScrollView style={styles.ScrollView}>
           <View style={styles.SubContainer} ref={containerRef} collapsable={false}>
             <Text style={styles.DeclarationText}>
@@ -115,7 +101,6 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
           </CustomTouchableOpacity>
           <Text style={styles.FooterText}>Please read terms and conditions to activate this button.</Text>
         </CardView>
-      </CaptureShot.ViewShot>
       { loading ? (<View style={styles.LoaderContainer}><LoadProgress /></View>) : null }
     </>
   )
