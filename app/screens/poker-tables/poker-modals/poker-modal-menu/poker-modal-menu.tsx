@@ -7,7 +7,7 @@ import { Device, AppHaptics, images, trackCustomEventFirebase, TRACK_EVENTS } fr
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-menu.styles'
@@ -131,7 +131,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       screen = 'HomePrivateGames'
     } else if (gameState.state?.isPracticeGame) {
       screen = 'HomePracticeGames'
-      navigationParams.tab = 'TAB2'
+      navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
     } else {
       navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
     }

@@ -4,7 +4,7 @@ import { parseBool } from '@baazi-games/js-common-utils'
 
 import { config } from '@config'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
 import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
@@ -114,7 +114,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       } else if (item.redirectionParams.gameType === "TOURNAMENT") {
         navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "FREEROLL") {
-        navigation.navigate('HomePracticeGames', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomePracticeGames', { tab: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "PRIVATE_GAMES") {
         navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === "SIT_AND_GO") {

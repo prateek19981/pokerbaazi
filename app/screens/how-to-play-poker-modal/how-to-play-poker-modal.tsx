@@ -14,6 +14,7 @@ import { CustomTouchableOpacity } from '../../components/custom-touchable-opacit
 
 import { makeStyles } from './how-to-play-poker-modal.styles'
 import { ResizeMode } from 'react-native-fast-image'
+import { FREEROLL_PRACTICE_TABS } from '@constants'
 
 interface HowToPlayPokerModalProps {}
 
@@ -115,7 +116,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const onOpenTablesPress = useRef(() => {
     closeTutorial(false)
-    navigation.navigate('HomePracticeGames', { tab: 'TAB2' })
+    navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
   }).current
 
   const onStartLearnPress = useRef(() => {
