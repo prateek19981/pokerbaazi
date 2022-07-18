@@ -77,7 +77,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} isModal={true} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} />
       {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingTwoStepStatus ? (<View style={styles.TwoStepLoader}><LoadProgress visible={true} /></View>)
         : (<View style={styles.CardContainer}>
