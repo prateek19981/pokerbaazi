@@ -33,7 +33,7 @@
     "images": "node ./bin/images.mjs"
   },
   "dependencies": {
-    "@baazi-games/js-common-utils": "0.2.3",
+    "@baazi-games/js-common-utils": "0.2.4",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-utils-biometrics": "0.1.5",
     "@baazi-games/rn-utils-device": "0.1.9",

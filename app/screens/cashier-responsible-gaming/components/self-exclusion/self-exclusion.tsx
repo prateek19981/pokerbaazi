@@ -12,7 +12,7 @@ import { makeStyles } from './self-exclusion.styles'
 const CUSTOM = 'c'
 const screenId = 'SelfExclusion'
 
-const DEFAULT_OPTION = { label: 'Duration', value: 'default', color: colors.palette.grey57 }
+const DEFAULT_OPTION = { label: 'Duration', value: '', color: colors.palette.grey57 }
 const DELETE_ACCOUNT_OPTION = { label: 'Forever', value: 'f', color: colors.palette.grey57 }
 
 const dateFormatToShown = (date) => formatDate(date, DATE_FORMAT.DD_MMMM_YYYY)
@@ -31,11 +31,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const deleteAccount = route?.params?.deleteAccount || false
   const buttonText = deleteAccount ? 'DELETE ACCOUNT' : 'SELF EXCLUDE'
 
-  const [date, setDate] = useState(new Date())
+  const [date, setDate] = useState(null)
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
-  const [isButtonClickable, setIsButtonClickable] = useState(false)
 
   const rootStore = useStores()
   const {
@@ -46,16 +45,11 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     isSelfExcluded,
     updateSelfExclusionStatus
   } = rootStore.ResponsibleGamingStore.PokerBreakStore
+
+  const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !date)
+
   const authDetails = rootStore.AuthStore
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
-
-  useEffect(() => {
-    if (deleteAccount) {
-      const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
-      getPokerBreakData(screenId)
-      setIsButtonClickable(true)
-    }
-  }, [deleteAccount])
 
   const onCloseSelectPicker = () => {
     setShowDatePicker(selectedOption.value === CUSTOM)
@@ -111,12 +105,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     const tillDate = dateTillExclusion()
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
+
   useEffect(() => {
     rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
     if (deleteAccount) {
       const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
       getPokerBreakData(screenId)
-      setIsButtonClickable(true)
     }
     return () => {
       rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
@@ -142,14 +136,14 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         }
         <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
         <DatePicker
-          date={date}
+          date={date || new Date()}
           showPicker={showDatePicker}
           onDateChange={setDate}
           onDone={onDatePicked}
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
-        <CustomTouchableOpacity onPress={onSubmit} style={isButtonClickable ? styles.Button : styles.ButtonDisabled}>
+        <CustomTouchableOpacity onPress={onSubmit} disabled={isButtonDisabled} style={isButtonDisabled ? styles.ButtonDisabled : styles.Button}>
           <Text style={styles.ButtonText}>{buttonText}</Text>
         </CustomTouchableOpacity>
         <Text style={styles.FooterText}>
