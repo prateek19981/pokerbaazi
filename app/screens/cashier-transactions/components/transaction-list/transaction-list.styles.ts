@@ -12,6 +12,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 5,
   } as ViewStyle,
 
+  EmptyViewContainer: {
+    marginVertical: 50,
+  } as ViewStyle,
+
   ActivityIndicator: {
     marginVertical: 20,
   } as ViewStyle,
