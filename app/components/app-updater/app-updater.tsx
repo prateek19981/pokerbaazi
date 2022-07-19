@@ -209,7 +209,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
       }
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {
-      update.downloadAndInstallSilently(() => {})
+      update.downloadAndInstallSilently(store)
     } else if (updateInfoResponse && !updateInfoResponse.networkError) {
       store.AppUpdateStore.setUpdateInfo(updateInfoResponse)
     }
