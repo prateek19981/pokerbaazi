@@ -1,28 +1,25 @@
+import { Sentry } from '@services'
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '@services'
-
+import { Api } from '../../../services/account-api/network/api'
+import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { withRootStore } from '../../extensions/with-root-store'
-import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const options = types.model('options', {
   label: types.string,
   value: types.string,
 })
 
-export const PokerBreakModel = types
+const PokerBreakStore = types
   .model('PokerBreakStore', {
     pokerBreakOptionList: types.array(options),
+    // selectedOption: options,
     defaultOption: options,
   })
   .extend(withRootStore)
-  .extend(withEnvironment)
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: false,
-    isOtpVerifying: false,
-    isOtpVerified: false,
     isSelfExcluded: false,
     selectedOption: { label: '', value: '' }
   }))
@@ -44,7 +41,7 @@ export const PokerBreakModel = types
       self.selectedOption = { label, value }
     }
 
-    const getPokerBreakData = flow(function* () {
+    const getPokerBreakData = flow(function* (screenId: string) {
       self.isPokerBreakDataLoading = true
       try {
         const data = yield Api.getPokerBreakData()
@@ -58,29 +55,21 @@ export const PokerBreakModel = types
       }
     })
 
-    const postPokerBreakData = flow(function* (screenId: string, customDate: string, otp: number) {
+    const postPokerBreakData = flow(function* (screenId: string, customDate: string) {
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': customDate,
-        'otp': otp
+        'custom_date': customDate
       }
       try {
         self.isPostPokerBreakDataLoading = true
         yield Api.putResponsibleGamingData(updatedSelectedValue)
-        self.env.lobbyConnector.updateResponsibleGamingData()
         self.isPostPokerBreakDataLoading = false
         updateSelfExclusionStatus(true)
       } catch (error) {
         self.isPostPokerBreakDataLoading = false
-        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
-          self.rootStore.OtpStore.setOtpError(true)
-        } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'selfExclusionFailed',
-            sentryLogText: 'putResponsibleGamingData',
-          })
-        }
+        self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
+        // TODO: Logout user
+        // rootStore.userStore.logout()
       }
     })
 
@@ -90,6 +79,8 @@ export const PokerBreakModel = types
       getPokerBreakData,
       postPokerBreakData,
       onCancelClick,
-      updateSelfExclusionStatus,
+      updateSelfExclusionStatus
     }
   })
+
+export default PokerBreakStore
