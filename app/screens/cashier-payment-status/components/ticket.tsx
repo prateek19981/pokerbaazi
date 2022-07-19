@@ -3,7 +3,7 @@ import { View, Text } from 'react-native'
 import { makeStyles } from './ticket.styles'
 import { useTheme } from '@theme'
 import TicketIcon from '../assets/tab-satellite.svg'
-import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
+import { DATE_FORMAT, getFormattedDateInUTC } from '@baazi-games/js-common-utils'
 import { CustomImage } from '@components'
 import { images } from '@utils'
 import LinearGradient from 'react-native-linear-gradient'
@@ -35,7 +35,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
       <View style={styles.RightContainer}>
         <Text style={styles.TournamentName}>{name}</Text>
         <View style={styles.Date}>
-        <Text style={styles.TournamentDate}>{getFormattedDate(date, DATE_FORMAT.DD_MMM_YYYY)}</Text>
+        <Text style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</Text>
         <LinearGradient
           colors={gradient}
           style={styles.Gradient}
@@ -43,7 +43,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
           end={{ x: 1, y: 0.5 }}
         >
           <Text style={styles.TournamentTime}>
-          {date.getHours() + ':' + date.getMinutes()}
+          {getFormattedDateInUTC(date, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
           </Text>
         </LinearGradient>
         </View>
