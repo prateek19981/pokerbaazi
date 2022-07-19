@@ -14,7 +14,7 @@ import {
   OtpView,
   ScreenHeader,
 } from '@components'
-import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
@@ -625,7 +625,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     onOTPSubmit={async (otp, emailOtp) => {
                       const resp = await store.UserStore.updateProfileDetails(screenId, {
                         'mobile': newMobile,
-                        'otp': otp,
+                        otp,
                         'email_otp': emailOtp,
                       })
                       if (resp !== null) {
@@ -726,11 +726,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
                   </CustomTouchableOpacity>
                 </>
-                  : <View style={{ marginTop: 16 }}><HowToPlayTile /></View>
+                  : <View style={styles.HowToPlayContainer}><HowToPlayTile /></View>
               }
             </View>
           </TouchableWithoutFeedback>
-        </ScrollView>}
+          <CardView isTouchable={true} style={styles.DeleteAccountContainer} onPress={() => navigation.navigate('SelfExclusion', { deleteAccount: true })}>
+            <Text style={styles.DeleteText}>Delete Account</Text>
+            <Icon name={'more-arrow'} size={14} color={colors.palette.white}/>
+          </CardView>
+        </ScrollView>
+      }
     </CustomSafeAreaView>
   )
 })

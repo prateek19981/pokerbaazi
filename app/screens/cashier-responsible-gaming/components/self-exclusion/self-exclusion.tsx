@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useEffect, useState } from 'reac
 import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
@@ -10,22 +10,33 @@ import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
 import { makeStyles } from './self-exclusion.styles'
 
 const CUSTOM = 'c'
+const screenId = 'SelfExclusion'
 
 const DEFAULT_OPTION = { label: 'Duration', value: 'default', color: colors.palette.grey57 }
+const DELETE_ACCOUNT_OPTION = { label: 'Forever', value: 'f', color: colors.palette.grey57 }
 
 const dateFormatToShown = (date) => formatDate(date, DATE_FORMAT.DD_MMMM_YYYY)
 const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
-interface SelfExclusionProps {}
+interface SelfExclusionProps {
+  route?: any
+}
 
-export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() => {
+export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((props) => {
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { route } = props
+  const deleteAccount = route?.params?.deleteAccount || false
+  const buttonText = deleteAccount ? 'DELETE ACCOUNT' : 'SELF EXCLUDE'
 
   const [date, setDate] = useState(new Date())
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
+  const [isButtonClickable, setIsButtonClickable] = useState(false)
+
   const rootStore = useStores()
   const {
     pokerBreakOptionList,
@@ -37,6 +48,14 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
   } = rootStore.ResponsibleGamingStore.PokerBreakStore
   const authDetails = rootStore.AuthStore
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
+
+  useEffect(() => {
+    if (deleteAccount) {
+      const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
+      getPokerBreakData(screenId)
+      setIsButtonClickable(true)
+    }
+  }, [deleteAccount])
 
   const onCloseSelectPicker = () => {
     setShowDatePicker(selectedOption.value === CUSTOM)
@@ -81,7 +100,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     let tillDate = ''
     if (selectedOption.value.includes('-')) {
       const [amount, unit] = selectedOption.label.split(' ')
-      tillDate = addWithDate( null, amount, unit, DATE_FORMAT.YYYY_MM_DD )
+      tillDate = addWithDate(null, amount, unit, DATE_FORMAT.YYYY_MM_DD)
     } else if (isDatePicked) {
       tillDate = dateFormatToShown(date)
     }
@@ -92,16 +111,35 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
     const tillDate = dateTillExclusion()
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
   }
+  useEffect(() => {
+    rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
+    if (deleteAccount) {
+      const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
+      getPokerBreakData(screenId)
+      setIsButtonClickable(true)
+    }
+    return () => {
+      rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
+    }
+  }, [deleteAccount])
+
   return (
     <View style={styles.Container}>
+      { deleteAccount ? <ScreenHeader title={'Delete Account'} /> : null }
+
       <CardView style={styles.CardView}>
-        <PickerText
-          text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
-          style={{
-            pickerView: styles.InputAndroidContainer,
-            pickerText: styles.InputAndroidPicker
-          }}
-          onPress={() => setShow(true)}/>
+        {
+          !deleteAccount ? (
+            <PickerText
+              text={(selectedOption.value === CUSTOM && isDatePicked) ? dateTillExclusion() : selectedOption.label || DEFAULT_OPTION.label}
+              style={{
+                pickerView: styles.InputAndroidContainer,
+                pickerText: styles.InputAndroidPicker,
+              }}
+              onPress={() => setShow(true)}
+            />
+          ) : null
+        }
         <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
         <DatePicker
           date={date}
@@ -111,34 +149,38 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer(() 
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
         />
-        <CustomTouchableOpacity onPress={onSubmit} style={styles.Button}>
-          <Text style={styles.ButtonText}>SELF EXCLUDE</Text>
+        <CustomTouchableOpacity onPress={onSubmit} style={isButtonClickable ? styles.Button : styles.ButtonDisabled}>
+          <Text style={styles.ButtonText}>{buttonText}</Text>
         </CustomTouchableOpacity>
         <Text style={styles.FooterText}>
-        By clicking self exclude, I confirm my self-exclusion and agree to
+        {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
           <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
         of Responsible Gaming
         </Text>
       </CardView>
-      <>
-        <CustomPicker
-          items={items || []}
-          done={'Done'}
-          prompt={'Select'}
-          isVisible={show}
-          selectedValue={selectedOption.value}
-          onValueChange={(value, itemIndex) => {
-            onValueChange(value, itemIndex)
-            Device.isAndroid && setShow(false)
-          }}
-          onBackdropPress={() => setShow(false)}
-          showPickerText={true}
-          onPress={() => {
-            onCloseSelectPicker()
-            setShow(false) }}
-          text={selectedOption.label}
-        />
-      </>
+      {
+        !deleteAccount ? (
+          <>
+            <CustomPicker
+              items={items || []}
+              done={'Done'}
+              prompt={'Select'}
+              isVisible={show}
+              selectedValue={selectedOption.value}
+              onValueChange={(value, itemIndex) => {
+                onValueChange(value, itemIndex)
+                Device.isAndroid && setShow(false)
+              }}
+              onBackdropPress={() => setShow(false)}
+              showPickerText={true}
+              onPress={() => {
+                onCloseSelectPicker()
+                setShow(false)
+              }}
+              text={selectedOption.label}
+            />
+          </>
+        ) : null}
     </View>
   )
 })
