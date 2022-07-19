@@ -51,11 +51,12 @@ export const BannerModal: FunctionComponent = observer(() => {
       onBackdropPress={closeBannerModal}
       onModalHide={closeBannerModal}
       showHeader={false}
-      animationOffset={0}
+      animationOffset={-350}
       containerStyle={styles.ParentContainer}
       isVisible={isVisible && imageLoaded}
       onModalShow={onModalShow}
-      inOutAnimation={'fade'}
+      inOutAnimation={'slide'}
+      slideDirection={'right'}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
       <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
@@ -64,7 +65,8 @@ export const BannerModal: FunctionComponent = observer(() => {
               source={{ uri: homeScreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
-              onLoadStart={onLoad}
+              onLoadEnd={onLoad}
+              placeholder={null}
             />
         }
       </CustomTouchableOpacity>
