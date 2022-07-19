@@ -1,6 +1,11 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
+const BUTTON_RATIO = 52 / 333
+const BUTTON_HORIZONTAL_MARGIN = 32
+const BUTTON_WIDTH = Device.screenWidth - (BUTTON_HORIZONTAL_MARGIN * 2)
+const BUTTON_HEIGHT = BUTTON_WIDTH * BUTTON_RATIO
+
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Modal: {
@@ -67,14 +72,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.white
     } as TextStyle,
 
-    FirstScreenButtonContainer: {
-      bottom: Device.horizontalScale(30),
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-      marginHorizontal: 32,
-    } as ViewStyle,
-
     StartLearnButton: {
       alignSelf: 'center',
       shadowColor: colors.palette.shadowColor,
@@ -84,7 +81,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       },
       shadowOpacity: 0.2,
       shadowRadius: 6,
+      marginHorizontal: BUTTON_HORIZONTAL_MARGIN,
+      bottom: Device.horizontalScale(30),
     } as ViewStyle,
+
+    StartTutorialImage: {
+      height: BUTTON_HEIGHT,
+      width: BUTTON_WIDTH,
+    },
 
     SlideButtonContainer: {
       width: Device.screenWidth,

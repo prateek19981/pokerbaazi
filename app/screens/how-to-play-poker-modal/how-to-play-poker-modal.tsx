@@ -202,11 +202,9 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
       <>
         {
           isFirstItem ? (
-            <View style={styles.FirstScreenButtonContainer}>
-              <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
-                <CustomImage source={images['start_tutorial']} width={333} height={52} />
-              </CustomTouchableOpacity>
-            </View>
+            <CustomTouchableOpacity style={styles.StartLearnButton} onPress={onStartLearnPress}>
+              <CustomImage style={styles.StartTutorialImage} source={images['start_tutorial']}/>
+            </CustomTouchableOpacity>
           ) : isLastItem ? (
             <CustomButton
               containerStyle={styles.LastScreenButton}
