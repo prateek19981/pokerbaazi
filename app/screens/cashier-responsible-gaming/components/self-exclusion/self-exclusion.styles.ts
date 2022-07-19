@@ -52,7 +52,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ButtonDisabled: {
-    backgroundColor: isDark ? colors.palette.greyB3 : colors.palette.greyB3,
+    backgroundColor: isDark ? colors.palette.grey3B : colors.palette.greyB3,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
