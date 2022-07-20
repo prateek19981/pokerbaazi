@@ -213,7 +213,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      <LobbySchoolTabs.Screen name='HomePracticeGames' component={Screens.HomePracticeGames} options={getTabOptions('footer-feeds', 'Feeds')}/>
+      <LobbySchoolTabs.Screen name='HomePracticeGames' component={Screens.HomePracticeGames} options={getTabOptions('footer-feeds', 'Free Games')}/>
       <LobbySchoolTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
     </LobbySchoolTabs.Navigator>
   )
