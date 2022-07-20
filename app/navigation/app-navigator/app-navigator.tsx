@@ -164,6 +164,8 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 })
 
 const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
+  const { colors, isDark } = useTheme()
+
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -191,8 +193,19 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarShowLabel: true,
+      tabBarBackground: () => (
+        Device.isIOS
+          ? <BlurView
+            style={styles.tabBarBlurView}
+            blurRadius={10}
+            blurAmount={80}
+            blurType={lightBlurType}
+          />
+          : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
+      ),
     }
-  }, [])
+  }, [colors, isDark])
 
   return (
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
@@ -200,7 +213,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      {/* <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' component={PokerSchoolPracticeGames} options={getTabOptions('footer-feeds', 'Practice')} /> */}
+      <LobbySchoolTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -427,6 +440,33 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 })
 
 const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => {
+  const store = useStores()
+  const blockerRef = useRef(null)
+
+  const show = useCallback(() => {
+    blockerRef.current && blockerRef.current.show(200, 'Reconnecting...')
+  }, [blockerRef])
+
+  const hide = useCallback(() => {
+    blockerRef.current && blockerRef.current.hide(200)
+  }, [blockerRef])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (store.lobbyConnector) {
+        store.lobbyConnector.off('connected', show)
+        store.lobbyConnector.off('disconnect', show)
+      }
+    }
+
+  }, [store.lobbyConnector])
+
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
@@ -447,14 +487,23 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='HomeTourneySatelliteExplanation' component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
       {/* <PokerSchoolWelcomeModal/> */}
+      <AppBlockModal />
+      <BannerModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
+      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame/>
+      <VideoHome />
     </>
   )
 })

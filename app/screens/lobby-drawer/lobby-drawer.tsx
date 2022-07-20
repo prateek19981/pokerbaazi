@@ -135,10 +135,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
         </CustomTouchableOpacity>
-        <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
-          <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
-          <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
-        </CustomTouchableOpacity>
+        {(Device.isFree || Device.isFull) &&
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+            <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
+            <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
+          </CustomTouchableOpacity>
+        }
         {Device.isFree && (
           <>
             <CustomTouchableOpacity
@@ -159,7 +161,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             </CustomTouchableOpacity>
           </>
         )}
-        {Device.isFree && (
+        {(Device.isFree || Device.isSchool) && (
           <CustomTouchableOpacity
             style={styles.Button}
             onPress={() =>
@@ -189,18 +191,18 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         onPress={() => {
           const queryString = store.UserStore.getProfileQueryString()
           navigation.navigate('BrowserView', {
-            uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
+            uri: !Device.isFull ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
             showHeader: !Device.isFull,
           })
         }}
-        disabled={Device.isSchool}
+        disabled={false}
       >
-        {!Device.isSchool && <View style={styles.HelpIconText}>
+        <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.HelpText}>Helpdesk</Text>
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
-        </View>}
+        </View>
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
           {Device.isIOS &&

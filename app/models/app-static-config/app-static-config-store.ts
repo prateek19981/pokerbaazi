@@ -273,7 +273,7 @@ export const AppStaticConfigModel = types
     },
 
     getMoreOptions: function () {
-      self.moreConfig = Device.isFree ? moreFreeConfig : moreConfig
+      self.moreConfig = Device.isFull ? moreConfig : moreFreeConfig
       return self.moreConfig
     },
   }))
