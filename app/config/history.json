@@ -1,5 +1,17 @@
 [
   {
+    "time": "2022-07-20T13:14:00.733Z",
+    "version": "2.2.185+release.hard.force",
+    "changes": [
+      "Introducing 🔥Turbo Tables🔥. Now enjoy fast paced action on cash tables",
+      "Now enjoy smoother and faster app updates",
+      "Get detailed view of tickets received after a successful deposit with tournament offers",
+      "Competing in our daily leaderboards? See your live rank on the cash tables and chase the glory 🏆"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.185.apk"
+  },
+  {
     "time": "2022-07-20T12:15:06.634Z",
     "version": "2.2.184+staging-prod.soft",
     "changes": [
