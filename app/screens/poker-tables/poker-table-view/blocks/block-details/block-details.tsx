@@ -64,7 +64,6 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         gameInfoRef.current.setNativeProps({ display: 'none' })
         gameNameRef.current.setNativeProps({ text: `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}` })
       }
-      
     }).current
 
     const handleLeaderboardData = useRef(async (params) => {
