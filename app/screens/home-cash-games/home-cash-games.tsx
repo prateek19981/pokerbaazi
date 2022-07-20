@@ -170,27 +170,19 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }, [isFocused])
 
   useEffect(() => {
-    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        // setTimeout(() => {
-        //   const popAction = StackActions.pop(1)
-        //   navigation.dispatch(popAction)
-        // }, 200)
-      })
-    } else {
+    if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
       navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(async () => {
-      if (store.isLobbyConnected) {
+    (async () => {
+      if (store.isLobbyConnected && isFocused) {
         await fetchData()
         setFetchingData(false)
       }
-    })
-  }, [store.isLobbyConnected])
+    }) ()
+  }, [store.isLobbyConnected, isFocused])
 
   useEffect(() => {
     if (Device.isFree) {

@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { StatusBar, Text, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
 import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
@@ -76,6 +76,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  StatusBar.setBarStyle('light-content', false)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

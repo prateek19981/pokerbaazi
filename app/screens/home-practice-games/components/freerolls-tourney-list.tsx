@@ -8,6 +8,7 @@ import { translate } from '@translate'
 import { images } from '@utils'
 
 import { LOBBY_TYPE } from '@constants'
+import { useIsFocused } from '@react-navigation/native'
 
 interface FreerollsTourneyListProps {
   navigation: any
@@ -15,6 +16,7 @@ interface FreerollsTourneyListProps {
 
 export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListProps> = observer((props) => {
   const store = useStores()
+  const isFocused = useIsFocused()
 
   const { isLoading, list, isFailed } = store.HomeTourneysListStore
   const [isRefreshing, setRefreshing] = useState(false)
@@ -34,16 +36,19 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   }).current
 
   useEffect(() => {
-    if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
+    (async () => {
+      if (store.isLobbyConnected && isFocused) {
         await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.PRACTICE_GAME)
         setFetchingData(false)
-      })
-    }
+      }
+    }) ()
+  }, [store.isLobbyConnected, isFocused])
+
+  useEffect(() => {
     return () => {
       store.HomeTourneysListStore.clearList()
     }
-  }, [store.isLobbyConnected])
+  }, [])
 
   return (
     <>
