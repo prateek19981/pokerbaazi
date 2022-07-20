@@ -54,6 +54,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [modalStatus, setModalStatus] = useState(null)
   const randomNumberRef = useRef(randomNumberGenerator())
   const branchUnsubscribe = useRef(null)
+  StatusBar.setBarStyle('dark-content', false)
 
   const {
     homeScreenOrder,
@@ -93,16 +94,21 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       store.PokerSchoolStore.Courses.resetLearningList()
       store.PokerSchoolStore.Courses.resetCourseFilters()
       store.PokerSchoolStore.Courses.resetCurrentCourseId()
+      store.CashierStore.getCashierData('balance-home', false, false)
     }
   }, [isFocused])
 
   const onRefresh = async () => {
     setRefreshing(true)
     await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
+    await store.AppConfigStore.fetchAppConfig()
+    await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
   }
 
   useEffect(() => {
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-ignore
     return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
   }, [navigation])
 
@@ -115,16 +121,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
   }
-
-  useEffect(() => {
-    StatusBar.setBarStyle(isFocused ? 'dark-content' : 'dark-content', false)
-  }, [isFocused])
-
-  useEffect(() => {
-    if (isFocused) {
-      store.CashierStore.getCashierData('balance-home', false, false)
-    }
-  }, [isFocused])
 
   useEffect(() => {
     (async () => {
