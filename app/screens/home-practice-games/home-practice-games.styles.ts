@@ -12,6 +12,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
   } as ViewStyle,
 
+  TitleStyle: {
+    color: colors.palette.white,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   ListContainer: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
