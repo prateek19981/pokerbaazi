@@ -140,7 +140,7 @@ const authSessionActions = (self) => ({
 
     self.rootStore.ToasterStore.showSnackbar({
       status: SnackbarStatus.ERROR,
-      error: error,
+      error,
     }, { priority: ToasterPriority.HIGH })
     self.isLoginError = true
 
@@ -397,7 +397,7 @@ const authSessionActions = (self) => ({
             // yield self.clearUserSession()
             // yield self.reset(true, false)
             // yield signOutFirebase()
-            return { success: false, errorMessage: errorMessage, networkError: networkError }
+            return { success: false, errorMessage, networkError }
           }
         }
         return { success: true }
@@ -572,7 +572,7 @@ const authUserDataActions = (self) => ({
 
   saveCredentials: async (username: string, password: string) => {
     const userCredentials = {
-      username: username,
+      username,
       password: Device.isDebug ? password : '',
     }
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
@@ -585,7 +585,7 @@ const authUserDataActions = (self) => ({
 
   saveMobile: async (mobile: string) => {
     const userMobile = {
-      mobile: mobile,
+      mobile,
     }
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)) || []
     const credentialListToSave = [
@@ -648,7 +648,7 @@ const authUtil = (self) => ({
   makeFirebaseSession: flow(function* (customToken: string) {
     Sentry.addBreadcrumb(`Trying to create firebase session`)
     const session = yield getFirebaseInstance().auth().signInWithCustomToken(customToken)
-    Sentry.addBreadcrumb(`Firebase session created : ${JSON.stringify(session?.user?.providerData)}`)
+    Sentry.addBreadcrumb(`Firebase session created : ${JSON.stringify(session?.user)}`)
     return !!session?.user
   }),
 

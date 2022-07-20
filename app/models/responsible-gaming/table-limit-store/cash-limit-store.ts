@@ -1,16 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '@services'
+import { Api, Logger } from '@services'
 import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 import { withRootStore } from '../../extensions/with-root-store'
-import { withEnvironment } from '../../extensions/with-environment'
 
 export const CashLimitModel = types
   .model('CashLimitStore')
   .extend(withRootStore)
-  .extend(withEnvironment)
   .volatile(() => ({
     cashLimitOptionList: [],
     defaultOption: { value: '', label: '' },
@@ -70,14 +68,13 @@ export const CashLimitModel = types
         return
       }
       const updatedSelectedValue = {
-        'cash_table_limit': 1 || self.selectedOption.value,
+        'cash_table_limit': self.selectedOption.value,
       }
       self.isLoading = true
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
-        self.env.lobbyConnector.updateResponsibleGamingData()
-
         self.isLoading = false
+        Logger.log('self.selectedOption', self.selectedOption)
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreasedLimit) {
           self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)

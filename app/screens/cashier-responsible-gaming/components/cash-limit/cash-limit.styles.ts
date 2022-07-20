@@ -31,6 +31,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AbsoluteCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    zIndex: 2,
     position: 'absolute',
     left: 0,
     right: 0,

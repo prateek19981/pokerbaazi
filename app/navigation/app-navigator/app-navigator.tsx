@@ -311,6 +311,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='LockedAmountDetail' component={Screens.LockedAmountDetail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='ResponsibleGaming' component={Screens.ResponsibleGaming} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DeclarationForm' component={Screens.DeclarationForm} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierTdsCertificate' component={Screens.CashierTdsCertificate} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='UserNotifications' component={Screens.HomeNotifications}/>
         <LobbyStack.Screen name='CashierBalanceDetails' component={Screens.CashierBalanceDetails} options={styles.mainScreenConfig}/>

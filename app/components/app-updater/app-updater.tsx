@@ -2,7 +2,7 @@ import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, u
 import { Animated, Text, View } from 'react-native'
 import { makeStyles } from './app-updater.style'
 import { useTheme } from '@theme'
-import { Device, FlatList, getPackVersion } from '@utils'
+import { codePush, Device, FlatList, getPackVersion } from '@utils'
 import { LottieView } from '../lottie-view'
 import LottieUpdate from './assets/lottie-update.json'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
@@ -52,7 +52,7 @@ const UpdateDownloader = ({ styles, progress }) => {
   )
 }
 
-const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, updateInfo }) => {
+const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, onInstallUpdatePress, updateInfo, downloadProgress, }) => {
   if (type === 'modal') {
     return (
       <View style={styles.UpdateDialogButtonContainer}>
@@ -70,6 +70,18 @@ const AppUpdaterButtons = ({ styles, type, onLaterPress, onUpdatePress, updateIn
             <Text style={styles.TextUpdate}>Update</Text>
           </View>
         </CustomTouchableOpacity>
+      </View>
+    )
+  } else if (downloadProgress?.progress >= 100) {
+    return (
+      <View style={styles.UpdateDialogButtonContainer}>
+        {
+          <CustomTouchableOpacity style={styles.UpdateDialogButton} onPress={onInstallUpdatePress}>
+            <View style={styles.UpdateDialogButtonNew2}>
+              <Text style={styles.TextUpdate}>{'Install Update'}</Text>
+            </View>
+          </CustomTouchableOpacity>
+        }
       </View>
     )
   } else {
@@ -157,11 +169,11 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   const { isDownloading, downloadProgress, updateInfo } = store.AppUpdateStore
   const [showDebugVersion, setShowDebugVersion] = useState(false)
 
-  const onUpdatePress = async (type) => {
+  const onUpdatePress = async () => {
     store.AppUpdateStore.setDownloading(true)
     try {
       await update.download(store)
-      if (type === 'code-push') {
+      if (updateInfo?.type === 'code-push' && type === 'modal') {
         RNBootSplash.show().then(() => {})
       }
       await update.install()
@@ -170,6 +182,9 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
     }
     store.AppUpdateStore.setDownloading(false)
   }
+  const onInstallUpdatePress = useRef(() => {
+    codePush.default.restartApp(false)
+  }).current
 
   const onVersionPress = () => {
     setShowDebugVersion(!showDebugVersion)
@@ -177,13 +192,29 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
 
   return (
     <View style={styles.UpdateDialogContainer}>
-       {type === 'modal' && <Text style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</Text>}
-       <ChangeLog styles={styles} updateInfo={updateInfo} showDebugVersion={showDebugVersion} isDark={isDark} onVersionPress={onVersionPress} />
-       {
-        isDownloading
-          ? <UpdateDownloader styles={styles} progress={downloadProgress}/>
-          : <AppUpdaterButtons styles={styles} type={type} onLaterPress={onLaterPress} onUpdatePress={onUpdatePress} updateInfo={updateInfo}/>
-       }
+      {type === 'modal' && (
+        <Text style={styles.UpdateDialogTitle}>Upgrading you to an all-new poker experience...</Text>
+      )}
+      <ChangeLog
+        styles={styles}
+        updateInfo={updateInfo}
+        showDebugVersion={showDebugVersion}
+        isDark={isDark}
+        onVersionPress={onVersionPress}
+      />
+      {isDownloading ? (
+        <UpdateDownloader styles={styles} progress={downloadProgress} />
+      ) : (
+        <AppUpdaterButtons
+          styles={styles}
+          type={type}
+          onLaterPress={onLaterPress}
+          onUpdatePress={onUpdatePress}
+          updateInfo={updateInfo}
+          downloadProgress={downloadProgress}
+          onInstallUpdatePress={onInstallUpdatePress}
+        />
+      )}
     </View>
   )
 })
@@ -209,7 +240,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
       }
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {
-      update.downloadAndInstallSilently(() => {})
+      update.downloadAndInstallSilently(store)
     } else if (updateInfoResponse && !updateInfoResponse.networkError) {
       store.AppUpdateStore.setUpdateInfo(updateInfoResponse)
     }

@@ -1,6 +1,6 @@
 import { ViewStyle } from "react-native"
 
-export interface CustomFlashlistProps {
+export interface CustomFlashListProps {
   isLoading?: boolean
 
   listHeight?: number

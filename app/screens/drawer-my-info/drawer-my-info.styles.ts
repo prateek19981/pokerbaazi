@@ -96,6 +96,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  HowToPlayContainer: {
+    marginTop: 16
+  } as ViewStyle,
+
   PokerNoteText: {
     color: colors.palette.grey9E,
     fontFamily: fonts.regular,

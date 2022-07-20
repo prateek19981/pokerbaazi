@@ -20,6 +20,7 @@ if (!Device.isDebug) {
   RootComponent = codePush({
     checkFrequency: codePush.CheckFrequency.MANUAL,
     installMode: codePush.InstallMode.ON_NEXT_RESTART,
+    mandatoryInstallMode: codePush.InstallMode.ON_NEXT_RESTART
   })(() => (<App />))
 }
 

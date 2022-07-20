@@ -21,9 +21,14 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   const store = useStores()
 
   const { kycRemainingSteps } = store.UserStore
-  const { selectedOption, isLoading, defaultOption } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
 
-  const [showPicker, setShowPicker] = useState(false)
+  const {
+    selectedOption,
+    isLoading,
+    defaultOption
+  } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
+
+  const [show, setShow] = useState(false)
 
   const cashLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
 
@@ -41,22 +46,25 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
 
   return (
     <View style={styles.Container}>
+      {isLoading && (
+        <View style={styles.AbsoluteCenter}>
+          <LoadProgress visible={true} />
+        </View>
+      )}
       <CardView style={styles.CardView}>
-        <PickerText
-          text={selectedOption.label || DEFAULT_OPTION.label}
-          style={{
-            pickerView: styles.InputAndroidContainer,
-            pickerText: styles.InputAndroidPicker
-          }}
-          onPress={() => setShowPicker(true)}
-        />
+        <PickerText text={selectedOption.label || DEFAULT_OPTION.label} style={{
+          pickerView: styles.InputAndroidContainer,
+          pickerText: styles.InputAndroidPicker
+        }} onPress={() => setShow(true)}/>
         <View style={styles.CView}>
           <CustomTouchableOpacity disabled={isButtonDisabled} onPress={onSetLimit} style={[styles.Button, isButtonDisabled && styles.DisableButton]}>
             <Text style={styles.ButtonText}>SET LIMIT</Text>
           </CustomTouchableOpacity>
-          <Text style={styles.FooterText}>By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
+          <Text style={styles.FooterText}>
+    By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
             <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-          of Responsible Gaming</Text>
+    of Responsible Gaming
+          </Text>
         </View>
 
       </CardView>
@@ -65,25 +73,19 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           items={items || []}
           done={'Done'}
           prompt={'Select'}
-          isVisible={showPicker}
+          isVisible={show}
           selectedValue={selectedOption.value}
           onValueChange={(value, itemIndex) => {
             onValueChange(value, itemIndex)
-            Device.isAndroid && setShowPicker(false)
+            Device.isAndroid && setShow(false)
           }}
-          onBackdropPress={() => setShowPicker(false)}
+          onBackdropPress={() => setShow(false)}
           showPickerText={true}
-          onPress={() => setShowPicker(false)}
+          onPress={() => {
+            setShow(false) }}
           text={selectedOption.label || DEFAULT_OPTION.label}
         />
       </>
-      {
-        isLoading && (
-          <View style={styles.AbsoluteCenter}>
-            <LoadProgress visible={true} />
-          </View>
-        )
-      }
     </View>
   )
 })

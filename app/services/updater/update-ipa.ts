@@ -16,7 +16,7 @@ export class UpdaterIpa {
     return true
   }
 
-  download = async (onProgress: (progress: number) => void, installMode) => {}
+  download = async (onProgress: (progress: number) => void, installMode?) => {}
 
   install = async (installMode: any = "") => {
     await Linking.openURL(this.info.ipa_url)

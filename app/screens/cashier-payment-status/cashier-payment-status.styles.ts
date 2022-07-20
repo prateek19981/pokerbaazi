@@ -17,7 +17,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OfferContainer: {
     backgroundColor: colors.palette.white,
     flexGrow: 2,
-    maxHeight: 550
+    maxHeight: 500,
+    marginBottom: 10
   } as ViewStyle,
 
   CenterFlex: {

@@ -12,7 +12,7 @@ import { TourneyListItem } from '../tourney-list-item'
 
 import { makeStyles } from './tourney-list.styles'
 import { TourneysListProps } from './tourney-list.props'
-import { CustomFlashlist } from '../custom-flashlist'
+import { CustomFlashList } from '../custom-flash-list'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -179,7 +179,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
       /> */}
-      <CustomFlashlist
+      <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
         renderItem={renderItem}

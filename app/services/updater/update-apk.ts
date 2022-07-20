@@ -42,7 +42,7 @@ export class UpdaterApk {
     return true
   }
 
-  download = async (store, installMode) => {
+  download = async (store, installMode?) => {
     if (this.type === 'app-store') {
       return null
     } else {

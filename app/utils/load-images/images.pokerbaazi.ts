@@ -726,6 +726,7 @@ export const images = {
 
   'more_app_appearance_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-appearnace-icon.webp')),
   'more_game_settings_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-game-settings-icon.webp')),
+  'more_app_updates_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-updates-icon.webp')),
   'more_app_music_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-music-icon.webp')),
   'more_invite_friends_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-invite-friends-icon.webp')),
   'more_careers_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-careers-icon.webp')),

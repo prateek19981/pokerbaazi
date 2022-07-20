@@ -15,9 +15,9 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   const paidPlacesRef = useRef<TextInput>(null)
   const promotionNameRef = useRef<TextInput>(null)
 
-  useEffect(()=>{
-      rankRef.current.setNativeProps({ display: 'none' })
-  },[])
+  useEffect(() => {
+    rankRef.current.setNativeProps({ display: 'none' })
+  }, [])
 
   const setLeaderboardData = useRef((leaderboardData) => {
     const { userRank, paidPlaces, promotionName, userSeated } = leaderboardData
@@ -30,6 +30,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
       rankRef.current.setNativeProps({ display: 'none' })
     }
     if (paidPlaces) {
+      paidPlacesRef.current.setNativeProps({ display: 'flex' })
       paidPlacesRef.current.setNativeProps({ text: ` | ${paidPlaces} Paid` })
     } else {
       paidPlacesRef.current.setNativeProps({ display: 'none' })
@@ -41,13 +42,13 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   return (
     <View style={styles.Center} ref={rankRef}>
       <CustomImageBackground style={styles.CashRoyaleBackground} source={images['image_promotion_type_background']}>
-        <TextInput ref={promotionNameRef} style={styles.promotionName} />
+        <TextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
       </CustomImageBackground>
       <View style={styles.RankAndTotalPaid}>
-        <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} />
+        <TextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
         <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-        <TextInput ref={rankValueRef} style={styles.Rank} />
-        <TextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} />
+        <TextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={null} />
+        <TextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
       </View>
     </View>
   )

@@ -39,7 +39,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
       <View style={[style, styles.Container, containerStyle]}>
         <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
         {
-          !loaded && <FastImage source={placeholder} style={[style, styles.Placeholder]} {...rest}/>
+          !loaded && placeholder && <FastImage source={placeholder} style={[style, styles.Placeholder]} {...rest}/>
         }
       </View>
     )

@@ -114,18 +114,18 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity
-            style={styles.Button}
-            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'Baazi Fair Play' })}
-          >
-            <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>RNG Certificate</Text>
-          </CustomTouchableOpacity>
-        )}
-        {Device.isFull && (
           <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
             <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>Hand History</Text>
+          </CustomTouchableOpacity>
+        )}
+        {Device.isFull && (
+          <CustomTouchableOpacity
+            style={styles.Button}
+            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
+          >
+            <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
+            <Text style={styles.MenuItemText}>RNG Certificate</Text>
           </CustomTouchableOpacity>
         )}
         <CustomTouchableOpacity

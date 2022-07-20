@@ -5,14 +5,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainer: {
     marginBottom: 35,
     backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
+    borderRadius: 8,
     shadowColor: colors.palette.shadowColor,
     shadowOpacity: 0.6,
     shadowOffset: {
       width: 0,
       height: 2,
     },
+    elevation: 5
   } as ViewStyle,
   Rectangle: {
     height: 76,
@@ -28,7 +28,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green22,
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 8
   } as ViewStyle,
   BottomText: {
     color: colors.palette.white,
@@ -39,21 +41,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
   leftCircle: {
     height: 20,
-    width: 20,
+    width: 15,
     backgroundColor: colors.palette.white,
-    borderRadius: 10,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
     position: 'absolute',
     top: 30,
-    left: -30,
+    left: -25,
   },
   rightCircle: {
     height: 20,
-    width: 20,
+    width: 15,
     backgroundColor: colors.palette.white,
-    borderRadius: 10,
+    borderTopLeftRadius: 10,
+    borderBottomLeftRadius: 10,
     position: 'absolute',
     top: 30,
-    right: -30
+    right: -25
   },
   TournamentName: {
     fontFamily: fonts.medium,

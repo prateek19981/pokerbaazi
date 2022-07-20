@@ -15,8 +15,10 @@ import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
 import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
 import com.baazigames.pokerbaazi.utils.Logger;
+import com.clevertap.android.pushtemplates.PushTemplateNotificationHandler;
 import com.clevertap.android.sdk.ActivityLifecycleCallback;
 import com.clevertap.android.sdk.CleverTapAPI;
+import com.clevertap.android.sdk.interfaces.NotificationHandler;
 import com.clevertap.android.sdk.pushnotification.CTPushNotificationListener;
 import com.clevertap.react.CleverTapPackage;
 import com.facebook.react.PackageList;
@@ -132,6 +134,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
     Objects.requireNonNull(CleverTapAPI.getDefaultInstance(this)).setCTPushNotificationListener(this);
+    CleverTapAPI.setNotificationHandler(new PushTemplateNotificationHandler());
     RNBranchModule.setRequestMetadata("$clevertap_attribution_id", Objects.requireNonNull(CleverTapAPI.getDefaultInstance(this)).getCleverTapID());
     RNBranchModule.getAutoInstance(this);
     I18nUtil sharedI18nUtilInstance = I18nUtil.getInstance();

@@ -69,8 +69,6 @@ export const CashierPaymentStatus = observer(() => {
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
-  console.log("paymentStatusInfo", paymentStatusInfo)
-
   const onTryAgainPress = () => {
     updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
@@ -178,8 +176,8 @@ export const CashierPaymentStatus = observer(() => {
               </CardView>
             </View>
           )}
-          <View style={styles.OfferContainer}>
           {paymentStatus === PAYMENT_STATUS.SUCCESS && !!depositCode && (
+          <View style={styles.OfferContainer}>
             <ScrollView style={styles.ScrollView}>
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
@@ -210,6 +208,7 @@ export const CashierPaymentStatus = observer(() => {
               )}
             </View>
             </ScrollView>
+          </View>
           )}
           {isFtd && isRcbExist ? (
             <View>
@@ -282,7 +281,6 @@ export const CashierPaymentStatus = observer(() => {
             </View>
           )}
         </View>
-      </View>
       )}
     </View>
   )
