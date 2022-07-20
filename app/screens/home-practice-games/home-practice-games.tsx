@@ -72,9 +72,7 @@ const dropDownDataFree = [
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
-  const from = props?.route?.params?.from
-  const showAvatar = from === 'Lobby'
-  console.log({ from, showAvatar })
+  const showAvatar = props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
@@ -143,7 +141,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
               ...state,
               history: []
             })))
-          navigation.navigate('LobbyNavigator')
+          navigation.navigate(Device.isSchool ? 'PokerSchoolHome' : 'LobbyNavigator')
         }}
       />
       <View style={styles.ListContainer}>
