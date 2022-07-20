@@ -2,7 +2,7 @@ import React, { FunctionComponent, useRef } from 'react'
 import { StatusBar, Text, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
+import { CustomTouchableOpacity, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
@@ -10,6 +10,7 @@ import { Device } from '@utils'
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 import { LOBBY_TYPE } from '@constants'
 import { makeStyles } from './home-practice-games.styles'
+import { useStores } from '@models'
 
 export interface HomePracticeGamesProps {
   route: {
@@ -71,7 +72,11 @@ const dropDownDataFree = [
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
+  const from = props?.route?.params?.from
+  const showAvatar = from === 'Lobby'
+  console.log({ from, showAvatar })
   const navigation = useNavigation()
+  const store = useStores()
   const tooltipRef = useRef(null)
 
   const { colors, isDark } = useTheme()
@@ -114,11 +119,23 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
     </View>
   )
 
+  const getCenterComponent = () => {
+    if (!showAvatar) {
+      return (
+        <Text style={styles.TitleStyle}>{customProps.title}</Text>
+      )
+    } else {
+      return (<></>)
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={customProps.title}
+        centerComponent={getCenterComponent()}
+        avatarImage={showAvatar ? store.AuthStore.avatarImage : null}
         showTitleDropDown
         onBackButtonPress={() => {
           navigation.dispatch((state) => (
