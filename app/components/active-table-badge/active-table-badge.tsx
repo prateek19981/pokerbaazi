@@ -10,6 +10,7 @@ import { Icon, useTheme } from '@theme'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { makeStyles } from './active-table-badge.style'
+import { FREEROLL_PRACTICE_TABS } from '@constants'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -23,6 +24,7 @@ const BottomTabScreens = [
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
   'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
+  FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens
   'HomePrivateGames',
   'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
 ]

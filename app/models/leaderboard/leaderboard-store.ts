@@ -243,13 +243,13 @@ export const LeaderboardModel = types
       }
     }),
 
-    fetchLeaderBoardData : flow (function*(table, gameBigBlind){
-      let data = yield self.fetchLeaderboardForTable(table?.gameType, gameBigBlind)
+    fetchLeaderBoardData: flow (function*(table, gameBigBlind) {
+      let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
 
-      if(data?.groupId) {
+      if (data?.groupId) {
         const { groupId } = data
         yield self.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
-        
+
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
         self.updateCashPromotion(cashPromotion)
         self.setHeaderOnClick(groupId)
@@ -258,8 +258,8 @@ export const LeaderboardModel = types
         const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
         const { paidPlaces, userData } = leaderboard
         const promotionName = self.selectedCashPromotion?.promotionName
-        
-        data = { 
+
+        data = {
           ...data,
           paidPlaces: paidPlaces || 0,
           userRank: userData?.rank || 0,

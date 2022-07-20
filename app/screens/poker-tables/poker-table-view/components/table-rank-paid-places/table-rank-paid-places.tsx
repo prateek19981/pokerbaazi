@@ -30,6 +30,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
       rankRef.current.setNativeProps({ display: 'none' })
     }
     if (paidPlaces) {
+      paidPlacesRef.current.setNativeProps({ display: 'flex' })
       paidPlacesRef.current.setNativeProps({ text: ` | ${paidPlaces} Paid` })
     } else {
       paidPlacesRef.current.setNativeProps({ display: 'none' })

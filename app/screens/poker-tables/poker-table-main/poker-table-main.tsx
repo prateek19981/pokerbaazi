@@ -8,7 +8,7 @@ import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEventFirebase } from
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
@@ -239,7 +239,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (gameState.state?.isPrivateTable) {
           navigation.navigate('HomePrivateGames')
         } else if (gameState.state?.isPracticeGame) {
-          navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
+          navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
@@ -297,9 +297,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabBar={(props) =>
           sharedComponents.tableTabs({
             ...props,
-            handleOpenTable: handleOpenTable,
+            handleOpenTable,
             handleJoinSimilarTable: handleJoinTable,
-            onActiveScreenChange: onActiveScreenChange,
+            onActiveScreenChange,
           })
         }
         tabs={store.PokerTables.openTables}
