@@ -53,5 +53,59 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScreenHeader: {
     zIndex: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  IconStyle: {
+    color: colors.inverseBlackWhiteColor,
+  },
+
+  DropDownText: {
+    fontSize: 12,
+    marginLeft: 10,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  DropDownContainer: {
+    backgroundColor: colors.inverseWhiteBlackColor,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
+  } as ViewStyle,
+
+  TableRoundButton: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 32,
+    width: 24,
+  },
+
+  IconMore: {
+    marginLeft: 0,
+    marginTop: -2
+  },
+
+  DropDownContentContainer: {
+    justifyContent: 'flex-start',
+    paddingVertical: 0,
+  } as ViewStyle,
+
+  DropDownItem: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 4,
+  } as ViewStyle,
 })

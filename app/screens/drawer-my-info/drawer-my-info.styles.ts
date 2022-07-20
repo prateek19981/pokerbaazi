@@ -100,21 +100,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16
   } as ViewStyle,
 
-  DeleteAccountContainer: {
-    marginHorizontal: 20,
-    padding: 20,
-    marginVertical: 20,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    backgroundColor: colors.palette.redC2,
-  } as ViewStyle,
-
-  DeleteText: {
-    fontSize: 14,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
   PokerNoteText: {
     color: colors.palette.grey9E,
     fontFamily: fonts.regular,
