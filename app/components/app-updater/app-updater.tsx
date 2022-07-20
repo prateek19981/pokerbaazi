@@ -161,9 +161,9 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
     store.AppUpdateStore.setDownloading(true)
     try {
       await update.download(store)
-      if (updateInfo?.type === 'code-push') {
-        RNBootSplash.show().then(() => {})
-      }
+      // if (updateInfo?.type === 'code-push') {
+      //   RNBootSplash.show().then(() => {})
+      // }
       await update.install()
     } catch (error) {
       Sentry.log(`On Update game button press: ${error}`)
