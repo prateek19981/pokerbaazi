@@ -1,10 +1,8 @@
-import { Dimensions, StyleSheet, ViewStyle } from "react-native";
-
-const width = Dimensions.get('window').width
+import { StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   FlashListEmptyView: {
-    marginVertical: '40%',
+    marginTop: 50,
   } as ViewStyle,
 
   FlashListFooterView: {
