@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, FlatList, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { Alert, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -16,7 +16,7 @@ import {
   SwipeModal,
   CustomImage,
   CustomTouchableOpacity,
-  HeaderSchoolLearningButton,
+  HeaderSchoolLearningButton, AudioPlayerComponent, HeaderAddCashButton, IconHeader,
 } from '@components'
 import {
   DATE_FORMAT,
@@ -24,7 +24,7 @@ import {
   transformDateTime,
   deeplinkNavigate,
   randomNumberGenerator,
-  trackEventCleverTap, AudioPlayer,
+  trackEventCleverTap, AudioPlayer, Device, CustomSvg, trackScreenView, initBranch, Storage,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { colors } from '@theme'
@@ -37,6 +37,7 @@ import ReminderSuccess from './assets/reminder-success.svg'
 
 import { styles } from './poker-school-home.styles'
 import { UpdateUsernameTileView } from '../lobby-home/components/update-username-tile-view/update-username-tile-view'
+import { Sentry } from '@services'
 
 export interface SchoolHomeProps {}
 
@@ -52,6 +53,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [refreshing, setRefreshing] = useState(false)
   const [modalStatus, setModalStatus] = useState(null)
   const randomNumberRef = useRef(randomNumberGenerator())
+  const branchUnsubscribe = useRef(null)
 
   const {
     homeScreenOrder,
@@ -113,6 +115,56 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       navigation.navigate('PokerSchoolQuestionnaire', routeParams)
     }
   }
+
+  useEffect(() => {
+    StatusBar.setBarStyle(isFocused ? 'dark-content' : 'light-content', false)
+  }, [isFocused])
+
+  useEffect(() => {
+    if (isFocused) {
+      store.CashierStore.getCashierData('balance-home', false, false)
+    }
+  }, [isFocused])
+
+  useEffect(() => {
+    (async () => {
+      store.AppStateStore.updateAppSessionCount()
+      store.AppBannersStore.fetchAppBanners()
+      store.AppStaticConfigStore.fetchAppStaticConfig()
+      store.AuthStore.setAutoOpenTrueCallerModal(false)
+
+      trackScreenView("Home")
+      branchUnsubscribe.current = await initBranch(navigation, store)
+
+      const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
+
+      if (Device.isAndroid) {
+        NativeModules.CTNotification.readOnceAsync(data => {
+          if (data?.data) {
+            try {
+              const item = JSON.parse(data.data)
+              deeplinkNavigate(navigation, item, store)
+            } catch (err) {
+              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+            }
+          }
+        })
+      }
+
+      if (iosNotification) {
+        deeplinkNavigate(navigation, iosNotification, store)
+        Storage.remove('IOS_NOTIFICATION', false)
+      }
+
+      if (store.AppStateStore.showHowToPlayPokerModal) {
+        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
+      }
+
+    })()
+    return () => {
+      branchUnsubscribe.current && branchUnsubscribe.current()
+    }
+  }, [])
 
   // TODO: uncomment next lines for fetching the badge data
   // useEffect(() => {
@@ -360,19 +412,30 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [])
 
-  const getRightComponent = () => { return <HeaderSchoolLearningButton/> }
+  const getRightComponent = () => (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+    </View>
+  )
+
+  const getCenterComponent = () => {
+    if (specialThemeAnthemConfig?.enabled) {
+      return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
+    } else {
+      return (<></>)
+    }
+  }
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
+        rightComponent={getRightComponent()}
+        centerComponent={getCenterComponent()}
         avatarImage={avatarImage}
-        titleColor={colors.palette.black}
-        barStyle={'light-content'}
         containerStyle={styles.HeaderContainer}
         showUsername={!specialThemeAnthemConfig?.enabled}
         leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-        /* uncomment next line for badge module */
-        // rightComponent={getRightComponent()}
+        barStyle={'dark-content'}
       />
       {
         isLoading

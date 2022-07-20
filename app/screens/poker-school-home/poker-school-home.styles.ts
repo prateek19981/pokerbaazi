@@ -182,6 +182,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-end'
   } as ViewStyle,
 
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
   HeaderAddCashButton: {
     backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
