@@ -6,6 +6,7 @@ import { trackEventCleverTap, trackEventCleverTapOnBoard, trackEventCleverTapReg
 import { trackCustomEventFB } from './facebook-events'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
+import { translate } from '@translate'
 
 export const trackScreenView = (screenView: string) => {
   trackScreenViewFirebase(screenView)
@@ -33,7 +34,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   trackEventShieldLogin(userId, username, method, user, deviceParams)
   trackEventCleverTapOnBoard(userId, username, user)
 
-  if (method === SignInMethods.SignInTrueCaller) {
+  if (method === translate(SignInMethods.SignInTrueCaller)) {
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId })
     trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userId })
   }
