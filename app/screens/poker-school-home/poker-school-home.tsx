@@ -117,7 +117,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }
 
   useEffect(() => {
-    StatusBar.setBarStyle(isFocused ? 'dark-content' : 'light-content', false)
+    StatusBar.setBarStyle(isFocused ? 'dark-content' : 'dark-content', false)
   }, [isFocused])
 
   useEffect(() => {
@@ -414,7 +414,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+      <HeaderAddCashButton
+        showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null}
+        addPracticeChips={() => navigation.navigate('Cashier')}
+      />
     </View>
   )
 
