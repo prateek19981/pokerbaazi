@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Text, View } from 'react-native'
+import { Alert, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText, ScreenHeader } from '@components'
@@ -87,7 +87,25 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   }
 
   const onSubmit = () => {
-    postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+    if (deleteAccount) {
+      Alert.alert(
+        "Hold on!",
+        "Are you sure you want to delete your account?", [
+          {
+            text: "YES",
+            style: "destructive",
+            onPress: () => postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+          },
+          {
+            text: "Cancel",
+            onPress: () => null,
+            style: "cancel"
+          }
+        ]
+      )
+    } else {
+      postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+    }
   }
 
   const dateTillExclusion = () => {

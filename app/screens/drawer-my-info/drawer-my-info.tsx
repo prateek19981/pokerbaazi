@@ -730,10 +730,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               }
             </View>
           </TouchableWithoutFeedback>
-          <CardView isTouchable={true} style={styles.DeleteAccountContainer} onPress={() => navigation.navigate('SelfExclusion', { deleteAccount: true })}>
-            <Text style={styles.DeleteText}>Delete Account</Text>
-            <Icon name={'more-arrow'} size={14} color={colors.palette.white}/>
-          </CardView>
         </ScrollView>
       }
     </CustomSafeAreaView>
