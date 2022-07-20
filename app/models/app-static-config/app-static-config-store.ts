@@ -88,7 +88,7 @@ export const AppStaticConfigModel = types
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
-    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : AppTheme.DARK),
+    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),

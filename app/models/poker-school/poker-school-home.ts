@@ -57,6 +57,7 @@ export const PokerSchoolHomeModel = types
         self.homeScreenBannersHeader = msg.homeScreenBannersHeader
         self.homeScreenFeedsHeader = msg.homeScreenFeedsHeader
         self.homeScreenOrder = msg.homeScreenOrder
+        self.homeScreenOrder.splice(2, 0, 'userNameUpdateTile')
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
       }

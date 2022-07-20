@@ -81,7 +81,6 @@ export class GetSchoolHomeScreen implements BaseApiHandler {
             responseObj.homeScreenOrder.push(section.toLowerCase())
           }
         }))
-      responseObj.homeScreenOrder.splice(2, 0, 'userNameUpdateTile')
     }
     return responseObj
   }

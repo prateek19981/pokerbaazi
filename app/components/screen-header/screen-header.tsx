@@ -140,7 +140,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         paddingTop: 0,
         height: 60,
       }, containerStyle]}
-      leftComponent={leftComponent || ((avatarImage && Device.isFree) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
+      leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />

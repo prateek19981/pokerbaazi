@@ -6,6 +6,23 @@ export const envSchool = {
     timeout: 5000,
   },
 
+  APP_REMOTE_BANNERS: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    maxTimesBannerShouldShow: 10,
+  },
+
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    configFileName: 'app-static-config-school.json',
+    timeout: 5000,
+  },
+
+  APP_STATIC_CONFIG_STAGING: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    configFileName: 'app-static-config-school.json',
+    timeout: 5000,
+  },
+
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_SCHOOL',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi School',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School',

@@ -213,6 +213,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
       <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
+      <LobbySchoolTabs.Screen name='HomePracticeGames' component={Screens.HomePracticeGames} options={getTabOptions('footer-feeds', 'Feeds')}/>
       <LobbySchoolTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
     </LobbySchoolTabs.Navigator>
   )
@@ -486,8 +487,17 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={Screens.PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='HomeCashGamesFilterModal' component={Screens.HomeCashGamesFilterModal} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
-        <LobbySchoolStack.Screen name='HomeTourneySatelliteExplanation' component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+        <LobbySchoolStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='HomeTourneyFilterModal' component={Screens.HomeTourneyFilterModal} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='TourneySatelliteListing' component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomePracticeGames' component={Screens.HomePracticeGames} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeTourneyRegistered' component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeNavigationModal' component={Screens.HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
