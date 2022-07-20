@@ -157,11 +157,11 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
   const { isDownloading, downloadProgress, updateInfo } = store.AppUpdateStore
   const [showDebugVersion, setShowDebugVersion] = useState(false)
 
-  const onUpdatePress = async (type) => {
+  const onUpdatePress = async () => {
     store.AppUpdateStore.setDownloading(true)
     try {
       await update.download(store)
-      if (type === 'code-push') {
+      if (updateInfo?.type === 'code-push') {
         RNBootSplash.show().then(() => {})
       }
       await update.install()
