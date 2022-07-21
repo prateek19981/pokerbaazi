@@ -14,6 +14,23 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
+  LeftContainerLarge: {
+    width: 300
+  } as ViewStyle,
+
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
   Filter: {
     paddingVertical: 15
   } as ViewStyle,

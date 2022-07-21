@@ -1,6 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const initialState = {
   homeScreen: [],
@@ -58,6 +59,10 @@ export const PokerSchoolHomeModel = types
         self.homeScreenFeedsHeader = msg.homeScreenFeedsHeader
         self.homeScreenOrder = msg.homeScreenOrder
         self.homeScreenOrder.splice(2, 0, 'userNameUpdateTile')
+        const homeConfigSections = self.rootStore.AppStaticConfigStore.homeConfig?.sections
+        homeConfigSections?.forEach((section) => {
+          self.homeScreenOrder.splice(section.order, 0, section.itemsKey)
+        })
       } catch (error) {
         self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
       }

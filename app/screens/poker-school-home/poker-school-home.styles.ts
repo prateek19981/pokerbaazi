@@ -13,7 +13,9 @@ export const mainCarousel = {
   itemWidth: Device.screenWidth * 0.73,
 }
 
-export const styles = StyleSheet.create({
+export const HOME_BANNERS_MARGIN_H = 16
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.white,
     flex: 1,
@@ -44,11 +46,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListItemSeparator: {
-    marginBottom: 34
+    // marginBottom: 34
   } as ViewStyle,
 
   ScrollView: {
-    marginHorizontal: 12
+    marginHorizontal: 12,
   } as ViewStyle,
 
   FeedsCard: {
@@ -214,4 +216,108 @@ export const styles = StyleSheet.create({
   LeftContainerLarge: {
     width: 200
   } as ViewStyle,
+
+  SectionBannerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  SectionBannersScrollableVerticalView: {
+    marginTop: 16,
+    paddingLeft: 16,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  } as ViewStyle,
+
+  SectionBanner: {
+    // flex: 1,
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  SectionBannersScrollableView: {
+    marginTop: 16,
+    paddingLeft: 16,
+    flexGrow: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  SectionBannerShadow: {
+    borderRadius: 20,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 4,
+  } as ViewStyle,
+
+  SectionBannerImage: {
+    borderRadius: 8,
+  } as ImageStyle,
+
+  SectionBannersGridView: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  SectionGridBannerImage: {
+    flex: 1,
+  } as ImageStyle,
+
+  ItemTitle: {
+    fontSize: 10,
+    color: colors.palette.grey4F4F,
+    fontFamily: fonts.regular,
+    marginTop: 12
+  },
+
+  SectionContainer: {
+    marginTop: 6,
+    marginBottom: 24,
+    flex: 1,
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  SectionHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-around',
+  } as ViewStyle,
+
+  SectionHeaderTextContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  } as ViewStyle,
+
+  SectionMainTitle: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  SectionSubTitle: {
+    fontSize: 14,
+    marginTop: 6,
+  } as TextStyle,
+
+  SectionHeaderRedirectionContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginRight: 6,
+    marginTop: 4,
+  } as ViewStyle,
+
+  SectionRedirectionText: {
+    fontSize: 14,
+    marginRight: 8,
+    color: colors.palette.greyD4D,
+  } as TextStyle,
 })

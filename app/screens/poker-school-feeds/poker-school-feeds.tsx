@@ -132,7 +132,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     <View style={styles.MainContainer}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        centerComponent={null}
+        centerComponent={<></>}
         avatarImage={avatarImage}
         containerStyle={styles.HeaderContainer}
         showUsername={false}

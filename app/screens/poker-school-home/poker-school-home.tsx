@@ -1,10 +1,25 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View } from 'react-native'
+import {
+  Alert,
+  Animated,
+  FlatList,
+  NativeModules,
+  RefreshControl,
+  ScrollView,
+  StatusBar,
+  Text,
+  View,
+} from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
+  AudioPlayerComponent,
+  CustomImage,
+  CustomScrollBar,
+  CustomTouchableOpacity,
   GenericErrorLottie,
+  HeaderAddCashButton,
   HeaderSection,
   LoadProgress,
   PokerSchoolFeedsCard,
@@ -14,20 +29,25 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
-  CustomImage,
-  CustomTouchableOpacity,
-  HeaderSchoolLearningButton, AudioPlayerComponent, HeaderAddCashButton, IconHeader,
 } from '@components'
 import {
+  AppHaptics,
+  AudioPlayer,
   DATE_FORMAT,
-  images,
-  transformDateTime,
   deeplinkNavigate,
+  Device,
+  images,
+  initBranch,
   randomNumberGenerator,
-  trackEventCleverTap, AudioPlayer, Device, CustomSvg, trackScreenView, initBranch, Storage,
+  Storage,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  trackScreenView,
+  transformDateTime,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -35,18 +55,24 @@ import ReminderAlreadySet from './assets/reminder-already-set.svg'
 import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
-import { styles } from './poker-school-home.styles'
+import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
 import { UpdateUsernameTileView } from '../lobby-home/components/update-username-tile-view/update-username-tile-view'
 import { Sentry } from '@services'
+import { ImageStyle } from 'react-native-fast-image'
+import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 
 export interface SchoolHomeProps {}
 
 const screenId = 'SchoolHome'
+const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const isFocused = useIsFocused()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const flatListRef = React.useRef(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -74,6 +100,10 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
   const { isUsernameChangeAllowed } = store.UserStore
+
+  const { homeConfig } = store.AppStaticConfigStore
+  const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
+  const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
   const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
@@ -173,8 +203,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   //   (async () => { store.PokerSchoolStore.Badge.fetchUserBadgeInfo() })()
   // }, [])
 
-  const navigateTo = (data) => {
-    deeplinkNavigate(navigation, data, store)
+  const navigateTo = (data, sectionName = "") => {
+    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
+      {
+        bannerName: data.name || "",
+        bannerText: data.buttonText || "",
+        bannerType: sectionName
+      }
+    )
+    deeplinkNavigate(navigation, data, store, sectionName)
   }
 
   const onPressHomeCourse = (course) => navigation.navigate('PokerSchoolIndividualCourse', { courseId: course.courseId })
@@ -182,6 +220,129 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const onPressFreeLesson = (lessonId, lessonList) => {
     store.PokerSchoolStore.Courses.updateActiveList(lessonList)
     navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolHome', id: lessonId })
+  }
+
+  const renderHomeItem = useCallback(({ item }, section) => {
+    const animatedButtonScale = new Animated.Value(1)
+
+    const onPressIn = () => {
+      AudioPlayer.playClickSound()
+      Animated.timing(animatedButtonScale, {
+        toValue: 0.95,
+        useNativeDriver: true,
+        duration: 150,
+      }).start()
+    }
+
+    const onPressOut = () => {
+      Animated.timing(animatedButtonScale, {
+        toValue: 1,
+        useNativeDriver: true,
+        duration: 100,
+      }).start()
+    }
+
+    const animatedScaleStyle = {
+      transform: [{ scale: animatedButtonScale }]
+    }
+
+    let width = section.itemWidth
+    let height = section.itemHeight
+    let marginHorizontalMultiple = 2
+    let marginBottomFinal = 16
+    let marginRightFinal = section.marginRight
+    if (!section.isHorizontal) {
+      marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
+      width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / section.itemsPerRow
+      if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
+      height = width * section.itemHeight / section.itemWidth
+      marginBottomFinal = section.marginBottom
+      marginRightFinal = screenMargin
+    }
+
+    return (
+      <CustomTouchableOpacity
+        activeOpacity={1}
+        onPress={() => navigateTo(item, section.key)}
+        onPressIn={onPressIn}
+        onPressOut={onPressOut}
+        style={[
+          styles.SectionBanner,
+          section.itemShadow && styles.SectionBannerShadow,
+          { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
+        ]}
+      >
+        <Animated.View style={animatedScaleStyle}>
+          <CustomImage
+            resizeMode={'cover'}
+            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
+            source={{ uri: item.imageUri }}
+            // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
+          />
+        </Animated.View>
+        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
+      </CustomTouchableOpacity>
+    )
+  }, [isDark])
+
+  const indicators = useRef({}).current
+  const [wholeWidth, setWholeWidth] = useState({})
+  const [visibleWidth, setVisibleWidth] = useState({})
+
+  const renderScrollSection = (section) => {
+
+    const { showCustomScrollbar } = section
+    if (showCustomScrollbar && !indicators[section.key]) {
+      indicators[section.key] = new Animated.Value(0)
+    }
+
+    if (section.isHorizontal) {
+
+      return (
+        <View style={styles.SectionBannerContainer}>
+          <AnimatedFlatList
+            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+            data={section.items}
+            renderItem={(item) => renderHomeItem(item, section)}
+            contentContainerStyle={styles.SectionBannersScrollableView}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            showsVerticalScrollIndicator={false}
+            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
+            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
+            scrollEventThrottle={16}
+            onScroll={showCustomScrollbar && Animated.event(
+              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
+              { useNativeDriver: true }
+            )}
+          />
+          { showCustomScrollbar && (
+            <CustomScrollBar
+              indicator={indicators[section.key]}
+              visibleWidth={visibleWidth[section.key] || 0}
+              wholeWidth={wholeWidth[section.key] || 1}
+              containerWidth={50}
+              indicatorWidth={15}
+            />
+          )}
+        </View>
+      )
+    } else {
+      const width = `${100 / (section.itemsPerRow || 1)}%`
+      return (
+        <View style={styles.SectionBannersScrollableVerticalView}>
+          {
+            section.items.map((item, index) => {
+              return (
+                <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
+                  {renderHomeItem({ item, index }, section)}
+                </View>
+              )
+            })
+          }
+        </View>
+      )
+    }
   }
 
   const LiveStream = useCallback((props) => {
@@ -339,18 +500,134 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     }
   }
 
+  const renderSectionHeader = (section) => {
+    const animatedButtonScale = new Animated.Value(1)
+
+    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
+
+    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
+
+    const onPressIn = () => {
+      AudioPlayer.playClickSound()
+      Animated.timing(animatedButtonScale, {
+        toValue: 0.95,
+        useNativeDriver: true,
+        duration: 150,
+      }).start()
+    }
+
+    const onPressOut = () => {
+      Animated.timing(animatedButtonScale, {
+        toValue: 1,
+        useNativeDriver: true,
+        duration: 100,
+      }).start()
+    }
+
+    const animatedScaleStyle = {
+      transform: [{ scale: animatedButtonScale }]
+    }
+
+    return (
+      <>
+        <View style={styles.SectionHeader}>
+          <View style={styles.SectionHeaderTextContainer}>
+            {
+              !(section.mainTitle === "") &&
+              <Text style={headerMainTitleStyle}>
+                {section.mainTitle}
+              </Text>
+            }
+            {
+              !(section.subTitle === "") &&
+              <Text style={headerSubTitleStyle}>
+                {section.subTitle}
+              </Text>
+            }
+          </View>
+          {section.sectionRedirection?.redirectionAvailable &&
+            <CustomTouchableOpacity
+              onPressIn={onPressIn}
+              onPressOut={onPressOut}
+              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
+            >
+              <Animated.View
+                style={[
+                  animatedScaleStyle,
+                  styles.SectionHeaderRedirectionContainer,
+                  section.sectionRedirection.redirectionContainerStyle
+                    ? section.sectionRedirection.redirectionContainerStyle
+                    : homeConfigTheme.redirectionContainerStyle
+                ]}
+              >
+                {
+                  !(section.sectionRedirection?.redirectionText === "") &&
+                  <Text
+                    style={[
+                      styles.SectionRedirectionText,
+                      section.sectionRedirection.redirectionTextStyle
+                        ? section.sectionRedirection.redirectionTextStyle
+                        : homeConfigTheme.redirectionTextStyle
+                    ]}
+                  >
+                    {section.sectionRedirection?.redirectionText}
+                  </Text>
+                }
+                <SectionRedirection
+                  fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
+                  width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
+              </Animated.View>
+            </CustomTouchableOpacity>
+          }
+        </View>
+      </>
+    )
+  }
+
+  const renderSection = (section, index) => {
+    return (
+      <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+        {renderSectionHeader(section)}
+        {renderScrollSection(section)}
+      </View>
+    )
+  }
+
   const renderItem = ({ item }) => {
+    let section = null
     switch (item) {
       case 'livestream':
-        return <LiveStream setShowModal={setModalStatus} />
+        return (
+          <View style={styles.SectionContainer}>
+            <LiveStream setShowModal={setModalStatus} />
+          </View>
+        )
       case SchoolItemType.QUIZ:
-        return <QuizHome />
+        return (
+          <View style={styles.SectionContainer}>
+            <QuizHome />
+          </View>
+        )
       case 'courses':
-        return <CourseHome />
+        return (
+          <View style={styles.SectionContainer}>
+            <CourseHome />
+          </View>
+        )
       case 'freelesson':
-        return <FreeLessonHome />
+        return (
+          <View style={styles.SectionContainer}>
+            <FreeLessonHome />
+          </View>
+        )
       case 'banner':
-        return <BannerHome />
+        return (
+          <View style={styles.SectionContainer}>
+            <BannerHome />
+          </View>
+        )
       case 'userNameUpdateTile':
         if (isUsernameChangeAllowed && userNickname) {
           return (
@@ -359,6 +636,11 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         }
         return null
       default:
+        section = homeConfig?.sections.find(section => section.itemsKey === item)
+        if (section && store.AppConfigStore[section.itemsKey]) {
+          section.items = store.AppConfigStore[section.itemsKey]
+          return renderSection(section, section.itemsKey)
+        }
         return null
     }
   }
@@ -448,7 +730,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             ListEmptyComponent={listEmptyComponent}
             refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
             ItemSeparatorComponent={listItemSeparator}
-            ListHeaderComponent={listHeaderComponent}
+            // ListHeaderComponent={listHeaderComponent}
           />
       }
       <SwipeModal
