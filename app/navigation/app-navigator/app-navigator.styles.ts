@@ -110,15 +110,16 @@ export const tabBarNormalView: ViewStyle = {
 }
 
 export const schoolFreeGames: ViewStyle = {
-  borderRadius: 40,
-  width: 80,
-  height: 80,
-  marginBottom: 20,
+  borderRadius: 50,
+  width: 100,
+  height: 100,
   justifyContent: 'center',
+  paddingBottom: 30,
+  marginBottom: -10,
   alignItems: 'center'
 }
 
-export const schoolFreeGamesImage: ImageStyle = {
-  width: 40,
-  height: 40
+export const schoolFreeGamesLottie = {
+  width: 120,
+  height: 120
 }

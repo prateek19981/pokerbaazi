@@ -119,15 +119,45 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Hand History</Text>
           </CustomTouchableOpacity>
         )}
-        {Device.isFull && (
-          <CustomTouchableOpacity
-            style={styles.Button}
-            onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
-          >
-            <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>RNG Certificate</Text>
-          </CustomTouchableOpacity>
+        {Device.isSchool && (
+          <>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('Cashier')}
+            >
+              <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Cashier</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}
+            >
+              <Icon name={'footer-courses-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Courses</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolFeeds')}
+            >
+              <Icon name={'footer-feeds-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Video Feed</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolLearning')}
+            >
+              <Icon name={'footer-learning-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>My Learning</Text>
+            </CustomTouchableOpacity>
+          </>
         )}
+        <CustomTouchableOpacity
+          style={styles.Button}
+          onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
+        >
+          <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
+          <Text style={styles.MenuItemText}>RNG Certificate</Text>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity
           style={styles.Button}
           onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}

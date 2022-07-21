@@ -19,6 +19,7 @@ import {
   BonusModal,
   CustomImage,
   IconFooter,
+  LottieView,
   ScreenBlocker,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -29,7 +30,7 @@ import { Storybook } from '../../../storybook'
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
-
+import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestLoginMobileNumber']
@@ -175,13 +176,13 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
           blurType={lightBlurType}
           style={styles.schoolFreeGames}
         >
-          <CustomImage style={styles.schoolFreeGamesImage}source={images['poker_school_free_game_footer']} />
+          <LottieView loop={true} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
         </BlurView>
       )
     } else {
       return (
         <View style={[styles.schoolFreeGames, { backgroundColor: focused ? colors.palette.blueF4 : colors.palette.white75 }]}>
-          <CustomImage style={styles.schoolFreeGamesImage} source={images['poker_school_free_game_footer']} />
+          <LottieView loop={!focused} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
         </View>
       )
     }
@@ -213,18 +214,9 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       }
     }
 
-    const getTabLabel = (focused) => {
-      switch (icon) {
-        case 'footer-free-games':
-          return null
-        default:
-          return <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>
-      }
-    }
-
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => getTabLabel(focused),
+      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
