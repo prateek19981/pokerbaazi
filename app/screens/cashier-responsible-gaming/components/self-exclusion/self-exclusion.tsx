@@ -50,7 +50,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const authDetails = store.AuthStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { personalInformation } = store.UserStore
-  console.log(isOTPDialogOpen[screenId])
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
   const onCloseSelectPicker = () => {
