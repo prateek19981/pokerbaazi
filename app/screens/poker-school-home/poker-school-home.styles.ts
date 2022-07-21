@@ -54,7 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ScrollView: {
-    marginHorizontal: 12,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   FeedsCard: {
@@ -66,8 +66,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   QuizTile: {
-    marginHorizontal: 6,
-    borderRadius: 10
+    // marginLeft: 16,
+    marginRight: 16,
+    backgroundColor: colors.palette.blue2SK,
+    borderRadius: 16,
   } as ViewStyle,
 
   /*
