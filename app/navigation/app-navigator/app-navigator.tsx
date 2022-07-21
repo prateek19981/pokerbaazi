@@ -180,7 +180,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       )
     } else {
       return (
-        <View style={[styles.schoolFreeGames, { backgroundColor: focused ? colors.palette.blueFF : colors.palette.blue2SK }]}>
+        <View style={[styles.schoolFreeGames, { backgroundColor: focused ? colors.palette.blueF4 : colors.palette.white75 }]}>
           <CustomImage style={styles.schoolFreeGamesImage} source={images['poker_school_free_game_footer']} />
         </View>
       )
