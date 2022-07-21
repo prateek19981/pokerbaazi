@@ -11,6 +11,7 @@ import { SwipeModal } from '../swipe-modal'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const BannerModal: FunctionComponent = observer(() => {
 
@@ -66,6 +67,7 @@ export const BannerModal: FunctionComponent = observer(() => {
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadEnd={onLoad}
+              onLoadStart={Device.isAndroid ? onLoad : null}
               placeholder={null}
             />
         }
