@@ -1,31 +1,18 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import {
-  Alert,
-  Animated,
-  FlatList,
-  NativeModules,
-  RefreshControl,
-  ScrollView,
-  StatusBar,
-  Text,
-  View,
-} from 'react-native'
+import { Animated, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  AudioPlayerComponent,
   CustomImage,
   CustomScrollBar,
   CustomTouchableOpacity,
-  GenericErrorLottie,
   HeaderAddCashButton,
   HeaderSection,
   LoadProgress,
   PokerSchoolFeedsCard,
   PokerSchoolHomeCourseCard,
   PokerSchoolHomeFreeLessons,
-  PokerSchoolPromotionalCard,
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
@@ -36,13 +23,10 @@ import {
   DATE_FORMAT,
   deeplinkNavigate,
   Device,
-  images,
   initBranch,
-  randomNumberGenerator,
   Storage,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  trackEventCleverTap,
   trackScreenView,
   transformDateTime,
 } from '@utils'
@@ -60,6 +44,7 @@ import { UpdateUsernameTileView } from '../lobby-home/components/update-username
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
+import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 export interface SchoolHomeProps {}
 
@@ -74,38 +59,31 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const flatListRef = React.useRef(null)
   const [isLoading, setIsLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [modalStatus, setModalStatus] = useState(null)
-  const randomNumberRef = useRef(randomNumberGenerator())
   const branchUnsubscribe = useRef(null)
   StatusBar.setBarStyle('dark-content', false)
 
   const {
-    homeScreenOrder,
     homeScreenLiveStream,
     homeScreenCourses,
     homeScreenFreeLessons,
     homeScreenQuizzes,
-    homeScreenBanners,
     homeScreenLiveStreamHeader,
     homeScreenCoursesHeader,
     homeScreenFreeLessonsHeader,
     homeScreenQuizzesHeader,
-    // homeScreenBannersHeader,
-    // homeScreenFeedsHeader
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
   const { isUsernameChangeAllowed } = store.UserStore
+  const { appSessionCount } = store.AppStateStore
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
-
-  const tinyCarouselData = store?.AppConfigStore?.tinyCarouselNew || []
 
   useEffect(() => {
     (async () => {
@@ -135,12 +113,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     await store.AppStaticConfigStore.fetchAppStaticConfig()
     setRefreshing(false)
   }
-
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-    return navigation.addListener('tabPress', () => homeScreenOrder.length && flatListRef.current?.scrollToIndex({ index: 0 }))
-  }, [navigation])
 
   const quizNavigationHandler = (quizId, quizList) => {
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
@@ -222,7 +194,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     navigation.navigate('PokerSchoolVideoPlayer', { goBackRoute: 'PokerSchoolHome', id: lessonId })
   }
 
-  const renderHomeItem = useCallback(({ item }, section) => {
+  const renderItem = useCallback(({ item }, section) => {
     const animatedButtonScale = new Animated.Value(1)
 
     const onPressIn = () => {
@@ -303,7 +275,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           <AnimatedFlatList
             keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
             data={section.items}
-            renderItem={(item) => renderHomeItem(item, section)}
+            renderItem={(item) => renderItem(item, section)}
             contentContainerStyle={styles.SectionBannersScrollableView}
             horizontal={true}
             showsHorizontalScrollIndicator={false}
@@ -335,7 +307,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             section.items.map((item, index) => {
               return (
                 <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderHomeItem({ item, index }, section)}
+                  {renderItem({ item, index }, section)}
                 </View>
               )
             })
@@ -437,14 +409,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       </>
     )
   }, [homeScreenFreeLessons])
-
-  const BannerHome = useCallback(() => {
-    return (
-      <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard}
-        data={homeScreenBanners}
-        onPress={() => Alert.alert('To be discuss')} />
-    )
-  }, [homeScreenBanners])
 
   const getReminderPopUpIcon = (status) => {
     switch (status) {
@@ -586,109 +550,83 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }
 
-  const renderSection = (section, index) => {
-    return (
-      <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
-        {renderSectionHeader(section)}
-        {renderScrollSection(section)}
-      </View>
-    )
-  }
-
-  const renderItem = ({ item }) => {
-    let section = null
-    switch (item) {
-      case 'livestream':
-        return (
-          <View style={styles.SectionContainer}>
-            <LiveStream setShowModal={setModalStatus} />
-          </View>
-        )
-      case SchoolItemType.QUIZ:
-        return (
-          <View style={styles.SectionContainer}>
-            <QuizHome />
-          </View>
-        )
-      case 'courses':
-        return (
-          <View style={styles.SectionContainer}>
-            <CourseHome />
-          </View>
-        )
-      case 'freelesson':
-        return (
-          <View style={styles.SectionContainer}>
-            <FreeLessonHome />
-          </View>
-        )
-      case 'banner':
-        return (
-          <View style={styles.SectionContainer}>
-            <BannerHome />
-          </View>
-        )
-      case 'userNameUpdateTile':
-        if (isUsernameChangeAllowed && userNickname) {
-          return (
-              <UpdateUsernameTileView/>
-          )
-        }
-        return null
-      default:
-        section = homeConfig?.sections.find(section => section.itemsKey === item)
-        if (section && store.AppConfigStore[section.itemsKey]) {
-          section.items = store.AppConfigStore[section.itemsKey]
-          return renderSection(section, section.itemsKey)
-        }
-        return null
+  const renderSectionBody = (section) => {
+    if (section.key) {
+      if (section.itemsKey) {
+        section.items = store.AppConfigStore[section.itemsKey]
+      }
+      return renderScrollSection(section)
     }
+    return null
   }
 
-  const listEmptyComponent = () => (
-    <GenericErrorLottie
-      detail={translate(`pokerSchoolEmptyMessage.noDataFound`)}
-      lottieSource={images['image_no_data_school_' + randomNumberRef.current]}
-      isLottie={false}
-      isImage={true}
-    />
-  )
+  const renderSection = (section, index) => {
+    if (section.key) {
+      switch (section.key) {
 
-  const listItemSeparator = () => {
-    return <View style={styles.ListItemSeparator}/>
-  }
-
-  const listHeaderComponent = useCallback(() => {
-    return (
-      <ScrollView horizontal={true}>
-        <View style={styles.TinyCarouselViewContainer}>
-          {
-            tinyCarouselData.map((item, index) => {
-              return (
-                <CustomTouchableOpacity
-                  onPress={() => {
-                    trackEventCleverTap(`Clicked_${item.buttonText}`, store.AuthStore)
-                    navigateTo(item)
-                  }}
-                  style={styles.TinyCarouselItem}
-                  key={index}
-                >
-                  <View style={styles.TinyCarouselImageContainer}>
-                    <CustomImage
-                      resizeMode={'cover'}
-                      style={styles.TinyCarouselImage}
-                      source={{ uri: item.imageUri }}
-                    />
-                  </View>
-                  <Text style={styles.TinyCarouselText}>{item.buttonText}</Text>
-                </CustomTouchableOpacity>
-              )
-            })
+        case "HOW_TO_PLAY_POKER_TILE":
+          if (!Device.isFull || appSessionCount <= 3) {
+            return (
+              <View key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <HowToPlayTile />
+              </View>
+            )
           }
-        </View>
-      </ScrollView>
-    )
-  }, [])
+          return null
+
+        case "UPDATE_USERNAME_HOME_TILE":
+          if (isUsernameChangeAllowed && userNickname) {
+            return (
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <UpdateUsernameTileView/>
+              </View>
+            )
+          }
+          return null
+
+        case "livestream":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <LiveStream setShowModal={setModalStatus} />
+            </View>
+          )
+
+        case SchoolItemType.QUIZ:
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <QuizHome />
+            </View>
+          )
+
+        case 'courses':
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <CourseHome />
+            </View>
+          )
+
+        case 'freelesson':
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              <FreeLessonHome />
+            </View>
+          )
+
+        default:
+          if (section.itemsKey && store.AppConfigStore[section.itemsKey]) {
+            return (
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+                {renderSectionHeader(section)}
+                {renderSectionBody(section)}
+              </View>
+            )
+          }
+      }
+    }
+    return null
+  }
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
@@ -699,39 +637,32 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     </View>
   )
 
-  const getCenterComponent = () => {
-    if (specialThemeAnthemConfig?.enabled) {
-      return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
-    } else {
-      return (<></>)
-    }
-  }
+  const renderHomeScreen = () => (
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      showsHorizontalScrollIndicator={false}
+      refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+    >
+      <View style={styles.SectionParentContainer}>
+        {homeConfig.sections.map(renderSection)}
+      </View>
+    </ScrollView>
+  )
 
   return (
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        centerComponent={getCenterComponent()}
+        centerComponent={<></>}
         avatarImage={avatarImage}
         containerStyle={styles.HeaderContainer}
-        showUsername={!specialThemeAnthemConfig?.enabled}
-        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+        leftContainerStyle={styles.LeftContainerLarge}
         barStyle={'dark-content'}
       />
       {
         isLoading
           ? <LoadProgress visible={true} />
-          : <FlatList
-            contentContainerStyle={styles.ListContentContainer}
-            ref={flatListRef}
-            keyExtractor={(item, index) => `${item}-${index}`}
-            data={homeScreenOrder}
-            renderItem={renderItem}
-            ListEmptyComponent={listEmptyComponent}
-            refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-            ItemSeparatorComponent={listItemSeparator}
-            // ListHeaderComponent={listHeaderComponent}
-          />
+          : renderHomeScreen()
       }
       <SwipeModal
         isVisible={[DialogStatus.NONE, DialogStatus.SUCCESS, DialogStatus.FAILURE, DialogStatus.UPDATED, DialogStatus.REQUESTED].includes(modalStatus?.result)}
