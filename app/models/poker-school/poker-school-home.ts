@@ -1,7 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../extensions/with-root-store'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 const initialState = {
   homeScreen: [],
