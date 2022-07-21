@@ -13,6 +13,7 @@ import { DATE_FORMAT, transformDateTime } from '@utils'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { Reminder } from '@services'
 import { useStores } from '@models'
+import { HeaderSection } from '../poker-school-home-cards-header'
 
 export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardProps> = observer((props: PokerSchoolFeedsCardProps) => {
 
@@ -43,7 +44,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   const checkIfReminderExists = async () => {
     const result = await Reminder.getInstance().getSavedCalenderEvent({
-      streamId: streamId
+      streamId
     })
     setButtonTitle(result)
   }
@@ -63,7 +64,7 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
     const result = await Reminder.getInstance().setReminder({
       eventDate: broadcastDate,
       eventTitle: title,
-      streamId: streamId,
+      streamId,
       _isUpdate: true,
     })
     checkIfReminderExists()
@@ -109,12 +110,12 @@ export const PokerSchoolFeedsCard: React.FunctionComponent<PokerSchoolFeedsCardP
 
   return (
     <View style={[styles.Container, containerStyle]}>
+      <HeaderSection title={title} navigationScreen={null} showRedirection={false}/>
       {videoURL?.length > 0 ? <LiveEvent /> : <UpComingEvent/>}
       <View style={styles.TitleContainer}>
         <View style={styles.TagContainer}>
           {tags.map((tag) => <Text key={tag} style={styles.Tag}>{tag}</Text>)}
         </View>
-        <Text numberOfLines={2} lineBreakMode={'tail'} style={styles.Title}>{title}</Text>
       </View>
     </View>
   )

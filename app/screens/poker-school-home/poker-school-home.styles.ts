@@ -26,6 +26,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
+  SectionParentContainer: {
+    paddingBottom: 80,
+  } as ViewStyle,
+
   BackgroundImage: {
     ...StyleSheet.absoluteFillObject,
   } as ViewStyle,
@@ -207,10 +211,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     marginLeft: -16,
-  } as ViewStyle,
-
-  LeftContainerSmall: {
-    width: 100
   } as ViewStyle,
 
   LeftContainerLarge: {

@@ -16,13 +16,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Tag: {
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 2,
-    elevation: 4.5,
     backgroundColor: colors.palette.greyE1E,
     borderRadius: 2,
     paddingHorizontal: 8,

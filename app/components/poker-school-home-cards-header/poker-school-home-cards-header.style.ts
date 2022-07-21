@@ -11,13 +11,13 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderTitle: {
-    fontSize: 14,
-    fontWeight: '600',
+    fontSize: 18,
+    fontFamily: fonts.medium,
     lineHeight: 20,
   } as ViewStyle,
 
   ViewAll: {
-    fontSize: 10,
+    fontSize: 14,
     lineHeight: 24,
     fontWeight: '500',
     letterSpacing: -0.25,
