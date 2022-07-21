@@ -186,10 +186,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       } else {
         presetLabels = store.PokerTables.pokerTableSettings.currentSettings.betOptions
           .map((betOption, index) => {
-            const betOptionValue = Number(betOption.value) / 100
             const betOptionLabel = betOption.label
+            const { numerator, denominator } = betOption.value
             const isLastPresetPLO = store.PokerTables.pokerTableSettings.currentSettings.betOptions.length === (index + 1) && isPLO()
-            const value = isLastPresetPLO ? values.max : betOptionValue * values.totalPotAmount
+            const value = isLastPresetPLO ? values.max : (numerator * values.totalPotAmount) / denominator
             const disabled = isLastPresetPLO ? false : value > values.max || value > userBalance
             const label = isLastPresetPLO
               ? (value >= userBalance ? ALL_IN_LABEL : POT_LABEL)
