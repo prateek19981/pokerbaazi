@@ -133,5 +133,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomBorder: {
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB,
-  } as ViewStyle
+  } as ViewStyle,
+
+  CancelButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.greyFC,
+  } as ViewStyle,
+
+  CancelText: {
+    color: colors.palette.greyFC
+  } as TextStyle,
 })

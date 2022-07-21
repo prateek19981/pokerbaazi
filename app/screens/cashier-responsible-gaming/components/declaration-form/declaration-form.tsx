@@ -49,10 +49,11 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
     return limits
   }, [])
 
-  const onSubmit = useRef(() => {
-      store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit(updatedLimits)
-      setLoading(false)
-  }).current
+  const onSubmit = async () => {
+    setLoading(true)
+    await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit(updatedLimits)
+    setLoading(false)
+  }
 
   const updatedLimitsKeys = Object.keys(updatedLimits)
 

@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon, useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
@@ -169,7 +169,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     resetEditStore,
     daysForCooldown,
     updatedDate,
-    originalStore
+    originalStore,
+    depositLevel
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
   const { showDialog } = store.ToasterStore
@@ -183,6 +184,41 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     return clearErrors
   }, [])
 
+  const showIncreaseLimitConfirmPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.confirmLimitChangesHeader',
+      message: 'responsibleGaming.confirmLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelButton, text: styles.CancelText },
+        },
+        {
+          actionText: 'AGREE',
+          action: () => postDepositLimitData(screenId),
+        },
+      ],
+    })
+  }
+  const showIncreaseLimitSurityPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.surityLimitChangesHeader',
+      message: 'responsibleGaming.surityLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'OKAY',
+          action: () => showIncreaseLimitConfirmPopup(),
+        },
+      ],
+    })
+  }
+
   const saveUpdatedLimit = () => {
     let hasError = false
     let hasChanges = false
@@ -195,8 +231,26 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       })
     })
     if (!hasError && hasChanges) {
+      let showDeclarationForm = false
+      switch (depositLevel) {
+        case 'CAT A': {
+          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 6))
+            showDeclarationForm = true
+          break
+        }
+        case 'CAT B': {
+          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 6))
+            showDeclarationForm = true
+          break
+        }
+        case 'CAT C':{
+          showDeclarationForm = true
+          break
+        }
+      }
       setEditableBoolean(DEFAULT_EDIT_STATE)
-      postDepositLimitData(screenId)
+      showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
+        : showIncreaseLimitSurityPopup()
     }
   }
 
@@ -227,7 +281,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onNavigation = () => {
-    trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
       {
         clicked_item_text: 'PROCEED'
       }
@@ -250,7 +304,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         {
           actionText: 'CANCEL',
           action: () => {
-            trackCustomEvent(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+            trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
               {
                 clicked_item_text: 'CANCEL'
               }
@@ -400,7 +454,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               {(isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
                   <CustomTouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
-                    <Text style={styles.ButtonText}>SAVE</Text>
+                    <Text style={styles.ButtonText}>SUBMIT</Text>
                   </CustomTouchableOpacity>
                   <Text style={styles.FooterText}>
                     By clicking save, I confirm my self-exclusion and agree to
