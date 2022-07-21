@@ -143,7 +143,8 @@ export const AppStaticConfigModel = types
       return buyInData
     },
     get playStoreHideDetails() {
-      return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(self.freeAppConfig?.approvedVersion).version}`)
+      const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
+      return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
     }
   }))
   .actions((self) => ({
