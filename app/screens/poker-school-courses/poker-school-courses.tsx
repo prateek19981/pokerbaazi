@@ -10,7 +10,7 @@ import {
   ScreenHeader,
   StatusBar,
   CheckBox,
-  SwipeModal,
+  SwipeModal, CustomTouchableOpacity, HeaderAddCashButton,
 } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
@@ -147,16 +147,28 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
     trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
   }
 
+  const getRightComponent = () => (
+    <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
+      <HeaderAddCashButton
+        showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null}
+        addPracticeChips={() => navigation.navigate('Cashier')}
+      />
+    </CustomTouchableOpacity>
+  )
+
   const listArray = [...new Map(courses?.map(item =>
     [item[isType], item])).values()]
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
-        titleColor={colors.palette.black}
-        backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.allCourses`)}
+      <ScreenHeader
+        rightComponent={getRightComponent()}
+        centerComponent={<></>}
+        avatarImage={store.AuthStore.avatarImage}
+        containerStyle={styles.HeaderContainer}
+        showUsername={false}
+        leftContainerStyle={styles.LeftContainerLarge}
         barStyle={'dark-content'}
-        backgroundColor={colors.palette.white} />
+      />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
           {courses.length > 0 &&
           <FilterButtons
