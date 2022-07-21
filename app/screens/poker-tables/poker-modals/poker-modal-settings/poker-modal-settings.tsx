@@ -14,18 +14,18 @@ import { styles } from './poker-modal-settings.styles'
 const ITEM_HEIGHT = 44
 
 const betOptionsConfig = [
-  { label: '1/5Pot', value: 20 },
-  { label: '1/4Pot', value: 25 },
-  { label: '1/3Pot', value: 33.33 },
-  { label: '2/5Pot', value: 40 },
-  { label: '1/2Pot', value: 50 },
-  { label: '3/5Pot', value: 60 },
-  { label: '2/3Pot', value: 66.67 },
-  { label: '3/4Pot', value: 75 },
-  { label: '4/5Pot', value: 80 },
-  { label: 'Pot', value: 100 },
-  { label: '1.5Pot', value: 150 },
-  { label: '2Pot', value: 200 },
+  { label: '1/5Pot', value: { numerator: 1, denominator: 5 } },
+  { label: '1/4Pot', value: { numerator: 1, denominator: 4 } },
+  { label: '1/3Pot', value: { numerator: 1, denominator: 3 } },
+  { label: '2/5Pot', value: { numerator: 2, denominator: 5 } },
+  { label: '1/2Pot', value: { numerator: 1, denominator: 2 } },
+  { label: '3/5Pot', value: { numerator: 3, denominator: 5 } },
+  { label: '2/3Pot', value: { numerator: 2, denominator: 3 } },
+  { label: '3/4Pot', value: { numerator: 3, denominator: 4 } },
+  { label: '4/5Pot', value: { numerator: 4, denominator: 5 } },
+  { label: 'Pot', value: { numerator: 1, denominator: 1 } },
+  { label: '1.5Pot', value: { numerator: 3, denominator: 2 } },
+  { label: '2Pot', value: { numerator: 2, denominator: 1 } },
 ]
 
 interface PokerModalSettingsProps {
@@ -73,7 +73,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       preFlopList.current = copyItems
     } else {
       const betOptionIndex = betOptionsConfig.findIndex(function(items) {
-        return Number(items.value) === Number(copyItems[index].value)
+        return Number(items.value.numerator) === Number(copyItems[index].value.numerator) && Number(items.value.denominator) === Number(copyItems[index].value.denominator)
       })
       betOptionsSliderRef.current.setValue(betOptionIndex + 1)
       betOptionsList.current = copyItems
@@ -153,7 +153,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         const lastItemIndex = betOptionsList.current.length - 1
         if (item.isSelected) {
           const betOptionIndex = betOptionsConfig.findIndex(function(items) {
-            return Number(items.value) === Number(item.value)
+            return Number(items.value.numerator) === Number(item.value.numerator) && Number(items.value.denominator) === Number(item.value.denominator)
           })
           betOptionsSliderRef.current.setValue(betOptionIndex + 1)
         }
