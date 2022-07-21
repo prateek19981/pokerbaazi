@@ -16,6 +16,7 @@ import Presets from '../../../home-cash-games/components/game-list-item/game-lis
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
 import { makeStyles } from './cash-game.styles'
+import { CustomFlashList } from '../../../../components/custom-flash-list'
 
 const ITEM_HEIGHT = 113
 
@@ -172,15 +173,29 @@ export const CashGameHandHistory = observer(() => {
 
   return (
     <View style={styles.FullFlex}>
-      <Filter filterList={filters} selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value} onChange={(value) => store.GamingHistoryStore.setFilter(screenId, value.name)}/>
-      {(isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh) ? (
-        <LoadProgress visible={true}/>
+      <Filter
+        filterList={filters}
+        selectedFilter={selectedFilter[GAME_TYPES.CASH]?.value}
+        onChange={(value) => store.GamingHistoryStore.setFilter(screenId, value.name)}
+      />
+      {isTableHistoryLoading[GAME_TYPES.CASH] && !isPullToRefresh ? (
+        <LoadProgress visible={true} />
       ) : (
         <>
-          <RecyclerView
+          {/* <RecyclerView
             isLoading={isPullToRefresh}
             data={cashGameTableHistoryList}
             layoutProvider={layoutProvider}
+            renderItem={renderItem}
+            isRefreshing={isPullToRefresh}
+            onRefresh={onPullToRefresh}
+            onEndReached={onEndReached}
+            emptyListTitle={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+            emptyListMessage={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
+          /> */}
+          <CustomFlashList
+            isLoading={isPullToRefresh}
+            data={cashGameTableHistoryList}
             renderItem={renderItem}
             isRefreshing={isPullToRefresh}
             onRefresh={onPullToRefresh}
