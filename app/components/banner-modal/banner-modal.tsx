@@ -27,6 +27,9 @@ export const BannerModal: FunctionComponent = observer(() => {
     setImageLoaded(true)
   }).current
 
+  const onLoadReverse = useRef(() => {
+  }).current
+
   const onModalShow = useRef(() => {
     bannerState.visible = true
   }).current
@@ -67,7 +70,7 @@ export const BannerModal: FunctionComponent = observer(() => {
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadEnd={onLoad}
-              onLoadStart={Device.isAndroid ? onLoad : null}
+              onLoadStart={Device.isAndroid ? onLoad : onLoadReverse}
               placeholder={null}
             />
         }
