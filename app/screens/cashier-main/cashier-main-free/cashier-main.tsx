@@ -19,6 +19,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './cashier-main.styles'
 import { HowToPlayTile } from '../../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 import { SNACKBAR_STATUS } from '@constants'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface CashierMainFreeProps {}
 
@@ -54,7 +55,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   }, [])
 
   useEffect(() => {
-    !playStoreHideDetails && store.AppBannersStore.showBanner(true)
+    !playStoreHideDetails && !Device.isSchool && store.AppBannersStore.showBanner(true)
   }, [])
 
   useFocusEffect(
@@ -130,16 +131,34 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
     </View>
   )
 
+  const getScreenHeader = () => {
+    if (Device.isSchool) {
+      return (
+        <ScreenHeader
+          title={'Cashier'}
+          titleColor={colors.palette.black00}
+          backButtonColor={colors.palette.black00}
+          containerStyle={styles.HeaderContainer}
+          leftContainerStyle={styles.LeftContainerLarge}
+        />
+      )
+    } else {
+      return (
+        <ScreenHeader
+          rightComponent={getRightComponent()}
+          centerComponent={<></>}
+          avatarImage={avatarImage}
+          containerStyle={styles.HeaderContainer}
+          showUsername={false}
+          leftContainerStyle={styles.LeftContainerLarge}
+        />
+      )
+    }
+  }
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        centerComponent={<></>}
-        avatarImage={avatarImage}
-        containerStyle={styles.HeaderContainer}
-        showUsername={false}
-        leftContainerStyle={styles.LeftContainerLarge}
-      />
+      {getScreenHeader()}
       {
         isLoading && !isRefreshing
           ? <LoadProgress visible={true} />

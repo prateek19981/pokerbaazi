@@ -1,5 +1,5 @@
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
-import { StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'
@@ -107,4 +107,18 @@ export const tabBarBlurView: ViewStyle = {
 export const tabBarNormalView: ViewStyle = {
   height: 100,
   opacity: 0.95,
+}
+
+export const schoolFreeGames: ViewStyle = {
+  borderRadius: 40,
+  width: 80,
+  height: 80,
+  marginBottom: 20,
+  justifyContent: 'center',
+  alignItems: 'center'
+}
+
+export const schoolFreeGamesImage: ImageStyle = {
+  width: 40,
+  height: 40
 }

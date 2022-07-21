@@ -38,7 +38,11 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
       navigation.navigate('CashierAddCash')
     },
     addPracticeChips = () => {
-      store.CashierStore.claimPracticeChips(screenId)
+      if (Device.isSchool) {
+        navigation.navigate('Cashier')
+      } else {
+        store.CashierStore.claimPracticeChips(screenId)
+      }
     }
   } = props || {}
   const { colors, isDark } = useTheme()

@@ -166,6 +166,27 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   const { colors, isDark } = useTheme()
 
+  const getFreeGamesIcon = (focused) => {
+    if (Device.isIOS && !focused) {
+      return (
+        <BlurView
+          blurRadius={10}
+          blurAmount={80}
+          blurType={lightBlurType}
+          style={styles.schoolFreeGames}
+        >
+          <CustomImage style={styles.schoolFreeGamesImage}source={images['poker_school_free_game_footer']} />
+        </BlurView>
+      )
+    } else {
+      return (
+        <View style={[styles.schoolFreeGames, { backgroundColor: focused ? colors.palette.blueFF : colors.palette.blue2SK }]}>
+          <CustomImage style={styles.schoolFreeGamesImage} source={images['poker_school_free_game_footer']} />
+        </View>
+      )
+    }
+  }
+
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -185,14 +206,25 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
               }
             </View>
           )
+        case 'footer-free-games':
+          return <View>{getFreeGamesIcon(focused)}</View>
         default:
           return <IconFooter icon={icon} active={focused} />
       }
     }
 
+    const getTabLabel = (focused) => {
+      switch (icon) {
+        case 'footer-free-games':
+          return null
+        default:
+          return <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>
+      }
+    }
+
     return {
       tabBarIcon: ({ focused }) => getTabIcon(focused),
-      tabBarLabel: ({ focused }) => <Text style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</Text>,
+      tabBarLabel: ({ focused }) => getTabLabel(focused),
       tabBarShowLabel: true,
       tabBarBackground: () => (
         Device.isIOS
@@ -211,10 +243,9 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
       <LobbySchoolTabs.Screen name='PokerSchoolHome' component={Screens.PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
       <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' initialParams={{ from: 'Lobby' }} component={Screens.HomePracticeGames} options={getTabOptions('footer-free-games', 'Free Games')}/>
       <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
       <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' initialParams={{ from: 'Lobby' }} component={Screens.HomePracticeGames} options={getTabOptions('footer-feeds', 'Free Games')}/>
-      <LobbySchoolTabs.Screen name='Cashier' component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -502,6 +533,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
+        <LobbySchoolStack.Screen name='Cashier' component={Screens.CashierMain} options={styles.mainScreenConfig} />
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
