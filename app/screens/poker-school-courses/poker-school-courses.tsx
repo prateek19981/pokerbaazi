@@ -149,10 +149,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
 
   const getRightComponent = () => (
     <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
-      <HeaderAddCashButton
-        showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null}
-        addPracticeChips={() => navigation.navigate('Cashier')}
-      />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
     </CustomTouchableOpacity>
   )
 

@@ -630,10 +630,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton
-        showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null}
-        addPracticeChips={() => navigation.navigate('Cashier')}
-      />
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
     </View>
   )
 
