@@ -4,6 +4,8 @@ import { types, flow } from 'mobx-state-tree'
 import { Api } from '../../../services/account-api/network/api'
 import { SNACKBAR_STATUS, DIALOG_STATE } from '@constants'
 import { withRootStore } from '../../extensions/with-root-store'
+import { withEnvironment } from '../../extensions/with-environment'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const options = types.model('options', {
   label: types.string,
@@ -20,6 +22,8 @@ const PokerBreakStore = types
   .volatile(() => ({
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: false,
+    isOtpVerifying: false,
+    isOtpVerified: false,
     isSelfExcluded: false,
     selectedOption: { label: '', value: '' }
   }))
@@ -55,10 +59,11 @@ const PokerBreakStore = types
       }
     })
 
-    const postPokerBreakData = flow(function* (screenId: string, customDate: string) {
+    const postPokerBreakData = flow(function* (screenId: string, customDate: string, otp: number) {
       const updatedSelectedValue = {
         'poker_break': self.selectedOption.value,
-        'custom_date': customDate
+        'custom_date': customDate,
+        'otp': otp
       }
       try {
         self.isPostPokerBreakDataLoading = true
@@ -67,9 +72,15 @@ const PokerBreakStore = types
         updateSelfExclusionStatus(true)
       } catch (error) {
         self.isPostPokerBreakDataLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
-        // TODO: Logout user
-        // rootStore.userStore.logout()
+        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
+          self.rootStore.OtpStore.setOtpError(true)
+        } else {
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'selfExclusionFailed',
+            sentryLogText: 'putResponsibleGamingData',
+          })
+        }
       }
     })
 

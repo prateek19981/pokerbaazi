@@ -7,6 +7,7 @@ import { AudioPlayer, Device } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 import { SngListItem } from '../sng-list-item/sng-list-item'
+import { CustomFlashList } from '../../../../components/custom-flash-list'
 
 interface SngListProps {
   list?: any
@@ -133,10 +134,19 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
 
   return (
     <View style={styles.Container}>
-      <RecyclerView
+      {/* <RecyclerView
         isLoading={isPlaceholderVisible}
         data={data}
         layoutProvider={layoutProvider}
+        renderItem={renderItem}
+        isRefreshing={isRefreshing}
+        onRefresh={onRefresh}
+        emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
+        emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
+      /> */}
+      <CustomFlashList
+        isLoading={isPlaceholderVisible}
+        data={data}
         renderItem={renderItem}
         isRefreshing={isRefreshing}
         onRefresh={onRefresh}

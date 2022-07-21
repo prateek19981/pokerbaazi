@@ -30,11 +30,13 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { seatId: null, gameHandId: null, status: null, timestamp: 0 }
   const gameState: any = { }
-  const hideState: any = { }
+  const buyInState: any = { }
 
-  hideState.timestamp = null
+  buyInState.timestamp = null
 
-  result.seatId = this.parseInt(source.tableIndex)
+  // tableIndex come as -1 when user tries to join waiting list
+  // but don't have any balance
+  result.seatId = source.tableIndex === -1 && source.insufficientFund !== null ? 0 : this.parseInt(source.tableIndex)
   result.status = 'reserved'
   result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
@@ -44,8 +46,10 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     gameState.userStake = this.parseFloat(source.balance)
     gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn)
     gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
-    gameState.reservedSeatId = this.parseInt(source.tableIndex)
+    // Same case as seatId
+    gameState.reservedSeatId = source.insufficientFund !== null ? 0 : this.parseInt(source.tableIndex)
     gameState.messageCode = this.parseInt(source.header)
+    buyInState.messageCode = this.parseInt(source.header)
 
     if (!source.calledFromWaitList) {
       gameState.reserveSeatTimer = this.parseString(source.message) ? 0 : this.parseInt(source.reservedTimer)
@@ -56,13 +60,13 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     if (!source.calledFromWaitList) {
       // Data Event
       this.fireDataEvent('table-reserve-seat', gameState)
-    } else if (pendingGameState?.reserveSeatTimer) {
+    } else if (pendingGameState?.reserveSeatTimer || source.insufficientFund !== null) {
 
-      gameState.reserveSeatTimer = pendingGameState.reserveSeatTimer
+      gameState.reserveSeatTimer = pendingGameState?.reserveSeatTimer ?? 0
 
       this.fireDataEvent('table-reserve-seat', gameState)
 
-      this.fireAnimationEvent('table-buy-in-open', hideState)
+      this.fireAnimationEvent('table-buy-in-open', buyInState)
       pendingGameState = null
 
     } else {
@@ -134,7 +138,7 @@ async function reserveSeat(this: TableConnector, seatId: number, reserve: boolea
       roomId: this.roomId,
       gameType: this.gameType,
       tableIndex: seatId,
-      reserve: reserve,
+      reserve,
       sessionId: session.SESSION_ID,
     }, [reserve ? {
       triggerAction: 'UserSeatActionResponse:reservedaction',

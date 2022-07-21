@@ -8,7 +8,7 @@ import { GenericErrorLottie } from "../generic-error-lottie"
 import { LoadProgress } from "../load-progress"
 
 import { CustomFlashListProps } from "./custom-flash-list.props"
-import { styles } from './custom-flashlist.styles'
+import { styles } from './custom-flash-list.styles'
 
 const width = Device.screenWidth
 
