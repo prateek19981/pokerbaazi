@@ -17,6 +17,12 @@ const screenId = 'PokerModalBuyIn'
 
 const items = [{ name: 'Auto Top-up', isActive: false }, { name: 'Auto Re-buy', isActive: false }]
 
+enum BUY_IN_MESSAGE_CODE {
+  INSUFFICIENT_BALANCE = 101,
+  SEAT_RESERVED,
+  TABLE_LIMIT_EXCEEDED
+}
+
 const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponentProps, ref) => {
   const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, onModalHide } = props
   const navigation = useNavigation()
@@ -98,15 +104,15 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       } else {
         errorFalseRef.current.setNativeProps({ display: 'none' })
         errorTrueRef.current.setNativeProps({ display: 'flex' })
-        if (messageCode.current === 101) {
+        if (messageCode.current === BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE) {
           addCashButtonRef.current.setNativeProps({ display: 'flex' })
           closeButtonRef.current.setNativeProps({ display: 'none' })
           reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
-        } else if (messageCode.current === 102) {
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SEAT_RESERVED) {
           addCashButtonRef.current.setNativeProps({ display: 'none' })
           closeButtonRef.current.setNativeProps({ display: 'flex' })
           reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
-        } else if (messageCode.current === 103) {
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.TABLE_LIMIT_EXCEEDED) {
           addCashButtonRef.current.setNativeProps({ display: 'none' })
           closeButtonRef.current.setNativeProps({ display: 'flex' })
           reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
@@ -516,7 +522,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     return Math.round(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
   }
 
-  const show = async (gameState, seatId: number, autoOpen = false, tableIndex: { current: number }) => {
+  const show = async (gameState, seatId: number, autoOpen = false, tableIndex: { current: number }, messageCode?: BUY_IN_MESSAGE_CODE) => {
     gameState.setState(table.roomId, { isBuyInOpen: true })
 
     sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
@@ -549,7 +555,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       }
     } else {
       gameState.state.initialBuyIn = getInitialBuyIn(gameState.state, buyInPercent)
-      updateBuyInData(gameState.state)
+      updateBuyInData({ ...gameState.state, ...(messageCode && { messageCode }) })
     }
 
     setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
