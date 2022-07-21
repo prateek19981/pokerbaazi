@@ -39,5 +39,4 @@ export const images = {
   'poker_school_coin_card': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.webp')),
   'poker_school_heart_image': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),
   'poker_school_otp_image': getSource(require('../../screens/poker-school-guest-one-time-password/assets/poker-school-otp-image.png')),
-  'poker_school_free_game_footer': getSource(require('../../navigation/app-navigator/assets/school-free-game-footer.webp')),
 }
