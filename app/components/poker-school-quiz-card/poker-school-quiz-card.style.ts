@@ -34,19 +34,20 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Title: {
-    fontSize: 12,
+    fontSize: 16,
+    fontFamily: fonts.medium,
     lineHeight: 20
   } as TextStyle,
 
   QuestionCount: {
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 16,
-    opacity: 0.5,
+    opacity: 0.7,
     color: colors.palette.grey41
   } as TextStyle,
 
   Status: {
-    fontSize: 12,
+    fontSize: 16,
     marginTop: 9,
     lineHeight: 16,
     fontFamily: fonts.medium,
