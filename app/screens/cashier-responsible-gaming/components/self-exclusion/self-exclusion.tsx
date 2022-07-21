@@ -6,9 +6,9 @@ import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText,
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
+import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './self-exclusion.styles'
-import { DIALOG_STATE } from '@constants'
 
 const CUSTOM = 'c'
 const screenId = 'SelfExclusion'
@@ -30,31 +30,27 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
 
   const { route } = props
   const deleteAccount = route?.params?.deleteAccount || false
-  const buttonText = deleteAccount ? 'DELETE ACCOUNT' : 'GET OTP & SELF EXCLUDE'
+  const buttonText = deleteAccount ? 'GET OTP & DELETE ACCOUNT' : 'GET OTP & SELF EXCLUDE'
 
   const [date, setDate] = useState(null)
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
-  const [isButtonClickable, setIsButtonClickable] = useState(false)
 
-  const rootStore = useStores()
+  const store = useStores()
   const {
     pokerBreakOptionList,
     selectedOption,
-    updateSelectedOption,
-    postPokerBreakData,
     isSelfExcluded,
-    updateSelfExclusionStatus,
     isOtpVerified,
-  } = rootStore.ResponsibleGamingStore.PokerBreakStore
+  } = store.ResponsibleGamingStore.PokerBreakStore
 
   const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !date)
 
-  const authDetails = rootStore.AuthStore
-  const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = rootStore.OtpStore
-  const { personalInformation } = rootStore.UserStore
-
+  const authDetails = store.AuthStore
+  const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
+  const { personalInformation } = store.UserStore
+  console.log(isOTPDialogOpen[screenId])
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
   const onCloseSelectPicker = () => {
@@ -64,38 +60,35 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const onValueChange = useCallback((itemValue, index) => {
     const { label, value } = items?.[index] || {}
     setIsDatePicked(label === CUSTOM)
-    label && updateSelectedOption({ label, value })
+    label && store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption({ label, value })
     Device.isAndroid && setShowDatePicker(value === CUSTOM)
-    setIsButtonClickable(true)
   }, [items])
 
   useEffect(() => {
-    updateSelectedOption(DEFAULT_OPTION)
+    store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
     return () => {
-      updateSelectedOption(DEFAULT_OPTION)
+      store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
     }
   }, [])
 
   const onDatePicked = () => {
     setShowDatePicker(false)
     setIsDatePicked(true)
-    setIsButtonClickable(true)
   }
 
   const onBackDropOrCancelDatePicker = () => {
     setShowDatePicker(false)
-    updateSelectedOption(DEFAULT_OPTION)
-    setIsButtonClickable(true)
+    store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
   }
 
   const otpRequest = () => {
     let sentTo
     personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
     const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
-    !sendingOTP && rootStore.OtpStore.requestOtp(screenId, payload)
+    !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
   }
   const showSuccessPopup = () => {
-    rootStore.ToasterStore.showDialog({
+    store.ToasterStore.showDialog({
       id: 'screenId',
       status: DIALOG_STATE.SUCCESS,
       message: 'responsibleGaming.successPokerBreakMessage',
@@ -104,7 +97,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         {
           actionText: 'OKAY',
           action: () => {
-            updateSelfExclusionStatus(false)
+            store.ResponsibleGamingStore.PokerBreakStore.updateSelfExclusionStatus(false)
             authDetails.logout()
           },
         },
@@ -113,7 +106,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   }
 
   const onSubmit = () => {
-    rootStore.ToasterStore.showDialog({
+    store.ToasterStore.showDialog({
       id: 'screenId',
       status: DIALOG_STATE.REQUESTED,
       header: 'responsibleGaming.confirmPokerBreakHeader',
@@ -122,7 +115,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
       buttons: [
         {
           actionText: 'I AGREE, GET OTP',
-          action: () => isButtonClickable && otpRequest(),
+          action: otpRequest,
         },
         {
           actionText: 'CANCEL',
@@ -131,7 +124,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
 
       ],
     })
-    // store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData('SelfExclusion', dateFormatToSave(date))
+    // store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date))
   }
 
   const onOTPSubmit = (otp) => {
@@ -143,7 +136,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
             {
               text: "YES",
               style: "destructive",
-              onPress: () => postPokerBreakData('SelfExclusion', dateFormatToSave(date), otp)
+              onPress: () => store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date), otp)
             },
             {
               text: "Cancel",
@@ -153,10 +146,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
           ]
         )
       } else {
-        postPokerBreakData('SelfExclusion', dateFormatToSave(date), otp)
+        store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date), otp)
       }
     }
-    // otp && postPokerBreakData('SelfExclusion', dateFormatToSave(date), otp)
+    // otp && postPokerBreakData(screenId, dateFormatToSave(date), otp)
   }
 
   useEffect(() => {
@@ -166,7 +159,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   }, [isSelfExcluded])
 
   useEffect(() => {
-    isOtpVerified && rootStore.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date))
+    isOtpVerified && store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date))
   }, [isOtpVerified])
 
   useEffect(() => {
@@ -192,13 +185,13 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   }
 
   useEffect(() => {
-    rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
+    store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
     if (deleteAccount) {
-      const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
+      const { getPokerBreakData } = store.ResponsibleGamingStore.PokerBreakStore
       getPokerBreakData(screenId)
     }
     return () => {
-      rootStore.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
+      store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
     }
   }, [deleteAccount])
 
@@ -243,7 +236,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => rootStore.OtpStore.toggleOTPDialog(screenId, false)}
+        onClose={() => store.OtpStore.toggleOTPDialog(screenId, false)}
         isIncorrectOtp={otpError}
       />
       {
