@@ -101,7 +101,7 @@ export const LeaderboardModel = types
       }
     },
 
-    fetchLeaderboardData: flow(function* (screenId: string, gameType: LeaderboardGameType) {
+    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
       const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
@@ -243,12 +243,12 @@ export const LeaderboardModel = types
       }
     }),
 
-    fetchLeaderBoardData: flow (function*(table, gameBigBlind) {
+    fetchTableLeaderBoardData: flow (function*(table, gameBigBlind) {
       let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
 
       if (data?.groupId) {
         const { groupId } = data
-        yield self.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
+        yield self.fetchLeaderboardData(LeaderboardGameType.Cash)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
         self.updateCashPromotion(cashPromotion)
