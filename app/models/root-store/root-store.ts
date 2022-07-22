@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { GameVariants, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -272,8 +272,14 @@ const rootNavStateActions = (self) => {
     onNavStateChange: (navState) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
-      if (previousRouteName !== currentRouteName) {
-        trackScreenView(currentRouteName.includes('table-') ? TRACK_EVENTS.POKER_TABLE_SCREEN_NAME : currentRouteName)
+      if (currentRouteName && (previousRouteName !== currentRouteName)) {
+        if (currentRouteName.includes('table-')) {
+          const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
+          const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+          trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
+        } else {
+          trackScreenView(currentRouteName)
+        }
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName

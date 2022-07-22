@@ -9,7 +9,7 @@ import { SignInMethods } from '../oauth-constants'
 import { translate } from '@translate'
 
 export const trackScreenView = (screenView: string) => {
-  trackScreenViewFirebase(screenView)
+  screenView && trackScreenViewFirebase(screenView.trim())
 }
 
 export const trackEventRegistration = async (userId, username, user, signUpCode = '', method = '', screenId = '') => {

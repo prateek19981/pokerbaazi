@@ -1,11 +1,10 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { LeaderboardGameType } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -24,10 +23,10 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const { gameState, table } = props
 
-  const fetchLeaderBoardData = async () =>{
-    const data = await store.LeaderboardStore.fetchLeaderBoardData(table, gameState?.state?.gameBigBlind)
+  const fetchLeaderBoardData = async () => {
+    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.state?.gameBigBlind)
     const { paidPlaces, userRank, promotionName } = data
-    if(userRank){
+    if (userRank) {
       table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
         paidPlaces,
         userRank,
@@ -36,7 +35,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
     return data
   }
-  
+
   const handleOpenLeaderboard = useCallback(async() => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {

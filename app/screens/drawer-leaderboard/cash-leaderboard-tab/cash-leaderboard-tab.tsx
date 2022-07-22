@@ -30,7 +30,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
+        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Cash)
         setIsLoading(false)
       })()
     })

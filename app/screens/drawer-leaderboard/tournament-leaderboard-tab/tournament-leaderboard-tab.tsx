@@ -2,20 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { InteractionManager, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { LoadProgress } from '@components'
+import { LoadProgress, TinyCarousel } from '@components'
 import { useStores } from '@models'
 import { LeaderboardGameType } from '@constants'
+import { useTheme } from '@theme'
 
-import { TinyCarousel } from '../../../components/tiny-carousel/tiny-carousel'
+import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list'
 
 import { makeStyles } from './tournament-leaderboard-tab.styles'
-import { useTheme } from '@theme'
-import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list/leaderboard-tournament-list'
-
-enum screenId {
-  Cash = 'cashLeaderboard',
-  Tournament = 'tournamentLeaderboard',
-}
 
 export interface TournamentLeaderboardProps {
   route: {
@@ -41,7 +35,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(screenId[screenName], LeaderboardGameType[screenName])
+        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Tournament)
         setIsLoading(false)
       })()
     })
