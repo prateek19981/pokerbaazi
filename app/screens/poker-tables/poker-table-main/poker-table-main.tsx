@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -214,13 +214,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useFocusEffect(
     useCallback(() => {
       Logger.log(`PokerTableMain - FOCUS`)
-      AppKeepAwake.activateKeepAwake()
       store.PokerTables.setFocused(true)
 
       return () => {
         Logger.log(`PokerTableMain - BLUR`)
         store.PokerTables.setFocused(false)
-        AppKeepAwake.deactivateKeepAwake()
       }
     }, []),
   )

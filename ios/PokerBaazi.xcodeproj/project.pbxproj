@@ -14,12 +14,15 @@
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
 		3D73A273F275F884EF54F2AC /* Pods_PokerBaazi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D2420BC3914A337A983174C4 /* Pods_PokerBaazi.framework */; };
 		5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5426A1A0285B866D00645145 /* HaptikChatBotModule.m */; };
+		5460B73B288C8D070072C627 /* noop-file.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5460B73A288C8D070072C627 /* noop-file.swift */; };
 		5494BAEF26B198ED00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
 		5494BAF326B198ED00A262D5 /* CleverTapNotification.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5494BAEE26B198ED00A262D5 /* NotificationService.swift */; };
 		54AA154D27109A4C00297375 /* PokerSchoolSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */; };
 		54B06A77285F487C00A71EE9 /* HaptikChatBotModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */; };
 		54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 54D1E3392866EDDC00C22200 /* IOSUtils.m */; };
+		61E22EBD7A5C5A172767A932 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BE2C80FFA0EF2527A72DC09 /* ExpoModulesProvider.swift */; };
+		73673CD4B6F6F3C6D8E96FD0 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = B437808633B1266D027EDADA /* ExpoModulesProvider.swift */; };
 		8474A30225C01FE600F49131 /* PBShahidSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PBShahidSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
@@ -75,6 +78,7 @@
 		4E6074C183DC504620A124B1 /* Pods-PokerBaazi.stagingprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingprod.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingprod.xcconfig"; sourceTree = "<group>"; };
 		5426A1A0285B866D00645145 /* HaptikChatBotModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = HaptikChatBotModule.m; sourceTree = "<group>"; };
 		542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerSchoolSplash.storyboard; path = PokerBaazi/PokerSchoolSplash.storyboard; sourceTree = "<group>"; };
+		5460B73A288C8D070072C627 /* noop-file.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "noop-file.swift"; path = "PokerBaazi/noop-file.swift"; sourceTree = "<group>"; };
 		5494BAEC26B198ED00A262D5 /* CleverTapNotification.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CleverTapNotification.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5494BAEE26B198ED00A262D5 /* NotificationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationService.swift; sourceTree = "<group>"; };
 		5494BAF026B198ED00A262D5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -94,8 +98,10 @@
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildConfig.h; sourceTree = "<group>"; };
 		87B849FD660CB458C4556A9A /* Pods-PokerBaazi.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
 		90511AEB2A47B92749138295 /* Pods-PokerBaazi.debugprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprodschool.xcconfig"; sourceTree = "<group>"; };
+		9BE2C80FFA0EF2527A72DC09 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziRelease.entitlements; path = PokerBaazi/PokerBaaziRelease.entitlements; sourceTree = "<group>"; };
 		AEA5B14E93346D2EB0972315 /* Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; sourceTree = "<group>"; };
+		B437808633B1266D027EDADA /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
 		B8347327283CDA37007515DE /* TruecallerAuthModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TruecallerAuthModule.m; sourceTree = "<group>"; };
 		B8692EADE9F1858710473177 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		B87ED6792836222D00045FD6 /* TruecallerAuthModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TruecallerAuthModule.h; sourceTree = "<group>"; };
@@ -133,6 +139,14 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		01F718234E6F5504D8A1B306 /* PokerBaazi */ = {
+			isa = PBXGroup;
+			children = (
+				9BE2C80FFA0EF2527A72DC09 /* ExpoModulesProvider.swift */,
+			);
+			name = PokerBaazi;
+			sourceTree = "<group>";
+		};
 		13B07FAE1A68108700A75B9A /* PokerBaazi */ = {
 			isa = PBXGroup;
 			children = (
@@ -149,6 +163,7 @@
 				13B07FB71A68108700A75B9A /* main.m */,
 				37E334862586364A00268BED /* generate-bridging-header.swift */,
 				37E334852586364A00268BED /* PokerBaazi-Bridging-Header.h */,
+				5460B73A288C8D070072C627 /* noop-file.swift */,
 			);
 			name = PokerBaazi;
 			sourceTree = "<group>";
@@ -163,6 +178,14 @@
 				E835A700813FEE422F013A75 /* Pods_PokerBaazi_CleverTapNotification.framework */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		4C0ADC905627D7FA5934F348 /* CleverTapNotification */ = {
+			isa = PBXGroup;
+			children = (
+				B437808633B1266D027EDADA /* ExpoModulesProvider.swift */,
+			);
+			name = CleverTapNotification;
 			sourceTree = "<group>";
 		};
 		5426A19E285B856600645145 /* NativeModules */ = {
@@ -193,6 +216,15 @@
 			path = CleverTapNotification;
 			sourceTree = "<group>";
 		};
+		8082966085AD9F8E2A6E1449 /* ExpoModulesProviders */ = {
+			isa = PBXGroup;
+			children = (
+				01F718234E6F5504D8A1B306 /* PokerBaazi */,
+				4C0ADC905627D7FA5934F348 /* CleverTapNotification */,
+			);
+			name = ExpoModulesProviders;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -210,6 +242,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				D65327D7A22EEC0BE12398D9 /* Pods */,
+				8082966085AD9F8E2A6E1449 /* ExpoModulesProviders */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -440,6 +473,7 @@
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/DigiCertGlobalRootCA.crt",
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/DigiCertSHA2SecureServerCA.crt",
 				"${PODS_CONFIGURATION_BUILD_DIR}/CleverTap-iOS-SDK/CleverTapSDK.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/HyperSDK/Fuse.rb",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
@@ -449,6 +483,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DigiCertGlobalRootCA.crt",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DigiCertSHA2SecureServerCA.crt",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CleverTapSDK.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fuse.rb",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
@@ -468,6 +503,7 @@
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/DigiCertGlobalRootCA.crt",
 				"${PODS_ROOT}/CleverTap-iOS-SDK/CleverTapSDK/DigiCertSHA2SecureServerCA.crt",
 				"${PODS_CONFIGURATION_BUILD_DIR}/CleverTap-iOS-SDK/CleverTapSDK.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/EXConstants/EXConstants.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/FBSDKCoreKit/FacebookSDKStrings.bundle",
 				"${PODS_ROOT}/HyperSDK/Fuse.rb",
 				"${PODS_CONFIGURATION_BUILD_DIR}/React-Core/AccessibilityResources.bundle",
@@ -477,6 +513,7 @@
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DigiCertGlobalRootCA.crt",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/DigiCertSHA2SecureServerCA.crt",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/CleverTapSDK.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/EXConstants.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FacebookSDKStrings.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Fuse.rb",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/AccessibilityResources.bundle",
@@ -585,11 +622,13 @@
 				54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */,
 				BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
+				5460B73B288C8D070072C627 /* noop-file.swift in Sources */,
 				37E334872586364A00268BED /* generate-bridging-header.swift in Sources */,
 				B8347328283CDA37007515DE /* TruecallerAuthModule.m in Sources */,
 				54B06A77285F487C00A71EE9 /* HaptikChatBotModule.swift in Sources */,
 				5494BAFA26B19D5A00A262D5 /* NotificationService.swift in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				61E22EBD7A5C5A172767A932 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -598,6 +637,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				5494BAEF26B198ED00A262D5 /* NotificationService.swift in Sources */,
+				73673CD4B6F6F3C6D8E96FD0 /* ExpoModulesProvider.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -656,7 +696,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -664,6 +704,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -702,7 +743,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -711,6 +752,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -766,7 +808,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -809,7 +851,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = test;
 				OTHER_LDFLAGS = (
@@ -818,6 +860,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -879,7 +922,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -926,7 +969,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -934,6 +977,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -1000,12 +1044,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1069,7 +1114,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -1115,7 +1160,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = test;
 				OTHER_LDFLAGS = (
@@ -1123,6 +1168,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
 				PRODUCT_NAME = "Poker School";
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -1189,12 +1235,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1252,7 +1299,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -1295,7 +1342,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -1304,6 +1351,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -1331,10 +1379,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1390,7 +1439,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -1433,7 +1482,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = test;
 				OTHER_LDFLAGS = (
@@ -1442,6 +1491,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school;
 				PRODUCT_NAME = "Poker School";
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -1469,10 +1519,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.school.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1528,7 +1579,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -1571,7 +1622,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -1580,6 +1631,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school;
 				PRODUCT_NAME = "Poker School";
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -1607,10 +1659,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.school.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1676,12 +1729,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1749,12 +1803,13 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1784,10 +1839,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1815,10 +1871,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1846,10 +1903,11 @@
 				DEVELOPMENT_TEAM = RWGLSYDNDS;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				INFOPLIST_FILE = CleverTapNotification/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
 				MARKETING_VERSION = 1.0.0;
 				MTL_FAST_MATH = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi.CleverTapNotification;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -1911,7 +1969,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -1971,7 +2029,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -2038,7 +2096,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -2084,7 +2142,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 38023584df5cc87000cf436d3c0a4f4ee2b6b861;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = test;
 				OTHER_LDFLAGS = (
@@ -2092,6 +2150,7 @@
 					"-ObjC",
 					"-lc++",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_DEBUG";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaaziqa;
 				PRODUCT_NAME = PokerBaazi;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;
@@ -2148,7 +2207,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "/usr/lib/swift $(inherited)";
 				LIBRARY_SEARCH_PATHS = (
 					"$(SDKROOT)/usr/lib/swift",
@@ -2191,7 +2250,7 @@
 				HAPTIK_BUSINESS_ID = 5443;
 				HAPTIK_CLIENT_ID = 46150ed2100470ab56d1765141245db2f2da5874;
 				INFOPLIST_FILE = PokerBaazi/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 11.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 12.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MODE = prod;
 				OTHER_LDFLAGS = (
@@ -2200,6 +2259,7 @@
 					"-lc++",
 					"-w",
 				);
+				OTHER_SWIFT_FLAGS = "$(inherited) -D EXPO_CONFIGURATION_RELEASE";
 				PRODUCT_BUNDLE_IDENTIFIER = com.baazigames.pokerbaazi;
 				PRODUCT_NAME = PokerBaazi;
 				SHIELD_SECRET_KEY = 2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21;

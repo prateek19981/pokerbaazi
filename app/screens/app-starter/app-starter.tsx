@@ -16,7 +16,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import isFunction from 'lodash/isFunction'
 
 import { checkAppMaintenance, Sentry } from '@services'
-import { AppKeepAwake, Device, images } from '@utils'
+import { Device, images } from '@utils'
 import { CustomImage, CustomTouchableOpacity, LottieView, SwipeModal, AppUpdater } from '@components'
 
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
@@ -166,17 +166,6 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
       isFunction(props.onRendered) && props.onRendered()
     }
   }, [loaded])
-
-  useEffect(
-    useCallback(() => {
-      AppKeepAwake.activateKeepAwake()
-
-      return () => {
-        AppKeepAwake.deactivateKeepAwake()
-      }
-
-    }, [])
-  )
 
   useImperativeHandle(ref, () => ({ updateInitStatus, disconnect, checkForUpdate, checkForMaintenance, hide }))
 

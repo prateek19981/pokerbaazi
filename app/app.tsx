@@ -4,10 +4,10 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
-
-import { initFonts, initIcons, initTheme } from '@theme'
+import { useKeepAwake } from 'expo-keep-awake'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
+import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -63,6 +63,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
+  useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
     if (!store) return

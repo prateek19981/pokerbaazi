@@ -1,35 +1,25 @@
 #import <React/RCTBridgeDelegate.h>
-#import <UIKit/UIKit.h>
-
-#import <Foundation/Foundation.h>
-#import <UMCore/UMAppDelegateWrapper.h>
-
-#import <UserNotifications/UNUserNotificationCenter.h>
-#import <CleverTap.h>
-
 #import <React/RCTBridge.h>
 #import <React/RCTBundleURLProvider.h>
 #import <React/RCTRootView.h>
-
+#import <React/RCTConvert.h>
 #import <React/RCTAppSetupUtils.h>
 
+#import <UIKit/UIKit.h>
+#import <Expo/Expo.h>
+#import <Foundation/Foundation.h>
+#import <UserNotifications/UNUserNotificationCenter.h>
+#import <CleverTap.h>
 #import <RNBootSplash.h>
-
-#import <UMCore/UMModuleRegistry.h>
-#import <UMReactNativeAdapter/UMNativeModulesProxy.h>
-#import <UMReactNativeAdapter/UMModuleRegistryAdapter.h>
-
 #import <Firebase.h>
 #import <UserNotifications/UserNotifications.h>
-
 #import <CodePush/CodePush.h>
 #import <RNBranch/RNBranch.h>
 #import <FBSDKCoreKit/FBSDKCoreKit.h>
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
-
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
-#import "TrueSDK/TrueSDK.h"
-#import "HPWebKit/HPWebKit.h"
+#import <TrueSDK/TrueSDK.h>
+#import <HPWebKit/HPWebKit.h>
 
 #if RCT_NEW_ARCH_ENABLED
   #import <React/CoreModulesPlugins.h>
@@ -41,13 +31,12 @@
 
   #import <react/config/ReactNativeConfig.h>
 
-  @interface AppDelegate : UMAppDelegateWrapper<RCTCxxBridgeDelegate, RCTTurboModuleManagerDelegate> {
+  @interface AppDelegate : EXAppDelegateWrapper<RCTCxxBridgeDelegate, RCTTurboModuleManagerDelegate> {
     RCTTurboModuleManager *_turboModuleManager;
     RCTSurfacePresenterBridgeAdapter *_bridgeAdapter;
     std::shared_ptr<const facebook::react::ReactNativeConfig> _reactNativeConfig;
     facebook::react::ContextContainer::Shared _contextContainer;
 
-    @property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
     @property (nonatomic, strong) NSDictionary *launchOptions;
 
     // keep a reference to the React Native VC
@@ -58,9 +47,8 @@
 
 #else
 
-  @interface AppDelegate : UMAppDelegateWrapper<RCTBridgeDelegate>
+  @interface AppDelegate : EXAppDelegateWrapper<RCTBridgeDelegate>
 
-    @property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
     @property (nonatomic, strong) NSDictionary *launchOptions;
 
     // keep a reference to the React Native VC

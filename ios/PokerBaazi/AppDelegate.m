@@ -34,12 +34,11 @@
 
   [[FBSDKApplicationDelegate sharedInstance] application:application didFinishLaunchingWithOptions:launchOptions];
 
-  self.moduleRegistryAdapter = [[UMModuleRegistryAdapter alloc] initWithModuleRegistryProvider:[[UMModuleRegistryProvider alloc] init]];
-
   RCTAppSetupPrepareApp(application);
 
   RCTBridge *bridge = [[RCTBridge alloc] initWithDelegate:self launchOptions:launchOptions];
-
+  RCTRootView *rootView = [[RCTRootView alloc] initWithBridge:bridge moduleName:@"PokerBaazi" initialProperties:nil];
+  
   #if RCT_NEW_ARCH_ENABLED
     _contextContainer = std::make_shared<facebook::react::ContextContainer const>();
     _reactNativeConfig = std::make_shared<facebook::react::EmptyReactNativeConfig const>();
@@ -48,7 +47,6 @@
     bridge.surfacePresenter = _bridgeAdapter.surfacePresenter;
   #endif
 
-  UIView *rootView = RCTAppSetupDefaultRootView(bridge, @"PokerBaazi", nil);
   rootView.backgroundColor = [[UIColor alloc] initWithRed:1.0f green:1.0f blue:1.0f alpha:1];
 
   if (@available(iOS 13.0, *)) {
@@ -80,7 +78,7 @@
   self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
 
   // keep a reference to the React Native VC
-  self.reactNativeViewController = [[UIViewController alloc] init];
+  self.reactNativeViewController = [self.reactDelegate createRootViewController];
   self.reactNativeViewController.view = rootView;
   UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
   navigationController.navigationBarHidden = true;
@@ -95,9 +93,8 @@
 
 - (NSArray<id<RCTBridgeModule>> *)extraModulesForBridge:(RCTBridge *)bridge
 {
-  NSArray<id<RCTBridgeModule>> *extraModules = [_moduleRegistryAdapter extraModulesForBridge:bridge];
   // If you'd like to export some custom RCTBridgeModules that are not Expo modules, add them here!
-  return extraModules;
+  return @[];
 }
 
 - (NSURL *)sourceURLForBridge:(RCTBridge *)bridge
