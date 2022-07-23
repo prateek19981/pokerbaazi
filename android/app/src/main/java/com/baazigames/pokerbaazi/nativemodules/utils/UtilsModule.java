@@ -35,6 +35,24 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     appContext = context;
   }
 
+  private static boolean deleteFile(File file) {
+    boolean deletedAll = true;
+    if (file != null) {
+      if (file.isDirectory()) {
+        String[] children = file.list();
+        if(children != null) {
+          for (String child : children) {
+            deletedAll = deleteFile(new File(file, child)) && deletedAll;
+          }
+        }
+      } else {
+        deletedAll = file.delete();
+      }
+    }
+
+    return deletedAll;
+  }
+
   private boolean isSystemPackage(ResolveInfo resolveInfo) {
     try {
       return ((resolveInfo.activityInfo.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0);
@@ -53,10 +71,8 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       return new Date(timestamp);
     } catch (PackageManager.NameNotFoundException e) {
       return null; // package not found
-    } catch (IllegalAccessException e) {
-    } catch (NoSuchFieldException e) {
-    } catch (IllegalArgumentException e) {
-    } catch (SecurityException e) {
+    } catch (IllegalAccessException | NoSuchFieldException | IllegalArgumentException | SecurityException e) {
+      e.printStackTrace();
     }
     // field wasn't found
     return null;
@@ -76,24 +92,6 @@ public class UtilsModule extends ReactContextBaseJavaModule {
     return firstNonNull(
       installTimeFromPackageManager(pm, packageName),
       apkUpdateTime(pm, packageName));
-  }
-
-  private static boolean deleteFile(File file) {
-    boolean deletedAll = true;
-    if (file != null) {
-      if (file.isDirectory()) {
-        String[] children = file.list();
-        if(children != null) {
-          for (String child : children) {
-            deletedAll = deleteFile(new File(file, child)) && deletedAll;
-          }
-        }
-      } else {
-        deletedAll = file.delete();
-      }
-    }
-
-    return deletedAll;
   }
 
   private void clearCache(File cacheDirectory) {
@@ -158,7 +156,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       try {
         packageName = app.activityInfo.packageName;
       } catch (Exception e) {
-
+        e.printStackTrace();
       }
       installedApp.put("packageName", packageName);
 
@@ -166,6 +164,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
       try {
         appName = (String) pm.getApplicationLabel(pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA));
       } catch (PackageManager.NameNotFoundException e) {
+        e.printStackTrace();
 
       }
       installedApp.put("appName", appName);
@@ -175,7 +174,7 @@ public class UtilsModule extends ReactContextBaseJavaModule {
         Date installTime = getInstallTime(pm, packageName);
         appInstallTime = installTime.toString();
       } catch (Exception e) {
-
+        e.printStackTrace();
       }
       installedApp.put("appInstallTime", appInstallTime);
 

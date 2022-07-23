@@ -1,38 +1,39 @@
-import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { colors } from '@theme'
-import { config } from '@config'
-import { FlowType, images, MfaType } from '@utils'
+import { CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { useTheme } from '@theme'
+import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
 
 import { useGuestOTPHook } from '../guest-one-time-password/guest-one-time-password-hook'
 import { ActivateLegacyReponse } from '../../services/firebase-oauth/types/legacy-user/activate-legacy-reponse'
 
-import { styles } from './poker-school-guest-one-time-password.styles'
+import { makeStyles } from './poker-school-guest-one-time-password.styles'
 
-export interface PokerSchoolLoginOneTimePasswordScreenProps {
+interface LoginOneTimePasswordScreenProps {
   route: {
     params: {
-      flowType: FlowType,
-      mfaType: MfaType,
-      phoneNo: string,
+      flowType: FlowType
+      mfaType: MfaType
+      phoneNo: string
       creds: any
-      userInfo?: ActivateLegacyReponse
+      userInfo?: ActivateLegacyReponse,
+      inviteCode?: string
     }
   }
 }
 
-export const PokerSchoolOtp = (props) => {
-  const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
+const Otp = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const { shouldAutoFocus = true } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
-  const setFocus = gotFocus => {
+  const setFocus = (gotFocus) => {
     setHasFocus(gotFocus)
   }
   const [value, setValue] = useState('')
@@ -60,8 +61,8 @@ export const PokerSchoolOtp = (props) => {
 
   const isFocus = (index) => {
     return hasFocus && index === value.length
-      ? { borderColor: '#041B67', borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
+      ? { borderColor: colors.palette.white, borderBottomWidth: 1 }
+      : { borderBottomWidth: 1, borderColor: colors.palette.black15 }
   }
 
   const copyClipboard = async () => {
@@ -85,13 +86,12 @@ export const PokerSchoolOtp = (props) => {
   }
 
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         shouldAutoFocus && autoFocus.current.focus()
       })
-
       return () => task.cancel()
-    }, [shouldAutoFocus]),
+    }, [shouldAutoFocus])
   )
 
   const _onFocus = () => setFocus(true)
@@ -101,26 +101,26 @@ export const PokerSchoolOtp = (props) => {
   const handleTouchStart = () => setFlag(true)
 
   return (
-    <View style={styles.NumberContainer}>
+    <View style={styles.NumberView}>
       <View style={styles.HiddenTextInputContainer}>
         <TextInput
           selection={{ start: value.length, end: value.length }}
           style={styles.TextInput}
           maxLength={6}
-          keyboardType='number-pad'
+          keyboardType="number-pad"
           onChangeText={changeText}
           onFocus={_onFocus}
           onBlur={_onBlur}
-          textContentType='oneTimeCode'
+          textContentType="oneTimeCode"
           caretHidden={true}
           value={value}
-          keyboardAppearance='dark'
+          keyboardAppearance="dark"
           ref={autoFocus}
           contextMenuHidden={true}
-          selectionColor={colors.palette.black0E}
+          selectionColor={colors.palette.white}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
-          underlineColorAndroid='transparent'
+          underlineColorAndroid="transparent"
         />
       </View>
       {flag && (
@@ -129,9 +129,6 @@ export const PokerSchoolOtp = (props) => {
           <View style={styles.ContextText} />
         </CustomTouchableOpacity>
       )}
-      <View style={[styles.EnterTextView, labelStyle]}>
-        <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
-      </View>
       <View style={styles.ContainerView}>
         <View style={styles.TextOutput}>
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
@@ -148,20 +145,18 @@ export const PokerSchoolOtp = (props) => {
   )
 }
 
-export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<PokerSchoolLoginOneTimePasswordScreenProps> = observer(({ route }) => {
-  const rootStore = useStores()
-  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore
-  const [timerValue, setTimerValue] = useState(25)
-  const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
-  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
-
+export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const store = useStores()
   const navigation = useNavigation()
-  const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: config.SUPPORT,
-      title: 'Contact Us',
-    })
-  }
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '' } = route.params
+  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
+
+  const { otp } = store.OtpStore
+  const [timerValue, setTimerValue] = useState(25)
 
   useEffect(() => {
     let timerInterval
@@ -176,42 +171,50 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<PokerSchoo
   }, [timerValue])
 
   useEffect(() => {
-    return () => removeListenForOTP()
+    return () => store.OtpStore.removeListenForOTP()
   }, [])
 
   const onResendOtpPress = () => {
     setTimerValue(25)
     resendOtp()
   }
+
+  const handleOnEditPress = () => {
+    navigation.goBack()
+  }
+
   return (
-    <View style={styles.Container}>
-      <ScreenHeader title={'One time password'} />
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        style={styles.KeyboardContainer}
-      >
-        {isLoading ? (
-          <LoadProgress visible={true} />
-        ) : (
-          <ScrollView contentContainerStyle={styles.ScrollContainer}>
-            <View style={styles.ScreenContainer}>
-              <View style={styles.PokerSchoolLogoTextContainer}>
-                <CustomImage style={styles.PokerSchoolLogo}
-                  resizeMode={'contain'}
-                  source={images['poker_school_otp_image']} />
-                <View style={styles.OtpNumber}>
-                  <Text>{`OTP sent to ${phoneNo}`}</Text>
+      <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+        <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
+        <KeyboardAvoidingView
+          behavior={Device.isIOS ? 'padding' : null}
+          style={styles.KeyboardView}
+        >
+          {isLoading ? (
+            <LoadProgress visible={true} />
+          ) : (
+            <ScrollView contentContainerStyle={styles.ContentContainer}>
+              <View style={styles.OtpNumberView}>
+                <Text style={styles.OTPTitle}>
+                  One Time Password (OTP) has been sent to
+                </Text>
+                <View style={styles.NumberViewContainer}>
+                  <Text style={styles.OtpNumberViewText}>{phoneNo}</Text>
+                  <CustomTouchableOpacity onPress={handleOnEditPress}>
+                    <Text style={styles.EditText}>EDIT</Text>
+                  </CustomTouchableOpacity>
                 </View>
               </View>
               <View style={styles.OtpContainer}>
-                <PokerSchoolOtp onSubmit={submit} otp={otp} setOTP={setOTP} />
+                <Otp onSubmit={submit} otp={otp} setOTP={store.OtpStore.setOTP} />
               </View>
-              <View style={styles.ResendOTPContainer}>
-                <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
+              <View style={styles.MiddleContainer}>
                 {timerValue > 0 ? (
                   <>
-                    <Text style={styles.NoOtpText}>Request for a new one in </Text>
-                    <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
+                    <Text style={styles.NoOtpText}>Request a new OTP in</Text>
+                    <View style={styles.TimerView}>
+                      <Text style={styles.TimerText}>{timerValue}s</Text>
+                    </View>
                   </>
                 ) : (
                   <CustomTouchableOpacity onPress={onResendOtpPress}>
@@ -219,20 +222,9 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<PokerSchoo
                   </CustomTouchableOpacity>
                 )}
               </View>
-              <CustomTouchableOpacity style={styles.NeedHelpContactNavigation} onPress={goToContactUs}>
-                <Text style={styles.NeedHelpText}>{translate('auth.needHelp')}</Text>
-                <Text style={styles.ContactUsText}>{translate('auth.contactUs')}</Text>
-              </CustomTouchableOpacity>
-            </View>
-            <CustomImage resizeMode={'contain'}
-              style={styles.TopLeftBGImage}
-              source={images['poker_school_heart_image']} />
-            <CustomImage resizeMode={'contain'}
-              style={styles.BottomRightBGImage}
-              source={images['poker_school_coin_card']} />
-          </ScrollView>
-        )}
-      </KeyboardAvoidingView>
-    </View>
+            </ScrollView>
+          )}
+        </KeyboardAvoidingView>
+      </CustomImageBackground>
   )
 })

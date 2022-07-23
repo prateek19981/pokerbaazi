@@ -687,7 +687,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-details-set-data') {
         blocks.details.current?.setData(params)
       } else if (event === 'table-buy-in-open') {
-        modals.buyIn.current?.show(gameState, null, true, currentTableIndex)
+        modals.buyIn.current?.show(gameState, null, true, currentTableIndex, params.messageCode)
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current?.hide()
       } else if (event === 'table-zoom-buy-in-open') {
@@ -777,8 +777,12 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})
-      } else if (event === "table-common-message-modal-hide") {
+      } else if (event === 'table-common-message-modal-hide') {
         modals.commonMessage.current?.hide()
+      }
+      else if (event === 'table-details-show-leaderboard-data') {
+        params = { ...params, table, bigBlind: gameState?.state?.gameBigBlind, userSeated: gameState?.state?.userSeated }
+        blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)

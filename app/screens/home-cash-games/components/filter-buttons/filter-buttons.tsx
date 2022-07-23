@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { AnimatedButton } from './animated-button'
 import { useTheme } from '@theme'
-import { TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import { makeStyles } from './filter-buttons.styles'
@@ -41,7 +41,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
       filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
     }
     if (filter.key === 'vip') {
-      filters[index].enabled = store.AppStaticConfigStore.cashGameTagConfig.enabled
+      filters[index].enabled = store.AppStaticConfigStore.cashGameConfig.tagsEnabled
     }
   })
 
@@ -73,10 +73,10 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
 
   useEffect(() => {
-    if (!store.AppStaticConfigStore.cashGameTagConfig.enabled) {
+    if (!store.AppStaticConfigStore.cashGameConfig.tagsEnabled) {
       filterDetails.applyFilter({ vip: false })
     }
-  }, [store.AppStaticConfigStore.cashGameTagConfig.enabled])
+  }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
 
   const onPressButtonFilter = (index) => {
     const animatedButton = buttons[index]
@@ -91,7 +91,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const newValue = !value
 
-    trackCustomEvent(TRACK_EVENTS.CASH_FILTER_APPLIED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.CASH_FILTER_APPLIED, store.AuthStore,
       {
         filterName: key,
         filterValue: !value,

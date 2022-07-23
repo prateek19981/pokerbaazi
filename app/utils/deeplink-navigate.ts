@@ -1,13 +1,14 @@
 import { Alert, Linking } from 'react-native'
+import { Device } from '@baazi-games/rn-utils-device'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 import { config } from '@config'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
+import { ChatBot } from '../services/haptik-chatbot'
 
 import { Storage } from './storage'
-import { Device } from '@baazi-games/rn-utils-device'
 import { openFullInternalBrowser } from './in-app-browser'
-import { parseBool } from '@baazi-games/js-common-utils'
 
 const isAlert = (item) => {
   if (
@@ -20,8 +21,28 @@ const isAlert = (item) => {
   return false
 }
 
-export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
+export const deeplinkNavigate = async (navigation, item, store, source = '') => {
+  const isLoggedIn = store.AuthStore.isLoggedIn
+
   if (isAlert(item)) {
+    return
+  }
+
+  if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes('CHAT_BOT')) {
+    const { personalInformation } = store.UserStore
+    const { uuid, username, mobile, email } = personalInformation
+    const { chatBotConfig } = store.AppStaticConfigStore
+
+    if (chatBotConfig?.haptikEnabled) {
+      ChatBot.startChat(uuid, username, mobile, email)
+    } else {
+      const queryString = store.UserStore.getProfileQueryString()
+      navigation.navigate('BrowserView', {
+        uri: `${config.CHAT_WITH_US}?${queryString}`,
+        title: 'Helpdesk',
+        showHeader: false,
+      })
+    }
     return
   }
 
@@ -29,9 +50,11 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     navigation.goBack()
     return
   }
+
   if (!item.redirectionType || !item.redirectionParams || !navigation) {
     return
   }
+
   let canNavigate = true
   if (isLoggedIn) {
     if (
@@ -57,6 +80,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
   if (item.redirectionType === "SCREEN" && item.redirectionParams.redirectionUrl) {
     navigation.navigate(
       item.redirectionParams.redirectionUrl.trim(), {
+        source,
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
         signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',
         ...item.redirectionParams.extraParams
@@ -68,6 +92,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
       } else {
         navigation.push('BrowserView', {
+          source,
           uri: item.redirectionParams.redirectionUrl,
           title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
           showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
@@ -78,6 +103,10 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl).then()
     }
+  } else if (item.redirectionType === "MODAL" && item.redirectionParams.redirectionUrl) {
+
+    // Can be used to open any modal in the app
+
   } else if (item.redirectionType === "GAMELISTING") {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === "CASH") {
@@ -85,7 +114,7 @@ export const deeplinkNavigate = async (navigation, item, isLoggedIn = true) => {
       } else if (item.redirectionParams.gameType === "TOURNAMENT") {
         navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "FREEROLL") {
-        navigation.navigate('HomePracticeGames', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomePracticeGames', { tab: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "PRIVATE_GAMES") {
         navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === "SIT_AND_GO") {

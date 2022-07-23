@@ -1,6 +1,13 @@
-import { getSource } from './images.utils'
+import { getRemoteSource, getSource } from './images.utils'
+import { config } from '@config'
 
 export const remoteImages = {
+  'image_free_join_vip': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/join-vip.webp`),
+  'image_game_type_logo_1': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/image_game_type_logo_1.webp`),
+  'image_game_type_logo_2': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/image_game_type_logo_2.webp`),
+  'image_game_type_logo_17': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/image_game_type_logo_17.webp`),
+  'image_game_type_logo_20': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/image_game_type_logo_20.webp`),
+  'image_game_type_logo_18': getRemoteSource(`${config.REMOTE_ASSETS_URL}/assets/free-app/image_game_type_logo_18.webp`),
 }
 
 export const images = {
@@ -11,9 +18,9 @@ export const images = {
   'image_filled_star': getSource(require('../../screens/poker-school-video-player/assets/star-filled.png')),
   'image_unfilled_star': getSource(require('../../screens/poker-school-video-player/assets/star-unfilled.png')),
 
-  'image_no_data_school_1': getSource(require('../../components/generic-error-lottie/assets/no-data.png')),
-  'image_no_data_school_2': getSource(require('../../components/generic-error-lottie/assets/no-data-2.png')),
-  'image_no_data_school_3': getSource(require('../../components/generic-error-lottie/assets/no-data-3.png')),
+  'image_no_data_school_1': getSource(require('../../components/generic-error-lottie/assets/no-data.webp')),
+  'image_no_data_school_2': getSource(require('../../components/generic-error-lottie/assets/no-data-2.webp')),
+  'image_no_data_school_3': getSource(require('../../components/generic-error-lottie/assets/no-data-3.webp')),
 
   'image_Beginner_inactive': getSource(require('../../components/poker-school-welcome-modal/assets/beginner-inactive.png')),
   'image_Beginner_complete': getSource(require('../../components/poker-school-welcome-modal/assets/beginner-complete.png')),
@@ -25,12 +32,9 @@ export const images = {
   'image_Intermediate_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/intermediate-bazigar.png')),
   'image_Expert_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/expert-bazigar.png')),
 
-  'image_pokerschool_logo': getSource(require('../../screens/poker-school-guest-welcome/assets/pokerbaazi-logo.png')),
-  'welcome_carousel_pokerschool_banner_1': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-1.webp')),
-  'welcome_carousel_pokerschool_banner_2': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-2.webp')),
-  'welcome_carousel_pokerschool_banner_3': getSource(require('../../screens/poker-school-guest-welcome/assets/welcome-carousel-pokerschool-banner-3.webp')),
+  'poker_school_image_welcome_background': getSource(require('../../screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
+  'poker_school_signup_brand_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
 
-  'poker_school_logo_register': getSource(require('../../screens/poker-school-guest-register/assets/poker-school-logo-register.png')),
   'poker_school_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-logo.png')),
   'poker_school_coin_card': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.webp')),
   'poker_school_heart_image': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),

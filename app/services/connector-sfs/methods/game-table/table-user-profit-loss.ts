@@ -3,14 +3,17 @@ import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserProfitLoss(this: SfsConnector, response) {
+  const result = { userProfitLossList: [], userTotalCount: 0 }
   if (response.userProfitList) {
-    return response.userProfitList.map((item) => ({
+    result.userProfitLossList = response.userProfitList.map((item) => ({
       username: this.parseString(item.userName),
       profit: this.parseFloat(item.profit),
       buyIn: this.parseFloat(item.buyIn),
+      playerCount: this.parseInt(item.playerCount)
     }))
+    result.userTotalCount = response.totalCount
   }
-  return []
+  return result
 }
 
 async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number, roomName) {

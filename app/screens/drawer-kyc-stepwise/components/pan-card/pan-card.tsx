@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomButton, CustomImage } from '@components'
 import { useStores } from '@models'
-import { images, trackCustomEvent, TRACK_EVENTS, validate } from '@utils'
+import { images, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
 import {
   formErrors,
   formReducer,
@@ -91,7 +91,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     if (!isValidImage()) return null
 
     setIsLoading(true)
-    trackCustomEvent(TRACK_EVENTS.KYC_PAN_DETAILS_STARTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_PAN_DETAILS_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText
       }
@@ -129,7 +129,7 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
         'front_file_name': frontImageName
       })
       if (success) {
-        trackCustomEvent(TRACK_EVENTS.KYC_PAN_DETAILS_ENTERED, store.AuthStore,
+        trackCustomEventFirebase(TRACK_EVENTS.KYC_PAN_DETAILS_ENTERED, store.AuthStore,
           {
             clicked_item_text: buttonText
           }

@@ -1,11 +1,11 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl } from 'react-native'
+import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl, StatusBar } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEvent, trackScreenView, AudioPlayer, trackEventCleverTap } from '@utils'
+import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -19,6 +19,7 @@ import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winning
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
 import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
 import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
+import { HowToPlayTile } from './components/how-to-play-tile-view/how-to-play-tile-view'
 
 const recentlyPlayedCache = {}
 
@@ -52,6 +53,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { list } = store.HomeCashGamesGroupsStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
   const { specialThemeAnthemConfig } = store.AppStaticConfigStore
+  const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
   const branchUnsubscribe = useRef(null)
@@ -86,7 +88,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [store.isLobbyConnected, isFocused])
 
   const onPress = useRef((item) => {
-    trackCustomEvent(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
       {
         ...item
       },
@@ -117,12 +119,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   useEffect(() => {
     (async () => {
+      store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
       trackScreenView("Home")
-      branchUnsubscribe.current = await initBranch(navigation, true)
+      branchUnsubscribe.current = await initBranch(navigation, store)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
@@ -131,7 +134,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
-              deeplinkNavigate(navigation, item, store.AuthStore.isLoggedIn)
+              deeplinkNavigate(navigation, item, store)
             } catch (err) {
               Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
@@ -140,9 +143,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       }
 
       if (iosNotification) {
-        deeplinkNavigate(navigation, iosNotification, store.AuthStore.isLoggedIn)
+        deeplinkNavigate(navigation, iosNotification, store)
         Storage.remove('IOS_NOTIFICATION', false)
       }
+
+      if (store.AppStateStore.showHowToPlayPokerModal) {
+        navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
+      }
+
       setLoaded(true)
     })()
     return () => {
@@ -160,14 +168,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEvent(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
       {
         bannerName: data.name || "",
         bannerText: data.buttonText || "",
         bannerType: sectionName
       }
     )
-    deeplinkNavigate(navigation, data, store.AuthStore.isLoggedIn)
+    deeplinkNavigate(navigation, data, store, sectionName)
   }
 
   const navigateToNotifications = () => {
@@ -183,6 +191,15 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       isInitialDataFetched.current = true
     }
   }, [isFocused])
+
+  useEffect(() => {
+    StatusBar.setBarStyle(
+      isFocused
+        ? (isDark ? 'light-content' : 'dark-content')
+        : 'light-content',
+      false
+    )
+  }, [isFocused, isDark])
 
   useEffect(() => {
     if (isLoaded) {
@@ -546,6 +563,18 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             </View>
           )
 
+        case "HOW_TO_PLAY_POKER_TILE":
+          if (!Device.isFull || appSessionCount <= 3) {
+            return (
+              <View key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <HowToPlayTile />
+              </View>
+            )
+          }
+          return null
+
         case "FTD_HOME_TILE":
           return (
             <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
@@ -597,12 +626,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }
 
-  const onPressJoinVip = async () => {
-    const mobile = store.UserStore.personalInformation.mobile
-    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    store.AppBannersStore.showBanner(true)
-  }
-
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -611,15 +634,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             <ScreenHeader
               rightComponent={getRightComponent()}
               centerComponent={getCenterComponent()}
-              onPressJoinVip={onPressJoinVip}
               avatarImage={avatarImage}
               containerStyle={styles.HeaderContainer}
               showUsername={!specialThemeAnthemConfig?.enabled}
               leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-              barStyle={'light-content'}
+              barStyle={isDark ? 'light-content' : 'dark-content'}
             />
             {renderHomeScreen()}
-            {lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
+            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
               <Nudge
                 title={'Add cash and head to the felts'}
                 description={'Top-up your cash balance now!'}

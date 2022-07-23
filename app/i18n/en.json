@@ -17,7 +17,7 @@
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Insufficient Balance",
-    "postWithdrawAmountAtLeastFailed": "The amount must be at least 100",
+    "postWithdrawAmountAtLeastFailed": "Minimum withdrawal amount must be at least 100",
     "postTransferAmountAtLeastFailed": "The amount must be at least 1",
     "postWithdrawMaxAmountFailed": "The amount may not be greater than 999999",
     "postWithdrawAmountFailed": "We could not fetch your balance. Please try again",
@@ -125,6 +125,7 @@
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed",
+    "pokerBreakLimitExceededPokerBreakCanBeAppliedOnlyOnceInAFinancialYearTableLimit": "Poker break limit exceeded. Poker break can be applied only once in a financial year. Table Limit",
     "selfExclusionDateShouldGreater": "Date must be greater than today",
     "addCashInvalidOfferCode": "Invalid deposit code",
     "addCashAlreadyRedeemedCode": "This deposit code has already been redeemed",
@@ -288,7 +289,8 @@
     "postSignupBonusCodeMsg": "Note: Code can be applied before ",
     "postSignupBonusSuccessHeader": "Code applied successfully! ",
     "postSignupBonusSuccessMsg": "Congratulations!, your code has been successfully applied. ",
-    "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started"
+    "truecallerNotLoggedInError": "Oops! Looks like you are not logged into your truecaller app. Enter your mobile number instead to get started",
+    "somethingWentWrong": "Something went wrong. Please try again"
   },
 
   "authApi": {
@@ -311,7 +313,8 @@
     "socialFacebook": "FACEBOOK",
     "socialGoogle": "GOOGLE",
     "socialApple": "APPLE",
-    "autoLogin": "AUTO_LOGIN"
+    "autoLogin": "AUTO_LOGIN",
+    "signInTrueCaller": "TRUE_CALLER"
   },
   "emptyStateMessages": {
     "noTournamentsAvailableHeading": "No tournaments available",
@@ -459,6 +462,8 @@
     "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat? If you are still active in the hand, you will be removed from your seat at the end of the hand",
+    "straddleInfoHeader": "What is Straddle?",
+    "straddleInfoMessage": "Straddle in poker is an extra bet that is placed before the cards are dealt.\nThe straddle bet is equal to 2x the big blind (BB)",
     "exitTableInfoMessage": "Are you sure you want to exit?",
     "noTableToShow": "This table is now closed",
     "topUpPending": "Top-up will be done before the next hand starts",
@@ -579,6 +584,8 @@
     "claimYourBonusOnRegistration": "Claim your bonus on registration",
     "youWillReceiveOtp": "You’ll receive an OTP",
     "startPlayingSecurely": "Start Playing Securely",
+    "cancelInviteCodeHeader": "Remove invite code?",
+    "cancelInviteCodeMessage": "You can always add your invite code later on the cashier page",
     "loginUsing": "Login Using",
     "password": "Password"
   },
@@ -625,8 +632,7 @@
     "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "unlockedTooltipContent": "Total amount that has been released out of the total available bonus.",
     "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code.",
-    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger.",
-    "fbPixelEvent": "https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=DEPOSIT_AMOUNT"
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger."
   },
 
   "pokerSchoolApi": {
@@ -824,9 +830,9 @@
   "blockedMessages" : {
     "locationBlockedTitle": "Access Restricted",
     "locationBlockedMessage": "Access to PokerBaazi app has been restricted since you are from a restricted location.",
-    "deviceParamsBlockedTitle": "Access Restricted",
-    "deviceParamBlockedMessage": "Access to PokerBaazi app has been restricted because some suspicious activity was detected on your device.",
-    "deviceParamBlockedSubMessage": "Note: Rooted/Jailbroken devices are prohibited"
+    "deviceParamsBlockedTitle": "Something isn’t right!",
+    "deviceParamBlockedMessage": "Looks like there has been some activity that our system does not agree with. Please contact support.",
+    "deviceParamBlockedSubMessage": ""
 
   },
 
@@ -838,5 +844,23 @@
   "zoomGame": {
     "startingZoom":"Zoom starting",
     "couldNotStartZoom":"You have a new sit & go starting but we could not open it since you are already playing on 3 tables. Kindly close some tables and join your sit & go by going to the sit & go lobby."
+  },
+
+  "responsibleGaming": {
+    "depositLimitChangeHeader": "Confirm Limit changes",
+    "depositLimitChangeMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
+    "depositLimitChangeRequestedHeader": "Request submitted",
+    "depositLimitChangeRequestedMessage": "Your request to increase daily limit had been successfull, we’ll update you soon regarding the same via email.",
+    "responsibleGamingDeclaration": {
+      "depositLimit": "I declare & affirm that I have appropriate financial standing to play on PokerBaazi with such an increased deposit limit and doing so will not have any negative impact on my personal life and relations.\nI understand the financial and other risks that may be involved in playing poker as a ‘games of skill’ with such an increased deposit limit on PokerBaazi. I affirm that I will not hold PokerBaazi/ Baazi Networks Private Limited responsible in any manner for any financial loss(es) and any other loss(es)that I might incur while playing with such an increased deposit limit onPokerBaazi.\n\nI further declare and affirm that I am well-versed and updated with the Responsible Gaming guidelines read with Terms & Conditions (Terms of Use), Privacy Policy and all other rules, regulations that are uploaded on PokerBaazi.\n\nI, thereby, knowingly, unequivocally and voluntarily affirm that I am giving this Declaration without any pressure or coercion from PokerBaazi/Baazi Networks Private Limited and the contents of this Declaration shall be considered to be final & binding upon emailing this Declaration."
+    },
+    "confirmLimitChangesHeader": "Confirm Limit changes.",
+    "confirmLimitChangesMessage": "You have made the changes in deposit limit, please click on agree button to confirm the same.",
+    "confirmPokerBreakHeader": "Are you sure, you want a break?",
+    "confirmPokerBreakMessage": "Please note during this period, you will be unable to access your PokerBaazi client. Your time-out will be irreversible for the selected duration",
+    "successPokerBreakMessage": "Your poker break has been successfully enabled",
+    "surityLimitChangesHeader": "Are you sure, you want to change limit?",
+    "surityLimitChangesMessage": "Please, note that once you change the limit, you will be restricted to play the games only within those limits."
+
   }
 }

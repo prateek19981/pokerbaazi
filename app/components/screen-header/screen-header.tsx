@@ -4,7 +4,7 @@ import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { palette, commonStyles, useTheme } from '@theme'
-import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -33,7 +33,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     backButtonColor = palette.white,
     titleColor = palette.white,
     barStyle = 'light-content',
-    onPressJoinVip
+    isModal = false
   } = props
 
   const navigation = useNavigation()
@@ -53,7 +53,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const getBackButtonComponent = (backButtonColor) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
-      icon='header-back'
+      icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
       size={34}
       color={backButtonColor}
       style={styles.IconBack}
@@ -62,7 +62,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const onAvatarPress = async () => {
     AudioPlayer.playClickSound()
-    trackCustomEvent(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
     } else {
@@ -77,7 +77,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <Text style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</Text>
-          {totalOnlinePlayers && totalOnlinePlayers > 100
+          {!Device.isSchool && totalOnlinePlayers && totalOnlinePlayers > 100
             ? <View style={styles.OnlinePlayerCountContainer}>
             <View style={styles.OnlineIcon}/>
             <Text style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</Text>
@@ -88,12 +88,22 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     </CustomTouchableOpacity>
   )
 
+  const onPressJoinVip = async () => {
+    const mobile = store.UserStore.personalInformation.mobile
+    trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
+    trackCustomEventFirebase(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, {})
+    store.AppBannersStore.showBanner(true)
+  }
+
   const getFreeUserAvatarComponent = () => (
     <View style={styles.FreeAvatar}>
       <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress} >
         <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
+        {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}><CustomImage style={styles.VipImage} source={images['image_free_join_vip']}/></CustomTouchableOpacity>
+      <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
+        <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']}/>
+      </CustomTouchableOpacity>
     </View>
   )
 
@@ -126,8 +136,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       containerStyle={[styles.Container, Device.isAndroid && {
         paddingTop: StatusBar.currentHeight,
         height: 50 + StatusBar.currentHeight,
+      }, Device.isIOS && isModal && {
+        paddingTop: 0,
+        height: 60,
       }, containerStyle]}
-      leftComponent={leftComponent || ((avatarImage && Device.isFree) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
+      leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
     />

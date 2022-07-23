@@ -11,7 +11,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
+  HeaderRightComponentContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  HeaderContainer: {
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+  } as ViewStyle,
+
+  LeftContainerLarge: {
+    width: 300
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
   } as ViewStyle,
 
   ContentContainer: {
@@ -74,6 +95,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.redD5,
     fontFamily: fonts.medium,
   } as TextStyle,
+
+  HowToPlayContainer: {
+    marginTop: 16
+  } as ViewStyle,
 
   PokerNoteText: {
     color: colors.palette.grey9E,
@@ -346,7 +371,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonText: {
     fontFamily: fonts.regular,
-    color: colors.palette.blue04,
+    color: isDark ? colors.palette.white : colors.palette.blue04,
     fontSize: 12,
     lineHeight: 19,
   } as TextStyle,
@@ -357,7 +382,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HorizontalLine: {
     height: 1,
-    backgroundColor: colors.palette.greyBEB,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.greyBEB,
     marginBottom: 8,
   } as ViewStyle,
 

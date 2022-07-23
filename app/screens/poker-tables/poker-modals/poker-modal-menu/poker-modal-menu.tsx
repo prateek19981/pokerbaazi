@@ -3,11 +3,11 @@ import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, IconAvatar, SwipeModal } from '@components'
-import { Device, AppHaptics, images, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { Device, AppHaptics, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-menu.styles'
@@ -131,7 +131,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       screen = 'HomePrivateGames'
     } else if (gameState.state?.isPracticeGame) {
       screen = 'HomePracticeGames'
-      navigationParams.tab = 'TAB2'
+      navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
     } else {
       navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
     }
@@ -155,7 +155,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       cardEnabled: true,
       cardBackEnabled: true,
     }
-    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -174,6 +174,18 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const hideCommonModal = () => {
     commonModalRef.current?.hide()
+  }
+
+  const onInfoIconPress = (messageKey, headerKey) => {
+    if (commonModalRef?.current) {
+      commonModalRef.current.show({
+        message: translate(messageKey),
+        header: translate(headerKey),
+        buttons: [
+          { label: 'Okay', handler: hideCommonModal },
+        ],
+      })
+    }
   }
 
   const leaveSeatHandler = async () => {
@@ -206,7 +218,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTableSettingsPress = () => {
     hide()
-    trackCustomEvent(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -227,7 +239,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTopUpPress = () => {
     hide()
-    trackCustomEvent(TRACK_EVENTS.GAME_MENU_TOPUP_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_TOPUP_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -311,7 +323,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onLeaderboardPress = () => {
     hide()
-    trackCustomEvent(TRACK_EVENTS.GAME_MENU_LEADERBOARD_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_LEADERBOARD_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -365,7 +377,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState.state?.sitOutNextHand
     sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    await table.activeTable.c.userSitOut(sitOut, gameState.state?.isZoomGame ? 2 : 1)
+    const _table = table.activeTable.newGameEngine ? table.activeTable : table.activeTable.c
+    await _table.userSitOut(sitOut, gameState.state?.isZoomGame ? 2 : 1)
   }
 
   useEffect(() => {
@@ -554,11 +567,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             )
           })}
 
-        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && (
+        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && !gameState?.state?.isSitOut && gameState?.state?.userInGame && (
           <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
               <Text style={styles.MenuItemText}>Straddle</Text>
+              <CustomTouchableOpacity onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')} style={styles.InfoIconContainer} hitSlop={styles.InfoIconContainerHitSlop}>
+                <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
+              </CustomTouchableOpacity>
             </View>
             <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
           </CustomTouchableOpacity>

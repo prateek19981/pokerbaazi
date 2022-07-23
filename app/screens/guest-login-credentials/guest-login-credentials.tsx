@@ -2,14 +2,14 @@ import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomSafeAreaView, ScreenHeader, Button, CustomTouchableOpacity } from '@components'
-import { Device, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { BetterInput, Button, CustomImage, CustomImageBackground, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import { useLoginCredentials } from './guest-login-credentials-hook'
 
 import { makeStyles } from './guest-login-credentials.styles'
-import { useTheme } from '@theme'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -18,7 +18,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: 2,
       maximum: 60,
-      message: '^Invalid email/username length',
+      message: '^Invalid email/username characters',
     },
   },
   password: {
@@ -26,7 +26,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: `^Your password must between ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
+      message: `^Your password must have ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
     },
   },
 }
@@ -72,9 +72,9 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
-          clicked_item_text: 'SUBMIT',
+          clicked_item_text: 'Login securely',
           clicked_item_section: screenId,
         }
       )
@@ -92,31 +92,35 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   }
 
   return (
-    <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Login'}/>
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+      <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <CardView style={styles.CardWrapper}>
-            <BetterInput
-              placeholder={'Username or Email'}
-              keyboardType={'email-address'}
-              value={emailUsername}
-              returnKeyType={'next'}
-              descriptiveText="Enter your registered email address or username"
-              isError={errorMsgForEmailUsername}
-              errorText={errorMsgForEmailUsername}
-              onChangeText={handleEmailUsernameChange}
-              onSubmitEditing={onSubmit}
-              autoFocus={false}
-              editable={!isLoading}
-            />
+          <View>
+            <View style={styles.EmailWrapper}>
+              <BetterInput
+                keyboardType={'email-address'}
+                value={emailUsername}
+                returnKeyType={'next'}
+                placeholderInsideTextInput={'Enter username or email'}
+                isError={errorMsgForEmailUsername}
+                errorText={errorMsgForEmailUsername}
+                onChangeText={handleEmailUsernameChange}
+                onSubmitEditing={onSubmit}
+                autoFocus={false}
+                editable={!isLoading}
+                isUnderline={false}
+                errorTextStyle={styles.ErrorText}
+                style={styles.InputStyle}
+              />
+            </View>
             <View style={styles.PasswordWrapper}>
               <BetterInput
-                placeholder={'Password'}
+                placeholderInsideTextInput={'Enter password'}
                 value={password}
+                style={styles.InputStyle}
                 returnKeyType={'done'}
                 secureTextEntry={true}
-                descriptiveText="Enter your password"
                 isError={errorMsgForPassword}
                 errorText={errorMsgForPassword}
                 onChangeText={handlePasswordChange}
@@ -124,11 +128,17 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 autoFocus={false}
                 editable={!isLoading}
                 maxLength={CODE_LENGTH.max}
+                isUnderline={false}
+                errorTextStyle={styles.ErrorText}
               />
             </View>
+            <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
+              <Text style={styles.ContactTextOne}>Forgot Password?</Text>
+              <Text style={styles.ContactTextTwo}>RESET</Text>
+            </CustomTouchableOpacity>
             <View style={styles.LoginButtonWrapperContainer}>
               <Button
-                title="SUBMIT"
+                title="Log In Securely"
                 type="solid"
                 raised={true}
                 disabled={!emailUsername || !password || isLoading}
@@ -137,24 +147,21 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 titleStyle={styles.NextText}
                 onPress={onSubmit}
                 loading={isLoading}
+                disabledTitleStyle={styles.DisabledTitleStyle}
+                icon={ <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} /> }
               />
             </View>
-          </CardView>
+          </View>
           <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
-            <Text style={styles.LoginText}>Login using phone number</Text>
-          </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
-            <Text style={styles.ContactTextOne}>Forgot Password?</Text>
-            <Text style={styles.ContactTextTwo}>Reset</Text>
+            <Text style={styles.LoginText}>Log in using Phone Number</Text>
           </CustomTouchableOpacity>
           <View style={styles.RegisterContainer}>
-            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestRegister')}>
-              <Text style={styles.NotMemberText}>Not a member?</Text>
-              <Text style={styles.RegisterText}>Register</Text>
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('GuestLoginMobileNumber')}>
+              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
             </CustomTouchableOpacity>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </CustomSafeAreaView>
+    </CustomImageBackground>
   )
 })

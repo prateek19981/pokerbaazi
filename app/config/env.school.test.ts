@@ -5,6 +5,23 @@ export const envSchool = {
     timeout: 5000,
   },
 
+  APP_REMOTE_BANNERS: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    maxTimesBannerShouldShow: 10,
+  },
+
+  APP_STATIC_CONFIG: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config-school.json',
+    timeout: 5000,
+  },
+
+  APP_STATIC_CONFIG_STAGING: {
+    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    configFileName: 'app-static-config-school.json',
+    timeout: 5000,
+  },
+
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI_SCHOOL_TEST',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi School Test',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi School Test',
@@ -16,12 +33,6 @@ export const envSchool = {
   SENTRY_CONFIG: {
     environment: 'school-test',
     dsn: 'https://9af963617fa74a6a830fd6a443153788@o567116.ingest.sentry.io/5711406'
-  },
-
-  APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
-    configFileName: 'app-static-config-school.json?V=10',
-    timeout: 5000,
   },
 
   APP_REMOTE_CONFIG: {

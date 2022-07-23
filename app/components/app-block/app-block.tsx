@@ -47,9 +47,6 @@ const DeviceParamsBlockedModal = ({ onExit }) => {
           <Text style={styles.InfoText}>{translate('blockedMessages.deviceParamBlockedMessage')}</Text>
           <Text style={styles.NoteText}>{translate('blockedMessages.deviceParamBlockedSubMessage')}</Text>
           <View style={styles.ButtonWrapper}>
-            <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainer}>
-              <Text style={styles.ButtonText}>{'Contact Us'}</Text>
-            </CustomTouchableOpacity>
             <CustomTouchableOpacity onPress={onExit} style={styles.ButtonContainerSecondary}>
               <Text style={styles.ButtonText}>{'Exit'}</Text>
             </CustomTouchableOpacity>
@@ -63,10 +60,10 @@ const DeviceParamsBlockedModal = ({ onExit }) => {
 export const AppBlockModal: React.FunctionComponent<AppBlockModalProps> = observer(() => {
 
   const store = useStores()
-  const { isLocationAllowed, isDeviceParamsAllowed, logout } = store.AuthStore
+  const { isLocationAllowed, isDeviceParamsAllowed } = store.AuthStore
 
   const onExit = () => {
-    logout()
+    store.AuthStore.logout()
   }
 
   if (Device.isDebug || (isLocationAllowed && isDeviceParamsAllowed)) {

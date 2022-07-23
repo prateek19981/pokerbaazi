@@ -22,15 +22,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  Center: {
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  ImageAvailable: {
-    width: 230,
-    height: 230,
-  },
-
   SplashContainer: {
     ...StyleSheet.absoluteFillObject,
     alignSelf: 'center',
@@ -42,7 +33,19 @@ export const styles = StyleSheet.create({
     ...StyleSheet.absoluteFillObject,
     justifyContent: 'flex-end',
     marginBottom: 36,
+    alignItems: 'center',
   },
+
+  StatusContainerView: {
+    backgroundColor: colors.palette.black60,
+    padding: 20,
+    borderRadius: 12,
+    minWidth: 150,
+    minHeight: 100,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
+  } as ViewStyle,
 
   StatusLabel: {
     color: STARTER_COLOR,
@@ -99,13 +102,10 @@ export const styles = StyleSheet.create({
     height: 428 * (Device.windowWidth / 375),
   } as ImageStyle,
 
-  ProgressBarContainer: {
+  UpdateDownloaderContainer: {
     position: 'absolute',
     bottom: 10,
-    width: Device.windowWidth,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as TextStyle,
+  } as ViewStyle,
 
   Confirm: {
     zIndex: 2,
@@ -290,84 +290,4 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     backgroundColor: colors.palette.blue67,
   },
-
-  TextVersion: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    paddingVertical: 14,
-    color: colors.palette.black40,
-  },
-
-  ChangeLogItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 2
-  },
-
-  Bullet: {
-    height: 4,
-    width: 4,
-    borderRadius: 2,
-    backgroundColor: colors.palette.black5C,
-    marginEnd: 5,
-    alignSelf: 'flex-start',
-    marginTop: 10
-  },
-
-  TextChange: {
-    flex: 1,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.palette.black40,
-    lineHeight: 20,
-  },
-
-  UpdateStatusContainer: {
-    marginBottom: 50
-  },
-
-  UpdateStatus: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: STARTER_COLOR,
-    textAlign: 'center',
-  },
-
-  UpdateStatusProgress: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: STARTER_COLOR,
-    textAlign: 'center',
-    width: 50,
-  },
-
-  DownloadProgress: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    color: STARTER_COLOR,
-    textAlign: 'center',
-    marginTop: 10
-  },
-
-  DownloadProgressContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginBottom: 10,
-  },
-
-  DownloadProgressReceived: {
-    width: 60,
-    textAlign: 'right'
-  },
-  ContainerProgress: {
-    borderRadius: 7,
-    borderWidth: 1,
-    borderColor: STARTER_COLOR,
-    backgroundColor: colors.palette.transparent,
-    marginBottom: 20
-  },
-  Progress: {
-    borderRadius: 7,
-    backgroundColor: STARTER_COLOR,
-  }
 })

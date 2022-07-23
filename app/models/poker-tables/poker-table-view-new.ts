@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector } from '@services'
+import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -57,6 +57,7 @@ const pokerTableInitState = () => ({
   sitOutRefId: null,
 
   userKickedOut: false,
+  numberOfSeats: 0,
 })
 
 const pokerTableGameState = (self) => ({
@@ -626,7 +627,7 @@ const pokerTableModelHooks = (self) => ({
           // yield self.connector.joinRoomRequest(self.roomId)
         } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
-            yield self.connector.joinRoomRequest(self.roomId)
+            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId))
           } else {
             self.connector.connected = false
             self.connect()
@@ -787,8 +788,12 @@ const pokerTableSetActions = (self) => ({
     if (isShiftingTable !== self.isShiftingTable) self.isShiftingTable = isShiftingTable
   },
 
-  setTableClosed(isTableClosed:boolean) {
-    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  setTableClosed(value:boolean) {
+    if (value !== self.isTableClosed) self.isTableClosed = value
+  },
+
+  setNumberOfSeats(value:number) {
+    if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
 })
 
@@ -862,6 +867,21 @@ const pokerTableEventActions = (self) => ({
   async getGameHandHistory() {
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async userSitOut(doSitOut, sitOutType) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async getUserTopUpAvailability(seatId, isOverride) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
+  },
+
+  async topUpUserChips(topupAmount) {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
   }
 
 })

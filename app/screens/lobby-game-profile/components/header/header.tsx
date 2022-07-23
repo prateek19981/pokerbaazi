@@ -1,5 +1,5 @@
-import { IconHeader } from '@components'
-import { useTheme } from '@theme'
+import { CustomTouchableOpacity } from '@components'
+import { Icon, useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import React, { useEffect } from 'react'
 import { ActivityIndicator, Animated, Text, View } from 'react-native'
@@ -55,13 +55,9 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   }
   return (
     <>
-      <IconHeader
-        onPress={() => navigation && navigation.goBack()}
-        icon='header-back'
-        size={34}
-        color={'white'}
-        style={styles.IconBack}
-      />
+      <CustomTouchableOpacity onPress={() => navigation && navigation.goBack()} hitSlop={{ top: 40, left: 40, right: 40, bottom: 40 }} style={styles.IconBack}>
+        <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+      </CustomTouchableOpacity>
       <Animated.Text
         style={[
           styles.HeaderTitle,

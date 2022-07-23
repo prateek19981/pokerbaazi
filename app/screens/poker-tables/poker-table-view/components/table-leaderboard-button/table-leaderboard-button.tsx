@@ -4,8 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
-import { LeaderboardGameType } from '@constants'
+import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -24,8 +23,21 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const { gameState, table } = props
 
+  const fetchLeaderBoardData = async () => {
+    const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, gameState?.state?.gameBigBlind)
+    const { paidPlaces, userRank, promotionName } = data
+    if (userRank) {
+      table.c.fireAnimationEvent('table-details-show-leaderboard-data', {
+        paidPlaces,
+        userRank,
+        promotionName,
+      })
+    }
+    return data
+  }
+
   const handleOpenLeaderboard = useCallback(async() => {
-    trackCustomEvent(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
@@ -38,20 +50,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       },
     )
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-
-    const data = await store.LeaderboardStore.fetchLeaderboardForTable(table?.gameType, gameState?.state?.gameBigBlind)
-
-    if (data?.leaderboardId) {
-      const { leaderboardId, groupId } = data
-      await store.LeaderboardStore.fetchLeaderboardData('gameTable', LeaderboardGameType.Cash)
-
-      const cashPromotion = store.LeaderboardStore.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
-      store.LeaderboardStore.updateCashPromotion(cashPromotion)
-      store.LeaderboardStore.setHeaderOnClick(groupId)
-      store.LeaderboardStore.updateCashListData(cashPromotion.leaderboardGroup)
-
-      store.LeaderboardStore.updateLeaderboardTypeDetails('cash')
-
+    const leaderboardData = await fetchLeaderBoardData()
+    if (leaderboardData?.leaderboardId) {
+      const { leaderboardId } = leaderboardData
       navigation.navigate('LeaderboardInfo', {
         gameType: gameState.state?.isTourney ? 'tournament' : 'cash',
         startingIn: 'Active Now',

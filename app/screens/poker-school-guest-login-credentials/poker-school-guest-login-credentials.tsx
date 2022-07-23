@@ -1,15 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import isEmpty from 'lodash/isEmpty'
 
-import { BetterInput, CustomSafeAreaView, ScreenHeader, Button, CustomImage, CustomTouchableOpacity } from '@components'
-import { Device, images, TRACK_EVENTS, trackCustomEvent, validate } from '@utils'
+import { BetterInput, Button, CustomImage, CustomImageBackground, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 
 import { useLoginCredentials } from '../guest-login-credentials/guest-login-credentials-hook'
 
-import { styles } from './poker-school-guest-login-credentials.styles'
+import { makeStyles } from './poker-school-guest-login-credentials.styles'
+import { useTheme } from '@theme'
 
 const CODE_LENGTH = { min: 4, max: 28 }
 const usernamePasswordConstraints = {
@@ -18,7 +18,7 @@ const usernamePasswordConstraints = {
     length: {
       minimum: 2,
       maximum: 60,
-      message: '^Invalid email/username length',
+      message: '^Invalid email/username characters',
     },
   },
   password: {
@@ -26,18 +26,20 @@ const usernamePasswordConstraints = {
     length: {
       minimum: CODE_LENGTH.min,
       maximum: CODE_LENGTH.max,
-      message: `^Your password must between ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
+      message: `^Your password must have ${CODE_LENGTH.min} to ${CODE_LENGTH.max} characters`,
     },
   },
 }
 
-export interface PokerSchoolLoginCredentialsProps {
+interface LoginCredentialsProps {
   navigation: any
 }
 
 const screenId = 'LoginCredentialsScreen'
 
-export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<PokerSchoolLoginCredentialsProps> = observer(({ navigation }) => {
+export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCredentialsProps> = observer(({ navigation }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const store = useStores()
   const authDetails = store.AuthStore
@@ -60,7 +62,7 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<PokerScho
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })
-    if (!isEmpty(error)) {
+    if (Object.keys(error).length) {
       if (error.emailUsername) {
         setErrorMsgForEmailUsername(error.emailUsername[0])
       }
@@ -70,9 +72,9 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<PokerScho
     } else {
       addListenForOTP()
       submitLoginDetails(emailUsername, password)
-      trackCustomEvent(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
+      trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {
-          clicked_item_text: 'SUBMIT',
+          clicked_item_text: 'Login securely',
           clicked_item_section: screenId,
         }
       )
@@ -89,90 +91,77 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<PokerScho
     errorMsgForPassword.length && setErrorMsgForPassword('')
   }
 
-  // edges={Device.isIOS ? ['bottom'] : []}
   return (
-    <View style={styles.Container}>
-      <ScreenHeader title={'Login'}/>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardContainer}>
+    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+      <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
+      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
-          <View style={styles.ScreenContainer}>
-            <View style={styles.PokerSchoolLogoTextContainer}>
-              <CustomImage style={styles.PokerSchoolLogo} source={images['poker_school_logo']} />
-              <View style={styles.PokerSchoolTextContainer}>
-                <Text style={styles.PokerSchoolText}>Poker School:</Text>
-                <Text style={styles.PokerSchoolSubText}>Learn the game on the go!</Text>
-              </View>
-            </View>
-            <Text style={styles.WelcomeText}>Welcome back, Let’s get back to learning</Text>
-            <View style={styles.InputContainer}>
+          <View>
+            <View style={styles.EmailWrapper}>
               <BetterInput
-                placeholder={'Username or Email'}
                 keyboardType={'email-address'}
                 value={emailUsername}
                 returnKeyType={'next'}
-                descriptiveText="Enter your registered email address or username"
+                placeholderInsideTextInput={'Enter username or email'}
                 isError={errorMsgForEmailUsername}
                 errorText={errorMsgForEmailUsername}
                 onChangeText={handleEmailUsernameChange}
                 onSubmitEditing={onSubmit}
                 autoFocus={false}
                 editable={!isLoading}
+                isUnderline={false}
+                errorTextStyle={styles.ErrorText}
+                style={styles.InputStyle}
               />
-              <View style={styles.PasswordInputContainer}>
-                <BetterInput
-                  placeholder={'Password'}
-                  value={password}
-                  returnKeyType={'done'}
-                  secureTextEntry={true}
-                  descriptiveText="Enter your password"
-                  isError={errorMsgForPassword}
-                  errorText={errorMsgForPassword}
-                  onChangeText={handlePasswordChange}
-                  onSubmitEditing={onSubmit}
-                  autoFocus={false}
-                  editable={!isLoading}
-                  maxLength={CODE_LENGTH.max}
-                />
-              </View>
-              <View style={styles.SubmitButtonContainer}>
-                <Button
-                  title="SUBMIT"
-                  type="solid"
-                  raised={true}
-                  disabled={!emailUsername || !password || isLoading}
-                  buttonStyle={styles.SubmitButton}
-                  titleStyle={styles.SubmitText}
-                  onPress={onSubmit}
-                  loading={isLoading}
-                />
-              </View>
             </View>
-            <CustomTouchableOpacity
-              style={styles.PhoneNumberNavigation}
-              onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
-              <Text style={styles.PhoneNumberText}>Login using phone number</Text>
+            <View style={styles.PasswordWrapper}>
+              <BetterInput
+                placeholderInsideTextInput={'Enter password'}
+                value={password}
+                style={styles.InputStyle}
+                returnKeyType={'done'}
+                secureTextEntry={true}
+                isError={errorMsgForPassword}
+                errorText={errorMsgForPassword}
+                onChangeText={handlePasswordChange}
+                onSubmitEditing={onSubmit}
+                autoFocus={false}
+                editable={!isLoading}
+                maxLength={CODE_LENGTH.max}
+                isUnderline={false}
+                errorTextStyle={styles.ErrorText}
+              />
+            </View>
+            <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('PokerSchoolGuestForgotPassword')}>
+              <Text style={styles.ContactTextOne}>Forgot Password?</Text>
+              <Text style={styles.ContactTextTwo}>RESET</Text>
             </CustomTouchableOpacity>
-            <CustomTouchableOpacity
-              style={styles.ForgotPasswordNavigation}
-              onPress={() => navigation.navigate('PokerSchoolGuestForgotPassword')}
-            >
-              <Text style={styles.ForgotPasswordText}>Forgot Password?</Text>
-              <Text style={styles.ResetText}>Reset</Text>
-            </CustomTouchableOpacity>
-            <View style={styles.RegisterNavigation}>
-              <CustomTouchableOpacity
-                hitSlop={styles.RegisterHitSlop}
-                onPress={() => navigation.navigate('PokerSchoolGuestRegister')}
-              >
-                <Text style={styles.NotMemberText}>Not a member?</Text>
-                <Text style={styles.RegisterText}>Register</Text>
-              </CustomTouchableOpacity>
+            <View style={styles.LoginButtonWrapperContainer}>
+              <Button
+                title="Log In Securely"
+                type="solid"
+                raised={true}
+                disabled={!emailUsername || !password || isLoading}
+                buttonStyle={styles.NextButtonContainer}
+                disabledStyle={styles.NextButtonContainerDisabled}
+                titleStyle={styles.NextText}
+                onPress={onSubmit}
+                loading={isLoading}
+                disabledTitleStyle={styles.DisabledTitleStyle}
+                icon={ <CustomImage source = { images['secure_check']} style={styles.SubmitIcon} /> }
+              />
             </View>
           </View>
-          <CustomImage resizeMode={'contain'} style={styles.TopLeftBGImage} source={images['poker_school_heart_image']} />
-          <CustomImage resizeMode={'contain'} style={styles.BottomRightBGImage} source={images['poker_school_coin_card']} />
+          <CustomTouchableOpacity style={styles.LoginWithPhoneNumber} onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
+            <Text style={styles.LoginText}>Log in using Phone Number</Text>
+          </CustomTouchableOpacity>
+          <View style={styles.RegisterContainer}>
+            <CustomTouchableOpacity hitSlop={styles.RegisterBtnHitSlop} onPress={() => navigation.navigate('PokerSchoolGuestLoginMobileNumber')}>
+              <Text style={styles.NotMemberText}>Not a member? <Text style={styles.RegisterText}>Register</Text></Text>
+            </CustomTouchableOpacity>
+          </View>
         </ScrollView>
       </KeyboardAvoidingView>
-    </View>
+    </CustomImageBackground>
   )
 })

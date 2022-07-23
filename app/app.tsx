@@ -237,7 +237,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         starterRef.current.updateInitStatus('Checking for updates')
         // Check for app updates
         const appUpdate = await starterRef.current.checkForUpdate() || {}
-        if (!appUpdate.enabled) {
+        if (!appUpdate.enabled || appUpdate?.silentUpdate) {
           if (appUpdate.networkError) {
             starterRef.current.disconnect()
           } else {
@@ -269,7 +269,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             if (event?.data) {
               const item = JSON.parse(event.data)
               if (item) {
-                deeplinkNavigate(appNavRef.current, item, store.AuthStore.isLoggedIn)
+                deeplinkNavigate(appNavRef.current, item, store)
               }
 
               if (Device.isIOS) {

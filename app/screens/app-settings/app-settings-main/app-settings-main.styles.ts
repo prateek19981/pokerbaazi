@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const BORDER_RADIUS = 16
 const SETTINGS_ITEM_PADDING = 8
@@ -17,6 +18,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.headerColor,
   } as ViewStyle,
 
+  HeaderContainerFree: {
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
   FlatListContainer: {
     paddingHorizontal: 16,
   } as ViewStyle,
@@ -30,7 +43,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: Device.isAndroid ? colors.palette.black35 : colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
       height: 0,
@@ -82,7 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 30,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.cardViewBackgroundColor,
-    shadowColor: colors.palette.shadowColor,
+    shadowColor: Device.isAndroid ? colors.palette.black35 : colors.palette.shadowColor,
     shadowOffset: {
       width: 0,
       height: 0,

@@ -9,10 +9,11 @@ import {
   getSignInParams,
   getSignUpParams,
   MfaType,
-  trackCustomEvent,
+  trackCustomEventFirebase,
   TRACK_EVENTS,
   enableBiometricsOnLogin,
-  trackEventCleverTap
+  trackEventCleverTap,
+  SignInMethods,
 } from '@utils'
 
 import { MfaHelper } from '../../services/firebase-oauth/types/others/mfa-helper'
@@ -77,19 +78,19 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
   const addAuthEventTracker = () => {
     switch (flowType) {
       case FlowType.SignInOtp:
-        addLoginEvent('signUpInMethods.signInPhoneNumber').then(() => {})
+        addLoginEvent(SignInMethods.SignInPhoneNumber)
         break
       case FlowType.SignInCredential:
-        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        addLoginEvent(SignInMethods.SignInCredentials)
         break
       case FlowType.SignUpOTP:
-        addRegisterEvent('signUpInMethods.signUpNormal', creds.extras['sign_up_code']).then(() => {})
+        addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
       case FlowType.ActivateLegacyUser:
-        addLoginEvent('signUpInMethods.signInCredentials').then(() => {})
+        addLoginEvent(SignInMethods.SignInCredentials)
         break
-      case FlowType.SignINTrueCaller:
-        addLoginEvent('signUpInMethods.signInTrueCaller').then(() => {})
+      case FlowType.SignInTrueCaller:
+        addLoginEvent(SignInMethods.SignInTrueCaller)
     }
   }
 
@@ -141,12 +142,12 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
     const apiStatus = await method()
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // Sign in / sign up operation success, Redirect user to dashboard
-      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
       const isLoginSuccess = await rootStore.AuthStore.login()
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
           await rootStore.AuthStore.saveCredentials(creds.userKey, creds.pass)
-        } else if (flowType === FlowType.SignInOtp) {
+        } else if ([FlowType.SignInOtp, FlowType.SignUpOTP].includes(flowType)) {
           await rootStore.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
@@ -157,7 +158,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
       }
     } else if (apiStatus) {
       setLoading(false)
-      trackCustomEvent(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       trackEventCleverTap(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
       const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {

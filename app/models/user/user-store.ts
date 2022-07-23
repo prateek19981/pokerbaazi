@@ -5,8 +5,8 @@ import { KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { SNACKBAR_STATUS } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
-import { withRootStore } from '../../models/extensions/with-root-store'
-import { withEnvironment } from '../../models/extensions/with-environment'
+import { withRootStore } from '../extensions/with-root-store'
+import { withEnvironment } from '../extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { getQueryString } from '@utils'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
@@ -35,6 +35,9 @@ export const UserModel = types
 
       if (personalInformation) {
         self.personalInformation = personalInformation
+        if (personalInformation.username) {
+          self.rootStore.AuthStore.saveUsername(personalInformation.username)
+        }
       }
       if (addressProof) {
         self.addressProof = addressProof
@@ -286,12 +289,9 @@ export const UserModel = types
 
     /** account-api-invokes call for withdraw money */
     postKycVerifyEmailOtp: flow(function* (screenId: string, otp: number, callback: FunctionType) {
-      const payload = {
-        'otp': otp,
-      }
       self.rootStore.OtpStore.setOtpError(false)
       try {
-        yield Api.postKycVerifyEmailOtp(payload)
+        yield Api.postKycVerifyEmailOtp({ otp })
         callback && callback()
         yield self.getKycRemainingSteps()
         self.rootStore.ToasterStore.showSnackbar({
@@ -326,10 +326,13 @@ export const UserModel = types
         const avatarId = self.personalInformation.avatarImg
         const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
 
+        const usernameUpdated = !!payload.username
+
         yield self.env.lobbyConnector.setTableSettings(
           settings[SETTINGS_OPTIONS.muckHand].isSelected,
           settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
           avatarId,
+          usernameUpdated
         ) // Need to send avatar as well as table setting request to set avatar at backend
         yield self.env.lobbyConnector.setUserAvatar(avatarId)
         self.isUpdatingProfileDetails = false
@@ -521,10 +524,8 @@ export const UserModel = types
       try {
         const result = yield Api.getIsUsernameAvailable({ username })
         const data = result?.msg?.response?.data || {}
-        console.log('isUsernameAvailable - 1', result)
         return { data, error: '' }
       } catch (error) {
-        console.log('isUsernameAvailable - 2', error)
         return { data: '', error: error?.message }
       }
     }),
@@ -545,7 +546,7 @@ export const UserModel = types
             translate: false
           })
         }
-        return { data: data, error: '' }
+        return { data, error: '' }
       } catch (apiError) {
         return { error: apiError?.message }
       }

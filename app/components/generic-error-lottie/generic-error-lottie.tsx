@@ -40,7 +40,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
         isLottie && <LottieView ref={lottieRef} style={styles.LottieView} source={lottieSource} autoPlay loop />
       }
       {
-        isImage && <CustomImage ref={imageRef} style={{ ...styles.LottieView, ...style }} source={lottieSource as any} {...props} />
+        isImage && <CustomImage ref={imageRef} resizeMode={'contain'} style={{ ...styles.LottieView, ...style }} source={lottieSource as any} {...props} />
       }
       {
         detail && <Text style={styles.ErrorDetail}>{`${detail}`}</Text>

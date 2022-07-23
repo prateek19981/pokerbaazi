@@ -1,9 +1,11 @@
 package com.baazigames.pokerbaazi.nativemodules.ctnotification;
 
+import androidx.annotation.NonNull;
+
+import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.ReactApplicationContext;
 import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
-import com.facebook.react.bridge.Callback;
 import com.facebook.react.bridge.WritableMap;
 
 public class CTNotificationModule extends ReactContextBaseJavaModule {
@@ -18,6 +20,7 @@ public class CTNotificationModule extends ReactContextBaseJavaModule {
     this.readNotificationData = false;
   }
 
+  @NonNull
   @Override
   public String getName() {
     return "CTNotification";

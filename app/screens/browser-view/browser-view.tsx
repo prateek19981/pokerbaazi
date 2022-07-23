@@ -62,7 +62,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       }
 
       if (params.redirectionType) {
-        deeplinkNavigate(navigation, params, true).then(() => {})
+        deeplinkNavigate(navigation, params, store)
 
       }
     } catch (error) {

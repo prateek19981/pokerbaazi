@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { AppHaptics, images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -23,7 +23,7 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   const handleOpenTopUp = useRef(() => {
 
-    trackCustomEvent(TRACK_EVENTS.GAME_TOPUP_SHORTCUT_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_TOPUP_SHORTCUT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

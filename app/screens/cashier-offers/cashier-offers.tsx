@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { images, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -55,12 +55,12 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
     if (code) {
-      trackCustomEvent(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore, {
         clicked_item_text: 'Apply',
         deposit_code: code
       },
       )
-      trackCustomEvent(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_APPLIED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_APPLIED, store.AuthStore, {
         codeApplied: code,
         codeMinDeposit: minDeposit
       },
@@ -83,7 +83,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   )
 
   const sendFirebaseEvent = () => {
-    trackCustomEvent(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_CLICKED, store.AuthStore)
+    trackCustomEventFirebase(TRACK_EVENTS.CASHIER_OFFERS_MANUAL_INPUT_CLICKED, store.AuthStore)
   }
 
   return (

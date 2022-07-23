@@ -20,10 +20,12 @@ interface HeaderAddCashButtonProps {
   addIconWrapper?: any
   addIconSize?: number
   onPressAddCash?: FunctionType
+  addPracticeChips?: FunctionType
 }
 
 export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) => {
   const navigation = useNavigation()
+  const store = useStores()
   const {
     showBalance = false,
     addChipsButtonStyle = {},
@@ -34,16 +36,18 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
     onPressAddCash = () => {
       AudioPlayer.playClickSound()
       navigation.navigate('CashierAddCash')
+    },
+    addPracticeChips = () => {
+      if (Device.isSchool) {
+        navigation.navigate('Cashier')
+      } else {
+        store.CashierStore.claimPracticeChips(screenId)
+      }
     }
   } = props || {}
-  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const { totalBalance, practiceChips, isBalanceInitiallyFetched } = store.CashierStore
-
-  const addPracticeChips = () => {
-    store.CashierStore.claimPracticeChips(screenId)
-  }
 
   if (!showBalance) {
     return (

@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { LOBBY_TYPE } from '@constants'
 import { useTheme } from '@theme'
-import { TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import { AnimatedButton } from './animated-button'
@@ -63,7 +63,7 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
 
     const newValue = !value
 
-    trackCustomEvent(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED, store.AuthStore,
       {
         filterName: key,
         filterValue: !value,

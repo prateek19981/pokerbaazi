@@ -2,7 +2,7 @@ import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef,
 import { ActivityIndicator, Text, View } from 'react-native'
 
 import { CustomImage, GenericErrorLottie, PieChart, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, FlatList, getPercent, images } from '@utils'
+import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -17,6 +17,7 @@ interface PokerModalStatsComponentProps {
   renderContent: boolean
   userStats: any
   profitLossData: any
+  userTotalCount: number
   time: number
   gameBigBlind: number
   onHide: () => void
@@ -92,6 +93,7 @@ const PokerModalStatsComponent = memo(
       username,
       userStats,
       profitLossData,
+      userTotalCount,
       isSeated,
       isZoom,
       time,
@@ -192,10 +194,10 @@ const PokerModalStatsComponent = memo(
       return (
         <View style={styles.ContentListItem}>
           <Text numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
-            {item.username}
+            {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
           </Text>
           <Text numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
-            {convertNumberToCommasKLC(item.buyIn, false, true, false)}
+            {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
           </Text>
           <Text
             numberOfLines={1}
@@ -250,7 +252,7 @@ const PokerModalStatsComponent = memo(
                 isZoom ? (
                   <View style={styles.PlayerCountContainer}>
                     <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-                    <Text style={styles.PlayerCountText}>{sortedProfitList.length}</Text>
+                    <Text style={styles.PlayerCountText}>{userTotalCount}</Text>
                   </View>
                 ) : null
               }
@@ -345,6 +347,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   const [data, setData] = useState({
     loaded: false,
     userProfitLossList: [],
+    userTotalCount: 0,
     gameStats: {},
     gameAntiBankingTime: 0,
     userSeated: false,
@@ -380,7 +383,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     const table = store.PokerTables.activeTable
     const { gameAntiBankingTime, gameBigBlind } = gameState.state
     const _table = table.newGameEngine ? table : table.c
-    const userProfitLossList = await _table.getProfitLossDetails()
+    const { userProfitLossList, userTotalCount = 0 } = await _table.getProfitLossDetails()
 
     let gameStatsData = { gameStats: {} }
     if (table.userSeated) {
@@ -393,6 +396,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     setData({
       loaded: true,
       userProfitLossList,
+      userTotalCount,
       gameStats: gameStatsData?.gameStats ?? {},
       gameAntiBankingTime,
       userSeated: table.userSeated,
@@ -411,6 +415,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     setData({
       loaded: false,
       userProfitLossList: [],
+      userTotalCount: 0,
       gameStats: {},
       gameAntiBankingTime: 0,
       userSeated: false,
@@ -442,6 +447,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       username={store.AuthStore.userNickname}
       userStats={data.gameStats}
       profitLossData={data.userProfitLossList}
+      userTotalCount={data.userTotalCount}
       isSeated={data.userSeated}
       isZoom={data.isZoom}
       time={data.gameAntiBankingTime}

@@ -1,252 +1,274 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+const PADDING_TOP = 10
+const PADDING_BOTTOM = Device.isIOS ? (Device.insetBottom || 14) : (Device.insetBottom || 14)
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
 
-  CardWrapper: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 6,
-    marginTop: 13,
-    marginHorizontal: 20,
+export const styles = StyleSheet.create({
+  BackgroundImageContainer: {
+    width: '100%',
+    height: '100%',
+    backgroundColor: colors.screenBackgroundColorGuest,
+  } as ImageStyle,
 
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    //
-    // elevation: 5,
+  Container: {
+    flex: 1,
   } as ViewStyle,
 
-  ContactTextContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginTop: 32,
-    width: 124,
-    alignSelf: 'center',
+  KeyboardContainer: {
+    flex: 1,
   } as ViewStyle,
 
-  ContactTextOne: {
-    fontSize: 12,
-    color: colors.palette.grey90,
-  } as TextStyle,
-
-  ContactTextTwo: {
-    paddingLeft: 2,
-    fontSize: 12,
-    color: colors.palette.blue01,
-  } as TextStyle,
-
-  FacebookButtonContainer: {
-    flexDirection: 'row',
+  StartButtonContainer: {
+    marginTop: 18,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
-  } as ViewStyle,
-
-  FacebookCardViewContainer: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 15,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-  } as ViewStyle,
-
-  FacebookLoginButton: {
-    flex: 1,
-    marginLeft: 10,
-    marginRight: 15,
     flexDirection: 'row',
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 4,
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
-
-  GoogleCardViewContainer: {
-    flex: 1,
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    borderWidth: 0.5,
-    justifyContent: 'center',
-    marginRight: 10,
-    borderRadius: 4,
-
-    // shadowColor: colors.palette.black,
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.23,
-    // shadowRadius: 2.62,
-    //
-    // elevation: 7,
-  },
-
-  GoogleSignInButton: {
-    flex: 1,
-    flexDirection: 'row',
-    height: 35,
-    borderColor: colors.palette.greyE2,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 10,
-    borderRadius: 4,
-    backgroundColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  GoogleText: {
-    fontSize: 12,
-    color: colors.palette.black,
-    marginHorizontal: 7,
-  } as TextStyle,
-
-  KeyboardAvoidingViewStyle: {
-    flex: 1,
-  } as ViewStyle,
-
-  LoginButtonAndFieldWrapper: {
-    marginHorizontal: 10,
-  } as ViewStyle,
-
-  LoginButtonContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    marginVertical: 13,
-  } as ViewStyle,
-
-  LoginButtonWrapper: {
-    marginTop: 12,
-    marginBottom: 22,
-  } as ViewStyle,
-
-  LoginHeaderStyle: {
-    zIndex: 1000,
   } as ViewStyle,
 
   NextButtonContainer: {
-    borderRadius: 5,
-    height: 50,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.blue04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   NextButtonContainerDisabled: {
-    borderRadius: 5,
-    height: 50,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
     justifyContent: 'center',
     alignItems: 'center',
-  } as TextStyle,
+    opacity: 0.7
+  } as ViewStyle,
 
   NextText: {
     color: colors.palette.white,
     fontSize: 16,
   } as TextStyle,
 
-  NotMemberText: {
-    fontSize: 13,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey57,
-    marginRight: 18,
-  } as TextStyle,
-
-  OptionDivider: {
-    color: colors.palette.grey71,
-    fontSize: 12,
-    textAlign: 'center',
-  } as TextStyle,
-
-  RegisterContainer: {
-    flex: 1,
-    alignItems: 'flex-end',
-    flexDirection: 'column-reverse',
-    paddingBottom: 14,
-  } as ViewStyle,
-
-  RegisterText: {
-    fontWeight: '600',
-    fontSize: 14,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black27,
-    marginRight: 18,
-    lineHeight: 20,
-    textAlign: 'right',
-  } as TextStyle,
-
-  ScrollViewContentStyle: {
-    flexGrow: 1,
-  } as ViewStyle,
-
-  UsernameTextInput: {
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyDB,
-    height: 35,
-  } as TextStyle,
-
-  KeyboardView: {
-    flex: 1
-  },
-
-  LoginButtonWrapperContainer: {
-    marginBottom: 22,
-    marginTop: 12,
-    paddingHorizontal: 10,
-  } as ViewStyle,
-
-  MarginH10: {
-    marginHorizontal: 10,
-  } as ViewStyle,
-
-  MarginV15: {
-    marginVertical: 15,
-  } as ViewStyle,
-
-  Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
-    flex: 1,
-  } as ViewStyle,
-
-  RegisterBtnHitSlop: {
-    bottom: 5,
-    left: 5,
-    right: 5,
-    top: 5,
-  },
-
-  ScrollContainer: {
-    flexGrow: 1,
-  },
-
-  ErrorText: {
-    marginHorizontal: 10,
-    marginTop: 5,
-    fontSize: 10,
-    color: colors.palette.redFF,
-  } as TextStyle,
-
-  TextInput: {
-    backgroundColor: colors.palette.transparent,
-    fontSize: 14,
-    color: colors.palette.darkGrey,
-    marginBottom: -10,
-  },
-
-  LoginWithPhoneView: {
+  SubmitIcon: { width: 16, height: 16, marginRight: 10 },
+  DisabledTitleStyle: { color: colors.palette.white },
+  LoginWithPhoneNumber: {
     alignSelf: 'center',
-    paddingHorizontal: 20,
     marginTop: 27,
   } as ViewStyle,
 
   LoginText: {
     color: colors.palette.blue01,
     fontSize: 14,
-    lineHeight: 14,
+    lineHeight: 16.8,
+    fontFamily: fonts.medium
   } as TextStyle,
+
+  RegisterBtnHitSlop: {
+    bottom: 15,
+    top: 15,
+  },
+
+  NotMemberText: {
+    fontSize: 10,
+    color: colors.palette.greyA6A,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  RegisterText: {
+    fontSize: 10,
+    color: colors.palette.whiteEA,
+    textAlign: 'right',
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  BottomActionContainer: {
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  LeftActionContainer: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  RightActionContainer: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  ContactTextOne: {
+    fontSize: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  ContactTextTwo: {
+    fontSize: 15,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  LeftAlign: {
+    textAlign: 'left',
+  } as TextStyle,
+
+  RightAlign: {
+    textAlign: 'right',
+  } as TextStyle,
+
+  Absolute: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    bottom: 0,
+    right: 0,
+  },
+  Transparent: {
+    backgroundColor: colors.palette.white
+  },
+
+  BgImageContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  BgImage: {
+    width: 175,
+    height: 255,
+  },
+
+  ActivityIndicator: {
+    marginTop: -150,
+  } as ViewStyle,
+
+  LoginContainer: {
+    minHeight: Device.isIOS ? 200 : 200,
+    borderTopRightRadius: 40,
+    borderTopLeftRadius: 40,
+    backgroundColor: colors.palette.white15,
+    paddingHorizontal: 30,
+    paddingTop: PADDING_TOP,
+    paddingBottom: PADDING_BOTTOM,
+    zIndex: 90,
+    justifyContent: 'space-between',
+    // maxHeight: 370,
+  },
+
+  TitleImage: {
+    height: '85%',
+    width: '100%',
+  },
+
+  TitleLogo: {
+    position: 'absolute',
+    height: 60,
+    width: 300,
+  },
+
+  InputContainer: {
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black50,
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  },
+
+  InputCommonText: {
+    height: BUTTON_HEIGHT,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  CountryCodeContainer: {
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black15,
+    marginLeft: 22,
+    paddingHorizontal: 10,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CountryCode: {
+    fontSize: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  NumberInput: {
+    marginLeft: 10,
+    paddingRight: 8,
+    width: '90%',
+  }as TextStyle,
+
+  DescriptiveText: {
+    textAlign: 'left',
+    marginTop: 8,
+    marginLeft: 4,
+    color: colors.palette.greyA6A,
+    fontSize: 12,
+  } as TextStyle,
+
+  ErrorText: {
+    textAlign: 'right',
+    marginTop: 8,
+    color: colors.palette.red4E,
+    fontSize: 12,
+  } as TextStyle,
+
+  InviteCodeText: {
+    textAlign: 'left',
+    marginTop: 8,
+    marginLeft: 4,
+    color: colors.palette.greyA6A,
+    fontSize: 10
+  } as TextStyle,
+
+  FooterContainer: {
+    marginTop: 24,
+    marginBottom: 14,
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+  },
+  CheckImage: {
+    height: 12,
+    width: 12,
+  },
+  InviteTitle: {
+    fontSize: 12,
+    color: colors.palette.white,
+    marginLeft: 6
+  },
+  CancelIcon: {
+    height: 16,
+    width: 16,
+    marginLeft: 2,
+    marginTop: 7,
+  },
+  InviteCodeContainer: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  InviteCodeHitSlop: {
+    top: 5,
+    left: 10,
+    right: 10,
+    bottom: 10
+  },
+  ReceiveOTPContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  }
 })

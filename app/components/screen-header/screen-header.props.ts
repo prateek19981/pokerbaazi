@@ -11,5 +11,5 @@ export interface ScreenHeaderProps extends HeaderProps {
   backButtonColor?: string
   titleColor?: string
   barStyle?: any
-  onPressJoinVip?: () => void
+  isModal?: boolean
 }

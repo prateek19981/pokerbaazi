@@ -266,7 +266,7 @@ export const GuestWelcomeStub: React.FunctionComponent = () => {
 
   const screenLinks = [
     { title: 'Go to Lobby', name: 'LobbyNavigator' },
-    { title: 'Go to Register', name: 'GuestRegister' },
+    { title: 'Go to Register', name: 'GuestLoginMobileNumber' },
     { title: 'Go to Register via Code', name: 'GuestRegisterCode' },
     { title: 'Go to Login', name: 'GuestLogin' },
     { title: 'Go Back to Start', name: 'Start' },

@@ -15,12 +15,16 @@ export const HomeCashGamesTablesListModel = types
   .views(self => ({
     get filteredList() {
 
-      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice) {
+      if (self.filterDetails.headsUp || self.filterDetails.hideFullTables || self.filterDetails.runItTwice || self.filterDetails.turbo) {
         const filteredListData = self.list.filter(item => {
           let isAllowed = true
 
           if (self.filterDetails.headsUp) {
             isAllowed = self.filterDetails.getHeadsUpFilteredResult(item)
+          }
+
+          if (self.filterDetails.turbo) {
+            isAllowed = self.filterDetails.getTurboFilteredResult(item)
           }
 
           if (isAllowed && self.filterDetails.runItTwice) {

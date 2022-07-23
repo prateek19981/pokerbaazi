@@ -6,10 +6,13 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 
+import androidx.annotation.NonNull;
+
 import com.clevertap.android.sdk.CleverTapAPI;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
+import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
 import io.branch.rnbranch.RNBranchModule;
@@ -17,12 +20,12 @@ import io.branch.rnbranch.RNBranchModule;
 public class MainActivity extends ReactActivity {
 
   /**
-   * Returns the name of the main component registered from JavaScript. This is used to schedule
-   * rendering of the component.
+   * Returns the name of the main component registered from JavaScript.
+   * This is used to schedule rendering of the component.
    */
   @Override
   protected String getMainComponentName() {
-    return "PokerBaazi";
+      return "PokerBaazi";
   }
 
   /**
@@ -31,9 +34,13 @@ public class MainActivity extends ReactActivity {
    */
   @Override
   protected ReactActivityDelegate createReactActivityDelegate() {
-    return new MainActivityDelegate(this, getMainComponentName());
+    return new ReactActivityDelegate(this, getMainComponentName()) {
+      @Override
+      protected ReactRootView createRootView() {
+        return new RNGestureHandlerEnabledRootView(MainActivity.this);
+      }
+    };
   }
-
   public static class MainActivityDelegate extends ReactActivityDelegate {
     public MainActivityDelegate(ReactActivity activity, String mainComponentName) {
       super(activity, mainComponentName);
@@ -83,17 +90,16 @@ public class MainActivity extends ReactActivity {
   Adding below so that android can react to real time updates to app's color scheme (light or dark)
    */
   @Override
-  public void onConfigurationChanged(Configuration newConfig) {
+  public void onConfigurationChanged(@NonNull Configuration newConfig) {
     super.onConfigurationChanged(newConfig);
     getReactInstanceManager().onConfigurationChanged(this,newConfig);
   }
-
 
   public void hideNavigationBar() {
     View decorView = getWindow().getDecorView();
 
     final int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-      | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
+          | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
       | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
       | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
       | View.SYSTEM_UI_FLAG_FULLSCREEN
@@ -108,7 +114,6 @@ public class MainActivity extends ReactActivity {
     });
   }
 
-
   private void enableNotch() {
     // Enable cutout/notch mode
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -119,4 +124,5 @@ public class MainActivity extends ReactActivity {
       getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
     }
   }
+
 }

@@ -24,7 +24,7 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   const setIcon = useCallback(icon => {
     if (imageRef.current) {
       const source = icons[icon]
-      imageRef.current.setNativeProps({ source: source })
+      imageRef.current.setNativeProps({ source })
     }
   }, [imageRef.current])
 

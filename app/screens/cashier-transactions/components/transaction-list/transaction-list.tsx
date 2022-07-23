@@ -79,12 +79,14 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
   }
 
   const ListEmptyComponent = () => (
-    <GenericErrorLottie
-      detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
-      lottieSource={images['image_no_results']}
-      isLottie={false}
-      isImage={true}
-    />
+    <View style={styles.EmptyViewContainer}>
+      <GenericErrorLottie
+        detail={translate(`emptyStateMessages.noTransactionsAvailable`)}
+        lottieSource={images['image_no_results']}
+        isLottie={false}
+        isImage={true}
+      />
+    </View>
   )
 
   const ListFooterComponent = () => (

@@ -32,6 +32,7 @@ import { GetReferralList } from '../api-invokes/get-referrallist'
 import { GetWithdrawableBalance } from '../api-invokes/get-withdrawable-balance'
 import { PostWithdrawAmount } from '../api-invokes/post-withdraw-amount'
 import { PutDepositLimitData } from '../api-invokes/put-deposit-limit-data'
+import { PostDeclarationForm } from '../api-invokes/post-declaration-form'
 import { PutResponsibleGamingData } from '../api-invokes/put-responsible-gaming-data'
 import { SendOTP } from '../api-invokes/send-otp'
 import { UpdateTwoStepVerificationStatus } from '../api-invokes/update-two-step-verification-status'
@@ -235,6 +236,13 @@ export class Api {
    */
   static async putDepositLimitData(payload: Types.ObjectInterface): Promise<Types.APIResult> {
     return new PutDepositLimitData().invoke(payload)
+  }
+
+  /**
+   * Post declaration form image
+   */
+  static async postDeclarationForm(payload: Types.ObjectInterface): Promise<Types.APIResult> {
+    return new PostDeclarationForm().invoke(payload)
   }
 
   /**

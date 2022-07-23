@@ -123,7 +123,7 @@ export default {
   HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
   POKERBAAZI_SCHOOL_PLAY_STORE: 'https://play.google.com/store/apps/details?id=com.baazigames.pokerbaazi.school',
-  SECURITY_PP: 'https://www.pokerbaazi.com/privacy-policy',
+  SECURITY_PRIVACY_POLICY: 'https://www.pokerbaazi.com/privacy-policy',
   RNG_CERTIFICATIONS: 'https://www.pokerbaazi.com/rngcertification',
   JOBS: 'https://www.pokerbaazi.com/careers',
   ABOUT_US: 'https://www.pokerbaazi.com/aboutus',
@@ -145,13 +145,10 @@ export default {
   FTD_BONUS_DETAILS: 'https://mobile.pokerbaazi.com/static-web/ftd-msite.html',
   LEADERBOARD_DETAILS: 'https://mobile.pokerbaazi.com/static-web/leaderboard-msite.html',
   CHAT_BOT_URL: 'https://mobile.alphabetabox.com/static-web/faq-test.html?username=__USERNAME__&auth_id=__AUTH_ID__&auth_code=__AUTH_CODE__&mobile_no=__MOBILE__&email=__EMAIL__',
+  DEPOSIT_SUCCESS_EVENT_URL: 'https://mobile.pokerbaazi.com/static-web/mobile-app-payment-success.html?deposit_amount=__DEPOSIT_AMOUNT__&transaction_id=__TRANSACTION_ID__',
 
   SUPPORT_CONFIG: {
     EMAIL_ID: 'playerrelations@pokerbaazi.com',
-  },
+  }
 
-  SHIELD_CONFIG: {
-    SITE_ID: '5652d95874b2247ded9e12f222687a4d1d5c6a21',
-    SECRET_KEY: '2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21',
-  },
 }

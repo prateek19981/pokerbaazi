@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './cashier-add-name.styles'
@@ -36,7 +36,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
 
   useEffect(() => {
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, rootStore.AuthStore, {
         clicked_item_text: 'PROCEED'
       },
       )

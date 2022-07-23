@@ -4,6 +4,7 @@ export const defaultFilterValues = {
   headsUp: false,
   runItTwice: false,
   hideFullTables: false,
+  turbo: false,
 }
 
 export const HomeCashGamesTablesFilterModel = types
@@ -12,6 +13,7 @@ export const HomeCashGamesTablesFilterModel = types
     headsUp: types.boolean,
     runItTwice: types.boolean,
     hideFullTables: types.boolean,
+    turbo: types.boolean,
   })
   .actions(self => ({
     set: (key, value) => {
@@ -26,12 +28,20 @@ export const HomeCashGamesTablesFilterModel = types
       self.headsUp = value
     },
 
+    setTurbo: (value) => {
+      self.turbo = value
+    },
+
     setRunItTwice: (value) => {
       self.runItTwice = value
     },
 
     getHeadsUpFilteredResult: (item) => {
       return item.maxPlayersCount === 2
+    },
+
+    getTurboFilteredResult: (item) => {
+      return item.isTurbo
     },
 
     getRunItTwiceFilteredResult: (item) => {

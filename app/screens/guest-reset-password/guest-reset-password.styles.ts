@@ -1,22 +1,25 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   KeyboardView: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00,
   } as ViewStyle,
 
   ContentContainer: {
     flexGrow: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   Form: {
-    paddingHorizontal: 10,
-    paddingTop: 20,
-    marginHorizontal: 20,
+    marginHorizontal: 16,
     marginTop: 24
   } as ViewStyle,
 
@@ -32,7 +35,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PasswordStrengthMeter: {
     marginTop: 16,
-    paddingHorizontal: 10,
     marginBottom: 5,
     display: 'flex',
     flex: 1,
@@ -56,7 +58,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContainerPasswordStrength: {
     flexDirection: 'row',
-    marginHorizontal: 10,
     marginTop: 10,
     justifyContent: 'space-between'
   } as ViewStyle,
@@ -75,22 +76,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ChangeButtonContainer: {
     marginVertical: 18,
-    paddingLeft: 10,
-    paddingRight: 6
   } as ViewStyle,
 
   ChangeButton: {
     paddingTop: 9,
     paddingBottom: 8,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green2E,
     borderRadius: 5
   } as ViewStyle,
 
   ChangeButtonDisabled: {
     paddingTop: 9,
     paddingBottom: 8,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
-    borderRadius: 5
+    borderRadius: 5,
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   ButtonRadius: {
@@ -131,7 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   OtpContainer: {
-    marginTop: 16,
+    marginTop: 28,
   },
 
   labelStyle: {
@@ -146,7 +146,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TimerText: {
-    color: colors.palette.redC2,
+    color: colors.palette.greyC8,
     fontFamily: fonts.regular,
     fontSize: 12,
   } as TextStyle,
@@ -159,6 +159,42 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ResendOtpText: {
     fontSize: 12,
     fontFamily: fonts.regular,
-    color: colors.palette.blue01,
+    color: colors.palette.greyC8,
   } as TextStyle,
+
+  Container: {
+    backgroundColor: colors.screenBackgroundColorGuest,
+    flex: 1,
+  } as ViewStyle,
+
+  InputWrapper: {
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  },
+  DisabledTitleStyle: { color: colors.palette.white },
+  OTPTitleText: {
+    color: colors.palette.grey909,
+    fontSize: 12
+  },
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    marginLeft: 10,
+    paddingRight: 8,
+  },
 })

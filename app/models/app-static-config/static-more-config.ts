@@ -16,6 +16,7 @@ export const moreConfig = [
       { key: 'game-settings', showSwitch: false, disabled: false, title: "Game Settings", iconColor: colors.palette.blueAFE, iconName: "more_game_settings_icon", navigateTo: "AppSettingsGame", navigationParams: {} },
       { key: 'app-appearance', showSwitch: false, disabled: false, title: "App Appearance", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
       { key: 'biometrics', showSwitch: true, disabled: false, title: "Biometric Authentication", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
+      { key: 'app-updates', showSwitch: false, disabled: false, title: "Check For Updates", iconColor: colors.palette.blueAFE, iconName: "more_app_updates_icon", navigateTo: "AppSettingsUpdates", navigationParams: {} },
     ]
   },
   {
@@ -32,12 +33,18 @@ export const moreConfig = [
   {
     key: 'more-options-2',
     items: [
-      { key: 'security-&--privacy', title: "Security & Privacy Policy", iconColor: colors.palette.green35C, iconName: "more_privacy_icon", navigateTo: "BrowserView", navigationParams: { uri: config.SECURITY_PP, title: 'Security & Privacy Policy' } },
+      { key: 'security-&--privacy', title: "Security & Privacy Policy", iconColor: colors.palette.green35C, iconName: "more_privacy_icon", navigateTo: "BrowserView", navigationParams: { uri: config.SECURITY_PRIVACY_POLICY, title: 'Security & Privacy Policy' } },
       { key: 'rng-certification', title: "RNG Certification", iconColor: colors.palette.green35C, iconName: "more_rng_icon", navigateTo: "BrowserView", navigationParams: { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
       { key: 'careers', title: "Careers", iconColor: colors.palette.redFE, iconName: "more_careers_icon", navigateTo: "BrowserView", navigationParams: { uri: config.JOBS, title: 'Jobs' } },
       { key: 'about-us', title: "About Us (Baazi Games)", iconColor: colors.palette.redFE, iconName: "more_about_us_icon", navigateTo: "BrowserView", navigationParams: { uri: config.ABOUT_US, title: 'About Us (Baazi Games)' } },
       { key: 'terms-of-use', title: "Terms of Use", iconColor: colors.palette.blueAFE, iconName: "more_terms_icon", navigateTo: "BrowserView", navigationParams: { uri: config.TERMS_OF_USE, title: 'Terms of Use' } },
       { key: 'legality', title: "Legality", iconColor: colors.palette.blueAFE, iconName: "more_legality_icon", navigateTo: "BrowserView", navigationParams: { uri: config.LEGALITY, title: 'Legality' } },
+    ]
+  },
+  {
+    key: 'more-options-3',
+    items: [
+      { key: 'logout', title: "Logout", iconColor: colors.palette.red4E, iconName: "more_logout_icon", navigateTo: "", navigationParams: {} },
     ]
   }
 ]

@@ -6,7 +6,7 @@ import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@co
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { CleverTap } from '@services'
-import { images, trackCustomEvent, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { AppTheme } from '../../../models/app-static-config/app-static-config-store'
 import { makeStyles } from './app-settings-theme.styles'
@@ -20,16 +20,16 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
 
   const userAppTheme = store.AppStaticConfigStore.appTheme
 
-  useEffect(()=>{
+  useEffect(() => {
     CleverTap.profileSet({ appAppearanceScreenOpen: true })
-  },[])
+  }, [])
 
   const onPressAppThemeChange = (appTheme: AppTheme) => {
     store.AppStaticConfigStore.setAppTheme(appTheme)
     // Clevertap Event
     trackEventCleverTap(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
     // Firebase Event
-    trackCustomEvent(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
+    trackCustomEventFirebase(TRACK_EVENTS.APP_APPEARANCE_CHANGE, store.AuthStore, { appAppearance: appTheme })
   }
 
   const renderAppTheme = (text, appTheme: AppTheme) => {
@@ -54,6 +54,7 @@ export const AppSettingsTheme: FunctionComponent<AppSettingsThemeProps> = observ
         containerStyle={styles.HeaderContainer}
         title={'App Appearance'}
         titleColor={colors.headerTitleColor}
+        isModal={true}
       />
       <View style={styles.ThemeSection}>
         <CardView style={styles.CardView}>

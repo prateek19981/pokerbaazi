@@ -12,6 +12,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: '100%',
   } as ViewStyle,
 
+  TitleStyle: {
+    color: colors.palette.white,
+    fontSize: 18,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   ListContainer: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
@@ -162,5 +168,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  AmountText: {
+    color: colors.palette.white,
+  } as TextStyle,
 })

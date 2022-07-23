@@ -32,6 +32,8 @@ export const AppConfigData = {
   homeVideos: [],
   homeSpecialHighlight2: [],
   homeSpecialHighlight3: [],
+  rafTestimonial: [],
+  cashierBanners: [],
 }
 
 export const AppConfigModel = types
@@ -64,6 +66,8 @@ export const AppConfigModel = types
     homeVideos: types.maybe(types.frozen()),
     homeSpecialHighlight2: types.maybe(types.frozen()),
     homeSpecialHighlight3: types.maybe(types.frozen()),
+    rafTestimonial: types.maybe(types.frozen()),
+    cashierBanners: types.maybe(types.frozen()),
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -120,7 +124,8 @@ export const AppConfigModel = types
           self.homeSpecialHighlight3 = data.homeSpecialHighlight3
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
           self.referFriendBannerHowItWorks = (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
-
+          self.rafTestimonial = data.rafTestimonial
+          self.cashierBanners = data.cashierBanners
           // Preloading all banner images
           FastImage.preload(imageUriData)
         }

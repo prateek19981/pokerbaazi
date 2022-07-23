@@ -13,12 +13,12 @@ export const styles = StyleSheet.create({
     width: 268,
     backgroundColor: colors.palette.greyEBF,
     alignContent: 'center',
-    borderRadius: 4,
+    borderRadius: 16,
     padding: 12,
   } as ViewStyle,
 
   ProficiencyContainer: {
-    alignItems: 'flex-start'
+    alignItems: 'flex-start',
   } as ViewStyle,
 
   ProficiencyTag: {
@@ -29,14 +29,6 @@ export const styles = StyleSheet.create({
     height: 20,
     paddingHorizontal: 8,
     paddingVertical: 3,
-    shadowOffset: {
-      width: 0,
-      height: 1,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    borderRadius: 2,
     color: colors.palette.grey41,
   } as TextStyle,
 
@@ -72,6 +64,7 @@ export const styles = StyleSheet.create({
   Thumbnail: {
     width: '100%',
     height: '100%',
+    borderRadius: 14,
   } as ImageStyle,
 
   BottomLineOne: {

@@ -1,5 +1,5 @@
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
-import { StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'
@@ -7,6 +7,14 @@ import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
   animation: Device.isIOS ? 'default' : 'fade',
+}
+
+export const modalConfig: NativeStackNavigationOptions = {
+  animation: Device.isIOS ? 'slide_from_bottom' : 'default',
+  presentation: Device.isIOS ? 'modal' : 'push',
+  stackAnimation: Device.isIOS ? 'default' : 'fade',
+  headerShown: false,
+  contentStyle: { backgroundColor: 'transparent' },
 }
 
 export const fadeScreenConfig: NativeStackNavigationOptions = {
@@ -99,4 +107,19 @@ export const tabBarBlurView: ViewStyle = {
 export const tabBarNormalView: ViewStyle = {
   height: 100,
   opacity: 0.95,
+}
+
+export const schoolFreeGames: ViewStyle = {
+  borderRadius: 50,
+  width: 100,
+  height: 100,
+  justifyContent: 'center',
+  paddingBottom: 30,
+  marginBottom: -10,
+  alignItems: 'center'
+}
+
+export const schoolFreeGamesLottie = {
+  width: 120,
+  height: 120
 }

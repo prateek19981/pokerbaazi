@@ -3,7 +3,7 @@ import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Juspay } from '@services'
 
@@ -33,7 +33,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -47,7 +47,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
         clicked_item_text: 'PROCEED',
         selected_amount: amount,

@@ -46,7 +46,7 @@ export const AppSettingsGame: FunctionComponent<AppSettingsGameProps> = observer
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Game Settings'} containerStyle={styles.HeaderContainer} />
+      <ScreenHeader title={'Game Settings'} containerStyle={styles.HeaderContainer} isModal={true}/>
       <ScrollView contentContainerStyle={styles.FlatListContainer}>
         <View style={styles.SectionContainer}>
           {settingOptions.map((item, index) => (

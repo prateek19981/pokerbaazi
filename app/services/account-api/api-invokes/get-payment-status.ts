@@ -23,8 +23,7 @@ export class GetPaymentStatus implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { data } = response
     const tickets = (data.deposit_code_offers?.tickets || []).map((ticket) => {
-      const [name] = Object.values(ticket)
-      return name
+      return { name: ticket.name, startDate: ticket.start_date }
     })
 
     return {

@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomImage, CustomScrollBar, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEvent } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
@@ -101,18 +101,8 @@ const AddCashCardView = observer(({ amount }: any) => {
   const [defaultValue, pushDefaultValue] = useState('')
 
   const { appliedDepositCode, minDepositForAppliedCode, amountSuggestions } = store.PaymentStore
-  const { bannedState, suggestedAddCashAmounts } = store.AppStaticConfigStore
+  const { suggestedAddCashAmounts } = store.AppStaticConfigStore
   const { minimumDeposit } = store.CashierStore
-
-  const getBannedStateText = () => {
-    const states = [...bannedState]
-    const length = states.length
-    if (states.length > 1) {
-      states[length - 2] = states[length - 2] + ' or ' + states[length - 1]
-      states.pop()
-    }
-    return states.join(', ')
-  }
 
   const onAddCash = async () => {
     Keyboard.dismiss()
@@ -128,13 +118,13 @@ const AddCashCardView = observer(({ amount }: any) => {
       const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
       if (isValid) {
         trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
-        trackCustomEvent(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
+        trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode
         })
         navigation.navigate('CashierAddCashMethod')
       } else {
-        trackCustomEvent(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
+        trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode
         })
@@ -431,7 +421,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   useEffect(() => {
     if (personalInformation.firstName && personalInformation.firstName !== 'none') {
-      trackCustomEvent(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_NAME_ENTERED, store.AuthStore, {
         clicked_item_text: 'PROCEED'
       },
       )

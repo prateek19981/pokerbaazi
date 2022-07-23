@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, View } from 'react-native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { Clipboard, InteractionManager, KeyboardAvoidingView, ScrollView, Text, TextInput, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
-import { config } from '@config'
-import { FlowType, MfaType } from '@utils'
+import { FlowType, images, MfaType, Device } from '@utils'
 import { useStores } from '@models'
 
 import { useGuestOTPHook } from './guest-one-time-password-hook'
@@ -17,11 +16,12 @@ import { makeStyles } from './guest-one-time-password.styles'
 interface LoginOneTimePasswordScreenProps {
   route: {
     params: {
-      flowType: FlowType,
-      mfaType: MfaType,
-      phoneNo: string,
+      flowType: FlowType
+      mfaType: MfaType
+      phoneNo: string
       creds: any
-      userInfo?: ActivateLegacyReponse
+      userInfo?: ActivateLegacyReponse,
+      inviteCode?: string
     }
   }
 }
@@ -29,11 +29,11 @@ interface LoginOneTimePasswordScreenProps {
 export const Otp = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { shouldAutoFocus = true, labelStyle = {}, label = '' } = props
+  const { shouldAutoFocus = true } = props
   const autoFocus = React.useRef(null)
   const [flag, setFlag] = useState(false)
   const [hasFocus, setHasFocus] = useState(false)
-  const setFocus = gotFocus => {
+  const setFocus = (gotFocus) => {
     setHasFocus(gotFocus)
   }
   const [value, setValue] = useState('')
@@ -61,8 +61,8 @@ export const Otp = (props) => {
 
   const isFocus = (index) => {
     return hasFocus && index === value.length
-      ? { borderColor: '#041B67', borderBottomWidth: 1 }
-      : { borderBottomWidth: 1, borderColor: '#BFBFBF' }
+      ? { borderColor: colors.palette.white, borderBottomWidth: 1 }
+      : { borderBottomWidth: 1, borderColor: colors.palette.black15 }
   }
 
   const copyClipboard = async () => {
@@ -86,13 +86,12 @@ export const Otp = (props) => {
   }
 
   useFocusEffect(
-    React.useCallback(() => {
+    useCallback(() => {
       const task = InteractionManager.runAfterInteractions(() => {
         shouldAutoFocus && autoFocus.current.focus()
       })
-
       return () => task.cancel()
-    }, [shouldAutoFocus]),
+    }, [shouldAutoFocus])
   )
 
   const _onFocus = () => setFocus(true)
@@ -118,7 +117,7 @@ export const Otp = (props) => {
           keyboardAppearance="dark"
           ref={autoFocus}
           contextMenuHidden={true}
-          selectionColor={colors.palette.black0E}
+          selectionColor={colors.palette.white}
           selectTextOnFocus={false}
           onTouchStart={handleTouchStart}
           underlineColorAndroid="transparent"
@@ -127,12 +126,9 @@ export const Otp = (props) => {
       {flag && (
         <CustomTouchableOpacity onPress={copyClipboard} style={styles.ContextClickableView}>
           <Text style={styles.PasteText}>Paste</Text>
-          <View style={styles.ContextText}/>
+          <View style={styles.ContextText} />
         </CustomTouchableOpacity>
       )}
-      <View style={[styles.EnterTextView, labelStyle]}>
-        <Text style={styles.EnterText}>{label || 'Enter the OTP you received'}</Text>
-      </View>
       <View style={styles.ContainerView}>
         <View style={styles.TextOutput}>
           {[1, 2, 3, 4, 5, 6].map((elem, index) => {
@@ -150,21 +146,17 @@ export const Otp = (props) => {
 }
 
 export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordScreenProps> = observer(({ route }) => {
+  const store = useStores()
+  const navigation = useNavigation()
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const rootStore = useStores()
-  const { removeListenForOTP, otp, setOTP } = rootStore.OtpStore
-  const [timerValue, setTimerValue] = useState(25)
-  const { flowType, mfaType, phoneNo, creds, userInfo } = route.params
-  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, userInfo)
 
-  const navigation = useNavigation()
-  const goToContactUs = () => {
-    navigation.navigate('BrowserView', {
-      uri: config.SUPPORT,
-      title: 'Contact Us',
-    })
-  }
+  const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '' } = route.params
+  const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
+
+  const { otp } = store.OtpStore
+  const [timerValue, setTimerValue] = useState(25)
 
   useEffect(() => {
     let timerInterval
@@ -179,54 +171,60 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }, [timerValue])
 
   useEffect(() => {
-    return () => removeListenForOTP()
+    return () => store.OtpStore.removeListenForOTP()
   }, [])
 
   const onResendOtpPress = () => {
     setTimerValue(25)
     resendOtp()
   }
+
+  const handleOnEditPress = () => {
+    navigation.goBack()
+  }
+
   return (
-    <View style={styles.Container}>
-      <ScreenHeader title={'One time password'}/>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : null}
-        // keyboardVerticalOffset={64}
-        style={styles.KeyboardView}
-      >
-        {isLoading ? (
-          <LoadProgress visible={true} />
-        ) : (
-          <ScrollView contentContainerStyle={styles.ContentContainer}>
-            <View style={styles.OtpNumberView}>
-              <Text style={styles.OtpNumberViewText}>{`OTP sent to ${phoneNo}`}</Text>
-            </View>
-            <CardView style={styles.OtpContainer}>
-              <Otp onSubmit={submit} otp={otp} setOTP={setOTP} />
-            </CardView>
-            <View style={styles.MiddleContainer}>
-              <Text style={styles.NoOtpText}>Didn't receive OTP ? </Text>
-              {timerValue > 0 ? (
-                <>
-                  <Text style={styles.NoOtpText}>Request for a new one in </Text>
-                  <View style={styles.TimerView}>
-                    <Text style={styles.TimerText}>{timerValue} Seconds.</Text>
-                  </View>
-                </>
-              ) : (
-                <CustomTouchableOpacity onPress={onResendOtpPress}>
-                  <Text style={styles.ResendOtpText}>Resend OTP</Text>
-                </CustomTouchableOpacity>
-              )}
-            </View>
-            <CustomTouchableOpacity style={styles.BottomContainerView} onPress={goToContactUs}>
-              <Text style={styles.NeedHelpText}>Need Help?</Text>
-              <Text style={styles.ContactUsText}>Contact us</Text>
-            </CustomTouchableOpacity>
-          </ScrollView>
-        )
-        }
-      </KeyboardAvoidingView>
-    </View>
+      <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+        <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
+        <KeyboardAvoidingView
+          behavior={Device.isIOS ? 'padding' : null}
+          style={styles.KeyboardView}
+        >
+          {isLoading ? (
+            <LoadProgress visible={true} />
+          ) : (
+            <ScrollView contentContainerStyle={styles.ContentContainer}>
+              <View style={styles.OtpNumberView}>
+                <Text style={styles.OTPTitle}>
+                  One Time Password (OTP) has been sent to
+                </Text>
+                <View style={styles.NumberViewContainer}>
+                  <Text style={styles.OtpNumberViewText}>{phoneNo}</Text>
+                  <CustomTouchableOpacity onPress={handleOnEditPress}>
+                    <Text style={styles.EditText}>EDIT</Text>
+                  </CustomTouchableOpacity>
+                </View>
+              </View>
+              <View style={styles.OtpContainer}>
+                <Otp onSubmit={submit} otp={otp} setOTP={store.OtpStore.setOTP} />
+              </View>
+              <View style={styles.MiddleContainer}>
+                {timerValue > 0 ? (
+                  <>
+                    <Text style={styles.NoOtpText}>Request a new OTP in</Text>
+                    <View style={styles.TimerView}>
+                      <Text style={styles.TimerText}>{timerValue}s</Text>
+                    </View>
+                  </>
+                ) : (
+                  <CustomTouchableOpacity onPress={onResendOtpPress}>
+                    <Text style={styles.ResendOtpText}>Resend OTP</Text>
+                  </CustomTouchableOpacity>
+                )}
+              </View>
+            </ScrollView>
+          )}
+        </KeyboardAvoidingView>
+      </CustomImageBackground>
   )
 })

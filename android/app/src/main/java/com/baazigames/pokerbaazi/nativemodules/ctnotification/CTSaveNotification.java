@@ -3,21 +3,12 @@ import com.facebook.react.bridge.WritableMap;
 
 
 public class CTSaveNotification  {
-  private WritableMap notificationData;
-
   private static CTSaveNotification single_instance = null;
+  private WritableMap notificationData;
 
   public CTSaveNotification() {
     super();
     this.notificationData = null;
-  }
-
-  public void setNotificationData(WritableMap data){
-    this.notificationData = data;
-  }
-
-  public WritableMap getNotificationData() {
-    return notificationData;
   }
 
   public static CTSaveNotification getInstance()
@@ -27,4 +18,12 @@ public class CTSaveNotification  {
 
           return single_instance;
       }
+
+  public WritableMap getNotificationData() {
+    return notificationData;
+  }
+
+  public void setNotificationData(WritableMap data){
+    this.notificationData = data;
+  }
 }

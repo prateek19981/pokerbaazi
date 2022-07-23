@@ -2,7 +2,6 @@
   xmlns:tools="http://schemas.android.com/tools"
   package="com.baazigames.pokerbaazi">
 
-    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+  <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:node="remove"/>
 
-    <application android:usesCleartextTraffic="true" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" />
 </manifest>

@@ -22,6 +22,9 @@
 #import <FBSDKLoginKit/FBSDKLoginKit.h>
 
 #import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
+#import "TrueSDK/TrueSDK.h"
+#import "UIKit/UIKit.h"
+#import "HPWebKit/HPWebKit.h"
 
 
 #if RCT_NEW_ARCH_ENABLED
@@ -130,7 +133,6 @@
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
-
   // App splash screen handling.
   NSBundle *mainBundle = [NSBundle mainBundle];
   NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
@@ -138,8 +140,21 @@
   if([appType isEqualToString : @"school"]){
     [RNBootSplash initWithStoryboard:@"PokerSchoolSplash" rootView:rootView];
   } else {
-    [RNBootSplash initWithStoryboard:@"PokerBaaziIPLSplash" rootView:rootView];
+    [RNBootSplash initWithStoryboard:@"PBShahidSplash" rootView:rootView];
   }
+
+  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
+
+  // keep a reference to the React Native VC
+  self.reactNativeViewController = [[UIViewController alloc] init];
+  self.reactNativeViewController.view = rootView;
+  UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:self.reactNativeViewController];
+  navigationController.navigationBarHidden = true;
+  self.window.rootViewController = navigationController;
+
+  [self.window makeKeyAndVisible];
+
+  [[HPKit sharedSDK] setup];
 
   return YES;
 }

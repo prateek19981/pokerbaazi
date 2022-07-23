@@ -1,25 +1,23 @@
 import { useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { countryCode, Device, FlowType, MfaType, trackCustomEvent, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { countryCode, Device, FlowType, MfaType } from '@utils'
 
 export const useLoginMobile = () => {
   const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
-  const rootStore = useStores()
-  const { signInSendOtp, referralCode = '' } = rootStore.AuthStore
+  const store = useStores()
+  const { referralCode = '' } = store.AuthStore
 
   const submitLoginDetails = async (phone) => {
     setLoading(true)
     try {
-      const apiStatus = await signInSendOtp(phone, countryCode)
-      trackCustomEvent(TRACK_EVENTS.OTP_SENT, rootStore.AuthStore)
-      trackEventCleverTap(TRACK_EVENTS.OTP_SENT, rootStore.AuthStore)
+      const apiStatus = await store.AuthStore.signInSendOtp(phone, countryCode)
       setLoading(false)
       if (apiStatus && typeof apiStatus === 'object' && 'mfa_flow' in apiStatus) {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           if (apiStatus.flowType && apiStatus.flowType === FlowType.SignUpOTP) {
-            signInSendOtp(phone, countryCode, false)
+            store.AuthStore.signInSendOtp(phone, countryCode, false)
             navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
               flowType: FlowType.SignUpOTP,
               mfaType: MfaType.CustomMfa,

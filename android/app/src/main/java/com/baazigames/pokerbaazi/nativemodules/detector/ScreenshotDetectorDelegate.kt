@@ -1,4 +1,4 @@
-package com.baazigames.newpoker.detector
+package com.baazigames.pokerbaazi.nativemodules.detector
 
 import android.Manifest
 import android.content.Context
@@ -6,16 +6,22 @@ import android.content.pm.PackageManager
 import android.database.ContentObserver
 import android.net.Uri
 import android.os.Handler
+import android.os.Looper
 import android.provider.MediaStore
 import androidx.core.content.ContextCompat
+import java.util.*
 
-class ScreenshotDetectorDelegate(val context: Context, val listener: ScreenshotDetectionListener) {
+class ScreenshotDetectorDelegate(
+  val context: Context,
+  private val listener: ScreenshotDetectionListener
+) {
   lateinit var contentObserver: ContentObserver
 
   var isListening = false
 
+
   fun startScreenshotDetection() {
-    contentObserver = object : ContentObserver(Handler()) {
+    contentObserver = object : ContentObserver(Handler(Looper.getMainLooper())) {
       override fun onChange(selfChange: Boolean, uri: Uri?) {
         super.onChange(selfChange, uri)
         if (isReadExternalStoragePermissionGranted()) {
@@ -29,14 +35,16 @@ class ScreenshotDetectorDelegate(val context: Context, val listener: ScreenshotD
       }
     }
 
-    context.contentResolver.registerContentObserver(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+    context.contentResolver.registerContentObserver(
+      MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
       true,
-      contentObserver)
+      contentObserver
+    )
     isListening = true
   }
 
   fun stopScreenshotDetection() {
-    context.getContentResolver().unregisterContentObserver(contentObserver)
+    context.contentResolver.unregisterContentObserver(contentObserver)
     isListening = false
   }
 
@@ -49,13 +57,19 @@ class ScreenshotDetectorDelegate(val context: Context, val listener: ScreenshotD
   }
 
   private fun isScreenshotPath(path: String?): Boolean {
-    return path != null && path.toLowerCase().contains("screenshots")
+    return path != null && path.lowercase(Locale.getDefault()).contains("screenshots")
   }
 
   private fun getFilePathFromContentResolver(context: Context, uri: Uri): String? {
     try {
 
-      val cursor = context.contentResolver.query(uri, arrayOf(MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.DATA), null, null, null)
+      val cursor = context.contentResolver.query(
+        uri,
+        arrayOf(MediaStore.Images.Media.DISPLAY_NAME, MediaStore.Images.Media.DATA),
+        null,
+        null,
+        null
+      )
       if (cursor != null && cursor.moveToFirst()) {
         val path = cursor.getString(cursor.getColumnIndex(MediaStore.Images.Media.DATA))
         cursor.close()
@@ -68,7 +82,10 @@ class ScreenshotDetectorDelegate(val context: Context, val listener: ScreenshotD
   }
 
   private fun isReadExternalStoragePermissionGranted(): Boolean {
-    return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED
+    return ContextCompat.checkSelfPermission(
+      context,
+      Manifest.permission.READ_EXTERNAL_STORAGE
+    ) == PackageManager.PERMISSION_GRANTED
   }
 }
 

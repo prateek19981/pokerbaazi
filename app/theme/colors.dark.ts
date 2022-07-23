@@ -135,4 +135,7 @@ export const darkColors = {
   inverseLoaderColor: palette.white,
   paginationDotsColor: palette.white,
 
+  scrollIndicatorColor: palette.blueDB,
+  scrollIndicatorBackgroundColor: palette.grey454
+
 }

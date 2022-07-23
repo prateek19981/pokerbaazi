@@ -6,7 +6,7 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import { AnimatedFastImage, CircularProgress, CustomGradient, CustomImage, CustomTouchableOpacity, GenericErrorLottie, IconAvatar, SwipeModal } from '@components'
-import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEvent, getAvatarIcon } from '@utils'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, images, TRACK_EVENTS, trackCustomEventFirebase, getAvatarIcon } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
@@ -227,7 +227,7 @@ const ChatItem = memo((props: ChatItemProps) => {
             style={[
               styles.ReplyChatImg,
               {
-                opacity: opacity,
+                opacity,
                 transform: [{ translateX: Animated.subtract(translateX, 30) }],
               },
             ]}
@@ -319,6 +319,13 @@ const PokerModalChatComponent = memo(
   forwardRef((props: PokerModalChatComponentProps, ref) => {
     const { onHide, onSendPress, chatHistory, users, renderContent } = props
 
+    const store = useStores()
+    const table = store.PokerTables.activeTable
+    const authDetails = store.AuthStore
+    const { userNickname: username } = authDetails
+    const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
+    const voiceMaxDuration = store.AppStaticConfigStore.voiceMaxDuration
+
     const optionSheetRef = useRef(null)
     const actionSheetRef = useRef(null)
     const userSheetRef = useRef(null)
@@ -351,12 +358,19 @@ const PokerModalChatComponent = memo(
     const chatReplySection = useRef(null)
     const chatBlockSection = useRef(null)
 
-    const store = useStores()
-    const table = store.PokerTables.activeTable
-    const authDetails = store.AuthStore
-    const { userNickname: username } = authDetails
-    const chatPhrasesFromConfig = store.AppStaticConfigStore.chatPhrases
-    const voiceMaxDuration = store.AppStaticConfigStore.voiceMaxDuration
+    const anim = useRef({
+      audioButtonContainer: {
+        zIndex: iconOpacity,
+      } as any,
+
+      audioButton: {
+        opacity: iconOpacity
+      },
+
+      sendButton: {
+        zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1))
+      } as any
+    }).current
 
     useEffect(() => {
       if (inputText.current) {
@@ -375,7 +389,7 @@ const PokerModalChatComponent = memo(
       actionModalRef.current = true
       actionSheetRef.current?.show()
       Keyboard.dismiss()
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_TEMPLATE_ICON_CLICKED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_ICON_CLICKED, store.AuthStore)
     }
 
     const closeOptionSheet = () => {
@@ -472,7 +486,7 @@ const PokerModalChatComponent = memo(
           replyToMessage: replyInfo.current.replyMessage,
         }),
       }
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, { chatMessage: `${inputText.current}` })
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, { chatMessage: `${inputText.current}` })
       await onSendPress(data)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
@@ -517,7 +531,7 @@ const PokerModalChatComponent = memo(
       onSendPress(data).then()
       closeActionSheet()
       replyInfo.current = null
-      trackCustomEvent(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_TEMPLATE_MESSAGE_SENT, store.AuthStore, { chatMessage: `${item}` })
     }).current
 
     const chatPhrasesItems = ({ item, index }) => {
@@ -907,7 +921,7 @@ const PokerModalChatComponent = memo(
                 <Text style={styles.MessageOptionText}>Copy</Text>
               </CustomTouchableOpacity>
             </View>
-            <Animated.View style={[styles.InputContainer, { width: width }]} ref={inputContainerRef}>
+            <Animated.View style={[styles.InputContainer, { width }]} ref={inputContainerRef}>
               <CustomGradient
                 colors={[colors.palette.grey2B, colors.palette.grey45]}
                 useAngle={true}
@@ -959,17 +973,17 @@ const PokerModalChatComponent = memo(
                   <View style={styles.SendMsgIconContainer}>
                     {!table?.newGameEngine && (
                       <CustomTouchableOpacity
-                        style={[styles.StartRecordButtonContainer, { zIndex: iconOpacity }]}
+                        style={[styles.StartRecordButtonContainer, anim.audioButtonContainer]}
                         onPress={checkPermissionAudio}
                       >
                         <AnimatedFastImage
                           source={images['image_audio_note']}
-                          style={[styles.StartRecordButton, { opacity: iconOpacity }]}
+                          style={[styles.StartRecordButton, anim.audioButton]}
                           resizeMode="contain"
                         />
                       </CustomTouchableOpacity>
                     )}
-                    <CustomTouchableOpacity style={[styles.SendButtonContainer, { zIndex: Animated.subtract(1, Animated.multiply(iconOpacity, 1)) }]} onPress={submitText}>
+                    <CustomTouchableOpacity style={[styles.SendButtonContainer, anim.sendButton]} onPress={submitText}>
                       <AnimatedFastImage
                         source={images['image_send_button']}
                         style={[styles.SendButton, { opacity: Animated.subtract(1, Animated.multiply(iconOpacity, 1)) }]}
@@ -1002,8 +1016,8 @@ const PokerModalChatComponent = memo(
         <View ref={chatBlockSection} style={styles.ChatBlock}>
           <CustomImage source={images['image_block_sign']} style={styles.BlockSignImage}/>
           <View style={styles.ChatBlockContainer}>
-            <Text style={styles.BlockTitle}>You have been blocked due to Misconduct</Text>
-            <Text style={styles.BlockDescription}>Please wait for 24 hours or contact support.</Text>
+            <Text style={styles.BlockTitle}>You have been blocked due to misconduct</Text>
+            <Text style={styles.BlockDescription}>Please contact support</Text>
           </View>
         </View>
         <SwipeModal

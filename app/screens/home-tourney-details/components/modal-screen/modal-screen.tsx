@@ -1,36 +1,26 @@
 import React, { memo, useState, forwardRef, useRef, useImperativeHandle } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
 
-import { CustomImage, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
+import { translate } from '@translate'
+import { TourneyType } from '@constants'
 
 import { makeStyles } from './modal-screen.styles'
-import { translate } from '@translate'
-import { CustomTouchableOpacity } from '../../../../components/custom-touchable-opacity'
-import { TourneyType } from '@constants'
 
 export interface ModalScreenProps {
   tourney: TourneyType
   buyIn: number
   isUserRegistered: boolean
-  setTourneyRegistration: (action, tourneyId, serverId, gameType, serverUrl, userName) => Promise<void>
   ticketAvailable: boolean
   tourneyCoinType: number
   showPromoBalanceText: boolean
 }
 
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
-  const {
-    tourney,
-    buyIn,
-    isUserRegistered,
-    setTourneyRegistration,
-    ticketAvailable,
-    tourneyCoinType,
-    showPromoBalanceText,
-  } = props
+  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText } = props
   const store = useStores()
   const modalRef = useRef(null)
 
@@ -87,7 +77,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
     setButtonDisabled(true)
     const action = isUserRegistered ? 'UNREGISTER' : 'REGISTER'
     setLoading(true)
-    trackCustomEvent(isUserRegistered ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
+    trackCustomEventFirebase(isUserRegistered ? TRACK_EVENTS.TOURNAMENT_UNREGISTER : TRACK_EVENTS.TOURNAMENT_REGISTER,
       store.AuthStore,
       {
         tournamentId: tourney.tourneyId,
@@ -96,8 +86,10 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         buyIn: buyIn
       },
     )
-    await setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
-    !isUserRegistered && trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+    const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
+    if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
+    }
     hide()
     setLoading(false)
   }

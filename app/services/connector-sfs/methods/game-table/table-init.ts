@@ -360,6 +360,13 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
   return result
 }
 
+function getUserExtraTimer(this: RoomHandler, params:any) {
+  if (params.playerInfoResponseData?.extraHandTime >= 0) {
+    return params.playerInfoResponseData?.extraHandTime
+  }
+  return null
+}
+
 function getGameStateInfo(this: RoomHandler, params: any) {
 
   const gameId = this.parseInt(this.roomProperties.miniGameTypeId)
@@ -378,7 +385,6 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
 
   return {
-    availableExtraTime: this.parseInt(this.roomProperties.extraTime),
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
     userSeatId: this.parseInt(userSeatId),
@@ -544,7 +550,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
     const {
-      availableExtraTime,
       userSeated,
       userInGame,
       userSeatId,
@@ -581,6 +586,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
 
     const currentUser = userSeats.seats.find(user => user.seatId === userSeatId)
+
+    const availableExtraTime = getUserExtraTimer.call(this, params)
 
     // const reJoinState = {
     //   isAutoSitout,
@@ -682,7 +689,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show extra timer icon
-    if (userInGame && showExtraTimer) {
+    if (userInGame && showExtraTimer && extraTime.availableExtraTime !== null) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     } else {
       this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)

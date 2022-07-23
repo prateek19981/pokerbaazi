@@ -2,7 +2,7 @@ require_relative '../node_modules/react-native/scripts/react_native_pods'
 require_relative '../node_modules/@react-native-community/cli-platform-ios/native_modules'
 require_relative '../node_modules/react-native-unimodules/cocoapods.rb'
 
-platform :ios, '11.0'
+platform :ios, '12.0'
 install! 'cocoapods', :deterministic_uuids => false
 use_frameworks!
 
@@ -21,7 +21,7 @@ project 'PokerBaazi', {
 }
 
 target 'PokerBaazi' do
-  pod 'TrueSDK'
+
   use_unimodules!(exclude: ['expo-splash-screen'])
 #   post_integrate do |installer|
 #     begin
@@ -74,13 +74,17 @@ target 'PokerBaazi' do
   # Pods for ShieldFraud
   pod 'ShieldFraud'
 
-  dynamic_frameworks = ['TrueSDK'] # <- swift libraries names
+  pod 'TrueSDK'
+  pod 'HPWebKit'
+
+
+  dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
 
   # Make all the other frameworks into static frameworks by overriding the static_framework? function to return true
   pre_install do |installer|
     installer.pod_targets.each do |pod|
       if !dynamic_frameworks.include?(pod.name)
-        puts "Overriding the static_framework? method for #{pod.name}"
+        # puts "Overriding the static_framework? method for #{pod.name}"
         def pod.static_framework?;
           true
         end

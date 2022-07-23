@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomPicker, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton } from '@components'
 import { useStores } from '@models'
-import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
 
 import {
@@ -191,7 +191,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
   }
 
   const onSuccess = async () => {
-    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_ADDRESS_PROOF_ENTERED, store.AuthStore,
       {
         clicked_item_text: buttonText,
         document_type: formState.inputValues.documentType || ''
@@ -218,7 +218,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
 
   const onSubmit = async () => {
     Keyboard.dismiss()
-    trackCustomEvent(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_ADDRESS_PROOF_STARTED, store.AuthStore,
       {
         clicked_item_text: buttonText,
         document_type: formState.inputValues.documentType || ''

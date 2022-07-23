@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { StatusBar, Text, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 
-import { Tooltip, IconHeader, ScreenHeader, HeaderAddCashButton, CustomTouchableOpacity } from '@components'
+import { CustomTouchableOpacity, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip } from '@components'
 import { Icon, useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
@@ -10,6 +10,7 @@ import { Device } from '@utils'
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 import { LOBBY_TYPE } from '@constants'
 import { makeStyles } from './home-practice-games.styles'
+import { useStores } from '@models'
 
 export interface HomePracticeGamesProps {
   route: {
@@ -71,11 +72,14 @@ const dropDownDataFree = [
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
 export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
+  const showAvatar = props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
+  const store = useStores()
   const tooltipRef = useRef(null)
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  StatusBar.setBarStyle('light-content', false)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -94,7 +98,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      {Device.isFull && <HeaderAddCashButton/>}
+      <HeaderAddCashButton showBalance={!Device.isFull} addChipsButtonStyle={!Device.isFull ? styles.AddCashButtonFree : null} amountTextStyle={Device.isFull ? null : styles.AmountText}/>
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -113,11 +117,23 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
     </View>
   )
 
+  const getCenterComponent = () => {
+    if (!showAvatar) {
+      return (
+        <Text style={styles.TitleStyle}>{customProps.title}</Text>
+      )
+    } else {
+      return (<></>)
+    }
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={customProps.title}
+        centerComponent={getCenterComponent()}
+        avatarImage={showAvatar ? store.AuthStore.avatarImage : null}
         showTitleDropDown
         onBackButtonPress={() => {
           navigation.dispatch((state) => (
@@ -125,7 +141,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
               ...state,
               history: []
             })))
-          navigation.navigate('LobbyNavigator')
+          navigation.navigate(Device.isSchool ? 'PokerSchoolHome' : 'LobbyNavigator')
         }}
       />
       <View style={styles.ListContainer}>

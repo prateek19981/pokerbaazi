@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
 import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -19,6 +19,7 @@ import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
 import { BrowserView } from '../browser-view'
 import { Device } from '@baazi-games/rn-utils-device'
+import { Ticket } from './components/ticket'
 
 const screenId = 'Cashier.PaymentStatus'
 
@@ -94,14 +95,12 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const goToFaq = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
+    const queryString = store.UserStore.getProfileQueryString()
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', showHeader: false })
   }
 
   const goToSupport = () => {
-    const { getProfileQueryString } = store.UserStore
-    const queryString = getProfileQueryString()
+    const queryString = store.UserStore.getProfileQueryString()
     navigation.navigate('BrowserView', {
       uri: `${config.CHAT_WITH_US}?${queryString}`,
       title: 'Helpdesk',
@@ -139,13 +138,17 @@ export const CashierPaymentStatus = observer(() => {
           {paymentStatus === PAYMENT_STATUS.SUCCESS ? (
             <View style={styles.CenterFlex}>
               <View style={styles.PixelEventContainer}>
-                <BrowserView route={{
-                  params: {
-                    uri: Device.isProd ? translate('cashier.fbPixelEvent').replace('DEPOSIT_AMOUNT', totalAmount) : "",
-                    showHeader: false,
-                    shouldStartLoad: false
-                  },
-                }}/>
+                {
+                  Device.isProd ? (
+                    <BrowserView route={{
+                      params: {
+                        uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace('__TRANSACTION_ID__', paymentParameters.txnid),
+                        showHeader: false,
+                        shouldStartLoad: false
+                      },
+                    }} />
+                  ) : null
+                }
               </View>
               <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true} />
             </View>
@@ -174,26 +177,26 @@ export const CashierPaymentStatus = observer(() => {
             </View>
           )}
           {paymentStatus === PAYMENT_STATUS.SUCCESS && !!depositCode && (
+          <View style={styles.OfferContainer}>
+            <ScrollView style={styles.ScrollView}>
             <View style={styles.SuccessInfoContainer}>
               <Text style={styles.OfferText}>{`Offer Code: ${depositCode}`}</Text>
               {totalTickets > 0 && (
-                <View style={styles.DataFieldWrapper}>
-                  <Text style={styles.BonusText}>{`+${totalTickets} Ticket${
-                    totalTickets > 1 ? 's' : ''
-                  }: ${tickets.join(', ')}`}</Text>
+                <View>
+                  <Text style={styles.TicketDesc}>
+                    {totalTickets > 1
+                      ? 'Your tickets have been applied and you have been automatically registered for tournaments'
+                      : 'Your ticket has been applied and you have been automatically registered for tournament'}
+                  </Text>
+                  {tickets.map((ticket) => {
+                    return <Ticket key={ticket.name} name={ticket.name} time={ticket.startDate} />
+                  })}
                 </View>
-              )}
-              {totalTickets > 0 && (
-                <Text style={styles.BonusDefineText}>
-                  {totalTickets > 1
-                    ? 'These tickets have been added to your account'
-                    : 'This ticket has been added to your account'}
-                </Text>
               )}
               {isRcbExist && (
                 <View style={styles.DataFieldWrapper}>
-                  <Text style={styles.BonusText}>{depositCodeDesc}</Text>
-                  <Text style={styles.AmountText}>₹ {rcb}</Text>
+                  <Text style={styles.BonusText}>+{Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus</Text>
+                  <Text style={styles.AmountText}>₹ {Math.round(rcb)}</Text>
                 </View>
               )}
               {isRcbExist && <Text style={styles.BonusDefineText}>This amount will be credited as Bonus</Text>}
@@ -204,6 +207,8 @@ export const CashierPaymentStatus = observer(() => {
                 </View>
               )}
             </View>
+            </ScrollView>
+          </View>
           )}
           {isFtd && isRcbExist ? (
             <View>

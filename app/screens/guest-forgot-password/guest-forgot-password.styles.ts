@@ -1,12 +1,17 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
+
+const BORDER_RADIUS = 6
+const BUTTON_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  ScreenHeaderContainer: {
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
 
   CardWrapper: {
-    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
     marginTop: 13,
-    marginHorizontal: 20,
     paddingVertical: 10,
   } as ViewStyle,
 
@@ -21,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.green2E,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -29,9 +34,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainerDisabled: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     justifyContent: 'center',
     alignItems: 'center',
+    opacity: 0.7,
+    backgroundColor: colors.palette.grey71,
   } as ViewStyle,
 
   NextText: {
@@ -41,21 +47,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NotMemberText: {
     fontSize: 13,
-    color: colors.palette.grey57,
+    color: colors.palette.greyA6A,
     marginRight: 18,
   } as TextStyle,
 
   RegisterContainer: {
     flex: 1,
-    alignItems: 'flex-end',
+    alignItems: 'center',
     flexDirection: 'column-reverse',
-    paddingBottom: 14,
+    paddingBottom: 30,
   } as ViewStyle,
 
   RegisterText: {
     fontWeight: '600',
     fontSize: 14,
-    color: colors.palette.black27,
+    color: colors.palette.whiteEA,
     marginRight: 18,
     lineHeight: 20,
     textAlign: 'right',
@@ -66,18 +72,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   KeyboardView: {
-    flex: 1
+    flex: 1,
+    marginHorizontal: 20,
   },
 
   LoginButtonWrapperContainer: {
     marginBottom: 22,
     marginTop: 30,
-    paddingHorizontal: 10,
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
+    backgroundColor: colors.screenBackgroundColorGuest,
   } as ViewStyle,
 
   RegisterBtnHitSlop: {
@@ -89,5 +95,40 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScrollContainer: {
     flexGrow: 1,
+  },
+
+  EmailDescriptive: {
+    color: colors.palette.greyA6A,
+    fontSize: 12,
+    marginTop: 8,
+    marginLeft: 4,
+  },
+
+  InputWrapper: {
+    marginTop: 20,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.black75,
+    borderRadius: BORDER_RADIUS,
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  DisabledTitleStyle: { color: colors.palette.white },
+
+  StartButtonContainer: {
+    borderRadius: BORDER_RADIUS,
+    height: BUTTON_HEIGHT,
+    backgroundColor: colors.palette.green2E,
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  InputStyle: {
+    height: BUTTON_HEIGHT,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    marginLeft: 10,
+    paddingRight: 8,
   },
 })

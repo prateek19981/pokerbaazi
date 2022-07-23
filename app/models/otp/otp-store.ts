@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { OTPReader } from '@utils'
+import { getCommonParams, OTPReader } from '@utils'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -75,7 +75,8 @@ const OtpStore = types
         self.sendingOTP = true
         self.setListenForOtp(true)
         self.otpRequestStatus(screenId, false)
-        const response = yield Api.sendOtp(payload)
+        const commonParams = yield getCommonParams()
+        const response = yield Api.sendOtp({ ...payload, ...commonParams })
         self.showEmailOTPOption = !!response.msg.response?.data?.email
         self.toggleOTPDialog(screenId, true)
         self.sendingOTP = false

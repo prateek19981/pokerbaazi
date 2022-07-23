@@ -1,4 +1,4 @@
-import React, { useCallback, FunctionComponent, useState } from 'react'
+import React, { FunctionComponent, useRef } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -6,15 +6,17 @@ import { observer } from 'mobx-react-lite'
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, getDisplayVersion, images, isHermes } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
 import SettingsIcon from './assets/settings-icon.svg'
 
+import { SocialMediaIcons } from './components/social-media-icons'
+import { DebugItems } from './components/debug-items'
+
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { Logger } from '@services'
 
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
@@ -24,36 +26,17 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation, isUsernameChangeAllowed } = store.UserStore
-  const { rewardsConfig, zoomGameConfig, biometricsConfig, socialMedia } = store.AppStaticConfigStore
+  const { isUsernameChangeAllowed } = store.UserStore
+  const { rewardsConfig } = store.AppStaticConfigStore
 
-  const onPressLogout = useCallback(async () => {
-    await store.AuthStore.logout()
-  }, [])
+  const onPressLogout = useRef(() => {
+    store.AuthStore.logout()
+  }).current
 
-  const [logsEnabled, setLogsEnabled] = useState(Logger.logsEnabled)
-  const onPressToggleLogs = useCallback(async () => {
-    Logger.toggleLogs()
-    setLogsEnabled(Logger.logsEnabled)
-  }, [])
-
-  const onPressNavigateToScreen = useCallback((screen = null, params = {}) => {
+  const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     navigation.dispatch(DrawerActions.closeDrawer())
     screen && navigation.navigate(screen, params)
-  }, [])
-
-  const handleOnPress = (item) => {
-    trackEventCleverTap(TRACK_EVENTS.SOCIAL_MEDIA_ITEM_CLICK.replace('_ITEM_', item.key), store.AuthStore)
-    Linking.openURL(item.redirectionUrl)
-  }
-
-  const renderSocialMediaIcons = () => {
-    return socialMedia.map(item => (
-      <CustomTouchableOpacity key={item.key} onPress={() => handleOnPress(item)} style={styles.SocialMediaIconContainer}>
-        <CustomImage source={{ uri: item.imageUrl }} style={styles.SocialMediaIcon}/>
-      </CustomTouchableOpacity>
-    ))
-  }
+  }).current
 
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
 
@@ -136,36 +119,79 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Hand History</Text>
           </CustomTouchableOpacity>
         )}
-        {Device.isFull && (
+        {Device.isSchool && (
           <>
             <CustomTouchableOpacity
               style={styles.Button}
-              onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false, })}
+              onPress={() => onPressNavigateToScreen('Cashier')}
             >
-              <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
-              <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
+              <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Cashier</Text>
             </CustomTouchableOpacity>
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
-              <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
-              <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}
+            >
+              <Icon name={'footer-courses-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Courses</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolFeeds')}
+            >
+              <Icon name={'footer-feeds-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Video Feed</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('PokerSchoolLearning')}
+            >
+              <Icon name={'footer-learning-inactive'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>My Learning</Text>
             </CustomTouchableOpacity>
           </>
         )}
-        {Device.isFree && (
-          <CustomTouchableOpacity
-            style={styles.Button}
-            onPress={() =>
-              onPressNavigateToScreen('BrowserView', {
-                uri: config.HOW_TO_PLAY_POKER,
-                title: 'How To Play Poker',
-              })
-            }
-          >
-            <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
-            <Text style={styles.MenuItemText}>How To Play Poker</Text>
+        <CustomTouchableOpacity
+          style={styles.Button}
+          onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
+        >
+          <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
+          <Text style={styles.MenuItemText}>RNG Certificate</Text>
+        </CustomTouchableOpacity>
+        <CustomTouchableOpacity
+          style={styles.Button}
+          onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}
+        >
+          <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
+          <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
+        </CustomTouchableOpacity>
+        {(Device.isFree || Device.isFull) &&
+          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+            <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
+            <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
           </CustomTouchableOpacity>
-        )}
+        }
         {Device.isFree && (
+          <>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' })}
+            >
+              <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>How To Play Poker</Text>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={styles.Button}
+              onPress={() =>
+                Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE).then(() => {})
+              }
+            >
+              <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
+              <Text style={styles.MenuItemText}>Poker School</Text>
+            </CustomTouchableOpacity>
+          </>
+        )}
+        {(Device.isFree || Device.isSchool) && (
           <CustomTouchableOpacity
             style={styles.Button}
             onPress={() =>
@@ -179,83 +205,34 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
             <Text style={styles.MenuItemText}>Terms of Use</Text>
           </CustomTouchableOpacity>
         )}
-        {
-          !Device.isRelease && (
-            <>
-              <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleRewards}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{rewardsConfig.rewardsEnabled ? 'Disable Rewards' : 'Enable Rewards'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleZoomGame}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{zoomGameConfig.zoomGameEnabled ? 'Disable Zoom Game' : 'Enable Zoom Game'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleForceBiometrics}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{biometricsConfig.force ? 'Dont Force Biometrics on Login' : 'Force Biometrics on Login'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={store.AppStaticConfigStore.toggleBiometrics}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>{biometricsConfig.enabled ? 'Disable Biometrics on Login' : 'Enable Biometrics on Login'}</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('FantasyGameView')}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Fantasy Cricket</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => store.DebuggerStore.setShowNetworkLogs(true)}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Show Network Logs</Text>
-              </CustomTouchableOpacity>
-              <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('BrowserView', {
-                uri: config.CHAT_BOT_URL
-                  .replace('__AUTH_CODE__', personalInformation.username)
-                  .replace('__USERNAME__', personalInformation.username)
-                  .replace('__EMAIL__', personalInformation.email)
-                  .replace('__MOBILE__', personalInformation.mobile)
-                  .replace('__AUTH_ID__', personalInformation.uuid),
-                title: 'Chat Bot',
-                showHeader: false
-              })}>
-                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-                <Text style={styles.MenuItemText}>Open Chat Bot</Text>
-              </CustomTouchableOpacity>
-            </>
-          )
-        }
+
+        <DebugItems navigateToScreen={onPressNavigateToScreen}/>
+
         <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
         </CustomTouchableOpacity>
       </ScrollView>
-      {
-        socialMedia?.length ? (
-          <>
-            <Divider style={styles.Divider} />
-            <View style={styles.IconContainer}>{renderSocialMediaIcons()}</View>
-          </>
-        ) : null
-      }
+
+      <SocialMediaIcons/>
+
       <CustomTouchableOpacity
         style={styles.HelpContainer}
         onPress={() => {
           const queryString = store.UserStore.getProfileQueryString()
           navigation.navigate('BrowserView', {
-            uri: Device.isFree ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
+            uri: !Device.isFull ? config.SUPPORT_FREE : `${config.HELP_DESK}?${queryString}`,
             title: 'Helpdesk',
-            showHeader: false,
+            showHeader: !Device.isFull,
           })
         }}
-        disabled={Device.isSchool}
+        disabled={false}
       >
-        {!Device.isSchool && <View style={styles.HelpIconText}>
+        <View style={styles.HelpIconText}>
           <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.HelpText}>Helpdesk</Text>
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
-        </View>}
+        </View>
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
           {Device.isIOS &&

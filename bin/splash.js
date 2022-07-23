@@ -11,10 +11,10 @@ const sourceFreeSplashScreen = path.resolve(__dirname, '../assets/splash-screen-
 const appStarterAssetsPath = path.resolve(__dirname, '../app/screens/app-starter/assets')
 const androidResDirectory = path.resolve(__dirname, '../android/app/src/main/res')
 
-const iosImageDirectory = path.resolve(__dirname, '../ios/NewPokerBase/Images.xcassets')
-const iosAppDelegateFile = path.resolve(__dirname, '../ios/NewPokerBase/AppDelegate.m')
-const iosDirectory = path.resolve(__dirname, '../ios/NewPokerBase')
-const iosPbxprojDirectory = path.resolve(__dirname, '../ios/NewPokerBase.xcodeproj/project.pbxproj')
+const iosImageDirectory = path.resolve(__dirname, '../ios/PokerBaazi/Images.xcassets')
+const iosAppDelegateFile = path.resolve(__dirname, '../ios/PokerBaazi/AppDelegate.m')
+const iosDirectory = path.resolve(__dirname, '../ios/PokerBaazi')
+const iosPbxprojDirectory = path.resolve(__dirname, '../ios/PokerBaazi.xcodeproj/project.pbxproj')
 
 process.env['VISUAL'] = 'nano'
 process.env['EDITOR'] = 'nano'

@@ -3,12 +3,21 @@ import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-nativ
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface LobbyWinnersInterface {}
 
@@ -104,10 +113,17 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                   <CardView key={i}
                     style={styles.InnerCard}
                     isTouchable={true}
-                    onPress={() => navigation.navigate('DrawerMyCareer', {
-                      userId: item.winnerId,
-                      userName: item.userName,
-                    })}>
+                    onPress={() => {
+                      if (Device.isFull) {
+                        navigation.navigate('DrawerMyCareer', {
+                          userId: item.winnerId,
+                          userName: item.userName,
+                        })
+                      } else {
+                        store.AppBannersStore.showBanner(true)
+                      }
+                    }}
+                  >
                     <View style={styles.RankContainer}>
                       <Text style={styles.Rank}>
                           Rank #{item.rank}
@@ -162,10 +178,12 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   return (
     <View style={styles.Container}>
       <ScreenHeader
-        title={'Winners'}
+        title={Device.isFull ? 'Winners' : ''}
         titleColor={colors.headerTitleColor}
         avatarImage={authDetails.avatarImage}
-        containerStyle={styles.HeaderContainer}
+        containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
+        rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
+        centerComponent={Device.isFull ? null : <></>}
       />
       <View style={styles.FF}>
         <Text style={styles.HeadingText}>

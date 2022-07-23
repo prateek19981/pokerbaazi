@@ -15,6 +15,7 @@ function processCashGameTableDetails(this: LobbyConnector, response: any) {
       isTableSupported && result.list.push({
         id: this.getId('table', this.parseString(table.id)),
         averageStack: this.parseInt(table.averageStack),
+        minBuyIn: this.parseInt(table.minBuyIn),
         runItTwice: this.parseInt(table.runItTwiceTable) !== 0,
         currentPlayersCount: this.parseInt(table.currentPlayerCount),
         maxPlayersCount: this.parseInt(table.maxPlayers),

@@ -101,7 +101,7 @@ export const LeaderboardModel = types
       }
     },
 
-    fetchLeaderboardData: flow(function* (screenId: string, gameType: LeaderboardGameType) {
+    fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType) {
       const params = { leaderboard_type: gameType }
       try {
         self.isLoading = true
@@ -241,6 +241,32 @@ export const LeaderboardModel = types
         Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ id: screenId, status: SNACKBAR_STATUS.ERROR })}`)
         self.updateLeaderboardUsers([])
       }
+    }),
+
+    fetchTableLeaderBoardData: flow (function*(table, gameBigBlind) {
+      let data = yield self.fetchLeaderboardForTable(table?.gameId, gameBigBlind)
+
+      if (data?.groupId) {
+        const { groupId } = data
+        yield self.fetchLeaderboardData(LeaderboardGameType.Cash)
+
+        const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
+        self.updateCashPromotion(cashPromotion)
+        self.setHeaderOnClick(groupId)
+        self.updateCashListData(cashPromotion.leaderboardGroup)
+        self.updateLeaderboardTypeDetails('cash')
+        const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
+        const { paidPlaces, userData } = leaderboard
+        const promotionName = self.selectedCashPromotion?.promotionName
+
+        data = {
+          ...data,
+          paidPlaces: paidPlaces || 0,
+          userRank: userData?.rank || 0,
+          promotionName: promotionName || '',
+        }
+      }
+      return data
     }),
 
   }))

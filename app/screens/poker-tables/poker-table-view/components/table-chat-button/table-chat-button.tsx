@@ -1,15 +1,15 @@
 import React, { useRef } from 'react'
+import { observer } from 'mobx-react-lite'
 
+import { CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { useStores } from '@models'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 import { styles } from './table-chat-button.styles'
-import { TRACK_EVENTS, trackCustomEvent } from '@utils'
-import { useStores } from '@models'
-import { CustomTouchableOpacity } from '@components'
-import { observer } from 'mobx-react-lite'
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 
 interface TableTopUpProps {
   sharedComponents: SharedComponentsRef
@@ -25,7 +25,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
   const isZoomGame = table?.lobbyId && table?.lobbyId === 11
 
   const handleChatSidebar = useRef(() => {
-    trackCustomEvent(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
         bigBlind: gameState.state?.gameBigBlind,

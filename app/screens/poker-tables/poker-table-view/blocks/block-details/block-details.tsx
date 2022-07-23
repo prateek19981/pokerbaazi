@@ -5,13 +5,17 @@ import { colors } from '@theme'
 import { BlockDetailsProps, BlockDetailsRef } from './block-details.props'
 import { styles } from './block-details.style'
 import { GameVariants } from '@constants'
+import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
+import { useStores } from '@models'
 
 export const BlockDetails: React.FunctionComponent<any> = memo(
   forwardRef((props: BlockDetailsProps, ref: Ref<BlockDetailsRef>) => {
-
     const gameNameRef = useRef<TextInput>(null)
     const gameInfoRef = useRef<TextInput>(null)
     const timerInfo = useRef<TextInput>(null)
+    const rankAndPaidPlacesRef = useRef(null)
+    const store = useStores()
+
     const details = useRef({
       gameName: '',
       gameSmallBlind: 0,
@@ -22,7 +26,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       timerTournament: false,
       timerTournamentRemainingMinutes: 0,
       timerTournamentRemainingLevel: 0,
-      gameId: 1
+      gameId: 1,
     })
 
     const setData = useRef((data) => {
@@ -37,7 +41,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
         gameId,
         timerTournamentRemainingMinutes,
         timerTournamentRemainingLevel,
-        timerTournament
+        timerTournament,
       } = details.current
 
       const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
@@ -62,7 +66,24 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       }
     }).current
 
-    useImperativeHandle(ref, () => ({ setData }))
+    const handleLeaderboardData = useRef(async (params) => {
+      const { fetchLeaderboard, table, bigBlind } = params
+      if (fetchLeaderboard) {
+        const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind)
+        const { paidPlaces, userRank, promotionName } = data
+        if (userRank) {
+          params = {
+            ...params,
+            paidPlaces,
+            userRank,
+            promotionName,
+          }
+        }
+      }
+      rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
+    }).current
+
+    useImperativeHandle(ref, () => ({ setData, handleLeaderboardData }))
 
     return (
       <View style={styles.Container}>
@@ -78,6 +99,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
           underlineColorAndroid={colors.palette.transparent}
           style={styles.TableName}
         />
+        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
         <TextInput
           ref={timerInfo}
           editable={false}

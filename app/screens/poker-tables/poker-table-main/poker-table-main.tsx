@@ -4,11 +4,11 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, ScreenBlocker, StatusBar } from '@components'
-import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, AppKeepAwake, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
@@ -45,7 +45,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       table.closeTableBuyIn()
     }
     sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
-    trackCustomEvent(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState.state?.gameBigBlind,
       gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
@@ -66,7 +66,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     } else {
       sharedComponents?.componentsRef?.stats?.current && sharedComponents.componentsRef.stats.current.show(gameState)
     }
-    trackCustomEvent(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState.state?.gameBigBlind,
       gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
@@ -138,7 +138,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate(table.id, { disableAnimation: true })
         }
       }
-      trackCustomEvent(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
         miniGameTypeId: store.PokerTables.activeTable?.gameId,
         bigBlind: gameState.state?.gameBigBlind,
         gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
@@ -239,7 +239,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (gameState.state?.isPrivateTable) {
           navigation.navigate('HomePrivateGames')
         } else if (gameState.state?.isPracticeGame) {
-          navigation.navigate('HomePracticeGames', { tab: 'TAB2', from: 'PokerTable' })
+          navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
@@ -297,9 +297,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabBar={(props) =>
           sharedComponents.tableTabs({
             ...props,
-            handleOpenTable: handleOpenTable,
+            handleOpenTable,
             handleJoinSimilarTable: handleJoinTable,
-            onActiveScreenChange: onActiveScreenChange,
+            onActiveScreenChange,
           })
         }
         tabs={store.PokerTables.openTables}

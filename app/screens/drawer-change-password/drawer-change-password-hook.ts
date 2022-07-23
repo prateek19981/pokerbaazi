@@ -18,17 +18,16 @@ export function useIsMounted() {
 }
 
 export const useUpdatePassword = () => {
+  const store = useStores()
+
   const [isLoading, setLoading] = useState<boolean>(false)
-  const rootStore = useStores()
-  const { toggleOTPDialog, setOtpError } = rootStore.OtpStore
-  const { changePassword } = rootStore.AuthStore
 
   const submitDetails = async (uuid, currentPassword, newPassword, otp) => {
     // const isMounted = useIsMounted()
     setLoading(true)
     const signInParams = await getSignInParams()
-    const firebaseIdToken = await rootStore.AuthStore.getFirebaseIdToken()
-    const apiStatus = await changePassword({
+    const firebaseIdToken = await store.AuthStore.getFirebaseIdToken()
+    const apiStatus = await store.AuthStore.changePassword({
       'uuid': uuid,
       'otp': otp,
       'password': newPassword,
@@ -38,8 +37,8 @@ export const useUpdatePassword = () => {
     })
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // change password success
-      toggleOTPDialog(screenId, false)
-      setTimeout(() => rootStore.AuthStore.logout(), 500)
+      store.OtpStore.toggleOTPDialog(screenId, false)
+      setTimeout(() => store.AuthStore.logout(), 500)
       setLoading(false)
     } else if (apiStatus) {
       const handledErrors = [
@@ -51,15 +50,15 @@ export const useUpdatePassword = () => {
       if (apiStatus && !handledErrors.includes(apiStatus)) {
         // Show error message and redirect back user to parent screen
         if (apiStatus && apiStatus === ERROR_CODES.INVALID_TOKEN) {
-          toggleOTPDialog(screenId, false)
-          rootStore.AuthStore.logout()
+          store.OtpStore.toggleOTPDialog(screenId, false)
+          store.AuthStore.logout()
           return
         }
         setLoading(false)
-        setOtpError(true)
+        store.OtpStore.setOtpError(true)
         return
       }
-      toggleOTPDialog(screenId, false)
+      store.OtpStore.toggleOTPDialog(screenId, false)
       setLoading(false)
     }
     // isMounted &&

@@ -164,17 +164,14 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }, [tourneyStatus])
 
   const getTourneyDetails = async () => {
-    unsubscribeTourney.current = await store.HomeTourneysDetails.getTourneyDetails(
-      tourney.tourneyId,
-      tourney.serverId,
-      tourney.gameType,
-      tourney.serverUrl,
-    )
+    unsubscribeTourney.current = await store.HomeTourneysDetails.getTourneyDetails(tourney)
   }
 
   useEffect(() => {
-    taskRef.current = InteractionManager.runAfterInteractions(getTourneyDetails)
-  }, [tourney])
+    if (tourney && store.isLobbyConnected) {
+      taskRef.current = InteractionManager.runAfterInteractions(getTourneyDetails)
+    }
+  }, [tourney, store.isLobbyConnected])
 
   useEffect(() => {
     return () => {
@@ -271,7 +268,6 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         tourney={tourney}
         buyIn={buyIn}
         isUserRegistered={isUserRegistered}
-        setTourneyRegistration={store.HomeTourneysDetails.setTourneyRegistration}
         ticketAvailable={ticketAvailable}
         tourneyCoinType={tourneyCoinType}
         showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}

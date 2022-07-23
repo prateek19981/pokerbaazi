@@ -1,40 +1,66 @@
 import { codePush } from '@utils'
 import { UpdateInfo, Version, Options } from './types'
+import semverParse from 'semver/functions/parse'
+import satisfies from 'semver/functions/satisfies'
 
 export class UpdaterCodePush {
+  private static instance: UpdaterCodePush
+
   public type: string
   public info: UpdateInfo
-  private remotePackage: codePush.RemotePackage
-  private localPackage: codePush.LocalPackage
+  private promisesResolvers = []
+  private store = null
 
   constructor(options: Options, info: UpdateInfo) {
     this.type = 'code-push'
     this.info = info
   }
 
+  public static getInstance(options: Options, info: UpdateInfo) {
+    if (!this.instance) {
+      this.instance = new UpdaterCodePush(options, info)
+    }
+    return this.instance
+  }
+
   async checkForUpdate (remoteVersion: Version) {
-    this.remotePackage = await codePush.default.checkForUpdate()
-    return this.remotePackage && this.remotePackage.downloadUrl && this.remotePackage.description === remoteVersion.raw
+    const remotePackage:codePush.RemotePackage = await codePush.default.checkForUpdate()
+    if (remotePackage?.downloadUrl) {
+      const codePushVersion = semverParse(remotePackage.description)
+      return satisfies(codePushVersion.version, `= ${remoteVersion.version}`)
+    }
+    return false
   }
 
-  download = async (onProgress: (progress: {progress: number, receivedBytes: number, totalBytes: number}) => void) => {
-    const cb = (p) => onProgress && onProgress({
-      progress: p.receivedBytes / p.totalBytes,
-      receivedBytes: p.receivedBytes,
-      totalBytes: p.totalBytes
+  downloadProgressCallback = (progress) => {
+    this.store?.AppUpdateStore.setDownloadProgress({
+      progress: Math.round(100 * progress.receivedBytes / progress.totalBytes),
+      receivedBytes: progress.receivedBytes,
+      totalBytes: progress.totalBytes,
     })
+  }
 
-    this.localPackage = await this.remotePackage.download(cb)
-    onProgress && onProgress({
-      progress: 1,
-      receivedBytes: this.remotePackage.packageSize,
-      totalBytes: this.remotePackage.packageSize
+  syncStatusChangedCallback = (status: codePush.default.SyncStatus) => {
+    if (![
+      codePush.default.SyncStatus.SYNC_IN_PROGRESS,
+      codePush.default.SyncStatus.DOWNLOADING_PACKAGE,
+      codePush.default.SyncStatus.CHECKING_FOR_UPDATE
+    ].includes(status)) {
+      this.promisesResolvers.forEach(promisesResolver => promisesResolver())
+    }
+  }
+
+  download = async (store, installMode = codePush.default.InstallMode.IMMEDIATE) => {
+    return new Promise((resolve) => {
+      this.promisesResolvers.push(resolve)
+      this.store = store
+      codePush.default.sync(
+        { installMode },
+        this.syncStatusChangedCallback,
+        this.downloadProgressCallback
+      )
     })
-
-    return this.localPackage
   }
 
-  install = async () => {
-    return this.localPackage.install(codePush.default.InstallMode.IMMEDIATE)
-  }
+  install = () => {}
 }

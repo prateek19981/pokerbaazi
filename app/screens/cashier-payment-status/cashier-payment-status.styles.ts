@@ -4,7 +4,8 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
-    flex: 1,
+    flexGrow: 1,
+    flexBasis: 200
   } as ViewStyle,
 
   Container: {
@@ -13,10 +14,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 12,
   } as ViewStyle,
 
+  OfferContainer: {
+    backgroundColor: colors.palette.white,
+    flexGrow: 2,
+    maxHeight: 500,
+    marginBottom: 10
+  } as ViewStyle,
+
   CenterFlex: {
     flex: 1,
     justifyContent: 'center',
     alignSelf: 'center',
+    backgroundColor: colors.palette.greyDF,
+    height: 200
   } as ViewStyle,
 
   RefernceCard: {
@@ -80,8 +90,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LottieView: {
-    height: Device.horizontalScale(360),
-    width: Device.horizontalScale(360),
+    height: Device.horizontalScale(280),
+    width: Device.horizontalScale(280),
   } as ViewStyle,
 
   ButtonWrapper: {
@@ -90,8 +100,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SuccessInfoContainer: {
-    marginHorizontal: 15,
-    marginBottom: 35,
+    backgroundColor: colors.palette.white,
+    padding: 16,
+    paddingTop: 32,
+    borderTopWidth: 1,
+    borderTopColor: colors.palette.greyD3D
   } as ViewStyle,
 
   DataFieldWrapper: {
@@ -109,36 +122,38 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   OfferText: {
     fontFamily: fonts.medium,
-    fontSize: 14,
+    fontSize: 16,
+    lineHeight: 19,
     color: colors.palette.black00,
-    marginBottom: 6,
+    marginBottom: 24,
   } as TextStyle,
 
   BonusText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 17,
     color: colors.palette.green65,
   } as TextStyle,
 
   BonusDefineText: {
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 17,
-    color: colors.palette.grey64,
-    marginBottom: 16,
+    color: colors.palette.grey909,
+    marginBottom: 30,
+    marginTop: 8
   } as ViewStyle,
 
   TotalText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 17,
     color: colors.palette.grey64,
   } as ViewStyle,
 
   AmountText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
+    fontSize: 14,
     lineHeight: 17,
     color: colors.palette.grey64,
   } as TextStyle,
@@ -316,5 +331,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PixelEventContainer: {
     display: 'none'
+  },
+
+  TicketDesc: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.palette.black80,
+    lineHeight: 20,
+    marginBottom: 24
+  } as TextStyle,
+
+  ScrollView: {
+
   }
 })

@@ -50,16 +50,6 @@
 				<string>$(BRANCH_URI_SCHEME)</string>
 			</array>
 		</dict>
-		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
-			<key>CFBundleURLName</key>
-			<string>hansel-uri-scheme</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>$(HANSEL_URI_SCHEME)</string>
-			</array>
-		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
@@ -73,12 +63,16 @@
 	<string>$(FACEBOOK_APP_ID)</string>
 	<key>FacebookDisplayName</key>
 	<string>PokerBaazi</string>
-	<key>HanselKeys</key>
+	<key>HaptikLib</key>
 	<dict>
-		<key>HanselAppId</key>
-		<string>SE74S6MRH0U888BU9N7T1LWZB</string>
-		<key>HanselAppKey</key>
-		<string>WJH6R3S3HASLXLTO7J0IZB8RQ7DL2K5G3SFPZ3ZK0YI4MC4ZN5</string>
+		<key>baseUrl</key>
+		<string>$(HAPTIK_BASE_URL)</string>
+		<key>businessID</key>
+		<string>$(HAPTIK_BUSINESS_ID)</string>
+		<key>clientID</key>
+		<string>$(HAPTIK_CLIENT_ID)</string>
+		<key>runEnvironment</key>
+		<string>$(HAPTIC_RUN_ENVIRONMENT)</string>
 	</dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
@@ -118,6 +112,8 @@
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
 		<true/>
+		<key>NSAllowsArbitraryLoadsUsageDescription</key>
+		<dict/>
 		<key>NSExceptionDomains</key>
 		<dict>
 			<key>localhost</key>
@@ -126,13 +122,11 @@
 				<true/>
 			</dict>
 		</dict>
-		<key>NSAllowsArbitraryLoadsUsageDescription</key>
-		<dict/>
 	</dict>
-	<key>NSCameraUsageDescription</key>
-	<string>We require access to your camera to upload pictures</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>This app requires access to the calendar</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We require access to your camera to upload pictures</string>
 	<key>NSFaceIDUsageDescription</key>
 	<string>PokerBaazi requires Face ID to authenticate you</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
@@ -190,5 +184,9 @@
 	<string>$(BRANCH_DOMAIN)</string>
 	<key>branch_key</key>
 	<string>$(BRANCH_KEY)</string>
+	<key>shield_site_id</key>
+	<string>$(SHIELD_SITE_ID)</string>
+	<key>shield_secret_key</key>
+	<string>$(SHIELD_SECRET_KEY)</string>
 </dict>
 </plist>

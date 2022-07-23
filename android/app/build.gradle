@@ -94,7 +94,7 @@ project.ext.react = [
     bundleInReleaseSchool: true,
 
     devDisabledInStagingProd: false,
-    devDisabledInStagingTest: true,
+    devDisabledInStagingTest: false,
     devDisabledInRelease: true,
 
     devDisabledInStagingProdFree: false,
@@ -163,11 +163,11 @@ def reactNativeArchitectures() {
 }
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 30
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 44
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.2.72"
+  return project.hasProperty('versionName') ? versionName : "2.2.185"
 }
 
 def isNewArchitectureEnabled() {
@@ -188,8 +188,12 @@ android {
     targetSdkVersion rootProject.ext.targetSdkVersion
     versionCode getVersionCode()
     versionName getVersionName()
-    resValue 'string', "CODE_PUSH_APK_BUILD_TIME", String.format("\"%d\"", System.currentTimeMillis())
     multiDexEnabled true
+    resValue 'string', "CODE_PUSH_APK_BUILD_TIME", String.format("\"%d\"", System.currentTimeMillis())
+    buildConfigField 'String', "TAG", '"POKERBAAZI"'
+    buildConfigField 'String', "SHIELD_SITE_ID", '"5652d95874b2247ded9e12f222687a4d1d5c6a21"'
+    buildConfigField 'String', "SHIELD_SECRET_KEY", '"2ac7a961000000005652d95874b2247ded9e12f222687a4d1d5c6a21"'
+
     buildConfigField "boolean", "IS_NEW_ARCHITECTURE_ENABLED", isNewArchitectureEnabled().toString()
 
       if (isNewArchitectureEnabled()) {
@@ -261,32 +265,32 @@ android {
           }
         }
       }
-    }
+  }
 
-    splits {
-      abi {
-        reset()
-        enable enableSeparateBuildPerCPUArchitecture
-        universalApk false  // If true, also generate a universal APK
-        include (*reactNativeArchitectures())
-      }
+  splits {
+    abi {
+      reset()
+      enable enableSeparateBuildPerCPUArchitecture
+      universalApk false  // If true, also generate a universal APK
+      include "armeabi-v7a", "x86", "arm64-v8a", "x86_64"
     }
-    signingConfigs {
-      debug {
-        storeFile file(DEBUG_STORE_FILE)
-        storePassword DEBUG_STORE_PASSWORD
-        keyAlias DEBUG_KEY_ALIAS
-        keyPassword DEBUG_KEY_PASSWORD
-      }
-      release {
-        storeFile file(RELEASE_STORE_FILE)
-        storePassword RELEASE_STORE_PASSWORD
-        keyAlias RELEASE_KEY_ALIAS
-        keyPassword RELEASE_KEY_PASSWORD
-        v1SigningEnabled true
-        v2SigningEnabled true
-      }
+  }
+  signingConfigs {
+    debug {
+      storeFile file(DEBUG_STORE_FILE)
+      storePassword DEBUG_STORE_PASSWORD
+      keyAlias DEBUG_KEY_ALIAS
+      keyPassword DEBUG_KEY_PASSWORD
     }
+    release {
+      storeFile file(RELEASE_STORE_FILE)
+      storePassword RELEASE_STORE_PASSWORD
+      keyAlias RELEASE_KEY_ALIAS
+      keyPassword RELEASE_KEY_PASSWORD
+      v1SigningEnabled true
+      v2SigningEnabled true
+    }
+  }
 
   buildTypes {
     debugProd {
@@ -298,7 +302,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
       resValue "string", "BranchDomain", '"pokerbaazi.app.link"'
       resValue "string", "UriScheme", '"pokerbaazi"'
@@ -307,6 +311,9 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '632-bc6"'
       resValue "string", "truecaller_partnerKey", '"Qpv0k37d152ba471d4a5db7ee405a20b274fa"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     debugTest {
@@ -318,7 +325,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       resValue "string", "app_name", "PokerBaazi"
-      resValue "string", "CodePushDeploymentKey", '""'
+      resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
       resValue "string", "BranchDomain", '"pokerbaazi.test-app.link"'
       resValue "string", "UriScheme", '"pokerbaazitest"'
@@ -327,6 +334,9 @@ android {
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"aoYe33cf687bf577f43c393228c62d1da5a33"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     stagingProd {
@@ -354,6 +364,9 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider500668337563975"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     stagingTest {
@@ -381,6 +394,9 @@ android {
       resValue "string", "clevertap_token", '"TEST-632-bca"'
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider378086333414385"'
       resValue "string", "truecaller_partnerKey", '"W6MZQa9f7517e52bb458395a12d0fd4e4a98b"'
+      resValue "string", "haptik_base_url", '"https://staging.hellohaptik.com/"'
+      resValue "string", "haptik_client_id", '"38023584df5cc87000cf436d3c0a4f4ee2b6b861"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     release {
@@ -406,6 +422,9 @@ android {
       resValue "string", "clevertap_account_id", '"698-RK6-K75Z"'
       resValue "string", "clevertap_token", '"632-bc6"'
       resValue "string", "truecaller_partnerKey", '"O5Kmb12339946981143148fbcf00fb51a991d"'
+      resValue "string", "haptik_base_url", '"https://api.haptikapi.com/"'
+      resValue "string", "haptik_client_id", '"46150ed2100470ab56d1765141245db2f2da5874"'
+      resValue "string", "haptik_business_id", '"5443"'
     }
 
     debugProdFree {
@@ -418,6 +437,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"SCnxodaa915558a284de28920cc0943598673"'
     }
 
     debugTestFree {
@@ -430,6 +450,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
+      resValue "string", "truecaller_partnerKey", '"ZrfUT661552f4bd854826ab91679f7bbe754c"'
     }
 
     stagingProdFree {
@@ -443,6 +464,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
     }
 
     stagingTestFree {
@@ -456,6 +478,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider184157950400377"'
       resValue "string", "clevertap_account_id", '"TEST-696-ZRW-ZK6Z"'
       resValue "string", "clevertap_token", '"TEST-021-6c6"'
+      resValue "string", "truecaller_partnerKey", '"7lOTK2554d87186c0495f8c2fac33238144f0"'
     }
 
     releaseFree {
@@ -473,6 +496,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider563504021450944"'
       resValue "string", "clevertap_account_id", '"86Z-5ZW-ZK6Z"'
       resValue "string", "clevertap_token", '"015-16b"'
+      resValue "string", "truecaller_partnerKey", '"VQJ7Ke56e5a712a6f472eae177ad96d36f18e"'
     }
 
     debugProdSchool {
@@ -485,6 +509,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"IIXkHbea677c6f0bc478087c76506d3003711"'
     }
 
     debugTestSchool {
@@ -497,6 +522,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
+      resValue "string", "truecaller_partnerKey", '"hN2MD6e0db1e4bb9749439ece972d5aa7de08"'
     }
 
     stagingProdSchool {
@@ -510,6 +536,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"37Oawe3a900596a3d4d47bf0d175b841ebbf8"'
     }
 
     stagingTestSchool {
@@ -523,6 +550,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider578496056538134"'
       resValue "string", "clevertap_account_id", '"TEST-RZZ-87K-RK6Z"'
       resValue "string", "clevertap_token", '"TEST-3ab-112"'
+      resValue "string", "truecaller_partnerKey", '"CpHtGadc8aab450934e51b062f8bbd48e444e"'
     }
 
     releaseSchool {
@@ -540,6 +568,7 @@ android {
       resValue "string", "facebook_content_provider", '"com.facebook.app.FacebookContentProvider1986716021515237"'
       resValue "string", "clevertap_account_id", '"R74-77K-RK6Z"'
       resValue "string", "clevertap_token", '"3aa-4a2"'
+      resValue "string", "truecaller_partnerKey", '"ecaDQ899b462228c04046b0444d42c6fe7bca"'
     }
   }
 
@@ -556,7 +585,7 @@ android {
       // For each separate APK per architecture, set a unique version code as described here:
       // https://developer.android.com/studio/build/configure-apk-splits.html
       def versionCodes = ["armeabi-v7a": 1, "x86": 2, "arm64-v8a": 3, "x86_64": 4]
-      def abi = output.getFilter(OutputFile.ABI)
+      def abi = output.getFilter(com.android.build.OutputFile.ABI)
       if (abi != null) {  // null for the universal-debug, universal-release variants
         output.versionCodeOverride =
           versionCodes.get(abi) * 1048576 + defaultConfig.versionCode
@@ -572,19 +601,28 @@ dependencies {
   implementation project(':lottie-react-native')
   implementation project(':react-native-branch')
   implementation project(':react-native-fs')
-
+  implementation fileTree(dir: "libs", include: ["*.jar"])
+  implementation "io.branch.sdk.android:library:5.2.0"
   //noinspection GradleDynamicVersion
   implementation "com.facebook.react:react-native:+"  // From node_modules
   implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
   implementation 'androidx.multidex:multidex:2.0.1'
   implementation "io.branch.sdk.android:library:5.1.0"
   implementation 'com.facebook.android:facebook-share:9.0.0'
+  implementation 'com.clevertap.android:push-templates:1.0.2'
   implementation 'com.clevertap.android:clevertap-android-sdk:4.4.0'
-  implementation 'com.google.android.gms:play-services-base:18.0.1'
-  //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
+  implementation 'com.google.android.gms:play-services-base:18.1.0'
+  implementation 'com.google.firebase:firebase-messaging:23.0.6'// No version!
+//Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
+  //Mandatory for haptik chatbot
+  implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
+
+  api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
+  api("com.squareup.okhttp3:okhttp")              // No version!
+  api("com.squareup.okhttp3:logging-interceptor")
 
   addUnimodulesDependencies()
 

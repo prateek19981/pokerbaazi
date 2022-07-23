@@ -11,6 +11,11 @@ export const envFree = {
     timeout: 5000,
   },
 
+  APP_REMOTE_BANNERS: {
+    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    maxTimesBannerShouldShow: 10,
+  },
+
   APP_STATIC_CONFIG: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
     configFileName: 'app-static-config-free.json',

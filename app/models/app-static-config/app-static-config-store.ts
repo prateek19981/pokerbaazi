@@ -1,6 +1,9 @@
 import { camelCase } from 'lodash'
 import { types, flow } from 'mobx-state-tree'
 
+import satisfies from 'semver/functions/satisfies'
+import semverParse from 'semver/functions/parse'
+
 import { Api, Sentry } from '@services'
 import { config } from '@config'
 
@@ -16,16 +19,21 @@ import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
+import { moreFreeConfig } from './static-more-free-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
-import { Device } from '@utils'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
-import { cashGameTagConfig } from './cash-game-tag-config'
-import { updateUsernameHomeTileConfig } from './update-username_home-tile'
+import { cashGameConfig } from './cash-game-config'
+import { homeVideoConfig } from './home-video-config'
+import { updateUsernameConfig } from './static-update-username-config'
+import { chatBotConfig } from './static-chat-bot-config'
+import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
+import { freeAppConfig } from './free-app-config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -42,14 +50,19 @@ export const AppStaticConfigData = {
   homeConfigDefault,
   loaderConfig,
   moreConfig,
+  moreFreeConfig,
   leaderboardConfig,
   ftdHomeTileConfig,
   zoomGameConfig,
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
-  cashGameTagConfig,
-  updateUsernameHomeTileConfig
+  cashGameConfig,
+  homeVideoConfig,
+  updateUsernameConfig,
+  howToPlayPokerTileConfig,
+  chatBotConfig,
+  freeAppConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -75,7 +88,7 @@ export const AppStaticConfigModel = types
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     darkThemeEnabled: types.optional(types.boolean, false),
-    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), AppTheme.LIGHT),
+    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorMessages),
     socialMedia: types.optional(types.array(SocialMedia), AppStaticConfigData.socialMedia),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -86,19 +99,22 @@ export const AppStaticConfigModel = types
     moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
+    freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
-    cashGameTagConfig: types.frozen<any>(AppStaticConfigData.cashGameTagConfig),
-    updateUsernameHomeTileConfig: types.frozen<any>(AppStaticConfigData.updateUsernameHomeTileConfig)
-
+    cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
+    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
+    updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
+    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
     get cashGameListTags() {
       let tableTags = {}
-      if (self.cashGameTagConfig.enabled) {
-        self.cashGameTagConfig?.tagInfo?.forEach(tagInfoItem => {
+      if (self.cashGameConfig.tagsEnabled) {
+        self.cashGameConfig?.tagInfo?.forEach(tagInfoItem => {
           const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
           tableTags = {
             ...tableTags,
@@ -111,6 +127,24 @@ export const AppStaticConfigModel = types
         })
       }
       return tableTags
+    },
+    get cashGameBuyInPercent() {
+      let buyInData = {}
+      if (self.cashGameConfig.buyInEnabled) {
+        self.cashGameConfig?.buyInInfo?.forEach(buyIn => {
+          const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
+          buyInData = {
+            ...buyInData,
+            [key]: buyIn.buyInPercent
+          }
+        })
+      }
+
+      return buyInData
+    },
+    get playStoreHideDetails() {
+      const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
+      return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
     }
   }))
   .actions((self) => ({
@@ -157,7 +191,7 @@ export const AppStaticConfigModel = types
           self.bannedState = cashierConfig?.bannedStates
           self.suggestedAddCashAmounts = cashierConfig?.suggestedAddCashAmounts
           self.socialMedia = socialLinkConfig
-          self.apiErrorMessages = AppStaticConfigData.apiErrorMessages
+          if (data.apiErrorMessages) self.apiErrorMessages = data.apiErrorMessages
 
           if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
@@ -169,7 +203,11 @@ export const AppStaticConfigModel = types
 
           if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
-          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+          if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
+
+          if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
+
+          if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 
           if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
 
@@ -181,13 +219,15 @@ export const AppStaticConfigModel = types
 
           if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
 
-          if (data.cashGameTagConfig) self.cashGameTagConfig = data.cashGameTagConfig
+          if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
 
           if (data.mainBannersConfig) self.mainBanners = data.mainBannersConfig
 
-          if (Device.isProd && data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
+          if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
-          if (data.updateUsernameHomeTileConfig) self.updateUsernameHomeTileConfig = data.updateUsernameHomeTileConfig
+          if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
+
+          if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]
@@ -203,8 +243,11 @@ export const AppStaticConfigModel = types
                 key: self.ftdHomeTileConfig.key,
               })
             }
-            if (AppStaticConfigData.updateUsernameHomeTileConfig.showBannerOnHome) {
-              sections.push({ order: AppStaticConfigData.updateUsernameHomeTileConfig.homeBannerOrder, key: AppStaticConfigData.updateUsernameHomeTileConfig.key })
+            if (self.updateUsernameConfig.showBannerOnHome) {
+              sections.push({ order: self.updateUsernameConfig.homeBannerOrder, key: self.updateUsernameConfig.key })
+            }
+            if (self.howToPlayPokerTileConfig.showBannerOnHome) {
+              sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
             }
             sections.sort((a, b) => a.order - b.order)
             self.homeConfig = { ...homeConfig, sections }
@@ -231,7 +274,7 @@ export const AppStaticConfigModel = types
     },
 
     getMoreOptions: function () {
-      self.moreConfig = moreConfig
+      self.moreConfig = Device.isFull ? moreConfig : moreFreeConfig
       return self.moreConfig
     },
   }))

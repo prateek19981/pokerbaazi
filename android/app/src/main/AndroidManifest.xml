@@ -3,7 +3,6 @@
   package="com.baazigames.pokerbaazi">
 
 
-
   <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove"/>
   <uses-permission android:name="android.permission.READ_SMS" tools:node="remove"/>
 
@@ -26,9 +25,8 @@
   <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
   <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
   <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
-  <uses-permission android:name="android.permission.READ_CALL_LOG"/>
-  <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS"/>
-
+<!--  <uses-permission android:name="android.permission.READ_CALL_LOG"/>-->
+<!--  <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS"/>-->
 
   <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
 
@@ -36,20 +34,17 @@
     android:name="com.baazigames.pokerbaazi.MainApplication"
     android:allowBackup="true"
     android:icon="@mipmap/ic_launcher"
-    android:roundIcon="@mipmap/ic_launcher"
     android:label="@string/app_name"
-    android:theme="@style/AppTheme"
     android:requestLegacyExternalStorage="true"
+    android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="false"
-    tools:replace="android:supportsRtl"
+    android:theme="@style/AppTheme"
     android:usesCleartextTraffic="true"
-    tools:targetApi="28"
     tools:ignore="GoogleAppIndexingWarning"
+    tools:replace="android:supportsRtl,android:allowBackup, android:usesCleartextTraffic"
+    tools:targetApi="28"
     >
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
-    <meta-data
-      android:name="expo.modules.updates.EXPO_UPDATE_URL"
-      android:value="https://exp.host/@sergeymorkovkin/NewPokerBase" />
     <meta-data
       android:name="expo.modules.updates.EXPO_SDK_VERSION"
       android:value="38.0.0" />
@@ -90,11 +85,11 @@
     <activity
       android:name="com.baazigames.pokerbaazi.MainActivity"
       android:configChanges="keyboard|keyboardHidden|orientation|screenSize|uiMode"
-      android:label="@string/app_name"
+      android:exported="true"
       android:launchMode="singleTask"
       android:screenOrientation="portrait"
       android:windowSoftInputMode="adjustResize"
-      android:exported="true">
+      tools:ignore="LockedOrientationActivity">
       <!-- Branch URI Scheme -->
       <intent-filter>
         <data android:scheme="@string/UriScheme" />
@@ -118,10 +113,12 @@
 
     <activity
       android:name="com.zoontek.rnbootsplash.RNBootSplashActivity"
+      android:exported="true"
       android:launchMode="singleTask"
       android:screenOrientation="portrait"
+      android:theme="@style/BootTheme"
       android:windowSoftInputMode="adjustResize"
-      android:theme="@style/BootTheme">
+      tools:ignore="LockedOrientationActivity">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
         <category android:name="android.intent.category.LAUNCHER" />
@@ -145,9 +142,10 @@
       </intent-filter>
     </receiver>
     <activity
+      android:name="com.facebook.react.devsupport.DevSettingsActivity"
       android:screenOrientation="portrait"
       android:windowSoftInputMode="adjustResize"
-      android:name="com.facebook.react.devsupport.DevSettingsActivity" />
+      tools:ignore="LockedOrientationActivity" />
 
     <!-- Define a FileProvider for API24+ -->
     <provider
@@ -164,12 +162,12 @@
 
     <!-- Define a FacebookContentProvider for sharing content over facebook app -->
     <provider
-      android:authorities="@string/facebook_content_provider"
       android:name="com.facebook.FacebookContentProvider"
+      android:authorities="@string/facebook_content_provider"
       android:exported="true"
     />
 
-    <receiver android:name=".UpdateReceiver">
+    <receiver android:name="com.baazigames.pokerbaazi.UpdateReceiver">
       <intent-filter>
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
       </intent-filter>

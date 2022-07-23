@@ -93,9 +93,26 @@ function getDealCardsInfo(this: RoomHandler, response: any) {
   return result
 }
 
+function getUserExtraTimer(this: RoomHandler, params:any) {
+  if (params?.extraHandTime >= 0) {
+    return params?.extraHandTime
+  }
+  return null
+}
+
 async function processPlayerInfo(this: RoomHandler, params) {
   try {
+    const extraTime: any = { }
     const dealCards = getDealCardsInfo.call(this, params)
+
+    extraTime.availableExtraTime = getUserExtraTimer.call(this, params)
+    extraTime.timestamp = null
+
+    if (extraTime.availableExtraTime >= 0) {
+      this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
+    } else {
+      this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)
+    }
 
     this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   } catch (err) {

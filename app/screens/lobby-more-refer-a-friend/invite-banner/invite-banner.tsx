@@ -5,7 +5,7 @@ import Share from 'react-native-share'
 import Clipboard from '@react-native-community/clipboard'
 
 import { CustomImage, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEvent } from '@utils'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -66,7 +66,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }
 
   const onWhatsAppShare = async () => {
-    trackCustomEvent(TRACK_EVENTS.SHARE, store.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.SHARE, store.AuthStore,
       {
         clicked_item_text: 'Whatsapp',
         clicked_item_section: "Invite Banner",

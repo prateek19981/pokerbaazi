@@ -282,7 +282,7 @@ function getBountyInfo(this: TableConnector, response: any) {
       result.seats.push({
         showBounty: this.parseBool(user.showBountyDetails),
         bountyAmount: this.parseInt(user.bountyAmount),
-        seatId: seatId
+        seatId
       })
     }
   }
@@ -373,6 +373,8 @@ function processStartGame(this: TableConnector, response: any) {
     timestamp: null
   }
 
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
+
   gameState.userSeatId = userSeatId
   gameState.userSeated = userSeated
   gameState.userInGame = userInGame
@@ -387,7 +389,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.timestamp = null
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
-  gameState.isChatBlocked = false
+  gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel
@@ -414,6 +416,9 @@ function processStartGame(this: TableConnector, response: any) {
 
   bountyHide.timestamp = response.classObj.timestamp
 
+  shiftSeats.userSeatId = userSeatId
+  shiftSeats.timestamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-bet-chips', betChips)
   this.fireDataEvent('table-start-game', gameState)
@@ -422,6 +427,8 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
   }
 
+  this.fireAnimationEvent('table-details-show-leaderboard-data', { fetchLeaderboard: true })
+
   // Animation events
   this.fireAnimationEvent('table-user-seated', userSeatedState)
 
@@ -429,6 +436,9 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
   }
 
+  if (userSeatId !== null && userSeatId !== -1) {
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
+  }
   this.fireAnimationEvent('table-player-init', userSeats)
   this.fireAnimationEvent('table-dealer-show', dealerState)
   this.fireAnimationEvent('table-player-balance', betChips)

@@ -19,7 +19,7 @@ const options = [
   { key: 'baazi-fair-play', title: "Baazi Fair Play", iconName: "fair-play", navigateTo: "BrowserView", navigationParams: { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false } },
   { key: 'helpdesk', title: "Helpdesk", iconName: "lobby-drawer-help-desk", navigateTo: "BrowserView", navigationParams: { uri: config.HELP_DESK, title: 'Helpdesk', showHeader: false } },
   { key: 'poker-school', title: "Poker School", iconName: "more-school", navigateTo: "BrowserView", navigationParams: { uri: Device.isIOS ? config.POKERBAAZI_SCHOOL : config.POKERBAAZI_SCHOOL_PLAY_STORE, title: 'PokerBaazi School' } },
-  { key: 'security-&--privacy', title: "Security & Privacy Policy", iconName: "more-security", navigateTo: "BrowserView", navigationParams: { uri: config.SECURITY_PP, title: 'Security & Privacy Policy' } },
+  { key: 'security-&--privacy', title: "Security & Privacy Policy", iconName: "more-security", navigateTo: "BrowserView", navigationParams: { uri: config.SECURITY_PRIVACY_POLICY, title: 'Security & Privacy Policy' } },
   { key: 'rng-certification', title: "RNG Certification", iconName: "more-certification", navigateTo: "BrowserView", navigationParams: { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certification' } },
   { key: 'careers', title: "Careers", iconName: "more-jobs", navigateTo: "BrowserView", navigationParams: { uri: config.JOBS, title: 'Jobs' } },
   { key: 'about-us', title: "About Us (Baazi Games)", iconName: "more-about", navigateTo: "BrowserView", navigationParams: { uri: config.ABOUT_US, title: 'About Us (Baazi Games)' } },
@@ -39,8 +39,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
     if (item.key === 'poker-school') {
       Linking.openURL(item.navigationParams.uri)
     } else if (item.key === 'helpdesk') {
-      const { getProfileQueryString } = store.UserStore
-      const queryString = getProfileQueryString()
+      const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
       navigation.navigate(item.navigateTo, newNavigationParams)
     } else {
@@ -85,8 +84,7 @@ export const LobbyMore: React.FunctionComponent<LobbyMoreProps> = observer(() =>
         <CustomTouchableOpacity hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
           style={styles.NeedHelp}
           onPress={() => {
-            const { getProfileQueryString } = store.UserStore
-            const queryString = getProfileQueryString()
+            const queryString = store.UserStore.getProfileQueryString()
             navigation.navigate('BrowserView', {
               uri: `${config.CHAT_WITH_US}?${queryString}`,
               title: 'Helpdesk',

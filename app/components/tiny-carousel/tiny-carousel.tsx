@@ -3,7 +3,7 @@ import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
@@ -47,8 +47,8 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
             ? <CustomTouchableOpacity
               onPress={() => {
                 AudioPlayer.playClickSound()
-                deeplinkNavigate(navigation, item, true)
-                trackCustomEvent(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
+                deeplinkNavigate(navigation, item, store, 'BANNERS')
+                trackCustomEventFirebase(TRACK_EVENTS.MARKETING_BANNER_CLICKED, store.AuthStore,
                   {
                     name: item.name || "",
                     buttonText: item.buttonText || "",
@@ -72,9 +72,9 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => {
-      return (<View style={styles.PaginationContainer}>
+      return data?.length > 1 ? (<View style={styles.PaginationContainer}>
         <Pagination animatedIndex={animatedIndex} total={data.length} />
-      </View>)
+      </View>) : null
     },
     [],
   )

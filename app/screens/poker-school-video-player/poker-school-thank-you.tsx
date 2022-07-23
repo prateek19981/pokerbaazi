@@ -59,7 +59,7 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     (async () => {
       setIsLoading(true)
       const rating = await rootStore.PokerSchoolStore.Courses.fetchVideoRating(screenId, videoId)
-      await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
+      // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
       setUserRating(rating)
       setIsLoading(false)
     })()
@@ -136,7 +136,8 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
             ))}
           </View>
           <ScrollView style={styles.ScrollContainer}>
-          {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null}
+          {/* uncomment next line for badge module */}
+          {/* {currentCourseId?.length ? <PokerSchoolEarnedBadgeCard onShowLearningModal={onShowLearningModal}/> : null} */}
           {nextItem !== null && (
             <>
               <Text style={styles.NextHeading}>{translate('pokerSchoolStatic.next')}</Text>
@@ -165,9 +166,10 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
           </ScrollView>
         </>}
       </View>
-      {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData}
-        isVisible={isVisible}
-        onHideModal={onHideLearningModal} /> : null}
+      {/* uncomment next line for badge module */}
+      {/* {currentCourseId?.length && !isEmpty(userBadgeModalData) ? <PokerSchoolBadgeEarnedModal data={userBadgeModalData} */}
+      {/*  isVisible={isVisible} */}
+      {/*  onHideModal={onHideLearningModal} /> : null} */}
     </View>
   )
 })

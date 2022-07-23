@@ -3,13 +3,15 @@ import { Animated, Easing, InteractionManager, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, TRACK_EVENTS, trackCustomEvent } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { makeStyles } from './active-table-badge.style'
+import { FREEROLL_PRACTICE_TABS } from '@constants'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const AnimatedTouchableOpacity = Animated.createAnimatedComponent(CustomTouchableOpacity)
 
@@ -17,17 +19,22 @@ interface ActiveTableBadgeProps {}
 
 const BottomTabScreens = [
   'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', // Lobby Screens
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses' // School Lobby Screens
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds' // School Lobby Screens
 ]
 
 const NormalScreens = [
   'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
   'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
+  FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens
   'HomePrivateGames',
   'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes' // School Screens
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(() => {
+
+  if (Device.isSchool) {
+    BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
+  }
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -54,7 +61,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useCallback(() => {
     InteractionManager.runAfterInteractions(() => {
       navigation.navigate('SwitchTabs', { screen: 'PokerTableMain', params: { openTableIds: null, disableAnimation: true } })
-      trackCustomEvent(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
+      trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
     })
   }, [])
 

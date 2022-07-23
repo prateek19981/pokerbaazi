@@ -1,7 +1,7 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR } from '@constants'
+import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -16,7 +16,7 @@ const pokerTableProps = {
   tourneyId: types.integer,
   lobbyId: types.integer,
   serverId: types.integer,
-  serverUrl: types.string
+  serverUrl: types.string,
 }
 
 const pokerTableInstances = () => ({
@@ -60,6 +60,9 @@ const pokerTableGameState = (self) => ({
 
   /** @param userTabTimer: {types.boolean} */
   userTabTimer: false,
+
+  /** @param numberOfSeats: {types.number} */
+  numberOfSeats: 0,
 
 })
 
@@ -276,8 +279,12 @@ const pokerTableSetActions = (self) => ({
     self.userTabTimer = value
   },
 
-  setTableClosed(isTableClosed:boolean) {
-    if (isTableClosed !== self.isTableClosed) self.isTableClosed = isTableClosed
+  setTableClosed(value:boolean) {
+    if (value !== self.isTableClosed) self.isTableClosed = value
+  },
+
+  setNumberOfSeats(value:number) {
+    if (value !== self.numberOfSeats) self.numberOfSeats = value
   },
 })
 
@@ -359,6 +366,10 @@ const pokerTableViews = (self) => ({
 
   get isEventQueueEnabled() {
     return self.rootStore.PokerTables.isEventQueueEnabled
+  },
+
+  get numberOfCards() {
+    return GameVariantsCards[self.gameType]
   },
 
 })

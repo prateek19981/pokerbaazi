@@ -51,6 +51,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 13
   } as ViewStyle,
 
+  ButtonDisabled: {
+    backgroundColor: isDark ? colors.palette.grey3B : colors.palette.greyB3,
+    borderRadius: 5,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 50,
+    marginTop: 28,
+    marginBottom: 13
+  } as ViewStyle,
+
   ButtonText: {
     fontFamily: fonts.regular,
     fontSize: 16,
@@ -123,5 +133,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomBorder: {
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyDB,
-  } as ViewStyle
+  } as ViewStyle,
+
+  CancelButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.greyFC,
+  } as ViewStyle,
+
+  CancelText: {
+    color: colors.palette.greyFC
+  } as TextStyle,
 })

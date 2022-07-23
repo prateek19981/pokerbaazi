@@ -147,8 +147,8 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
         await sendVideoProgressRequest(videoStatus[currentItemIdRef.currentItemId]?.watchedTime, SchoolQuizVideoFinalStatus.COMPLETED)
         rootStore.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
-        await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
-        await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
+        // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
+        // await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
     }

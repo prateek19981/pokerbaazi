@@ -1,4 +1,4 @@
-package com.baazigames.newpoker.detector
+package com.baazigames.pokerbaazi.nativemodules.detector
 
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.bridge.ReactContextBaseJavaModule

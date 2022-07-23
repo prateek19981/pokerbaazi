@@ -105,10 +105,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
-      navigation.navigate(goBackRoute)
-    } else {
-      navigation.goBack()
+      navigation.navigate(goBackRoute, { disableAnimation: true })
     }
+    InteractionManager.runAfterInteractions(() => {
+      (() => {
+        navigation.goBack()
+      })()
+    })
   }
 
   const initialFilter = () => {

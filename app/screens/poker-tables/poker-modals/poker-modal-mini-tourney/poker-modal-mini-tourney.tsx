@@ -28,15 +28,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
 
   const store = useStores()
 
-  const {
-    tourneyDetails,
-    playerEntriesList,
-    tableList,
-    prizeList,
-    winnerList,
-    isAddOnAvailable,
-    gameLevel
-  } = data || { }
+  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel } = data || { }
 
   const onTabPress = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -104,7 +96,7 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
               }}
               tabs={[
                 { Tab: RankingList, props: { isBounty: tourneyDetails?.isBounty, playerEntriesList } },
-                { Tab: PrizeList, props: { prizeList, winnerList } },
+                { Tab: PrizeList, props: { prizeList } },
                 { Tab: TableList, props: { tableList, onTablePress } },
                 { Tab: BlindList, props: { stakeDetails, currentLevel: tourneyDetails?.currentLevel } },
               ]}

@@ -34,7 +34,6 @@
 # react-native-view-pdf
 -keep class com.shockwave.**
 
-
 # react-native-reanimated
 -keep class com.swmansion.reanimated.** { *; }
 -keep class com.facebook.react.turbomodule.** { *; }

@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View, Text, FlatList, RefreshControl } from 'react-native'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -9,7 +9,7 @@ import {
   StatusBar,
   CustomYoutubeIframe,
   FilterButtonsMultiple,
-  GenericErrorLottie,
+  GenericErrorLottie, HeaderAddCashButton, CustomTouchableOpacity,
 } from '@components'
 import { images, randomNumberGenerator } from '@utils'
 import { colors } from '@theme'
@@ -25,6 +25,8 @@ const screenId = 'PokerSchoolFeeds'
 export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observer(() => {
   const isFocused = useIsFocused()
   const store = useStores()
+  const navigation = useNavigation()
+  const { avatarImage } = store.AuthStore
 
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
@@ -117,13 +119,21 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     />
   )
 
+  const getRightComponent = () => (
+    <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+    </CustomTouchableOpacity>
+  )
+
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader containerStyle={styles.HeaderContainer}
-        titleColor={colors.palette.black}
-        backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.feed`)}
-        backgroundColor={colors.palette.white}
+      <ScreenHeader
+        rightComponent={getRightComponent()}
+        centerComponent={<></>}
+        avatarImage={avatarImage}
+        containerStyle={styles.HeaderContainer}
+        showUsername={false}
+        leftContainerStyle={styles.LeftContainerLarge}
         barStyle={'dark-content'}
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}

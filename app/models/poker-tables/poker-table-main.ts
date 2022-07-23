@@ -10,10 +10,12 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 
+interface BetOptionValue {numerator:number, denominator:number}
+
 interface PokerTableSettingOptions {
   settingOptions: Array<{title: string, isSelected: boolean}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
-  betOptions: Array<{ label: string, value: number, isSelected: boolean }>
+  betOptions: Array<{ label: string, value: BetOptionValue, isSelected: boolean }>
 }
 
 interface PokerTableThemes {
@@ -59,9 +61,9 @@ export const initialPreFlops = [
 ]
 
 export const initialBetOptions = [
-  { label: '1/2Pot', value: 50, isSelected: true },
-  { label: '3/4Pot', value: 75, isSelected: false },
-  { label: 'Pot', value: 100, isSelected: false },
+  { label: '1/2Pot', value: { numerator: 1, denominator: 2 }, isSelected: true },
+  { label: '3/4Pot', value: { numerator: 3, denominator: 4 }, isSelected: false },
+  { label: 'Pot', value: { numerator: 1, denominator: 1 }, isSelected: false },
 ]
 
 const EmojiUsedModel = types.model({
@@ -113,7 +115,7 @@ const RecentlyPlayedCashGamesModel = types.model({
 
 const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
-  betOptionsLabels: types.optional(types.array(types.number), [25, 50, 75]),
+  betOptionsLabels: types.optional(types.array(types.string), ['1/4Pot', '1/2Pot', '3/4Pot']),
   currentSettings: types.frozen<PokerTableSettingOptions>({
     settingOptions: initialListSwitchItems,
     preFlop: initialPreFlops,
@@ -151,6 +153,7 @@ const pokerTableMainActions = (self) => ({
       if (!self.canJoinTables) return null
       // Create new table instance
       const table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
+      table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
 
@@ -447,7 +450,7 @@ const pokerTableSettingsActions = self => ({
   saveTableSettings: flow(function*(tableSettings: any) {
     const { settingOptions, preFlop, betOptions } = tableSettings
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
-    self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => Number(ele.value))
+    self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions)
   }),

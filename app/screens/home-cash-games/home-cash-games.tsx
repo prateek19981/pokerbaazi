@@ -7,7 +7,7 @@ import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, Head
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEvent, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
@@ -133,7 +133,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       handleJoinZoomLobby(item)
     }
     else {
-      trackCustomEvent(
+      trackCustomEventFirebase(
         item.coinType === COIN_TYPE.CASH
           ? TRACK_EVENTS.CASH_STAKE_SELECTED
           : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
@@ -170,27 +170,19 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }, [isFocused])
 
   useEffect(() => {
-    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        // setTimeout(() => {
-        //   const popAction = StackActions.pop(1)
-        //   navigation.dispatch(popAction)
-        // }, 200)
-      })
-    } else {
+    if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
       navigation.setParams({ from: null } as never)
     }
   }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(async () => {
-      if (store.isLobbyConnected) {
+    (async () => {
+      if (store.isLobbyConnected && isFocused) {
         await fetchData()
         setFetchingData(false)
       }
-    })
-  }, [store.isLobbyConnected])
+    }) ()
+  }, [store.isLobbyConnected, isFocused])
 
   useEffect(() => {
     if (Device.isFree) {

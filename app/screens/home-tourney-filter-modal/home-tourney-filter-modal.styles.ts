@@ -42,8 +42,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
     borderWidth: 0,
     borderColor: colors.palette.transparent,
     borderBottomColor: colors.palette.transparent
@@ -51,10 +49,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ItemLeftHeaderContainer: {
     height: 55,
-  } as ViewStyle,
-
-  ItemRightHeaderContainer: {
-    height: 40,
   } as ViewStyle,
 
   ItemCenterHeaderContainer: {

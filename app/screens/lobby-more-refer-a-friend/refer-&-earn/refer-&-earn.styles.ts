@@ -83,5 +83,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 14,
     marginRight: 8
-  },
+  }
 })

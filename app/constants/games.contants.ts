@@ -10,6 +10,22 @@ export const GameVariants = {
   '20': '6 PLO',
 }
 
+export const GameVariantsCards = {
+  '1': 2,
+  '2': 4,
+  '17': 5,
+  '18': 2,
+  '20': 6
+}
+
+export const GameVariantsImages = {
+  '1': 'image_game_type_logo_1',
+  '2': 'image_game_type_logo_2',
+  '17': 'image_game_type_logo_17',
+  '18': 'image_game_type_logo_18',
+  '20': 'image_game_type_logo_20',
+}
+
 export const GameVariantColorPresets = {
   // 1 - Hold'em
   '1': {
@@ -28,7 +44,7 @@ export const GameVariantColorPresets = {
     backgroundColor: colors.palette.green35,
   },
 
-  // 20 - Texas 6+
+  // 20 - 6 PLO
   '20': {
     backgroundColor: colors.palette.green35,
   },

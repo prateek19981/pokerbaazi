@@ -2,8 +2,19 @@ import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'rea
 import { InteractionManager, ScrollView, Text, TextInput, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, IconAvatar, LoadProgress, OtpView, ScreenHeader } from '@components'
-import { DATE_FORMAT, Device, formatDate, images } from '@utils'
+import {
+  Button,
+  CardView,
+  CustomImage,
+  CustomSafeAreaView,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  OtpView,
+  ScreenHeader,
+} from '@components'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, Icon, useTheme } from '@theme'
@@ -22,6 +33,7 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
+import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const GENDERS = [
   {
@@ -502,9 +514,26 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setIsUpdatingUsername(true)
   }
 
+  const getRightComponent = () => (
+    <View style={styles.HeaderRightComponentContainer}>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+    </View>
+  )
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
+      {
+        Device.isFree
+          ? <ScreenHeader
+              rightComponent={getRightComponent()}
+              centerComponent={<></>}
+              avatarImage={avatarImage}
+              containerStyle={styles.HeaderContainer}
+              showUsername={false}
+              leftContainerStyle={styles.LeftContainerLarge}
+            />
+          : <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
+      }
       {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {sendingOTP ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
       {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
@@ -596,7 +625,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     onOTPSubmit={async (otp, emailOtp) => {
                       const resp = await store.UserStore.updateProfileDetails(screenId, {
                         'mobile': newMobile,
-                        'otp': otp,
+                        otp,
                         'email_otp': emailOtp,
                       })
                       if (resp !== null) {
@@ -642,8 +671,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 </View>
               </CardView>
               {
-                Device.isFull &&
-                <>
+                Device.isFull
+                  ? <>
                   <Text style={[styles.HeadingText, styles.TopMargin]}>KYC Information</Text>
                   <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
                     {kycRemainingSteps.kycRemainingStep === 0 ? (
@@ -693,23 +722,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     }
                   </CardView>
                   <Text style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</Text>
-                  <CustomTouchableOpacity style={styles.Link}
-                    onPress={() => {
-                      const { getProfileQueryString } = store.UserStore
-                      const queryString = getProfileQueryString()
-                      navigation.navigate('BrowserView', {
-                        uri: `${config.CHAT_WITH_US}?${queryString}`,
-                        title: 'Helpdesk',
-                        showHeader: false,
-                      })
-                    }}>
+                  <CustomTouchableOpacity style={styles.Link} onPress={() => deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)} >
                     <Text style={styles.ContactText}>{translate('accountApi.customerCareLink')}</Text>
                   </CustomTouchableOpacity>
                 </>
+                  : <View style={styles.HowToPlayContainer}><HowToPlayTile /></View>
               }
             </View>
           </TouchableWithoutFeedback>
-        </ScrollView>}
+        </ScrollView>
+      }
     </CustomSafeAreaView>
   )
 })

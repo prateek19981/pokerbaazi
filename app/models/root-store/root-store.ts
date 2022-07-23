@@ -1,19 +1,19 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, trackScreenView } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
-import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
+import { GameVariants, SNACKBAR_STATUS } from '@constants'
+import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
-import { withEnvironment } from '../extensions/with-environment'
+import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
-import { HomeCashGamesGroupsListModel } from '../home-cash-games/home-cash-games-list'
-import { HomeCashGamesTablesListModel } from '../home-cash-games/home-cash-games-tables-list'
-import { HomeTourneyListModel } from '../home-tourney/home-tourney-list-list'
-import { HomeSitAndGoListModel } from '../home-sit-and-go/home-sit-and-go-list'
-import { HomeTourneyDetailsModel } from '../home-tourney/home-tourney-details'
+import { withEnvironment } from '../extensions'
 
-import { PokerTableMainModel } from '../poker-tables/poker-table-main'
-import { HomePrivateGamesModel } from '../home-private-games/home-private-games'
+import { HomeCashGamesGroupsListModel, HomeCashGamesTablesListModel } from '../home-cash-games'
+import { HomeTourneyListModel, HomeTourneyDetailsModel } from '../home-tourney'
+import { HomeSitAndGoListModel } from '../home-sit-and-go'
+
+import { PokerTableMainModel } from '../poker-tables'
+import { HomePrivateGamesModel } from '../home-private-games'
 import { AuthStoreModel } from './auth-store'
 import { PlayerStatsModel } from './player-stats'
 
@@ -33,36 +33,35 @@ import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel, WithdrawData } from '../withdraw'
-import { ToasterModel } from '../toaster'
+import { ToasterModel, SnackbarOptions } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
 import { UserTicketsModel } from '../user-tickets'
 import { WinnersModel, WinnersData } from '../winners'
 import { MyCareerModel } from '../my-career'
 import { TwoFactorVerificationModel } from '../two-factor-verification'
-import { AppConfigModel, AppConfigData } from '../app-config/app-config-store'
-import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config/app-static-config-store'
-import { AppAssetsConfigModel, AppAssetsConfigData } from '../app-assets-config/app-assets-config-store'
-import { AppBannersModel } from '../app-banners/app-banners-store'
-import { PokerSpecialSeriesModel } from '../poker-special-series/poker-special-series-store'
-import { AudioPlayerModel } from '../audio-player/audio-player'
-import { BiometricsModel } from '../biometrics/biometrics'
-import { InstalledAppsModel } from '../installed-apps/installed-apps'
+import { AppConfigModel, AppConfigData } from '../app-config'
+import { AppStaticConfigModel, AppStaticConfigData } from '../app-static-config'
+import { AppAssetsConfigModel, AppAssetsConfigData } from '../app-assets-config'
+import { AppBannersModel } from '../app-banners'
+import { PokerSpecialSeriesModel } from '../poker-special-series'
+import { AudioPlayerModel } from '../audio-player'
+import { BiometricsModel } from '../biometrics'
+import { InstalledAppsModel } from '../installed-apps'
 import { OtpModel } from '../otp'
-import { TdsCertificateModel } from '../tds-certificate/tds-certificate'
-import { RedeemGiftCardModel } from '../redeem-gift-card/redeem-gift-card-store'
-import { PokerSchoolModel } from '../poker-school/poker-school-store'
+import { TdsCertificateModel } from '../tds-certificate'
+import { RedeemGiftCardModel } from '../redeem-gift-card'
+import { PokerSchoolModel } from '../poker-school'
 import { FantasyGameModel } from '../fantasy-game-store'
-import { SnackbarOptions } from '../toaster/toaster-store'
-import { FTDBonusModel } from '../ftd-bonus/ftd-bonus-store'
-import { DebuggerModel } from '../debugger/debugger-store'
-import { Logger } from '@baazi-games/rn-services-logger'
-import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { AppStateModel } from '../app-state/app-state'
+import { FTDBonusModel } from '../ftd-bonus'
+import { DebuggerModel } from '../debugger'
+import { AppStateModel } from '../app-state'
+import { AppUpdateModel } from '../app-update'
 
 const rootStoreProps = {
 
   AppStateStore: types.optional(AppStateModel, {}),
+  AppUpdateStore: types.optional(AppUpdateModel, {}),
 
   NavigationState: types.frozen({ state: null }),
   DebuggerStore: types.optional(DebuggerModel, {}),
@@ -161,14 +160,14 @@ const rootAppStateActions = (self) => {
       if (self.sfsMainLobbyConnector !== value) {
         self.sfsMainLobbyConnector = value
         if (value) {
-          self.sfsMainLobbyConnector?.on('login_success', () => {
+          self.sfsMainLobbyConnector?.on('login_success', ({ reconnected }) => {
             self.setSfsLobbyConnected(true)
             Logger.log(`Main Lobby login success root store`)
             Logger.log(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
               Logger.log(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
-              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address]) {
-                // self.zoomLobbyConnector[address].onReconnect()
+              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address] && reconnected && !self.PokerTables.openTables.length) {
+                self.zoomLobbyConnector[address].onReconnect()
               }
             })
           })
@@ -182,7 +181,8 @@ const rootAppStateActions = (self) => {
             Logger.log(`Main Lobby Disconnected - ${reason}`)
             const isZoomTableOpened = self.PokerTables.openTables.find(table => table.lobbyId === 11 && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
-              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(false)
+              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
+              setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
@@ -252,6 +252,11 @@ const rootAppStateActions = (self) => {
             }
             // !self.isAppMinimized && self.zoomLobbyConnector.onReconnect()
           })
+          self.zoomLobbyConnector[address].on('login_failure', (data) => {
+            if ([3, 21].includes(data.errorCode)) {
+              self.sfsMainLobbyConnector.disconnect(true)
+            }
+          })
         }
       }
     },
@@ -267,8 +272,14 @@ const rootNavStateActions = (self) => {
     onNavStateChange: (navState) => {
       const previousRouteName = routeName.current
       const currentRouteName = getActiveRouteName(navState)
-      if (previousRouteName !== currentRouteName) {
-        trackScreenView(currentRouteName)
+      if (currentRouteName && (previousRouteName !== currentRouteName)) {
+        if (currentRouteName.includes('table-')) {
+          const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
+          const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
+          trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
+        } else {
+          trackScreenView(currentRouteName)
+        }
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName

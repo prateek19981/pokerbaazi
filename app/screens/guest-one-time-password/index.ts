@@ -1,1 +1,1 @@
-export * from './guest-one-time-password.new'
+export * from './guest-one-time-password'

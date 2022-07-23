@@ -1,10 +1,10 @@
 import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
-import { cooldownDaysCalculator } from '@utils'
+import { cooldownDaysCalculator, DATE_FORMAT, getFormattedDate } from '@utils'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -45,7 +45,8 @@ const DepositLimitStore = types
     isIncreaseLimitMode: false,
     daysForCooldown: 7,
     isDepositLimitDataLoading: false,
-    isPostDepositLimitDataLoading: false
+    isPostDepositLimitDataLoading: false,
+    depositLevel: '',
   }))
   .views((self) => ({
     get isUserInCooldown() {
@@ -126,8 +127,9 @@ const DepositLimitStore = types
       try {
         const response = yield Api.getDepositLimitData()
         const { msg } = response
-        const { updatedDate, isWinningPlayer } = msg
+        const { updatedDate, isWinningPlayer, depositLevel } = msg
         self.isWinningPlayer = isWinningPlayer
+        self.depositLevel = depositLevel
         updateUpdatedDate(updatedDate)
         updateOriginalStore(msg)
         updateEditStore(msg)
@@ -138,7 +140,7 @@ const DepositLimitStore = types
       }
     })
 
-    const postDepositLimitData = flow(function* (screenId: string) {
+    const postDepositLimitData = flow(function* () {
       const editStore = self.editStore
       const updatedData = {
         'transaction_amt_limit': parseInt(editStore.limitPerTransaction.depositLimitAmount),
@@ -157,17 +159,18 @@ const DepositLimitStore = types
         yield Api.putDepositLimitData(payload)
         self.isPostDepositLimitDataLoading = false
         if (self.isDecreaseLimitMode) {
-          self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: 'accountApi.decreaseDepositLimitSuccess' })
+          self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.SUCCESS,
+            error: 'accountApi.decreaseDepositLimitSuccess'
+          })
         } else {
           if (self.isWinningPlayer) {
             self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
               status: SNACKBAR_STATUS.SUCCESS,
               error: 'accountApi.increaseDepositLimitSuccess'
             })
           } else {
             self.rootStore.ToasterStore.showSnackbar({
-              id: screenId,
               status: SNACKBAR_STATUS.SUCCESS,
               error: 'accountApi.increaseDepositLimitRequestedSuccess'
             })
@@ -178,7 +181,6 @@ const DepositLimitStore = types
         self.isPostDepositLimitDataLoading = false
         if (error.code === 422025) {
           self.rootStore.ToasterStore.showDialog({
-            id: screenId,
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.coolDownPeriodHeader',
             message: 'accountApi.pendingRequestToIncreaseDepositLimit'
@@ -190,8 +192,36 @@ const DepositLimitStore = types
       }
     })
 
+    const updateDepositLimit= flow(function *(updatedLimit:any) {
+      try {
+        const payload = {
+          daily_amt_limit: updatedLimit['Transaction amount/day'],
+          daily_no_of_trans: updatedLimit['Transaction count/day'],
+          declaration_form: true,
+          monthly_amt_limit: updatedLimit['Transaction amount/month'],
+          monthly_no_of_trans: updatedLimit['Transaction count/month'],
+          operation_type: "increase",
+          transaction_amt_limit: updatedLimit['Transaction amount'],
+          weekly_amt_limit: updatedLimit['Transaction amount/week'],
+          weekly_no_of_trans: updatedLimit['Transaction count/week'],
+        }
+        yield Api.putDepositLimitData(payload)
+        self.rootStore.ToasterStore.showDialog({
+          id: 'DeclarationForm',
+          status: DIALOG_STATE.REQUESTED,
+          header: 'responsibleGaming.depositLimitChangeRequestedHeader',
+          message: 'responsibleGaming.depositLimitChangeRequestedMessage',
+          note: null,
+          buttons: [{ actionText: 'OKAY' }]
+        })
+      }
+      catch (error) {
+        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
+      }
+    })
+
     const handleValueChange = (id = '', name = '', value = '') => {
-      const { editStore, originalStore, errors } = self
+      const { editStore, originalStore, errors, depositLevel } = self
       const { limitPerDay, limitPerMonth, limitPerWeek, limitPerTransaction } = editStore
       const {
         limitPerDay: originalLimitPerDay,
@@ -208,14 +238,15 @@ const DepositLimitStore = types
       const WEEK_LOWER_THAN_PER_DAY = 'weekLowerThanPerDay'
       const MONTH_LOWER_THAN_WEEK = 'monthLowerThanWeek'
       const minValue = 0
-      const maxValue = 500000
+      const maxValue = 1000000
       const config = {
         numberOfTransactions: {
           NUMBER_OF_DAY_IN_WEEK: 4,
           NUMBER_OF_WEEK_IN_MONTH: 3
         },
         depositLimitAmount: {
-          NUMBER_OF_DAY_IN_WEEK: 6,
+          NUMBER_OF_DAY_IN_WEEK: (depositLevel === 'CAT_C' ? 6 : 7),
+          NUMBER_OF_DAY_IN_MONTH: (depositLevel === 'CAT_C' ? 24 : 30),
           NUMBER_OF_WEEK_IN_MONTH: 4
         },
       }
@@ -241,8 +272,8 @@ const DepositLimitStore = types
               } else {
                 limitPerWeek[name] = originalLimitPerWeek[name]
               }
-              if (+originalLimitPerMonth[name] >= config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue) {
-                limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              if (+originalLimitPerMonth[name] >= config[name].NUMBER_OF_DAY_IN_MONTH * newValue) {
+                limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()
               } else {
                 limitPerMonth[name] = originalLimitPerMonth[name]
               }
@@ -254,8 +285,8 @@ const DepositLimitStore = types
           case LIMIT_PER_WEEK:
             if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
               limitPerWeek[name] = newValue.toString()
-              if (+originalLimitPerMonth[name] >= config[name].NUMBER_OF_WEEK_IN_MONTH * newValue) {
-                limitPerMonth[name] = (config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              if (+originalLimitPerMonth[name] >= newValue / config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_DAY_IN_MONTH) {
+                limitPerMonth[name] = (newValue / config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_DAY_IN_MONTH).toString()
               } else {
                 limitPerMonth[name] = originalLimitPerMonth[name]
               }
@@ -280,7 +311,7 @@ const DepositLimitStore = types
               if (newValue > limitPerDay[name]) {
                 limitPerDay[name] = newValue.toString()
                 limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-                limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+                limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()
               }
               errors[name][LIMIT_PER_TRANSACTION] = newValue < originalLimitPerTransaction[name]
             }
@@ -289,7 +320,7 @@ const DepositLimitStore = types
             if (newValue <= (self.isWinningPlayer ? maxValue : maxLosingPlayer.limitPerDay)) {
               limitPerDay[name] = newValue.toString()
               limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
-              limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()
               errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
               errors[name][WEEK_LOWER_THAN_PER_DAY] = false
               errors[name][MONTH_LOWER_THAN_WEEK] = false
@@ -297,16 +328,16 @@ const DepositLimitStore = types
             errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < originalLimitPerDay[name]
             break
           case LIMIT_PER_WEEK:
-            if (newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_WEEK) {
+            if ((newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_WEEK) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_WEEK)) {
               limitPerWeek[name] = newValue.toString()
-              limitPerMonth[name] = (config[name].NUMBER_OF_WEEK_IN_MONTH * newValue).toString()
+              limitPerMonth[name] = (newValue / config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_DAY_IN_MONTH).toString()
               errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
               errors[name][MONTH_LOWER_THAN_WEEK] = false
             }
             errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < originalLimitPerWeek[name]
             break
           case LIMIT_PER_MONTH:
-            if (newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_WEEK_IN_MONTH) {
+            if ((newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_MONTH) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_MONTH)) {
               limitPerMonth[name] = newValue.toString()
               errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
             }
@@ -325,6 +356,7 @@ const DepositLimitStore = types
       handleCancelClick,
       getDepositLimitData,
       postDepositLimitData,
+      updateDepositLimit,
       handleValueChange,
       updateEditStore,
       clearErrors,

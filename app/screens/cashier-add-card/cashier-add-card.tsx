@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { Icon, useTheme } from '@theme'
+import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { Juspay } from '@services'
 
@@ -53,7 +53,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Card',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''

@@ -8,6 +8,8 @@ import { translate } from '@translate'
 import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
+import { GameListItemFree } from '../game-list-item-free/game-list-item-free'
+import { HowToPlayTile } from '../../../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const ITEM_HEIGHT = 108
 
@@ -24,12 +26,22 @@ export interface GameListProps {
   openTablesConfigIds?
 }
 
+const FreeHowToPlayPoker = () => (
+  <View style={styles.FreeHowToPlayPoker}>
+    <HowToPlayTile />
+  </View>
+)
+
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      if (Device.isFull) {
+        return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      } else {
+        return <GameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      }
     },
     [onItemPress, openTablesConfigIds],
   )
@@ -69,7 +81,11 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
             ] as ViewStyle
           }
-          ListFooterComponent={showEmptyFooter ? <View style={styles.FlatListFooter}/> : null}
+          ListFooterComponent={
+            Device.isFull
+              ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
+              : <FreeHowToPlayPoker />
+          }
         />
         )
       }

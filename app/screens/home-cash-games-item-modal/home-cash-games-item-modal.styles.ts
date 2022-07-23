@@ -21,8 +21,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainer: {
     backgroundColor: colors.headerColor,
-    paddingTop: Device.isAndroid ? (30 + Device.insetTop) : 30,
-    height: Device.isAndroid ? (50 + Device.insetTop) : 60,
   } as ViewStyle,
 
   ContentContainer: {
@@ -182,10 +180,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 55,
   } as ViewStyle,
 
-  ItemRightHeaderContainer: {
-    height: 40,
-  } as ViewStyle,
-
   RightComponent: {
     fontSize: 14,
     color: colors.palette.white,
@@ -205,7 +199,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonContainer: {
     justifyContent: 'center',
-    marginHorizontal: 10,
+    marginHorizontal: 4,
   } as ViewStyle,
 
   ButtonBackground: {
@@ -269,7 +263,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainerWrapper: {
     // borderTopWidth: 0.5,
     marginHorizontal: 8,
-    marginVertical: 4,
+    marginVertical: 6,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
@@ -295,7 +289,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomTableDetailsContainer: {
     justifyContent: 'center',
     alignItems: 'center',
+    zIndex: 99,
+    elevation: 99,
   } as ViewStyle,
+
+  MinBuyinContainer: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MinBuyinIcon: {
+    marginRight: 4,
+  } as ImageStyle,
 
   TableDetails: {
     fontSize: 16,
@@ -328,15 +335,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: -2,
   } as TextStyle,
 
-  Arrow: {
-    borderTopWidth: 0,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
-    borderLeftWidth: 0,
-    padding: 3,
-    transform: [{ rotate: '-45deg' }],
-  } as TextStyle,
-
   HitSlop: {
     top: 20,
     bottom: 20,
@@ -367,7 +365,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TurboContainer: {
     position: 'absolute',
-    top: 0,
-    left: -5,
-  } as ViewStyle
+    top: -6,
+    left: 2,
+  } as ViewStyle,
+
+  TurboBackgroundImg: {
+    position: 'absolute',
+    top: 15,
+    right: 0,
+    width: 24,
+    height: 36,
+    opacity: 0.2,
+  } as ImageStyle,
+
 })

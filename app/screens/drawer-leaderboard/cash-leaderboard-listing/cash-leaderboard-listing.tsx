@@ -32,7 +32,7 @@ export const CashLeaderboardListing = observer((props:any) => {
     (async () => {
       if (!filteredCashLeaderBoard.length) {
         setLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData('cashLeaderboard', LeaderboardGameType.Cash)
+        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Cash)
         const promotion = store.LeaderboardStore.cashData.find(promotion => promotion.promotionType === promotionType)
         store.LeaderboardStore.updateCashPromotion(promotion)
         store.LeaderboardStore.updateCashListData(promotion.leaderboardGroup)

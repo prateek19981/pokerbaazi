@@ -3,9 +3,9 @@ import { observer } from 'mobx-react-lite'
 import { FlatList, Keyboard, Text, TextInput, View } from 'react-native'
 
 import { CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, trackCustomEvent, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { Juspay } from '@services'
 
 import { makeStyles } from './cashier-net-banking.styles'
@@ -31,7 +31,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
     setDepositProcessStatus(true)
-    trackCustomEvent(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, rootStore.AuthStore, {
       clicked_item_text: 'Add Cash',
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
@@ -46,7 +46,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onNetBankingPress = async (bank) => {
     if (isPayU) updateSelectedNetBankingOption({ ...bank, code: bank.value })
     updateSelectedPaymentMethod('netbanking')
-    trackCustomEvent(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
         clicked_item_text: bank.label,
         selected_amount: amount,
@@ -99,7 +99,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         <Text style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, false, true)}</Text>
       </View>
       <View style={styles.SearchBoxContainer}>
-        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70}  onChangeText={onChangeText} />
+        <TextInput value={netBankingStore.searchedText} style={styles.SearchInput} placeholder={'Search for bank'} placeholderTextColor={colors.palette.grey70} onChangeText={onChangeText} />
         <CustomTouchableOpacity onPress={netBankingStore.clearBankSearch}>
           <Icon name={'header-cross-filled'} size={20} color={colors.palette.greyEB} />
         </CustomTouchableOpacity>

@@ -11,6 +11,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.headerColor,
   } as ViewStyle,
 
+  HeaderContainerFree: {
+    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
   FF: {
     flex: 1
   } as ViewStyle,

@@ -300,7 +300,7 @@ function getBountyInfo(this: TableConnector, response: any) {
       result.seats.push({
         showBounty: this.parseBool(user.showBountyDetails),
         bountyAmount: this.parseInt(user.bountyAmount),
-        seatId: seatId
+        seatId
       })
     }
   }
@@ -861,8 +861,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameSmallBlind = gameSmallBlind
   gameState.gameAntiBankingTime = gameAntiBankingTime
   gameState.tableShifting = isShiftingTable
+  gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
   gameState.timestamp = response.classObj.timestamp
-  gameState.isChatBlocked = false
 
   dealerState.dealSeatId = dealSeatId
   dealerState.timestamp = response.classObj.timestamp
