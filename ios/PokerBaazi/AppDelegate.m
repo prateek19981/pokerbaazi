@@ -1,65 +1,5 @@
 #import "AppDelegate.h"
 
-#import <React/RCTBridge.h>
-#import <React/RCTBundleURLProvider.h>
-#import <React/RCTRootView.h>
-
-#import <React/RCTAppSetupUtils.h>
-
-
-#import <RNBootSplash.h>
-
-#import <UMCore/UMModuleRegistry.h>
-#import <UMReactNativeAdapter/UMNativeModulesProxy.h>
-#import <UMReactNativeAdapter/UMModuleRegistryAdapter.h>
-
-#import <Firebase.h>
-#import <UserNotifications/UserNotifications.h>
-
-#import <CodePush/CodePush.h>
-#import <RNBranch/RNBranch.h>
-#import <FBSDKCoreKit/FBSDKCoreKit.h>
-#import <FBSDKLoginKit/FBSDKLoginKit.h>
-
-#import <SDWebImageWebPCoder/SDWebImageWebPCoder.h>
-#import "TrueSDK/TrueSDK.h"
-#import "UIKit/UIKit.h"
-#import "HPWebKit/HPWebKit.h"
-
-
-#if RCT_NEW_ARCH_ENABLED
-  #import <React/CoreModulesPlugins.h>
-  #import <React/RCTCxxBridgeDelegate.h>
-  #import <React/RCTFabricSurfaceHostingProxyRootView.h>
-  #import <React/RCTSurfacePresenter.h>
-  #import <React/RCTSurfacePresenterBridgeAdapter.h>
-  #import <ReactCommon/RCTTurboModuleManager.h>
-
-  #import <react/config/ReactNativeConfig.h>
-
-  @interface AppDelegate () <RCTCxxBridgeDelegate, RCTTurboModuleManagerDelegate> {
-    RCTTurboModuleManager *_turboModuleManager;
-    RCTSurfacePresenterBridgeAdapter *_bridgeAdapter;
-    std::shared_ptr<const facebook::react::ReactNativeConfig> _reactNativeConfig;
-    facebook::react::ContextContainer::Shared _contextContainer;
-
-    @property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
-    @property (nonatomic, strong) NSDictionary *launchOptions;
-
-  }
-  @end
-
-#else
-
-  @interface AppDelegate () <RCTBridgeDelegate>
-
-    @property (nonatomic, strong) UMModuleRegistryAdapter *moduleRegistryAdapter;
-    @property (nonatomic, strong) NSDictionary *launchOptions;
-
-  @end
-
-#endif
-
 @implementation AppDelegate
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
@@ -117,13 +57,6 @@
     rootView.backgroundColor = [UIColor whiteColor];
   }
 
-  self.window = [[UIWindow alloc] initWithFrame:[UIScreen mainScreen].bounds];
-  UIViewController *rootViewController = [UIViewController new];
-  rootViewController.view = rootView;
-  self.window.rootViewController = rootViewController;
-  [self.window makeKeyAndVisible];
-
-
   // Define UNUserNotificationCenter
   UNUserNotificationCenter *center = [UNUserNotificationCenter currentNotificationCenter];
   center.delegate = self;
@@ -133,6 +66,7 @@
   [RNBranch initSessionWithLaunchOptions:launchOptions isReferrable:YES];
   [CleverTap autoIntegrate];
   [super application:application didFinishLaunchingWithOptions:launchOptions];
+
   // App splash screen handling.
   NSBundle *mainBundle = [NSBundle mainBundle];
   NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
