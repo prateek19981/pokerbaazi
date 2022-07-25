@@ -29,7 +29,7 @@
     "resize": "./assets/resize.sh",
     "clean": "./bin/clean.sh",
     "deploy": "node ./bin/deploy.mjs",
-    "splash": "node ./bin/splash.js",
+    "splash": "node ./bin/splash.mjs",
     "images": "node ./bin/images.mjs"
   },
   "dependencies": {
