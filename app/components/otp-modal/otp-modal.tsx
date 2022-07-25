@@ -63,7 +63,6 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
       setMessage('Please enter correct otp value')
       return
     }
-    timerInterval && clearTimeout(timerInterval)
     onOTPSubmit(otp)
     setMessage('')
   }
@@ -80,6 +79,7 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
 
   const onModalClose = () => {
     store.OtpStore.removeListenForOTP()
+    timerInterval && clearTimeout(timerInterval)
     setMessage('')
     onClose()
     setResetOTP(prevState => !prevState)

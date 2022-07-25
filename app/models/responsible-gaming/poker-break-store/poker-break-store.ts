@@ -25,7 +25,9 @@ const PokerBreakStore = types
     isOtpVerifying: false,
     isOtpVerified: false,
     isSelfExcluded: false,
-    selectedOption: { label: '', value: '' }
+    selectedOption: { label: '', value: '' },
+    deleteAccount: false,
+    selfExclusionDate: null
   }))
   .actions((self) => {
     const updatePokerBreakData = (pokerStoreData) => {
@@ -38,6 +40,14 @@ const PokerBreakStore = types
 
     const updateSelfExclusionStatus = (status: boolean) => {
       self.isSelfExcluded = status
+    }
+
+    const updateSelfExclusionDate = (date) => {
+      self.selfExclusionDate = date
+    }
+
+    const updateDeleteAccountState = (status: boolean) => {
+      self.deleteAccount = status
     }
 
     const onCancelClick = () => {
@@ -90,7 +100,9 @@ const PokerBreakStore = types
       getPokerBreakData,
       postPokerBreakData,
       onCancelClick,
-      updateSelfExclusionStatus
+      updateSelfExclusionStatus,
+      updateSelfExclusionDate,
+      updateDeleteAccountState
     }
   })
 
