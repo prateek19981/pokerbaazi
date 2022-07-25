@@ -47,9 +47,11 @@ const DepositLimitStore = types
     isDepositLimitDataLoading: false,
     isPostDepositLimitDataLoading: false,
     depositLevel: '',
+    depositLimitCoolingPeriod: 0,
   }))
   .views((self) => ({
     get isUserInCooldown() {
+      if (self.depositLimitCoolingPeriod === 0) return false
       return cooldownDaysCalculator(self.updatedDate) < self.daysForCooldown
     },
 
@@ -127,9 +129,10 @@ const DepositLimitStore = types
       try {
         const response = yield Api.getDepositLimitData()
         const { msg } = response
-        const { updatedDate, isWinningPlayer, depositLevel } = msg
+        const { updatedDate, isWinningPlayer, depositLevel, depositLimitCoolingPeriod } = msg
         self.isWinningPlayer = isWinningPlayer
         self.depositLevel = depositLevel
+        self.depositLimitCoolingPeriod = depositLimitCoolingPeriod
         updateUpdatedDate(updatedDate)
         updateOriginalStore(msg)
         updateEditStore(msg)
@@ -241,13 +244,16 @@ const DepositLimitStore = types
       const maxValue = 1000000
       const config = {
         numberOfTransactions: {
-          NUMBER_OF_DAY_IN_WEEK: 4,
-          NUMBER_OF_WEEK_IN_MONTH: 3
+          NUMBER_OF_DAY_IN_WEEK: (depositLevel === 'CAT_C' ? 6 : 7),
+          NUMBER_OF_DAY_IN_MONTH: (depositLevel === 'CAT_C' ? 24 : 30),
+          NUMBER_OF_WEEK_IN_MONTH: 3,
+          maxValue: 13
         },
         depositLimitAmount: {
           NUMBER_OF_DAY_IN_WEEK: (depositLevel === 'CAT_C' ? 6 : 7),
           NUMBER_OF_DAY_IN_MONTH: (depositLevel === 'CAT_C' ? 24 : 30),
-          NUMBER_OF_WEEK_IN_MONTH: 4
+          NUMBER_OF_WEEK_IN_MONTH: 4,
+          maxValue: 1000000
         },
       }
       const maxLosingPlayer = {
@@ -306,7 +312,7 @@ const DepositLimitStore = types
       } else {
         switch (id) {
           case LIMIT_PER_TRANSACTION:
-            if (newValue <= (self.isWinningPlayer ? maxValue : maxLosingPlayer.limitPerTransaction)) {
+            if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerTransaction)) {
               limitPerTransaction[name] = newValue.toString()
               if (newValue > limitPerDay[name]) {
                 limitPerDay[name] = newValue.toString()
@@ -317,7 +323,7 @@ const DepositLimitStore = types
             }
             break
           case LIMIT_PER_DAY:
-            if (newValue <= (self.isWinningPlayer ? maxValue : maxLosingPlayer.limitPerDay)) {
+            if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerDay)) {
               limitPerDay[name] = newValue.toString()
               limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
               limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()
@@ -328,7 +334,7 @@ const DepositLimitStore = types
             errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < originalLimitPerDay[name]
             break
           case LIMIT_PER_WEEK:
-            if ((newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_WEEK) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_WEEK)) {
+            if ((newValue <= config[name].maxValue * config[name].NUMBER_OF_DAY_IN_WEEK) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_WEEK)) {
               limitPerWeek[name] = newValue.toString()
               limitPerMonth[name] = (newValue / config[name].NUMBER_OF_DAY_IN_WEEK * config[name].NUMBER_OF_DAY_IN_MONTH).toString()
               errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
@@ -337,7 +343,7 @@ const DepositLimitStore = types
             errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < originalLimitPerWeek[name]
             break
           case LIMIT_PER_MONTH:
-            if ((newValue <= maxValue * config[name].NUMBER_OF_DAY_IN_MONTH) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_MONTH)) {
+            if ((newValue <= config[name].maxValue * config[name].NUMBER_OF_DAY_IN_MONTH) && (newValue <= limitPerDay[name] * config[name].NUMBER_OF_DAY_IN_MONTH)) {
               limitPerMonth[name] = newValue.toString()
               errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
             }

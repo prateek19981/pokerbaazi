@@ -170,7 +170,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     daysForCooldown,
     updatedDate,
     originalStore,
-    depositLevel
+    depositLevel,
+    depositLimitCoolingPeriod
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
   const { showDialog } = store.ToasterStore
@@ -234,12 +235,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       let showDeclarationForm = false
       switch (depositLevel) {
         case 'CAT A': {
-          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 6))
+          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
             showDeclarationForm = true
           break
         }
         case 'CAT B': {
-          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 6))
+          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
             showDeclarationForm = true
           break
         }
@@ -276,7 +277,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       })
     } else {
       updateDecreaseLimitMode(false)
-      setEditableBoolean({ countLimits: false, transactionsLimits: true })
+      setEditableBoolean({ countLimits: true, transactionsLimits: true })
     }
   }
 
@@ -318,8 +319,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const onDecreaseLimit = () => {
     resetEditStore()
-    setEditableBoolean({ countLimits: true, transactionsLimits: true })
-    updateDecreaseLimitMode(true)
+    if (!kycRemainingSteps.kycRemainingStep) {
+      setEditableBoolean({ countLimits: true, transactionsLimits: true })
+      updateDecreaseLimitMode(true)
+    } else {
+      showKycPendingModal()
+    }
   }
 
   const onIncreaseLimit = () => {

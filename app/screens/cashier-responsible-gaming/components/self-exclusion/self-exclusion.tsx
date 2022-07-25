@@ -36,12 +36,14 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
+  const [isButtonClickable, setIsButtonClickable] = useState(false)
 
   const store = useStores()
   const {
     pokerBreakOptionList,
     selectedOption,
     isSelfExcluded,
+    updateSelfExclusionStatus,
     isOtpVerified,
   } = store.ResponsibleGamingStore.PokerBreakStore
 
@@ -61,6 +63,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     setIsDatePicked(label === CUSTOM)
     label && store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption({ label, value })
     Device.isAndroid && setShowDatePicker(value === CUSTOM)
+    setIsButtonClickable(true)
   }, [items])
 
   useEffect(() => {
@@ -73,10 +76,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const onDatePicked = () => {
     setShowDatePicker(false)
     setIsDatePicked(true)
+    setIsButtonClickable(true)
   }
 
   const onBackDropOrCancelDatePicker = () => {
     setShowDatePicker(false)
+    setIsButtonClickable(true)
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
   }
 
@@ -114,7 +119,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
       buttons: [
         {
           actionText: 'I AGREE, GET OTP',
-          action: otpRequest,
+          action: () => isButtonClickable && otpRequest(),
         },
         {
           actionText: 'CANCEL',
