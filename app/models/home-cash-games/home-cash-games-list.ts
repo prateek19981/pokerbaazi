@@ -14,6 +14,7 @@ export const HomeCashGamesGroupsListModel = types
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    zoomFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     zoomGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
@@ -38,7 +39,7 @@ export const HomeCashGamesGroupsListModel = types
       return filteredListData
     },
     get zoomGameList() {
-      const filteredListData = self.filterDetails.filter([], self.zoomList)
+      const filteredListData = self.zoomFilterDetails.filter(self.list, self.zoomList)
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
