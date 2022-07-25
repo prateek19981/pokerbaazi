@@ -234,20 +234,21 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     if (!hasError && hasChanges) {
       let showDeclarationForm = false
       switch (depositLevel) {
-        case 'CAT A': {
+        case 'CAT_A': {
           if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
             showDeclarationForm = true
           break
         }
-        case 'CAT B': {
+        case 'CAT_B': {
           if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
             showDeclarationForm = true
           break
         }
-        case 'CAT C':{
+        case 'CAT_C':{
           showDeclarationForm = true
           break
         }
+        default: showDeclarationForm = false
       }
       setEditableBoolean(DEFAULT_EDIT_STATE)
       showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
