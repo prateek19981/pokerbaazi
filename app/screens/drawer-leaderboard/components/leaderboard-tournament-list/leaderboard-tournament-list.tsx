@@ -196,7 +196,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
         actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
         onPress={() => {
           navigation.navigate('BrowserView', {
-            uri: listType === LeaderboardGameType.Cash ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS,
+            uri: listType === LeaderboardGameType.CashLeaderboard ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS,
             title: 'Promotions',
           })
         }}

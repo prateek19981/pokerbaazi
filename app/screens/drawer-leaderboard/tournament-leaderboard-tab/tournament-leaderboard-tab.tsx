@@ -35,7 +35,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Tournament)
+        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.TournamentLeaderboard)
         setIsLoading(false)
       })()
     })
