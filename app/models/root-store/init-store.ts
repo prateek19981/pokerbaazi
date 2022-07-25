@@ -26,6 +26,28 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
+function migrateBetOptionLabel(betOptions:Array<number|string>) {
+  if (betOptions.length && typeof betOptions[0] === 'string') {
+    return betOptions
+  }
+  const data = {
+    20: '1/5Pot',
+    25: '1/4Pot',
+    33.33: '1/3Pot',
+    40: '2/5Pot',
+    50: '1/2Pot',
+    60: '3/5Pot',
+    66.67: '2/3Pot',
+    75: '3/4Pot',
+    80: '4/5Pot',
+    100: 'Pot',
+    150: '1.5Pot',
+    200: '2Pot',
+  }
+
+  return betOptions.map(option => data[option])
+}
+
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
@@ -34,6 +56,7 @@ export async function initStore() {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
+        dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
         rootStore = RootStoreModel.create(dataFromStorage, env)
       } else {
         rootStore = RootStoreModel.create({}, env)
