@@ -125,7 +125,7 @@
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed",
-    "pokerBreakLimitExceededPokerBreakCanBeAppliedOnlyOnceInAFinancialYearTableLimit": "Poker break limit exceeded. Poker break can be applied only once in a financial year. Table Limit",
+    "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year. Table Limit",
     "selfExclusionDateShouldGreater": "Date must be greater than today",
     "addCashInvalidOfferCode": "Invalid deposit code",
     "addCashAlreadyRedeemedCode": "This deposit code has already been redeemed",

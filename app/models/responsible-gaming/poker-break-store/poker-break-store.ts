@@ -85,11 +85,19 @@ const PokerBreakStore = types
         if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'selfExclusionFailed',
-            sentryLogText: 'putResponsibleGamingData',
-          })
+          if (error.code === ERROR_CODES.POKER_BREAK_LIMIT_EXCEEDED) {
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'pokerBreakLimitExceeded',
+              sentryLogText: 'putResponsibleGamingData',
+            })
+          } else {
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'selfExclusionFailed',
+              sentryLogText: 'putResponsibleGamingData',
+            })
+          }
         }
       }
     })
