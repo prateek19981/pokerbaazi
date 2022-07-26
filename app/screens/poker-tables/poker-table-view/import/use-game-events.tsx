@@ -649,7 +649,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.postBlinds.current?.hide()
       } else if (event === 'table-waiting-list-show') {
         // Sometime BE is not handling this case
-        if (!gameState.state?.userSeated && gameState.state?.userSeatId === -1 && gameState.state?.userSeats.length === gameState.state?.gameNumberOfSeats) {
+        if (!gameState.state?.userSeated && (gameState.state?.userSeatId === -1 || gameState.state?.userSeatId === null) && gameState.state?.userSeats.length === gameState.state?.gameNumberOfSeats) {
           modals.joinWaitingList.current?.show(params)
         }
       } else if (event === 'table-waiting-list-hide') {
