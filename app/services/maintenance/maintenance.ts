@@ -18,7 +18,7 @@ export const checkAppMaintenance = async () => {
     else if (Device.isAndroid) maintenanceCheck = response.msg?.maintenanceCheck?.android
     else maintenanceCheck = response.msg?.maintenanceCheck?.default
 
-    if (maintenanceCheck?.enabled === true) {
+    if (maintenanceCheck?.enabled) {
       appMaintenance.enabled = true
       appMaintenance.messageDescription = maintenanceCheck.messageDescription || "We are currently under maintenance. Please check back later."
       appMaintenance.messageTitle = maintenanceCheck.messageTitle || "Maintenance"
