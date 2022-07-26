@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -431,39 +431,47 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
           <LoadProgress visible={true}/>
         ) : (
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
-          <ScrollView contentContainerStyle={styles.ScrollView}>
-            <View style={styles.Container}>
-              <View style={styles.UpperInnerContainer}>
-                <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
-                  <Icon name={'arrow-up'} color={colors.palette.green22} />
-                  <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
-                  <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                  <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
-                </CustomTouchableOpacity>
-              </View>
-                {
-                  depositLimitFields.map((item, index) => <ListItem key={`${index}`} {...item} />)
-                }
-            </View>
-          </ScrollView>
+          <>
+            <KeyboardAvoidingView
+              behavior={'height'}
+              style={styles.KeyboardAvoidingView}
+              contentContainerStyle={styles.FullFlex}
+              keyboardVerticalOffset={100}
+            >
+              <ScrollView style={styles.FullFlex}>
+                <View style={styles.UpperInnerContainer}>
+                  <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
+                    <Icon name={'arrow-up'} color={colors.palette.green22} />
+                    <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
+                    <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
+                    <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
+                  </CustomTouchableOpacity>
+                  </View>
+                  {
+                    depositLimitFields.map((item, index) => <ListItem key={`${index}`} {...item} />)
+                  }
+              </ScrollView>
 
-          {(isEditable.countLimits || isEditable.transactionsLimits) && (
-            <CardView style={styles.FooterContainer}>
-              <CustomTouchableOpacity disabled={!isSubmitEnabled()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !isSubmitEnabled() && styles.DisableButton]}>
+            </KeyboardAvoidingView>
+            {
+              (isEditable.countLimits || isEditable.transactionsLimits) && (
+                <CardView style={styles.FooterContainer}>
+                <CustomTouchableOpacity disabled={!isSubmitEnabled()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !isSubmitEnabled() && styles.DisableButton]}>
                 <Text style={styles.ButtonText}>SUBMIT</Text>
-              </CustomTouchableOpacity>
-              <Text style={styles.FooterText}>
+                </CustomTouchableOpacity>
+                <Text style={styles.FooterText}>
                 By clicking save, I confirm my self-exclusion and agree to
                 <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
                 of Responsible Gaming
-              </Text>
-            </CardView>
-          )}
-        </KeyboardAvoidingView>
-        )}
+                </Text>
+                </CardView>
+              )
+            }
+        </>
+        )
+      }
     </View>
   )
 })

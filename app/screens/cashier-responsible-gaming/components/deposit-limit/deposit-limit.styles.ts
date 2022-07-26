@@ -16,6 +16,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  KeyboardAvoidingView: {
+    justifyContent: 'center',
+    marginTop: 15,
+    flex: 1,
+  } as ViewStyle,
+
   CancelKYCButton: {
     backgroundColor: colors.palette.white,
     borderWidth: 2,
@@ -42,12 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     minWidth: 60,
     justifyContent: 'flex-end'
-  } as ViewStyle,
-
-  Container: {
-    justifyContent: 'center',
-    marginTop: 15,
-    flex: 1
   } as ViewStyle,
 
   UpperInnerContainer: {
@@ -99,10 +99,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Rotate180: {
     transform: [{ rotate: '180deg' }]
-  } as ViewStyle,
-
-  ScrollView: {
-    // flex: 1
   } as ViewStyle,
 
   DecreaseLimitText: {
