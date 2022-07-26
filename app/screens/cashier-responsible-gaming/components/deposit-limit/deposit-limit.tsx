@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
 import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
+import { Icon, useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './deposit-limit.styles'
@@ -155,192 +155,26 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const navigation = useNavigation()
   const store = useStores()
   const {
-    getDepositLimitData,
     isDepositLimitDataLoading,
-    updateDecreaseLimitMode,
-    postDepositLimitData,
     editStore,
-    handleValueChange,
     isPostDepositLimitDataLoading,
     isUserInCooldown,
     errors,
-    clearErrors,
     isDecreaseLimitMode,
-    resetEditStore,
     daysForCooldown,
     updatedDate,
     originalStore,
     depositLevel,
-    depositLimitCoolingPeriod
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
-  const { showDialog } = store.ToasterStore
 
   const fomData = editStore
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 
-  useEffect(() => {
-    getDepositLimitData(screenId)
-    store.UserStore.getKycRemainingSteps()
-    return clearErrors
-  }, [])
-
-  const showIncreaseLimitConfirmPopup = () => {
-    store.ToasterStore.showDialog({
-      id: 'screenId',
-      status: DIALOG_STATE.REQUESTED,
-      header: 'responsibleGaming.confirmLimitChangesHeader',
-      message: 'responsibleGaming.confirmLimitChangesMessage',
-      note: null,
-      buttons: [
-        {
-          actionText: 'CANCEL',
-          style: { button: styles.CancelButton, text: styles.CancelText },
-        },
-        {
-          actionText: 'AGREE',
-          action: () => postDepositLimitData(screenId),
-        },
-      ],
-    })
-  }
-  const showIncreaseLimitSurityPopup = () => {
-    store.ToasterStore.showDialog({
-      id: 'screenId',
-      status: DIALOG_STATE.REQUESTED,
-      header: 'responsibleGaming.surityLimitChangesHeader',
-      message: 'responsibleGaming.surityLimitChangesMessage',
-      note: null,
-      buttons: [
-        {
-          actionText: 'OKAY',
-          action: () => showIncreaseLimitConfirmPopup(),
-        },
-      ],
-    })
-  }
-
-  const saveUpdatedLimit = () => {
-    let hasError = false
-    let hasChanges = false
-    Object.values(KEYS).forEach(key => {
-      Object.values(TYPES).forEach(type => {
-        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
-      })
-      Object.values(ERROR).forEach(error => {
-        hasError = hasError || errors[key][error]
-      })
-    })
-    if (!hasError && hasChanges) {
-      let showDeclarationForm = false
-      switch (depositLevel) {
-        case 'CAT_A': {
-          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
-            showDeclarationForm = true
-          break
-        }
-        case 'CAT_B': {
-          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
-            showDeclarationForm = true
-          break
-        }
-        case 'CAT_C':{
-          showDeclarationForm = true
-          break
-        }
-        default: showDeclarationForm = false
-      }
-      setEditableBoolean(DEFAULT_EDIT_STATE)
-      showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
-        : showIncreaseLimitSurityPopup()
-    }
-  }
-
-  const hasValueChanged = () => {
-    let hasChanges = false
-    Object.values(KEYS).forEach(key => {
-      Object.values(TYPES).forEach(type => {
-        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
-      })
-    })
-    return hasChanges
-  }
-
-  const openIncreasedModal = () => {
-    if (isUserInCooldown) {
-      const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
-      showDialog({
-        id: screenId,
-        status: DIALOG_STATE.FAILURE,
-        header: 'accountApi.coolDownPeriodHeader',
-        message: 'accountApi.coolDownPeriodMessage',
-        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
-      })
-    } else {
-      updateDecreaseLimitMode(false)
-      setEditableBoolean({ countLimits: true, transactionsLimits: true })
-    }
-  }
-
-  const onNavigation = () => {
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
-      {
-        clicked_item_text: 'PROCEED'
-      }
-    )
-    navigation.navigate('DrawerKycWrapper')
-  }
-
-  const showKycPendingModal = () => {
-    showDialog({
-      id: screenId,
-      status: DIALOG_STATE.FAILURE,
-      header: 'accountApi.kycPendingHeader',
-      message: 'accountApi.kycPendingIncreaseDepositLimitMessage',
-      note: null,
-      buttons: [
-        {
-          actionText: 'PROCEED',
-          action: onNavigation,
-        },
-        {
-          actionText: 'CANCEL',
-          action: () => {
-            trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
-              {
-                clicked_item_text: 'CANCEL'
-              }
-            )
-          },
-          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
-        },
-      ]
-    })
-  }
-
-  const onDecreaseLimit = () => {
-    resetEditStore()
-    if (!kycRemainingSteps.kycRemainingStep) {
-      setEditableBoolean({ countLimits: true, transactionsLimits: true })
-      updateDecreaseLimitMode(true)
-    } else {
-      showKycPendingModal()
-    }
-  }
-
-  const onIncreaseLimit = () => {
-    resetEditStore()
-    if (!kycRemainingSteps.kycRemainingStep) {
-      openIncreasedModal()
-    } else {
-      showKycPendingModal()
-    }
-  }
-
   const textUpdater = useCallback((key, type) => {
-    return useCallback((text) => {
-      handleValueChange(type, key, text)
-    }, [])
+    return (text) => {
+      store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
+    }
   }, [])
 
   const getFieldError = (key, errorType) => {
@@ -434,13 +268,171 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   ]
 
+  useEffect(() => {
+    store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
+    store.UserStore.getKycRemainingSteps()
+    return store.ResponsibleGamingStore.DepositLimitStore.clearErrors
+  }, [])
+
+  const showIncreaseLimitConfirmPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.confirmLimitChangesHeader',
+      message: 'responsibleGaming.confirmLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelButton, text: styles.CancelText },
+        },
+        {
+          actionText: 'AGREE',
+          action: () => store.ResponsibleGamingStore.DepositLimitStore.postDepositLimitData(),
+        },
+      ],
+    })
+  }
+  const showIncreaseLimitSurityPopup = () => {
+    store.ToasterStore.showDialog({
+      id: 'screenId',
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.surityLimitChangesHeader',
+      message: 'responsibleGaming.surityLimitChangesMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'OKAY',
+          action: () => showIncreaseLimitConfirmPopup(),
+        },
+      ],
+    })
+  }
+
+  const isSubmitEnabled = () => {
+    let hasError = false
+    let hasChanges = false
+
+    Object.values(KEYS).forEach(key => {
+      Object.values(TYPES).forEach(type => {
+        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
+      })
+      Object.values(ERROR).forEach(error => {
+        hasError = hasError || errors[key][error]
+      })
+    })
+
+    return !hasError && hasChanges
+  }
+
+  const saveUpdatedLimit = () => {
+    if (isSubmitEnabled()) {
+      let showDeclarationForm = false
+      if (!isDecreaseLimitMode) {
+        switch (depositLevel) {
+          case 'CAT_A': {
+            if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
+              showDeclarationForm = true
+            break
+          }
+          case 'CAT_B': {
+            if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
+              showDeclarationForm = true
+            break
+          }
+          case 'CAT_C': {
+            showDeclarationForm = true
+            break
+          }
+          default:
+            showDeclarationForm = false
+        }
+      }
+      setEditableBoolean(DEFAULT_EDIT_STATE)
+      showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
+        : showIncreaseLimitSurityPopup()
+    }
+  }
+
+  const openIncreasedModal = () => {
+    if (isUserInCooldown) {
+      const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
+      store.ToasterStore.showDialog({
+        id: screenId,
+        status: DIALOG_STATE.FAILURE,
+        header: 'accountApi.coolDownPeriodHeader',
+        message: 'accountApi.coolDownPeriodMessage',
+        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+      })
+    } else {
+      store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(false)
+      setEditableBoolean({ countLimits: true, transactionsLimits: true })
+    }
+  }
+
+  const onNavigation = () => {
+    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+      {
+        clicked_item_text: 'PROCEED'
+      }
+    )
+    navigation.navigate('DrawerKycWrapper')
+  }
+
+  const showKycPendingModal = () => {
+    store.ToasterStore.showDialog({
+      id: screenId,
+      status: DIALOG_STATE.FAILURE,
+      header: 'accountApi.kycPendingHeader',
+      message: 'accountApi.kycPendingIncreaseDepositLimitMessage',
+      note: null,
+      buttons: [
+        {
+          actionText: 'PROCEED',
+          action: onNavigation,
+        },
+        {
+          actionText: 'CANCEL',
+          action: () => {
+            trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              {
+                clicked_item_text: 'CANCEL'
+              }
+            )
+          },
+          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+        },
+      ]
+    })
+  }
+
+  const onDecreaseLimit = () => {
+    store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
+    if (!kycRemainingSteps.kycRemainingStep) {
+      setEditableBoolean({ countLimits: true, transactionsLimits: true })
+      store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(true)
+    } else {
+      showKycPendingModal()
+    }
+  }
+
+  const onIncreaseLimit = () => {
+    store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
+    if (!kycRemainingSteps.kycRemainingStep) {
+      openIncreasedModal()
+    } else {
+      showKycPendingModal()
+    }
+  }
+
   return (
     <View style={styles.ScreenContainer}>
-      { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <View style={styles.MainContainer}>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
+      {
+        (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
+          <LoadProgress visible={true}/>
+        ) : (
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
+          <ScrollView contentContainerStyle={styles.ScrollView}>
             <View style={styles.Container}>
               <View style={styles.UpperInnerContainer}>
                 <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
@@ -452,27 +444,26 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
                 </CustomTouchableOpacity>
               </View>
-              <ScrollView contentContainerStyle={styles.ScrollView}>
-                {depositLimitFields.map((item, index) => {
-                  return <ListItem key={`${index}`} {...item} />
-                })}
-              </ScrollView>
-              {(isEditable.countLimits || isEditable.transactionsLimits) && (
-                <CardView style={styles.FooterContainer}>
-                  <CustomTouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
-                    <Text style={styles.ButtonText}>SUBMIT</Text>
-                  </CustomTouchableOpacity>
-                  <Text style={styles.FooterText}>
-                    By clicking save, I confirm my self-exclusion and agree to
-                    <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-                    of Responsible Gaming
-                  </Text>
-                </CardView>
-              )}
+                {
+                  depositLimitFields.map((item, index) => <ListItem key={`${index}`} {...item} />)
+                }
             </View>
-          </KeyboardAvoidingView>
-        </View>
-      )}
+          </ScrollView>
+
+          {(isEditable.countLimits || isEditable.transactionsLimits) && (
+            <CardView style={styles.FooterContainer}>
+              <CustomTouchableOpacity disabled={!isSubmitEnabled()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !isSubmitEnabled() && styles.DisableButton]}>
+                <Text style={styles.ButtonText}>SUBMIT</Text>
+              </CustomTouchableOpacity>
+              <Text style={styles.FooterText}>
+                By clicking save, I confirm my self-exclusion and agree to
+                <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
+                of Responsible Gaming
+              </Text>
+            </CardView>
+          )}
+        </KeyboardAvoidingView>
+        )}
     </View>
   )
 })

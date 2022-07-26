@@ -97,11 +97,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.6
   } as ViewStyle,
 
-  Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
+  Rotate180: {
+    transform: [{ rotate: '180deg' }]
+  } as ViewStyle,
 
   ScrollView: {
-    padding: 2,
-    paddingBottom: 20
+    // flex: 1
   } as ViewStyle,
 
   DecreaseLimitText: {
