@@ -29,7 +29,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
   useEffect(() => {
-    store.ResponsibleGamingStore.PokerBreakStore.getTableLimitData(screenId)
+    store.ResponsibleGamingStore.TableLimitStore.getTableLimitData(screenId)
     store.ResponsibleGamingStore.PokerBreakStore.getPokerBreakData()
   }, [])
 
