@@ -10,9 +10,16 @@ import { makeStyles } from './otp-view.styles'
 const OTP_LENGTH = 6
 const OtpPlaceholder = new Array(OTP_LENGTH).fill(0).map((_, index) => index)
 
-const Otp: FunctionComponent<OtpViewProps> = observer(props => {
-
-  const { viewType = 'box', isFocused = false, onOTPFilled, message = '', autoFocussed = true, isForcedDark = false, isEmailOtp } = props
+const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
+  const {
+    viewType = 'box',
+    isFocused = false,
+    onOTPFilled,
+    message = '',
+    autoFocussed = true,
+    isForcedDark = false,
+    isEmailOtp,
+  } = props
   const { colors, isDark } = useTheme()
   const styles = isForcedDark ? makeStyles(colors, isForcedDark) : makeStyles(colors, isDark)
 
@@ -24,7 +31,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer(props => {
   const [hasFocus, setHasFocus] = useState(false)
   const [errorMsg, setErrorMsg] = useState(message)
 
-  const onTextChange = text => {
+  const onTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       if (isEmailOtp) {
         store.OtpStore.setEmailOTP(text)
@@ -55,25 +62,35 @@ const Otp: FunctionComponent<OtpViewProps> = observer(props => {
     setErrorMsg(message)
   }, [message])
 
-  useEffect(
-    React.useCallback(() => {
-      const task = InteractionManager.runAfterInteractions(() => {
-        if (autoFocussed && isFocused && otpInputRef.current) {
-          otpInputRef.current.focus()
-        }
-      })
+  useEffect(() => {
+    InteractionManager.runAfterInteractions(() => {
+      if (autoFocussed && isFocused && otpInputRef.current) {
+        handleFocusInput()
+      }
+    })
 
-      return () => task.cancel()
-    }, [isFocused]),
-  )
+  }, [isFocused])
 
-  const onFocus = () => setHasFocus(true)
+  const onFocus = () => {
+    setHasFocus(true)
+  }
 
-  const onBlur = () => setHasFocus(false)
+  const onBlur = () => {
+    setHasFocus(false)
+  }
 
-  const handleTouchStart = () => {}
+  const onLayout = () =>{
+    if(isFocused && autoFocussed){
+      handleFocusInput()
+    }
+  }
 
-  const isFocus = index => {
+  const handleFocusInput = () =>{
+    otpInputRef.current.blur()
+    otpInputRef.current.focus()
+  }
+
+  const isFocus = (index) => {
     const focusedStyle: ViewStyle = { borderColor: isDark ? colors.palette.black : colors.palette.greyBF }
     if (hasFocus && index === otp.length) {
       focusedStyle.borderColor = isDark ? colors.palette.white : colors.palette.blue04
@@ -90,6 +107,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer(props => {
     <View style={styles.NumberView}>
       <View style={styles.HiddenTextInputContainer}>
         <TextInput
+          onLayout={onLayout}
           style={styles.TextInput}
           maxLength={6}
           keyboardType="number-pad"
@@ -104,7 +122,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer(props => {
           contextMenuHidden={true}
           selectionColor={colors.palette.black0E}
           selectTextOnFocus={false}
-          onTouchStart={handleTouchStart}
+          onTouchStart={handleFocusInput}
           underlineColorAndroid={colors.palette.transparent}
           onSubmitEditing={Keyboard.dismiss}
           pointerEvents={autoFocussed ? 'none' : 'auto'}
