@@ -123,7 +123,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<Props> =
         clicked_item_text: 'Start Playing Securely',
         clicked_item_section: screenId,
       })
-      store.OtpStore.addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitLoginDetails(mobile)
     }
   }

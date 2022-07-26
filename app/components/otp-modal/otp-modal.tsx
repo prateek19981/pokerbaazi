@@ -27,10 +27,9 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
   const [visible, setVisible] = useState(enabled)
   const [otp, setOTP] = useState('')
   const [message, setMessage] = useState('')
-  const [resetOTP, setResetOTP] = useState(false)
 
   useEffect(() => {
-    return () => store.OtpStore.removeListenForOTP()
+    return () => store.OtpStore.stopListeningForOTP()
   }, [])
 
   let timerInterval
@@ -78,11 +77,11 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
   }
 
   const onModalClose = () => {
-    store.OtpStore.removeListenForOTP()
+    store.OtpStore.stopListeningForOTP()
+    store.OtpStore.setOTP('')
     timerInterval && clearTimeout(timerInterval)
     setMessage('')
     onClose()
-    setResetOTP(prevState => !prevState)
   }
 
   return (
@@ -108,7 +107,7 @@ export const OtpModal: FunctionComponent<ModalOtpProps> = memo(props => {
           <Text style={styles.EmailMobileText}>
             Sent on {secureMobileNo(phoneNo)}{phoneNo && email && ' & '}{email && (secureMail(email))}
           </Text>
-          <OtpView isFocused={visible} onOTPFilled={otpReceived} message={message} resetOTP={resetOTP} isOpen={visible}/>
+          <OtpView isFocused={visible} onOTPFilled={otpReceived} message={message} isOpen={visible}/>
           <View style={styles.OTPTextContainer}>
             {timerValue > 0 ? (
               <View style={styles.TimerContainer}>

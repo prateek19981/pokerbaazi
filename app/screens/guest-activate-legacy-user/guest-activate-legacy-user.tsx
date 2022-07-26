@@ -43,7 +43,6 @@ const signInConstraints = {
 
 export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUserProps> = ({ route, navigation }) => {
   const store = useStores()
-  const { addListenForOTP } = store.OtpStore
 
   const { activateCreds } = route.params
   const {
@@ -74,7 +73,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
     if (error?.mobile) {
       setErrorMsgForMobile(error.mobile[0])
     } else {
-      addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitDetails(mobile)
     }
   }

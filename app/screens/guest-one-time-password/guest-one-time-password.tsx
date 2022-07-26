@@ -171,7 +171,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }, [timerValue])
 
   useEffect(() => {
-    return () => store.OtpStore.removeListenForOTP()
+    return () => store.OtpStore.stopListeningForOTP()
   }, [])
 
   const onResendOtpPress = () => {

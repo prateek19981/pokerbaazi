@@ -8,18 +8,18 @@ import { Snackbar } from './component/snackbar/snackbar'
 import { DialogWithView } from './component/dialog-with-view/dialog-with-view'
 
 export const Toaster: FunctionComponent = observer(() => {
-  const rootStore = useStores()
-  const { snackbars, dialogs, removeDialog, removeSnackbar, dialogsWithView, removeDialogWithView } = rootStore.ToasterStore
+  const store = useStores()
+  const { snackbars, dialogs, dialogsWithView } = store.ToasterStore
   return (
     <>
       {snackbars.map(t => (
-        <Snackbar key={t.id} remove={() => removeSnackbar(t.id)} {...t}/>
+        <Snackbar key={t.id} remove={() => store.ToasterStore.removeSnackbar(t.id)} {...t}/>
       ))}
       {dialogs.map(d => (
-        <Dialog key={d.id} remove={() => removeDialog(d.id)} {...d}/>
+        <Dialog key={d.id} remove={() => store.ToasterStore.removeDialog(d.id)} {...d}/>
       ))}
       {dialogsWithView.map(d => (
-        <DialogWithView key={d.id} remove={() => removeDialogWithView(d.id)} {...d}/>
+        <DialogWithView key={d.id} remove={() => store.ToasterStore.removeDialogWithView(d.id)} {...d}/>
       ))}
     </>
   )
