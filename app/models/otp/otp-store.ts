@@ -18,12 +18,17 @@ const OtpStore = types
     showEmailOTPOption: false,
     listenForOtp: false,
     otp: '',
+    emailOtp: '',
     isListenForOtp: false,
   }))
   .actions((self) => ({
 
     setOTP: (otp: string) => {
       self.otp = otp
+    },
+
+    setEmailOTP: (otp: string) => {
+      self.emailOtp = otp
     },
 
     setOtpError: (status = false): void => {
@@ -37,12 +42,12 @@ const OtpStore = types
   }))
   .actions((self) => ({
 
-    addListenForOTP: () => {
+    startListeningForOTP: () => {
       !self.isListenForOtp && OTPReader.startListeningForOtp(self.setOTP)
       self.isListenForOtp = true
     },
 
-    removeListenForOTP: () => {
+    stopListeningForOTP: () => {
       OTPReader.removeListener()
       self.isListenForOtp = false
       self.otp = ''
@@ -71,7 +76,7 @@ const OtpStore = types
       payload = { 'send_to': 'both', ...payload }
 
       try {
-        self.addListenForOTP()
+        self.startListeningForOTP()
         self.sendingOTP = true
         self.setListenForOtp(true)
         self.otpRequestStatus(screenId, false)

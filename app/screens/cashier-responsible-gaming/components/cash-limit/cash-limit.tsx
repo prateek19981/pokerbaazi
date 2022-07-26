@@ -28,6 +28,9 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
     defaultOption
   } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
 
+
+  const { depositLevel } = store.ResponsibleGamingStore.DepositLimitStore
+
   const [show, setShow] = useState(false)
 
   const cashLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
@@ -39,7 +42,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
   }, [])
 
   const onSetLimit = () => {
-    store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.postCashLimitData(screenId)
+    store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.postCashLimitData(screenId,depositLevel)
   }
 
   const isButtonDisabled = defaultOption.value === selectedOption.value

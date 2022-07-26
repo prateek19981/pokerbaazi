@@ -43,7 +43,6 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
 
   const store = useStores()
   const authDetails = store.AuthStore
-  const { addListenForOTP } = store.OtpStore
   const [emailUsername, setEmailUsername] = useState('')
   const [password, setPassword] = useState('')
   const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
@@ -70,7 +69,7 @@ export const PokerSchoolGuestLoginCredentials: React.FunctionComponent<LoginCred
         setErrorMsgForPassword(error.password[0])
       }
     } else {
-      addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitLoginDetails(emailUsername, password)
       trackCustomEventFirebase(TRACK_EVENTS.LOGIN_EMAIL_DETAILS_ENTERED, store.AuthStore,
         {

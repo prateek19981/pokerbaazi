@@ -1,9 +1,10 @@
-const { exec } = require('child_process')
-const fs = require('fs')
-const path = require('path')
-const chalk = require('chalk')
-const inquirer = require('inquirer')
+import inquirer from 'inquirer'
+import { exec } from 'child_process'
+import fs from 'fs'
+import path from 'path'
+import chalk from 'chalk'
 
+const __dirname = path.dirname('./') + '/new-poker-base'
 const sourceSplashScreen = path.resolve(__dirname, '../assets/splash-screen.png')
 const sourceSchoolSplashScreen = path.resolve(__dirname, '../assets/splash-screen-school.png')
 const sourceFreeSplashScreen = path.resolve(__dirname, '../assets/splash-screen-free.png')

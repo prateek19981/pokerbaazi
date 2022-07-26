@@ -5,7 +5,7 @@ import { getAvatarId, getQueryString, modifyCardsValue } from '@utils'
 import { API_PATH, API_OK } from '../network/api-constants'
 
 const cache = {}
-const CACHE_AGE = 20 * 60
+const CACHE_AGE = 20 * 60 * 1000
 
 export class GetWinnersUser implements BaseApiHandler {
   /**
@@ -14,11 +14,10 @@ export class GetWinnersUser implements BaseApiHandler {
    */
 
   async invoke(params: []): Promise<APIResult> {
-    // TODO: define request type.
     const queryString = getQueryString(params)
 
     const cachedData = cache[queryString]
-    if (cachedData && (Date.now() - cachedData.cachedTime) / 1000 < CACHE_AGE) {
+    if (cachedData && (Date.now() - cachedData.cachedTime) < CACHE_AGE) {
       return { kind: cachedData.kind, msg: cachedData.msg }
     } else {
       const result = await ApiService.getInstance().get(`${API_PATH.RETRIEVE_WINNERS_DETAIL}?${queryString}`, {
@@ -45,7 +44,7 @@ export class GetWinnersUser implements BaseApiHandler {
       fullName: data.full_name,
       image: getAvatarId(data.image || 0),
       location: data.location || "-",
-      mobile: mobile,
+      mobile,
       regDate: data.reg_date || "-",
       totalWinnings: data.total_winnings || 0,
       tournamentsWon: data.tournament_won || 0,

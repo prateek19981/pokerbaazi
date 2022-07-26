@@ -57,10 +57,10 @@ export const OFCLimitModel = types
       self.selectedOption = value
     },
 
-    postOFCLimitData: flow(function* (screenId: string) {
-      if (self.isCoolDown) {
+    postOFCLimitData: flow(function* (screenId: string, depositLevel: string) {
+      if (self.isCoolDown && depositLevel==='CAT_C') {
         self.onCancelClick()
-        const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+        const coolDownDays = (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.FAILURE,

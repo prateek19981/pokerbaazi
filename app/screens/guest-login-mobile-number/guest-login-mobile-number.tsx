@@ -123,7 +123,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         clicked_item_text: 'Start Playing Securely',
         clicked_item_section: screenId,
       })
-      store.OtpStore.addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitLoginDetails(mobile)
     }
   }

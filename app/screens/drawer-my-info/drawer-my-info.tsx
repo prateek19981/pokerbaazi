@@ -287,9 +287,9 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
         <OtpView isFocused={visible}
           onOTPFilled={otpReceived}
           message={message}
-          resetOTP={false}
           isOpen={visible}
-          autoFocussed={false} />
+          autoFocussed={false}
+        />
         {
           showEmailOTPOption ? (
             <View>
@@ -298,9 +298,10 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
               <OtpView isFocused={visible}
                 onOTPFilled={emailOtpReceived}
                 message={message}
-                resetOTP={false}
                 isOpen={visible}
-                autoFocussed={false} />
+                autoFocussed={false}
+                isEmailOtp={true}
+              />
             </View>
           ) : null
         }
@@ -385,7 +386,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
         setIsLoadingProfileDetails(true)
         await store.ChangePasswordStore.getPasswordStatus()
         await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await store.UserStore.getKycRemainingSteps(screenId)
+        await store.UserStore.getKycRemainingSteps()
         setIsLoadingProfileDetails(false)
       })()
     })

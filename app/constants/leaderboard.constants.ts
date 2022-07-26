@@ -1,4 +1,4 @@
 export enum LeaderboardGameType {
-  Tournament = 'tournament',
-  Cash = 'cash',
+  TournamentLeaderboard = 'tournament',
+  CashLeaderboard = 'cash',
 }

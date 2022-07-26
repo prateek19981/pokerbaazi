@@ -121,7 +121,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
     setLoading(true)
     await store.LeaderboardStore.getLeaderboardWinningLedger(0)
     await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
-    await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Cash)
+    await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
     setLoading(false)
   }).current
 

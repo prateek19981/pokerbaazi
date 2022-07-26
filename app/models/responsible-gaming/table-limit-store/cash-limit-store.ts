@@ -54,9 +54,9 @@ export const CashLimitModel = types
       self.selectedOption = value
     },
 
-    postCashLimitData: flow(function* (screenId: string) {
-      if (self.isCoolDown) {
-        const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+    postCashLimitData: flow(function* (screenId: string, depositLevel: string) {
+      if (self.isCoolDown && depositLevel==='CAT_C') {
+        const coolDownDays =  (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
         self.onCancelClick()
         self.rootStore.ToasterStore.showDialog({
           id: screenId,

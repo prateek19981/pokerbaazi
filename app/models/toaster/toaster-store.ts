@@ -42,9 +42,9 @@ interface DialogMessageItem {
 }
 
 interface DialogData {
-  id: string,
+  id?: string,
   status: string,
-  header: string,
+  header?: string,
   message?: string,
   messageList?: DialogMessageItem[],
   note?: string,
@@ -74,145 +74,135 @@ interface DialogWithViewOptions {
   priority?: string
 }
 
+const toasterActions = self => ({
+  addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
+    const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
+    if (alreadyExistIndex === -1) {
+      const id = generateID()
+      self.snackbars = [...self.snackbars, { id, message, status, autoHide, duration }]
+      return id
+    } else {
+      return ''
+    }
+  },
+
+  removeSnackbar: id => {
+    self.snackbars = self.snackbars.filter(s => s.id !== id)
+  },
+
+  addDialog: (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style) => {
+    const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
+    if (alreadyExistIndex === -1) {
+      const id = generateID()
+      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style }]
+      return id
+    } else {
+      return ''
+    }
+  },
+
+  removeDialog: id => {
+    self.dialogs = self.dialogs.filter(d => d.id !== id)
+  },
+
+  addDialogWithView: (header: string, status: string, note: string, buttons, style, renderCustomView) => {
+    const alreadyExistIndex = self.dialogsWithView.findIndex((d) => (d.header === header))
+    if (alreadyExistIndex === -1) {
+      const id = generateID()
+      self.dialogsWithView = [...self.dialogsWithView, {
+        id,
+        status,
+        header,
+        note,
+        buttons,
+        style,
+        renderCustomView,
+      }]
+      return id
+    } else {
+      return ''
+    }
+  },
+
+  removeDialogWithView: id => {
+    self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
+  },
+
+  showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
+    let {
+      header,
+      status,
+      note,
+      buttons,
+      style = {},
+      dynamicValues = {},
+      renderCustomView = null,
+    } = data || {}
+    const { translate = true, priority = '' } = option || {}
+    const stack = self.rootStore.NavigationState?.state?.routeNames
+    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+      return null
+    }
+    if (translate) {
+      header = getTranslation(header)
+      note = getTranslation(note)
+    }
+    const headerText = updateDynamicValues(header, dynamicValues['header'])
+    const noteText = updateDynamicValues(note, dynamicValues['note'])
+    self.addDialogWithView(headerText, status, noteText, buttons, style, renderCustomView)
+  },
+
+  showSnackbar: (data: SnackbarData, option: SnackbarOptions = {}) => {
+    let { status, error, dynamicValues = {} } = data
+    const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
+    const stack = self.rootStore.NavigationState?.state?.routeNames
+    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+      return null
+    }
+    if (error) {
+      if (translate) {
+        error = getTranslation(error)
+      }
+      const updatedMessage = updateDynamicValues(error, dynamicValues)
+      self.addSnackbar(updatedMessage, status, autoHide, duration)
+    }
+  },
+
+  showDialog: (data: DialogData, option: DialogOptions = {}) => {
+    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList } = data || {}
+    const { translate = true, priority = '' } = option || {}
+    const stack = self.rootStore.NavigationState?.state?.routeNames
+    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+      return null
+    }
+    if (message) {
+      if (translate) {
+        header = getTranslation(header)
+        message = getTranslation(message)
+        note = getTranslation(note)
+      }
+      const headerText = updateDynamicValues(header, dynamicValues['header'])
+      const messageText = updateDynamicValues(message, dynamicValues['message'])
+      const noteText = updateDynamicValues(note, dynamicValues['note'])
+      self.addDialog(headerText, messageText, status, noteText, buttons, style)
+    } else if (messageList) {
+      self.addDialog(header, messageList, status, note, buttons, style)
+    }
+  }
+})
+
+export const ToasterModel = types.model('ToasterStore')
+  .extend(withRootStore)
+  .actions(toasterActions)
+  .volatile(() => ({
+    snackbars: [],
+    dialogs: [],
+    dialogsWithView: [],
+  }))
+
 export interface SnackbarOptions {
   translate?: boolean,
   autoHide?: boolean,
   duration?: number,
   priority?: string
 }
-
-export const ToasterModel = types
-  .model('ToasterStore')
-  .extend(withRootStore)
-  .volatile(() => ({
-    snackbars: [],
-    dialogs: [],
-    dialogsWithView: [],
-  }))
-  .actions((self) => {
-    const addSnackbar = (message: string, status: string, autoHide: boolean, duration: number) => {
-      const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
-      if (alreadyExistIndex === -1) {
-        const id = generateID()
-        self.snackbars = [...self.snackbars, { id, message, status, autoHide, duration }]
-        return id
-      } else {
-        return ''
-      }
-    }
-
-    const removeSnackbar = id => {
-      self.snackbars = self.snackbars.filter(s => s.id !== id)
-    }
-
-    const addDialog = (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style) => {
-      const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
-      if (alreadyExistIndex === -1) {
-        const id = generateID()
-        self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style }]
-        return id
-      } else {
-        return ''
-      }
-    }
-
-    const removeDialog = id => {
-      self.dialogs = self.dialogs.filter(d => d.id !== id)
-    }
-
-    const addDialogWithView = (header: string, status: string, note: string, buttons, style, renderCustomView) => {
-      const alreadyExistIndex = self.dialogsWithView.findIndex((d) => (d.header === header))
-      if (alreadyExistIndex === -1) {
-        const id = generateID()
-        self.dialogsWithView = [...self.dialogsWithView, {
-          id,
-          status,
-          header,
-          note,
-          buttons,
-          style,
-          renderCustomView,
-        }]
-        return id
-      } else {
-        return ''
-      }
-    }
-
-    const removeDialogWithView = id => {
-      self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
-    }
-
-    const showDialogWithView = (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
-      let {
-        header,
-        status,
-        note,
-        buttons,
-        style = {},
-        dynamicValues = {},
-        renderCustomView = null,
-      } = data || {}
-      const { translate = true, priority = '' } = option || {}
-      const stack = self.rootStore.NavigationState?.state?.routeNames
-      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
-        return null
-      }
-      if (translate) {
-        header = getTranslation(header)
-        note = getTranslation(note)
-      }
-      const headerText = updateDynamicValues(header, dynamicValues['header'])
-      const noteText = updateDynamicValues(note, dynamicValues['note'])
-      addDialogWithView(headerText, status, noteText, buttons, style, renderCustomView)
-    }
-
-    const showSnackbar = (data: SnackbarData, option: SnackbarOptions = {}) => {
-      let { status, error, dynamicValues = {} } = data
-      const { autoHide = true, duration = SnackbarDuration.MEDIUM, translate = true, priority = '' } = option || {}
-      const stack = self.rootStore.NavigationState?.state?.routeNames
-      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
-        return null
-      }
-      if (error) {
-        if (translate) {
-          error = getTranslation(error)
-        }
-        const updatedMessage = updateDynamicValues(error, dynamicValues)
-        addSnackbar(updatedMessage, status, autoHide, duration)
-      }
-    }
-
-    const showDialog = (data: DialogData, option: DialogOptions = {}) => {
-      let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList } = data || {}
-      const { translate = true, priority = '' } = option || {}
-      const stack = self.rootStore.NavigationState?.state?.routeNames
-      if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
-        return null
-      }
-      if (message) {
-        if (translate) {
-          header = getTranslation(header)
-          message = getTranslation(message)
-          note = getTranslation(note)
-        }
-        const headerText = updateDynamicValues(header, dynamicValues['header'])
-        const messageText = updateDynamicValues(message, dynamicValues['message'])
-        const noteText = updateDynamicValues(note, dynamicValues['note'])
-        addDialog(headerText, messageText, status, noteText, buttons, style)
-      } else if (messageList) {
-        addDialog(header, messageList, status, note, buttons, style)
-      }
-    }
-
-    return {
-      showSnackbar,
-      removeSnackbar,
-      removeDialog,
-      showDialog,
-      showDialogWithView,
-      removeDialogWithView,
-    }
-  })
-
-export type ToastStoreType = typeof ToasterModel.Type;

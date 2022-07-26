@@ -3,21 +3,12 @@ import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-nativ
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  HeaderAddCashButton,
-  IconAvatar,
-  LoadProgress,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CardView, CustomImage, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, Device } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from '../lobby-winners/lobby-winners.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export interface LobbyWinnersInterface {}
 
@@ -29,7 +20,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const flatlistRef = React.useRef(null)
+  const flatListRef = React.useRef(null)
   const [refreshing, setRefreshing] = useState(false)
   const [isScrollLoading, setIsScrollLoading] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -52,9 +43,9 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   }, [])
 
   useEffect(() => {
-    return navigation.addListener('tabPress', () => {
+    return navigation.addListener('tabPress' as any, () => {
       if (winnersList?.length && store.NavigationState.currentRouteName !== 'Winners') {
-        flatlistRef?.current && flatlistRef.current.scrollToIndex({ index: 0 })
+        flatListRef?.current && flatListRef.current.scrollToIndex({ index: 0 })
       }
     })
   }, [navigation])
@@ -193,7 +184,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
           : (
             <FlatList
               data={winnersList}
-              ref={flatlistRef}
+              ref={flatListRef}
               getItemLayout={getItemLayout}
               renderItem={tourneyWinners}
               keyExtractor={(item, index) => String(index)}

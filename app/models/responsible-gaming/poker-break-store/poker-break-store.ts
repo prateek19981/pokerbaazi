@@ -25,7 +25,9 @@ const PokerBreakStore = types
     isOtpVerifying: false,
     isOtpVerified: false,
     isSelfExcluded: false,
-    selectedOption: { label: '', value: '' }
+    selectedOption: { label: '', value: '' },
+    deleteAccount: false,
+    selfExclusionDate: null
   }))
   .actions((self) => {
     const updatePokerBreakData = (pokerStoreData) => {
@@ -38,6 +40,14 @@ const PokerBreakStore = types
 
     const updateSelfExclusionStatus = (status: boolean) => {
       self.isSelfExcluded = status
+    }
+
+    const updateSelfExclusionDate = (date) => {
+      self.selfExclusionDate = date
+    }
+
+    const updateDeleteAccountState = (status: boolean) => {
+      self.deleteAccount = status
     }
 
     const onCancelClick = () => {
@@ -75,11 +85,19 @@ const PokerBreakStore = types
         if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
           self.rootStore.OtpStore.setOtpError(true)
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'selfExclusionFailed',
-            sentryLogText: 'putResponsibleGamingData',
-          })
+          if (error.code === ERROR_CODES.POKER_BREAK_LIMIT_EXCEEDED) {
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'pokerBreakLimitExceeded',
+              sentryLogText: 'putResponsibleGamingData',
+            })
+          } else {
+            self.rootStore.showApiError({
+              error,
+              defaultError: 'selfExclusionFailed',
+              sentryLogText: 'putResponsibleGamingData',
+            })
+          }
         }
       }
     })
@@ -90,7 +108,9 @@ const PokerBreakStore = types
       getPokerBreakData,
       postPokerBreakData,
       onCancelClick,
-      updateSelfExclusionStatus
+      updateSelfExclusionStatus,
+      updateSelfExclusionDate,
+      updateDeleteAccountState
     }
   })
 

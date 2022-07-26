@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useCallback, useEffect, useState } from 'react'
-import { Alert, Text, View } from 'react-native'
+import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText, ScreenHeader, OtpModal } from '@components'
+import { CardView, CustomPicker, CustomTouchableOpacity, DatePicker, PickerText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
@@ -25,32 +25,32 @@ interface SelfExclusionProps {
 
 export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((props) => {
 
+  const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { route } = props
-  const deleteAccount = route?.params?.deleteAccount || false
-  const buttonText = deleteAccount ? 'GET OTP & DELETE ACCOUNT' : 'GET OTP & SELF EXCLUDE'
+  const { deleteAccount, updateDeleteAccountState } = store.ResponsibleGamingStore.PokerBreakStore
 
-  const [date, setDate] = useState(null)
+  const buttonText = route?.params?.deleteAccount ? 'GET OTP & DELETE ACCOUNT' : 'GET OTP & SELF EXCLUDE'
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
   const [isButtonClickable, setIsButtonClickable] = useState(false)
 
-  const store = useStores()
   const {
     pokerBreakOptionList,
     selectedOption,
     isSelfExcluded,
-    updateSelfExclusionStatus,
     isOtpVerified,
+    selfExclusionDate,
+    updateSelfExclusionDate
   } = store.ResponsibleGamingStore.PokerBreakStore
 
-  const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !date)
+  const isButtonDisabled = !selectedOption.value || (selectedOption.value === CUSTOM && !selfExclusionDate)
 
   const authDetails = store.AuthStore
-  const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
+  const { sendingOTP, isOtpRequesting } = store.OtpStore
   const { personalInformation } = store.UserStore
   const items = pokerBreakOptionList.map(({ label, value }) => ({ label, value }))
 
@@ -68,6 +68,8 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
 
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
+    updateDeleteAccountState(route?.params?.deleteAccount)
+
     return () => {
       store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
     }
@@ -131,31 +133,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     // store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date))
   }
 
-  const onOTPSubmit = (otp) => {
-    if (otp) {
-      if (deleteAccount) {
-        Alert.alert(
-          "Hold on!",
-          "Are you sure you want to delete your account?", [
-            {
-              text: "YES",
-              style: "destructive",
-              onPress: () => store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date), otp)
-            },
-            {
-              text: "Cancel",
-              onPress: () => null,
-              style: "cancel"
-            }
-          ]
-        )
-      } else {
-        store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date), otp)
-      }
-    }
-    // otp && postPokerBreakData(screenId, dateFormatToSave(date), otp)
-  }
-
   useEffect(() => {
     if (isSelfExcluded) {
       showSuccessPopup()
@@ -163,7 +140,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   }, [isSelfExcluded])
 
   useEffect(() => {
-    isOtpVerified && store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(date))
+    isOtpVerified && store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(screenId, dateFormatToSave(selfExclusionDate))
   }, [isOtpVerified])
 
   useEffect(() => {
@@ -178,7 +155,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
       const [amount, unit] = selectedOption.label.split(' ')
       tillDate = addWithDate(null, amount, unit, DATE_FORMAT.YYYY_MM_DD)
     } else if (isDatePicked) {
-      tillDate = dateFormatToShown(date)
+      tillDate = dateFormatToShown(selfExclusionDate)
     }
     return tillDate
   }
@@ -186,6 +163,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const valueToBeTexted = () => {
     const tillDate = dateTillExclusion()
     return tillDate ? `You will be restricted from playing till ${tillDate}` : ''
+  }
+
+  const setSelfExclusionDate = (date) => {
+    updateSelfExclusionDate(date)
   }
 
   useEffect(() => {
@@ -218,9 +199,9 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         }
         <Text style={styles.DescriptionText}>{valueToBeTexted()}</Text>
         <DatePicker
-          date={date || new Date()}
+          date={selfExclusionDate || new Date()}
           showPicker={showDatePicker}
-          onDateChange={setDate}
+          onDateChange={setSelfExclusionDate}
           onDone={onDatePicked}
           minDate={new Date()}
           onBackDropOrCancel={onBackDropOrCancelDatePicker}
@@ -234,15 +215,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         of Responsible Gaming
         </Text>
       </CardView>
-      <OtpModal
-        enabled={isOTPDialogOpen[screenId]}
-        phoneNo={String(personalInformation.mobile)}
-        email={personalInformation.email}
-        onOTPSubmit={onOTPSubmit}
-        onResend={otpRequest}
-        onClose={() => store.OtpStore.toggleOTPDialog(screenId, false)}
-        isIncorrectOtp={otpError}
-      />
       {
         !deleteAccount ? (
           <>
