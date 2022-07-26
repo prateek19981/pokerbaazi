@@ -20,23 +20,21 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
-  const { getPokerBreakData, selfExclusionDate, deleteAccount } = rootStore.ResponsibleGamingStore.PokerBreakStore
-  const { showDialog } = rootStore.ToasterStore
-  const { isOTPDialogOpen, otpError } = rootStore.OtpStore
-  const { personalInformation } = rootStore.UserStore
-  const { sendingOTP } = rootStore.OtpStore
+  const store = useStores()
+  const { selfExclusionDate, deleteAccount } = store.ResponsibleGamingStore.PokerBreakStore
+  const { isOTPDialogOpen, otpError } = store.OtpStore
+  const { personalInformation } = store.UserStore
+  const { sendingOTP } = store.OtpStore
 
   const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
   useEffect(() => {
-    getTableLimitData(screenId)
-    getPokerBreakData(screenId)
+    store.ResponsibleGamingStore.PokerBreakStore.getTableLimitData(screenId)
+    store.ResponsibleGamingStore.PokerBreakStore.getPokerBreakData()
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog({
+    store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.responsibleGamingInfoHeader',
@@ -53,7 +51,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
             {
               text: "YES",
               style: "destructive",
-              onPress: () => rootStore.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
+              onPress: () => store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
             },
             {
               text: "Cancel",
@@ -63,8 +61,8 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
           ]
         )
       }
-       else {
-        rootStore.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
+      else {
+        store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
       }
     }
   }
@@ -73,7 +71,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
     let sentTo
     personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
     const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
-    !sendingOTP && rootStore.OtpStore.requestOtp(selfExclusionScreenId, payload)
+    !sendingOTP && store.OtpStore.requestOtp(selfExclusionScreenId, payload)
   }
 
   return (
@@ -93,7 +91,7 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         email={personalInformation.email}
         onOTPSubmit={onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => rootStore.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
+        onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
         isIncorrectOtp={otpError}
       />
     </View>

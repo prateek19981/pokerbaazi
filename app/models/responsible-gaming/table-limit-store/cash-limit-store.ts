@@ -5,10 +5,12 @@ import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 import { withRootStore } from '../../extensions/with-root-store'
+import { withEnvironment } from '../../extensions/with-environment'
 
 export const CashLimitModel = types
   .model('CashLimitStore')
   .extend(withRootStore)
+  .extend(withEnvironment)
   .volatile(() => ({
     cashLimitOptionList: [],
     defaultOption: { value: '', label: '' },
@@ -55,8 +57,8 @@ export const CashLimitModel = types
     },
 
     postCashLimitData: flow(function* (screenId: string, depositLevel: string) {
-      if (self.isCoolDown && depositLevel==='CAT_C') {
-        const coolDownDays =  (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
+      if (self.isCoolDown && depositLevel === 'CAT_C') {
+        const coolDownDays = (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
         self.onCancelClick()
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
@@ -73,6 +75,7 @@ export const CashLimitModel = types
       self.isLoading = true
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
+        self.env.lobbyConnector.updateResponsibleGamingData()
         self.isLoading = false
         Logger.log('self.selectedOption', self.selectedOption)
         self.defaultOption = { ...self.selectedOption }

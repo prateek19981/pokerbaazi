@@ -172,8 +172,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   useEffect(() => {
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(deleteAccount ? DELETE_ACCOUNT_OPTION : DEFAULT_OPTION)
     if (deleteAccount) {
-      const { getPokerBreakData } = store.ResponsibleGamingStore.PokerBreakStore
-      getPokerBreakData(screenId)
+      store.ResponsibleGamingStore.PokerBreakStore.getPokerBreakData()
     }
     return () => {
       store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)

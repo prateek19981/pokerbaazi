@@ -4,7 +4,7 @@ import { Api } from '../../../services/account-api/network/api'
 import { DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
-import { cooldownDaysCalculator, DATE_FORMAT, getFormattedDate } from '@utils'
+import { cooldownDaysCalculator } from '@utils'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -30,11 +30,11 @@ const errors = types.model('errors', {
   depositLimitAmount: errorTypes,
 })
 
-const DepositLimitStore = types
+export const DepositLimitModel = types
   .model('DepositLimitStore', {
     originalStore: depositStore,
     editStore: depositStore,
-    errors: errors,
+    errors,
     updatedDate: types.string,
     isWinningPlayer: types.boolean,
   })
@@ -195,7 +195,7 @@ const DepositLimitStore = types
       }
     })
 
-    const updateDepositLimit= flow(function *(updatedLimit:any) {
+    const updateDepositLimit = flow(function *(updatedLimit:any) {
       try {
         const payload = {
           daily_amt_limit: updatedLimit['Transaction amount/day'],
@@ -241,7 +241,6 @@ const DepositLimitStore = types
       const WEEK_LOWER_THAN_PER_DAY = 'weekLowerThanPerDay'
       const MONTH_LOWER_THAN_WEEK = 'monthLowerThanWeek'
       const minValue = 0
-      const maxValue = 1000000
       const config = {
         numberOfTransactions: {
           NUMBER_OF_DAY_IN_WEEK: (depositLevel === 'CAT_C' ? 6 : 7),
@@ -369,5 +368,3 @@ const DepositLimitStore = types
       resetEditStore,
     }
   })
-
-export default DepositLimitStore
