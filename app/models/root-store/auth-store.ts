@@ -442,6 +442,7 @@ const authSessionActions = (self) => ({
     self.rootStore.FTDBonusStore.clearFtdData()
     self.rootStore.WalletTransactionStore.clearTransactionsData()
     self.rootStore.PaymentStore.clearPaymentData()
+    self.rootStore.OtpStore.clearOtpData()
     self.rootStore.BiometricsStore.toggleBiometrics(false, false)
     self.rootStore.PokerTables.exitAllTables(false)
   }),
