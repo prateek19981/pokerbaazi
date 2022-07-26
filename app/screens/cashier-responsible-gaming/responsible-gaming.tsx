@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Alert } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, OtpModal, ScreenHeader } from '@components'
@@ -9,10 +9,9 @@ import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 import { makeStyles } from './responsible-gaming.styles'
-import { DATE_FORMAT, formatDate } from '@utils'
+import { selfExclusionScreenId } from './components/self-exclusion/self-exclusion'
 
 const screenId = 'ResponsibleGaming'
-const selfExclusionScreenId = 'SelfExclusion'
 
 export interface ResponsibleGamingProps {}
 
@@ -21,12 +20,10 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { selfExclusionDate, deleteAccount } = store.ResponsibleGamingStore.PokerBreakStore
+  const { isPokerBreakRequestInProgress } = store.ResponsibleGamingStore.PokerBreakStore
   const { isOTPDialogOpen, otpError } = store.OtpStore
   const { personalInformation } = store.UserStore
   const { sendingOTP } = store.OtpStore
-
-  const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
   useEffect(() => {
     store.ResponsibleGamingStore.TableLimitStore.getTableLimitData(screenId)
@@ -40,31 +37,6 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
       header: 'accountApi.responsibleGamingInfoHeader',
       message: 'accountApi.responsibleGamingInfoMessage',
     })
-  }
-
-  const onOTPSubmit = (otp) => {
-    if (otp) {
-      if (deleteAccount) {
-        Alert.alert(
-          "Hold on!",
-          "Are you sure you want to delete your account?", [
-            {
-              text: "YES",
-              style: "destructive",
-              onPress: () => store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
-            },
-            {
-              text: "Cancel",
-              onPress: () => null,
-              style: "cancel"
-            }
-          ]
-        )
-      }
-      else {
-        store.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
-      }
-    }
   }
 
   const otpRequest = () => {
@@ -89,10 +61,11 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         enabled={isOTPDialogOpen[selfExclusionScreenId]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
-        onOTPSubmit={onOTPSubmit}
+        onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
         onResend={otpRequest}
         onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
         isIncorrectOtp={otpError}
+        isLoading={isPokerBreakRequestInProgress}
       />
     </View>
   )
