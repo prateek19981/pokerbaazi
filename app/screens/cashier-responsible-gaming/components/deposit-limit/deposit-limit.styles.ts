@@ -251,4 +251,45 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelText: {
     color: colors.palette.greyFC
   } as TextStyle,
+
+  PopUpContent: {
+    padding: 15,
+    paddingBottom: 5,
+    width: '100%',
+    // flexDirection: 'col',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+  PopUpRowView: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.blueF4,
+    marginVertical: 2,
+    width: '100%'
+  },
+  PopUpFirstColumnHeader: {
+    width: '50%',
+    borderTopLeftRadius: 4,
+    padding: 5,
+  },
+  PopUpSecondColumnHeader: {
+    width: '20%',
+    padding: 5,
+  },
+  PopUpThirdColumnHeader: {
+    width: '30%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  },
+  PopUpTwoColumnHeader: {
+    width: '40%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  },
+  PopUpHeaderText: {
+    color: colors.palette.black80, fontSize: 12, fontFamily: fonts.regular, alignSelf: 'flex-start', paddingLeft: 6,
+  },
+  PopUpMessage: {
+    color: colors.palette.greyFC, fontSize: 14, fontFamily: fonts.regular, alignSelf: 'center', paddingVertical: 6, textAlign:'center'
+  },
+
 })

@@ -213,7 +213,10 @@ const depositLimitActions = self => ({
     const WEEK_LOWER_THAN_PER_DAY = 'weekLowerThanPerDay'
     const MONTH_LOWER_THAN_WEEK = 'monthLowerThanWeek'
     const minValue = 0
-    const config = {
+    const config = (depositLevel === 'CAT_A') ? self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catA
+      : (depositLevel === 'CAT_B') ? self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catB
+          : self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catC
+    /* {
       numberOfTransactions: {
         NUMBER_OF_DAY_IN_WEEK: (depositLevel === 'CAT_C' ? 6 : 7),
         NUMBER_OF_DAY_IN_MONTH: (depositLevel === 'CAT_C' ? 24 : 30),
@@ -226,7 +229,7 @@ const depositLimitActions = self => ({
         NUMBER_OF_WEEK_IN_MONTH: 4,
         maxValue: 1000000
       },
-    }
+    } */
     const maxLosingPlayer = {
       limitPerTransaction: 75000,
       limitPerDay: 150000
@@ -283,7 +286,8 @@ const depositLimitActions = self => ({
     } else {
       switch (id) {
         case LIMIT_PER_TRANSACTION:
-          if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerTransaction)) {
+          //if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerTransaction)) {
+          if (newValue <= config[name].maxValue) {
             limitPerTransaction[name] = newValue.toString()
             if (newValue > limitPerDay[name]) {
               limitPerDay[name] = newValue.toString()
@@ -294,7 +298,8 @@ const depositLimitActions = self => ({
           }
           break
         case LIMIT_PER_DAY:
-          if (newValue <= (!self.isWinningPlayer && name !== 'numberOfTransactions' ? maxLosingPlayer.limitPerDay : config[name].maxValue)) {
+          //if (newValue <= (!self.isWinningPlayer && name !== 'numberOfTransactions' ? maxLosingPlayer.limitPerDay : config[name].maxValue)) {
+          if (newValue <= config[name].maxValue) {
             limitPerDay[name] = newValue.toString()
             limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
             limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()

@@ -1,10 +1,18 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
+import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS, Device } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  cooldownDaysCalculator,
+  ScrollView,
+  trackCustomEventFirebase,
+  TRACK_EVENTS,
+  Device,
+  transformDateTime, DATE_FORMAT,
+} from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import {
@@ -217,8 +225,77 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     return store.ResponsibleGamingStore.DepositLimitStore.clearErrors
   }, [])
 
+  const renderPopUpForDepositLimitChanges = () => {
+    console.log(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+      editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT])
+    return (
+      <View style={styles.PopUpContent}>
+        <Text style={styles.PopUpMessage}>You have made the following changes in deposit limit, please click on agree button to confirm the same.</Text>
+        {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] && <View style={styles.PopUpRowView}>
+          <View style={styles.PopUpFirstColumnHeader}>
+            <Text style={styles.PopUpHeaderText}>Limit/Transaction</Text>
+          </View>
+          <View style={styles.PopUpTwoColumnHeader}>
+            <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+          </View>
+        </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+          editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+        </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+            editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Week</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+          </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+            editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+          </View>}
+      </View>
+    )
+  }
+
   const showIncreaseLimitConfirmPopup = () => {
-    store.ToasterStore.showDialog({
+    store.ToasterStore.showDialogWithView({
       id: 'screenId',
       status: DIALOG_STATE.REQUESTED,
       header: 'responsibleGaming.confirmLimitChangesHeader',
@@ -234,6 +311,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           action: () => store.ResponsibleGamingStore.DepositLimitStore.postDepositLimitData(),
         },
       ],
+      renderCustomView: renderPopUpForDepositLimitChanges,
     })
   }
   const showIncreaseLimitSurityPopup = () => {
