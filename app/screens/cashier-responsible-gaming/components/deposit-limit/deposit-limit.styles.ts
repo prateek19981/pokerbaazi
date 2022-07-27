@@ -12,8 +12,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
-  FullFlex: {
-    flex: 1,
+  ScrollView: {
+    flexGrow: 1
   } as ViewStyle,
 
   KeyboardAvoidingView: {
