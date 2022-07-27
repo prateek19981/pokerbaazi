@@ -311,11 +311,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     <View style={styles.Container}>
       <ScreenHeader title={'Commission'} />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
-      {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>

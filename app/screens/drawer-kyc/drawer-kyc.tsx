@@ -210,7 +210,7 @@ export const DrawerKyc: React.FunctionComponent<DrawerKycProps> = observer(() =>
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'KYC Details'} />
-      {isLoadingKycDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoadingKycDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView>
           <View style={styles.imageContainer}>
             <Image style={styles.Image} source={require('./assets/kyc.png')} resizeMode='cover' />

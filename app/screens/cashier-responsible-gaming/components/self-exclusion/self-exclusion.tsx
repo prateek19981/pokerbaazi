@@ -6,7 +6,7 @@ import {
   CardView,
   CustomPicker,
   CustomTouchableOpacity,
-  DatePicker,
+  DatePicker, LoadProgress,
   OtpModal,
   PickerText,
   ScreenHeader,
@@ -42,6 +42,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   const [isDatePicked, setIsDatePicked] = useState(false)
   const [showDatePicker, setShowDatePicker] = useState(false)
   const [show, setShow] = useState(false)
+  const [isLoading, setLoading] = useState(false)
 
   const {
     pokerBreakOptionList,
@@ -88,11 +89,12 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
     store.ResponsibleGamingStore.PokerBreakStore.updateSelectedOption(DEFAULT_OPTION)
   }
 
-  const otpRequest = () => {
-    let sentTo
-    personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
+  const otpRequest = async () => {
+    setLoading(true)
+    const sentTo = personalInformation.email ? 'both' : 'mobile'
     const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
-    !sendingOTP && store.OtpStore.requestOtp(selfExclusionScreenId, payload)
+    !sendingOTP && await store.OtpStore.requestOtp(selfExclusionScreenId, payload)
+    setLoading(false)
   }
 
   const onSubmit = () => {
@@ -145,7 +147,6 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
   return (
     <View style={styles.Container}>
       { deleteAccount ? <ScreenHeader title={'Delete Account'} /> : null }
-
       <CardView style={styles.CardView}>
         {
           !deleteAccount ? (
@@ -212,6 +213,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
           />
         )
       }
+      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />) : null}
     </View>
   )
 })

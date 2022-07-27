@@ -158,7 +158,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <>{freeQuizzes?.length > 0 &&
           <FilterButtons
             filterDetails={appliedFilter}

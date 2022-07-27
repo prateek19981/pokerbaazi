@@ -83,27 +83,24 @@ export const DrawerKycDetailsModal: React.FunctionComponent<DrawerKycDetailsModa
         leftComponent={getLeftComponent()}
         containerStyle={styles.HeaderContainer}
       />
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
-        : <ScrollView contentContainerStyle={styles.Fields}>
-          <Field label={'Full Name'}
-            value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
-          <Field label={'Address'}
-            value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
-          <Field label={'Pin Code'}
-            value={addressProof.address.pinCode} />
-          <Field label={'City'}
-            value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
-          <Field label={'State'}
-            value={addressProof.address.state} />
-          <Field label={'PAN Card'}
-            value={panCard.panNumber} />
-          <Field label={'Account Number'}
-            value={account.accountNumber} />
-          <Field label={'IFSC'}
-            value={account.ifscCode} />
-          { account.bankName ? <Field label={'Bank Name'}
-            value={account.bankName} /> : null}
-        </ScrollView>}
+      {
+        isLoadingProfileDetails ? (
+          <LoadProgress visible={true} containerStyle={styles.Loader}/>
+        )
+          : (
+            <ScrollView contentContainerStyle={styles.Fields}>
+              <Field label={'Full Name'} value={personalInformation.firstName && `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${personalInformation.lastName !== 'none' ? personalInformation.lastName : ''}`} />
+              <Field label={'Address'} value={`${addressProof.address.addressFirst && addressProof.address.addressFirst !== 'none' ? addressProof.address.addressFirst : ''} ${addressProof.address.addressSecond && addressProof.address.addressSecond !== 'none' ? addressProof.address.addressSecond : ''}`} />
+              <Field label={'Pin Code'} value={addressProof.address.pinCode} />
+              <Field label={'City'} value={addressProof.address.city !== 'none' ? addressProof.address.city : ''} />
+              <Field label={'State'} value={addressProof.address.state} />
+              <Field label={'PAN Card'} value={panCard.panNumber} />
+              <Field label={'Account Number'} value={account.accountNumber} />
+              <Field label={'IFSC'} value={account.ifscCode} />
+              { account.bankName ? <Field label={'Bank Name'} value={account.bankName} /> : null}
+            </ScrollView>
+            )
+      }
     </View>
   )
 })

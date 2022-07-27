@@ -102,7 +102,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
           </CustomTouchableOpacity>
           <Text style={styles.FooterText}>Please read terms and conditions to activate this button.</Text>
         </CardView>
-      { loading ? (<View style={styles.LoaderContainer}><LoadProgress /></View>) : null }
+      { loading ? (<LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>) : null }
     </>
   )
 })

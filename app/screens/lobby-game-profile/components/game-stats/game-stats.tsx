@@ -239,7 +239,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const renderItem = useRef(({ item }) => {
     const isRIT = item.isRIT
     const playerCards = {
-      isRIT: isRIT,
+      isRIT,
       data: [item.playerCards]
     }
     const tableCards = item.tableCards
@@ -333,9 +333,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   return (
     <View style={styles.Container}>
        {(!statsLoadingUsers?.[userId]?.[gameType] || (showCashTopScores && isUserDetailLoading)) ? (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
        ) : (
         <>
           <Filter

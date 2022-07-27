@@ -172,9 +172,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
       {depositInProcess && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>

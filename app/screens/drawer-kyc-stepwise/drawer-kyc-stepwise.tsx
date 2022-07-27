@@ -91,9 +91,7 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
     <View style={styles.Container}>
       <ScreenHeader title={getTitleText()} />
       {isAbsoluteLoading ? (
-        <View style={styles.AbsoluteLoader}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
       ) : (
         <View style={styles.Container}>
           {!kycType && (

@@ -450,9 +450,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       ) : (
         <>
           {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true} />
-            </View>
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           )}
           <ScrollView style={styles.Container} keyboardShouldPersistTaps={'handled'}>
             <View style={styles.ContentContainer}>

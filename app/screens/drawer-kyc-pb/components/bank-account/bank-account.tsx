@@ -278,7 +278,7 @@ export const BankAccount: React.FunctionComponent<BankAccountScreenProps> = obse
 
   return (
     <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
     </KeyboardAvoidingView>
   )

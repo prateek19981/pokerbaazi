@@ -23,12 +23,12 @@ const screenId = 'StoreRewardSelectAddress'
 export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreRewardSelectAddressScreenProps> = observer(props => {
 
   const rootStore = useStores()
-  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, defaultOrAnyAvailableAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
+  const { successModalMessage, postRewardClaimDetails, isLoading, isDialogOpen, toggleDialog, fetchRewardsAddressList, defaultAddress, postRewardAddressDelete, allAddresses, isRemoveLoader } = rootStore.MyRewardStore
   const [currentIndex, setCurrentIndex] = useState(null)
   const [addressId, setAddressId] = useState(defaultAddress.isDefault ? defaultAddress.addressId : '')
   const [data, setData] = useState(null)
   const [modalType, setModalType] = useState('')
-  const { modalData } = props.route?.params
+  const { modalData } = props?.route?.params || {}
 
   const navigation = useNavigation()
 
@@ -72,7 +72,6 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
     }
 
     const editHandler = (addressItem: any) => {
-      // @ts-ignore
       navigation.navigate('StoreRewardAddressDetailScreen', {
         headerText: 'Edit Address',
         buttonText: 'SAVE ADDRESS',
@@ -165,14 +164,13 @@ export const StoreRewardSelectAddressScreen: React.FunctionComponent<StoreReward
       <ScreenHeader
         title={'Select Address'}
       />
-      {isRemoveLoader ? <View style={styles.Loader}><LoadProgress visible={true}/></View> : null}
+      {isRemoveLoader ? <LoadProgress visible={true} containerStyle={styles.Loader}/> : null}
       <Button
         title={'ADD NEW ADDRESS'}
         type="solid"
         containerStyle={styles.AddNewAddressButtonContainer}
         buttonStyle={styles.AddNewAddressButton}
         titleStyle={styles.AddNewAddressButtonText}
-        // @ts-ignore
         onPress={() => navigation.navigate('StoreRewardAddressDetailScreen', {})}
       />
       <FlatList

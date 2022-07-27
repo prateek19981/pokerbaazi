@@ -1,23 +1,15 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, InteractionManager, RefreshControl, Text, View } from 'react-native'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import { FlatList, RefreshControl, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  GenericErrorLottie,
-  LoadProgress,
-  PokerSchoolCourseCard,
-  ScreenHeader,
-  StatusBar,
-  CheckBox,
-  SwipeModal, CustomTouchableOpacity, HeaderAddCashButton,
-} from '@components'
+import { CheckBox, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal } from '@components'
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
-
-import { styles } from './poker-school-courses.style'
 import { translate } from '@translate'
 import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+
+import { styles } from './poker-school-courses.style'
 import { FilterButtons } from './filter-buttons/filter-buttons'
 
 export interface SchoolCoursesProps {
@@ -177,7 +169,7 @@ export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observe
               setIsVisible(true)
               setIsType(title)
             }} />}
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <>
           <FlatList
           keyExtractor={item => item.courseId}

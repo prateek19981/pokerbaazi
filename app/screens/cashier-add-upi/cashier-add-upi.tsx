@@ -84,9 +84,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add UPI'} />
       {depositInProcess && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>

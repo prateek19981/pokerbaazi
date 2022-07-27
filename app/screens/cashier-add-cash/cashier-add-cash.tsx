@@ -441,7 +441,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
         showLoader
-          ? <View style={styles.AbsoluteCenter}><LoadProgress visible={true}/></View>
+          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>

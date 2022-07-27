@@ -535,9 +535,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             />
           : <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
       }
-      {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {sendingOTP ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
+      {sendingOTP ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
+      {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <TouchableWithoutFeedback onPress={handleUsernameReset} style={styles.ContentContainer} >
             <View style={styles.ContentContainer}>
