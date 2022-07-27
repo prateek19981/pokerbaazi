@@ -294,7 +294,7 @@ const depositLimitActions = self => ({
           }
           break
         case LIMIT_PER_DAY:
-          if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerDay)) {
+          if (newValue <= (!self.isWinningPlayer && name !== 'numberOfTransactions' ? maxLosingPlayer.limitPerDay : config[name].maxValue)) {
             limitPerDay[name] = newValue.toString()
             limitPerWeek[name] = (config[name].NUMBER_OF_DAY_IN_WEEK * newValue).toString()
             limitPerMonth[name] = (config[name].NUMBER_OF_DAY_IN_MONTH * newValue).toString()
@@ -325,7 +325,6 @@ const depositLimitActions = self => ({
       }
     }
   }
-
 })
 
 export const DepositLimitModel = types

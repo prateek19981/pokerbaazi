@@ -33,6 +33,7 @@ import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
+import { responsibleGamingConfig } from './responsible-gaming-config'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const AppStaticConfigData = {
@@ -63,6 +64,7 @@ export const AppStaticConfigData = {
   howToPlayPokerTileConfig,
   chatBotConfig,
   freeAppConfig,
+  responsibleGamingConfig,
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -107,7 +109,8 @@ export const AppStaticConfigModel = types
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
-    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
+    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
+    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -228,6 +231,8 @@ export const AppStaticConfigModel = types
           if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
           if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
+
+          if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]

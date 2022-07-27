@@ -10,6 +10,7 @@ import { Icon, useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './deposit-limit.styles'
+import { responsibleGamingConfig } from '../../../../models/app-static-config/responsible-gaming-config'
 
 const TYPES = {
   LIMIT_PER_TRANSACTION: 'limitPerTransaction',
@@ -167,7 +168,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     depositLevel,
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
-
   const fomData = editStore
   const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
 
@@ -331,12 +331,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       if (!isDecreaseLimitMode) {
         switch (depositLevel) {
           case 'CAT_A': {
-            if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 7))
+            if ((editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catA_maxLimitPerDay) || (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catA_maxLimitPerMonth) || (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catA_maxLimitPerWeek))
               showDeclarationForm = true
             break
           }
           case 'CAT_B': {
-            if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 30) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 7))
+            if ((editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catB_maxLimitPerDay) || (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catB_maxLimitPerMonth) || (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catB_maxLimitPerWeek))
               showDeclarationForm = true
             break
           }
