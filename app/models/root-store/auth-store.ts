@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, trackCustomEventFirebase, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, getAvatarId, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt } from '@utils'
 import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ChatBot, Logger, Sentry, SfsConnector } from '@services'
 import { config } from '@config'
@@ -842,7 +842,6 @@ const authSignUpInOTP = (self) => ({
         const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
         if (!apiStatus?.error) {
           Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
-          trackCustomEventFirebase(TRACK_EVENTS.OTP_SENT, self)
           trackEventCleverTap(TRACK_EVENTS.OTP_SENT, self)
           return ({ 'mfa_flow': 'CUSTOM_MFA' })
         } else {

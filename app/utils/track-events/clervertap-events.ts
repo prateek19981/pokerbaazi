@@ -2,6 +2,7 @@ import { CleverTap } from '../../services/clevertap'
 import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
+import { trackCustomEventFirebase } from './firebase-events'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
   const onBoardData: any = {
@@ -16,7 +17,7 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   CleverTap.onUserLogin(onBoardData)
 }
 
-export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}) => {
+export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true) => {
   const deviceParams = await getCommonParams()
 
   CleverTap.recordEvent(eventName,
@@ -28,6 +29,8 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
       ...extraParams
     }
   )
+
+  firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
 }
 
 export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
@@ -54,6 +57,6 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     SOURCE: '',
     LANDING_PAGE_URL: '',
   }
-  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps)
+  trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps, false)
 
 }

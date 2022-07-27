@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -102,10 +102,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     if (isSkipping) {
       const eventData = { screenNumber: currentImageIndexRef.current }
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
-      trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
     } else {
       trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore)
-      trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_COMPLETED, store.AuthStore)
     }
     navigation.goBack()
   }).current
@@ -131,12 +129,10 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
     const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
-    trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
     return () => {
       if (!isLastItem) {
         const eventData = { screenNumber: currentImageIndexRef.current }
         trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
-        trackCustomEventFirebase(TRACK_EVENTS.HOW_TO_PLAY_SKIPPED, store.AuthStore, eventData)
       }
     }
   }, [])
