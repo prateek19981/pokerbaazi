@@ -121,13 +121,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
           // userAgent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/77.0.3865.90 Safari/537.36"
         />
-         {
-          isLoading ? (
-            <View style={styles.BrowserView}>
-               <LoadProgress visible={true} />
-            </View>
-          ) : null
-         }
+       {
+        isLoading ? (
+          <LoadProgress visible={true} containerStyle={styles.BrowserView}/>
+        ) : null
+       }
       </View>
     </ContainerView>
   ) : null

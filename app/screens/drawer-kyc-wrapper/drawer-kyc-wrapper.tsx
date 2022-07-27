@@ -136,9 +136,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
     return (
       <View style={styles.Container}>
         {isLoading && (
-          <View style={styles.LoaderContainer}>
-            <LoadProgress visible={isLoading}/>
-          </View>
+          <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
         )}
         <BrowserView route={route}/>
       </View>
@@ -148,9 +146,7 @@ export const DrawerKycWrapper: React.FunctionComponent<DrawerKycWrapperProps> = 
   return (
     <View style={styles.Container}>
       {showLoader && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       {isLoading && <ScreenHeader title={isEditable ? 'CHANGE BANK DETAILS' : 'KYC'} />}
       {showStateList && !isLoading && <ScreenHeader title={'Select state name'} />}

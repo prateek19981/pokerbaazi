@@ -175,9 +175,7 @@ export const CashierVerifyAccount: React.FunctionComponent<CashierVerifyAccountS
     <View style={styles.Container}>
       <ScreenHeader title={'Verify Account'} />
       {(isLoading || isLoadingProfileDetails) ? (
-        <View style={styles.Loader}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.Loader}/>
       ) : null}
       {isLoadingProfileDetails ? null : (
         <>

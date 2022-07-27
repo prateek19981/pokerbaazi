@@ -6,6 +6,9 @@ import semverParse from 'semver/functions/parse'
 
 import { Api, Sentry } from '@services'
 import { config } from '@config'
+import { Device } from '@utils'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
@@ -25,7 +28,6 @@ import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
-import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
@@ -33,7 +35,8 @@ import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
-import { Device } from '@baazi-games/rn-utils-device'
+import { responsibleGamingConfig } from './responsible-gaming-config'
+import { privateTableConfig } from './private-table-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -63,6 +66,8 @@ export const AppStaticConfigData = {
   howToPlayPokerTileConfig,
   chatBotConfig,
   freeAppConfig,
+  responsibleGamingConfig,
+  privateTableConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -107,7 +112,9 @@ export const AppStaticConfigModel = types
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
-    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
+    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
+    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
+    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -228,6 +235,10 @@ export const AppStaticConfigModel = types
           if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
           if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
+
+          if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
+
+          if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]

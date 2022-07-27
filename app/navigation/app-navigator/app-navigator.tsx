@@ -616,6 +616,11 @@ const MainStackNavigator = observer((props) => {
       utm_medium: installParams['~feature'] || '',
       utm_campaign: installParams['~campaign'] || ''
     })
+    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, store.AuthStore, {
+      source: installParams['~channel'] || '',
+      medium: installParams['~feature'] || '',
+      campaign: installParams['~campaign'] || ''
+    })
   }
 
   useEffect(() => {

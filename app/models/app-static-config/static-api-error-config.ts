@@ -315,7 +315,7 @@ export const apiErrorMessages = {
     'getPromoCodesFailed': 'Failed to refresh all offers.',
     'getPokerBreakDataFailed': '',
     'selfExclusionFailed': 'Self exclusion failed',
-    "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year. Table Limit",
+    "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year.",
     'getTableLimitDataFailed': 'Unable to fetch limits',
     'getDepositLimitDataFailed': '',
     'postDepositLimitDataFailed': 'We could not update your deposit limits. Please try again or contact support',

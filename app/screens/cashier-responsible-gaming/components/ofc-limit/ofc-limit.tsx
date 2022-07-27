@@ -41,14 +41,12 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
     label && store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.updateSelectedOption(screenId, { label, value })
   }, [])
 
-  const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId,depositLevel) }
+  const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId, depositLevel) }
 
   return (
     <View style={styles.Container}>
       {isLoading && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <CardView style={styles.CardView}>
         <PickerText

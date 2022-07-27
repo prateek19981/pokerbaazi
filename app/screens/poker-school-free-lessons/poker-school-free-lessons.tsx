@@ -143,7 +143,7 @@ export const PokerSchoolFreeLessons: FunctionComponent<SchoolFreeLessonsProps> =
           backgroundColor={colors.palette.white}
           barStyle={'dark-content'}
         />
-        {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
+        {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
           : <>{freeLessons?.length > 0 &&
             <FilterButtons
               filterDetails={appliedFilter}

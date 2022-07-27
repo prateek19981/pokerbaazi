@@ -98,9 +98,7 @@ export const GuestActivateLegacyUser: React.FunctionComponent<ActivateLegacyUser
       {
         loadingInit
           ? (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true} />
-            </View>
+              <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
             )
           : (
             <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.KeyboardView}>

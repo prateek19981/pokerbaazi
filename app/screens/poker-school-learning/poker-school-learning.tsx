@@ -79,7 +79,7 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
         barStyle={'dark-content'}
         backgroundColor={colors.palette.white} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <FlatList
           keyExtractor={item => item.courseId}
           data={learningCourses}

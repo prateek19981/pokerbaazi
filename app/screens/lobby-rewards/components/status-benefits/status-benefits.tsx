@@ -214,9 +214,7 @@ export const StatusBenefits: React.FunctionComponent<StatusBenefitsProps> = obse
   }, [exclusiveProducts])
 
   if (isLoading && !isRefreshing) {
-    return <View style={styles.ContainerStyle}>
-      <LoadProgress visible={true} />
-    </View>
+    return <LoadProgress visible={true} containerStyle={styles.ContainerStyle}/>
   }
 
   return (

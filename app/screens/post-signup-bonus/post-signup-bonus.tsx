@@ -60,9 +60,6 @@ export const PostSignupBonus = (props: Props) => {
     }
     const apiResp = await store.UserStore.redeemPostSignupBonusCode(payload)
     if (apiResp && apiResp?.error) {
-      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
-        invite_code: bonusCode || ''
-      })
       trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_INVALID_CASHIER, store.AuthStore, {
         invite_code: bonusCode || ''
       })

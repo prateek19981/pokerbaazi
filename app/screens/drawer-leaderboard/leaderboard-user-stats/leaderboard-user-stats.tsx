@@ -168,7 +168,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         onRefresh={onRefresh}
         ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
-      {isLoading ? <View style={styles.LoaderContainer}><LoadProgress /></View> : null}
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
     </CustomImageBackground>
   )
 })

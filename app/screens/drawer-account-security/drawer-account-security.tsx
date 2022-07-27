@@ -120,9 +120,9 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   return (
     <View style={styles.Container}>
       <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} rightComponent={Device.isIOS ? getRightComponent() : null} />
-      {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
+      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {isLoadingTwoStepStatus
-        ? (<View style={styles.TwoStepLoader}><LoadProgress visible={true} /></View>)
+        ? (<LoadProgress visible={true} containerStyle={styles.TwoStepLoader}/>)
         : (
             <View style={styles.CardContainer}>
               {passwordStatus

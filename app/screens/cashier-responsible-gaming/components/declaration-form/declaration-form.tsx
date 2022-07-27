@@ -4,7 +4,7 @@ import { useRoute } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
-import { addCommasToNumber, CaptureShot } from '@utils'
+import { addCommasToNumber } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -37,13 +37,13 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
     const limits = {}
     route.params.depositLimitFields.forEach((item) => {
       if (item.title === 'Limit/Day') {
-        item.fields.forEach((type) => { limits[type.header + '/day'] = type.value })
+        item.fields.forEach((type) => { limits[type.header + '/day'] = `${type.amount ? '₹' : ''} ${addCommasToNumber(type.value)}` })
       } else if (item.title === 'Limit/Week') {
-        item.fields.forEach((type) => { limits[type.header + '/week'] = type.value })
+        item.fields.forEach((type) => { limits[type.header + '/week'] = `${type.amount ? '₹' : ''} ${addCommasToNumber(type.value)}` })
       } else if (item.title === 'Limit/Month') {
-        item.fields.forEach((type) => { limits[type.header + '/month'] = type.value })
+        item.fields.forEach((type) => { limits[type.header + '/month'] = `${type.amount ? '₹' : ''} ${addCommasToNumber(type.value)}` })
       } else if (item.title === 'Limit/Transaction') {
-        item.fields.forEach((type) => { limits[type.header] = type.value })
+        item.fields.forEach((type) => { limits[type.header] = `${type.amount ? '₹' : ''} ${addCommasToNumber(type.value)}` })
       }
     })
     return limits
@@ -71,7 +71,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
                 updatedLimitsKeys.map((key, index) => (
                   <View key={key} style={index === updatedLimitsKeys.length - 1 ? styles.DataContainerNoBorder : styles.DataContainer}>
                     <Text style={styles.DataKey}>{key}</Text>
-                    <Text style={styles.DataText}>₹{addCommasToNumber(updatedLimits[key])}</Text>
+                    <Text style={styles.DataText}>{updatedLimits[key]}</Text>
                   </View>
                 ))
               }
@@ -102,7 +102,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
           </CustomTouchableOpacity>
           <Text style={styles.FooterText}>Please read terms and conditions to activate this button.</Text>
         </CardView>
-      { loading ? (<View style={styles.LoaderContainer}><LoadProgress /></View>) : null }
+      { loading ? (<LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>) : null }
     </>
   )
 })

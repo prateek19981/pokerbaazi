@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { View, Alert } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, OtpModal, ScreenHeader } from '@components'
@@ -9,10 +9,9 @@ import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 import { makeStyles } from './responsible-gaming.styles'
-import { DATE_FORMAT, formatDate } from '@utils'
+import { selfExclusionScreenId } from './components/self-exclusion/self-exclusion'
 
 const screenId = 'ResponsibleGaming'
-const selfExclusionScreenId = 'SelfExclusion'
 
 export interface ResponsibleGamingProps {}
 
@@ -20,23 +19,19 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
-  const { getPokerBreakData, selfExclusionDate, deleteAccount } = rootStore.ResponsibleGamingStore.PokerBreakStore
-  const { showDialog } = rootStore.ToasterStore
-  const { isOTPDialogOpen, otpError } = rootStore.OtpStore
-  const { personalInformation } = rootStore.UserStore
-  const { sendingOTP } = rootStore.OtpStore
-
-  const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
+  const store = useStores()
+  const { isPokerBreakRequestInProgress } = store.ResponsibleGamingStore.PokerBreakStore
+  const { isOTPDialogOpen, otpError } = store.OtpStore
+  const { personalInformation } = store.UserStore
+  const { sendingOTP } = store.OtpStore
 
   useEffect(() => {
-    getTableLimitData(screenId)
-    getPokerBreakData(screenId)
+    store.ResponsibleGamingStore.TableLimitStore.getTableLimitData(screenId)
+    store.ResponsibleGamingStore.PokerBreakStore.getPokerBreakData()
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog({
+    store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.responsibleGamingInfoHeader',
@@ -44,36 +39,11 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
     })
   }
 
-  const onOTPSubmit = (otp) => {
-    if (otp) {
-      if (deleteAccount) {
-        Alert.alert(
-          "Hold on!",
-          "Are you sure you want to delete your account?", [
-            {
-              text: "YES",
-              style: "destructive",
-              onPress: () => rootStore.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
-            },
-            {
-              text: "Cancel",
-              onPress: () => null,
-              style: "cancel"
-            }
-          ]
-        )
-      }
-       else {
-        rootStore.ResponsibleGamingStore.PokerBreakStore.postPokerBreakData(selfExclusionScreenId, dateFormatToSave(selfExclusionDate), otp)
-      }
-    }
-  }
-
   const otpRequest = () => {
     let sentTo
     personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
     const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
-    !sendingOTP && rootStore.OtpStore.requestOtp(selfExclusionScreenId, payload)
+    !sendingOTP && store.OtpStore.requestOtp(selfExclusionScreenId, payload)
   }
 
   return (
@@ -91,10 +61,11 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         enabled={isOTPDialogOpen[selfExclusionScreenId]}
         phoneNo={String(personalInformation.mobile)}
         email={personalInformation.email}
-        onOTPSubmit={onOTPSubmit}
+        onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
         onResend={otpRequest}
-        onClose={() => rootStore.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
+        onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
         isIncorrectOtp={otpError}
+        isLoading={isPokerBreakRequestInProgress}
       />
     </View>
   )

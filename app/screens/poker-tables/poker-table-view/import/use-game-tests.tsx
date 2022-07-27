@@ -3,6 +3,8 @@ import { StyleSheet, Text, TextStyle, View, ViewStyle } from 'react-native'
 import { Button } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
+import { translate } from '@translate'
+
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 const styles = StyleSheet.create({
@@ -98,6 +100,20 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     table.c.fireAnimationEvent('table-throw-objects-show', params)
   }
 
+  const testMaintenance = () => {
+    const gameState = {
+      gameTableMessagesDetails: {
+        id: 1,
+        time: 3000,
+        hideMessage: true,
+        headerLabel: translate(`pokerTable.serverMaintenanceHeader`),
+        message: translate(`pokerTable.serverMaintenanceMessage`)
+      },
+      showTableMessages: true
+    }
+    table.c.fireAnimationEvent('table-tourney-message-show', gameState)
+  }
+
   const testPlayerShifting = () => {
     const params = {
       "seats": [
@@ -177,7 +193,8 @@ export const useGameTests = (table: PokerTableView, points, blocks, modals, shar
     // testTableThemes()
     // testTabCards()
     // throwObjects()
-    testPlayerShifting()
+    // testPlayerShifting()
+    testMaintenance()
   }, [])
 
   const renderButtons = useCallback(() => {

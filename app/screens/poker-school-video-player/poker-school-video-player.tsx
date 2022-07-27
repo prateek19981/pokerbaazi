@@ -44,7 +44,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
 
   const { id: currentItemId } = props.route?.params || {}
   const { goBackRoute } = props.route?.params || {}
-  const currentItemIdRef = useRef({ currentItemId: currentItemId }).current
+  const currentItemIdRef = useRef({ currentItemId }).current
 
   const [isLoading, setIsLoading] = useState(true)
   const [isVisible, setIsVisible] = useState(false)
@@ -211,7 +211,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
           backgroundColor={colors.palette.white}
         />
       </View>
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View> : <>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/> : <>
         <View style={styles.InnerContainer}>
           <View style={styles.VideoContainer}>
             {onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>

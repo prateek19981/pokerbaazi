@@ -21,8 +21,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
 
   if (method === translate(SignInMethods.SignInTrueCaller)) {
-    trackEventCleverTap(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userNickname: username, userId })
-    trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userId, isLoggedIn: true })
+    trackEventCleverTap(TRACK_EVENTS.TRUECALLER_SIGNUP_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })
   }
 
 }
@@ -35,8 +34,7 @@ export const trackEventLogin = async (userId, username, user, method) => {
   trackEventCleverTapOnBoard(userId, username, user)
 
   if (method === translate(SignInMethods.SignInTrueCaller)) {
-    trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId })
-    trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userId, isLoggedIn: true })
+    trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })
   }
 
 }

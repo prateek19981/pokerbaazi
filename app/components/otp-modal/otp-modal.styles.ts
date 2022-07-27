@@ -1,5 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts, palette } from '@theme'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SwipeContentStyle: {
@@ -108,7 +108,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     width: '100%',
-    backgroundColor: colors.palette.blue04
+    backgroundColor: colors.palette.blue04,
+    borderWidth: 0
   } as ViewStyle,
 
   ButtonText: {

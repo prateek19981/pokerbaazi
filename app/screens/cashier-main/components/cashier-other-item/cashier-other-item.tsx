@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { BonusTimer, CardView, CustomImage } from '@components'
 
-import { images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -22,8 +22,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
     if (options)
       navigation.navigate(navigateTo, JSON.parse(options))
     else {
-      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
-      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
+      navigateTo === 'PostSignupBonus' && trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
       navigation.navigate(navigateTo)
     }
   }

@@ -144,4 +144,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelText: {
     color: colors.palette.greyFC
   } as TextStyle,
+
 })

@@ -128,9 +128,9 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
     const { id, name, startDate, endDate } = item
     store.LeaderboardStore.setHeaderOnClick(id)
 
-    const startTime = formatDate(startDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss )
-    const endTime = formatDate(endDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss )
-    const desc = `${formatDate(startDate, DATE_FORMAT.DD_MM_yyyy_DASH )} (${startTime} to ${endTime})`
+    const startTime = formatDate(startDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss)
+    const endTime = formatDate(endDate, DATE_FORMAT.hh_mm_A, DATE_FORMAT.HH_mm_ss)
+    const desc = `${formatDate(startDate, DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
 
     navigation.navigate('LeaderboardInfo', {
       gameType: "cash",
@@ -169,9 +169,7 @@ export const CompleteLeaderboardListing = observer((props:CompleteLeaderboardLis
       <ScreenHeader title={'Completed Leaderboards'} />
       {
         isLoading ? (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+          <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
         ) : (
         <>
           <View style={styles.FilterContainer}>

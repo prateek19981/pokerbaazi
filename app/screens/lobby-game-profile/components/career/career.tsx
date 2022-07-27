@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -53,7 +53,7 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
   }).current
 
   if (isUserDetailLoading) {
-    return <View style={styles.AbsoluteCenter}><LoadProgress visible={true}/></View>
+    return <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
   }
 
   return (

@@ -12,7 +12,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
-  FullFlex: {
+  ScrollView: {
+    flexGrow: 1
+  } as ViewStyle,
+
+  KeyboardAvoidingView: {
+    justifyContent: 'center',
+    marginTop: 15,
     flex: 1,
   } as ViewStyle,
 
@@ -42,12 +48,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     minWidth: 60,
     justifyContent: 'flex-end'
-  } as ViewStyle,
-
-  Container: {
-    justifyContent: 'center',
-    marginTop: 15,
-    flex: 1
   } as ViewStyle,
 
   UpperInnerContainer: {
@@ -97,11 +97,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.6
   } as ViewStyle,
 
-  Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
-
-  ScrollView: {
-    padding: 2,
-    paddingBottom: 20
+  Rotate180: {
+    transform: [{ rotate: '180deg' }]
   } as ViewStyle,
 
   DecreaseLimitText: {
@@ -254,4 +251,45 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelText: {
     color: colors.palette.greyFC
   } as TextStyle,
+
+  PopUpContent: {
+    padding: 15,
+    paddingBottom: 5,
+    width: '100%',
+    // flexDirection: 'col',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+  PopUpRowView: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.blueF4,
+    marginVertical: 2,
+    width: '100%'
+  },
+  PopUpFirstColumnHeader: {
+    width: '50%',
+    borderTopLeftRadius: 4,
+    padding: 5,
+  },
+  PopUpSecondColumnHeader: {
+    width: '20%',
+    padding: 5,
+  },
+  PopUpThirdColumnHeader: {
+    width: '30%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  },
+  PopUpTwoColumnHeader: {
+    width: '40%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  },
+  PopUpHeaderText: {
+    color: colors.palette.black80, fontSize: 12, fontFamily: fonts.regular, alignSelf: 'flex-start', paddingLeft: 6,
+  },
+  PopUpMessage: {
+    color: colors.palette.greyFC, fontSize: 14, fontFamily: fonts.regular, alignSelf: 'center', paddingVertical: 6, textAlign:'center'
+  },
+
 })

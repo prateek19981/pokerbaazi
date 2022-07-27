@@ -16,14 +16,17 @@ export const CustomButton: FunctionComponent<CustomButtonProps> = (props) => {
     containerStyle,
     titleStyle,
     loaderColor,
+    type = 'outline',
     ...restProps
   } = props
 
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
+  const isSolid = type === 'solid'
+
   return (
-    <CustomTouchableOpacity style={[styles.CustomButtonContainer, containerStyle]} {...restProps}>
+    <CustomTouchableOpacity style={[isSolid ? styles.SolidButtonContainer : styles.CustomButtonContainer, containerStyle]} {...restProps}>
       {
         isLoading
           ? <ActivityIndicator size={'small'} color={loaderColor || colors.loaderColor}/>

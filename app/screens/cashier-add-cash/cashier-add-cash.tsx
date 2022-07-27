@@ -118,13 +118,13 @@ const AddCashCardView = observer(({ amount }: any) => {
       const isValid = await store.PaymentStore.validateDepositAmount(ScreenId)
       if (isValid) {
         trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
-        trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
+        appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode
         })
         navigation.navigate('CashierAddCashMethod')
       } else {
-        trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
+        appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode
         })
@@ -441,7 +441,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
         showLoader
-          ? <View style={styles.AbsoluteCenter}><LoadProgress visible={true}/></View>
+          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>

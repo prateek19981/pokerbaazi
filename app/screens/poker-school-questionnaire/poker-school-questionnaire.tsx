@@ -92,7 +92,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         'progressData': {
           'status': currentQuizStatus,
         },
-        'userAnswers': userAnswers,
+        userAnswers,
       }]
     }
     await store.PokerSchoolStore.Quiz.postUserSchoolQuizProgress(screenId, payload)
@@ -141,7 +141,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
         barStyle={'dark-content'} />
       {
         isQuizSubmitted
-          ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
+          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
           : null
       }
       <ScrollView contentContainerStyle={styles.ContentContainer}>

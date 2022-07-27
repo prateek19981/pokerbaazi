@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, Text } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -54,9 +54,7 @@ export const CashierAddName: React.FunctionComponent<AddNameProps> = observer(({
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Enter Name'}/>
       {(isUpdatingProfileDetails || isLoadingProfileDetails) && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
         <CardView style={styles.Form}>

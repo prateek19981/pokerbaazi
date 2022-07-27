@@ -104,9 +104,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     <View style={styles.Container}>
       {
         isLoading ? (
-          <View style={styles.LoaderContainer}>
-            <LoadProgress visible={true} />
-          </View>
+          <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
         ) : (
           <FlatList
             keyExtractor={(item) => item.transId}
