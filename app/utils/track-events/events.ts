@@ -155,6 +155,7 @@ export const TRACK_EVENTS = {
   HOME_VIDEO_CLOSE_CLICKED: "home_video_close_clicked",
 
   POKER_TABLE_SCREEN_NAME: "PokerTable",
+  CAMPAIGN_DETAILS: "campaign_details",
 
   ...TRACK_EVENTS_SCHOOL
 }
