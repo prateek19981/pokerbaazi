@@ -5,8 +5,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { SfsConnector } from '../../connector'
 import { roomManager } from '../../room-manager'
 
-export default async function joinRoomRequest(this: SfsConnector, roomName) {
-
+export default function joinRoomRequest(this: SfsConnector, roomName) {
   return new Promise((resolve) => {
     const listeners = {
       success: (evtParams: any) => {
