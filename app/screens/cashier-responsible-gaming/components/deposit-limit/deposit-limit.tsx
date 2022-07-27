@@ -323,12 +323,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     navigation.navigate('DrawerKycWrapper')
   }
 
-  const showKycPendingModal = () => {
+  const showKycPendingModal = (increaseMode) => {
     store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.kycPendingHeader',
-      message: 'accountApi.kycPendingIncreaseDepositLimitMessage',
+      message: increaseMode ? 'accountApi.kycPendingIncreaseDepositLimitMessage' : 'accountApi.kycPendingDecreaseDepositLimitMessage',
       note: null,
       buttons: [
         {
@@ -356,7 +356,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       setEditableBoolean({ countLimits: true, transactionsLimits: true })
       store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(true)
     } else {
-      showKycPendingModal()
+      showKycPendingModal(false)
     }
   }
 
@@ -365,7 +365,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     if (!kycRemainingSteps.kycRemainingStep) {
       openIncreasedModal()
     } else {
-      showKycPendingModal()
+      showKycPendingModal(true)
     }
   }
 
