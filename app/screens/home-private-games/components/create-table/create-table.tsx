@@ -143,13 +143,13 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                               activeColor={colors.palette.white86}
                               inActiveColor={isDark ? colors.palette.whiteEA : colors.palette.blue04}
                               horizontal={true}
-                              sliderMin={1}
-                              sliderMax={item.options.length}
+                              sliderMin={0}
+                              sliderMax={item.options.length - 1}
                               step={1}
                               handleSize={29}
                               barWidth={6}
                               snapping={true}
-                              onValueChange={(sliderIndex) => handleChange(item, item.options[sliderIndex - 1]['value'], index)}
+                              onValueChange={(sliderIndex) => handleChange(item, item.options[sliderIndex].value, index)}
                               debounceDelay={0}
                             />
                           </View>
