@@ -232,7 +232,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const renderItem = useCallback(({ item }, section) => {
     const animatedButtonScale = new Animated.Value(1)
-
     const onPressIn = () => {
       AudioPlayer.playClickSound()
       Animated.timing(animatedButtonScale, {

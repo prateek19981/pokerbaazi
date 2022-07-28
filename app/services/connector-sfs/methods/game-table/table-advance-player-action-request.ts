@@ -17,9 +17,10 @@ function getAdvanceTurnInfo(this: RoomHandler, response: any) {
   const seatId = getCurrentUserSeatId.call(this)
   // const roundMaxBet = this.parseFloat(response.roundMaxBet) // To be changed
   const advanceBet = this.parseFloat(response.userTurnOptions[ACTION_ID["Call"]])
+  const userTurnOptions = response.userTurnOptions
   const timestamp = null
 
-  return { advanceBet, seatId, timestamp }
+  return { advanceBet, seatId, userTurnOptions, timestamp }
 }
 
 async function processAdvanceAction(this: RoomHandler, response: any) {

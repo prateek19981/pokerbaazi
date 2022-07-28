@@ -144,7 +144,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
   if (params.seatInfoRsponseData) {
     let userList = params.seatInfoRsponseData.seatResponseDataList
-    if (!params.gameInitResponseData) {
+    if (!params.gameInitResponseData && this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME) {
       userList = userList.filter(user => user.userName === sfsLoginDetails.username)
     }
 
@@ -156,7 +156,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = state === 'fold' ? [] : new Array(gameNumberOfCards).fill('CB')
+        cards = state === 'fold' || !params.gameInitResponseData ? [] : new Array(gameNumberOfCards).fill('CB')
       }
       const userData = getUserData.call(this, user.userName)
 

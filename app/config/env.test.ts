@@ -1,5 +1,5 @@
 const QA_SERVER : 'qa' | 'qa2' = 'qa'
-const ENABLE_UAT = true
+const ENABLE_UAT = false
 
 export const coreEnv = {
 

@@ -57,6 +57,7 @@ import { FTDBonusModel } from '../ftd-bonus'
 import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
+import { HomeAllInOrFoldModel } from '../home-all-in-or-fold/home-all-in-or-fold-list'
 
 const rootStoreProps = {
 
@@ -83,6 +84,7 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
+  HomeAllInOrFoldListStore: types.optional(HomeAllInOrFoldModel, {}),
 
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),

@@ -142,6 +142,7 @@ import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournamen
 import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
+import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 
 /**
  * Manages all requests to the API.
@@ -1158,5 +1159,12 @@ export class Api {
    */
   static async postSignupBonusCode(payload) {
     return new PostSignupBonusCode().invoke(payload)
+  }
+
+  /**
+   * get allInOrFold listing
+   */
+  static async getAllInFoldList(): Promise<Types.APIResult> {
+    return new GetAllInFoldList().invoke()
   }
 }

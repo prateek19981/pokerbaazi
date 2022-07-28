@@ -233,6 +233,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.details.current?.setData(params)
 
         table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
+        // modals.removeChips?.current?.show(gameState)
 
       } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
         let resetTime = time
@@ -780,6 +781,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {
+      console.error(e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])

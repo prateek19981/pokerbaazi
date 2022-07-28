@@ -96,6 +96,7 @@ export default {
     pokerModalMeter: enableViewModals && true,
     findingOpponents: enableViewModals && true,
     handId: enableViewModals && true,
+    removeChips: enableViewModals && true,
 
     // Common Modals
     pokerModalMenu: enableMainModals && true,
@@ -107,6 +108,7 @@ export default {
     pokerModalHandHistory: enableMainModals && true,
     pokerModalChat: enableMainModals && true,
     pokerModalBuyIn: enableMainModals && true,
+    pokerModalRemoveChips: enableMainModals && true,
     pokerModalTopUp: enableMainModals && true,
     zoomModalBuyIn: enableMainModals && true,
   },

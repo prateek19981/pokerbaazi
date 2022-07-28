@@ -26,6 +26,7 @@ import { moreFreeConfig } from './static-more-free-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
+import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
 import { practiceGamesConfig } from './static-practice-games-config'
@@ -57,6 +58,7 @@ export const AppStaticConfigData = {
   leaderboardConfig,
   ftdHomeTileConfig,
   zoomGameConfig,
+  allinOrFoldGameConfig,
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
@@ -107,6 +109,7 @@ export const AppStaticConfigModel = types
     howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
     freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
+    allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
@@ -161,6 +164,9 @@ export const AppStaticConfigModel = types
     toggleZoomGame: () => {
       self.zoomGameConfig = { zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
+    toggleAllinOrFoldGame: () => {
+      self.allinOrFoldGameConfig = { allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
+    },
     toggleBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
@@ -192,7 +198,6 @@ export const AppStaticConfigModel = types
         const data = response?.msg
         if (data) {
           const { chatConfig, cashierConfig, socialLinkConfig, homeConfig } = data
-
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -221,6 +226,8 @@ export const AppStaticConfigModel = types
           if (data.loaderConfig) self.loaderConfig = data.loaderConfig
 
           if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
+          
+          if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
 
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 

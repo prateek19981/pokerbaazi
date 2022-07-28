@@ -11,6 +11,7 @@ export const AppConfigData = {
   freerRollList: [],
   privateTablesList: [],
   cashGamesList: [],
+  allinOrFoldList: [],
   leaderboardTournamentList: [],
   leaderboardCashList: [],
   tinyCarousel: defaultTinyCarouselData,
@@ -43,6 +44,7 @@ export const AppConfigModel = types
     freerRollList: types.maybe(types.frozen()),
     privateTablesList: types.maybe(types.frozen()),
     cashGamesList: types.maybe(types.frozen()),
+    allinOrFoldList: types.maybe(types.frozen()),
     leaderboardTournamentList: types.maybe(types.frozen()),
     leaderboardCashList: types.maybe(types.frozen()),
     tinyCarousel: types.maybe(types.frozen()),
@@ -101,6 +103,7 @@ export const AppConfigModel = types
           self.freerRollList = data.freerollList
           self.privateTablesList = data.privateTablesList
           self.cashGamesList = data.cashGamesList
+          self.allinOrFoldList = data.allinOrFoldList
           self.leaderboardTournamentList = data.leaderboardTournamentList
           self.leaderboardCashList = data.leaderboardCashList
           self.tinyCarousel = data.tinyCarousel

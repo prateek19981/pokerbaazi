@@ -9,6 +9,7 @@ import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
+import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -78,6 +79,11 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.c.gameCheckAction()
     }
 
+    const onAllIn = async () => {
+      hide()
+      await table.c.gameAllInAction()
+    }
+
     return (
       <>
         <PokerModalCommon ref={commonModalRef} />
@@ -111,6 +117,15 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
               buttonStyle={styles.ButtonCall}
               titleStyle={styles.TableButtonTitle}
               onPress={onCheckPress}
+            />
+          ) : null}
+          {actionData?.allIn ? (
+            <Button
+              title={'All In'}
+              containerStyle={styles.ButtonCommon}
+              buttonStyle={styles.ButtonCall}
+              titleStyle={styles.TableButtonTitle}
+              onPress={onAllIn}
             />
           ) : null}
 

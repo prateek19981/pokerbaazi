@@ -155,7 +155,8 @@ export const API_PATH = {
   POKER_GAME_JOINED_ROOMS: '/user-joined-rooms',
   SCHOOL_BADGE_HEADER: '/badgeheader',
   SCHOOL_EARNED_BADGE: '/badgedetail',
-  SCHOOL_WELCOME_BADGE: '/welcomebadge'
+  SCHOOL_WELCOME_BADGE: '/welcomebadge',
+  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list'
 }
 
 // Axios config

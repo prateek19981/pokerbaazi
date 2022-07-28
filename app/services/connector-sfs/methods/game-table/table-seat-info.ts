@@ -2,6 +2,7 @@ import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-vi
 import { RoomHandler } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
+import { GAME_TYPES } from '@constants'
 
 function getUserCaption(this: RoomHandler, user) {
   if (user.caption === 'Sitout') {
@@ -50,7 +51,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 
   // TODO - Handling case when table is not changing and user leaves after reset event
   // isGameStarted is false in above case
-  if (!params.isGameStarted || params.seatResponseDataList.length === 0) {
+  if ((!params.isGameStarted && this.roomProperties.gameType === GAME_TYPES.ZOOM) || params.seatResponseDataList.length === 0) {
     this.setSeatAnimShown(false)
     return
   } else {
@@ -133,7 +134,9 @@ async function processSeatInfo(this: RoomHandler, params) {
   }
 
   if (this.userList.length > 0 && this.userList.length > params.seatResponseDataList.length) {
-    const leftUsers = this.userList.filter(({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1))
+    const leftUsers = this.userList.filter(
+      ({ username: id1 }) => !params.seatResponseDataList.some(({ userName: id2 }) => id2 === id1),
+    )
 
     // Removing reference for sit out players
     const removeUsers = [...leftUsers]
@@ -142,8 +145,8 @@ async function processSeatInfo(this: RoomHandler, params) {
       userWasSeated: false,
       timestamp: Date.now(),
     }
-    const gameState:any = {}
-    removeUsers.forEach(user => {
+    const gameState: any = {}
+    removeUsers.forEach((user) => {
       gameState.seatId = this.parseInt(user.seatId)
       gameState.timestamp = params.timestamp
 

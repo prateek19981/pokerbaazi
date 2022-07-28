@@ -459,6 +459,8 @@
     "balance": "Balance",
     "buyIn": "Buy-in",
     "close": "Close",
+    "ok": "OK",
+    "cancel": "Cancel",
     "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
     "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
@@ -501,7 +503,12 @@
     "initialising": "Initializing...",
     "securedBy": "Secured by",
     "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned",
-    "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\""
+    "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\"",
+    "removeChips": "Remove Chips",
+    "rupee": "₹",
+    "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
+    "allinOrFold": "All-in or Fold",
+    "currentChips": "Current Chips"
   },
 
   "privateTable": {

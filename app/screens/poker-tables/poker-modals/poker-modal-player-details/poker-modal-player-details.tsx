@@ -5,7 +5,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { SNACKBAR_STATUS } from '@constants'
+import { GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
 import { config } from '@config'
 
 import { PlayerInfo } from './poker-modal-player-info'
@@ -241,6 +241,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
     const isOpponent = userSeatId !== seatId
 
+    const table = store.PokerTables.activeTable
+    const isAllInFold = table?.c?.roomProperties?.gameType === GAME_LIST_TYPE.All_IN_OR_FOLD
+
     playerInfoModalRef.current.setPlayerInfoData({
       userId,
       username,
@@ -255,6 +258,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       isAnonymous: gameAnonymous,
       isTourney,
       throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
+      isAllInFold
     })
     currentUserId.current = userId
     currentUserName.current = username
@@ -266,7 +270,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
 
       const statsData = {
         careerStats: {},
-        tourneyStats: isTourney ? {} : null // Here null mean tab will not be visible in cash game modal
+        tourneyStats: isTourney ? {} : null, // Here null mean tab will not be visible in cash game modal
+        isAllInFold
       }
 
       // Setting blank Career stats before fetching the career stats
