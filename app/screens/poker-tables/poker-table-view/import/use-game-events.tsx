@@ -670,13 +670,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
 
         const leaveSeatAction = () => {
-          if (table?.newGameEngine) {
-            table?.quitLobby()
-            modals.commonMessage.current?.hide()
-          } else {
-            modals.commonMessage.current?.hide()
-            table.c.leaveSeat(gameState.state?.userSeatId)
-          }
+          table.quitLobby(gameState.state?.userSeatId)
+          modals.commonMessage.current?.hide()
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
         params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction

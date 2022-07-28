@@ -302,6 +302,10 @@ const pokerTableEventActions = (self) => ({
       timestamp: Date.now()
     }
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
+  },
+
+  quitLobby(seatId) {
+    self.c.leaveSeat(seatId)
   }
 
 })
