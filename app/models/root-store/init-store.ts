@@ -80,6 +80,7 @@ export async function initStore() {
         AppConfigStore: snapshot.AppConfigStore,
         HomeTourneysListStore: snapshot.HomeTourneysListStore,
         HomeCashGamesGroupsStore: snapshot.HomeCashGamesGroupsStore,
+        HomeAllInOrFoldListStore: snapshot.HomeAllInOrFoldListStore,
         HomeSitAndGoListStore: snapshot.HomeSitAndGoListStore,
         CashierStore: snapshot.CashierStore,
         ReferralStore: { showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection },

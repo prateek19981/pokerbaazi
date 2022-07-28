@@ -9,6 +9,7 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-top-up-button.styles'
+import { LOBBY_ID } from '@constants'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -46,7 +47,12 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
 
   }).current
 
-  if (table.isTableClosed || gameState.state?.isTourney || !table?.userSeated) {
+  if (
+    table.isTableClosed ||
+    gameState.state?.isTourney ||
+    !table?.userSeated ||
+    table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+  ) {
     return null
   } else {
     return (

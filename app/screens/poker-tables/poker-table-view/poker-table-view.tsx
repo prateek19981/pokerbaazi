@@ -23,6 +23,7 @@ import { TableChatButton } from './components/table-chat-button/table-chat-butto
 import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 
 const PERIMETER_POINTS_COUNT = 500
 
@@ -322,6 +323,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
     >
 
       <TableTopUpButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
+      <TableRemoveChipsButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableLeaderboardButton sharedComponents={sharedComponents} gameState={gameState} table={table} />
       <TableFTDBonusButton gameState={gameState} table={table} />
 

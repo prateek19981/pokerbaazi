@@ -8,6 +8,8 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
+import { ACTION_ID } from '../../../../services/connector-sfs/constants'
+import { GAME_TYPES } from '@constants'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -16,6 +18,7 @@ const ADVANCE_OPTIONS = {
   CHECK_AND_FOLD: { key: 4, title: 'C/F', amount: 0, isSelected: false }, // Is this entry used ??
   CALL: { key: 5, title: 'Call', amount: 0, isSelected: false },
   CALL_ANY: { key: 6, title: 'Call Any', amount: 0, isSelected: false },
+  ALL_IN: { key: 0, title: 'All In', amount: 0, isSelected: false },
 }
 
 const ZOOM_GAME_OPTIONS = {
@@ -25,6 +28,7 @@ const ZOOM_GAME_OPTIONS = {
   CHECK_AND_FOLD: { key: 8, title: 'C/F', amount: 0, isSelected: false },
   CALL: { key: 4, title: 'Call', amount: 0, isSelected: false },
   CALL_ANY: { key: 9, title: 'Call Any', amount: 0, isSelected: false },
+  ALL_IN: { key: 6, title: 'All In', amount: 0, isSelected: false },
 }
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
@@ -97,20 +101,31 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   }, [selectedKey])
 
   const setData = useRef(actionData => {
-    const { advanceBet } = actionData
+    const { advanceBet, userTurnOptions = {} } = actionData
     const buttons = []
-    if (table.c.roomProperties?.gameType !== 'Zoom') {
-      buttons.push(advanceOptions.FOLD_ANY)
+    if(table.c.roomProperties?.gameType === GAME_TYPES.ALL_IN){
+      const userAdvanceOptions = Object.keys(userTurnOptions)
+      if(userAdvanceOptions.includes(ACTION_ID.AllIn.toString())){
+        buttons.push(advanceOptions.ALL_IN)
+      }
+      if(userAdvanceOptions.includes(ACTION_ID.Fold.toString())){
+        buttons.push(advanceOptions.FOLD)
+      }
     }
-    if (advanceBet) {
-      advanceOptions.CALL.amount = advanceBet
-      buttons.push(advanceOptions.CALL)
-    } else {
-      buttons.push(advanceOptions.CHECK)
-      // Hiding Fast Fold when advance bet is zero
-      hideZoomAction()
+    else{
+      if (table.c.roomProperties?.gameType !== GAME_TYPES.ZOOM) {
+        buttons.push(advanceOptions.FOLD_ANY)
+      }
+      if (advanceBet) {
+        advanceOptions.CALL.amount = advanceBet
+        buttons.push(advanceOptions.CALL)
+      } else {
+        buttons.push(advanceOptions.CHECK)
+        // Hiding Fast Fold when advance bet is zero
+        hideZoomAction()
+      }
+      buttons.push(advanceOptions.CALL_ANY)
     }
-    buttons.push(advanceOptions.CALL_ANY)
     setButtonsData(buttons)
   }).current
 

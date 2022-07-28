@@ -111,6 +111,8 @@ export const HomeCashGamesGroupsListModel = types
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
           const response = yield Api.getZoomLobbyList()
+          // const res = yield Api.getAllInFoldList()
+          // console.log(res,'res')
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.zoomList)
         } catch (e) {

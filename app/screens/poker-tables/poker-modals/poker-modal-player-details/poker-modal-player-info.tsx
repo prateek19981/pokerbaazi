@@ -6,6 +6,7 @@ import { IconAvatar, SwipeModal, RNProgress, CustomImage, CustomTouchableOpacity
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
+import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
 
 import { styles } from './poker-modal-player-details.styles'
 
@@ -36,13 +37,14 @@ interface PlayerInfoData {
   stakeInKLC: string|number
   stakeInBB: string
   isTourney: boolean
+  isAllInFold: boolean
 }
 
 interface PlayerInfoRef {
   show: () => void,
   hide: () => void,
   setPlayerInfoData: (infoData: PlayerInfoData) => void,
-  setStatisticsData: (data, tourneyStats) => void
+  setStatisticsData: (data, tourneyStats, isAllInFold) => void
 }
 
 const formatStatsData = data => key => `${data[key] ?? 0}%`
@@ -163,6 +165,7 @@ export const PlayerInfo = memo(
     const tournamentTopScoresTabRef = useRef(null)
     const tournamentRecentsTabRef = useRef(null)
     const tabBarRef = useRef(null)
+    const allInFoldStatRef = useRef(null)
 
     const navigation = useNavigation()
 
@@ -387,7 +390,7 @@ export const PlayerInfo = memo(
 
     const setStatisticsData = useRef((stats) => {
       if (stats) {
-        const { careerStats, tourneyStats } = stats
+        const { careerStats, tourneyStats, isAllInFold } = stats
         const recentActivities = tourneyStats?.recentActivities || null
         const topScores = tourneyStats?.topScores || null
         const _formatStatsData = formatStatsData(careerStats)
@@ -460,7 +463,7 @@ export const PlayerInfo = memo(
         wentToShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wtsd') })
         wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
         showDownProgressRef.current.updateShowDownProgress(careerStats)
-        onTabChange(0)
+        !isAllInFold && onTabChange(0)
       } else {
 
       }
@@ -499,6 +502,13 @@ export const PlayerInfo = memo(
         tabBarRef.current.setNativeProps({ display: 'none' })
       }
 
+      if (infoData.isAllInFold) {
+        allInFoldStatRef.current.setNativeProps({ display: 'flex' })
+        gameStatTabRef.current.setNativeProps({ display: 'none' })
+      } else {
+        allInFoldStatRef.current.setNativeProps({ display: 'none' })
+        gameStatTabRef.current.setNativeProps({ display: 'flex' })
+      }
     }).current
 
     const show = useRef(() => {
@@ -557,6 +567,14 @@ export const PlayerInfo = memo(
     )).current
 
     const PlayerStats = useRef(() => {
+      // TODO: static data for now, needs to be done using APIs
+      const staticStats = [
+        { title: 'All in', value: 77, color: colors.palette.orange },
+        { title: 'ATS', value: 40, color: colors.palette.redF27 },
+        { title: 'Fold', value: 56, color: colors.palette.green00C },
+        { title: 'FTA', value: 90, color: colors.palette.lightblue },
+      ]
+
       return (
         <>
           <View ref={tabBarRef} style={styles.TabContainer}>
@@ -572,6 +590,9 @@ export const PlayerInfo = memo(
                 )
               })
             }
+          </View>
+          <View ref={allInFoldStatRef}>
+            <AllinOrFoldCircularStats stats={staticStats} />
           </View>
           <View ref={gameStatTabRef} style={styles.StatisticContainer}>
             <StatsRow/>
