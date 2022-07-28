@@ -201,7 +201,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     }
     if (isWithdraw && withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimitCommission) {
       store.ToasterStore.showDialogWithView({
-        id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
         style: styles.SupportMailText,
@@ -226,7 +225,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     }
     if (isWithdraw && withdrawalAmount && dailyTransactionAmountLimitUsedCommission + Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
       store.ToasterStore.showDialogWithView({
-        id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
         style: styles.SupportMailText,

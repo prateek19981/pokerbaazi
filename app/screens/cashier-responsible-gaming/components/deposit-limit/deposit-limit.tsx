@@ -130,6 +130,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const depositLimitFields = [
     {
+      key: 'transactionLimit',
       title: 'Limit/Transaction',
       fields: [
         {
@@ -144,9 +145,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       ]
     },
     {
+      key: 'dayLimit',
       title: 'Limit/Day',
       fields: [
         {
+          key: 'transactionCountDayLimit',
           header: 'Transaction count',
           description: 'Cannot be greater than limit per week',
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
@@ -155,6 +158,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.DAY_LOWER_THAN_PER_TRANSACTION)
         },
         {
+          key: 'transactionAmountDayLimit',
           header: 'Transaction amount',
           description: 'Cannot be greater than limit per week',
           amount: true,
@@ -166,9 +170,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       ]
     },
     {
+      key: 'weekLimit',
       title: 'Limit/Week',
       fields: [
         {
+          key: 'transactionCountWeekLimit',
           header: 'Transaction count',
           description: 'Cannot be greater than limit per month',
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
@@ -177,6 +183,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.WEEK_LOWER_THAN_PER_DAY)
         },
         {
+          key: 'transactionAmountWeekLimit',
           header: 'Transaction amount',
           description: 'Cannot be greater than limit per month',
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
@@ -188,9 +195,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       ]
     },
     {
+      key: 'monthLimit',
       title: 'Limit/Month',
       fields: [
         {
+          key: 'transactionCountMonthLimit',
           header: 'Transaction count',
           description: 'Cannot be less than limit per week/day/transaction',
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
@@ -199,6 +208,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.MONTH_LOWER_THAN_WEEK)
         },
         {
+          key: 'transactionAmountMonthLimit',
           header: 'Transaction amount',
           description: 'Cannot be less than limit per week/day/transaction',
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
@@ -286,11 +296,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const showIncreaseLimitConfirmPopup = () => {
     store.ToasterStore.showDialogWithView({
-      id: 'screenId',
       status: DIALOG_STATE.REQUESTED,
       header: 'responsibleGaming.confirmLimitChangesHeader',
-      message: 'responsibleGaming.confirmLimitChangesMessage',
-      note: null,
       buttons: [
         {
           actionText: 'CANCEL',

@@ -254,42 +254,57 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PopUpContent: {
     padding: 15,
-    paddingBottom: 5,
+    paddingBottom: 15,
     width: '100%',
-    // flexDirection: 'col',
     justifyContent: 'space-between',
     alignItems: 'center',
   } as ViewStyle,
+
   PopUpRowView: {
     flexDirection: 'row',
     backgroundColor: colors.palette.blueF4,
     marginVertical: 2,
     width: '100%'
-  },
+  } as ViewStyle,
+
   PopUpFirstColumnHeader: {
     width: '50%',
     borderTopLeftRadius: 4,
     padding: 5,
-  },
+  } as ViewStyle,
+
   PopUpSecondColumnHeader: {
     width: '20%',
     padding: 5,
-  },
+  } as ViewStyle,
+
   PopUpThirdColumnHeader: {
     width: '30%',
     borderTopRightRadius: 4,
     padding: 5,
-  },
+  } as ViewStyle,
+
   PopUpTwoColumnHeader: {
     width: '40%',
     borderTopRightRadius: 4,
     padding: 5,
-  },
+  } as ViewStyle,
+
   PopUpHeaderText: {
-    color: colors.palette.black80, fontSize: 12, fontFamily: fonts.regular, alignSelf: 'flex-start', paddingLeft: 6,
-  },
+    color: colors.palette.black80,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    alignSelf: 'flex-start',
+    paddingLeft: 6,
+  } as TextStyle,
+
   PopUpMessage: {
-    color: colors.palette.greyFC, fontSize: 14, fontFamily: fonts.regular, alignSelf: 'center', paddingVertical: 6, textAlign:'center'
-  },
+    color: colors.palette.greyFC,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    alignSelf: 'center',
+    paddingVertical: 6,
+    textAlign: 'center'
+  } as TextStyle,
 
 })

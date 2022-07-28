@@ -59,9 +59,8 @@ interface DialogOptions {
 }
 
 interface DialogWithViewData {
-  id: string,
   status: string,
-  header: string,
+  header?: string,
   note?: string,
   buttons?: any,
   style?: any,
