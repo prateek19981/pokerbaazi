@@ -35,7 +35,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 66,
     justifyContent: 'space-between',
     paddingTop: 8,
-    paddingBottom: 6
+    paddingBottom: 6,
+    zIndex: 1
   } as ViewStyle,
 
   UserNamePhoneDetails: {
@@ -109,7 +110,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderTitle: {
     fontSize: 16,
-    color: 'white',
+    color: colors.palette.white,
     lineHeight: 24,
     marginTop: 4,
     position: 'absolute',
@@ -133,6 +134,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     bottom: 0,
     right: 0,
-    backgroundColor: 'black',
+    backgroundColor: colors.palette.black00,
   }
 })

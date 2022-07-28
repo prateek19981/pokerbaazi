@@ -1,15 +1,17 @@
 import React, { useEffect, useRef } from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+
 import { useStores } from '@models'
 import { CardView, CustomImage, LoadProgress, TournamentScore } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
+import { useTheme } from '@theme'
 
-import { makeStyles } from './career.styles'
 import Medal from '../../assets/medal.svg'
 import Trophy from '../../assets/trophy.svg'
 import Cup from '../../assets/cup.svg'
-import { useTheme } from '@theme'
+
+import { makeStyles } from './career.styles'
 
 interface CareerProps {
   userId: number
@@ -23,11 +25,11 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
   const { userId } = props
 
   useEffect(() => {
-    store.WinnersStore.fetchUserDetails('LobbyGameProfileCareer', userId, false, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+    store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], false)
   }, [userId])
 
-  const { userData, isUserDetailLoading } = store.WinnersStore
-  const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = userData
+  const { winnersData, defaultWinnerData, isUserDetailLoading } = store.WinnersStore
+  const { totalWinnings, tournamentsWon, tournamentsCashed, tournamentsPlayed, recentActivities, topScores } = winnersData[userId] || defaultWinnerData
 
   const statsInfo = [
     [

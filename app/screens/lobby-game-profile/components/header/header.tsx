@@ -1,16 +1,19 @@
+import React from 'react'
+import { ActivityIndicator, Animated, Text, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
 import { CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
-import React, { useEffect } from 'react'
-import { ActivityIndicator, Animated, Text, View } from 'react-native'
-import { makeStyles } from './header.styles'
+import { useStores } from '@models'
+
 import LocationIcon from '../../assets/location.svg'
 import TimeIcon from '../../assets/time.svg'
 import MobileIcon from '../../assets/mobile.svg'
-import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
+
 import { HeaderProps } from './header.props'
+import { makeStyles } from './header.styles'
 
 export const Header: React.FunctionComponent<HeaderProps> = observer((props) => {
   const { colors, isDark } = useTheme()
@@ -27,14 +30,8 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     userId
   } = props
 
-  useEffect(() => {
-    return () => {
-      store.WinnersStore.resetWinnerUserData()
-    }
-  }, [])
-
-  const { userData, isBasicUserDetailLoading } = store.WinnersStore
-  const { location = '-', regDate = '', mobile = '-' } = userData
+  const { winnersData, defaultWinnerData, isBasicUserDetailLoading } = store.WinnersStore
+  const { location = '-', regDate = '', mobile = '-' } = winnersData[userId] || defaultWinnerData
   const { personalInformation } = store.UserStore
 
   const imageOpacity = offset.interpolate({
@@ -64,10 +61,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
           { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }
         ]}
       >Game Career</Animated.Text>
-      <Animated.View style={[
-        styles.HeaderUserDetails,
-        { marginTop: headerHeight || 0, zIndex: 1 },
-      ]}>
+      <Animated.View style={[styles.HeaderUserDetails, { marginTop: headerHeight || 0 }]}>
         <Animated.View style={[styles.OverlayView, {
           opacity: Animated.add(0.5, Animated.multiply(offset, 0.1))
         }]} />

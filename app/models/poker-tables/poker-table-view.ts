@@ -6,7 +6,6 @@ import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards } from '@constants'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { Api } from '../../services/account-api/network/api'
 
 const pokerTableProps = {
   id: types.identifier,
@@ -164,12 +163,8 @@ const pokerTableModelHooks = (self) => ({
 
   getPlayerStats: flow(function*(isTourney, userIds) {
     if (userIds.length) {
-      const payload = {
-        gameType: isTourney ? 'tournament' : 'cash',
-        userId: userIds.join(),
-        miniGameType: self.gameType,
-      }
-      yield Api.getMyCareerStats(payload)
+      self.rootStore.MyCareerStore.getMyCareerStats(isTourney ? 'tournament' : 'cash', userIds, [self.gameType], true)
+      isTourney && self.rootStore.WinnersStore.fetchWinnerDetails(userIds, ['top_scores', 'recent_activities', 'tournament_lifetime_details'], true)
     }
   }),
 

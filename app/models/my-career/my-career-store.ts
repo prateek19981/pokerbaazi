@@ -1,9 +1,9 @@
-import { Sentry } from '@services'
 import { flow, types } from 'mobx-state-tree'
+
+import { DIALOG_STATE } from '@constants'
 
 import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 export const MyCareerModel = types
   .model('MyCareer')
@@ -39,9 +39,9 @@ export const MyCareerModel = types
       self.filter = { ...self.filter, [gameType]: miniGameType }
     },
 
-    getMyCareerStats: flow(function* (screenId: string, gameType: string, userId: any, miniGameType = [], noToaster = false) {
-      const tempUserId = userId
-      const payload = { gameType, userId: userId.join(), miniGameType: miniGameType.join() }
+    getMyCareerStats: flow(function* (gameType: string, userIds: any, miniGameType = [], noToaster = false) {
+      const tempUserId = userIds
+      const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join() }
       try {
         self.setStatsLoading(gameType, true)
         const { msg } = yield Api.getMyCareerStats(payload)
@@ -57,7 +57,6 @@ export const MyCareerModel = types
         if (!noToaster) {
           if (error.code === 121) {
             self.rootStore.ToasterStore.showDialog({
-              id: screenId,
               status: DIALOG_STATE.NONE,
               header: 'accountApi.noCareerStatisticsFoundHeader',
               message: 'accountApi.noCareerStatisticsFoundMessage'

@@ -463,7 +463,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   }
 
   private logAutoResponse(url: string, body: any, duration = 0, status = 200) {
-    if (Device.isDebug) {
+    if (Device.isDebug && LOGS_ENABLED) {
       const method = this.getTag()
       const headers = ''
       const request = { url: url || 'EmptyResponseAction', method, headers }

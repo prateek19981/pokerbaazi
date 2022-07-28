@@ -31,7 +31,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   const ref = useRef({ offset: 0 }).current
 
   const fetch = async (screenId, offset = 0, limit = 10) => {
-    await store.WinnersStore.fetchHeader(screenId, offset, limit)
+    await store.WinnersStore.fetchWinners(offset, limit)
   }
 
   useEffect(() => {

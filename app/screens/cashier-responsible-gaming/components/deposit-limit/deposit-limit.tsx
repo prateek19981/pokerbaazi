@@ -1,18 +1,10 @@
 import React, { memo, useCallback, useEffect, useState } from 'react'
-import { FlatList, Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
+import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
-import {
-  convertNumberToCommasKLC,
-  cooldownDaysCalculator,
-  ScrollView,
-  trackCustomEventFirebase,
-  TRACK_EVENTS,
-  Device,
-  transformDateTime, DATE_FORMAT,
-} from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS, Device } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import {
@@ -226,8 +218,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }, [])
 
   const renderPopUpForDepositLimitChanges = () => {
-    console.log(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
-      editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT])
     return (
       <View style={styles.PopUpContent}>
         <Text style={styles.PopUpMessage}>You have made the following changes in deposit limit, please click on agree button to confirm the same.</Text>

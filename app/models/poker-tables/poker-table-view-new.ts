@@ -3,7 +3,6 @@ import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { Api } from '../../services/account-api/network/api'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
@@ -645,12 +644,7 @@ const pokerTableModelHooks = (self) => ({
 
   getPlayerStats: flow(function* (isTourney, userIds) {
     if (userIds.length) {
-      const payload = {
-        gameType: 'zoom',
-        userId: userIds.join(),
-        miniGameType: self.room.roomProperties.miniGameTypeId,
-      }
-      yield Api.getMyCareerStats(payload)
+      self.rootStore.MyCareerStore.getMyCareerStats('zoom', userIds, [self.room.roomProperties.miniGameTypeId], true)
     }
   }),
 
