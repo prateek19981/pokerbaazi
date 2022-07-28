@@ -205,7 +205,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   }, [])
 
   const onEmojiPress = useCallback((emojiId: number) => {
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore, { emojiId: emojiId },)
+    trackCustomEventFirebase(TRACK_EVENTS.GAME_EMOJI_CLICKED, store.AuthStore, { emojiId },)
     store.PokerTables.setEmojiFrequency(emojiId)
     hide()
     store.PokerTables.activeTable.c.sendEmoji(emojiId)
@@ -253,7 +253,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       device: gameAnonymous && isOpponent ? '' : device,
       location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
-      isTourney: isTourney,
+      isTourney,
       throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
     })
     currentUserId.current = userId
@@ -275,14 +275,15 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       const gameType = isTourney ? 'tournament' : (isZoomGame ? 'zoom' : 'cash')
       colorRefs[activeColorIndex.current] && colorRefs[activeColorIndex.current].setNativeProps({ opacity: 1 })
       getPlayerNote()
-      const myCareerStats = await store.MyCareerStore.getMyCareerStats(screenId, gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
+      const myCareerStats = await store.MyCareerStore.getMyCareerStats(gameType, [userId], [gameId], true) // last boolean parameter is for noToaster (snackbar/dialog)
       statsData['careerStats'] = myCareerStats?.[gameType]?.[userId]?.[gameId] || {}
 
       // Setting Career stats before fetching the tourney stats
       playerInfoModalRef.current.setStatisticsData(statsData)
 
       if (isTourney) {
-        statsData['tourneyStats'] = await store.WinnersStore.fetchUserDetails(screenId, userId, true, ['top_scores', 'recent_activities', 'tournament_lifetime_details'])
+        const result = await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], true)
+        statsData['tourneyStats'] = result[userId] || store.WinnersStore.defaultWinnerData
         // Updating tourney stats
         playerInfoModalRef.current.setStatisticsData(statsData)
       }

@@ -37,7 +37,7 @@ import { ToasterModel, SnackbarOptions } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
 import { UserTicketsModel } from '../user-tickets'
-import { WinnersModel, WinnersData } from '../winners'
+import { WinnersModel } from '../winners'
 import { MyCareerModel } from '../my-career'
 import { TwoFactorVerificationModel } from '../two-factor-verification'
 import { AppConfigModel, AppConfigData } from '../app-config'
@@ -115,7 +115,7 @@ const rootStoreProps = {
   LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
-  WinnersStore: types.optional(WinnersModel, WinnersData),
+  WinnersStore: types.optional(WinnersModel, {}),
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
   PaymentStore: types.optional(PaymentModel, PaymentData),
 }

@@ -1,118 +1,108 @@
 import { flow, types } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
 import { Api } from '../../services/account-api/network/api'
-import { userData as defaultUserData } from './winners-data'
+import { defaultWinnerData } from './winners-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-export const WinnersModel = types
-  .model('Winners', {}).extend(withRootStore)
-  .volatile(() => ({
-    winnersList: [],
-    userData: {
-      userName: '',
-      fullName: '',
-      image: 0,
-      mobile: '',
-      location: '',
-      regDate: '',
-      totalWinnings: 0,
-      tournamentsWon: 0,
-      tournamentsCashed: 0,
-      tournamentsPlayed: 0,
-      recentActivities: [],
-      topScores: [],
-      topScoresCash: []
-    },
-    totalRecords: 0,
-    isUserDetailLoading: true,
-    isBasicUserDetailLoading: true,
-  }))
-  .actions(self => ({
-    updateWinnerListData: (data, reset) => {
-      if (reset) {
-        self.winnersList = data
-      } else {
-        self.winnersList.push(...data)
-      }
-    },
-    setBasicUserDetailLoading: (value) => {
-      self.isBasicUserDetailLoading = value
-    },
-    updateWinnerUserData: (data) => {
-      self.userData = data
-    },
-    resetWinnerUserData: () => {
-      self.userData = {
-        userName: '',
-        fullName: '',
-        image: 0,
-        mobile: '',
-        location: '',
-        regDate: '',
-        totalWinnings: 0,
-        tournamentsWon: 0,
-        tournamentsCashed: 0,
-        tournamentsPlayed: 0,
-        recentActivities: [],
-        topScores: [],
-        topScoresCash: []
-      }
+const CACHE_MAX_AGE = 20 * 60 * 1000
+
+const winnersActions = self => ({
+
+  updateWinnerListData: (data, reset) => {
+    if (reset) {
+      self.winnersList = data
+    } else {
+      self.winnersList.push(...data)
     }
-  }))
-  .actions(self => ({
+  },
 
-    fetchHeader: flow(function* (screenId: string, offset = 0, limit = 10) {
-      try {
-        const params = [
-          { key: 'offset', value: offset },
-          { key: 'limit', value: limit },
-        ]
-        const { msg } = yield Api.getWinners(params)
-        const { winnersListData, totalRecords } = msg
-        self.totalRecords = totalRecords
-        if (msg) {
-          self.updateWinnerListData(winnersListData, offset === 0)
-        } else {
-          self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
-            status: SNACKBAR_STATUS.ERROR,
-            error: 'accountApi.winnerListFailed',
-          })
-        }
-      } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
-      }
-    }),
+  setBasicUserDetailLoading: (value) => {
+    self.isBasicUserDetailLoading = value
+  },
 
-    fetchUserDetails: flow(function* (screenId: string, winnerId: number, noToaster = false, infoParams = []) {
-      self.isUserDetailLoading = true
+  fetchWinners: flow(function* (offset = 0, limit = 10) {
+    try {
       const params = [
-        { key: 'winner_id', value: winnerId },
+        { key: 'offset', value: offset },
+        { key: 'limit', value: limit },
       ]
-      if (infoParams.length) {
-        params.push({ key: 'info_params', value: infoParams })
+      const { msg } = yield Api.getWinners(params)
+      const { winnersListData, totalRecords } = msg
+      self.totalRecords = totalRecords
+      if (msg) {
+        self.updateWinnerListData(winnersListData, offset === 0)
+      } else {
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.winnerListFailed',
+        })
       }
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
+    }
+  }),
+
+  fetchWinnerDetails: flow(function* (winnerIds: number[], infoParams : string[], noToaster = false,) {
+    self.isUserDetailLoading = true
+
+    const winnerIdsParam = winnerIds.filter(winnerId => {
+      let dataRequired = false
+      infoParams.forEach(infoParam => {
+        const lastUpdated = self.winnersData?.[winnerId]?.lastUpdated?.[infoParam] || 0
+        dataRequired = dataRequired || (Date.now() - lastUpdated) > CACHE_MAX_AGE
+      })
+      return dataRequired
+    })
+
+    const params: any[] = [{ key: 'winner_id', value: winnerIdsParam }]
+
+    if (winnerIdsParam.length) {
+      if (infoParams?.length) params.push({ key: 'info_params', value: infoParams })
       try {
-        const { msg } = yield Api.getWinnersUser(params)
-        const { winnerUserData } = msg
-        if (msg) {
-          self.updateWinnerUserData(winnerUserData)
+        const { msg } = yield Api.getWinnersData(params)
+        const winnerUsersData = msg.winnerUsersData
+        if (winnerUsersData) {
+          Object.keys(winnerUsersData).forEach(userId => {
+            if (self.winnersData[userId]) {
+              self.winnersData = { ...self.winnersData, [userId]: { ...self.winnersData[userId], ...winnerUsersData[userId] } }
+            } else {
+              self.winnersData = { ...self.winnersData, [userId]: { ...defaultWinnerData, ...winnerUsersData[userId] } }
+            }
+          })
         } else if (!noToaster) {
           self.rootStore.ToasterStore.showSnackbar({
-            id: screenId,
             status: SNACKBAR_STATUS.ERROR,
             error: 'accountApi.winnerDataFailed',
           })
         }
-        self.isUserDetailLoading = false
-        return self.userData
       } catch (error) {
         self.isUserDetailLoading = false
         self.isUserDetailLoading = false
-        !noToaster && self.rootStore.showApiError({ error, defaultError: 'winnerDataFailed', sentryLogText: 'getWinnersUser' })
-        return defaultUserData
+        !noToaster && self.rootStore.showApiError({
+          error,
+          defaultError: 'winnerDataFailed',
+          sentryLogText: 'getWinnersData'
+        })
+        return self.winnersData
       }
-    })
+    }
+    self.isUserDetailLoading = false
+    return self.winnersData
+  })
+})
+export const WinnersModel = types
+  .model('Winners')
+  .extend(withRootStore)
+  .actions(winnersActions)
+  .volatile(() => ({
+    winnersList: [],
+    winnersData: {},
+    totalRecords: 0,
+    isUserDetailLoading: true,
+    isBasicUserDetailLoading: true,
   }))
-
-export type WinnersStoreType = typeof WinnersModel.Type;
+  .views(() => ({
+    get defaultWinnerData() {
+      return defaultWinnerData
+    }
+  }))

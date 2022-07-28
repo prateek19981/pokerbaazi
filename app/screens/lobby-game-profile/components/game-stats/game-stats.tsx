@@ -119,23 +119,18 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const {
-    gameType,
-    ScreenId,
-    userId,
-    showCashTopScores = false
-  } = props
+  const { gameType, ScreenId, userId, showCashTopScores = false } = props
 
   const { data, filter, statsLoadingUsers } = store.MyCareerStore
-  const { userData, isUserDetailLoading } = store.WinnersStore
-  const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
+  const { winnersData, defaultWinnerData, isUserDetailLoading } = store.WinnersStore
+  const { topScoresCash } = showCashTopScores ? (winnersData[userId] || defaultWinnerData) : { topScoresCash: [] }
 
   useMemo(() => {
     (async () => {
       store.MyCareerStore.setFilter(gameType, 0)
-      store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      store.MyCareerStore.getMyCareerStats(gameType, [userId], miniGameType)
       store.WinnersStore.setBasicUserDetailLoading(true)
-      showCashTopScores && await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
+      showCashTopScores && await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores_cash'], false)
       store.WinnersStore.setBasicUserDetailLoading(false)
     })()
   }, [userId])

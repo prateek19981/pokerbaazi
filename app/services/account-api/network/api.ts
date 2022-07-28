@@ -57,7 +57,7 @@ import { PostClaimPracticeChips } from '../api-invokes/post-cliam-practice-chips
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
 import { GetWinners } from '../api-invokes/get-winners'
-import { GetWinnersUser } from '../api-invokes/get-winner-user'
+import { GetWinnersData } from '../api-invokes/get-winners-data'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 import { GameLogin } from '../api-invokes/game-login'
 import { GameLoginLocationCheck } from '../api-invokes/game-login-location-check'
@@ -729,8 +729,8 @@ export class Api {
   /**
    * Get Winner User data
    */
-  static async getWinnersUser(params): Promise<Types.APIResult> {
-    return new GetWinnersUser().invoke(params)
+  static async getWinnersData(params): Promise<Types.APIResult> {
+    return new GetWinnersData().invoke(params)
   }
 
   /**
