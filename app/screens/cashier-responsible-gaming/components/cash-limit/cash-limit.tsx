@@ -22,11 +22,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
 
   const { kycRemainingSteps } = store.UserStore
 
-  const {
-    selectedOption,
-    isLoading,
-    defaultOption
-  } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
+  const { selectedOption, isLoading, defaultOption } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
 
   const { depositLevel } = store.ResponsibleGamingStore.DepositLimitStore
 
@@ -61,9 +57,9 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
             <Text style={styles.ButtonText}>SET LIMIT</Text>
           </CustomTouchableOpacity>
           <Text style={styles.FooterText}>
-    By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
+            By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
             <Text style={styles.TermsText}> PokerBaazi’s Terms & Conditions </Text>
-    of Responsible Gaming
+            of Responsible Gaming
           </Text>
         </View>
 
@@ -81,8 +77,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           }}
           onBackdropPress={() => setShow(false)}
           showPickerText={true}
-          onPress={() => {
-            setShow(false) }}
+          onPress={() => setShow(false)}
           text={selectedOption.label || DEFAULT_OPTION.label}
         />
       </>
