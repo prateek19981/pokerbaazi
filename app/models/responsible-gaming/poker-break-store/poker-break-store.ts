@@ -1,19 +1,15 @@
 import { types, flow } from 'mobx-state-tree'
+import { Alert } from 'react-native'
+
+import { DIALOG_STATE } from '@constants'
+import { DATE_FORMAT, formatDate } from '@utils'
 
 import { Api } from '../../../services/account-api/network/api'
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
 import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
-import { DIALOG_STATE } from '@constants'
-import { Alert } from 'react-native'
-import { DATE_FORMAT, formatDate } from '@utils'
 
 const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
-
-const options = types.model('options', {
-  label: types.string,
-  value: types.string,
-})
 
 const pokerBreakActions = self => ({
   updatePokerBreakData: (pokerStoreData) => {
@@ -123,15 +119,12 @@ const pokerBreakActions = self => ({
 })
 
 export const PokerBreakModel = types
-  .model('PokerBreakStore', {
-    pokerBreakOptionList: types.array(options),
-    // selectedOption: options,
-    defaultOption: options,
-  })
+  .model('PokerBreakStore')
   .extend(withRootStore)
   .extend(withEnvironment)
   .actions(pokerBreakActions)
   .volatile(() => ({
+    pokerBreakOptionList: [],
     isPokerBreakDataLoading: true,
     isPostPokerBreakDataLoading: false,
     selectedOption: { label: '', value: '' },

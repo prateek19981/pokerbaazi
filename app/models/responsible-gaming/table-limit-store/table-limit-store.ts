@@ -7,8 +7,8 @@ import { withRootStore } from '../../extensions/with-root-store'
 
 export const TableLimitModel = types
   .model('TableLimitStore', {
-    CashLimitStore: CashLimitModel,
-    OfcLimitStore: OFCLimitModel,
+    CashLimitStore: types.optional(CashLimitModel, {}),
+    OfcLimitStore: types.optional(OFCLimitModel, {}),
   }).extend(withRootStore)
   .volatile(() => ({
     isLoading: false,

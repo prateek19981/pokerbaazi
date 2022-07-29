@@ -2,34 +2,9 @@ import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
 import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
-import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
 import { cooldownDaysCalculator } from '@utils'
 import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
-
-const limits = types.model('limits', {
-  numberOfTransactions: types.string,
-  depositLimitAmount: types.string,
-})
-
-const depositStore = types.model({
-  limitPerTransaction: limits,
-  limitPerDay: limits,
-  limitPerWeek: limits,
-  limitPerMonth: limits,
-})
-
-const errorTypes = types.model('errorTypes', {
-  dayLowerThanPerTransaction: types.boolean,
-  weekLowerThanPerDay: types.boolean,
-  monthLowerThanWeek: types.boolean,
-  limitPerTransaction: types.boolean
-})
-
-const errors = types.model('errors', {
-  numberOfTransactions: errorTypes,
-  depositLimitAmount: errorTypes,
-})
 
 const depositLimitActions = self => ({
 
@@ -39,41 +14,51 @@ const depositLimitActions = self => ({
 
   updateOriginalStore: (data) => {
     const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = data
-    self.originalStore.limitPerDay = limitPerDay
-    self.originalStore.limitPerMonth = limitPerMonth
-    self.originalStore.limitPerTransaction = limitPerTransaction
-    self.originalStore.limitPerWeek = limitPerWeek
+    self.originalStore = { ...self.originalStore, limitPerDay, limitPerMonth, limitPerTransaction, limitPerWeek }
   },
 
   clearErrors: () => {
-    self.errors = transactionLimitValidationErrors
+    self.errors = {
+      numberOfTransactions: {
+        dayLowerThanPerTransaction: false,
+        weekLowerThanPerDay: false,
+        monthLowerThanWeek: false,
+        limitPerTransaction: false
+      },
+      depositLimitAmount: {
+        dayLowerThanPerTransaction: false,
+        weekLowerThanPerDay: false,
+        monthLowerThanWeek: false,
+        limitPerTransaction: false
+      }
+    }
   },
 
   updateEditStore: (data) => {
     const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = data
-    self.editStore.limitPerDay = limitPerDay
-    self.editStore.limitPerMonth = limitPerMonth
-    self.editStore.limitPerTransaction = limitPerTransaction
-    self.editStore.limitPerWeek = limitPerWeek
+    self.editStore = { ...self.editStore, limitPerDay, limitPerMonth, limitPerTransaction, limitPerWeek }
   },
 
   resetEditStore: () => {
     const { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth } = self.originalStore
-    self.editStore.limitPerDay = {
-      numberOfTransactions: limitPerDay.numberOfTransactions,
-      depositLimitAmount: limitPerDay.depositLimitAmount
-    }
-    self.editStore.limitPerMonth = {
-      numberOfTransactions: limitPerMonth.numberOfTransactions,
-      depositLimitAmount: limitPerMonth.depositLimitAmount
-    }
-    self.editStore.limitPerTransaction = {
-      numberOfTransactions: limitPerTransaction.numberOfTransactions,
-      depositLimitAmount: limitPerTransaction.depositLimitAmount
-    }
-    self.editStore.limitPerWeek = {
-      numberOfTransactions: limitPerWeek.numberOfTransactions,
-      depositLimitAmount: limitPerWeek.depositLimitAmount
+    self.editStore = {
+      ...self.editStore,
+      limitPerDay: {
+        numberOfTransactions: limitPerDay.numberOfTransactions,
+        depositLimitAmount: limitPerDay.depositLimitAmount
+      },
+      limitPerMonth: {
+        numberOfTransactions: limitPerMonth.numberOfTransactions,
+        depositLimitAmount: limitPerMonth.depositLimitAmount
+      },
+      limitPerTransaction: {
+        numberOfTransactions: limitPerTransaction.numberOfTransactions,
+        depositLimitAmount: limitPerTransaction.depositLimitAmount
+      },
+      limitPerWeek: {
+        numberOfTransactions: limitPerWeek.numberOfTransactions,
+        depositLimitAmount: limitPerWeek.depositLimitAmount
+      },
     }
     self.clearErrors()
   },
@@ -111,8 +96,8 @@ const depositLimitActions = self => ({
       self.depositLevel = depositLevel
       self.depositLimitCoolingPeriod = depositLimitCoolingPeriod
       self.updateUpdatedDate(updatedDate)
-      self.updateOriginalStore(msg)
-      self.updateEditStore(msg)
+      self.updateOriginalStore(JSON.parse(JSON.stringify(msg)))
+      self.updateEditStore(JSON.parse(JSON.stringify(msg)))
       self.isDepositLimitDataLoading = false
     } catch (error) {
       self.isDepositLimitDataLoading = false
@@ -169,7 +154,6 @@ const depositLimitActions = self => ({
       } else {
         self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
       }
-      yield self.getDepositLimitData()
     }
     return false
   }),
@@ -189,6 +173,7 @@ const depositLimitActions = self => ({
         monthly_no_of_trans: parseInt(editStore.limitPerMonth.numberOfTransactions),
       }
       yield Api.putDepositLimitData(payload)
+      yield self.getDepositLimitData()
       return true
     }
     catch (error) {
@@ -234,19 +219,19 @@ const depositLimitActions = self => ({
       switch (id) {
         case LIMIT_PER_TRANSACTION:
           if (newValue <= originalLimitPerTransaction[name] && newValue >= minValue) {
-            limitPerTransaction[name] = newValue.toString()
+            limitPerTransaction[name] = newValue
           }
           break
         case LIMIT_PER_DAY:
           if (newValue <= originalLimitPerDay[name] && newValue >= minValue) {
-            limitPerDay[name] = newValue.toString()
+            limitPerDay[name] = newValue
             if (+originalLimitPerWeek[name] >= config[name].numberOfDaysInWeek * newValue) {
-              limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue).toString()
+              limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue)
             } else {
               limitPerWeek[name] = originalLimitPerWeek[name]
             }
             if (+originalLimitPerMonth[name] >= config[name].numberOfDaysInMonth * newValue) {
-              limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue).toString()
+              limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue)
             } else {
               limitPerMonth[name] = originalLimitPerMonth[name]
             }
@@ -257,9 +242,9 @@ const depositLimitActions = self => ({
           break
         case LIMIT_PER_WEEK:
           if (newValue <= originalLimitPerWeek[name] && newValue >= minValue) {
-            limitPerWeek[name] = newValue.toString()
+            limitPerWeek[name] = newValue
             if (+originalLimitPerMonth[name] >= newValue / config[name].numberOfDaysInWeek * config[name].numberOfDaysInMonth) {
-              limitPerMonth[name] = (newValue / config[name].numberOfDaysInWeek * config[name].numberOfDaysInMonth).toFixed(2).toString()
+              limitPerMonth[name] = (newValue / config[name].numberOfDaysInWeek * config[name].numberOfDaysInMonth)
             } else {
               limitPerMonth[name] = originalLimitPerMonth[name]
             }
@@ -269,7 +254,7 @@ const depositLimitActions = self => ({
           break
         case LIMIT_PER_MONTH:
           if (newValue <= originalLimitPerMonth[name] && newValue >= minValue) {
-            limitPerMonth[name] = newValue.toString()
+            limitPerMonth[name] = newValue
             errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
           }
           break
@@ -280,20 +265,20 @@ const depositLimitActions = self => ({
       switch (id) {
         case LIMIT_PER_TRANSACTION:
           if (newValue <= config[name].maxValue && (!self.isUserInCooldown || newValue <= Number(limitPerDay[name]))) {
-            limitPerTransaction[name] = newValue.toString()
+            limitPerTransaction[name] = newValue
             if (newValue > limitPerDay[name]) {
-              limitPerDay[name] = newValue.toString()
-              limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue).toString()
-              limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue).toString()
+              limitPerDay[name] = newValue
+              limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue)
+              limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue)
             }
             errors[name][LIMIT_PER_TRANSACTION] = newValue < originalLimitPerTransaction[name]
           }
           break
         case LIMIT_PER_DAY:
           if (newValue <= config[name].maxValue) {
-            limitPerDay[name] = newValue.toString()
-            limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue).toString()
-            limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue).toString()
+            limitPerDay[name] = newValue
+            limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue)
+            limitPerMonth[name] = (config[name].numberOfDaysInMonth * newValue)
             errors[name][DAY_LOWER_THAN_PER_TRANSACTION] = newValue < parseInt(limitPerTransaction[name])
             errors[name][WEEK_LOWER_THAN_PER_DAY] = false
             errors[name][MONTH_LOWER_THAN_WEEK] = false
@@ -302,8 +287,8 @@ const depositLimitActions = self => ({
           break
         case LIMIT_PER_WEEK:
           if ((newValue <= config[name].maxValue * config[name].numberOfDaysInWeek) && (newValue <= limitPerDay[name] * config[name].numberOfDaysInWeek)) {
-            limitPerWeek[name] = newValue.toString()
-            limitPerMonth[name] = ((newValue * config[name].numberOfDaysInMonth) / config[name].numberOfDaysInWeek).toString()
+            limitPerWeek[name] = newValue
+            limitPerMonth[name] = ((newValue * config[name].numberOfDaysInMonth) / config[name].numberOfDaysInWeek)
             errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
             errors[name][MONTH_LOWER_THAN_WEEK] = false
           }
@@ -311,7 +296,7 @@ const depositLimitActions = self => ({
           break
         case LIMIT_PER_MONTH:
           if ((newValue <= config[name].maxValue * config[name].numberOfDaysInMonth) && (newValue <= limitPerDay[name] * config[name].numberOfDaysInMonth)) {
-            limitPerMonth[name] = newValue.toString()
+            limitPerMonth[name] = newValue
             errors[name][MONTH_LOWER_THAN_WEEK] = newValue < parseInt(limitPerWeek[name])
           }
           errors[name][MONTH_LOWER_THAN_WEEK] = newValue < originalLimitPerMonth[name]
@@ -321,23 +306,46 @@ const depositLimitActions = self => ({
       }
     }
 
+    limitPerTransaction[name] = parseInt(limitPerTransaction[name]).toString()
     limitPerDay[name] = parseInt(limitPerDay[name]).toString()
     limitPerWeek[name] = parseInt(limitPerWeek[name]).toString()
     limitPerMonth[name] = parseInt(limitPerMonth[name]).toString()
+
+    self.editStore = { ...self.editStore }
   }
 })
 
 export const DepositLimitModel = types
-  .model('DepositLimitStore', {
-    originalStore: depositStore,
-    editStore: depositStore,
-    errors,
-    updatedDate: types.string,
-    isWinningPlayer: types.boolean,
-  })
+  .model('DepositLimitStore')
   .extend(withRootStore)
   .actions(depositLimitActions)
   .volatile(() => ({
+    originalStore: {
+      limitPerTransaction: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerDay: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerWeek: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerMonth: { numberOfTransactions: '', depositLimitAmount: '', },
+    },
+    editStore: {
+      limitPerTransaction: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerDay: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerWeek: { numberOfTransactions: '', depositLimitAmount: '', },
+      limitPerMonth: { numberOfTransactions: '', depositLimitAmount: '', },
+    },
+    errors: {
+      numberOfTransactions: {
+        dayLowerThanPerTransaction: false,
+        weekLowerThanPerDay: false,
+        monthLowerThanWeek: false,
+        limitPerTransaction: false
+      },
+      depositLimitAmount: {
+        dayLowerThanPerTransaction: false,
+        weekLowerThanPerDay: false,
+        monthLowerThanWeek: false,
+        limitPerTransaction: false
+      },
+    },
     activeField: { numberOfTransactions: '', depositLimitAmount: '' },
     isDecreaseLimitMode: false,
     isIncreaseLimitMode: false,
@@ -347,6 +355,8 @@ export const DepositLimitModel = types
     depositLevel: '',
     depositLimitCoolingPeriod: 0,
     isEditable: DEPOSIT_LIMIT_DEFAULT_EDIT_STATE,
+    updatedDate: '',
+    isWinningPlayer: false,
   }))
   .views((self) => ({
     get isUserInCooldown() {
