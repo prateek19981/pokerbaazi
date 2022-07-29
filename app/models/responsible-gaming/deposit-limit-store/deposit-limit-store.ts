@@ -226,24 +226,7 @@ const depositLimitActions = self => ({
     const config = (depositLevel === 'CAT_A') ? self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catA
       : (depositLevel === 'CAT_B') ? self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catB
           : self.rootStore.AppStaticConfigStore.responsibleGamingConfig.catC
-    /* {
-      numberOfTransactions: {
-        numberOfDaysInWeek: (depositLevel === 'CAT_C' ? 6 : 7),
-        numberOfDaysInMonth: (depositLevel === 'CAT_C' ? 24 : 30),
-        numberOfWeeksInMonth: 3,
-        maxValue: 13
-      },
-      depositLimitAmount: {
-        numberOfDaysInWeek: (depositLevel === 'CAT_C' ? 6 : 7),
-        numberOfDaysInMonth: (depositLevel === 'CAT_C' ? 24 : 30),
-        numberOfWeeksInMonth: 4,
-        maxValue: 1000000
-      },
-    } */
-    // const maxLosingPlayer = {
-    //   limitPerTransaction: 75000,
-    //   limitPerDay: 150000
-    // }
+
     const parsedValue = value
     const newValue = parsedValue ? parseInt(parsedValue) : minValue
     self.updateActiveField(name, id)
@@ -296,8 +279,7 @@ const depositLimitActions = self => ({
     } else {
       switch (id) {
         case LIMIT_PER_TRANSACTION:
-          // if (newValue <= (self.isWinningPlayer ? config[name].maxValue : maxLosingPlayer.limitPerTransaction)) {
-          if (newValue <= config[name].maxValue) {
+          if (newValue <= config[name].maxValue && (!self.isUserInCooldown || newValue <= Number(limitPerDay[name]))) {
             limitPerTransaction[name] = newValue.toString()
             if (newValue > limitPerDay[name]) {
               limitPerDay[name] = newValue.toString()
@@ -308,7 +290,6 @@ const depositLimitActions = self => ({
           }
           break
         case LIMIT_PER_DAY:
-          // if (newValue <= (!self.isWinningPlayer && name !== 'numberOfTransactions' ? maxLosingPlayer.limitPerDay : config[name].maxValue)) {
           if (newValue <= config[name].maxValue) {
             limitPerDay[name] = newValue.toString()
             limitPerWeek[name] = (config[name].numberOfDaysInWeek * newValue).toString()
