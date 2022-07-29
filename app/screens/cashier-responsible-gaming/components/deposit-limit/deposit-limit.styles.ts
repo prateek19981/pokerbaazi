@@ -46,8 +46,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowCenter: {
     flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 60,
-    justifyContent: 'flex-end'
   } as ViewStyle,
 
   UpperInnerContainer: {
@@ -111,14 +109,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   InputContainerText: {
-    fontSize: 18,
+    fontSize: 17,
     fontFamily: fonts.regular,
     color: colors.cardViewPrimaryLabelColor,
     textAlign: 'right'
   } as TextStyle,
 
   InputContainerStyle: {
-    minWidth: 70,
+    minWidth: 80,
     marginBottom: 0,
     marginTop: 0
   } as TextStyle,
@@ -144,10 +142,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 18,
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 14,
-    paddingLeft: 10,
-    paddingRight: 13,
-    paddingBottom: 10
+    paddingVertical: 10,
+    paddingHorizontal: 8
   } as ViewStyle,
 
   ItemContainer: {

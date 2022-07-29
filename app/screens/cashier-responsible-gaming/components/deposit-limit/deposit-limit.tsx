@@ -367,8 +367,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           showDeclarationForm = true
         }
       }
-      setEditableBoolean(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
-      showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
+      showDeclarationForm
+        ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
         : showIncreaseLimitSurityPopup()
     }
   }

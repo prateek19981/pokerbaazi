@@ -240,6 +240,9 @@ export const apiErrorMessages = {
     'alreadyRedeemed': 'Gift voucher is already redeemed',
     'promoCampaignExpired': 'Campaign associated with this gift card is Expired',
   },
+  '422202': {
+    'fallbackMessage': 'User request is already in pending',
+  },
   '500000': {
     'fallbackMessage': 'Something went wrong. Please try again',
   },

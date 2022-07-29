@@ -5,6 +5,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
 import { cooldownDaysCalculator } from '@utils'
+import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const limits = types.model('limits', {
   numberOfTransactions: types.string,
@@ -118,13 +119,13 @@ const depositLimitActions = self => ({
   postDepositLimitData: flow(function* () {
     const editStore = self.editStore
     const updatedData = {
-      'transaction_amt_limit': parseInt(editStore.limitPerTransaction.depositLimitAmount),
-      'daily_amt_limit': parseInt(editStore.limitPerDay.depositLimitAmount),
-      'daily_no_of_trans': parseInt(editStore.limitPerDay.numberOfTransactions),
-      'weekly_amt_limit': parseInt(editStore.limitPerWeek.depositLimitAmount),
-      'weekly_no_of_trans': parseInt(editStore.limitPerWeek.numberOfTransactions),
-      'monthly_amt_limit': parseInt(editStore.limitPerMonth.depositLimitAmount),
-      'monthly_no_of_trans': parseInt(editStore.limitPerMonth.numberOfTransactions),
+      transaction_amt_limit: parseInt(editStore.limitPerTransaction.depositLimitAmount),
+      daily_amt_limit: parseInt(editStore.limitPerDay.depositLimitAmount),
+      daily_no_of_trans: parseInt(editStore.limitPerDay.numberOfTransactions),
+      weekly_amt_limit: parseInt(editStore.limitPerWeek.depositLimitAmount),
+      weekly_no_of_trans: parseInt(editStore.limitPerWeek.numberOfTransactions),
+      monthly_amt_limit: parseInt(editStore.limitPerMonth.depositLimitAmount),
+      monthly_no_of_trans: parseInt(editStore.limitPerMonth.numberOfTransactions),
     }
     const payload = self.isDecreaseLimitMode
       ? { 'operation_type': 'decrease', ...updatedData }
@@ -154,7 +155,7 @@ const depositLimitActions = self => ({
       yield self.getDepositLimitData()
     } catch (error) {
       self.isPostDepositLimitDataLoading = false
-      if (error.code === 422025) {
+      if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
         self.rootStore.ToasterStore.showDialog({
           status: DIALOG_STATE.FAILURE,
           header: 'accountApi.coolDownPeriodHeader',
@@ -167,18 +168,19 @@ const depositLimitActions = self => ({
     }
   }),
 
-  updateDepositLimit: flow(function *(updatedLimit:any) {
+  updateDepositLimit: flow(function *() {
     try {
+      const editStore = self.editStore
       const payload = {
-        daily_amt_limit: updatedLimit['Transaction amount/day'],
-        daily_no_of_trans: updatedLimit['Transaction count/day'],
         declaration_form: true,
-        monthly_amt_limit: updatedLimit['Transaction amount/month'],
-        monthly_no_of_trans: updatedLimit['Transaction count/month'],
         operation_type: "increase",
-        transaction_amt_limit: updatedLimit['Transaction amount'],
-        weekly_amt_limit: updatedLimit['Transaction amount/week'],
-        weekly_no_of_trans: updatedLimit['Transaction count/week'],
+        transaction_amt_limit: parseInt(editStore.limitPerTransaction.depositLimitAmount),
+        daily_amt_limit: parseInt(editStore.limitPerDay.depositLimitAmount),
+        daily_no_of_trans: parseInt(editStore.limitPerDay.numberOfTransactions),
+        weekly_amt_limit: parseInt(editStore.limitPerWeek.depositLimitAmount),
+        weekly_no_of_trans: parseInt(editStore.limitPerWeek.numberOfTransactions),
+        monthly_amt_limit: parseInt(editStore.limitPerMonth.depositLimitAmount),
+        monthly_no_of_trans: parseInt(editStore.limitPerMonth.numberOfTransactions),
       }
       yield Api.putDepositLimitData(payload)
       self.rootStore.ToasterStore.showDialog({
@@ -191,7 +193,15 @@ const depositLimitActions = self => ({
       })
     }
     catch (error) {
-      self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
+      if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
+        self.rootStore.ToasterStore.showDialog({
+          status: DIALOG_STATE.FAILURE,
+          header: 'accountApi.coolDownPeriodHeader',
+          message: 'accountApi.pendingRequestToIncreaseDepositLimit'
+        })
+      } else {
+        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
+      }
     }
   }),
 
