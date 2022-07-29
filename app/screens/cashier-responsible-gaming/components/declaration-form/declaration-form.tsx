@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
-import { useRoute } from '@react-navigation/native'
+import { useNavigation, useRoute } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, ScreenHeader, LoadProgress } from '@components'
@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 
 import { makeStyles } from './declaration-form.styles'
+import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE } from '@constants'
 
 export interface DeclarationFormProps {}
 
@@ -21,6 +22,8 @@ interface RouteParams {
 
 export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = observer(() => {
   const { colors, isDark } = useTheme()
+  const navigation = useNavigation()
+
   const route = useRoute() as RouteParams
   const styles = makeStyles(colors, isDark)
 
@@ -51,7 +54,23 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
 
   const onSubmit = async () => {
     setLoading(true)
-    await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
+    const isSuccess = await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
+    if (isSuccess) {
+      store.ToasterStore.showDialog({
+        id: 'DeclarationForm',
+        status: DIALOG_STATE.REQUESTED,
+        header: 'responsibleGaming.depositLimitChangeRequestedHeader',
+        message: 'responsibleGaming.depositLimitChangeRequestedMessage',
+        note: null,
+        buttons: [{
+          actionText: 'OKAY',
+          action: () => {
+            navigation.goBack()
+            store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+          },
+        }]
+      })
+    }
     setLoading(false)
   }
 

@@ -1,7 +1,7 @@
 import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
-import { DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
+import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 import { transactionLimitValidationErrors } from '../responsible-gaming-data'
 import { withRootStore } from '../../extensions/with-root-store'
 import { cooldownDaysCalculator } from '@utils'
@@ -90,6 +90,10 @@ const depositLimitActions = self => ({
     self.activeField[column] = id
   },
 
+  setEditable: (value:{ countLimits: boolean, transactionsLimits: boolean }) => {
+    self.isEditable = value
+  },
+
   handleCancelClick: () => {
     self.isDecreaseLimitMode = false
     self.isIncreaseLimitMode = false
@@ -153,6 +157,7 @@ const depositLimitActions = self => ({
         }
       }
       yield self.getDepositLimitData()
+      return true
     } catch (error) {
       self.isPostDepositLimitDataLoading = false
       if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
@@ -166,6 +171,7 @@ const depositLimitActions = self => ({
       }
       yield self.getDepositLimitData()
     }
+    return false
   }),
 
   updateDepositLimit: flow(function *() {
@@ -183,14 +189,7 @@ const depositLimitActions = self => ({
         monthly_no_of_trans: parseInt(editStore.limitPerMonth.numberOfTransactions),
       }
       yield Api.putDepositLimitData(payload)
-      self.rootStore.ToasterStore.showDialog({
-        id: 'DeclarationForm',
-        status: DIALOG_STATE.REQUESTED,
-        header: 'responsibleGaming.depositLimitChangeRequestedHeader',
-        message: 'responsibleGaming.depositLimitChangeRequestedMessage',
-        note: null,
-        buttons: [{ actionText: 'OKAY' }]
-      })
+      return true
     }
     catch (error) {
       if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
@@ -203,6 +202,7 @@ const depositLimitActions = self => ({
         self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
       }
     }
+    return false
   }),
 
   handleValueChange: (id = '', name = '', value = '') => {
@@ -303,7 +303,7 @@ const depositLimitActions = self => ({
         case LIMIT_PER_WEEK:
           if ((newValue <= config[name].maxValue * config[name].numberOfDaysInWeek) && (newValue <= limitPerDay[name] * config[name].numberOfDaysInWeek)) {
             limitPerWeek[name] = newValue.toString()
-            limitPerMonth[name] = (newValue / config[name].numberOfDaysInWeek * config[name].numberOfDaysInMonth).toFixed(2).toString()
+            limitPerMonth[name] = ((newValue * config[name].numberOfDaysInMonth) / config[name].numberOfDaysInWeek).toString()
             errors[name][WEEK_LOWER_THAN_PER_DAY] = newValue < parseInt(limitPerDay[name])
             errors[name][MONTH_LOWER_THAN_WEEK] = false
           }
@@ -320,6 +320,10 @@ const depositLimitActions = self => ({
           break
       }
     }
+
+    limitPerDay[name] = parseInt(limitPerDay[name]).toString()
+    limitPerWeek[name] = parseInt(limitPerWeek[name]).toString()
+    limitPerMonth[name] = parseInt(limitPerMonth[name]).toString()
   }
 })
 
@@ -342,6 +346,7 @@ export const DepositLimitModel = types
     isPostDepositLimitDataLoading: false,
     depositLevel: '',
     depositLimitCoolingPeriod: 0,
+    isEditable: DEPOSIT_LIMIT_DEFAULT_EDIT_STATE,
   }))
   .views((self) => ({
     get isUserInCooldown() {
