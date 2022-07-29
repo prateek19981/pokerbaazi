@@ -51,7 +51,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
 
   const onSubmit = async () => {
     setLoading(true)
-    await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit(updatedLimits)
+    await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
     setLoading(false)
   }
 
