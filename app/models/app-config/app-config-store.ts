@@ -35,6 +35,7 @@ export const AppConfigData = {
   homeSpecialHighlight3: [],
   rafTestimonial: [],
   cashierBanners: [],
+  pokerSchoolIntroConfigData: {}
 }
 
 export const AppConfigModel = types
@@ -70,6 +71,7 @@ export const AppConfigModel = types
     homeSpecialHighlight3: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
+    pokerSchoolIntroConfigData: types.maybe(types.frozen())
   })
   .actions((self) => ({
     fetchAppConfig: flow(function* () {
@@ -134,6 +136,23 @@ export const AppConfigModel = types
         }
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
+      }
+    }),
+
+    fetAppRemotePokerSchoolConfig: flow(function *(){
+      try{
+        const response = yield Api.getAppRemotePokerSchoolConfig()
+        const data = response.msg
+        if(Object.keys(data).length && data.pokerSchoolAllApps ){
+          const configData = data.pokerSchoolAllApps[0]
+          self.pokerSchoolIntroConfigData = configData
+        }else{
+          self.pokerSchoolIntroConfigData = {}
+        }
+
+      }
+      catch(error){
+        Sentry.log(`Fetch app remote poker school config: ${error}`)
       }
     })
   }))

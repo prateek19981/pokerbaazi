@@ -142,6 +142,7 @@ import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournamen
 import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
+import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
 import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 
 /**
@@ -1166,5 +1167,12 @@ export class Api {
    */
   static async getAllInFoldList(): Promise<Types.APIResult> {
     return new GetAllInFoldList().invoke()
+  }
+
+  /**
+    * Get App Remote poker school config
+    */
+  static async getAppRemotePokerSchoolConfig() {
+   return new GetAppRemotePokerSchoolConfig().invoke()
   }
 }
