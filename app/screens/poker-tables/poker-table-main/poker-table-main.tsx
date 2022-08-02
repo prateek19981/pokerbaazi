@@ -14,16 +14,17 @@ import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { useGameState } from './poker-table-main-state'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
-import { PokerTableMainTopNavigator } from '../../../navigation/poker-table-main-navigator'
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { CustomTabView } from '../../../components/custom-tab-view'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
   const blockerRef = useRef(null)
+  const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
   const [canRenderModals, setCanRenderModals] = useState(false)
   // This monitors game table tab switching, tracks in-between-tables state
@@ -80,7 +81,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
-      navigation.navigate(table.id)
+      const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table.id)
+      tableTabViewRef.current?.setActiveTabIndex(tableIndex)
     })
   }, [])
 
@@ -135,7 +137,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           }
           store.PokerTables.setJoinSimilarInProgress(false)
           store.PokerTables.setActiveTable(table)
-          navigation.navigate(table.id, { disableAnimation: true })
+          const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table.id)
+          tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
         }
       }
       trackCustomEventFirebase(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
@@ -163,6 +166,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
+  const onActiveIndexChange = (index) => {
+    store.PokerTables.setActiveTable(store.PokerTables.openTables[index])
+  }
+
   useFocusEffect(
     useCallback(() => {
       (async () => {
@@ -180,7 +187,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           const activeTable = store.PokerTables.activeTable
           if (activeTable)
             requestAnimationFrame(() => {
-              navigation.navigate(activeTable.id, { disableAnimation: true })
+              const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === activeTable.id)
+              tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
             })
           if (store.PokerTables.openTables.length === 1) {
             store.PokerTables.setTransitionComplete(true)
@@ -285,16 +293,20 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     ]),
   )
 
-  const renderTable = useRef((tableIndex: number) => {
-    return <PokerTableView tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} />
+  const renderTable = useRef(({ item, index }) => {
+    return <PokerTableView key={item.id} tableIndex={index} sharedComponents={sharedComponents.componentsRef} />
   }).current
 
   const tables = useMemo(() => {
     return !store.PokerTables.openTables.length ? (
       <TableStub />
     ) : (
-      <PokerTableMainTopNavigator
-        tabBar={(props) =>
+      <CustomTabView
+        ref={tableTabViewRef}
+        tabsData={store.PokerTables.openTables}
+        renderScreen={renderTable}
+        onActiveIndexChange={onActiveIndexChange}
+        renderTabs={(props) =>
           sharedComponents.tableTabs({
             ...props,
             handleOpenTable,
@@ -302,8 +314,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
             onActiveScreenChange,
           })
         }
-        tabs={store.PokerTables.openTables}
-        renderTable={renderTable}
       />
     )
   }, [store.PokerTables.openTables.length])
@@ -311,6 +321,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   return (
     <View style={styles.Container}>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={true} />
+
+      {tables}
 
       <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
         <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
@@ -321,9 +333,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
         </CustomTouchableOpacity>
       ) : null}
-      {canRenderModals && sharedComponents.modals}
 
-      {tables}
+      {canRenderModals && sharedComponents.modals}
 
       <ScreenBlocker
         ref={blockerRef}

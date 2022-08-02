@@ -98,14 +98,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     currentTableIndex.current = tableIndex
     const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
     if (currentUser?.cards && currentUser?.cards?.length > 0) {
-      sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
+      sharedComponents.tabs.current?.showTabCards(tableIndex, currentUser.cards, 0)
     } else {
-      sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
+      sharedComponents.tabs.current?.hideTabCards(tableIndex, 0)
     }
     if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true, 0)
     } else {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false, 0)
     }
   }, [tableIndex])
 

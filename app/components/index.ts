@@ -73,6 +73,7 @@ export * from './custom-divider'
 export * from './username-update-modal'
 export * from './username-update-confirmation-modal'
 export * from './custom-flash-list'
+export * from './custom-tab-view'
 
 export * from './poker-school-bottom-list-modal'
 export * from './poker-school-quiz-card'
