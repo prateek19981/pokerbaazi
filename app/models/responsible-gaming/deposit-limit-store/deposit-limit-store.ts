@@ -145,7 +145,7 @@ const depositLimitActions = self => ({
       return true
     } catch (error) {
       self.isPostDepositLimitDataLoading = false
-      if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
+      if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
         self.rootStore.ToasterStore.showDialog({
           status: DIALOG_STATE.FAILURE,
           header: 'accountApi.coolDownPeriodHeader',
@@ -154,6 +154,7 @@ const depositLimitActions = self => ({
       } else {
         self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
       }
+      yield self.getDepositLimitData()
     }
     return false
   }),
