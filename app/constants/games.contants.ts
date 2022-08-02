@@ -61,7 +61,8 @@ export enum GAME_LIST_TYPE {
 }
 
 export enum GAME_TYPE {
-  ZOOM_GAME = 'Zoom'
+  ZOOM_GAME = 'Zoom',
+  All_IN_OR_FOLD = 'Allinfold'
 }
 
 export enum LOBBY_TYPE {
