@@ -51,6 +51,7 @@ interface DialogData {
   buttons?: any,
   style?: any,
   dynamicValues?: any
+  backdropPressDisabled?: boolean
 }
 
 interface DialogOptions {
@@ -89,11 +90,11 @@ const toasterActions = self => ({
     self.snackbars = self.snackbars.filter(s => s.id !== id)
   },
 
-  addDialog: (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style) => {
+  addDialog: (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style, backdropPressDisabled) => {
     const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
     if (alreadyExistIndex === -1) {
       const id = generateID()
-      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style }]
+      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style, backdropPressDisabled }]
       return id
     } else {
       return ''
@@ -168,7 +169,7 @@ const toasterActions = self => ({
   },
 
   showDialog: (data: DialogData, option: DialogOptions = {}) => {
-    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList } = data || {}
+    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList, backdropPressDisabled } = data || {}
     const { translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -183,9 +184,9 @@ const toasterActions = self => ({
       const headerText = updateDynamicValues(header, dynamicValues['header'])
       const messageText = updateDynamicValues(message, dynamicValues['message'])
       const noteText = updateDynamicValues(note, dynamicValues['note'])
-      self.addDialog(headerText, messageText, status, noteText, buttons, style)
+      self.addDialog(headerText, messageText, status, noteText, buttons, style, backdropPressDisabled)
     } else if (messageList) {
-      self.addDialog(header, messageList, status, note, buttons, style)
+      self.addDialog(header, messageList, status, note, buttons, style, backdropPressDisabled)
     }
   }
 })

@@ -5,7 +5,7 @@ import { DepositLimitModel } from './deposit-limit-store'
 import { TableLimitModel } from './table-limit-store'
 
 export const ResponsibleGamingModel = types.model('ResponsibleGamingStore', {
-  PokerBreakStore: PokerBreakModel,
-  TableLimitStore: TableLimitModel,
-  DepositLimitStore: DepositLimitModel,
+  PokerBreakStore: types.optional(PokerBreakModel, {}),
+  TableLimitStore: types.optional(TableLimitModel, {}),
+  DepositLimitStore: types.optional(DepositLimitModel, {}),
 })

@@ -22,13 +22,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  CancelKYCButton: {
+  DialogCancelButton: {
     backgroundColor: colors.palette.white,
     borderWidth: 2,
     borderColor: colors.palette.blue67
   } as ViewStyle,
 
-  CancelKYCText: {
+  DialogCancelText: {
     color: colors.palette.blue67
   } as TextStyle,
 

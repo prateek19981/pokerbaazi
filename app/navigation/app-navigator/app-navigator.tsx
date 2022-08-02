@@ -614,16 +614,18 @@ const MainStackNavigator = observer((props) => {
   const store = useStores()
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
-    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
-      utm_source: installParams['~channel'] || '',
-      utm_medium: installParams['~feature'] || '',
-      utm_campaign: installParams['~campaign'] || ''
-    })
-    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, store.AuthStore, {
-      source: installParams['~channel'] || '',
-      medium: installParams['~feature'] || '',
-      campaign: installParams['~campaign'] || ''
-    })
+    if (installParams['~channel']) {
+      trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
+        utm_source: installParams['~channel'] || '',
+        utm_medium: installParams['~feature'] || '',
+        utm_campaign: installParams['~campaign'] || '',
+      })
+      trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, store.AuthStore, {
+        source: installParams['~channel'] || '',
+        medium: installParams['~feature'] || '',
+        campaign: installParams['~campaign'] || '',
+      })
+    }
   }
 
   useEffect(() => {

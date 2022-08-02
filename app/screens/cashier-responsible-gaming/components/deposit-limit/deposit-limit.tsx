@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
+import React, { memo, useCallback, useEffect } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -107,13 +107,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     updatedDate,
     originalStore,
     depositLevel,
+    isEditable
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
   const { responsibleGamingConfig } = store.AppStaticConfigStore
 
   const fomData = editStore
-  const [isEditable, setEditableBoolean] = useState(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
-
   const textUpdater = useCallback((key, type) => {
     return (text) => {
       store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
@@ -164,7 +163,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           amount: true,
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
           onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY),
-          editable: isEditable.transactionsLimits,
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.DAY_LOWER_THAN_PER_TRANSACTION)
         }
       ]
@@ -189,7 +188,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK),
-          editable: isEditable.transactionsLimits,
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.WEEK_LOWER_THAN_PER_DAY)
         }
       ]
@@ -214,7 +213,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
           value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
           amount: true,
           onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH),
-          editable: isEditable.transactionsLimits,
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
           errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.MONTH_LOWER_THAN_WEEK)
         }
       ]
@@ -224,7 +223,10 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   useEffect(() => {
     store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
     store.UserStore.getKycRemainingSteps()
-    return store.ResponsibleGamingStore.DepositLimitStore.clearErrors
+    return () => {
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+      store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
+    }
   }, [])
 
   const renderPopUpForDepositLimitChanges = () => {
@@ -305,7 +307,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           actionText: 'AGREE',
-          action: () => store.ResponsibleGamingStore.DepositLimitStore.postDepositLimitData(),
+          action: async () => {
+            const isSuccess = store.ResponsibleGamingStore.DepositLimitStore.postDepositLimitData()
+            if (isSuccess) {
+              store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+            }
+          },
         },
       ],
       renderCustomView: renderPopUpForDepositLimitChanges,
@@ -349,22 +356,28 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
       if (!isDecreaseLimitMode) {
         if (depositLevel === PLAYER_CATEGORY.A) {
           if (
-            (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerDay) ||
-            (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerMonth) ||
-            (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerWeek)
+            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerDay)) ||
+            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerMonth)) ||
+            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerWeek))
           ) {
             showDeclarationForm = true
           }
         } else if (depositLevel === PLAYER_CATEGORY.B) {
           if (
-            (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerDay) ||
-            (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerMonth) ||
-            (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerWeek)
+            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerDay)) ||
+            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerMonth)) ||
+            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerWeek))
           ) {
             showDeclarationForm = true
           }
         } else if (depositLevel === PLAYER_CATEGORY.C) {
-          showDeclarationForm = true
+          if (
+            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) ||
+            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) ||
+            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount)
+          ) {
+            showDeclarationForm = true
+          }
         }
       }
       showDeclarationForm
@@ -373,19 +386,35 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
+  const setCooldownEditableForm = () => {
+    store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(false)
+    store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
+  }
+
   const openIncreasedModal = () => {
     if (isUserInCooldown) {
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
+
       store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
         header: 'accountApi.coolDownPeriodHeader',
-        message: 'accountApi.coolDownPeriodMessage',
-        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+        message: 'accountApi.coolDownPeriodDepositLimitMessage',
+        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
+        buttons: [
+          {
+            actionText: 'PROCEED',
+            action: setCooldownEditableForm,
+          },
+          {
+            actionText: 'CANCEL',
+            style: { button: styles.DialogCancelButton, text: styles.DialogCancelText },
+          },
+        ]
       })
     } else {
       store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(false)
-      setEditableBoolean({ countLimits: true, transactionsLimits: true })
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
     }
   }
 
@@ -419,7 +448,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               }
             )
           },
-          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+          style: { button: styles.DialogCancelButton, text: styles.DialogCancelText },
         },
       ]
     })
@@ -428,7 +457,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const onDecreaseLimit = () => {
     store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
     if (!kycRemainingSteps.kycRemainingStep) {
-      setEditableBoolean({ countLimits: true, transactionsLimits: true })
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
       store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(true)
     } else {
       showKycPendingModal(false)

@@ -27,7 +27,7 @@ import { MyRewardsModel } from '../my-rewards'
 import { PaymentModel, PaymentData } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
-import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
+import { ResponsibleGamingModel } from '../responsible-gaming'
 import { UserModel, UserStoreData } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
@@ -118,7 +118,7 @@ const rootStoreProps = {
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
   WinnersStore: types.optional(WinnersModel, {}),
-  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
+  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, PaymentData),
 }
 
