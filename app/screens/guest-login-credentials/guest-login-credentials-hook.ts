@@ -45,7 +45,7 @@ export const useLoginCredentials = () => {
       } else {
         if (apiStatus && typeof apiStatus === 'object') {
           if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+            navigation.navigate('GuestOneTimePassword', {
               creds,
               apiStatus,
               phoneNo: apiStatus.userInfo?.phno?.number,
@@ -53,7 +53,7 @@ export const useLoginCredentials = () => {
               mfaType: MfaType.CustomMfa,
             })
           } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+            navigation.navigate('GuestOneTimePassword', {
               creds,
               apiStatus,
               phoneNo: apiStatus.userInfo?.phno?.number,
@@ -68,9 +68,9 @@ export const useLoginCredentials = () => {
                 userKey: creds.userKey,
                 pass: creds.pass,
               }
-              navigation.navigate(Device.isSchool ? 'PokerSchoolGuestActivateLegacyUser' : 'GuestActivateLegacyUser', { activateCreds })
+              navigation.navigate('GuestActivateLegacyUser', { activateCreds })
             } else if (apiStatus.errCode === 422089) {
-              navigation.navigate(Device.isSchool ? 'PokerSchoolGuestPasswordExpired' : 'GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
+              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
             }
           }
         }

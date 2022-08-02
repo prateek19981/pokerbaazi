@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
@@ -29,12 +29,16 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     onError: onError
   }
 
-  const addVideoProgressListener = () => {
+  const addVideoProgressListener = async () => {
     !!videoProgress && seekToRef.current && playerRef.current.seekTo(videoProgress, true)
     seekToRef.current = false
     intervalRef.interval = setInterval(async () => {
-      const elapsedSec = await playerRef.current.getCurrentTime() // this is a promise. dont forget to await
-      onVideoProgress(formatSecToHMS(Math.floor(elapsedSec)))
+      const elapsedSec = await playerRef.current.getCurrentTime()
+      const videoDuration = await playerRef.current.getDuration() || 0
+      const videoDurationPercentage = Math.round(videoDuration) / 100
+      const eventElapsedSec = Math.round(elapsedSec)
+      const eventData = formatSecToHMS(Math.floor(elapsedSec))
+      onVideoProgress({ eventData, eventElapsedSec, videoDurationPercentage })
     }, 1000)
   }
 

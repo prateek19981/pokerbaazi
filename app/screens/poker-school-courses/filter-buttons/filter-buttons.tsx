@@ -3,6 +3,8 @@ import { Animated, InteractionManager, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { styles } from './filter-buttons.styles'
 import { AnimatedButton } from './animated-button'
+import { TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { useStores } from '@models'
 
 export interface FilterButtonsProps {
   filterDetails?: any
@@ -19,6 +21,7 @@ export interface FilterButtonsProps {
 const ANIMATION_DURATION = 150
 
 export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((props) => {
+  const store = useStores()
   const { removeFilter, filterDetails, onClose = () => {}, show = false, onPress, filterAudience = 'Audience', filterLanguage = 'Language' } = props
   const [isVisible, setVisible] = useState(show)
 
@@ -56,6 +59,12 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
   }
 
   const onPressButtonFilter = (title, index) => {
+    if (title === 'language') {
+      trackPokerSchoolEvent(TRACK_EVENTS.COURSES_FILTER_LANGUAGE, store.AuthStore)
+    }
+    if (title === 'type') {
+      trackPokerSchoolEvent(TRACK_EVENTS.COURSES_FILTER_AUDIENCE, store.AuthStore)
+    }
     onPress(title)
     setVisible(true)
     const animatedButton = buttons[index]

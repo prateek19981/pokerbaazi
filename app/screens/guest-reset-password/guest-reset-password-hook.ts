@@ -19,7 +19,7 @@ export const useResetPassword = () => {
     })
     setLoading(false)
     if (typeof apiStatus === 'boolean') {
-      navigation.navigate(Device.isSchool ? 'PokerSchoolGuestResetPasswordSuccess' : 'GuestResetPasswordSuccess')
+      navigation.navigate('GuestResetPasswordSuccess')
     }
   }
 

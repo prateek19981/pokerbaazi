@@ -54,7 +54,7 @@ interface Options {
   baseURL?: string,
   extras?: {
     timeout: number,
-    app_instance_id: string,
+    app_instance_id?: string,
   },
 }
 

@@ -11,8 +11,7 @@ import {
   FilterButtonsMultiple,
   GenericErrorLottie, HeaderAddCashButton, CustomTouchableOpacity,
 } from '@components'
-import { images, randomNumberGenerator } from '@utils'
-import { colors } from '@theme'
+import { images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './poker-school-feeds.style'
@@ -63,9 +62,10 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
     store.PokerSchoolStore.Feeds.getFilteredFeeds(selectedFilter)
   }
 
-  const onChange = (event, index) => {
+  const onChange = (event, index, item) => {
     if (event === 'playing') {
       setPlaying(index)
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, store, { video_source: screenId, videoId: item.feedId })
     } else if (event === 'ended') {
       setPlaying(null)
     }
@@ -92,14 +92,38 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   )
 
   const renderFeeds = ({ item, index }) => {
+    const onVideoCustomFeedsEvent = ({ currentVideoProgress = 0, eventElapsedSec, videoDurationPercentage }) => {
+      if (Math.round(videoDurationPercentage * 100) === eventElapsedSec) {
+        trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_100, store.AuthStore, {
+          video_source: screenId,
+          videoId: item.feedId,
+        })
+      } else if (Math.round(videoDurationPercentage * 75) === eventElapsedSec) {
+        trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_75, store.AuthStore, {
+          video_source: screenId,
+          videoId: item.feedId,
+        })
+      } else if (Math.round(videoDurationPercentage * 50) === eventElapsedSec) {
+        trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_50, store.AuthStore, {
+          video_source: screenId,
+          videoId: item.feedId,
+        })
+      } else if (Math.round(videoDurationPercentage * 25) === eventElapsedSec) {
+        trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_25, store.AuthStore, {
+          video_source: screenId,
+          videoId: item.feedId,
+        })
+      }
+    }
     return (
       <View style={styles.Container}>
         <View style={styles.IframeContainer}>
           <CustomYoutubeIframe
               videoId={item.videoId}
-              onChangeStateCustom={(event) => onChange(event, index)}
+              onChangeStateCustom={(event) => onChange(event, index, item)}
               play={index === playing}
               onErrorCustom = {onErrorCustom}
+              onVideoProgress={onVideoCustomFeedsEvent}
             />
         </View>
 
@@ -138,7 +162,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
       {filteredFeeds?.length > 0 &&
-      <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={isFocused}/>}
+      <FilterButtonsMultiple filters={feedFilters} style={styles.Filter} setDataFilter={getDataFilter} reloading={refreshing} focused={isFocused} onFilterSelected={() => trackPokerSchoolEvent(TRACK_EVENTS.FEEDS_FILTER_CLICKED, store.AuthStore)}/>}
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : onVideoError ? <View style={styles.AbsoluteLoader}>{onVideoErrorComponent()}</View> : <FlatList
         keyExtractor={(item, index) => String(index)}
