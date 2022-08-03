@@ -6,4 +6,5 @@ export interface FilterButtonsMultipleProps {
   style?: StyleProp<ViewStyle>
   reloading?: boolean
   focused?: boolean
+  onFilterSelected?: ()=> void
 }

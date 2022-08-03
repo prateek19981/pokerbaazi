@@ -8,7 +8,7 @@ import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
-import { Device, getBranchInstallParams, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, getBranchInstallParams, trackPokerSchoolEvent, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import * as Screens from '@screens'
 
@@ -49,6 +49,7 @@ const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
 const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
+const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
@@ -188,6 +189,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     }
   }
 
+  const store = useStores()
   const getTabOptions = useCallback((icon, label) => {
     const getTextColor = (focused) => ({
       color: focused
@@ -231,13 +233,20 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     }
   }, [colors, isDark])
 
+  const schoolTabBarListeners = (screenName) => ({
+    tabPress: (e) => {
+      const eventData = { footerValue: screenName + '_clicked' }
+      trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, store.AuthStore, eventData)
+    },
+  })
+
   return (
     <LobbySchoolTabs.Navigator {...props} screenOptions={styles.schoolTabBarOptions} safeAreaInsets={styles.safeAreaInsets} backBehavior={'history'}>
-      <LobbySchoolTabs.Screen name='PokerSchoolHome' component={Screens.PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolPracticeGames' initialParams={{ from: 'Lobby' }} component={Screens.HomePracticeGames} options={getTabOptions('footer-free-games', 'Free Games')}/>
-      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} />
-      <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} />
+      <LobbySchoolTabs.Screen name='PokerSchoolHome' component={Screens.PokerSchoolHome} options={getTabOptions('footer-home', 'Home')} listeners={() => schoolTabBarListeners('Home')}/>
+      <LobbySchoolTabs.Screen name='PokerSchoolCourses' component={Screens.PokerSchoolCourses} options={getTabOptions('footer-courses', 'Courses')} listeners={() => schoolTabBarListeners('Courses')}/>
+      <LobbySchoolTabs.Screen name='HomePracticeGames' initialParams={{ from: 'Tab Navigator' }} component={Screens.HomePracticeGames} options={getTabOptions('footer-free-games', 'Free Games')} listeners={() => schoolTabBarListeners('Free Games')}/>
+      <LobbySchoolTabs.Screen name='PokerSchoolLearning' component={Screens.PokerSchoolLearning} options={getTabOptions('footer-learning', 'My learning')} listeners={() => schoolTabBarListeners('MyLearning')}/>
+      <LobbySchoolTabs.Screen name='PokerSchoolFeeds' component={Screens.PokerSchoolFeeds} options={getTabOptions('footer-feeds', 'Feeds')} listeners={() => schoolTabBarListeners('Feeds')}/>
     </LobbySchoolTabs.Navigator>
   )
 })
@@ -376,6 +385,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierGiftCardStatus' component={Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='PostSignupBonus' component={Screens.PostSignupBonus} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name='PokerSchoolIntro' component={Screens.PokerSchoolIntro} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='HomeTourneySatelliteExplanation' component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
@@ -521,7 +531,6 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='TourneySatelliteListing' component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='HomePracticeGames' component={Screens.HomePracticeGames} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourneyRegistered' component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeNavigationModal' component={Screens.HomeNavigationModal} options={styles.fadeModalConfig}/>
         <LobbySchoolStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
@@ -593,20 +602,20 @@ const GuestSchoolStackNavigator = observer((props) => {
 
   const store = useStores()
   return (
-    <GuestStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+    <GuestSchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       {store.AuthStore.autoLogout && (
-        <GuestStack.Screen name='PokerSchoolGuestAutoLogout' component={Screens.PokerSchoolGuestAutoLogout} options={styles.mainScreenConfig}/>
+        <GuestSchoolStack.Screen name='GuestAutoLogout' component={Screens.GuestAutoLogout} options={styles.mainScreenConfig}/>
       )}
-      <GuestStack.Screen name='PokerSchoolGuestLoginMobileNumber' component={Screens.PokerSchoolGuestLoginMobileNumber} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestOneTimePassword' component={Screens.PokerSchoolGuestOneTimePassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestLoginCredentials' component={Screens.PokerSchoolGuestLoginCredentials} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestResetPassword' component={Screens.PokerSchoolGuestResetPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestForgotPassword' component={Screens.PokerSchoolGuestForgotPassword} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestActivateLegacyUser' component={Screens.PokerSchoolGuestActivateLegacyUser} options={styles.mainScreenConfig}/>
-      <GuestStack.Screen name='PokerSchoolGuestPasswordExpired' component={Screens.PokerSchoolGuestPasswordExpired} options={styles.mainScreenConfig}/>
-    </GuestStack.Navigator>
+      <GuestSchoolStack.Screen name='GuestLoginMobileNumber' component={Screens.GuestLoginMobileNumber} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestOneTimePassword' component={Screens.GuestOneTimePassword} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestLoginCredentials' component={Screens.GuestLoginCredentials} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestResetPassword' component={Screens.GuestResetPassword} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestResetPasswordSuccess' component={Screens.GuestResetPasswordSuccess} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestForgotPassword' component={Screens.GuestForgotPassword} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestActivateLegacyUser' component={Screens.GuestActivateLegacyUser} options={styles.mainScreenConfig}/>
+      <GuestSchoolStack.Screen name='GuestPasswordExpired' component={Screens.GuestPasswordExpired} options={styles.mainScreenConfig}/>
+    </GuestSchoolStack.Navigator>
   )
 })
 
@@ -614,16 +623,18 @@ const MainStackNavigator = observer((props) => {
   const store = useStores()
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
-    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
-      utm_source: installParams['~channel'] || '',
-      utm_medium: installParams['~feature'] || '',
-      utm_campaign: installParams['~campaign'] || ''
-    })
-    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, store.AuthStore, {
-      source: installParams['~channel'] || '',
-      medium: installParams['~feature'] || '',
-      campaign: installParams['~campaign'] || ''
-    })
+    if (installParams['~channel']) {
+      trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, store.AuthStore, {
+        utm_source: installParams['~channel'] || '',
+        utm_medium: installParams['~feature'] || '',
+        utm_campaign: installParams['~campaign'] || '',
+      })
+      trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, store.AuthStore, {
+        source: installParams['~channel'] || '',
+        medium: installParams['~feature'] || '',
+        campaign: installParams['~campaign'] || '',
+      })
+    }
   }
 
   useEffect(() => {

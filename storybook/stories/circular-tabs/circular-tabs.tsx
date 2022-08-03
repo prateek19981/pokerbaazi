@@ -1,17 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { ScrollView, StyleSheet, View, Text, TouchableOpacity, Dimensions } from 'react-native'
-import PropTypes from 'prop-types'
+import { ScrollView, View, Text, TouchableOpacity, Dimensions } from 'react-native'
+
+import { styles } from './circular-tabs.styles'
 
 const width = Dimensions.get('window').width
 
-const CircularTabs = ({ setTabsData, tabsData }) => {
+export const CircularTabs = (props) => {
+  const { onJoinSimilarPress, tabsData, renderScreen } = props
   const screenScroll = useRef()
 
   const offsetScreens = tabsData.length > 4 ? 1 : 0 // 1 for 5 tabs or more otherwise 0
-
-  const addSimilar = () => {
-    setTabsData((init) => [...init, { id: tabsData.length, name: 'Added #' + tabsData.length, color: 'blue' }])
-  }
 
   const indexOffset = offsetScreens > 0 ? 0 : 1
 
@@ -28,7 +26,7 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
 
   const doubleArray = (arr, arrLen) => {
     // Create an auxiliary array of twice size.
-    let b = Array((arrLen > 1 ? 2 : 3) * arrLen)
+    const b = Array((arrLen > 1 ? 2 : 3) * arrLen)
 
     // Copy a to b two times
     for (let i = 0; i < arrLen; i++) {
@@ -40,10 +38,10 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
   }
 
   const manageScreens = (screens, screensLength, index) => {
-    let dualScreens = doubleArray(screens, screensLength)
+    const dualScreens = doubleArray(screens, screensLength)
 
     // print from midIndex.
-    let newScreens = []
+    const newScreens = []
     const midIndex = (index + screensLength - offsetScreens - indexOffset) % screensLength
 
     for (let i = midIndex; i <= offsetScreens + 2 + midIndex; i++)
@@ -53,6 +51,25 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
       })
 
     setScreens([...newScreens])
+  }
+
+  const manageTabs = (array, arrLength, index) => {
+    const dualTabs = doubleArray(array, arrLength)
+
+    // print from midIndex.
+    const newTabs = []
+    const midIndex =
+      index - offsetScreens > 0
+        ? index - offsetScreens - 1
+        : index > 1
+          ? index - offsetScreens
+          : index >= 0
+            ? arrLength + index - offsetScreens - 1
+            : 0
+
+    for (let i = midIndex; i < arrLength + midIndex; i++) newTabs.push(dualTabs[i])
+
+    setTabs([...newTabs])
   }
 
   useEffect(() => {
@@ -65,34 +82,15 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
     screenScroll.current?.scrollTo({
       x: width,
       animated: false,
-    } )
-    setScrollEnabled(tabsData.length === 1 ? false : true)
+    })
+    setScrollEnabled(tabsData.length !== 1)
   }, [screens])
-
-  const manageTabs = (array, arrLength, index) => {
-    let dualTabs = doubleArray(array, arrLength)
-
-    // print from midIndex.
-    let newTabs = []
-    const midIndex =
-      index - offsetScreens > 0
-        ? index - offsetScreens - 1
-        : index > 1
-        ? index - offsetScreens
-        : index >= 0
-        ? arrLength + index - offsetScreens - 1
-        : 0
-
-    for (let i = midIndex; i < arrLength + midIndex; i++) newTabs.push(dualTabs[i])
-
-    setTabs([...newTabs])
-  }
 
   const tabsLength = tabs.length < 3 ? tabs.length : 3
 
   return (
     <>
-      <TouchableOpacity onPress={addSimilar} activeOpacity={0.7} style={styles.addSimilar}>
+      <TouchableOpacity onPress={onJoinSimilarPress} activeOpacity={0.7} style={styles.addSimilar}>
         <Text style={styles.addSimilarText}>Add similar</Text>
       </TouchableOpacity>
       <View>
@@ -140,7 +138,7 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
               ? (selectedTab.index + tabsData.length - 1) % tabsData.length
               : (selectedTab.index + tabsData.length + 1) % tabsData.length
 
-            let bigTabs = doubleArray(tabsData, tabsData.length)
+            const bigTabs = doubleArray(tabsData, tabsData.length)
 
             const newObj = {
               index: theIndex,
@@ -156,100 +154,11 @@ const CircularTabs = ({ setTabsData, tabsData }) => {
           }}
           decelerationRate="fast"
         >
-          {screens.map((tab) => (
-            <View key={tab.id} style={[styles.view, { backgroundColor: tab.color }]}>
-              <Text style={styles.tabText}>{tab.name}</Text>
-            </View>
-          ))}
+          {
+            tabsData.map((tab, index) => renderScreen ? renderScreen(index % tabsData.length) : null)
+          }
         </ScrollView>
       </View>
     </>
   )
 }
-
-CircularTabs.defaultProps = {
-  setTabsData: () => {},
-  tabsData: [],
-}
-
-CircularTabs.propTypes = {
-  setTabsData: PropTypes.func.isRequired,
-  tabsData: PropTypes.array.isRequired,
-}
-
-const styles = StyleSheet.create({
-  addSimilar: {
-    marginVertical: 10,
-    backgroundColor: 'grey',
-    padding: 10,
-    borderRadius: 10,
-  },
-  addSimilarText: {
-    color: 'white',
-  },
-  scroll: {
-    height: '100%',
-  },
-  view: {
-    flex: 1,
-    width: width,
-    borderWidth: 5,
-    borderColor: 'red'
-  },
-  container: {
-    flex: 1,
-    paddingTop: 50,
-    alignItems: 'center',
-  },
-  headText: {
-    fontSize: 30,
-    fontWeight: '700',
-  },
-  tabs: {
-    marginVertical: 10,
-    paddingVertical: 10,
-    alignSelf: 'stretch',
-  },
-  tabsContent: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    height: 60,
-  },
-  tabView: {
-    padding: 10,
-    borderRadius: 10,
-    borderColor: 'aliceblue',
-    shadowColor: 'blue',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.8,
-    shadowRadius: 4,
-    height: 50,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  selectedTabView: {
-    backgroundColor: '#0f0f0f',
-  },
-  tabText: {
-    fontSize: 16,
-    fontWeight: '500',
-    color: '#0f0f0f',
-    padding: 5,
-  },
-  selectedTabText: {
-    color: 'aliceblue',
-  },
-  mainScroll: {
-    width: '100%',
-  },
-  viewText: {
-    fontSize: 20,
-    marginVertical: 20,
-  },
-  mainSwipe: {
-    width: '100%',
-    alignItems: 'center',
-  },
-})
-
-export default CircularTabs

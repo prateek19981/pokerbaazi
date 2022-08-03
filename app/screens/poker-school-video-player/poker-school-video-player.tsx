@@ -19,7 +19,13 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { styles } from './poker-school-video-player.style'
 import { translate } from '@translate'
-import { Device, images, randomNumberGenerator } from '@utils'
+import {
+  Device,
+  images,
+  trackPokerSchoolEvent,
+  randomNumberGenerator,
+  TRACK_EVENTS,
+} from '@utils'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 
 export interface PokerSchoolVideoProps {
@@ -136,9 +142,34 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
     setTextShown(!textShown)
   }
 
-  const onVideoProgress = useCallback(async (currentVideoProgress) => {
+  const onVideoProgress = useCallback(async ({
+    currentVideoProgress,
+    eventElapsedSec,
+    videoDurationPercentage,
+  }) => {
     sendVideoProgressEvery20SecRef.secondsElapsed = sendVideoProgressEvery20SecRef.secondsElapsed + 1
     rootStore.PokerSchoolStore.Courses.setUserVideoWatchedDuration(currentItemIdRef.currentItemId, currentVideoProgress)
+    if (Math.round(videoDurationPercentage * 100) === eventElapsedSec) {
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_100, rootStore.AuthStore, {
+        video_source: goBackRoute,
+        videoId: currentItemIdRef.currentItemId,
+      })
+    } else if (Math.round(videoDurationPercentage * 75) === eventElapsedSec) {
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_75, rootStore.AuthStore, {
+        video_source: goBackRoute,
+        videoId: currentItemIdRef.currentItemId,
+      })
+    } else if (Math.round(videoDurationPercentage * 50) === eventElapsedSec) {
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_50, rootStore.AuthStore, {
+        video_source: goBackRoute,
+        videoId: currentItemIdRef.currentItemId,
+      })
+    } else if (Math.round(videoDurationPercentage * 25) === eventElapsedSec) {
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_VIEW_25, rootStore.AuthStore, {
+        video_source: goBackRoute,
+        videoId: currentItemIdRef.currentItemId,
+      })
+    }
   }, [currentItemIdRef.currentItemId])
 
   const onChangeStateCustom = useCallback(async (state) => {
@@ -147,10 +178,14 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
       if (videoStatus[currentItemIdRef.currentItemId]?.status !== SchoolQuizVideoFinalStatus.COMPLETED) {
         await sendVideoProgressRequest(videoStatus[currentItemIdRef.currentItemId]?.watchedTime, SchoolQuizVideoFinalStatus.COMPLETED)
         rootStore.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
+
+        // TODO: uncomment for badge module
         // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
         // await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
       }
       navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
+    } else if (state === 'playing') {
+      trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId })
     }
   }, [currentItemIdRef.currentItemId, videoStatus])
 
@@ -159,6 +194,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
   }
 
   const quizNavigationHandler = useCallback((quizId) => {
+    trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, rootStore.AuthStore, { quiz_id: quizId, quiz_source: goBackRoute })
     const routeParams = {
       goBackRoute,
       quizId,

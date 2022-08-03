@@ -59,6 +59,7 @@ const pokerBreakActions = self => ({
         status: DIALOG_STATE.SUCCESS,
         message: 'responsibleGaming.successPokerBreakMessage',
         note: null,
+        backdropPressDisabled: true,
         buttons: [
           {
             actionText: 'OKAY',

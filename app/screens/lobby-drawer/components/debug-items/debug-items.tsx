@@ -32,11 +32,19 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     setLogsEnabled(Logger.logsEnabled)
   }).current
 
+  const onPressPokerSchoolIntro = () => {
+    navigateToScreen('PokerSchoolIntro', {})
+  }
+
   if (Device.isRelease) {
     return null
   } else {
     return (
       <>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressPokerSchoolIntro}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <Text style={styles.MenuItemText}>Poker School Intro</Text>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressToggleLogs}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>{logsEnabled ? 'Disable Logging' : 'Enable Logging'}</Text>

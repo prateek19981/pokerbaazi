@@ -798,5 +798,7 @@ export const images = {
   'tutorial_page_hand_ranking': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-hand-ranking.webp')),
   'tutorial_page_hand_ranking_bg': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-hand-ranking-bg.webp')),
   'tutorial_page_hand_ranking_header': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-hand-ranking-header.webp')),
-  'tutorial_page_table_bg': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-table-bg.webp'))
+  'tutorial_page_table_bg': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-table-bg.webp')),
+  'poker_school_intro_bg': getSource(require('../../screens/poker-school-intro/assets/poker-school-intro-bg.png')),
+  'poker_school_icon': getSource(require('../../screens/poker-school-intro/assets/poker-school-icon.png')),
 }

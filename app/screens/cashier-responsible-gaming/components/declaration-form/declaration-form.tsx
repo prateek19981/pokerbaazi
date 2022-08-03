@@ -62,6 +62,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
         header: 'responsibleGaming.depositLimitChangeRequestedHeader',
         message: 'responsibleGaming.depositLimitChangeRequestedMessage',
         note: null,
+        backdropPressDisabled: true,
         buttons: [{
           actionText: 'OKAY',
           action: () => {

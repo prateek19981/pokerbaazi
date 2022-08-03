@@ -41,14 +41,14 @@ export const useRegisterHook = () => {
     } else if (apiStatus && typeof apiStatus === 'object' && !('errCode' in apiStatus)) {
       setSuccessful(true)
       if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
-        navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+        navigation.navigate('GuestOneTimePassword', {
           creds,
           phoneNo: creds.phno.number,
           flowType: FlowType.SignUpOTP,
           mfaType: MfaType.CustomMfa,
         })
       } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-        navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+        navigation.navigate('GuestOneTimePassword', {
           creds,
           phoneNo: creds.phno.number,
           flowType: FlowType.SignUpOTP,

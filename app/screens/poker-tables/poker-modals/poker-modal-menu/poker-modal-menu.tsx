@@ -268,16 +268,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
     const tableToExit = store.PokerTables.activeTable
     if (tableToExit) {
-      // Precalculate nextActiveTable, which is a
-      // table that will automatically activate after
-      // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable(tableToExit)
-
-      // Navigate!
-      if (nextActiveTable) {
-        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
-      }
-      // Remove table from MST
       store.PokerTables.exitTable(tableToExit, true)
     }
     clearGameState()

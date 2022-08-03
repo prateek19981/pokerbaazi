@@ -8,7 +8,14 @@ import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Pok
 import { colors, Icon } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
-import { Device, images, randomNumberGenerator, ScrollView } from '@utils'
+import {
+  Device,
+  images,
+  randomNumberGenerator,
+  ScrollView,
+  TRACK_EVENTS,
+  trackPokerSchoolEvent,
+} from '@utils'
 
 import { styles } from './poker-school-questionnaire.styles'
 import { SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
@@ -54,6 +61,10 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
     if (isFocused) {
       (async () => {
         await fetchData()
+        const status = store.PokerSchoolStore.Quiz.getQuizStatus(quizId)
+        if (status === StatusType.STARTED) {
+          trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_STARTED, store.AuthStore, { quiz_position: quizId, quiz_source: goBackRoute })
+        }
       })()
     }
 
@@ -105,6 +116,7 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       } else {
         setIsQuizSubmitted(true)
         await sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, SchoolQuizVideoFinalStatus.COMPLETED)
+        trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_SUBMITTED, store.AuthStore, { quiz_position: quizId, quiz_source: goBackRoute })
         store.PokerSchoolStore.Courses.checkIfCourseCompleted(currentCourseId, goBackRoute)
         // await store.PokerSchoolStore.fetchUserProgress()
         // await store.PokerSchoolStore.Badge.fetchEarnedBadge()
@@ -114,6 +126,9 @@ export const PokerSchoolQuestionnaire: React.FunctionComponent<QuestionnaireProp
       }
     } else {
       sendQuizProgressRequest(userQuizzesResponses[quizId].userAnswers, userQuizzesResponses[quizId].status)
+      if (userQuizzesResponses[quizId]?.status !== 'completed') {
+        trackPokerSchoolEvent(TRACK_EVENTS.NEXT_CLICKED, store.AuthStore, { next_screen_source: 'Question ' + (currentQuestionIndex + 1), quiz_id: quizId, quiz_source: goBackRoute })
+      }
       setCurrentQuestionIndex(prevIndex => prevIndex + 1)
     }
   }, [totalQuestions, currentQuestionIndex, isShowSolution, quizId, userQuizzesResponses])

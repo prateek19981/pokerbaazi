@@ -21,7 +21,7 @@ import { translate } from '@translate'
 import StarFilled from './assets/star-filled.svg'
 import StarUnfilled from './assets/star-unfilled.svg'
 import { SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
-import { Device, isEmpty } from '@utils'
+import { trackPokerSchoolEvent, TRACK_EVENTS } from '@utils'
 
 export interface PokerSchoolThankYouProps {
   ratingObj: {
@@ -65,11 +65,12 @@ export const PokerSchoolThankYou: FunctionComponent<PokerSchoolThankYouProps> = 
     })()
 
     return () => {
-      rootStore.PokerSchoolStore.Courses.resetRating()
+      // rootStore.PokerSchoolStore.Courses.resetRating()
     }
   }, [])
 
   const quizNavigationHandler = useCallback((quizId) => {
+    trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, rootStore.AuthStore, { quiz_id: quizId, quiz_source: goBackRoute })
     const routeParams = { goBackRoute, quizId }
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)
