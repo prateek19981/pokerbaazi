@@ -28,8 +28,6 @@ const PERIMETER_POINTS_COUNT = 500
 Logger.logsEnabled = false
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
-  console.log("PokerTableView============> RENDER")
-
   const { tableIndex, sharedComponents } = props
 
   const store = useStores()
