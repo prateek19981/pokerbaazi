@@ -1,5 +1,5 @@
 export const leaderboardConfig = {
   homeBannerOrder: 2.5,
-  showBannerOnHome: true,
+  showBannerOnHome: false,
   key: "DAILY_WINNING"
 }

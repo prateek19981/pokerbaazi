@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, View } from 'react-native'
+import { Animated, FlatList, View, Text } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
@@ -8,14 +8,27 @@ import { observer } from 'mobx-react-lite'
 import { SngListCompactItem } from '../sng-list-compact-item'
 import { CustomScrollBar } from '../../custom-scroll-bar'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { makeStyles } from './sng-list-compact.styles'
+import SectionRedirection from './assets/section-redirection.svg'
 import { AudioPlayer } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
   sngList?: any
+}
+
+const FooterComponent = (props: any) => {
+  const { styles, colors, onPress } = props
+
+  return (
+    <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
+      <Text style={styles.FooterText}>View All Sit & Go's</Text>
+      <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+    </CustomTouchableOpacity>
+  )
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
@@ -54,6 +67,11 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     })
   }).current
 
+  const onViewAllSng = () => {
+    AudioPlayer.playClickSound()
+    navigation.navigate('HomeSitAndGo')
+  }
+
   const renderSitAndGoItem = useCallback(({ item: sngItem }) => {
     return (
       <SngListCompactItem tourney={sngItem} onPress={onTourneyPress} />
@@ -62,10 +80,6 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const [wholeWidth, setWholeWidth] = useState(0)
   const [visibleWidth, setVisibleWidth] = useState(0)
-
-  const renderEmptyComponent = () => {
-    return <CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />
-  }
 
   return (
     <View style={styles.SectionBannerContainer}>
@@ -87,7 +101,8 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         )}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={renderEmptyComponent}
+        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />}
+        ListFooterComponent={<FooterComponent styles={styles} colors={colors} onPress={onViewAllSng}/>}
       />
       { showCustomScrollbar && (
         <CustomScrollBar

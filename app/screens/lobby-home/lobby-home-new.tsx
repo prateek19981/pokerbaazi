@@ -52,7 +52,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
 
-  const { homeConfig } = store.AppStaticConfigStore
+  const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
@@ -63,7 +63,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { lastTransaction } = store.PaymentStore
   const { list } = store.HomeCashGamesGroupsStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
-  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
   const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
@@ -471,7 +470,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const renderSectionHeader = (section) => {
     const animatedButtonScale = new Animated.Value(1)
 
-    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...homeConfigTheme.mainTitleStyle, ...section.mainTitleStyle } : homeConfigTheme.mainTitleStyle
     const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
 
     const customHeaderSubTitleStyle = section.subTitleStyle ? { ...homeConfigTheme.subTitleStyle, ...section.subTitleStyle } : homeConfigTheme.subTitleStyle
@@ -576,6 +575,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             </View>
           )
 
+        case "COPYRIGHT":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              {renderSectionHeader(section)}
+            </View>
+          )
+
         case "DAILY_WINNING":
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
@@ -584,7 +590,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           )
 
         case "HOW_TO_PLAY_POKER_TILE":
-          if (!Device.isFull || appSessionCount <= 3) {
+          if (!Device.isFull || appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
             return (
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}
