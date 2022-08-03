@@ -21,6 +21,7 @@ export const AppConfigData = {
   homeLobbyBanners: [],
   tinyCarouselNew: [],
   homePopularFormats: [],
+  homeFreeGameFormats: [],
   homeFunFormats: [],
   homeSpecialHighlight: [],
   homeFeatured: [],
@@ -56,6 +57,7 @@ export const AppConfigModel = types
     homeLobbyBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
     homePopularFormats: types.maybe(types.frozen()),
+    homeFreeGameFormats: types.maybe(types.frozen()),
     homeFunFormats: types.maybe(types.frozen()),
     homeSpecialHighlight: types.maybe(types.frozen()),
     homeFeatured: types.maybe(types.frozen()),
@@ -113,6 +115,7 @@ export const AppConfigModel = types
           self.homeLobbyBanners = data.homeLobbyBanners
           self.tinyCarouselNew = formattedTinyCarousel
           self.homePopularFormats = data.homePopularFormats
+          self.homeFreeGameFormats = data.homeFreeGameFormats
           self.homeFunFormats = data.homeFunFormats
           self.homeSpecialHighlight = data.homeSpecialHighlight
           self.homeFeatured = data.homeFeatured

@@ -4,7 +4,18 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
-import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import {
+  AudioPlayerComponent,
+  CustomImage,
+  HeaderAddCashButton,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+  CustomImageBackground,
+  CustomScrollBar,
+  CustomTouchableOpacity,
+  SngListCompact,
+} from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -445,6 +456,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       switch (section.key) {
         case "RECENTLY_PLAYED":
           return renderRecentlyPlayed(section)
+        case "SIT_AND_GO":
+          return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar}/>
         default:
           if (section.itemsKey) {
             section.items = store.AppConfigStore[section.itemsKey]
@@ -461,7 +474,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
     const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
 
-    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...homeConfigTheme.subTitleStyle, ...section.subTitleStyle } : homeConfigTheme.subTitleStyle
     const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
     const onPressIn = () => {
@@ -554,6 +567,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             )
           }
           break
+
+        case "SIT_AND_GO":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              {renderSectionHeader(section)}
+              {renderSectionBody(section)}
+            </View>
+          )
 
         case "DAILY_WINNING":
           return (
