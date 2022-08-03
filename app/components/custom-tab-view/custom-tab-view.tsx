@@ -17,7 +17,6 @@ interface CustomTabViewProps {
 
 export const CustomTabViewComponent = forwardRef((props:CustomTabViewProps, ref) => {
   const { tabsData, renderScreen, renderTabs, onActiveIndexChange } = props
-  console.log('CustomTabViewComponent============>', 'RENDER')
   const sceneViewContainerRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
 
