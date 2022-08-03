@@ -4,7 +4,21 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
-import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import {
+  AudioPlayerComponent,
+  CustomImage,
+  HeaderAddCashButton,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+  CustomImageBackground,
+  CustomScrollBar,
+  CustomTouchableOpacity,
+  LeaderboardDailyWinnings,
+  FTDBonusTileView,
+  HowToPlayTile,
+  UpdateUsernameTileView,
+} from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -14,12 +28,8 @@ import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
 import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
-import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
-import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
-import { HowToPlayTile } from './components/how-to-play-tile-view/how-to-play-tile-view'
 
 const recentlyPlayedCache = {}
 

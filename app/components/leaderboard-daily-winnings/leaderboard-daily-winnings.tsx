@@ -3,12 +3,14 @@ import { View, Text, ImageBackground, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
+
+import { CardView } from '../card-view'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './leaderboard-daily-winnings.styles'
 

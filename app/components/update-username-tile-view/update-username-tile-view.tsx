@@ -3,11 +3,14 @@ import { View, Text, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
-
-import { styles } from './update-username-tile-view.styles'
 import { useStores } from '@models'
 import { images } from '@utils'
+
+import { CardView } from '../card-view'
+import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { styles } from './update-username-tile-view.styles'
 
 const buttonsConfig = {
   buttons: {

@@ -6,14 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import {
-  Device,
-  getDisplayVersion,
-  images,
-  isHermes,
-  TRACK_EVENTS,
-  trackPokerSchoolEvent,
-} from '@utils'
+import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
