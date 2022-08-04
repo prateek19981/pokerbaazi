@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useEffect, useRef, useState } fr
 import { Animated, FlatList, View, Text } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { SngListCompactItem } from '../sng-list-compact-item'
@@ -11,7 +11,7 @@ import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { makeStyles } from './sng-list-compact.styles'
-import SectionRedirection from './assets/section-redirection.svg'
+import SectionRedirection from '../../common-assets/section-redirection.svg'
 import { AudioPlayer } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 
@@ -39,6 +39,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
   const store = useStores()
+  const isFocused = useIsFocused()
 
   const {
     showCustomScrollbar = true,
@@ -47,11 +48,11 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   useEffect(() => {
     (async () => {
-      if (store.isLobbyConnected) {
+      if (isFocused && store.isLobbyConnected) {
         await store.HomeSitAndGoListStore.fetchHomeSngList(LOBBY_TYPE.SNG)
       }
     })()
-  }, [store.isLobbyConnected])
+  }, [isFocused, store.isLobbyConnected])
 
   const onTourneyPress = useRef(tourney => {
     AudioPlayer.playClickSound()
