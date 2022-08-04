@@ -90,15 +90,17 @@ const RemoveChipsModalComponent = memo(
     }
 
     const handleRemoveChips = () => {
+      // inverted flags are used due to asynchronous property of useState
+      if (!removeChipsState) onPress(!removeChipsState, null)
       setRemoveChipsState(!removeChipsState)
     }
 
     const handleOkButton = () => {
-      let maxChips = null
       if (!removeChipsState) {
-        maxChips = +sliderData.sliderContent - sliderData.gameMinBuyIn
+        const maxChips = +sliderData.sliderContent - sliderData.gameMinBuyIn
+        onPress(removeChipsState, maxChips)
       }
-      onPress(removeChipsState, maxChips)
+      hide()
     }
 
     useImperativeHandle(ref, () => ({
@@ -268,7 +270,7 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     StatusBar.setHidden(false)
     currGameState.current = gameState
     const currentUser = gameState.state.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    if (currentUser?.stake <= gameState.state.gameMinBuyIn || !currentUser?.stake || !gameState.state.gameMinBuyI) {
+    if (currentUser?.stake <= gameState.state.gameMinBuyIn || !currentUser?.stake || !gameState.state.gameMinBuyIn) {
       return
     }
     updateBuyInData({ ...gameState.state, currentUser })
