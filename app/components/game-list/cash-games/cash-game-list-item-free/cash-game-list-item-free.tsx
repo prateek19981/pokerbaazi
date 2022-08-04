@@ -1,11 +1,12 @@
 import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CardView, CustomImage } from '@components'
+import { CardView } from '../../../card-view/card-view'
+import { CustomImage } from '../../../custom-image/custom-image'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariantsImages } from '@constants'
 import { useTheme } from '@theme'
-import { ListItemProps } from './game-list-item-free.props'
-import { makeStyles } from './game-list-item-free.styles'
+import { ListItemProps } from './cash-game-list-item-free.props'
+import { makeStyles } from './cash-game-list-item-free.styles'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 const getBlindsText = (item) => {
@@ -112,4 +113,4 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   )
 }
 
-export const GameListItemFree = memo(GameListItemComponent)
+export const CashGameListItemFree = memo(GameListItemComponent)

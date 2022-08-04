@@ -1,14 +1,16 @@
 import React, { memo, useRef } from 'react'
 import { Text, View } from 'react-native'
 
-import { CardView, CustomGradient, CustomImage } from '@components'
+import { CardView } from '../../../card-view/card-view'
+import { CustomGradient } from '../../../custom-gradient/custom-gradient'
+import { CustomImage } from '../../../custom-image/custom-image'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
 import { colors, useTheme } from '@theme'
 
-import Presets from './game-list-item.presets'
-import { ListItemProps } from './game-list-item.props'
-import { makeStyles } from './game-list-item.styles'
+import Presets from './cash-game-list-item.presets'
+import { ListItemProps } from './cash-game-list-item.props'
+import { makeStyles } from './cash-game-list-item.styles'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -200,4 +202,4 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   )
 }
 
-export const GameListItem = memo(GameListItemComponent)
+export const CashGameListItem = memo(GameListItemComponent)

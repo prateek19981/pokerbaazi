@@ -1,14 +1,17 @@
 import React, { memo, useCallback } from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { AnimatedList, GenericErrorLottie, LoadProgress, HowToPlayTile } from '@components'
+import { AnimatedList } from '../../../animated-list/animated-list'
+import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
+import { LoadProgress } from '../../../load-progress/load-progress'
+import { HowToPlayTile } from '../../../how-to-play-tile-view/how-to-play-tile-view'
 import { Device, images, countOccurrences } from '@utils'
 import { translate } from '@translate'
 
-import { GameListItem } from '../game-list-item/game-list-item'
-import { styles } from './game-list.styles'
+import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
+import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
-import { GameListItemFree } from '../game-list-item-free/game-list-item-free'
+import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 
 const ITEM_HEIGHT = 108
 
@@ -37,9 +40,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const renderListItem = useCallback(
     ({ item }) => {
       if (Device.isFull) {
-        return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+        return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       } else {
-        return <GameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+        return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
       }
     },
     [onItemPress, openTablesConfigIds],
@@ -92,4 +95,4 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   )
 }
 
-export const GameList = memo(GameListComponent)
+export const CashGameList = memo(GameListComponent)

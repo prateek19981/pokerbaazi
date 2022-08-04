@@ -11,7 +11,7 @@ import { makeStyles } from './recently-played-games.styles'
 import SectionRedirection from '../common-assets/section-redirection.svg'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
-import { GameListItem } from '../../screens/home-cash-games/components/game-list-item/game-list-item'
+import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -101,7 +101,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
     recentlyPlayedCache[cacheKey] = recentlyPlayedItem
 
     return (
-      <GameListItem
+      <CashGameListItem
         key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
         item={recentlyPlayedItem}
         isPlaceholder={false}

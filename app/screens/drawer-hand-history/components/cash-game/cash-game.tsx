@@ -12,7 +12,7 @@ import { GameVariants } from '@constants'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
-import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
+import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 import { FILTER_TYPE, filters, GAME_TYPES } from '../../constants'
 
 import { makeStyles } from './cash-game.styles'
