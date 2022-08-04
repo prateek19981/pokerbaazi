@@ -6,4 +6,6 @@ export interface TourneysListProps {
   isRefreshing: boolean
   isPlaceholderVisible: boolean,
   tabFocused: boolean
+  banners?: any[]
+  listType?: string
 }

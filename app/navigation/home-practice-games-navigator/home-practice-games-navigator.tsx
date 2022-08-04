@@ -31,7 +31,7 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
 
   const tabs = [
     { name: FREEROLL_PRACTICE_TABS.freeroll.name, label: FREEROLL_PRACTICE_TABS.freeroll.label, component: FreerollsTourneyList, props: { }, initialParams: { } },
-    { name: FREEROLL_PRACTICE_TABS.practice.name, label: FREEROLL_PRACTICE_TABS.practice.label, component: PracticeGamesList, props: { showBanners: false }, initialParams: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } },
+    { name: FREEROLL_PRACTICE_TABS.practice.name, label: FREEROLL_PRACTICE_TABS.practice.label, component: PracticeGamesList, props: { }, initialParams: { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: props.route?.params?.from } },
   ]
 
   return (

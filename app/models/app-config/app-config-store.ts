@@ -8,7 +8,7 @@ const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const AppConfigData = {
   tournamentList: [],
   sitAndGoList: [],
-  freerRollList: [],
+  freeRollList: [],
   privateTablesList: [],
   cashGamesList: [],
   allinOrFoldList: [],
@@ -43,7 +43,7 @@ export const AppConfigModel = types
   .model('AppConfig', {
     tournamentList: types.maybe(types.frozen()),
     sitAndGoList: types.maybe(types.frozen()),
-    freerRollList: types.maybe(types.frozen()),
+    freeRollList: types.maybe(types.frozen()),
     privateTablesList: types.maybe(types.frozen()),
     cashGamesList: types.maybe(types.frozen()),
     allinOrFoldList: types.maybe(types.frozen()),
@@ -104,7 +104,7 @@ export const AppConfigModel = types
 
           self.tournamentList = data.tournamentList
           self.sitAndGoList = data.sitAndGoList
-          self.freerRollList = data.freerollList
+          self.freeRollList = data.freerollList
           self.privateTablesList = data.privateTablesList
           self.cashGamesList = data.cashGamesList
           self.allinOrFoldList = data.allinOrFoldList

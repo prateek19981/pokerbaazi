@@ -170,7 +170,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         device: this.parseString('Mobile'),
         location: this.parseString(userData.location),
         state,
-        cards: cards,
+        cards,
       })
     })
   }
@@ -376,6 +376,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isPracticeGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.PRACTICE
   const isCashGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.CASH
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
+  const isAllInFold = this.roomProperties.gameType === GAME_TYPE.All_IN_OR_FOLD
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
@@ -409,7 +410,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isZoomGame,
     sitOutNextHand: false,
     gameOptionRitChecked,
-    gameOptionStraddleChecked
+    gameOptionStraddleChecked,
+    isAllInFold
   }
 }
 
