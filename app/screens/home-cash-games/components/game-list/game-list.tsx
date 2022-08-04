@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { AnimatedList, GenericErrorLottie, LoadProgress } from '@components'
+import { AnimatedList, GenericErrorLottie, LoadProgress, HowToPlayTile } from '@components'
 import { Device, images, countOccurrences } from '@utils'
 import { translate } from '@translate'
 
@@ -9,7 +9,6 @@ import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { GameListItemFree } from '../game-list-item-free/game-list-item-free'
-import { HowToPlayTile } from '../../../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const ITEM_HEIGHT = 108
 

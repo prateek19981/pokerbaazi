@@ -40,6 +40,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
   },
 
+  OtherBalanceCardView: {
+    marginTop: 18,
+    paddingHorizontal: 20,
+    paddingVertical: 20,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: colors.cardViewBackgroundColor,
+    flexDirection: 'row',
+    marginHorizontal: 16,
+    marginBottom: 16
+  },
+
   TotalBalanceContainer: {
     marginTop: 6,
     flexDirection: 'row',
@@ -86,7 +98,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     fontSize: 14,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
 
   FooterImage: {
     width: 222,
@@ -94,4 +106,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 50,
   } as ImageStyle,
+
+  ProfileCardContainer: {
+    marginHorizontal: 16
+  } as ViewStyle
+
 })

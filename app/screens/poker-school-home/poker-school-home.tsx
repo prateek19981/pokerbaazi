@@ -16,6 +16,8 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
+  UpdateUsernameTileView,
+  HowToPlayTile
 } from '@components'
 import {
   AppHaptics,
@@ -41,11 +43,9 @@ import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
-import { UpdateUsernameTileView } from '../lobby-home/components/update-username-tile-view/update-username-tile-view'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
-import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 export interface SchoolHomeProps {}
 

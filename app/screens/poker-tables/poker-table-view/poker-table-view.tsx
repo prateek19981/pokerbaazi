@@ -25,7 +25,6 @@ import { styles } from './poker-table-view.styles'
 
 const PERIMETER_POINTS_COUNT = 500
 
-Logger.logsEnabled = false
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = observer(props => {
 
   const { tableIndex, sharedComponents } = props

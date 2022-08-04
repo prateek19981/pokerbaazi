@@ -11,15 +11,15 @@ import {
   ProfileCard,
   ScreenHeader,
   TinyCarousel,
+  HowToPlayTile
 } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, Device } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
-import { makeStyles } from './cashier-main.styles'
-import { HowToPlayTile } from '../../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 import { SNACKBAR_STATUS } from '@constants'
-import { Device } from '@baazi-games/rn-utils-device'
+
+import { makeStyles } from './cashier-main.styles'
 
 export interface CashierMainFreeProps {}
 
@@ -109,7 +109,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const OtherBalanceSection = () => {
     return (
-      <CardView style={[styles.CardView, { marginBottom: 16 }]}>
+      <CardView style={styles.OtherBalanceCardView}>
         <View>
           <Text style={styles.TotalBalanceLabel}>Practice Chips</Text>
           <View style={styles.TotalBalanceContainer}>
@@ -161,19 +161,24 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
       {
         isLoading && !isRefreshing
           ? <LoadProgress visible={true} />
-          : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
-              <ProfileCard containerStyle={{ marginHorizontal: 16 }}/>
-              {playStoreHideDetails ? null
-                : <>
-                    <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
-                    <CashBalanceSection/>
-                  </>
+          : (
+            <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
+              <ProfileCard containerStyle={styles.ProfileCardContainer}/>
+              {
+                playStoreHideDetails ? null
+                  : (
+                    <>
+                      <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
+                      <CashBalanceSection/>
+                    </>
+                    )
               }
               <OtherBalanceSection/>
               <HowToPlayTile />
-              {playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>}
+              { playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/> }
               <View style={styles.PaddingBottom} />
             </ScrollView>
+            )
       }
     </View>
   )

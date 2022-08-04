@@ -14,6 +14,10 @@ import {
   CustomImageBackground,
   CustomScrollBar,
   CustomTouchableOpacity,
+  LeaderboardDailyWinnings,
+  FTDBonusTileView,
+  HowToPlayTile,
+  UpdateUsernameTileView,
   SngListCompact,
   RecentlyPlayedGames,
 } from '@components'
@@ -24,12 +28,8 @@ import { translate } from '@translate'
 import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
-import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
-import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
-import { HowToPlayTile } from './components/how-to-play-tile-view/how-to-play-tile-view'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void

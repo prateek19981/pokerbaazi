@@ -3,13 +3,16 @@ import { View, Text, ImageBackground } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors, Icon } from '@theme'
-
-import { styles } from './ftd-bonus-tile-view-styles'
 import { useStores } from '@models'
 import { config } from '@config'
 import { images } from '@utils'
+
+import { CardView } from '../card-view'
+import { CustomImage } from '../custom-image'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+
+import { styles } from './ftd-bonus-tile-view-styles'
 
 const buttonsConfig = (code) => {
   return {
