@@ -11,7 +11,7 @@ import { styles } from './filter-button-multiple.styles'
 const ANIMATION_DURATION = 150
 
 export const FilterButtonsMultiple: React.FunctionComponent<FilterButtonsMultipleProps> = memo((props) => {
-  const { filters = [], setDataFilter, style, reloading, focused } = props
+  const { filters = [], setDataFilter, style, reloading, focused, onFilterSelected } = props
   const buttons = filters.map(el => new Animated.Value(el.name === 'all' ? 1 : 0))
   const filterRef = useRef({ filter: ['all'] }).current
 
@@ -29,6 +29,7 @@ export const FilterButtonsMultiple: React.FunctionComponent<FilterButtonsMultipl
         }))
       }
       if (selectedFilterIndex === -1) {
+        onFilterSelected()
         selectedFilterIndex = filters.findIndex(el => el.name === filters[index].name)
         animations.push(Animated.timing(buttons[selectedFilterIndex], {
           duration: ANIMATION_DURATION,

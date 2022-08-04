@@ -3,7 +3,7 @@ import { Alert, Text, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, CashGameList } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -11,7 +11,7 @@ import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleve
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
-import { FilterButtons, GameList } from './components'
+import { FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
@@ -258,7 +258,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               onPress={fetchData}
             />
           ) : (
-              <GameList
+              <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}

@@ -1,5 +1,6 @@
 import { RESERVE_SEAT_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
+import { Logger } from '@utils'
 
 let pendingGameState = null
 
@@ -20,7 +21,7 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn || source.minBuyin)
   gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn || source.maxBuyin)
   gameState.reservedSeatId = this.parseInt(source.seatId)
-  gameState.messageCode = this.parseInt(source.header) //not available
+  gameState.messageCode = this.parseInt(source.header) // not available
   buyInState.messageCode = this.parseInt(source.header)
 
   if (!source.calledFromWaitList) {
@@ -73,7 +74,7 @@ async function reserveSeatRequest(this: RoomHandler, seatId, reserveAnySeat, res
 
     return response[RESERVE_SEAT_REQUEST]
   } catch (err) {
-    console.log('Error in reserve seat request - ', err)
+    Logger.log('Error in reserve seat request - ', err)
   }
 }
 

@@ -13,6 +13,7 @@ import {
   LoadProgress,
   OtpView,
   ScreenHeader,
+  HowToPlayTile
 } from '@components'
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -33,7 +34,6 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
-import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const GENDERS = [
   {

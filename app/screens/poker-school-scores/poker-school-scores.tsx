@@ -13,7 +13,13 @@ import {
   PokerSchoolBadgeEarnedModal,
   PokerSchoolEarnedBadgeCard,
 } from '@components'
-import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
+import {
+  CustomSvg,
+  ScrollView,
+  Device,
+  TRACK_EVENTS,
+  trackPokerSchoolEvent,
+} from '@utils'
 import { colors, Icon } from '@theme'
 import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { translate } from '@translate'
@@ -163,6 +169,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         enabledSolution: true,
         goBackRoute
       })
+    trackPokerSchoolEvent(TRACK_EVENTS.VIEW_SOLUTION_CLICKED, store.AuthStore, { quiz_position: currentItemIdRef.currentItem, quiz_source: goBackRoute })
   }
 
   const appBannerHandler = () => {

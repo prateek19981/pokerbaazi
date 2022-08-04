@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: colors.palette.greyEBF
   } as ViewStyle,
 
   Thumbnail: {

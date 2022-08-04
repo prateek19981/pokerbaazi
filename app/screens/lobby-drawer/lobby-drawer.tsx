@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
-import { Device, getDisplayVersion, images, isHermes } from '@utils'
+import { Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -30,6 +30,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   const { rewardsConfig } = store.AppStaticConfigStore
 
   const onPressLogout = useRef(() => {
+    Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'logout' })
     store.AuthStore.logout()
   }).current
 
@@ -42,7 +43,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
 
   return (
     <View style={styles.Container}>
-      <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
+      <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={() => {
+        onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
+        Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.PROFILE_CLICKED, store.AuthStore)
+      }}>
         <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
         <View style={styles.UserDetails}>
           <Text ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
@@ -67,7 +71,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })}>
+        <CustomTouchableOpacity style={styles.Button} onPress={() => {
+          onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
+          Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
+        }}>
           <Icon name={'lobby-drawer-my-profile'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>My Profile</Text>
         </CustomTouchableOpacity>

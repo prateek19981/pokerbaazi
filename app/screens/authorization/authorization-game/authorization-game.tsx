@@ -64,7 +64,7 @@ export const AuthorizationGame = observer(() => {
     } else if (checkSession.success) {
       setErrorMessage(".")
       setGameLoginNetworkError(false)
-      !Device.isDebug && store.AuthStore.checkUserLocation()
+      !Device.isDebug && Device.isFull && store.AuthStore.checkUserLocation()
     } else {
       if (checkSession?.errorMessage) {
         setErrorMessage(checkSession?.errorMessage)

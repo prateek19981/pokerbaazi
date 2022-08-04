@@ -3,7 +3,25 @@ const TRACK_EVENTS_SCHOOL = {
   POKER_SCHOOL_LANGUAGE_CHOICE: "language_choice",
   POKER_SCHOOL_COURSE_CLICKED: "course_clicked",
   POKER_SCHOOL_COURSE_COMPLETED: "course_completed",
-
+  FOOTER_LIST: 'footer_list',
+  HAMBURGER_MENU_CLICKED: 'hamburger_menu_clicked',
+  NEXT_CLICKED: 'next_clicked',
+  VIEW_SOLUTION_CLICKED: 'view_solution_clicked',
+  QUIZ_STARTED: 'quiz_started',
+  QUIZ_SUBMITTED: 'quiz_submitted',
+  FEEDS_FILTER_CLICKED: 'Feeds_filter_clicked',
+  COURSES_FILTER_LANGUAGE: 'courses_filter_language',
+  COURSES_FILTER_AUDIENCE: 'courses_filter_audience',
+  VIDEO_CLICKED: 'video_clicked',
+  VIDEO_VIEW_100: 'video_view_100_percent',
+  VIDEO_VIEW_75: 'video_view_75_percent',
+  VIDEO_VIEW_50: 'video_view_50_percent',
+  VIDEO_VIEW_25: 'video_view_25_percent',
+  PROFILE_CLICKED: 'profile_clicked',
+  QUIZ_CLICKED: 'quiz_clicked',
+  COURSES_CLICKED: 'courses_clicked',
+  FREE_LESSONS_CLICKED: 'free_lessons_clicked',
+  FREE_QUIZ_CLICKED: 'free_quizzes_clicked'
 }
 
 export const TRACK_EVENTS = {

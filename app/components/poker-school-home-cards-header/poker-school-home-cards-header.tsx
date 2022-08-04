@@ -7,13 +7,18 @@ import { styles } from './poker-school-home-cards-header.style'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 const PokerSchoolHomeCardsHeader: React.FunctionComponent<PokerSchoolHomeCardsHeaderProps> = (props) => {
-  const { title, navigationScreen, style, showRedirection = true } = props
+  const { title, navigationScreen, style, showRedirection = true, onViewAllPress = () => null } = props
   const navigation = useNavigation()
+
+  const onPress = () => {
+    onViewAllPress()
+    navigation.navigate(`${navigationScreen}`)
+  }
   return (
     <View style={[style, styles.Container] }>
       <Text style={styles.HeaderTitle}>{title}</Text>
       { showRedirection
-        ? <CustomTouchableOpacity onPress={() => navigation.navigate(`${navigationScreen}`)}>
+        ? <CustomTouchableOpacity onPress={onPress}>
             <Text style={styles.ViewAll}>View all →</Text>
           </CustomTouchableOpacity>
         : null

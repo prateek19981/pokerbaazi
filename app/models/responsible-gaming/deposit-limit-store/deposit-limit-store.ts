@@ -1,7 +1,7 @@
 import { clone, flow, types } from 'mobx-state-tree'
 
 import { Api } from '../../../services/account-api/network/api'
-import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SNACKBAR_STATUS, SnackbarStatus } from '@constants'
+import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { withRootStore } from '../../extensions/with-root-store'
 import { cooldownDaysCalculator } from '@utils'
 import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
@@ -145,7 +145,7 @@ const depositLimitActions = self => ({
       return true
     } catch (error) {
       self.isPostDepositLimitDataLoading = false
-      if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
+      if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
         self.rootStore.ToasterStore.showDialog({
           status: DIALOG_STATE.FAILURE,
           header: 'accountApi.coolDownPeriodHeader',
@@ -154,6 +154,7 @@ const depositLimitActions = self => ({
       } else {
         self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
       }
+      yield self.getDepositLimitData()
     }
     return false
   }),
@@ -173,21 +174,10 @@ const depositLimitActions = self => ({
         monthly_no_of_trans: parseInt(editStore.limitPerMonth.numberOfTransactions),
       }
       yield Api.putDepositLimitData(payload)
-      yield self.getDepositLimitData()
-      return true
+      return { isSuccess: true }
+    } catch (error) {
+      return { isSuccess: false, error }
     }
-    catch (error) {
-      if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
-        self.rootStore.ToasterStore.showDialog({
-          status: DIALOG_STATE.FAILURE,
-          header: 'accountApi.coolDownPeriodHeader',
-          message: 'accountApi.pendingRequestToIncreaseDepositLimit'
-        })
-      } else {
-        self.rootStore.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
-      }
-    }
-    return false
   }),
 
   handleValueChange: (id = '', name = '', value = '') => {

@@ -18,7 +18,7 @@ export const useLoginMobile = () => {
         if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
           if (apiStatus.flowType && apiStatus.flowType === FlowType.SignUpOTP) {
             store.AuthStore.signInSendOtp(phone, countryCode, false)
-            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+            navigation.navigate('GuestOneTimePassword', {
               flowType: FlowType.SignUpOTP,
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
@@ -26,14 +26,14 @@ export const useLoginMobile = () => {
             })
           }
           else {
-            navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+            navigation.navigate('GuestOneTimePassword', {
               flowType: FlowType.SignInOtp,
               mfaType: MfaType.CustomMfa,
               phoneNo: phone,
             })
           }
         } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
-          navigation.navigate(Device.isSchool ? 'PokerSchoolGuestOneTimePassword' : 'GuestOneTimePassword', {
+          navigation.navigate('GuestOneTimePassword', {
             flowType: FlowType.SignInOtp,
             mfaType: MfaType.FirebaseMfa,
             phoneNo: phone,
@@ -41,7 +41,7 @@ export const useLoginMobile = () => {
         }
       } else if (apiStatus && 'errCode' in apiStatus) {
         if (apiStatus.errCode === 124) {
-          navigation.navigate(Device.isSchool ? 'PokerSchoolGuestLoginCredentials' : 'GuestLoginCredentials')
+          navigation.navigate('GuestLoginCredentials')
         }
       } else {
         setLoading(false)

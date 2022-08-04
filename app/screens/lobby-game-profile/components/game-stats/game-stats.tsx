@@ -22,7 +22,7 @@ import { DIALOG_STATE, GameVariants } from '@constants'
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
+import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 
 const filters = [
   { name: 'All', id: 0 },

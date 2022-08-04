@@ -1,6 +1,6 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View } from 'react-native'
-import { useIsFocused, useNavigation } from '@react-navigation/native'
+import { Animated, BackHandler, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
+import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -16,6 +16,8 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
+  UpdateUsernameTileView,
+  HowToPlayTile
 } from '@components'
 import {
   AppHaptics,
@@ -29,6 +31,7 @@ import {
   trackCustomEventFirebase,
   trackScreenView,
   transformDateTime,
+  trackPokerSchoolEvent,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { useTheme } from '@theme'
@@ -40,15 +43,13 @@ import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
-import { UpdateUsernameTileView } from '../lobby-home/components/update-username-tile-view/update-username-tile-view'
 import { Sentry } from '@services'
 import { ImageStyle } from 'react-native-fast-image'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
-import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 export interface SchoolHomeProps {}
 
-const screenId = 'SchoolHome'
+const screenId = 'PokerSchoolHome'
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
@@ -77,7 +78,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage, userNickname = '' } = store.AuthStore
-  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
   const { isUsernameChangeAllowed } = store.UserStore
   const { appSessionCount } = store.AppStateStore
 
@@ -115,6 +115,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }
 
   const quizNavigationHandler = (quizId, quizList) => {
+    trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, store.AuthStore, { quiz_id: quizId, quiz_source: 'PokerSchoolHome' })
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     const routeParams = { goBackRoute: 'PokerSchoolHome', quizId }
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
@@ -345,8 +346,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const QuizHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={homeScreenQuizzesHeader} navigationScreen={'PokerSchoolFreeQuizzes'} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
+        <HeaderSection title={homeScreenQuizzesHeader} navigationScreen={'PokerSchoolFreeQuizzes'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_QUIZ_CLICKED, store.AuthStore, { source: 'QuizHome' })}/>
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
           {
             homeScreenQuizzes.map((quizzes) =>
               <PokerSchoolQuizCard title={quizzes.quizTitle}
@@ -363,14 +364,35 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [homeScreenQuizzes, userQuizzesResponses])
 
+  useFocusEffect(
+    React.useCallback(() => {
+      const onBackPress = () => {
+        Alert.alert("Hold on!", translate('pokerSchoolStatic.exitPokerbaaziSchool'), [
+          {
+            text: "Cancel",
+            onPress: () => null,
+            style: "cancel"
+          },
+          { text: "YES", onPress: () => BackHandler.exitApp() }
+        ])
+        return true
+      }
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+
+      return () =>
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, [])
+  )
+
   const CourseHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={homeScreenCoursesHeader} navigationScreen={'PokerSchoolCourses'} />
+        <HeaderSection title={homeScreenCoursesHeader} navigationScreen={'PokerSchoolCourses'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.COURSES_CLICKED, store.AuthStore, { source: 'CourseHome' })}/>
         <ScrollView
           horizontal={true}
           showsHorizontalScrollIndicator={false}
-          style={styles.ScrollView}
+          contentContainerStyle={styles.ScrollView}
         >
           {
             homeScreenCourses.map((course) =>
@@ -392,8 +414,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const FreeLessonHome = useCallback(() => {
     return (
       <>
-        <HeaderSection title={homeScreenFreeLessonsHeader} navigationScreen={'PokerSchoolFreeLessons'} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} style={styles.ScrollView}>
+        <HeaderSection title={homeScreenFreeLessonsHeader} navigationScreen={'PokerSchoolFreeLessons'} onViewAllPress={() => trackPokerSchoolEvent(TRACK_EVENTS.FREE_LESSONS_CLICKED, store.AuthStore, { source: 'FreeLessonHome' })}/>
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.ScrollView}>
           {homeScreenFreeLessons.map((lesson) =>
             <PokerSchoolHomeFreeLessons
               key={lesson.lessonId}

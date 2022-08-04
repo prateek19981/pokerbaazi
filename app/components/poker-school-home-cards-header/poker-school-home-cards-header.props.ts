@@ -5,4 +5,5 @@ export interface PokerSchoolHomeCardsHeaderProps {
   navigationScreen?: string,
   style?: StyleProp<ViewStyle>
   showRedirection?: boolean
+  onViewAllPress?:() => void
 }
