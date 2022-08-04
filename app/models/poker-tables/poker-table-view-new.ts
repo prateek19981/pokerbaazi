@@ -9,6 +9,7 @@ import { config } from '@config'
 import {
   CONNECT_STATUS,
   GAME_ID,
+  LOBBY_ID,
   LOBBY_QUIT_REASON,
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
@@ -951,7 +952,11 @@ const pokerTableViews = (self) => ({
 
   get lobbyRoomName() {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
-  }
+  },
+
+  get isTableAllInFold() {
+    return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+  },
 })
 
 export const PokerTableViewNewModel = types
