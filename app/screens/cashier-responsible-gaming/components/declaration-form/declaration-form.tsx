@@ -9,8 +9,10 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
+import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SnackbarStatus } from '@constants'
+import { ERROR_CODES } from '../../../../services/account-api/network/api-error-code'
+
 import { makeStyles } from './declaration-form.styles'
-import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE } from '@constants'
 
 export interface DeclarationFormProps {}
 
@@ -52,9 +54,15 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
     return limits
   }, [])
 
+  const closeDeclarationForm = () => {
+    navigation.goBack()
+    store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+    store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData()
+  }
+
   const onSubmit = async () => {
     setLoading(true)
-    const isSuccess = await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
+    const { isSuccess, error } = await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
     if (isSuccess) {
       store.ToasterStore.showDialog({
         id: 'DeclarationForm',
@@ -65,12 +73,23 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
         backdropPressDisabled: true,
         buttons: [{
           actionText: 'OKAY',
-          action: () => {
-            navigation.goBack()
-            store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
-          },
+          action: closeDeclarationForm,
         }]
       })
+    } else {
+      if ([ERROR_CODES.POKER_DEPOSIT_LIMIT_REQUEST_PENDING, ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN].includes(error.code)) {
+        store.ToasterStore.showDialog({
+          status: DIALOG_STATE.FAILURE,
+          header: 'accountApi.coolDownPeriodHeader',
+          message: 'accountApi.pendingRequestToIncreaseDepositLimit',
+          buttons: [{
+            actionText: 'OKAY',
+            action: closeDeclarationForm,
+          }]
+        })
+      } else {
+        store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'emptyStateMessages.somethingWentWrong' })
+      }
     }
     setLoading(false)
   }

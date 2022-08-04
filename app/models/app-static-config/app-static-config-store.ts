@@ -226,7 +226,7 @@ export const AppStaticConfigModel = types
           if (data.loaderConfig) self.loaderConfig = data.loaderConfig
 
           if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
-          
+
           if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
 
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
