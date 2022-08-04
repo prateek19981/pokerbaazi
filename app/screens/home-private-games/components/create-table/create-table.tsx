@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { View, Text, ActivityIndicator } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -26,13 +26,22 @@ const customProps = {
 
 const stakeKeys = ['slider', 'picker']
 
+const getBlindsFromString = (blindString:string) => {
+  const value = blindString.split('/')
+  const smallBlind = Number(value[0])
+  const bigBlind = Number(value[1])
+  return { smallBlind, bigBlind }
+}
 export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTableProps> = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
   const navigation = useNavigation()
   const store = useStores()
+
   const rangeSliderRef = useRef(null)
   const pickerValueRef = useRef(null)
+
   const preIndexes = useRef({ gameType: 0, players: 1, minBuyIn: 1, maxBuyIn: 1 }).current
   const buttonsRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
   const imagesRef = useRef({ gameType: [], players: [], minBuyIn: [], maxBuyIn: [] }).current
@@ -80,9 +89,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
       if (value) {
         pickerValueRef.current.setNativeProps({ text: value })
         type === 'picker' && rangeSliderRef.current.setValue(index)
-        value = value.split('/')
-        const smallBlind = Number(value[0])
-        const bigBlind = Number(value[1])
+        const { smallBlind, bigBlind } = getBlindsFromString(value)
         tableConfig.smallBlind = smallBlind
         tableConfig.bigBlind = bigBlind
       }
@@ -105,6 +112,20 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
     tableConfig[key] = value
   }
 
+  useEffect(() => {
+    store.AppStaticConfigStore.privateTableConfig.createTableSections.forEach(item => {
+      const selectedOption = item.options.find(option => option.selected) || item.options[0]
+      if (item.key === 'blinds') {
+        const { smallBlind, bigBlind } = getBlindsFromString(selectedOption.value)
+        tableConfig.smallBlind = smallBlind
+        tableConfig.bigBlind = bigBlind
+      } else {
+        tableConfig[item.key] = selectedOption.value
+      }
+    })
+
+  }, [])
+
   return (
     <View style={styles.Container}>
       <Header
@@ -126,7 +147,7 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                         isSlider && (
                           <TextInput
                             ref={pickerValueRef}
-                            value={item.options[0]['label']}
+                            value={item.options[0].label}
                             style={styles.RnPicker}
                             editable={false}
                             underlineColorAndroid={null}
@@ -166,12 +187,12 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
                           return (
                             <CustomTouchableOpacity
                               ref={ref => { buttonsRef[item.key][i] = ref }}
-                              onPress={() => handleChange(item, option[item.key], i)}
+                              onPress={() => handleChange(item, option.value, i)}
                               key={`${i + index}`}
                               style={[styles.CheckIconWrapper, option.selected && styles.ActiveCheckIconWrapper]}
                             >
                               <Text ref={ref => { btnTextRef[item.key][i] = ref }} style={[styles.OptionText, option.selected && styles.ActiveOptionText]}>
-                                {option.option}
+                                {option.label}
                               </Text>
                               <View style={styles.CheckedIconContainer}>
                                 <CustomImage
@@ -190,14 +211,11 @@ export const HomePrivateGamesCreateTableModal: React.FunctionComponent<CreateTab
               })
             }
           </View>
-          <CustomTouchableOpacity
-            disabled={isCreateTableLoading}
-            onPress={handleCreatePrivateTable}
-            style={styles.JoinButton}
-          >
-            {isCreateTableLoading
-              ? <ActivityIndicator color={colors.palette.white} />
-              : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
+          <CustomTouchableOpacity disabled={isCreateTableLoading} onPress={handleCreatePrivateTable} style={styles.JoinButton}>
+            {
+              isCreateTableLoading
+                ? <ActivityIndicator color={colors.palette.white} />
+                : <Text style={styles.JoinButtonText}>{translate(`privateTable.createPrivateTable`)}</Text>
             }
           </CustomTouchableOpacity>
           <Text style={styles.BonusNotAllowedText}>{translate('tourney.promoBalanceNotAllowed')}</Text>
