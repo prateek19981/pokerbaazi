@@ -19,7 +19,6 @@ import { parseBool } from '@baazi-games/js-common-utils'
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
   route: any
-  showBanners?: boolean
 }
 
 const customProps = {
@@ -57,7 +56,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails } = store.HomeCashGamesGroupsStore
 
-  const { showBanners = true, route } = props
+  const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
@@ -79,7 +78,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const tooltipRef = useRef(null)
 
-  const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
+  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
@@ -246,7 +246,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           </>
         ) : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
+        {listBanners && showBanners && <TinyCarousel tournamentBanners={listBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
           {isFailed ? (
             <GenericErrorLottie
