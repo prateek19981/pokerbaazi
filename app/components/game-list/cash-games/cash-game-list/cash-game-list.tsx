@@ -12,6 +12,7 @@ import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
+import { FlashGameListCompact } from '../../flash'
 
 const ITEM_HEIGHT = 108
 
@@ -77,12 +78,13 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             />
           }
           scrollEventThrottle={16}
-          ListHeaderComponentStyle={
-            [
-              styles.FlatListHeader,
-              Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
-            ] as ViewStyle
-          }
+          ListHeaderComponent={<FlashGameListCompact onPress={onItemPress} />}
+          // ListHeaderComponentStyle={
+          //   [
+          //     styles.FlatListHeader,
+          //     Device.isIOS ? { zIndex: -1 } : { elevation: 0 },
+          //   ] as ViewStyle
+          // }
           ListFooterComponent={
             Device.isFull
               ? showEmptyFooter ? <View style={styles.FlatListFooter}/> : null
