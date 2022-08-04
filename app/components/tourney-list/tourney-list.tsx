@@ -46,7 +46,7 @@ const SngListComponent = (props: any) => {
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
           <Text style={styles.SectionMainTitle}>Sit & Go</Text>
-          <Text style={styles.SectionSubTitle}>🏃 Starting Soon</Text>
+          <Text style={styles.SectionSubTitle}>⚡ Try this quick tournament format</Text>
         </View>
         <CustomTouchableOpacity onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>

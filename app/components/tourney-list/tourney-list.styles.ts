@@ -84,8 +84,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionSubTitle: {
     fontSize: 14,
-    marginTop: 6,
-    color: colors.inverseBlackWhiteColor,
+    marginTop: 2,
+    color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
 
   SectionHeaderRedirectionContainer: {

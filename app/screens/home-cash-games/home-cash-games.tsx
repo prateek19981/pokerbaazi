@@ -246,7 +246,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           </>
         ) : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
+        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME} showLbOrHowToPlay={true} />}
         <View style={styles.ListContainer}>
           {isFailed ? (
             <GenericErrorLottie

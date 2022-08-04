@@ -57,7 +57,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
 
   const onViewAll = () => {
     AudioPlayer.playClickSound()
-    navigation.navigate('HomeCashGames')
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 
   const onPress = useRef((item) => {
