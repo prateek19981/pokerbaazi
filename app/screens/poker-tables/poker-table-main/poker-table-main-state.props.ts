@@ -373,4 +373,6 @@ export interface PokerTableState {
   isJoinSimilarTableAllowed: boolean,
 
   maxTablesPerUser: number
+
+  isAllInFold: boolean
 }

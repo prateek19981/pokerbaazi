@@ -134,7 +134,9 @@ const state: PokerTableState = {
 
   isJoinSimilarTableAllowed: false,
 
-  maxTablesPerUser: 0
+  maxTablesPerUser: 0,
+
+  isAllInFold: false
 }
 
 type RoomID = number | string

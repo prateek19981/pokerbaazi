@@ -133,6 +133,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     } else if (gameState.state?.isPracticeGame) {
       screen = 'HomePracticeGames'
       navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
+    } else if (gameState.state?.isAllInFold) {
+      screen = 'HomeAllInOrFold'
     } else {
       navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
     }
