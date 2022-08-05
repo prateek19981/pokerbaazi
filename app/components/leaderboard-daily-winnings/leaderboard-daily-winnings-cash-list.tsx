@@ -27,14 +27,14 @@ const leaderboardInfo = {
   },
   LEADERBOARD_VIEW_ALL: {
     key: 'LEADERBOARD_VIEW_ALL',
-    subTitle: 'View all leaderboards',
+    subTitle: 'View All Leaderboards',
     navigateTo: 'Leaderboards',
     navigationParams: {},
     imageSource: images.image_leaderboard_background_green,
   },
   LEADERBOARD_WHAT: {
     key: 'LEADERBOARD_WHAT',
-    subTitle: 'What are leaderboards ?',
+    subTitle: 'What Are Leaderboards ?',
     navigateTo: 'BrowserView',
     navigationParams: {
       uri: config.LEADERBOARD_DETAILS,
@@ -43,6 +43,36 @@ const leaderboardInfo = {
     },
     imageSource: images.image_leaderboard_background_blue,
   },
+}
+
+const TitleContainer = (props:any) => {
+  const { leaderboardType, dailyLbWinnings } = props
+  if (leaderboardType === 'LEADERBOARD_WINNINGS') {
+    return (
+      <View style={styles.WinningTitleContainer}>
+        <Text style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</Text>
+        <View style={{ flexDirection: 'row' }}>
+          <Text style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
+          <SectionRedirection fill={colors.palette.white} width={20}/>
+        </View>
+      </View>
+    )
+  } else if (leaderboardType === 'LEADERBOARD_VIEW_ALL') {
+    return (
+      <View style={styles.WinningSingleTitleContainer}>
+        <Text style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
+        <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
+      </View>
+    )
+  } else if (leaderboardType === 'LEADERBOARD_WHAT') {
+    return (
+      <View style={styles.WinningSingleTitleContainer}>
+        <Text style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
+        <SectionRedirection style={{ marginLeft: 8 }} fill={colors.palette.white} width={20}/>
+      </View>
+    )
+  }
+  return null
 }
 
 export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsProps) => {
@@ -60,13 +90,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   const WinningView = () => (
     <View style={styles.ImageBgContentContainer}>
       <Image resizeMode={'contain'} source={images.image_leaderboard_daily_winnings_banner} style={styles.WinningHeaderIcon} />
-      <View style={styles.WinningTitleContainer}>
-        <Text style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</Text>
-        <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
-          <SectionRedirection fill={colors.palette.white} width={20}/>
-        </View>
-      </View>
+      <TitleContainer leaderboardType={leaderboardType} dailyLbWinnings={dailyLbWinnings} />
       <View style={styles.DailyEarningsContainer}>
         <Image source={images.image_money} style={styles.DailyEarningsIcon} />
         <Text style={styles.DailyEarningsText}>{`₹${convertNumberToCommasKLC(dailyLbWinnings || lifetimeLbWinnings)}`}</Text>

@@ -1,4 +1,4 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -84,21 +84,39 @@ export const styles = StyleSheet.create({
     lineHeight: 12,
     color: colors.palette.white,
     marginTop: 8,
-    marginRight: 8,
+    fontFamily: fonts.regular,
   },
 
   TitleText: {
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 17,
+    fontFamily: fonts.regular,
     color: colors.palette.white
   },
+
+  SingleTitleText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    fontWeight: '500',
+    lineHeight: 17,
+    color: colors.palette.white
+  } as TextStyle,
 
   WinningTitleContainer: {
     flex: 1,
     marginHorizontal: 12,
     marginVertical: 2,
     justifyContent: 'center'
+  },
+
+  WinningSingleTitleContainer: {
+    flex: 1,
+    marginHorizontal: 12,
+    marginVertical: 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    alignContent: 'center',
   },
 
   WinningHeaderIcon: {
