@@ -16,6 +16,7 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -122,8 +123,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
-    const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-    mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    if (listType === GAME_LIST_TYPE.TOURNAMENT) {
+      const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
+      mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    }
+
     return mergedData
 
   }, [tourneyList])
@@ -182,8 +186,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
-    } else if (item.itemType === -2) {
-      console.log('GOT IT')
+    } else if (item.itemType === -2 && listType === GAME_LIST_TYPE.TOURNAMENT) {
       return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
     } else {
       return getSectionTitle(item.itemType)
@@ -192,7 +195,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   return (
     <View style={styles.Container}>
-      <ListHeader/>
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
@@ -202,6 +204,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+        ListHeaderComponent={() => (<ListHeader/>)}
       />
     </View>
   )

@@ -17,10 +17,32 @@ type DailyWinningsProps = {
   leaderboardType: 'LEADERBOARD_WINNINGS' | 'LEADERBOARD_VIEW_ALL' | 'LEADERBOARD_WHAT'
 }
 
-const leaderboardText = {
-  LEADERBOARD_WINNINGS: 'LEADERBOARD_WINNINGS',
-  LEADERBOARD_VIEW_ALL: 'LEADERBOARD_VIEW_ALL',
-  LEADERBOARD_WHAT: 'LEADERBOARD_WHAT'
+const leaderboardInfo = {
+  LEADERBOARD_WINNINGS: {
+    key: 'LEADERBOARD_WINNINGS',
+    subTitle: 'Click here and view all winnings',
+    navigateTo: 'LeaderboardUserStats',
+    navigationParams: {},
+    imageSource: images.image_leaderboard_background_purple,
+  },
+  LEADERBOARD_VIEW_ALL: {
+    key: 'LEADERBOARD_VIEW_ALL',
+    subTitle: 'View all leaderboards',
+    navigateTo: 'Leaderboards',
+    navigationParams: {},
+    imageSource: images.image_leaderboard_background_green,
+  },
+  LEADERBOARD_WHAT: {
+    key: 'LEADERBOARD_WHAT',
+    subTitle: 'What are leaderboards ?',
+    navigateTo: 'BrowserView',
+    navigationParams: {
+      uri: config.LEADERBOARD_DETAILS,
+      title: 'What are LBs?',
+      showHeader: true
+    },
+    imageSource: images.image_leaderboard_background_blue,
+  },
 }
 
 export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsProps) => {
@@ -31,28 +53,8 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
 
   const { dailyLbWinnings, lifetimeLbWinnings } = store.UserStore
 
-  const getSubText = () => {
-    let text = 'Click here and view all winnings'
-    if (leaderboardType === leaderboardText.LEADERBOARD_VIEW_ALL) {
-      text = 'View all Leaderboards'
-    } else if (leaderboardType === leaderboardText.LEADERBOARD_WHAT) {
-      text = 'What are Leaderboards ?'
-    }
-    return text
-  }
-
   const onContainerPress = () => {
-    if (leaderboardType === 'LEADERBOARD_VIEW_ALL') {
-      navigation.navigate('Leaderboards')
-    } else if (leaderboardType === 'LEADERBOARD_WHAT') {
-      navigation.navigate('BrowserView', {
-        uri: config.LEADERBOARD_DETAILS,
-        title: 'What are LBs?',
-        showHeader: true
-      })
-    } else {
-      navigation.navigate('LeaderboardUserStats')
-    }
+    navigation.navigate(leaderboardInfo[leaderboardType].navigateTo, leaderboardInfo[leaderboardType].navigationParams)
   }
 
   const WinningView = () => (
@@ -61,7 +63,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
       <View style={styles.WinningTitleContainer}>
         <Text style={styles.TitleText}>{dailyLbWinnings ? `Today's Leaderboard Winnings` : `Lifetime Leaderboard Winnings`}</Text>
         <View style={{ flexDirection: 'row' }}>
-          <Text style={styles.WinningSubTitleText}>{getSubText()}</Text>
+          <Text style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</Text>
           <SectionRedirection fill={colors.palette.white} width={20}/>
         </View>
       </View>
@@ -75,7 +77,7 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
         <ImageBackground
-          source={ images.image_leaderboard_daily_winnings_background}
+          source={leaderboardInfo[leaderboardType].imageSource}
           style={styles.ImageBgStyle}
           imageStyle={styles.ImageBgImageStyleCash}
         >

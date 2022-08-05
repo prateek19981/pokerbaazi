@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
 
   FlatList: {
     flexGrow: 1,
-    paddingVertical: 6,
+    paddingBottom: 6,
   } as ViewStyle,
 
   Gradient: {

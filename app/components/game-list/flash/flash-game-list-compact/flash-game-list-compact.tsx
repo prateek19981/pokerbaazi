@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useCallback, useState } from 'react'
-import { Animated, FlatList, View } from 'react-native'
+import { Animated, FlatList, Text, View } from 'react-native'
 import { useTheme } from '@theme'
 import { observer } from 'mobx-react-lite'
 
@@ -14,6 +14,7 @@ import { CustomScrollBar } from '../../../custom-scroll-bar'
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
   onPress: FunctionType
+  filterDetails: any
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
@@ -26,10 +27,11 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
 
   const {
     showCustomScrollbar = true,
-    onPress
+    onPress,
+    filterDetails
   } = props
 
-  const { zoomList, filterDetails } = store.HomeCashGamesGroupsStore
+  const { zoomList } = store.HomeCashGamesGroupsStore
   const { openTablesConfigIds } = store.PokerTables
 
   const flashGameList = zoomList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
@@ -53,35 +55,40 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
     return null
 
   return (
-    <View style={styles.SectionBannerContainer}>
-      <AnimatedFlatList
-        horizontal={true}
-        keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
-        contentContainerStyle={styles.FlashScrollableView}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
-        scrollEnabled={flashGameList?.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width))}
-        scrollEventThrottle={16}
-        onScroll={showCustomScrollbar && Animated.event(
-          [{ nativeEvent: { contentOffset: { x: indicator } } }],
-          {
-            useNativeDriver: true
-          }
-        )}
-        data={flashGameList}
-        renderItem={renderFlashItem}
-      />
-      { showCustomScrollbar && (
-        <CustomScrollBar
-          indicator={indicator}
-          visibleWidth={visibleWidth || 0}
-          wholeWidth={wholeWidth || 1}
-          containerWidth={50}
-          indicatorWidth={15}
+    <View style={styles.SectionContainer}>
+      <View style={styles.SectionHeader}>
+        <Text style={styles.SectionTitle}>⚡ Fold & switch to new table instantly</Text>
+      </View>
+      <View style={styles.SectionBannerContainer}>
+        <AnimatedFlatList
+          horizontal={true}
+          keyExtractor={(item, index) => (`FLASH-${String(index)}`)}
+          contentContainerStyle={styles.FlashScrollableView}
+          showsHorizontalScrollIndicator={false}
+          showsVerticalScrollIndicator={false}
+          scrollEnabled={flashGameList?.length > 1}
+          onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth(width) })}
+          onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width))}
+          scrollEventThrottle={16}
+          onScroll={showCustomScrollbar && Animated.event(
+            [{ nativeEvent: { contentOffset: { x: indicator } } }],
+            {
+              useNativeDriver: true
+            }
+          )}
+          data={flashGameList}
+          renderItem={renderFlashItem}
         />
-      )}
+        { showCustomScrollbar && (
+          <CustomScrollBar
+            indicator={indicator}
+            visibleWidth={visibleWidth || 0}
+            wholeWidth={wholeWidth || 1}
+            containerWidth={50}
+            indicatorWidth={15}
+          />
+        )}
+      </View>
     </View>
   )
 })

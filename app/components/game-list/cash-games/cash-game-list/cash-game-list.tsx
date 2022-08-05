@@ -1,11 +1,11 @@
 import React, { memo, useCallback } from 'react'
-import { View, ViewStyle } from 'react-native'
+import { View } from 'react-native'
 
 import { AnimatedList } from '../../../animated-list/animated-list'
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
 import { HowToPlayTile } from '../../../how-to-play-tile-view/how-to-play-tile-view'
-import { Device, images, countOccurrences } from '@utils'
+import { countOccurrences, Device, images } from '@utils'
 import { translate } from '@translate'
 
 import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
@@ -13,6 +13,7 @@ import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
+import { TinyCarousel } from '../../../tiny-carousel'
 
 const ITEM_HEIGHT = 108
 
@@ -27,6 +28,8 @@ export interface GameListProps {
   gameListType?: GAME_LIST_TYPE,
   keyExtractor?
   openTablesConfigIds?
+  filterDetails?
+  banners: any
 }
 
 const FreeHowToPlayPoker = () => (
@@ -36,7 +39,7 @@ const FreeHowToPlayPoker = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds } = props
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, gameListType, openTablesConfigIds, filterDetails, banners } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
@@ -48,6 +51,15 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     },
     [onItemPress, openTablesConfigIds],
   )
+
+  const headerComponent = () => {
+    return (
+      <>
+        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showLbOrHowToPlay={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails}/>
+      </>
+    )
+  }
 
   return (
     <View style={styles.Container}>
@@ -78,7 +90,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
             />
           }
           scrollEventThrottle={16}
-          ListHeaderComponent={<FlashGameListCompact onPress={onItemPress} />}
+          ListHeaderComponent={headerComponent()}
           // ListHeaderComponentStyle={
           //   [
           //     styles.FlatListHeader,

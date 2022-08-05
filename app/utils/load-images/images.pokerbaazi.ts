@@ -471,6 +471,9 @@ export const images = {
   'image_leaderboard_daily_winnings_banner': getSource(require('../../components/leaderboard-daily-winnings/assets/banner-icon.png')),
   'image_leaderboard_daily_winnings_no_winning': getSource(require('../../components/leaderboard-daily-winnings/assets/no-winnings.png')),
   'image_leaderboard_daily_winnings_background': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-homepage-bg.png')),
+  'image_leaderboard_background_blue': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-blue.webp')),
+  'image_leaderboard_background_green': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-green.webp')),
+  'image_leaderboard_background_purple': getSource(require('../../components/leaderboard-daily-winnings/assets/leaderboard-bg-purple.webp')),
 
   'image_dealer_button': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
   'image_tourney_cup': getSource(require('../../screens/lobby-winners/assets/tourney-icon/tourney-icon.png')),
