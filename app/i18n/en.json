@@ -11,7 +11,9 @@
   "lobbyHome": {
     "addCashNudge": "Add cash and head to the felts",
     "topUpBalanceNow": "Top-up your cash balance now!",
-    "retryNow": "RETRY NOW"
+    "retryNow": "RETRY NOW",
+    "langSwitchEnglish": "View In English",
+    "langSwitchHindi": "हिंदी में देखें"
   },
 
   "accountApi": {

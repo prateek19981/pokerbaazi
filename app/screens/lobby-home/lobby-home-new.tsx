@@ -30,6 +30,7 @@ import { Sentry } from '@services'
 import SectionRedirection from './assets/section-redirection.svg'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { LangToggle } from './components/lang-toggle/lang-toggle'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -220,6 +221,15 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   )
 
   const renderItem = useCallback(({ item }, section) => {
+
+    if (
+      section.key === "LEARN_VIDEOS" &&
+      item.redirectionParams?.extraParams?.lang &&
+      item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage
+    ) {
+      return null
+    }
+
     const animatedButtonScale = new Animated.Value(1)
     const onPressIn = () => {
       AudioPlayer.playClickSound()
@@ -405,8 +415,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               </Text>
             }
           </View>
-          {section.sectionRedirection?.redirectionAvailable &&
-            <CustomTouchableOpacity
+          {section.sectionRedirection?.redirectionAvailable
+            ? <CustomTouchableOpacity
               onPressIn={onPressIn}
               onPressOut={onPressOut}
               onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
@@ -438,6 +448,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                   width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
               </Animated.View>
             </CustomTouchableOpacity>
+            : (section.key === 'LEARN_VIDEOS' ? <LangToggle /> : null)
           }
         </View>
       </>
