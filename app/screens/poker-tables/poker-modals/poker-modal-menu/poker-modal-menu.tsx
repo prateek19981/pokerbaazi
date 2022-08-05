@@ -472,12 +472,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         ) : null}
         {gameState?.state?.userSeated &&
         !gameState?.state?.isTourney &&
-        table.activeTable?.isTableAllInFold ? (
+        !table.activeTable?.isTableAllInFold ? (
           <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
           </CustomTouchableOpacity>
-        ) : null}
+            ) : null}
 
         {Device.isFull && !gameState?.state?.isTourney ? (
           <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button}>
@@ -568,7 +568,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           gameState?.state?.gameStraddleAllowed &&
           !gameState?.state?.isSitOut &&
           gameState?.state?.userInGame &&
-          table.activeTable?.isTableAllInFold && (
+          !table.activeTable?.isTableAllInFold && (
             <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -583,7 +583,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               </View>
               <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
             </CustomTouchableOpacity>
-          )}
+        )}
 
         {!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed && (
           <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
