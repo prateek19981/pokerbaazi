@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
-import { LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
@@ -219,6 +219,8 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                   onRefresh={getTourneyList}
                   isRefreshing={isRefreshing}
                   isPlaceholderVisible={isLoading}
+                  banners={store?.AppConfigStore?.tournamentList}
+                  listType={GAME_LIST_TYPE.TOURNAMENT}
                 />
             }
           </>

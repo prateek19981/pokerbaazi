@@ -8,14 +8,14 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { TourneyListItem } from '../tourney-list-item'
-// import { RecyclerView, LayoutProvider } from '../recycler-view'
-
-import { makeStyles } from './tourney-list.styles'
-import { TourneysListProps } from './tourney-list.props'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { TinyCarousel } from '../tiny-carousel'
 import SectionRedirection from '../common-assets/section-redirection.svg'
+
+import { TourneysListProps } from './tourney-list.props'
+import { makeStyles } from './tourney-list.styles'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -31,12 +31,6 @@ const titleDetails = [
   { title: 'Starting later', icon: 'starting-later-icon' },
   { title: 'Started/Finished', icon: 'started-finished-icon' }
 ]
-
-// const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
-// const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
-
-// const TITLE_HEIGHT = 25 + 8 // height + marginVertical
-// const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
 
 const SngListComponent = (props: any) => {
   const { styles, onHeaderPress, colors } = props
@@ -61,10 +55,9 @@ const SngListComponent = (props: any) => {
 }
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, banners, listType } = props
 
   const store = useStores()
-
   const tabFocusedRef = useRef(tabFocused)
 
   // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
@@ -176,6 +169,16 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }).current
 
+  const ListHeader = () => {
+    if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
+      return (
+        <TinyCarousel tournamentBanners={banners} from={listType} />
+      )
+    } else {
+      return null
+    }
+  }
+
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
@@ -187,25 +190,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }
 
-  // const layoutProvider = useMemo(() => new LayoutProvider(
-  //   (index) => data[index]?.itemType,
-  //   (type, dim) => {
-  //     dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
-  //     dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-  //   }), [data])
-
   return (
     <View style={styles.Container}>
-      {/* <RecyclerView
-        isLoading={isPlaceholderVisible}
-        data={data}
-        layoutProvider={layoutProvider}
-        renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
-        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-      /> */}
+      <ListHeader/>
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
