@@ -91,7 +91,7 @@ const RemoveChipsModalComponent = memo(
 
     const handleRemoveChips = () => {
       // inverted flags are used due to asynchronous property of useState
-      if (!removeChipsState) onPress(!removeChipsState, null)
+      onPress(!removeChipsState, null)
       setRemoveChipsState(!removeChipsState)
     }
 
@@ -165,7 +165,7 @@ const RemoveChipsModalComponent = memo(
                 debounceDelay={0}
                 sliderMin={sliderData.gameMinBuyIn}
                 sliderMax={userStake}
-                disabled={removeChipsState}
+                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn }
               />
               <View style={styles.BuyInLabelContainer}>
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
@@ -187,7 +187,7 @@ const RemoveChipsModalComponent = memo(
                     ]}
                     onChangeText={changeText}
                     editable={!removeChipsState}
-                  ></TextInput>
+                  />
                 </View>
               </View>
               <CustomTouchableOpacity onPress={handleRemoveChips} activeOpacity={0.8}>
@@ -270,8 +270,8 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     StatusBar.setHidden(false)
     currGameState.current = gameState
     const currentUser = gameState.state.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    if (currentUser?.stake <= gameState.state.gameMinBuyIn || !currentUser?.stake || !gameState.state.gameMinBuyIn) {
-      return
+    if (currentUser?.stake <= gameState.state.gameMinBuyIn) {
+      currentUser.stake = gameState.state.gameMinBuyIn
     }
     updateBuyInData({ ...gameState.state, currentUser })
     removeChipsModalRef.current?.show()

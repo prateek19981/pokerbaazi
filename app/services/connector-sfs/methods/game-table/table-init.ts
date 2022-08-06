@@ -578,6 +578,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       isPracticeGame,
       isCashGame,
       isZoomGame,
+      isAllInFold,
       gameName,
       anteAmount,
       gameHandId,
@@ -630,7 +631,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isPracticeGame = isPracticeGame
     gameState.isCashGame = isCashGame
     gameState.isZoomGame = isZoomGame
-    gameState.gameName = gameName
+    gameState.isAllInFold = isAllInFold
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId

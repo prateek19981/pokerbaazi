@@ -2,6 +2,7 @@ import { LOBBY_TOPUP_REQUEST, TOPUP_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
+import { GAME_TYPE } from '@constants'
 
 function processTopUp(this: RoomHandler, response) {
   const userBalanceDetails = { betChipsInfo: [], timestamp: 0 }
@@ -23,13 +24,16 @@ function processTopUp(this: RoomHandler, response) {
     userBalanceDetails.timestamp = response.timestamp
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
   }
-  this.fireAnimationEvent('table-top-up-show-status', gameState)
+
+  if (this.roomProperties.gameType !== GAME_TYPE.All_IN_OR_FOLD) {
+    this.fireAnimationEvent('table-top-up-show-status', gameState)
+  }
 
 }
 async function topUpRequest(this: RoomHandler, topupAmount, uniquePlayerId, roomName) {
   try {
     const data = {
-      topupAmount: topupAmount,
+      topupAmount,
       id: uniquePlayerId
     }
     const response: any = await this.emitAsync(
