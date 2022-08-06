@@ -46,12 +46,12 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   } = props
 
   let banners = tournamentBanners
+  const { howToPlayPokerTileConfig, leaderboardConfig } = store.AppStaticConfigStore
   if (showLbOrHowToPlay) {
     const { appSessionCount } = store.AppStateStore
-    const { howToPlayPokerTileConfig } = store.AppStaticConfigStore
     if (appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
       banners = [{ itemType: 'HOW_TO_PLAY' }].concat(tournamentBanners)
-    } else {
+    } else if (leaderboardConfig?.showBannerOnCashListing) {
       banners = [
         { itemType: LEADERBOARD_TYPE[0] },
         { itemType: LEADERBOARD_TYPE[1] },
@@ -61,12 +61,12 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   }
 
   const renderTinyItem = ({ item }) => {
-    if (showLbOrHowToPlay && item.itemType === 'HOW_TO_PLAY') {
+    if (showLbOrHowToPlay && item?.itemType === 'HOW_TO_PLAY') {
       return <HowToPlayTile />
-    } else if (showLbOrHowToPlay && LEADERBOARD_TYPE.includes(item.itemType)) {
+    } else if (showLbOrHowToPlay && leaderboardConfig?.showBannerOnCashListing && LEADERBOARD_TYPE.includes(item?.itemType)) {
       return (
         <View style={styles.LeaderboardView}>
-          <LeaderboardDailyWinningsCashList leaderboardType={item.itemType}/>
+          <LeaderboardDailyWinningsCashList leaderboardType={item?.itemType}/>
         </View>
       )
     }

@@ -56,7 +56,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     return (
       <>
         {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showLbOrHowToPlay={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
-        <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails}/>
+        <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
       </>
     )
   }

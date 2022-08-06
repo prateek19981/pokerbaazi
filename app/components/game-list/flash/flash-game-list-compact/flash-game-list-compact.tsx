@@ -15,6 +15,7 @@ interface SngListCompactProps {
   showCustomScrollbar?: boolean
   onPress: FunctionType
   filterDetails: any
+  gameListType: GAME_LIST_TYPE
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
@@ -28,11 +29,13 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   const {
     showCustomScrollbar = true,
     onPress,
-    filterDetails
+    filterDetails,
+    gameListType
   } = props
 
   const { zoomList } = store.HomeCashGamesGroupsStore
   const { openTablesConfigIds } = store.PokerTables
+  const { zoomGameConfig } = store.AppStaticConfigStore
 
   const flashGameList = zoomList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
   flashGameList.sort((flashItem1, flashItem2) => flashItem2.playersCount - flashItem1.playersCount)
@@ -51,8 +54,15 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   const [wholeWidth, setWholeWidth] = useState(0)
   const [visibleWidth, setVisibleWidth] = useState(0)
 
-  if (!flashGameList.length || flashGameList.length === 1 || filterDetails?.flash)
+  if (!zoomGameConfig?.zoomGameEnabled || !flashGameList.length || flashGameList.length === 1 || filterDetails?.flash)
     return null
+
+  if (
+    (gameListType === GAME_LIST_TYPE.CASH_GAME && !zoomGameConfig?.showCarouselOnCashListing) ||
+    (gameListType === GAME_LIST_TYPE.PRACTICE_GAME && !zoomGameConfig?.showCarouselOnPracticeListing)
+  ) {
+    return null
+  }
 
   return (
     <View style={styles.SectionContainer}>

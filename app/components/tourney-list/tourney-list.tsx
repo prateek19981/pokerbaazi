@@ -123,7 +123,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
-    if (listType === GAME_LIST_TYPE.TOURNAMENT) {
+    const { sitAndGoConfig } = store.AppStaticConfigStore
+    if (
+      (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
+      (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
+    ) {
       const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
       mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
     }
@@ -186,7 +190,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const renderItem = ({ item }) => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
-    } else if (item.itemType === -2 && listType === GAME_LIST_TYPE.TOURNAMENT) {
+    } else if (item.itemType === -2) {
       return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
     } else {
       return getSectionTitle(item.itemType)
