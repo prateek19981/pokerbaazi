@@ -60,7 +60,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionContainer: {
     marginTop: 6,
-    marginBottom: 24,
+    marginBottom: 8,
     flex: 1,
     flexDirection: 'column',
   } as ViewStyle,

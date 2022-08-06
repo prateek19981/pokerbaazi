@@ -289,7 +289,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
       </CustomTouchableOpacity>
     )
-  }, [isDark])
+  }, [isDark, store.AppStateStore.appLanguage])
 
   const indicators = useRef({}).current
   const [wholeWidth, setWholeWidth] = useState({})
