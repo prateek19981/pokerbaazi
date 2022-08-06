@@ -38,6 +38,7 @@ import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
+import { sitAndGoConfig } from './static-sit-and-go-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -62,6 +63,7 @@ export const AppStaticConfigData = {
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
+  sitAndGoConfig,
   cashGameConfig,
   homeVideoConfig,
   updateUsernameConfig,
@@ -112,6 +114,7 @@ export const AppStaticConfigModel = types
     allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
+    sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
@@ -232,6 +235,8 @@ export const AppStaticConfigModel = types
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 
           if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
+
+          if (data.sitAndGoConfig) self.sitAndGoConfig = data.sitAndGoConfig
 
           if (data.cashGameConfig) self.cashGameConfig = data.cashGameConfig
 
