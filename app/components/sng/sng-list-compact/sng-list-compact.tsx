@@ -25,8 +25,11 @@ const FooterComponent = (props: any) => {
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>View All Sit & Go's</Text>
-      <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+      <Text style={styles.FooterText}>More Sit & Go's</Text>
+      <Text style={styles.FooterText}>For You</Text>
+      <View style={styles.FooterContainerButton}>
+        <Text style={styles.FooterTextButton}>View All</Text>
+      </View>
     </CustomTouchableOpacity>
   )
 }
