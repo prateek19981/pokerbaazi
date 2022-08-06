@@ -25,8 +25,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionHeader: {
     flex: 1,
     flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     marginHorizontal: 20,
   } as ViewStyle,
 
@@ -35,6 +35,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 2,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  SectionMainTitle: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  SectionSubTitle: {
+    fontSize: 14,
+    color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
 
   SectionHeaderRedirectionContainer: {
@@ -51,4 +62,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 8,
     color: isDark ? colors.palette.greyCC : colors.palette.greyD4D,
   } as TextStyle,
+
+  FindingLottie: {
+    height: 70,
+    width: 70,
+  },
+
+  FindingLottieContainer: {
+    transform: [{ scaleX: -1 }],
+    height: 106,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 16,
+  } as ViewStyle,
 })
