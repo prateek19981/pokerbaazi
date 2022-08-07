@@ -28,6 +28,8 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
     defaultOption
   } = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore
 
+  const { depositLevel } = store.ResponsibleGamingStore.DepositLimitStore
+
   const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
   const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
   const isButtonDisabled = defaultOption?.value === selectedOption?.value
@@ -39,14 +41,12 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
     label && store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.updateSelectedOption(screenId, { label, value })
   }, [])
 
-  const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId) }
+  const onSetLimit = () => { store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.postOFCLimitData(screenId, depositLevel) }
 
   return (
     <View style={styles.Container}>
       {isLoading && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <CardView style={styles.CardView}>
         <PickerText

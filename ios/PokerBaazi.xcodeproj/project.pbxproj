@@ -22,7 +22,7 @@
 		54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 54D1E3392866EDDC00C22200 /* IOSUtils.m */; };
 		5DECB9BB9D93CBC70C9D984D /* Pods_PokerBaazi_CleverTapNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 400D63FF20E663A75DCD92B6 /* Pods_PokerBaazi_CleverTapNotification.framework */; };
 		7643AC0F0CCD951929ACEBFD /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0203A908B1957DAD91C621E0 /* ExpoModulesProvider.swift */; };
-		8474A30225C01FE600F49131 /* PBShahidSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PBShahidSplash.storyboard */; };
+		8474A30225C01FE600F49131 /* PokerBaaziShahidSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziShahidSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
 		B70298F2ECBED0831FD72615 /* Pods_PokerBaazi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA2FC29161DE71CC5ACDD36C /* Pods_PokerBaazi.framework */; };
@@ -95,7 +95,7 @@
 		7E693B4164D0640B4315AD10 /* Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; sourceTree = "<group>"; };
 		8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziDebugProd.entitlements; path = PokerBaazi/PokerBaaziDebugProd.entitlements; sourceTree = "<group>"; };
 		8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziStagingProd.entitlements; path = PokerBaazi/PokerBaaziStagingProd.entitlements; sourceTree = "<group>"; };
-		8474A30125C01FE600F49131 /* PBShahidSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PBShahidSplash.storyboard; path = PokerBaazi/PBShahidSplash.storyboard; sourceTree = "<group>"; };
+		8474A30125C01FE600F49131 /* PokerBaaziShahidSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerBaaziShahidSplash.storyboard; path = PokerBaazi/PokerBaaziShahidSplash.storyboard; sourceTree = "<group>"; };
 		84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BuildConfig.m; sourceTree = "<group>"; };
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildConfig.h; sourceTree = "<group>"; };
 		87B849FD660CB458C4556A9A /* Pods-PokerBaazi.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
@@ -149,7 +149,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				542E207D26DF2F7D00DDF014 /* PokerSchoolSplash.storyboard */,
-				8474A30125C01FE600F49131 /* PBShahidSplash.storyboard */,
+				8474A30125C01FE600F49131 /* PokerBaaziShahidSplash.storyboard */,
 				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				37E334862586364A00268BED /* generate-bridging-header.swift */,
@@ -339,7 +339,7 @@
 			isa = PBXProject;
 			attributes = {
 				LastSwiftUpdateCheck = 1250;
-				LastUpgradeCheck = 1130;
+				LastUpgradeCheck = 1340;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
 						DevelopmentTeam = RWGLSYDNDS;
@@ -376,7 +376,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8474A30225C01FE600F49131 /* PBShahidSplash.storyboard in Resources */,
+				8474A30225C01FE600F49131 /* PokerBaaziShahidSplash.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */,
 				54AA154D27109A4C00297375 /* PokerSchoolSplash.storyboard in Resources */,
@@ -784,6 +784,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -894,6 +895,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -1089,6 +1091,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -1284,6 +1287,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -1318,6 +1322,7 @@
 				PRODUCT_NAME = PokerBaazi;
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = ReleaseSchool;
@@ -1427,6 +1432,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -1570,6 +1576,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -1962,6 +1969,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -2030,6 +2038,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -2064,6 +2073,7 @@
 				PRODUCT_NAME = PokerBaazi;
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -2093,6 +2103,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
@@ -2213,6 +2224,7 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;

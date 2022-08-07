@@ -12,17 +12,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
-  FullFlex: {
+  ScrollView: {
+    flexGrow: 1
+  } as ViewStyle,
+
+  KeyboardAvoidingView: {
+    justifyContent: 'center',
+    marginTop: 15,
     flex: 1,
   } as ViewStyle,
 
-  CancelKYCButton: {
+  DialogCancelButton: {
     backgroundColor: colors.palette.white,
     borderWidth: 2,
     borderColor: colors.palette.blue67
   } as ViewStyle,
 
-  CancelKYCText: {
+  DialogCancelText: {
     color: colors.palette.blue67
   } as TextStyle,
 
@@ -40,14 +46,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowCenter: {
     flexDirection: 'row',
     alignItems: 'center',
-    minWidth: 60,
-    justifyContent: 'flex-end'
-  } as ViewStyle,
-
-  Container: {
-    justifyContent: 'center',
-    marginTop: 15,
-    flex: 1
   } as ViewStyle,
 
   UpperInnerContainer: {
@@ -97,11 +95,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.6
   } as ViewStyle,
 
-  Rotate180: { transform: [{ rotate: '180deg' }] } as ViewStyle,
-
-  ScrollView: {
-    padding: 2,
-    paddingBottom: 20
+  Rotate180: {
+    transform: [{ rotate: '180deg' }]
   } as ViewStyle,
 
   DecreaseLimitText: {
@@ -114,14 +109,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   InputContainerText: {
-    fontSize: 18,
+    fontSize: 17,
     fontFamily: fonts.regular,
     color: colors.cardViewPrimaryLabelColor,
     textAlign: 'right'
   } as TextStyle,
 
   InputContainerStyle: {
-    minWidth: 70,
+    minWidth: 80,
     marginBottom: 0,
     marginTop: 0
   } as TextStyle,
@@ -147,10 +142,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 18,
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 14,
-    paddingLeft: 10,
-    paddingRight: 13,
-    paddingBottom: 10
+    paddingVertical: 10,
+    paddingHorizontal: 8
   } as ViewStyle,
 
   ItemContainer: {
@@ -254,4 +247,60 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelText: {
     color: colors.palette.greyFC
   } as TextStyle,
+
+  PopUpContent: {
+    padding: 15,
+    paddingBottom: 15,
+    width: '100%',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  PopUpRowView: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.blueF4,
+    marginVertical: 2,
+    width: '100%'
+  } as ViewStyle,
+
+  PopUpFirstColumnHeader: {
+    width: '50%',
+    borderTopLeftRadius: 4,
+    padding: 5,
+  } as ViewStyle,
+
+  PopUpSecondColumnHeader: {
+    width: '20%',
+    padding: 5,
+  } as ViewStyle,
+
+  PopUpThirdColumnHeader: {
+    width: '30%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  } as ViewStyle,
+
+  PopUpTwoColumnHeader: {
+    width: '40%',
+    borderTopRightRadius: 4,
+    padding: 5,
+  } as ViewStyle,
+
+  PopUpHeaderText: {
+    color: colors.palette.black80,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    alignSelf: 'flex-start',
+    paddingLeft: 6,
+  } as TextStyle,
+
+  PopUpMessage: {
+    color: colors.palette.greyFC,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    alignSelf: 'center',
+    paddingVertical: 6,
+    textAlign: 'center'
+  } as TextStyle,
+
 })

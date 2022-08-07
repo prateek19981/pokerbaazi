@@ -90,9 +90,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     <View style={styles.Container}>
       <ScreenHeader title={'Net Banking'} />
       {depositInProcess && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
       <View style={styles.AddAmountContainer}>
         <Text style={styles.AddAmountText}>Amount to be added</Text>

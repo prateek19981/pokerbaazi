@@ -71,12 +71,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (!store) return
 
     const appState = appStateRef.current
-
+    console.log({ appState, nextAppState })
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
       await store.setAppMinimized(false)
 
-    } else if (appState === 'active' && nextAppState !== 'active') { // MINIMIZE
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
 
       // await rootStore.AuthStore.reset()
       await store.setAppMinimized(true)

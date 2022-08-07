@@ -13,6 +13,7 @@ import {
   LoadProgress,
   OtpView,
   ScreenHeader,
+  HowToPlayTile
 } from '@components'
 import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -33,7 +34,6 @@ import EditIcon from './assets/edit-icon.svg'
 
 import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
-import { HowToPlayTile } from '../lobby-home/components/how-to-play-tile-view/how-to-play-tile-view'
 
 const GENDERS = [
   {
@@ -287,9 +287,9 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
         <OtpView isFocused={visible}
           onOTPFilled={otpReceived}
           message={message}
-          resetOTP={false}
           isOpen={visible}
-          autoFocussed={false} />
+          autoFocussed={false}
+        />
         {
           showEmailOTPOption ? (
             <View>
@@ -298,9 +298,10 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
               <OtpView isFocused={visible}
                 onOTPFilled={emailOtpReceived}
                 message={message}
-                resetOTP={false}
                 isOpen={visible}
-                autoFocussed={false} />
+                autoFocussed={false}
+                isEmailOtp={true}
+              />
             </View>
           ) : null
         }
@@ -385,7 +386,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
         setIsLoadingProfileDetails(true)
         await store.ChangePasswordStore.getPasswordStatus()
         await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-        await store.UserStore.getKycRemainingSteps(screenId)
+        await store.UserStore.getKycRemainingSteps()
         setIsLoadingProfileDetails(false)
       })()
     })
@@ -534,9 +535,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
             />
           : <ScreenHeader containerStyle={styles.ScreenHeader} title={'My Info'} onBackButtonPress={onBackButtonPress} />
       }
-      {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {sendingOTP ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
+      {sendingOTP ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
+      {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <TouchableWithoutFeedback onPress={handleUsernameReset} style={styles.ContentContainer} >
             <View style={styles.ContentContainer}>

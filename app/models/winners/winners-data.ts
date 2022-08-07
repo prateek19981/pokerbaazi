@@ -1,4 +1,4 @@
-export const userData = {
+export const defaultWinnerData = {
   userName: '',
   fullName: '',
   image: 1,
@@ -10,9 +10,6 @@ export const userData = {
   tournamentsCashed: 0,
   tournamentsPlayed: 0,
   recentActivities: [],
-}
-export const WinnersData = {
-  winnersList: [],
-  userData,
-  isLoad: false,
+  topScoresCash: [],
+  topScores: [],
 }

@@ -146,9 +146,7 @@ export const FTDBonusDetails: React.FunctionComponent<FTDBonusScreenProps> = obs
         }
       />
       {isLoading && !isRefreshing ? (
-        <View style={styles.LoadingContainer}>
-          <LoadProgress />
-        </View>
+        <LoadProgress containerStyle={styles.LoadingContainer}/>
       ) : (
         <FlatList
           keyExtractor={(_, index) => `bonus-ledger-item-${index}`}

@@ -195,9 +195,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
       ) : null}</View>
     } else if (item.section === 'loader') {
       return isLoading && !pageRefresh ? (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
       ) : null
     } else if (item.section === 'emptyList') {
       return <EmptyListComponent />

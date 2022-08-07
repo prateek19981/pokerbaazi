@@ -53,4 +53,53 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
+
+  SectionContainer: {
+    marginTop: 6,
+    marginBottom: 24,
+    flex: 1,
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  SectionHeader: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-around',
+    marginHorizontal: 20,
+  } as ViewStyle,
+
+  SectionHeaderTextContainer: {
+    flex: 1,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+  } as ViewStyle,
+
+  SectionMainTitle: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  SectionSubTitle: {
+    fontSize: 14,
+    marginTop: 6,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  SectionHeaderRedirectionContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    marginRight: 6,
+    marginTop: 4,
+  } as ViewStyle,
+
+  SectionRedirectionText: {
+    fontSize: 14,
+    marginRight: 8,
+    color: isDark ? colors.palette.greyCC : colors.palette.greyD4D,
+  } as TextStyle,
 })

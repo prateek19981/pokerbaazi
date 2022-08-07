@@ -240,6 +240,9 @@ export const apiErrorMessages = {
     'alreadyRedeemed': 'Gift voucher is already redeemed',
     'promoCampaignExpired': 'Campaign associated with this gift card is Expired',
   },
+  '422202': {
+    'fallbackMessage': 'User request is already in pending',
+  },
   '500000': {
     'fallbackMessage': 'Something went wrong. Please try again',
   },
@@ -315,6 +318,7 @@ export const apiErrorMessages = {
     'getPromoCodesFailed': 'Failed to refresh all offers.',
     'getPokerBreakDataFailed': '',
     'selfExclusionFailed': 'Self exclusion failed',
+    "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year.",
     'getTableLimitDataFailed': 'Unable to fetch limits',
     'getDepositLimitDataFailed': '',
     'postDepositLimitDataFailed': 'We could not update your deposit limits. Please try again or contact support',

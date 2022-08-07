@@ -153,7 +153,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
 
         {
           isLoading && !pageRefresh ? (
-            <View style={styles.LoaderContainer}><LoadProgress /></View>
+            <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
           ) : (
             <View style={styles.Container}>
               {/* How It Works */}

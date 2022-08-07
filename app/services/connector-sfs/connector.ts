@@ -64,6 +64,7 @@ import lobbyDetails from './methods/game-table/get-lobby-details'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
+import removeUserChips from './methods/game-table/remove-chips-request'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
@@ -327,6 +328,10 @@ export class RoomHandler extends SfSBaseConnector {
   joinSimilar = joinSimilar.requestMethod
   getUserBalanceInfo = tableGameBalance.requestMethod
   initRequest = tableInit.requestMethod
+  getGameHandHistory = tableGetGameHandHistory.requestMethod
+  getProfitLossDetails = userProfitLoss.requestMethod
+  getUserStatistics = userStatistics.requestMethod
+  removeUserChips = removeUserChips.requestMethod
 
   processExtensionResponse() {
     return {
@@ -369,6 +374,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.DEALER_CHAT]: tableDealerChat,
       [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance,
       [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus,
+      [CONSTANTS.REMOVE_CHIPS_REQUEST]: removeUserChips
     }
   }
 
@@ -406,7 +412,10 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
-    if (!this.tableInitialized && ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)) {
+    if (
+      !this.tableInitialized &&
+      ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)
+    ) {
       return
     }
     try {
@@ -454,6 +463,10 @@ export class RoomHandler extends SfSBaseConnector {
 
   gameCheckAction() {
     this.gamePlayerAction(ACTION_ID.Check, 0)
+  }
+
+  gameAllInAction() {
+    this.gamePlayerAction(ACTION_ID.AllIn, 0)
   }
 
   gameFoldAction(actionId) {
@@ -555,7 +568,7 @@ export class SfsConnector extends SfSBaseConnector {
       const [host, port] = this.address.split(':')
 
       const configuration = {
-        host: host,
+        host,
         port: parseInt(port),
         zone: config.SFS_SERVER.zone,
         useSSL: config.SFS_SERVER.useSSL,
@@ -673,7 +686,7 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
 
-      Logger.error('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
+      Logger.info('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
       const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
       if (room) {
         room.roomHandler.handleExtensionResponse(evtParams)

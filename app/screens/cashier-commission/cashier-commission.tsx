@@ -201,7 +201,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     }
     if (isWithdraw && withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimitCommission) {
       store.ToasterStore.showDialogWithView({
-        id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
         style: styles.SupportMailText,
@@ -226,7 +225,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     }
     if (isWithdraw && withdrawalAmount && dailyTransactionAmountLimitUsedCommission + Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
       store.ToasterStore.showDialogWithView({
-        id: screenId,
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
         style: styles.SupportMailText,
@@ -311,11 +309,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     <View style={styles.Container}>
       <ScreenHeader title={'Commission'} />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       )}
-      {isLoading ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
         : <ScrollView keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>

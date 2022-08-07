@@ -6,7 +6,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
 
-import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
+import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 import { ListItemProps } from './list-item.props'
 import { makeStyles } from './list-item.style'
 import { useTheme } from '@theme'

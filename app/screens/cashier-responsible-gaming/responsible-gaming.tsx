@@ -2,13 +2,14 @@ import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CustomTouchableOpacity, OtpModal, ScreenHeader } from '@components'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { ResponsibleGamingTopNavigator } from '../../navigation/responsible-gaming-navigator'
 import { makeStyles } from './responsible-gaming.styles'
+import { selfExclusionScreenId } from './components/self-exclusion/self-exclusion'
 
 const screenId = 'ResponsibleGaming'
 
@@ -18,23 +19,31 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { getTableLimitData } = rootStore.ResponsibleGamingStore.TableLimitStore
-  const { getPokerBreakData } = rootStore.ResponsibleGamingStore.PokerBreakStore
-  const { showDialog } = rootStore.ToasterStore
+  const store = useStores()
+  const { isPokerBreakRequestInProgress } = store.ResponsibleGamingStore.PokerBreakStore
+  const { isOTPDialogOpen, otpError } = store.OtpStore
+  const { personalInformation } = store.UserStore
+  const { sendingOTP } = store.OtpStore
 
   useEffect(() => {
-    getTableLimitData(screenId)
-    getPokerBreakData(screenId)
+    store.ResponsibleGamingStore.TableLimitStore.getTableLimitData(screenId)
+    store.ResponsibleGamingStore.PokerBreakStore.getPokerBreakData()
   }, [])
 
   const openResponsibleGamingModal = () => {
-    showDialog({
+    store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.responsibleGamingInfoHeader',
       message: 'accountApi.responsibleGamingInfoMessage',
     })
+  }
+
+  const otpRequest = () => {
+    let sentTo
+    personalInformation.email ? sentTo = 'both' : sentTo = 'mobile'
+    const payload = { 'send_for': 'poker-break', 'send_to': sentTo }
+    !sendingOTP && store.OtpStore.requestOtp(selfExclusionScreenId, payload)
   }
 
   return (
@@ -48,6 +57,16 @@ export const ResponsibleGaming: React.FunctionComponent<ResponsibleGamingProps> 
         }
       />
       <ResponsibleGamingTopNavigator/>
+      <OtpModal
+        enabled={isOTPDialogOpen[selfExclusionScreenId]}
+        phoneNo={String(personalInformation.mobile)}
+        email={personalInformation.email}
+        onOTPSubmit={store.ResponsibleGamingStore.PokerBreakStore.onOTPSubmit}
+        onResend={otpRequest}
+        onClose={() => store.OtpStore.toggleOTPDialog(selfExclusionScreenId, false)}
+        isIncorrectOtp={otpError}
+        isLoading={isPokerBreakRequestInProgress}
+      />
     </View>
   )
 })

@@ -171,7 +171,7 @@ export const PokerSchoolGuestOneTimePassword: React.FunctionComponent<LoginOneTi
   }, [timerValue])
 
   useEffect(() => {
-    return () => store.OtpStore.removeListenForOTP()
+    return () => store.OtpStore.stopListeningForOTP()
   }, [])
 
   const onResendOtpPress = () => {

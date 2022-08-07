@@ -47,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 32,
     width: 36,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
-    borderBottomColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
+    borderColor: isDark ? colors.palette.grey21 : colors.palette.greyBF,
     borderBottomWidth: 1,
     justifyContent: 'center',
   } as ViewStyle,

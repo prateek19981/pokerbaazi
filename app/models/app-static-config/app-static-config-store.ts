@@ -6,6 +6,9 @@ import semverParse from 'semver/functions/parse'
 
 import { Api, Sentry } from '@services'
 import { config } from '@config'
+import { Device } from '@utils'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { chatPhrases, voiceMaxDuration } from './static-chat-config'
 import { bannedState, suggestedAddCashAmounts } from './static-cashier-config'
@@ -23,9 +26,9 @@ import { moreFreeConfig } from './static-more-free-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
+import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
-import { withRootStore } from '../../models/extensions/with-root-store'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
@@ -33,7 +36,8 @@ import { updateUsernameConfig } from './static-update-username-config'
 import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
-import { Device } from '@baazi-games/rn-utils-device'
+import { responsibleGamingConfig } from './responsible-gaming-config'
+import { privateTableConfig } from './private-table-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -54,6 +58,7 @@ export const AppStaticConfigData = {
   leaderboardConfig,
   ftdHomeTileConfig,
   zoomGameConfig,
+  allinOrFoldGameConfig,
   rewardsConfig,
   biometricsConfig,
   practiceGamesConfig,
@@ -63,6 +68,8 @@ export const AppStaticConfigData = {
   howToPlayPokerTileConfig,
   chatBotConfig,
   freeAppConfig,
+  responsibleGamingConfig,
+  privateTableConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -102,12 +109,15 @@ export const AppStaticConfigModel = types
     howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
     freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
+    allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
-    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig)
+    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
+    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
+    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -154,6 +164,9 @@ export const AppStaticConfigModel = types
     toggleZoomGame: () => {
       self.zoomGameConfig = { zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
+    toggleAllinOrFoldGame: () => {
+      self.allinOrFoldGameConfig = { allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
+    },
     toggleBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
@@ -185,7 +198,6 @@ export const AppStaticConfigModel = types
         const data = response?.msg
         if (data) {
           const { chatConfig, cashierConfig, socialLinkConfig, homeConfig } = data
-
           self.chatPhrases = chatConfig?.chatPhrases
           self.voiceMaxDuration = chatConfig?.voiceMaxDuration
           self.bannedState = cashierConfig?.bannedStates
@@ -215,6 +227,8 @@ export const AppStaticConfigModel = types
 
           if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
 
+          if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
+
           if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 
           if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
@@ -228,6 +242,10 @@ export const AppStaticConfigModel = types
           if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
 
           if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
+
+          if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
+
+          if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections]

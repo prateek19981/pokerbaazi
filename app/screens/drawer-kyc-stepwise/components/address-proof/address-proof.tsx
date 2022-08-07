@@ -361,9 +361,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
     <>
       <ScrollView style={styles.Container}>
         {isHoverLoading && (
-          <View style={styles.Loader}>
-            <LoadProgress visible={true}/>
-          </View>
+          <LoadProgress visible={true} containerStyle={styles.Loader}/>
         )}
         <View style={{}}>
           {showSuccessScreen ? (

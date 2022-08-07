@@ -29,6 +29,7 @@ interface DialogProps {
   status: string
   note?: string
   buttons?: any
+  backdropPressDisabled?: boolean
   remove: FunctionType,
   style?: any
 }
@@ -51,7 +52,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { header, message, status, note, remove, style } = props
+  const { header, message, status, note, remove, style, backdropPressDisabled } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
   const [isVisible, setVisible] = useState(true)
@@ -76,8 +77,10 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
     removeDialogFromStore()
   }
   const onModalHide = () => {
-    setVisible(false)
-    removeDialogFromStore()
+    if (!backdropPressDisabled) {
+      setVisible(false)
+      removeDialogFromStore()
+    }
   }
 
   const styledText = (text) => {

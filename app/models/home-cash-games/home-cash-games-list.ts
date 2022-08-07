@@ -14,6 +14,7 @@ export const HomeCashGamesGroupsListModel = types
   .extend(withEnvironment)
   .props({
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    zoomFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     zoomGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
@@ -38,7 +39,7 @@ export const HomeCashGamesGroupsListModel = types
       return filteredListData
     },
     get zoomGameList() {
-      const filteredListData = self.filterDetails.filter([], self.zoomList)
+      const filteredListData = self.zoomFilterDetails.filter(self.list, self.zoomList)
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
@@ -110,6 +111,8 @@ export const HomeCashGamesGroupsListModel = types
       if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
         try {
           const response = yield Api.getZoomLobbyList()
+          // const res = yield Api.getAllInFoldList()
+          // console.log(res,'res')
           self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
           return self.convertZoomList(response?.msg?.zoomList)
         } catch (e) {

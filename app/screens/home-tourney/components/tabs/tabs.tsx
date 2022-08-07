@@ -1,11 +1,10 @@
 import React from 'react'
 import { Animated, View } from 'react-native'
 
-import { CardView, CustomImage, CustomTouchableOpacity, TinyCarousel } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { GAME_LIST_TYPE } from '@constants'
 
 import { FilterButtons } from '../filter-buttons/filter-buttons'
 
@@ -22,7 +21,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
   const { state, descriptors, navigation, position } = props
 
   const TAB_WITH = windowWidth / state.routes.length
-  const tournamentBanners = store?.AppConfigStore?.tournamentList
   const tournamentTabsData = store?.AppConfigStore?.tournamentTabs
 
   const getTournamentTabLabel = (index) => {
@@ -158,7 +156,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = (props) => {
         })}
       </CardView>
       <FilterButtons filterOfTourney={store.HomeTourneysListStore.filterDetails} />
-      {tournamentBanners && <TinyCarousel tournamentBanners={tournamentBanners} from={GAME_LIST_TYPE.TOURNAMENT} />}
     </View>
   )
 }

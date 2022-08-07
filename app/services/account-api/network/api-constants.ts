@@ -90,7 +90,7 @@ export const API_PATH = {
   RETRIEVE_USER_TICKETS: '/user/tickets',
   RETRIEVE_WINNERS: '/tournament/winners',
   OFFLINE_IS_REBUY_ALLOWED: '/user/is-rebuy-allowed',
-  RETRIEVE_WINNERS_DETAIL: '/tournament/winner-detail',
+  RETRIEVE_WINNERS_DETAIL: '/v2/tournament/winner-detail',
   RETRIEVE_COINS_SUMMARY: '/user/coin',
   RETRIEVE_TDS_CERTIFICATE: '/user/tds-certificate',
   RETRIEVE_AMOUNT_SUGGESTION: '/user/payment/deposit-amount-suggestion',
@@ -155,7 +155,8 @@ export const API_PATH = {
   POKER_GAME_JOINED_ROOMS: '/user-joined-rooms',
   SCHOOL_BADGE_HEADER: '/badgeheader',
   SCHOOL_EARNED_BADGE: '/badgedetail',
-  SCHOOL_WELCOME_BADGE: '/welcomebadge'
+  SCHOOL_WELCOME_BADGE: '/welcomebadge',
+  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list'
 }
 
 // Axios config

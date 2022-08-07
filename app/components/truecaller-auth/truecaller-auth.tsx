@@ -40,7 +40,6 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     isAuthenticationInProgress.current = true
 
     if (buttonClicked) {
-      trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
       trackEventCleverTap(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
     }
     const authResp = await TruecallerAuthService.authenticate()
@@ -83,7 +82,6 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
 
   useEffect(() => {
     if (isTrueCallerUsable) {
-      trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
       trackEventCleverTap(TRACK_EVENTS.TRUECALLER_DETECTED, store.AuthStore)
     }
   }, [isTrueCallerUsable])

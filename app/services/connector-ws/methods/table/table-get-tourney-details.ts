@@ -12,7 +12,6 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
   }
 
   const result = { data: { }, success: true }
-  console.log(JSON.stringify(response))
 
   if (source.tournamentWinnerList) {
     data.prizeList = source.tournamentWinnerList.map(winner => {

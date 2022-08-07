@@ -85,7 +85,7 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Select Avatar'} leftComponent={getLeftComponent()} onBackButtonPress={onBackButtonPress}/>
-      {isUpdatingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>) : null}
+      {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       <ScrollView contentContainerStyle={styles.IconContainer} style={styles.IconContentContainer}>
         {Object.keys(icons).map((icon) => (
           <CustomTouchableOpacity

@@ -3,7 +3,7 @@ import { Keyboard, KeyboardAvoidingView, Platform, ScrollView, View } from 'reac
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, Button, CardView, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { validate } from '@utils'
 import { useStores } from '@models'
 import { PASSWORD_REGEX } from '@constants'
@@ -246,9 +246,7 @@ export const DrawerChangePassword: React.FunctionComponent<DrawerChangePasswordP
         style={styles.Container}
       >
         {sendingOTP && (
-          <View style={styles.AbsoluteCenter}>
-            <LoadProgress visible={true}/>
-          </View>
+          <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
         )}
         <ScrollView contentContainerStyle={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
           <CardView style={styles.Form}>

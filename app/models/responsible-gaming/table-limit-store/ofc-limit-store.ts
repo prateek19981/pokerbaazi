@@ -5,10 +5,12 @@ import { Api } from '@services'
 import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 
 import { withRootStore } from '../../extensions/with-root-store'
+import { withEnvironment } from '../../extensions/with-environment'
 
 export const OFCLimitModel = types
   .model('OFCLimitStore')
   .extend(withRootStore)
+  .extend(withEnvironment)
   .volatile(() => ({
     ofcLimitOptionList: [],
     defaultOption: { value: '', label: '' },
@@ -57,10 +59,10 @@ export const OFCLimitModel = types
       self.selectedOption = value
     },
 
-    postOFCLimitData: flow(function* (screenId: string) {
-      if (self.isCoolDown) {
+    postOFCLimitData: flow(function* (screenId: string, depositLevel: string) {
+      if (self.isCoolDown && depositLevel === 'CAT_C') {
         self.onCancelClick()
-        const coolDownDays = self.daysForCooldown - cooldownDaysCalculator(self.updatedDate)
+        const coolDownDays = (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.FAILURE,
@@ -74,10 +76,11 @@ export const OFCLimitModel = types
       self.isLoading = true
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
+        self.env.lobbyConnector.updateResponsibleGamingData()
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreasedLimit) {
-          self.updatedDate = formatDate(null , DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
+          self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
         }
         const snackbarMessage = self.isIncreasedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })

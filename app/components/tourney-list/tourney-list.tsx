@@ -8,11 +8,14 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { TourneyListItem } from '../tourney-list-item'
-// import { RecyclerView, LayoutProvider } from '../recycler-view'
-
-import { makeStyles } from './tourney-list.styles'
-import { TourneysListProps } from './tourney-list.props'
 import { CustomFlashList } from '../custom-flash-list'
+import { SngListCompact } from '../sng'
+import { CustomTouchableOpacity } from '../custom-touchable-opacity'
+import { TinyCarousel } from '../tiny-carousel'
+import SectionRedirection from '../common-assets/section-redirection.svg'
+
+import { TourneysListProps } from './tourney-list.props'
+import { makeStyles } from './tourney-list.styles'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -29,17 +32,32 @@ const titleDetails = [
   { title: 'Started/Finished', icon: 'started-finished-icon' }
 ]
 
-// const ITEM_HEIGHT = 86.7 + 8 // height + marginVertical
-// const ITEM_WIDTH = Device.screenWidth // device width - marginHorizontal
+const SngListComponent = (props: any) => {
+  const { styles, onHeaderPress, colors } = props
 
-// const TITLE_HEIGHT = 25 + 8 // height + marginVertical
-// const TITLE_WIDTH = Device.screenWidth // device width - marginHorizontal
+  return (
+    <View style={styles.SectionContainer}>
+      <View style={styles.SectionHeader}>
+        <View style={styles.SectionHeaderTextContainer}>
+          <Text style={styles.SectionMainTitle}>Sit & Go</Text>
+          <Text style={styles.SectionSubTitle}>🏃 Starting Soon</Text>
+        </View>
+        <CustomTouchableOpacity onPress={onHeaderPress}>
+          <View style={styles.SectionHeaderRedirectionContainer}>
+            <Text style={styles.SectionRedirectionText}>View All</Text>
+            <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+          </View>
+        </CustomTouchableOpacity>
+      </View>
+      <SngListCompact />
+    </View>
+  )
+}
 
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused } = props
+  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, banners, listType } = props
 
   const store = useStores()
-
   const tabFocusedRef = useRef(tabFocused)
 
   // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
@@ -104,6 +122,8 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
+    const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
+    mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
     return mergedData
 
   }, [tourneyList])
@@ -149,36 +169,30 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
   }).current
 
-  const renderItem = ({ item }) => {
-    return (
-      <>
-        { item.itemType === -1
-          ? <TourneyListItem tourney={item} onPress={onTourneyPress} />
-          : getSectionTitle(item.itemType)
-        }
-      </>
-    )
+  const ListHeader = () => {
+    if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
+      return (
+        <TinyCarousel tournamentBanners={banners} from={listType} />
+      )
+    } else {
+      return null
+    }
   }
 
-  // const layoutProvider = useMemo(() => new LayoutProvider(
-  //   (index) => data[index]?.itemType,
-  //   (type, dim) => {
-  //     dim.width = type === TITLE.NO_TITLE ? ITEM_WIDTH : TITLE_WIDTH
-  //     dim.height = type === TITLE.NO_TITLE ? ITEM_HEIGHT : TITLE_HEIGHT
-  //   }), [data])
+  const renderItem = ({ item }) => {
+    if (item.itemType === -1) {
+      return <TourneyListItem tourney={item} onPress={onTourneyPress} />
+    } else if (item.itemType === -2) {
+      console.log('GOT IT')
+      return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
+    } else {
+      return getSectionTitle(item.itemType)
+    }
+  }
 
   return (
     <View style={styles.Container}>
-      {/* <RecyclerView
-        isLoading={isPlaceholderVisible}
-        data={data}
-        layoutProvider={layoutProvider}
-        renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
-        emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
-        emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
-      /> */}
+      <ListHeader/>
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}

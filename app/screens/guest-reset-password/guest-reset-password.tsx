@@ -85,9 +85,8 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
+  const store = useStores()
 
-  const { requestOtp, removeListenForOTP } = rootStore.OtpStore
   const { userId } = props.route.params
   const [timerValue, setTimerValue] = useState(25)
   const [otp, setOtp] = useState('')
@@ -107,7 +106,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   }, [timerValue])
 
   useEffect(() => {
-    return () => removeListenForOTP()
+    return () => store.OtpStore.stopListeningForOTP()
   }, [])
 
   const [formState, dispatch] = useReducer(formReducer, {
@@ -183,7 +182,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   const onResendOtpPress = async () => {
     setIsLoadingOtp(true)
     setTimerValue(25)
-    await requestOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
+    await store.OtpStore.requestOtp(SCREEN_ID, { 'uuid': userId, 'send_for': 'reset-pwd' })
     setIsLoadingOtp(false)
   }
 

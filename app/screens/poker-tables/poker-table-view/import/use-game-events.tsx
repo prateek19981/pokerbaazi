@@ -98,14 +98,14 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
     currentTableIndex.current = tableIndex
     const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
     if (currentUser?.cards && currentUser?.cards?.length > 0) {
-      sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
+      sharedComponents.tabs.current?.showTabCards(tableIndex, currentUser.cards, 0)
     } else {
-      sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
+      sharedComponents.tabs.current?.hideTabCards(tableIndex, 0)
     }
     if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true, 0)
     } else {
-      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false, 0)
     }
   }, [tableIndex])
 
@@ -233,6 +233,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.details.current?.setData(params)
 
         table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
+        // modals.removeChips?.current?.show(gameState)
 
       } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
         let resetTime = time
@@ -649,7 +650,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         modals.postBlinds.current?.hide()
       } else if (event === 'table-waiting-list-show') {
         // Sometime BE is not handling this case
-        if (!gameState.state?.userSeated && gameState.state?.userSeatId === -1 && gameState.state?.userSeats.length === gameState.state?.gameNumberOfSeats) {
+        if (!gameState.state?.userSeated && (gameState.state?.userSeatId === -1 || gameState.state?.userSeatId === null) && gameState.state?.userSeats.length === gameState.state?.gameNumberOfSeats) {
           modals.joinWaitingList.current?.show(params)
         }
       } else if (event === 'table-waiting-list-hide') {
@@ -670,13 +671,8 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         }
 
         const leaveSeatAction = () => {
-          if (table?.newGameEngine) {
-            table?.quitLobby()
-            modals.commonMessage.current?.hide()
-          } else {
-            modals.commonMessage.current?.hide()
-            table.c.leaveSeat(gameState.state?.userSeatId)
-          }
+          table.quitLobby(gameState.state?.userSeatId)
+          modals.commonMessage.current?.hide()
         }
         params.gameTableMessagesDetails.topUpAction = params.zoomBuyIn ? zoomBuyIn : topUpAction
         params.gameTableMessagesDetails.leaveSeatAction = leaveSeatAction
@@ -785,6 +781,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
         blocks.details.current?.handleLeaderboardData(params)
       }
     } catch (e) {
+      console.error(e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])

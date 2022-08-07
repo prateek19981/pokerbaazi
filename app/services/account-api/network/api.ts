@@ -57,7 +57,7 @@ import { PostClaimPracticeChips } from '../api-invokes/post-cliam-practice-chips
 import { GetPaymentStatus } from '../api-invokes/get-payment-status'
 import { GetUserTickets } from '../api-invokes/get-user-tickets'
 import { GetWinners } from '../api-invokes/get-winners'
-import { GetWinnersUser } from '../api-invokes/get-winner-user'
+import { GetWinnersData } from '../api-invokes/get-winners-data'
 import { MyCareerStats } from '../api-invokes/get-my-career-stats'
 import { GameLogin } from '../api-invokes/game-login'
 import { GameLoginLocationCheck } from '../api-invokes/game-login-location-check'
@@ -142,6 +142,8 @@ import { OfflineTournamentRegStatus } from '../api-invokes/get-offline-tournamen
 import { PostUserSigninTrueCaller } from '../api-invokes/post-user-signin-truecaller'
 import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available'
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
+import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
+import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
 
 /**
  * Manages all requests to the API.
@@ -729,8 +731,8 @@ export class Api {
   /**
    * Get Winner User data
    */
-  static async getWinnersUser(params): Promise<Types.APIResult> {
-    return new GetWinnersUser().invoke(params)
+  static async getWinnersData(params): Promise<Types.APIResult> {
+    return new GetWinnersData().invoke(params)
   }
 
   /**
@@ -1158,5 +1160,19 @@ export class Api {
    */
   static async postSignupBonusCode(payload) {
     return new PostSignupBonusCode().invoke(payload)
+  }
+
+  /**
+   * get allInOrFold listing
+   */
+  static async getAllInFoldList(): Promise<Types.APIResult> {
+    return new GetAllInFoldList().invoke()
+  }
+
+  /**
+    * Get App Remote poker school config
+    */
+  static async getAppRemotePokerSchoolConfig() {
+   return new GetAppRemotePokerSchoolConfig().invoke()
   }
 }

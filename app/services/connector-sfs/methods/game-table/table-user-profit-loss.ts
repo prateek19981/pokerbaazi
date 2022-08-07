@@ -1,5 +1,5 @@
-import { USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { USERS_PROFIT_LOSS_REQUEST, ZOOM_USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
+import { SfsConnector, RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserProfitLoss(this: SfsConnector, response) {
@@ -16,7 +16,7 @@ function processUserProfitLoss(this: SfsConnector, response) {
   return result
 }
 
-async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number, roomName) {
+async function zoomUserProfitLossRequest(this: SfsConnector, uniquePlayerId: number, roomName:string) {
   try {
     const params = {
       id: uniquePlayerId,
@@ -27,9 +27,30 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number,
       throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
-      USERS_PROFIT_LOSS_REQUEST,
+      ZOOM_USERS_PROFIT_LOSS_REQUEST,
       params,
       roomName,
+      [
+        {
+          triggerAction: ZOOM_USERS_PROFIT_LOSS_REQUEST,
+          processMethod: processUserProfitLoss,
+        },
+      ],
+      10000,
+    )
+    return response[ZOOM_USERS_PROFIT_LOSS_REQUEST]
+  } catch (err) {
+    Logger.error(err)
+  }
+}
+
+async function gameUserProfitLossRequest(this:RoomHandler) {
+  try {
+    const params = null
+    const response: any = await this.emitAsync(
+      USERS_PROFIT_LOSS_REQUEST,
+      params,
+      this.room.name,
       [
         {
           triggerAction: USERS_PROFIT_LOSS_REQUEST,
@@ -41,6 +62,14 @@ async function userProfitLossRequest(this: SfsConnector, uniquePlayerId: number,
     return response[USERS_PROFIT_LOSS_REQUEST]
   } catch (err) {
     Logger.error(err)
+  }
+}
+
+async function userProfitLossRequest(this:SfsConnector|RoomHandler, uniquePlayerId: number, roomName:string) {
+  if (uniquePlayerId) {
+    return await zoomUserProfitLossRequest.call(this as SfsConnector, uniquePlayerId, roomName)
+  } else {
+    return await gameUserProfitLossRequest.call(this as RoomHandler)
   }
 }
 

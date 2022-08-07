@@ -27,7 +27,7 @@ import { MyRewardsModel } from '../my-rewards'
 import { PaymentModel, PaymentData } from '../payment'
 import { PokerInsuranceModel } from '../poker-insurance'
 import { PromoCardModel } from '../promo-card'
-import { ResponsibleGamingModel, ResponsibleGamingData } from '../responsible-gaming'
+import { ResponsibleGamingModel } from '../responsible-gaming'
 import { UserModel, UserStoreData } from '../user'
 import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
@@ -37,7 +37,7 @@ import { ToasterModel, SnackbarOptions } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
 import { UserTicketsModel } from '../user-tickets'
-import { WinnersModel, WinnersData } from '../winners'
+import { WinnersModel } from '../winners'
 import { MyCareerModel } from '../my-career'
 import { TwoFactorVerificationModel } from '../two-factor-verification'
 import { AppConfigModel, AppConfigData } from '../app-config'
@@ -57,6 +57,7 @@ import { FTDBonusModel } from '../ftd-bonus'
 import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
+import { HomeAllInOrFoldModel } from '../home-all-in-or-fold/home-all-in-or-fold-list'
 
 const rootStoreProps = {
 
@@ -83,6 +84,7 @@ const rootStoreProps = {
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
+  HomeAllInOrFoldListStore: types.optional(HomeAllInOrFoldModel, {}),
 
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
@@ -115,8 +117,8 @@ const rootStoreProps = {
   LeaderboardStore: types.optional(LeaderboardModel, {}),
   ReferralStore: types.optional(ReferralModel, ReferralData),
   WithDrawStore: types.optional(WithdrawModel, WithdrawData),
-  WinnersStore: types.optional(WinnersModel, WinnersData),
-  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, ResponsibleGamingData),
+  WinnersStore: types.optional(WinnersModel, {}),
+  ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, PaymentData),
 }
 

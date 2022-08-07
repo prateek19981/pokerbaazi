@@ -13,7 +13,13 @@ import {
   PokerSchoolBadgeEarnedModal,
   PokerSchoolEarnedBadgeCard,
 } from '@components'
-import { CustomSvg, ScrollView, Device, isEmpty } from '@utils'
+import {
+  CustomSvg,
+  ScrollView,
+  Device,
+  TRACK_EVENTS,
+  trackPokerSchoolEvent,
+} from '@utils'
 import { colors, Icon } from '@theme'
 import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { translate } from '@translate'
@@ -79,7 +85,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
     }
   }, [props.route?.params])
 
-  {/* uncomment  next line for badge module*/}
+  // { /* uncomment  next line for badge module */ }
   // useEffect(() => {
   //   return () => {
   //     store.PokerSchoolStore.Badge.resetBadgeAchieved()
@@ -163,6 +169,7 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
         enabledSolution: true,
         goBackRoute
       })
+    trackPokerSchoolEvent(TRACK_EVENTS.VIEW_SOLUTION_CLICKED, store.AuthStore, { quiz_position: currentItemIdRef.currentItem, quiz_source: goBackRoute })
   }
 
   const appBannerHandler = () => {
@@ -184,11 +191,18 @@ export const PokerSchoolScores: React.FunctionComponent<PokerSchoolScoresProps> 
   }
 
   return <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-    {isLoading ? <LoadProgress visible={true} /> : <>{isNextLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View> : null}<CustomSvg.Svg height='180'
-      width='100%'
-      style={styles.BackgroundImage}>
+    {
+      isLoading
+        ? <LoadProgress visible={true} />
+        : <>
+          {
+          isNextLoading
+            ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
+            : null
+          }
+      <CustomSvg.Svg height='180' width='100%' style={styles.BackgroundImage}>
       <CustomSvg.Ellipse cx='50%' cy={Device.insetTop ? 70 : 30} rx='70%' ry='110' fill={colors.palette.blue04} />
-    </CustomSvg.Svg>
+      </CustomSvg.Svg>
     <ScreenHeader showBackButton={false} />
     <View style={styles.ScoreContainer}>
       <Icon name={'header-cross'}

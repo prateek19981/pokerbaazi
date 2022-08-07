@@ -15,7 +15,7 @@ import {
 import { colors, Icon } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Device, images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, images, trackPokerSchoolEvent, randomNumberGenerator, TRACK_EVENTS } from '@utils'
 
 import { styles } from './poker-school-free-quizzes.style'
 import { SchoolQuizVideoFinalStatus } from '@constants'
@@ -61,6 +61,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   }
 
   const quizNavigationHandler = (quizId, quizList) => {
+    trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, store.AuthStore, { quiz_id: quizId, quiz_source: 'PokerSchoolFreeQuizzes' })
     store.PokerSchoolStore.Courses.updateActiveList(quizList, 'freeQuiz')
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', { goBackRoute: 'PokerSchoolFreeQuizzes', quizId })
@@ -146,7 +147,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         obj[key] = value
       }
     }
-    trackEventCleverTap(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
+    trackPokerSchoolEvent(TRACK_EVENTS.POKER_SCHOOL_LANGUAGE_CHOICE, store.AuthStore, obj)
   }
 
   return (
@@ -158,7 +159,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
         backgroundColor={colors.palette.white}
         barStyle={'dark-content'}
       />
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true} /></View>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <>{freeQuizzes?.length > 0 &&
           <FilterButtons
             filterDetails={appliedFilter}

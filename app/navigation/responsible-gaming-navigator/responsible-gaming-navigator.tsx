@@ -19,7 +19,7 @@ const tabs: any[] = [
 
 export interface ResponsibleGamingTopNavigatorProps {}
 
-export const ResponsibleGamingTopNavigator: React.FunctionComponent<ResponsibleGamingTopNavigatorProps> = props => {
+export const ResponsibleGamingTopNavigator: React.FunctionComponent<ResponsibleGamingTopNavigatorProps> = () => {
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 4)
 
@@ -27,13 +27,9 @@ export const ResponsibleGamingTopNavigator: React.FunctionComponent<ResponsibleG
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{
-        backgroundColor: colors.screenBackgroundColorLow
-      }}
+      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
     >
-      {tabs.map((tab) => (
-        <Tab.Screen key={tab.name} {...tab} />
-      ))}
+      {tabs.map((tab) => (<Tab.Screen key={tab.name} {...tab} />))}
     </Tab.Navigator>
   )
 }

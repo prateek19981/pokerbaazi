@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { GenericErrorLottie, PokerSchoolQuizCard } from '@components'
 import { translate } from '@translate'
-import { images, ScrollView } from '@utils'
+import { images, trackPokerSchoolEvent, ScrollView, TRACK_EVENTS } from '@utils'
 
 import { styles } from './poker-school-tab-quiz-list.style'
 import { SchoolQuizVideoFinalStatus } from '@constants'
@@ -22,6 +22,7 @@ export const PokerSchoolTabQuizList: React.FunctionComponent<PokerSchoolTabQuizL
   const { userQuizzesResponses } = rootStore.PokerSchoolStore.Quiz
 
   const quizNavigationHandler = (quizId) => {
+    trackPokerSchoolEvent(TRACK_EVENTS.QUIZ_CLICKED, rootStore.AuthStore, { quiz_id: quizId, quiz_source: 'PokerSchoolChapter' })
     const routeParams = { goBackRoute: 'PokerSchoolChapter', quizId }
     if (userQuizzesResponses[quizId]?.status === SchoolQuizVideoFinalStatus.COMPLETED) {
       navigation.navigate('PokerSchoolScores', routeParams)

@@ -8,6 +8,7 @@ import {
   PokerModalMenu,
   PokerModalMiniTourney,
   PokerModalPlayerDetails,
+  PokerModalRemoveChips,
   PokerModalSettings,
   PokerModalStats,
   PokerModalTheme,
@@ -49,6 +50,7 @@ export interface SharedComponentsRef {
   background: MutableRefObject<any>
   commonModal: MutableRefObject<any>
   buyIn: MutableRefObject<any>
+  removeChips: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -68,6 +70,7 @@ export const useGameSharedComponents = function() {
     buyIn: useRef<Modal>(null),
     desk: useRef(new Array(3).fill(null)),
     background: useRef(new Array(3).fill(null)),
+    removeChips: useRef<Modal>(null)
   }
 
   const modals = useMemo(() => (
@@ -82,6 +85,8 @@ export const useGameSharedComponents = function() {
       {config.ENABLED_MODALS.pokerModalChat && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.pokerModalTopUp && <PokerModalTopup ref={componentsRef.topUp} componentsRef={componentsRef}/>}
       {config.ENABLED_MODALS.commonModal && <PokerModalCommon ref={componentsRef.commonModal}/>}
+      {config.ENABLED_MODALS.pokerModalRemoveChips && <PokerModalRemoveChips ref={componentsRef.removeChips} componentsRef={componentsRef}/>}
+
     </>
   ), [])
 
@@ -97,6 +102,7 @@ export const useGameSharedComponents = function() {
     componentsRef.handHistory?.current?.hide()
     componentsRef.chat?.current?.hide()
     componentsRef.topUp?.current?.hide()
+    componentsRef.removeChips?.current?.hide()
   }
 
   return {

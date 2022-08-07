@@ -248,7 +248,7 @@ export const LeaderboardModel = types
 
       if (data?.groupId) {
         const { groupId } = data
-        yield self.fetchLeaderboardData(LeaderboardGameType.Cash)
+        yield self.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
 
         const cashPromotion = self.cashData.find(promotion => promotion.leaderboardGroup.find(group => group.id === groupId))
         self.updateCashPromotion(cashPromotion)

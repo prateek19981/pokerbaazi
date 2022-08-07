@@ -19,13 +19,14 @@ interface PokerModalMenuComponentProps {
   themeRef: MutableRefObject<{ show: (themeConfig) => void }>
   topUpRef: MutableRefObject<{ show: (arg?) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
+  removeChipsRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
   clearGameState: () => void
 }
 
 const isOFC = false
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { gameState, hide, clearGameState, settingsRef, themeRef, topUpRef, commonModalRef } = props
+  const { gameState, hide, clearGameState, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -268,16 +269,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
     const tableToExit = store.PokerTables.activeTable
     if (tableToExit) {
-      // Precalculate nextActiveTable, which is a
-      // table that will automatically activate after
-      // exiting currently active table.
-      const nextActiveTable = store.PokerTables.getNextActiveTable(tableToExit)
-
-      // Navigate!
-      if (nextActiveTable) {
-        navigation.navigate(nextActiveTable.id, { disableAnimation: true })
-      }
-      // Remove table from MST
       store.PokerTables.exitTable(tableToExit, true)
     }
     clearGameState()
@@ -444,6 +435,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }, [gameState])
 
+  const handleOpenRemoveChipsModal = useRef(() => {
+    hide()
+    removeChipsRef?.current && removeChipsRef?.current.show(gameState)
+  }).current
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -474,8 +470,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             <Text style={styles.MenuItemText}>Leave Seat</Text>
           </CustomTouchableOpacity>
         ) : null}
-
-        {gameState?.state?.userSeated && !gameState?.state?.isTourney ? (
+        {gameState?.state?.userSeated &&
+        !gameState?.state?.isTourney &&
+        table.activeTable?.isTableAllInFold ? (
           <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <Text style={styles.MenuItemText}>Top up</Text>
@@ -567,18 +564,26 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             )
           })}
 
-        {gameState?.state?.userSeated && gameState?.state?.gameStraddleAllowed && !gameState?.state?.isSitOut && gameState?.state?.userInGame && (
-          <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
-            <View style={styles.RightRowContainer}>
-              <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
-              <Text style={styles.MenuItemText}>Straddle</Text>
-              <CustomTouchableOpacity onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')} style={styles.InfoIconContainer} hitSlop={styles.InfoIconContainerHitSlop}>
-                <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
-              </CustomTouchableOpacity>
-            </View>
-            <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
-          </CustomTouchableOpacity>
-        )}
+        {gameState?.state?.userSeated &&
+          gameState?.state?.gameStraddleAllowed &&
+          !gameState?.state?.isSitOut &&
+          gameState?.state?.userInGame &&
+          table.activeTable?.isTableAllInFold && (
+            <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
+              <View style={styles.RightRowContainer}>
+                <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
+                <Text style={styles.MenuItemText}>Straddle</Text>
+                <CustomTouchableOpacity
+                  onPress={() => onInfoIconPress('pokerTable.straddleInfoMessage', 'pokerTable.straddleInfoHeader')}
+                  style={styles.InfoIconContainer}
+                  hitSlop={styles.InfoIconContainerHitSlop}
+                >
+                  <Icon name={'info-icon-big'} color={colors.palette.white} size={16} />
+                </CustomTouchableOpacity>
+              </View>
+              <CustomImage ref={straddleImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
+            </CustomTouchableOpacity>
+          )}
 
         {!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed && (
           <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
@@ -587,6 +592,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               <Text style={styles.MenuItemText}>Run it Twice</Text>
             </View>
             <CustomImage ref={ritImageRef} style={styles.CheckBoxImage} source={images['image_checkbox']} />
+          </CustomTouchableOpacity>
+        )}
+
+        {gameState?.state?.userSeated && table.activeTable?.isTableAllInFold && (
+          <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer}>
+            <View style={styles.RightRowContainer}>
+              {/* TODO: change icon name */}
+              {/* FIXME: GameState is not updating when user takes seat, userSeats - undefined */}
+              <Icon name={'table-step-away'} color={colors.palette.white} size={20} />
+              <Text style={styles.MenuItemText}>Remove Chips</Text>
+            </View>
           </CustomTouchableOpacity>
         )}
 
@@ -632,7 +648,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { settings, theme, topUp, commonModal } = props.componentsRef || {}
+  const { settings, theme, topUp, commonModal, removeChips } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
 
   const [gameState, setGameState] = useState<any>({})
@@ -679,6 +695,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
+        removeChipsRef={removeChips}
         clearGameState={clearGameState}
       />
     </SwipeModal>

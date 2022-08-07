@@ -3,7 +3,14 @@ import { FlatList, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, LoadProgress, ScreenHeader, StatusBar, PokerSchoolCourseProgressCard } from '@components'
+import {
+  GenericErrorLottie,
+  LoadProgress,
+  ScreenHeader,
+  StatusBar,
+  PokerSchoolCourseProgressCard,
+  CustomTouchableOpacity, HeaderAddCashButton,
+} from '@components'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -70,16 +77,23 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
     />
   }
 
+  const getRightComponent = () => (
+    <CustomTouchableOpacity style={styles.HeaderRightComponentContainer} onPress={() => navigation.navigate('Cashier')}>
+      <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+    </CustomTouchableOpacity>
+  )
+
   return (
     <View style={styles.MainContainer}>
       <ScreenHeader containerStyle={styles.HeaderContainer}
-        titleColor={colors.palette.black}
-        backButtonColor={colors.palette.black}
-        title={translate(`pokerSchoolStatic.learning`)}
-        barStyle={'dark-content'}
-        backgroundColor={colors.palette.white} />
+        rightComponent={getRightComponent()}
+        centerComponent={<></>}
+        avatarImage={store.AuthStore.avatarImage}
+        showUsername={false}
+        leftContainerStyle={styles.LeftContainerLarge}
+        barStyle={'dark-content'} />
       {isFocused ? <StatusBar barStyle={'dark-content'} /> : null}
-      {isLoading ? <View style={styles.AbsoluteLoader}><LoadProgress visible={true}/></View>
+      {isLoading ? <LoadProgress visible={true} containerStyle={styles.AbsoluteLoader}/>
         : <FlatList
           keyExtractor={item => item.courseId}
           data={learningCourses}

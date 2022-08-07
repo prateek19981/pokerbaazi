@@ -3,13 +3,13 @@ import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { Api } from '../../services/account-api/network/api'
 import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import {
   CONNECT_STATUS,
   GAME_ID,
+  LOBBY_ID,
   LOBBY_QUIT_REASON,
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
@@ -239,7 +239,7 @@ const pokerTableModelHooks = (self) => ({
   },
 
   roomJoinFailureListener: (data) => {
-    if (isAlive(self) && data.roomId === self.roomId) {
+    if (isAlive(self) && data.roomName === self.roomId) {
       Logger.log(`RoomJoinFailure - ${JSON.stringify(data)} - initialized - ${self.initialized}`)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
         if (!self.initialized) {
@@ -645,12 +645,7 @@ const pokerTableModelHooks = (self) => ({
 
   getPlayerStats: flow(function* (isTourney, userIds) {
     if (userIds.length) {
-      const payload = {
-        gameType: 'zoom',
-        userId: userIds.join(),
-        miniGameType: self.room.roomProperties.miniGameTypeId,
-      }
-      yield Api.getMyCareerStats(payload)
+      self.rootStore.MyCareerStore.getMyCareerStats('zoom', userIds, [self.room.roomProperties.miniGameTypeId], true)
     }
   }),
 
@@ -855,18 +850,30 @@ const pokerTableEventActions = (self) => ({
   },
 
   async getProfitLossDetails() {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
+    if (self.c.roomProperties.gameType === 'Zoom') {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.getProfitLossDetails()
+    }
   },
 
   async getUserStatistics() {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
+    if (self.c.roomProperties.gameType === 'Zoom') {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.getUserStatistics()
+    }
   },
 
   async getGameHandHistory() {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+    if (self.c.roomProperties.gameType === 'Zoom') {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.getGameHandHistory()
+    }
   },
 
   async userSitOut(doSitOut, sitOutType) {
@@ -945,7 +952,11 @@ const pokerTableViews = (self) => ({
 
   get lobbyRoomName() {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
-  }
+  },
+
+  get isTableAllInFold() {
+    return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+  },
 })
 
 export const PokerTableViewNewModel = types

@@ -45,8 +45,7 @@ export const RangeSlider = React.memo(
     const _sliderMin = useRef(0)
     const _sliderMax = useRef(1)
 
-    const _onSelectedRangeChange =
-      debounceDelay && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, debounceDelay) : onSelectedRangeChange
+    const _onSelectedRangeChange = debounceDelay && !!onSelectedRangeChange ? debounce(onSelectedRangeChange, debounceDelay) : onSelectedRangeChange
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
@@ -108,11 +107,10 @@ export const RangeSlider = React.memo(
               : normalizeValue(getValueFromCoordinate(-(currentOffsetMax.current + translationY))))
           if (newMaxValue !== currentMaxValue.current && newMaxValue > currentMinValue.current) {
             currentMaxValue.current = newMaxValue
-            _onSelectedRangeChange &&
-              _onSelectedRangeChange({
-                minimum: +currentMinValue.current.toFixed(_roundDigits),
-                maximum: +currentMaxValue.current.toFixed(_roundDigits),
-              })
+            _onSelectedRangeChange?.({
+              minimum: +currentMinValue.current.toFixed(_roundDigits),
+              maximum: +currentMaxValue.current.toFixed(_roundDigits),
+            })
           }
         }
       }
@@ -127,27 +125,21 @@ export const RangeSlider = React.memo(
               : normalizeValue(getValueFromCoordinate(currentOffsetMin.current + translationY))
             if (newMinValue !== currentMinValue.current && newMinValue < currentMaxValue.current) {
               currentMinValue.current = newMinValue
-              _onSelectedRangeChange &&
-                _onSelectedRangeChange({
-                  minimum: +currentMinValue.current.toFixed(_roundDigits),
-                  maximum: +currentMaxValue.current.toFixed(_roundDigits),
-                })
+              _onSelectedRangeChange?.({
+                minimum: +currentMinValue.current.toFixed(_roundDigits),
+                maximum: +currentMaxValue.current.toFixed(_roundDigits),
+              })
             }
           } else {
-            const newValue =
-              _sliderMax.current -
-              normalizeValue(
-                getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)),
-              )
+            const newValue = _sliderMax.current - normalizeValue(getValueFromCoordinate(currentOffsetMin.current + (horizontal ? translationX : translationY)))
             if (newValue !== currentValue.current) {
-              currentValue.current = _step.current * Math.ceil(newValue / _step.current)
-              _onValueChange &&
-                _onValueChange(
-                  +(horizontal
-                    ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
-                    : Math.min(_sliderMax.current, _sliderMin.current + currentValue.current)
-                  ).toFixed(_roundDigits),
-                )
+              currentValue.current = _step.current * Math.round(newValue / _step.current)
+              _onValueChange?.(
+                +(horizontal
+                  ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
+                  : Math.min(_sliderMax.current, _sliderMin.current + currentValue.current)
+                ).toFixed(_roundDigits),
+              )
             }
           }
         }
@@ -223,22 +215,20 @@ export const RangeSlider = React.memo(
           ) {
             currentMinValue.current = newMinValue
             currentMaxValue.current = newMaxValue
-            _onSelectedRangeChange &&
-              _onSelectedRangeChange({
-                minimum: +currentMinValue.current.toFixed(_roundDigits),
-                maximum: +currentMaxValue.current.toFixed(_roundDigits),
-              })
+            _onSelectedRangeChange?.({
+              minimum: +currentMinValue.current.toFixed(_roundDigits),
+              maximum: +currentMaxValue.current.toFixed(_roundDigits),
+            })
           }
         } else {
           if (newValue !== currentValue.current) {
             currentValue.current = _step.current * Math.round(newValue / _step.current)
-            _onValueChange &&
-              _onValueChange(
-                +(horizontal
-                  ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
-                  : Math.min(_sliderMax.current, currentValue.current)
-                ).toFixed(_roundDigits),
-              )
+            _onValueChange?.(
+              +(horizontal
+                ? Math.max(_sliderMin.current, _sliderMax.current - currentValue.current)
+                : Math.min(_sliderMax.current, currentValue.current)
+              ).toFixed(_roundDigits),
+            )
           }
         }
       }

@@ -158,8 +158,11 @@ export const Pan: React.FunctionComponent<PanScreenProps> = observer(() => {
 
   return (
     <KeyboardAvoidingView style={styles.Container} behavior={Platform.OS === 'ios' ? 'padding' : null} keyboardVerticalOffset={64} key={store.isAppMinimized}>
-      {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
-        : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
+      {
+        isLoadingProfileDetails
+          ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
+          : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>
+      }
     </KeyboardAvoidingView>
   )
 })

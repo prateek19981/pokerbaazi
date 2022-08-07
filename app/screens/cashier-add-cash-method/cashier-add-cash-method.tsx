@@ -348,15 +348,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     <View style={styles.Container}>
       <ScreenHeader title={'Add Cash'} />
       {isLoading ? (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
       ) : (
         <>
           {depositInProcess && (
-            <View style={styles.AbsoluteCenter}>
-              <LoadProgress visible={true}/>
-            </View>
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           )}
           <View style={styles.AddAmountContainer}>
             <Text style={styles.AddAmountText}>Amount to be added</Text>

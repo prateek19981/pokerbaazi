@@ -3,26 +3,17 @@ import { View, FlatList, RefreshControl, Text, Alert, InteractionManager } from 
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomImage, CustomTouchableOpacity,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  LoadProgress,
-  ScreenHeader,
-  TinyCarousel,
-  Tooltip,
-} from '@components'
+import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, LoadProgress, ScreenHeader, TinyCarousel, Tooltip } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
+import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import { ListItem } from './components/list-item/list-item'
 import { makeStyles } from './home-private-games.style'
-import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import CreateIcon from './assets/create.svg'
 import JoinIcon from './assets/join.svg'
@@ -91,28 +82,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     }
   }
 
-  useEffect(() => {
-    if (store.PokerTables.isTransitionComplete) {
-      store.PokerTables.setTransitionComplete(false)
-    }
-  }, [])
-
-  useEffect(() => {
-    (async () => {
-      await fetchData()
-    })()
-
-    return () => {
-      store.HomePrivateGamesStore.clearList()
-    }
-  }, [])
-
-  const renderHeaderComponent = () => {
-    return (
-      <View style={styles.MarginHelper} />
-    )
-  }
-
   const handleDeletePrivateTable = useRef(async() => {
     try {
       await store.HomePrivateGamesStore.deletePrivateTable(self.id)
@@ -123,14 +92,13 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const show = useRef((id) => {
     self.id = id
-    // modalRef.current.show()
     Alert.alert(
       translate(`privateTable.deletePrivateTableTitle`),
       translate(`privateTable.deletePrivateTable`),
       [
         {
           text: 'Yes',
-          onPress: () => { handleDeletePrivateTable().then(() => {}) },
+          onPress: handleDeletePrivateTable,
           style: 'default',
         },
         {
@@ -184,6 +152,14 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     }
   }
 
+  const handleNavigateToCreateTableModal = () => {
+    if (list.length < maxTableCount) {
+      navigation.navigate('HomePrivateGamesCreateTableModal')
+    } else {
+      Alert.alert('Info', translate(`privateTable.maxTableCreatedMsg`))
+    }
+  }
+
   useEffect(() => {
     if (store.PokerTables.isTransitionComplete) {
 
@@ -208,6 +184,24 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
       })
     }
   }, [store.PokerTables.isTransitionComplete])
+
+  useEffect(() => {
+    if (store.PokerTables.isTransitionComplete) {
+      store.PokerTables.setTransitionComplete(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (store.isLobbyConnected) {
+      fetchData()
+    }
+  }, [store.isLobbyConnected])
+
+  useEffect(() => {
+    return () => {
+      store.HomePrivateGamesStore.clearList()
+    }
+  }, [])
 
   const renderListItem = ({ item }) => {
     return (
@@ -272,14 +266,6 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
     </View>
   )
 
-  const handleNavigateToCreateTableModal = () => {
-    if (list.length < maxTableCount) {
-      navigation.navigate('HomePrivateGamesCreateTableModal')
-    } else {
-      Alert.alert('Info', translate(`privateTable.maxTableCreatedMsg`))
-    }
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -287,11 +273,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         title={customProps.title}
         showTitleDropDown
         onBackButtonPress={() => {
-          navigation.dispatch((state) => (
-            CommonActions.reset({
-              ...state,
-              history: []
-            })))
+          navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
           navigation.navigate('LobbyNavigator')
         }}
       />
@@ -323,17 +305,18 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
             onPress={fetchData}
           />
           : <FlatList
-            data={list}
-            renderItem={renderListItem}
-            bounces={true}
-            maxToRenderPerBatch={20}
-            overScrollMode={'always'}
-            keyExtractor={(item, index) => `${index}`}
-            ListHeaderComponent={renderHeaderComponent}
-            refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTableList} />}
-            ListEmptyComponent={getEmptyComponent}
-            contentContainerStyle={styles.ContentContainer}
-          />}
+              data={list}
+              renderItem={renderListItem}
+              bounces={true}
+              maxToRenderPerBatch={20}
+              overScrollMode={'always'}
+              keyExtractor={(item, index) => `${index}`}
+              ListHeaderComponent={<View style={styles.MarginHelper} />}
+              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getTableList} />}
+              ListEmptyComponent={getEmptyComponent}
+              contentContainerStyle={styles.ContentContainer}
+          />
+      }
     </View>
   )
 })

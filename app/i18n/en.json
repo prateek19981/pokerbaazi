@@ -63,6 +63,7 @@
     "increaseDepositLimitRequestedSuccess": "Your increase deposit limit has been requested successfully",
     "coolDownPeriodHeader": "Cooldown",
     "coolDownPeriodMessage": "You cannot increase your limits as you are in cooldown period. You may resume making changes after COOLDOWN_TIME",
+    "coolDownPeriodDepositLimitMessage": "You can only increase the limits for single transaction and transaction counts as you are in cooldown period. You may resume making changes after COOLDOWN_TIME",
     "postCashLimitIncreasedSuccess": "Your cash games table limit was increased successfully",
     "postCashLimitDecreasedSuccess": "Your cash games table limit was decreased successfully",
     "postOfcLimitIncreasedSuccess": "Your OFC table limit was increased successfully",
@@ -125,7 +126,7 @@
     "practiceChipsAlreadyClaimedNote": "Please try again tomorrow",
     "postWithdrawKycIncomplete": "KYC not completed",
     "selfExclusionFailed": "Self exclusion failed",
-    "pokerBreakLimitExceededPokerBreakCanBeAppliedOnlyOnceInAFinancialYearTableLimit": "Poker break limit exceeded. Poker break can be applied only once in a financial year. Table Limit",
+    "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year.",
     "selfExclusionDateShouldGreater": "Date must be greater than today",
     "addCashInvalidOfferCode": "Invalid deposit code",
     "addCashAlreadyRedeemedCode": "This deposit code has already been redeemed",
@@ -155,6 +156,7 @@
     "cvvInfoMessage": "The CVV/CVC is used to help validate that a genuine card is being used during a transaction. The credit card company uses those codes to verify that the person making this purchase actually has the credit card in their possession.\nWith a Visa or MasterCard the CVV/CVC is a three-digit security code printed on the back side of the card. On a American Express card, the number is four digits shown on the front of the card.",
     "getMyCareerStatsFailed": "Unable to fetch your career statistics",
     "kycPendingIncreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to increase limits",
+    "kycPendingDecreaseDepositLimitMessage": "Your KYC is pending, please complete your KYC process to decrease limits",
     "getTableLimitDataFailed": "Unable to fetch limits",
     "invalidCardsDetails": "Invalid card details",
     "invalidEmail": "Your given email is invalid",
@@ -458,6 +460,8 @@
     "balance": "Balance",
     "buyIn": "Buy-in",
     "close": "Close",
+    "ok": "OK",
+    "cancel": "Cancel",
     "miniTourneyFailed": "We could not fetch this information right now. Please try again in sometime",
     "ploGameMessage": "Last option is fixed as Pot for PLO tables",
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
@@ -500,7 +504,12 @@
     "initialising": "Initializing...",
     "securedBy": "Secured by",
     "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned",
-    "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\""
+    "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\"",
+    "removeChips": "Remove Chips",
+    "rupee": "₹",
+    "removeChipsCheckboxLabel": "Automatically remove chips to buy-in amount",
+    "allinOrFold": "All-in or Fold",
+    "currentChips": "Current Chips"
   },
 
   "privateTable": {
@@ -791,7 +800,8 @@
     "viewBadge": "VIEW BADGE",
     "youAreAlmostThere": "You are almost there!",
     "courseCompleted": "course completed",
-    "shareBadgeAchievement": "Achievement Unlocked: I earned a badge for new beginnings in Poker! Many more to come including Gameplay & Strategies on the Poker School App. Join me and get your badge as well.https://pokerbaazi.app.link/uzkiWLOoCpb"
+    "shareBadgeAchievement": "Achievement Unlocked: I earned a badge for new beginnings in Poker! Many more to come including Gameplay & Strategies on the Poker School App. Join me and get your badge as well.https://pokerbaazi.app.link/uzkiWLOoCpb",
+    "exitPokerbaaziSchool": "Are you sure you want to exit PokerBaazi School?"
   },
 
   "mediaPlayer": {

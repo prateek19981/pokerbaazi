@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { FlatList, Text, TextInput, View } from 'react-native'
 
 import { CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
@@ -35,6 +35,8 @@ interface PokerModalSettingsProps {
 export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
   const tableSettingsRef = useRef(null)
+  const raiseActionsTextRef = useRef(null)
+  const raiseActionsRef = useRef(null)
   const settingOptions = useRef<Array<{title: string, isSelected: boolean}>>(initialListSwitchItems).current
 
   const preFlopList = useRef(initialPreFlops)
@@ -232,6 +234,14 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `pokerTable.ploGameMessage` })
   }).current
 
+  useEffect(() => {
+    if (store.PokerTables?.activeTable) {
+      const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
+      raiseActionsTextRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' }})
+      raiseActionsRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' }})
+    }
+  }, [store.PokerTables?.activeTable?.lobbyId])
+
   return (
     <SwipeModal
       ref={settingsRef}
@@ -257,108 +267,120 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             getItemLayout={getItemLayout}
           />
 
-          <Text style={styles.SeparatorText}>Customised Raise Actions</Text>
+          <Text ref={raiseActionsTextRef} style={styles.SeparatorText}>Customised Raise Actions</Text>
         </View>
 
-        <View style={styles.FooterContainer}>
-          <Text style={styles.PreFlopText}> Raise </Text>
+        <View ref={raiseActionsRef}>
+          <View style={styles.FooterContainer}>
+            <Text style={styles.PreFlopText}> Raise </Text>
 
-          <View style={styles.SliderButtonsContainer}>
-            {preFlopList.current.map((item, index) => (
-              <CustomTouchableOpacity
-                ref={ref => { preFlop[index] = ref }}
-                disabled={(isPLO.current && preFlopList.current.length - 1 === index)}
-                key={`button-${index}`}
-                style={[
-                  styles.ButtonContainer,
-                  item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
-                ]}
-                onPress={() => {
-                  if (!(isPLO.current && preFlopList.current.length - 1 === index)) {
-                    setActiveButton(index, preFlopList.current, 'preFlop')
-                  } else {
-                    showPloMessage()
-                  }
-                }}
-              >
-                <TextInput
-                  ref={ref => {
-                    preFlopInputRef[index] = ref
+            <View style={styles.SliderButtonsContainer}>
+              {preFlopList.current.map((item, index) => (
+                <CustomTouchableOpacity
+                  ref={(ref) => {
+                    preFlop[index] = ref
                   }}
-                  style={styles.ButtonText}
-                  pointerEvents={'none'}
-                  editable={false}
-                  underlineColorAndroid={null}
-                />
-              </CustomTouchableOpacity>
-            ))}
-          </View>
-        </View>
-        <View style={styles.SliderContainer}>
-          <RangeSlider
-            ref={preFlopSliderRef}
-            horizontal={true}
-            type={'value'}
-            sliderMin={2}
-            sliderMax={6}
-            step={0.1}
-            handleSize={20}
-            barWidth={5}
-            snapping={true}
-            inActiveColor={colors.palette.blue}
-            activeColor={colors.palette.darkGrey}
-            onValueChange={value => setSliderValueRaise(value, preFlopList.current)}
-            debounceDelay={0}
-          />
-        </View>
-        <View style={styles.FooterContainer}>
-          <Text style={styles.PreFlopText}> Bet </Text>
-
-          <View style={styles.SliderButtonsContainer}>
-            {betOptionsList.current.map((item, index) => (
-              <CustomTouchableOpacity
-                ref={ref => { betOptions[index] = ref }}
-                key={`button-${index}`}
-                style={[
-                  styles.ButtonContainer,
-                  item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
-                ]}
-                onPress={() => {
-                  if (!(isPLO.current && betOptionsList.current.length - 1 === index)) {
-                    setActiveButton(index, betOptionsList.current, 'betOptions')
-                  } else {
-                    showPloMessage()
-                  }
-                }}
-              >
-                <TextInput
-                  ref={ref => {
-                    betOptionsInputRef[index] = ref
+                  disabled={isPLO.current && preFlopList.current.length - 1 === index}
+                  key={`button-${index}`}
+                  style={[
+                    styles.ButtonContainer,
+                    item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                  ]}
+                  onPress={() => {
+                    if (!(isPLO.current && preFlopList.current.length - 1 === index)) {
+                      setActiveButton(index, preFlopList.current, 'preFlop')
+                    } else {
+                      showPloMessage()
+                    }
                   }}
-                  style={styles.ButtonText}
-                  pointerEvents={'none'}
-                  editable={false}
-                />
-              </CustomTouchableOpacity>
-            ))}
+                >
+                  <TextInput
+                    ref={(ref) => {
+                      preFlopInputRef[index] = ref
+                    }}
+                    style={styles.ButtonText}
+                    pointerEvents={'none'}
+                    editable={false}
+                    underlineColorAndroid={null}
+                  />
+                </CustomTouchableOpacity>
+              ))}
+            </View>
           </View>
-        </View>
-        <View style={[styles.SliderContainer, styles.SliderContainerBottom]}>
-          <RangeSlider
-            ref={betOptionsSliderRef}
-            horizontal={true}
-            type={'value'}
-            sliderMin={1}
-            sliderMax={betOptionsConfig.length}
-            step={1}
-            inActiveColor={colors.palette.blue}
-            activeColor={colors.palette.darkGrey}
-            handleSize={20}
-            barWidth={5}
-            snapping={false}
-            onValueChange={value => setSliderValueBet(betOptionsConfig[value - 1]['value'], betOptionsConfig[value - 1]['label'], betOptionsList.current)}
-            debounceDelay={0}
-          />
+          <View style={styles.SliderContainer}>
+            <RangeSlider
+              ref={preFlopSliderRef}
+              horizontal={true}
+              type={'value'}
+              sliderMin={2}
+              sliderMax={6}
+              step={0.1}
+              handleSize={20}
+              barWidth={5}
+              snapping={true}
+              inActiveColor={colors.palette.blue}
+              activeColor={colors.palette.darkGrey}
+              onValueChange={(value) => setSliderValueRaise(value, preFlopList.current)}
+              debounceDelay={0}
+            />
+          </View>
+          <View style={styles.FooterContainer}>
+            <Text style={styles.PreFlopText}> Bet </Text>
+
+            <View style={styles.SliderButtonsContainer}>
+              {betOptionsList.current.map((item, index) => (
+                <CustomTouchableOpacity
+                  ref={(ref) => {
+                    betOptions[index] = ref
+                  }}
+                  key={`button-${index}`}
+                  style={[
+                    styles.ButtonContainer,
+                    item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                  ]}
+                  onPress={() => {
+                    if (!(isPLO.current && betOptionsList.current.length - 1 === index)) {
+                      setActiveButton(index, betOptionsList.current, 'betOptions')
+                    } else {
+                      showPloMessage()
+                    }
+                  }}
+                >
+                  <TextInput
+                    ref={(ref) => {
+                      betOptionsInputRef[index] = ref
+                    }}
+                    style={styles.ButtonText}
+                    pointerEvents={'none'}
+                    editable={false}
+                  />
+                </CustomTouchableOpacity>
+              ))}
+            </View>
+          </View>
+          <View style={[styles.SliderContainer, styles.SliderContainerBottom]}>
+            <RangeSlider
+              ref={betOptionsSliderRef}
+              horizontal={true}
+              type={'value'}
+              sliderMin={1}
+              sliderMax={betOptionsConfig.length}
+              step={1}
+              inActiveColor={colors.palette.blue}
+              activeColor={colors.palette.darkGrey}
+              handleSize={20}
+              barWidth={5}
+              snapping={false}
+              onValueChange={(value) =>
+                setSliderValueBet(
+                  betOptionsConfig[value - 1]['value'],
+                  betOptionsConfig[value - 1]['label'],
+                  betOptionsList.current,
+                )
+              }
+              debounceDelay={0}
+            />
+          </View>
         </View>
       </View>
     </SwipeModal>

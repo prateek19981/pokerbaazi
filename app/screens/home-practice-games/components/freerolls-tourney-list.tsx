@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { InteractionManager } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { TourneyList, GenericErrorLottie } from '@components'
@@ -7,7 +6,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 
-import { LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 import { useIsFocused } from '@react-navigation/native'
 
 interface FreerollsTourneyListProps {
@@ -52,8 +51,9 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
 
   return (
     <>
-      {isFailed
-        ? <GenericErrorLottie
+      {
+        isFailed
+          ? <GenericErrorLottie
           detail={translate(`emptyStateMessages.noInternetAvailable`)}
           actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
           lottieSource={images['image_no_internet']}
@@ -61,13 +61,17 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
           isLottie={false}
           isImage={true}
         />
-        : <TourneyList
-          tabFocused={props.navigation.isFocused()}
-          tourneyList={list}
-          onRefresh={onRefresh}
-          isRefreshing={isRefreshing}
-          isPlaceholderVisible={isFetchingData || isLoading}
-        />}
+          : (
+            <TourneyList
+              tabFocused={props.navigation.isFocused()}
+              tourneyList={list}
+              onRefresh={onRefresh}
+              isRefreshing={isRefreshing}
+              isPlaceholderVisible={isFetchingData || isLoading}
+              banners={store?.AppConfigStore?.freeRollList}
+              listType={GAME_LIST_TYPE.FREE_ROLL}
+            />)
+      }
     </>
   )
 })

@@ -59,9 +59,6 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<Props> =
     if (signUpCode) {
       setInviteCode(signUpCode)
       store.AuthStore.setReferralCode(signUpCode)
-      trackCustomEventFirebase(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
-        invite_code: signUpCode || ''
-      })
       trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
         invite_code: signUpCode || ''
       })
@@ -123,7 +120,7 @@ export const PokerSchoolGuestLoginMobileNumber: React.FunctionComponent<Props> =
         clicked_item_text: 'Start Playing Securely',
         clicked_item_section: screenId,
       })
-      store.OtpStore.addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitLoginDetails(mobile)
     }
   }

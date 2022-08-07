@@ -6,8 +6,7 @@ import { BetterInput, CardView, CustomImagePicker, CustomPicker, LoadProgress, B
 import { colors, Icon } from '@theme'
 import { Device, validate } from '@utils'
 import { useStores } from '@models'
-import { SnackbarDuration, SnackbarStatus } from '@constants'
-import { translate } from '@translate'
+import { SnackbarStatus } from '@constants'
 
 import IdCard from './assets/id-card.svg'
 import UnderProcess from '../pan/assets/under-process.svg'
@@ -102,9 +101,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     },
   })
 
-  const {
-    getKycRemainingSteps, getProfileDetails, kycRemainingSteps, addressProof, processKycDetails
-  } = rootStore.UserStore
+  const { getProfileDetails, kycRemainingSteps, addressProof, processKycDetails } = rootStore.UserStore
 
   const pickerItems = kycRemainingSteps.addressDocuments
 
@@ -222,7 +219,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
     setIsLoading(false)
 
   }
-  const pickerText = pickerItems.filter(({ label, value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
+  const pickerText = pickerItems.filter(({ value }) => value === formState.inputValues.documentType)[0]?.label || DEFAULT_OPTION.label
 
   let content = (
     <>
@@ -370,7 +367,7 @@ export const AddressProof: React.FunctionComponent<AddressProofScreenProps> = ob
   return (
     <>
       <KeyboardAvoidingView style={styles.Container} behavior={Device.isIOS ? 'padding' : null} keyboardVerticalOffset={64} key={rootStore.isAppMinimized}>
-        {isLoadingProfileDetails ? (<View style={styles.Loader}><LoadProgress visible={true} /></View>)
+        {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
           : <ScrollView keyboardShouldPersistTaps={'handled'}>{content}</ScrollView>}
       </KeyboardAvoidingView>
       <>

@@ -35,7 +35,6 @@ const signInConstraints = {
 
 export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSchoolActivateLegacyUserProps> = ({ route, navigation }) => {
   const store = useStores()
-  const { addListenForOTP } = store.OtpStore
 
   const { activateCreds } = route.params
   const {
@@ -66,7 +65,7 @@ export const PokerSchoolGuestActivateLegacyUser: React.FunctionComponent<PokerSc
     if (error && error.mobile) {
       error.mobile && setErrorMsgForMobile(error.mobile[0])
     } else {
-      addListenForOTP()
+      store.OtpStore.startListeningForOTP()
       submitDetails(mobile)
     }
   }

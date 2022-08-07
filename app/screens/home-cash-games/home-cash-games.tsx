@@ -1,9 +1,9 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { Alert, InteractionManager, Text, View } from 'react-native'
+import { Alert, Text, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, CashGameList } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -11,7 +11,7 @@ import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleve
 import { config } from '@config'
 import { DIALOG_STATE, COIN_TYPE, GAME_ID, GAME_LIST_TYPE } from '@constants'
 
-import { FilterButtons, GameList } from './components'
+import { FilterButtons } from './components'
 import { ZoomModalBuyIn } from './components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { makeStyles } from './home-cash-games.styles'
 import { parseBool } from '@baazi-games/js-common-utils'
@@ -19,7 +19,6 @@ import { parseBool } from '@baazi-games/js-common-utils'
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
   route: any
-  showBanners?: boolean
 }
 
 const customProps = {
@@ -55,30 +54,18 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList, filterDetails } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, filterDetails: cashFilterDetails, zoomFilterDetails } = store.HomeCashGamesGroupsStore
 
-  const { showBanners = true, route } = props
+  const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
-  const applyInitialFilters = () => {
-    if (applyFilters) {
-      const filters = {}
-      Object.keys(route?.params).forEach(key => {
-        filters[key] = parseBool(route?.params[key])
-      })
-      filterDetails.applyFilter(filters)
-    }
-  }
-
-  useEffect(() => {
-    if (applyFilters) {
-      applyInitialFilters()
-    }
-  }, [applyFilters])
+  const isFlashList = applyFilters && parseBool(route?.params?.flash)
+  const filterDetails = isFlashList ? zoomFilterDetails : cashFilterDetails
+  const filteredList = isFlashList ? zoomGameList : cashGameList
 
   const zoomGameSelected = useRef(null)
   const zoomGameBuyInRef = useRef(null)
@@ -91,7 +78,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const tooltipRef = useRef(null)
 
-  const cashGamesListBanners = store?.AppConfigStore?.cashGamesList
+  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
@@ -163,6 +151,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }
 
+  const applyInitialFilters = () => {
+    if (applyFilters) {
+      const filters = {}
+      Object.keys(route?.params).forEach(key => {
+        filters[key] = parseBool(route?.params[key])
+      })
+      filterDetails.applyFilter(filters)
+    }
+  }
+
   useEffect(() => {
     if (!isFocused) {
       zoomGameBuyInRef.current?.hide(false)
@@ -183,6 +181,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       }
     }) ()
   }, [store.isLobbyConnected, isFocused])
+
+  useEffect(() => {
+    if (applyFilters) {
+      applyInitialFilters()
+    }
+  }, [applyFilters])
 
   useEffect(() => {
     if (Device.isFree) {
@@ -242,7 +246,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           </>
         ) : null}
-        {cashGamesListBanners && showBanners && <TinyCarousel tournamentBanners={cashGamesListBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
+        {listBanners && showBanners && <TinyCarousel tournamentBanners={listBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
           {isFailed ? (
             <GenericErrorLottie
@@ -254,7 +258,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               onPress={fetchData}
             />
           ) : (
-              <GameList
+              <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
                 list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}

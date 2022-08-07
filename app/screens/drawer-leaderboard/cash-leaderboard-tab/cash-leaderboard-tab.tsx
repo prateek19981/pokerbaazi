@@ -3,14 +3,13 @@ import { FlatList, InteractionManager, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, LoadProgress, TinyCarousel } from '@components'
+import { CardView, CustomImage, LoadProgress, TinyCarousel, LeaderboardDailyWinnings } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { LeaderboardGameType } from '@constants'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './cash-leaderboard-tab.styles'
-import { LeaderboardDailyWinnings } from '../../lobby-home/components/leaderboard-daily-winnings/leaderboard-daily-winnings'
-import { useTheme } from '@theme'
 
 interface CashLeaderboardProps {}
 
@@ -30,7 +29,7 @@ export const CashLeaderboardTab: React.FunctionComponent<CashLeaderboardProps> =
     const task = InteractionManager.runAfterInteractions(() => {
       (async () => {
         setIsLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.Cash)
+        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
         setIsLoading(false)
       })()
     })

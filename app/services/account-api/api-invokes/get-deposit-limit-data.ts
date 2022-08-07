@@ -19,7 +19,7 @@ export class GetDepositLimitData implements BaseApiHandler {
   transformResponse = ({ response }) => {
     const { data } = response
     const NUMBER_OF_TRANSACTION_PER_TRANSACTION = '1'
-    const { daily, weekly, transaction, monthly, updated_date: updatedDate = '', is_winning_player: isWinningPlayer, deposit_level: depositLevel } = data
+    const { daily, weekly, transaction, monthly, updated_date: updatedDate = '', is_winning_player: isWinningPlayer, deposit_level: depositLevel, deposit_limit_cooling_period: depositLimitCoolingPeriod } = data
 
     const { amt_limit: transactionAmountLimit } = transaction
     const { amt_limit: dailyAmountLimit, no_of_trans: dailyTransactionLimit } = daily
@@ -42,6 +42,6 @@ export class GetDepositLimitData implements BaseApiHandler {
       depositLimitAmount: transactionAmountLimit.toString(),
     }
 
-    return { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth, updatedDate, isWinningPlayer, depositLevel }
+    return { limitPerTransaction, limitPerDay, limitPerWeek, limitPerMonth, updatedDate, isWinningPlayer, depositLevel, depositLimitCoolingPeriod }
   }
 }

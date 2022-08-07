@@ -197,7 +197,7 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
   }
   return (
     <CardView
-      style={[styles.CardContainer, listType === LeaderboardGameType.Tournament && styles.TournamentCardContainer]}
+      style={[styles.CardContainer, listType === LeaderboardGameType.TournamentLeaderboard && styles.TournamentCardContainer]}
       isTouchable={true}
       onPress={onPress}
     >
@@ -259,7 +259,7 @@ export const LeaderboardListItem = React.memo(({ item, listType, promotionType }
           </View>
         </View>
       </View>
-      {listType === LeaderboardGameType.Cash && (
+      {listType === LeaderboardGameType.CashLeaderboard && (
         item.gameType === 'plo' ? <CustomGradient
           colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
           useAngle={true}
@@ -292,7 +292,7 @@ export const LeaderboardList = ({ listData, listType, promotionType }) => {
         actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
         onPress={() => {
           navigation.navigate('BrowserView', {
-            uri: listType === LeaderboardGameType.Cash ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS,
+            uri: listType === LeaderboardGameType.CashLeaderboard ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS,
             title: 'Promotions',
           })
         }}

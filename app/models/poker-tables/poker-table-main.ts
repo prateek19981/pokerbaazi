@@ -217,13 +217,17 @@ const pokerTableMainActions = (self) => ({
   }),
 
   getNextActiveTable: (currentlyActiveTable: any) => {
-    const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
-    if (oldActiveTableIndex > 0) {
-      const newActiveTableIndex = Math.max(Math.min(oldActiveTableIndex, self.openTables.length - 1), 0)
-      const newOpenTables = self.openTables.filter(table => table !== currentlyActiveTable)
-      return newOpenTables.length > newActiveTableIndex ? newOpenTables[newActiveTableIndex] : null
+    if (self.openTables.length === 1) {
+      return null
     }
-    return null
+
+    const oldActiveTableIndex = self.openTables.findIndex(table => table === currentlyActiveTable)
+    // Flash table can auto exit, so exiting table might not be an active table
+    if (self.openTables[oldActiveTableIndex] !== self.activeTable) {
+      return self.activeTable
+    }
+    const newActiveTableIndex = (oldActiveTableIndex + 1) === self.openTables.length ? 0 : oldActiveTableIndex + 1
+    return self.openTables[newActiveTableIndex] ?? null
   },
 
   getNextActiveTableIndex: (tableToExit) => {

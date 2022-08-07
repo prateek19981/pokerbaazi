@@ -1,5 +1,5 @@
-import { USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
-import { SfsConnector } from '../../connector'
+import { USER_STATISTICS_REQUEST, ZOOM_USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 function processUserStatistics(this: SfsConnector, params) {
@@ -21,7 +21,7 @@ function processUserStatistics(this: SfsConnector, params) {
   return result
 }
 
-async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number, roomName:string) {
+async function zoomUserStatisticsRequest(this: SfsConnector, uniquePlayerId: number, roomName:string) {
   try {
     const params = {
       id: uniquePlayerId,
@@ -32,9 +32,30 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number,
       throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
-      USER_STATISTICS_REQUEST,
+      ZOOM_USER_STATISTICS_REQUEST,
       params,
       roomName,
+      [
+        {
+          triggerAction: ZOOM_USER_STATISTICS_REQUEST,
+          processMethod: processUserStatistics,
+        },
+      ],
+      10000,
+    )
+    return response[ZOOM_USER_STATISTICS_REQUEST]
+  } catch (err) {
+    Logger.error(err)
+  }
+}
+
+async function gameUserStatisticsRequest(this:RoomHandler) {
+  try {
+    const params = null
+    const response: any = await this.emitAsync(
+      USER_STATISTICS_REQUEST,
+      params,
+      this.room.name,
       [
         {
           triggerAction: USER_STATISTICS_REQUEST,
@@ -47,6 +68,15 @@ async function userStatisticsRequest(this: SfsConnector, uniquePlayerId: number,
   } catch (err) {
     Logger.error(err)
   }
+}
+
+async function userStatisticsRequest(this: SfsConnector|RoomHandler, uniquePlayerId: number, roomName:string) {
+  if (uniquePlayerId) {
+    return await zoomUserStatisticsRequest.call(this as SfsConnector, uniquePlayerId, roomName)
+  } else {
+    return await gameUserStatisticsRequest.call(this as RoomHandler)
+  }
+
 }
 
 export default {

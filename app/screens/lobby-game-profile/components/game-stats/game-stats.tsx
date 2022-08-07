@@ -22,7 +22,7 @@ import { DIALOG_STATE, GameVariants } from '@constants'
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import Presets from '../../../home-cash-games/components/game-list-item/game-list-item.presets'
+import Presets from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.presets'
 
 const filters = [
   { name: 'All', id: 0 },
@@ -119,23 +119,18 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const {
-    gameType,
-    ScreenId,
-    userId,
-    showCashTopScores = false
-  } = props
+  const { gameType, ScreenId, userId, showCashTopScores = false } = props
 
   const { data, filter, statsLoadingUsers } = store.MyCareerStore
-  const { userData, isUserDetailLoading } = store.WinnersStore
-  const { topScoresCash } = showCashTopScores ? userData : { topScoresCash: [] }
+  const { winnersData, defaultWinnerData, isUserDetailLoading } = store.WinnersStore
+  const { topScoresCash } = showCashTopScores ? (winnersData[userId] || defaultWinnerData) : { topScoresCash: [] }
 
   useMemo(() => {
     (async () => {
       store.MyCareerStore.setFilter(gameType, 0)
-      store.MyCareerStore.getMyCareerStats(ScreenId, gameType, [userId], miniGameType)
+      store.MyCareerStore.getMyCareerStats(gameType, [userId], miniGameType)
       store.WinnersStore.setBasicUserDetailLoading(true)
-      showCashTopScores && await store.WinnersStore.fetchUserDetails('LobbyGameProfileHeader', userId, false, ['top_scores_cash'])
+      showCashTopScores && await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores_cash'], false)
       store.WinnersStore.setBasicUserDetailLoading(false)
     })()
   }, [userId])
@@ -239,7 +234,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   const renderItem = useRef(({ item }) => {
     const isRIT = item.isRIT
     const playerCards = {
-      isRIT: isRIT,
+      isRIT,
       data: [item.playerCards]
     }
     const tableCards = item.tableCards
@@ -333,9 +328,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
   return (
     <View style={styles.Container}>
        {(!statsLoadingUsers?.[userId]?.[gameType] || (showCashTopScores && isUserDetailLoading)) ? (
-        <View style={styles.AbsoluteCenter}>
-          <LoadProgress visible={true}/>
-        </View>
+         <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
        ) : (
         <>
           <Filter

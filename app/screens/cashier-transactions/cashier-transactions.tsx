@@ -85,9 +85,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     <View style={styles.Container}>
       <ScreenHeader title={'My Transactions'} onBackButtonPress={onBackButtonPress}/>
       {(sendingOTP || isRevertSuccessful) && (
-        <View style={styles.LoaderContainer}>
-          <LoadProgress visible={true} />
-        </View>
+        <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
       )}
       <View style={styles.NavigationContainer}>
         <CashierTransactionsTopNavigator

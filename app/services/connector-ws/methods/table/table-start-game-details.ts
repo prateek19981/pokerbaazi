@@ -105,6 +105,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
   const result = {
     userSeatId: null,
     handStrength: null,
+    isChatBlocked: false,
     flopState: 'preFlop',
     userSeated: this.parseBool(source.playerInGame),
     userInGame: this.parseBool(source.playing),
@@ -123,6 +124,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     const user = userInfo.find(user => this.parseInt(user.userId) === this.parseInt(session.USER_ID))
     if (user) {
       result.userSeatId = this.parseInt(user.tableIndex)
+      result.isChatBlocked = this.parseBool(user.chatBlocked)
     }
   }
 
@@ -361,7 +363,8 @@ function processStartGame(this: TableConnector, response: any) {
     availableExtraTime,
     gameSmallBlind,
     gameBigBlind,
-    anteAmount
+    anteAmount,
+    isChatBlocked
   } = getGameStateInfo.call(this, response)
 
   const dealCards = getDealCardsInfo.call(this, response, userInGame)
@@ -389,7 +392,7 @@ function processStartGame(this: TableConnector, response: any) {
   gameState.timestamp = null
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
-  gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
+  gameState.isChatBlocked = isChatBlocked
 
   details.timerTournamentRemainingMinutes = timerTournamentRemainingMinutes
   details.timerTournamentRemainingLevel = timerTournamentRemainingLevel

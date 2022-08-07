@@ -1,7 +1,7 @@
 import reverse from 'lodash/reverse'
-import { SfsConnector } from '../../connector'
+import { RoomHandler, SfsConnector } from '../../connector'
 import { Sentry } from '../../../sentry'
-import { GAME_HAND_HISTORY } from '../sfs-connector-methods'
+import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
 
 function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -129,7 +129,7 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
   return result
 }
 
-async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number, roomName: string) {
+async function getZoomHandHistory(this:SfsConnector, uniquePlayerId:number, roomName:string) {
   try {
     const params = {
       id: uniquePlayerId,
@@ -140,7 +140,23 @@ async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number, ro
       throw (new Error(`${roomName} not connected`))
     }
 
-    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, roomName, [
+    const response: any = await this.emitAsync(ZOOM_GAME_HAND_HISTORY, params, roomName, [
+      {
+        triggerAction: ZOOM_GAME_HAND_HISTORY,
+        processMethod: processGameHandHistoryDetails,
+      },
+    ])
+    return response[ZOOM_GAME_HAND_HISTORY]
+  } catch {
+    return { success: false, handHistory: [] }
+  }
+}
+
+async function getHandHistory(this:RoomHandler) {
+  try {
+    const params = null
+
+    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, this.room.name, [
       {
         triggerAction: GAME_HAND_HISTORY,
         processMethod: processGameHandHistoryDetails,
@@ -149,6 +165,14 @@ async function getGameHandHistory(this: SfsConnector, uniquePlayerId: number, ro
     return response[GAME_HAND_HISTORY]
   } catch {
     return { success: false, handHistory: [] }
+  }
+}
+
+async function getGameHandHistory(this:SfsConnector | RoomHandler, uniquePlayerId: number, roomName: string) {
+  if (uniquePlayerId) {
+    return await getZoomHandHistory.call((this as SfsConnector), uniquePlayerId, roomName)
+  } else {
+    return await getHandHistory.call((this as RoomHandler))
   }
 }
 

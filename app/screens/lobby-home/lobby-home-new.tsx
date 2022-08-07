@@ -4,24 +4,32 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
-import { AudioPlayerComponent, CustomImage, HeaderAddCashButton, IconHeader, Nudge, ScreenHeader, CustomImageBackground, CustomScrollBar, CustomTouchableOpacity } from '@components'
+import {
+  AudioPlayerComponent,
+  CustomImage,
+  HeaderAddCashButton,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+  CustomImageBackground,
+  CustomScrollBar,
+  CustomTouchableOpacity,
+  LeaderboardDailyWinnings,
+  FTDBonusTileView,
+  HowToPlayTile,
+  UpdateUsernameTileView,
+  SngListCompact,
+  RecentlyPlayedGames,
+} from '@components'
 import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE } from '@constants'
 import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
-import { GameListItem } from '../home-cash-games/components/game-list-item/game-list-item'
-import { LeaderboardDailyWinnings } from './components/leaderboard-daily-winnings/leaderboard-daily-winnings'
 
 import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
-import { FTDBonusTileView } from './components/ftd-bonus-tile-view/ftd-bonus-tile-view'
-import { UpdateUsernameTileView } from './components/update-username-tile-view/update-username-tile-view'
-import { HowToPlayTile } from './components/how-to-play-tile-view/how-to-play-tile-view'
-
-const recentlyPlayedCache = {}
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -41,7 +49,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
 
-  const { homeConfig } = store.AppStaticConfigStore
+  const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
@@ -50,9 +58,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
-  const { list } = store.HomeCashGamesGroupsStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
-  const { specialThemeAnthemConfig } = store.AppStaticConfigStore
   const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
@@ -78,23 +84,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
     await store.UserStore.getProfileDetails("Home", params)
   }
-
-  useEffect(() => {
-    (async () => {
-      if (isFocused && store.isLobbyConnected) {
-        await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
-      }
-    })()
-  }, [store.isLobbyConnected, isFocused])
-
-  const onPress = useRef((item) => {
-    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
-      {
-        ...item
-      },
-    )
-    navigation.navigate('HomeCashGamesItemModal', { item })
-  }).current
 
   useFocusEffect(
     React.useCallback(() => {
@@ -232,7 +221,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const renderItem = useCallback(({ item }, section) => {
     const animatedButtonScale = new Animated.Value(1)
-
     const onPressIn = () => {
       AudioPlayer.playClickSound()
       Animated.timing(animatedButtonScale, {
@@ -353,99 +341,13 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     }
   }
 
-  const renderRecentlyPlayedItem = useCallback(({ item: cashGamesItem }) => {
-    const recentlyPlayedItem = {
-      bigBlind: cashGamesItem.bigBlind,
-      coinType: 1,
-      id: 0,
-      gameId: cashGamesItem.gameType,
-      listType: GAME_LIST_TYPE.CASH_GAME,
-      minBuyIn: 0,
-      playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind
-    }
-    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-    if (list.length) {
-      const realCashGamesItem = list.find(item => {
-        return (
-          (item.gameId === cashGamesItem.gameType) &&
-          (item.smallBlind === cashGamesItem.smallBlind) &&
-          (item.bigBlind === cashGamesItem.bigBlind)
-        )
-      })
-      if (realCashGamesItem) {
-        recentlyPlayedItem.minBuyIn = realCashGamesItem.minBuyIn
-        recentlyPlayedItem.playersCount = realCashGamesItem.playersCount
-      } else {
-        recentlyPlayedItem.minBuyIn = recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-        recentlyPlayedItem.playersCount = recentlyPlayedCache[cacheKey]?.playersCount || 0
-      }
-    }
-
-    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
-
-    return (
-      <GameListItem
-        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-        item={recentlyPlayedItem}
-        isPlaceholder={false}
-        onPress={onPress}
-      />
-    )
-  }, [list])
-
-  const renderRecentlyPlayed = (section) => {
-    const { showCustomScrollbar } = section
-    if (showCustomScrollbar && !indicators[section.key]) {
-      indicators[section.key] = new Animated.Value(0)
-    }
-    const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
-    if (!slicedRecentlyPlayedCashGames.length)
-      return null
-    else if (slicedRecentlyPlayedCashGames.length === 1) {
-      return (
-        renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })
-      )
-    }
-    return (
-      <View style={styles.SectionBannerContainer}>
-        <AnimatedFlatList
-          horizontal={true}
-          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-          contentContainerStyle={styles.RecentlyPlayedScrollableView}
-          showsHorizontalScrollIndicator={false}
-          showsVerticalScrollIndicator={false}
-          // scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
-          onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
-          onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
-          scrollEventThrottle={16}
-          onScroll={showCustomScrollbar && Animated.event(
-            [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-            {
-              useNativeDriver: true
-            }
-          )}
-          data={slicedRecentlyPlayedCashGames}
-          renderItem={renderRecentlyPlayedItem}
-        />
-        { showCustomScrollbar && (
-          <CustomScrollBar
-            indicator={indicators[section.key]}
-            visibleWidth={visibleWidth[section.key] || 0}
-            wholeWidth={wholeWidth[section.key] || 1}
-            containerWidth={50}
-            indicatorWidth={15}
-          />
-        )}
-      </View>
-    )
-  }
-
   const renderSectionBody = (section) => {
     if (section.key) {
       switch (section.key) {
         case "RECENTLY_PLAYED":
-          return renderRecentlyPlayed(section)
+          return <RecentlyPlayedGames />
+        case "SIT_AND_GO":
+          return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar}/>
         default:
           if (section.itemsKey) {
             section.items = store.AppConfigStore[section.itemsKey]
@@ -459,10 +361,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const renderSectionHeader = (section) => {
     const animatedButtonScale = new Animated.Value(1)
 
-    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...section.mainTitleStyle, ...homeConfigTheme.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...homeConfigTheme.mainTitleStyle, ...section.mainTitleStyle } : homeConfigTheme.mainTitleStyle
     const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
 
-    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...section.subTitleStyle, ...homeConfigTheme.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...homeConfigTheme.subTitleStyle, ...section.subTitleStyle } : homeConfigTheme.subTitleStyle
     const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
     const onPressIn = () => {
@@ -556,6 +458,21 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           }
           break
 
+        case "SIT_AND_GO":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              {renderSectionHeader(section)}
+              {renderSectionBody(section)}
+            </View>
+          )
+
+        case "COPYRIGHT":
+          return (
+            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+              {renderSectionHeader(section)}
+            </View>
+          )
+
         case "DAILY_WINNING":
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
@@ -564,7 +481,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           )
 
         case "HOW_TO_PLAY_POKER_TILE":
-          if (!Device.isFull || appSessionCount <= 3) {
+          if (!Device.isFull || appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
             return (
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}

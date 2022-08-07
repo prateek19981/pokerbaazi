@@ -91,7 +91,6 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
     trackEventCleverTap(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, { userContactNumber: `${mobile}` })
-    trackCustomEventFirebase(TRACK_EVENTS.POKER_FREE_VIP_CLICKED, store.AuthStore, {})
     store.AppBannersStore.showBanner(true)
   }
 

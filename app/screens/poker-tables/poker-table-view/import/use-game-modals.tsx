@@ -26,10 +26,12 @@ import {
   PokerModalDealMessage,
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
-  PokerModalHandId
+  PokerModalHandId,
+  PokerModalRemoveChips
 } from '../../poker-modals'
 import { ZoomModalBuyIn } from '../../../home-cash-games/components/zoom-modal-buy-in/zoom-modal-buy-in'
 import { Device } from '@baazi-games/rn-utils-device'
+import { LOBBY_ID } from '@constants'
 
 interface Blocks {
   show: (...args) => void
@@ -39,8 +41,11 @@ interface Blocks {
 
 export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
 
-  const isTourney = table?.lobbyId !== 1 && table?.lobbyId !== 11
-  const isZoom = table?.lobbyId === 11
+  const isTourney =
+    table?.lobbyId !== LOBBY_ID.CASH_GAME &&
+    table?.lobbyId !== LOBBY_ID.ZOOM_GAME &&
+    table?.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD
+  const isZoom = table?.lobbyId === LOBBY_ID.ZOOM_GAME
 
   const modals = {
     playerAction: useRef<Blocks>(null),
@@ -100,7 +105,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.userPostBlinds && !isTourney && !isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {config.ENABLED_MODALS.joinWaitingList && !isTourney && !isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}
       {config.ENABLED_MODALS.pokerModalBuyIn && !isTourney && !isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
-
+      
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
       {config.ENABLED_MODALS.dealAction && isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}
       {config.ENABLED_MODALS.pokerModalDeal && isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
@@ -109,7 +114,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {config.ENABLED_MODALS.winnerModal && isTourney && <PokerModalWinner ref={modals.bounty} />}
       {config.ENABLED_MODALS.reBuyModal && isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {config.ENABLED_MODALS.tourneyAddOnAction && isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
-      {config.ENABLED_MODALS.tourneyMessageModal && (isTourney || isZoom) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {config.ENABLED_MODALS.tourneyMessageModal && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {config.ENABLED_MODALS.pokerModalMeter && <PokerModalHandStrengthMeter ref={modals.handStrengthMeter}/>}
       {config.ENABLED_MODALS.handId && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
     </>

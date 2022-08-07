@@ -6,21 +6,6 @@ async function leaveSeatRequest(this:RoomHandler) {
 }
 
 async function processLeaveSeat(this:RoomHandler, response) {
-  const gameState: any = { }
-  const handStrength: any = { }
-  const hideState: any = { }
-  const userSeatedState: any = { }
-  const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
-
-  freeSeat.seatId = this.parseInt(response.seatId) - 1
-  freeSeat.timestamp = response.timestamp
-
-  gameState.seatId = this.parseInt(response.seatId) - 1
-  gameState.timestamp = response.timestamp
-
-  handStrength.timestamp = response.timestamp
-
-  hideState.timestamp = null
 
   // if (this.parseInt(response.userId) === session.USER_ID) {
   //   gameState.userInGame = false
@@ -41,32 +26,49 @@ async function processLeaveSeat(this:RoomHandler, response) {
   // }
 
   // Data event
-  this.fireDataEvent('table-free-seat', gameState)
+  if (response.isSeatLeft) {
+    const gameState: any = { }
+    const handStrength: any = { }
+    const hideState: any = { }
+    const userSeatedState: any = { }
+    const freeSeat = { seatId: null, gameHandId: null, userWasSeated: false, timestamp: 0 }
 
-  // Animation events
-  this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
-  this.fireAnimationEvent('table-player-hide', freeSeat)
-  this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
+    freeSeat.seatId = this.parseInt(response.seatId) - 1
+    freeSeat.timestamp = response.timestamp
 
-  // if (this.isTourney) {
-  //   this.fireAnimationEvent('table-bounty-hide-chip', freeSeat)
-  // }
+    gameState.seatId = this.parseInt(response.seatId) - 1
+    gameState.timestamp = response.timestamp
 
-  if (freeSeat.userWasSeated) {
-    this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
-    this.fireAnimationEvent('table-post-blinds-hide', hideState)
-    this.fireAnimationEvent('table-player-advance-action-hide', hideState)
-    this.fireAnimationEvent('table-player-action-hide', hideState)
-    this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
-    this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
-    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
-    this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
+    handStrength.timestamp = response.timestamp
+
+    hideState.timestamp = null
+    this.fireDataEvent('table-free-seat', gameState)
+
+    // Animation events
+    this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)
+    this.fireAnimationEvent('table-player-hide', freeSeat)
+    this.fireAnimationEvent('table-spinner-timing-stop', freeSeat)
 
     // if (this.isTourney) {
-    //   this.fireAnimationEvent('table-rebuy-hide', hideState)
-    //   this.fireAnimationEvent('table-add-on-modal-hide', hideState)
-    //   this.fireAnimationEvent('table-add-on-action-hide', hideState)
+    //   this.fireAnimationEvent('table-bounty-hide-chip', freeSeat)
     // }
+
+    if (freeSeat.userWasSeated) {
+      this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+      this.fireAnimationEvent('table-post-blinds-hide', hideState)
+      this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+      this.fireAnimationEvent('table-player-action-hide', hideState)
+      this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
+      this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+      this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+      this.fireAnimationEvent('table-player-hand-strength-meter-hide', hideState)
+
+      // if (this.isTourney) {
+      //   this.fireAnimationEvent('table-rebuy-hide', hideState)
+      //   this.fireAnimationEvent('table-add-on-modal-hide', hideState)
+      //   this.fireAnimationEvent('table-add-on-action-hide', hideState)
+      // }
+    }
   }
 
 }

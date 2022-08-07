@@ -1,86 +1,28 @@
-import React, { memo, useCallback, useEffect, useState } from 'react'
+import React, { memo, useCallback, useEffect } from 'react'
 import { Keyboard, KeyboardAvoidingView, Platform, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, ScrollView, trackCustomEventFirebase, TRACK_EVENTS, Device } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon, useTheme } from '@theme'
-import { DIALOG_STATE } from '@constants'
+import { Icon, useTheme } from '@theme'
+import {
+  DEPOSIT_LIMIT_DEFAULT_EDIT_STATE,
+  DEPOSIT_LIMIT_ERROR_MODES,
+  DEPOSIT_LIMIT_ERRORS,
+  DEPOSIT_LIMIT_FIELD_ERRORS,
+  DEPOSIT_LIMIT_KEYS,
+  DEPOSIT_LIMIT_TYPES,
+  DIALOG_STATE,
+  PLAYER_CATEGORY,
+} from '@constants'
 
 import { makeStyles } from './deposit-limit.styles'
 
-const TYPES = {
-  LIMIT_PER_TRANSACTION: 'limitPerTransaction',
-  LIMIT_PER_DAY: 'limitPerDay',
-  LIMIT_PER_WEEK: 'limitPerWeek',
-  LIMIT_PER_MONTH: 'limitPerMonth'
-}
-
-const KEYS = {
-  DEPOSIT_LIMIT_AMOUNT: 'depositLimitAmount',
-  NUMBER_OF_TRANSACTION: 'numberOfTransactions'
-}
-
-const ERROR = {
-  DAY_LOWER_THAN_PER_TRANSACTION: 'dayLowerThanPerTransaction',
-  WEEK_LOWER_THAN_PER_DAY: 'weekLowerThanPerDay',
-  MONTH_LOWER_THAN_WEEK: 'monthLowerThanWeek',
-  LIMIT_PER_TRANSACTION: 'limitPerTransaction'
-}
-
-const ERROR_MODE = {
-  INCREASE_MODE: 'increaseMode',
-  DECREASE_MODE: 'decreaseMode'
-}
 const screenId = 'ResponsibleGaming.DepositLimit'
 
 export interface DepositLimitProps {}
-
-const DEFAULT_EDIT_STATE = {
-  countLimits: false,
-  transactionsLimits: false
-}
-
-const fieldErrors = {
-  depositLimitAmount: {
-    limitPerTransaction: {
-      increaseMode: 'Can\'t decrease limit under increase mode',
-      decreaseMode: ''
-    },
-    dayLowerThanPerTransaction: {
-      increaseMode: 'Can\'t decrease limit under increase mode',
-      decreaseMode: 'Per day transaction cannot be less than per transaction amount'
-    },
-    weekLowerThanPerDay: {
-      increaseMode: 'Can\'t decrease limit under increase mode',
-      decreaseMode: 'Per week transaction cannot be less than per day transaction amount'
-    },
-    monthLowerThanWeek: {
-      increaseMode: 'Can\'t decrease limit under increase mode',
-      decreaseMode: 'Per month transaction cannot be less than per week transaction amount'
-    }
-  },
-  numberOfTransactions: {
-    limitPerTransaction: {
-      increaseMode: '',
-      decreaseMode: ''
-    },
-    dayLowerThanPerTransaction: {
-      increaseMode: '',
-      decreaseMode: 'Day transaction count must be 1'
-    },
-    weekLowerThanPerDay: {
-      increaseMode: '',
-      decreaseMode: 'Weekly count cannot be less than per day transaction count'
-    },
-    monthLowerThanWeek: {
-      increaseMode: '',
-      decreaseMode: 'Monthly count cannot be less than per week transaction count'
-    }
-  }
-}
 
 const ResponsibleGamingInput = (props) => {
   const { colors, isDark } = useTheme()
@@ -155,42 +97,209 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   const navigation = useNavigation()
   const store = useStores()
   const {
-    getDepositLimitData,
     isDepositLimitDataLoading,
-    updateDecreaseLimitMode,
-    postDepositLimitData,
     editStore,
-    handleValueChange,
     isPostDepositLimitDataLoading,
     isUserInCooldown,
     errors,
-    clearErrors,
     isDecreaseLimitMode,
-    resetEditStore,
     daysForCooldown,
     updatedDate,
     originalStore,
-    depositLevel
+    depositLevel,
+    isEditable
   } = store.ResponsibleGamingStore.DepositLimitStore
   const { kycRemainingSteps } = store.UserStore
-  const { showDialog } = store.ToasterStore
+  const { responsibleGamingConfig } = store.AppStaticConfigStore
 
   const fomData = editStore
-  const [isEditable, setEditableBoolean] = useState(DEFAULT_EDIT_STATE)
-
-  useEffect(() => {
-    getDepositLimitData(screenId)
-    store.UserStore.getKycRemainingSteps()
-    return clearErrors
+  const textUpdater = useCallback((key, type) => {
+    return (text) => {
+      store.ResponsibleGamingStore.DepositLimitStore.handleValueChange(type, key, text)
+    }
   }, [])
 
+  const getFieldError = (key, errorType) => {
+    if (errors[key][errorType]) {
+      const mode = isDecreaseLimitMode ? DEPOSIT_LIMIT_ERROR_MODES.DECREASE_MODE : DEPOSIT_LIMIT_ERROR_MODES.INCREASE_MODE
+      return DEPOSIT_LIMIT_FIELD_ERRORS[key][errorType][mode]
+    }
+    return ''
+  }
+
+  const depositLimitFields = [
+    {
+      key: 'transactionLimit',
+      title: 'Limit/Transaction',
+      fields: [
+        {
+          header: 'Transaction amount',
+          description: 'Cannot be greater than limit per day/week/month',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION),
+          editable: isEditable.transactionsLimits,
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.LIMIT_PER_TRANSACTION)
+        }
+      ]
+    },
+    {
+      key: 'dayLimit',
+      title: 'Limit/Day',
+      fields: [
+        {
+          key: 'transactionCountDayLimit',
+          header: 'Transaction count',
+          description: 'Cannot be greater than limit per week',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY),
+          editable: isEditable.countLimits,
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.DAY_LOWER_THAN_PER_TRANSACTION)
+        },
+        {
+          key: 'transactionAmountDayLimit',
+          header: 'Transaction amount',
+          description: 'Cannot be greater than limit per week',
+          amount: true,
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY),
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.DAY_LOWER_THAN_PER_TRANSACTION)
+        }
+      ]
+    },
+    {
+      key: 'weekLimit',
+      title: 'Limit/Week',
+      fields: [
+        {
+          key: 'transactionCountWeekLimit',
+          header: 'Transaction count',
+          description: 'Cannot be greater than limit per month',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK),
+          editable: isEditable.countLimits,
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.WEEK_LOWER_THAN_PER_DAY)
+        },
+        {
+          key: 'transactionAmountWeekLimit',
+          header: 'Transaction amount',
+          description: 'Cannot be greater than limit per month',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK),
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.WEEK_LOWER_THAN_PER_DAY)
+        }
+      ]
+    },
+    {
+      key: 'monthLimit',
+      title: 'Limit/Month',
+      fields: [
+        {
+          key: 'transactionCountMonthLimit',
+          header: 'Transaction count',
+          description: 'Cannot be less than limit per week/day/transaction',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION],
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH),
+          editable: isEditable.countLimits,
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION, DEPOSIT_LIMIT_ERRORS.MONTH_LOWER_THAN_WEEK)
+        },
+        {
+          key: 'transactionAmountMonthLimit',
+          header: 'Transaction amount',
+          description: 'Cannot be less than limit per week/day/transaction',
+          value: fomData[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT],
+          amount: true,
+          onChangeText: textUpdater(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH),
+          editable: isEditable.transactionsLimits && (!isUserInCooldown || isDecreaseLimitMode),
+          errorText: getFieldError(DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT, DEPOSIT_LIMIT_ERRORS.MONTH_LOWER_THAN_WEEK)
+        }
+      ]
+    }
+  ]
+
+  useEffect(() => {
+    store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
+    store.UserStore.getKycRemainingSteps()
+    return () => {
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+      store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
+    }
+  }, [])
+
+  const renderPopUpForDepositLimitChanges = () => {
+    return (
+      <View style={styles.PopUpContent}>
+        <Text style={styles.PopUpMessage}>You have made the following changes in deposit limit, please click on agree button to confirm the same.</Text>
+        {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] && <View style={styles.PopUpRowView}>
+          <View style={styles.PopUpFirstColumnHeader}>
+            <Text style={styles.PopUpHeaderText}>Limit/Transaction</Text>
+          </View>
+          <View style={styles.PopUpTwoColumnHeader}>
+            <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+          </View>
+        </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+          editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+        </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+            editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Week</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+          </View>}
+        {(editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] ||
+            editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]) &&
+          <View style={styles.PopUpRowView}>
+            <View style={styles.PopUpFirstColumnHeader}>
+              <Text style={styles.PopUpHeaderText}>Limit/Day</Text>
+            </View>
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION] &&
+              <View style={styles.PopUpSecondColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.NUMBER_OF_TRANSACTION]}</Text>
+              </View>
+            }
+            {editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] !== originalStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT] &&
+              <View style={styles.PopUpThirdColumnHeader}>
+                <Text style={styles.PopUpHeaderText}>{editStore[DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH][DEPOSIT_LIMIT_KEYS.DEPOSIT_LIMIT_AMOUNT]}</Text>
+              </View>
+            }
+          </View>}
+      </View>
+    )
+  }
+
   const showIncreaseLimitConfirmPopup = () => {
-    store.ToasterStore.showDialog({
-      id: 'screenId',
+    store.ToasterStore.showDialogWithView({
       status: DIALOG_STATE.REQUESTED,
       header: 'responsibleGaming.confirmLimitChangesHeader',
-      message: 'responsibleGaming.confirmLimitChangesMessage',
-      note: null,
       buttons: [
         {
           actionText: 'CANCEL',
@@ -198,9 +307,15 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         },
         {
           actionText: 'AGREE',
-          action: () => postDepositLimitData(screenId),
+          action: async () => {
+            const isSuccess = store.ResponsibleGamingStore.DepositLimitStore.postDepositLimitData()
+            if (isSuccess) {
+              store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+            }
+          },
         },
       ],
+      renderCustomView: renderPopUpForDepositLimitChanges,
     })
   }
   const showIncreaseLimitSurityPopup = () => {
@@ -219,64 +334,87 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     })
   }
 
-  const saveUpdatedLimit = () => {
+  const isSubmitEnabled = () => {
     let hasError = false
     let hasChanges = false
-    Object.values(KEYS).forEach(key => {
-      Object.values(TYPES).forEach(type => {
+
+    Object.values(DEPOSIT_LIMIT_KEYS).forEach(key => {
+      Object.values(DEPOSIT_LIMIT_TYPES).forEach(type => {
         hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
       })
-      Object.values(ERROR).forEach(error => {
+      Object.values(DEPOSIT_LIMIT_ERRORS).forEach(error => {
         hasError = hasError || errors[key][error]
       })
     })
-    if (!hasError && hasChanges) {
+
+    return !hasError && hasChanges
+  }
+
+  const saveUpdatedLimit = () => {
+    if (isSubmitEnabled()) {
       let showDeclarationForm = false
-      switch (depositLevel) {
-        case 'CAT A': {
-          if ((editStore.limitPerDay.depositLimitAmount > 500000) || (editStore.limitPerMonth.depositLimitAmount > 500000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 500000 * 6))
+      if (!isDecreaseLimitMode) {
+        if (depositLevel === PLAYER_CATEGORY.A) {
+          if (
+            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerDay)) ||
+            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerMonth)) ||
+            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catA.maxLimitPerWeek))
+          ) {
             showDeclarationForm = true
-          break
-        }
-        case 'CAT B': {
-          if ((editStore.limitPerDay.depositLimitAmount > 150000) || (editStore.limitPerMonth.depositLimitAmount > 150000 * 6 * 4) || (editStore.limitPerWeek.depositLimitAmount > 150000 * 6))
+          }
+        } else if (depositLevel === PLAYER_CATEGORY.B) {
+          if (
+            ((editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) && (editStore.limitPerDay.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerDay)) ||
+            ((editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) && (editStore.limitPerMonth.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerMonth)) ||
+            ((editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount) && (editStore.limitPerWeek.depositLimitAmount > responsibleGamingConfig.catB.maxLimitPerWeek))
+          ) {
             showDeclarationForm = true
-          break
-        }
-        case 'CAT C':{
-          showDeclarationForm = true
-          break
+          }
+        } else if (depositLevel === PLAYER_CATEGORY.C) {
+          if (
+            (editStore.limitPerDay.depositLimitAmount !== originalStore.limitPerDay.depositLimitAmount) ||
+            (editStore.limitPerMonth.depositLimitAmount !== originalStore.limitPerMonth.depositLimitAmount) ||
+            (editStore.limitPerWeek.depositLimitAmount !== originalStore.limitPerWeek.depositLimitAmount)
+          ) {
+            showDeclarationForm = true
+          }
         }
       }
-      setEditableBoolean(DEFAULT_EDIT_STATE)
-      showDeclarationForm ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
+      showDeclarationForm
+        ? navigation.navigate('DeclarationForm', { depositLimitFields: JSON.parse(JSON.stringify(depositLimitFields)) })
         : showIncreaseLimitSurityPopup()
     }
   }
 
-  const hasValueChanged = () => {
-    let hasChanges = false
-    Object.values(KEYS).forEach(key => {
-      Object.values(TYPES).forEach(type => {
-        hasChanges = hasChanges || editStore[type][key] !== originalStore[type][key]
-      })
-    })
-    return hasChanges
+  const setCooldownEditableForm = () => {
+    store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(false)
+    store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
   }
 
   const openIncreasedModal = () => {
     if (isUserInCooldown) {
       const coolDownDays = daysForCooldown - cooldownDaysCalculator(updatedDate)
-      showDialog({
+
+      store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
         header: 'accountApi.coolDownPeriodHeader',
-        message: 'accountApi.coolDownPeriodMessage',
-        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+        message: 'accountApi.coolDownPeriodDepositLimitMessage',
+        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
+        buttons: [
+          {
+            actionText: 'PROCEED',
+            action: setCooldownEditableForm,
+          },
+          {
+            actionText: 'CANCEL',
+            style: { button: styles.DialogCancelButton, text: styles.DialogCancelText },
+          },
+        ]
       })
     } else {
-      updateDecreaseLimitMode(false)
-      setEditableBoolean({ countLimits: false, transactionsLimits: true })
+      store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(false)
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
     }
   }
 
@@ -289,12 +427,12 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     navigation.navigate('DrawerKycWrapper')
   }
 
-  const showKycPendingModal = () => {
-    showDialog({
+  const showKycPendingModal = (increaseMode) => {
+    store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.FAILURE,
       header: 'accountApi.kycPendingHeader',
-      message: 'accountApi.kycPendingIncreaseDepositLimitMessage',
+      message: increaseMode ? 'accountApi.kycPendingIncreaseDepositLimitMessage' : 'accountApi.kycPendingDecreaseDepositLimitMessage',
       note: null,
       buttons: [
         {
@@ -310,150 +448,65 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
               }
             )
           },
-          style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+          style: { button: styles.DialogCancelButton, text: styles.DialogCancelText },
         },
       ]
     })
   }
 
   const onDecreaseLimit = () => {
-    resetEditStore()
-    setEditableBoolean({ countLimits: true, transactionsLimits: true })
-    updateDecreaseLimitMode(true)
+    store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
+    if (!kycRemainingSteps.kycRemainingStep) {
+      store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
+      store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(true)
+    } else {
+      showKycPendingModal(false)
+    }
   }
 
   const onIncreaseLimit = () => {
-    resetEditStore()
+    store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
     if (!kycRemainingSteps.kycRemainingStep) {
       openIncreasedModal()
     } else {
-      showKycPendingModal()
+      showKycPendingModal(true)
     }
   }
-
-  const textUpdater = useCallback((key, type) => {
-    return useCallback((text) => {
-      handleValueChange(type, key, text)
-    }, [])
-  }, [])
-
-  const getFieldError = (key, errorType) => {
-    if (errors[key][errorType]) {
-      const mode = isDecreaseLimitMode ? ERROR_MODE.DECREASE_MODE : ERROR_MODE.INCREASE_MODE
-      return fieldErrors[key][errorType][mode]
-    }
-    return ''
-  }
-
-  const depositLimitFields = [
-    {
-      title: 'Limit/Transaction',
-      fields: [
-        {
-          header: 'Transaction amount',
-          description: 'Cannot be greater than limit per day/week/month',
-          value: fomData[TYPES.LIMIT_PER_TRANSACTION][KEYS.DEPOSIT_LIMIT_AMOUNT],
-          amount: true,
-          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_TRANSACTION),
-          editable: isEditable.transactionsLimits,
-          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.LIMIT_PER_TRANSACTION)
-        }
-      ]
-    },
-    {
-      title: 'Limit/Day',
-      fields: [
-        {
-          header: 'Transaction count',
-          description: 'Cannot be greater than limit per week',
-          value: fomData[TYPES.LIMIT_PER_DAY][KEYS.NUMBER_OF_TRANSACTION],
-          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_DAY),
-          editable: isEditable.countLimits,
-          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.DAY_LOWER_THAN_PER_TRANSACTION)
-        },
-        {
-          header: 'Transaction amount',
-          description: 'Cannot be greater than limit per week',
-          amount: true,
-          value: fomData[TYPES.LIMIT_PER_DAY][KEYS.DEPOSIT_LIMIT_AMOUNT],
-          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_DAY),
-          editable: isEditable.transactionsLimits,
-          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.DAY_LOWER_THAN_PER_TRANSACTION)
-        }
-      ]
-    },
-    {
-      title: 'Limit/Week',
-      fields: [
-        {
-          header: 'Transaction count',
-          description: 'Cannot be greater than limit per month',
-          value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.NUMBER_OF_TRANSACTION],
-          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_WEEK),
-          editable: isEditable.countLimits,
-          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.WEEK_LOWER_THAN_PER_DAY)
-        },
-        {
-          header: 'Transaction amount',
-          description: 'Cannot be greater than limit per month',
-          value: fomData[TYPES.LIMIT_PER_WEEK][KEYS.DEPOSIT_LIMIT_AMOUNT],
-          amount: true,
-          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_WEEK),
-          editable: isEditable.transactionsLimits,
-          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.WEEK_LOWER_THAN_PER_DAY)
-        }
-      ]
-    },
-    {
-      title: 'Limit/Month',
-      fields: [
-        {
-          header: 'Transaction count',
-          description: 'Cannot be less than limit per week/day/transaction',
-          value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.NUMBER_OF_TRANSACTION],
-          onChangeText: textUpdater(KEYS.NUMBER_OF_TRANSACTION, TYPES.LIMIT_PER_MONTH),
-          editable: isEditable.countLimits,
-          errorText: getFieldError(KEYS.NUMBER_OF_TRANSACTION, ERROR.MONTH_LOWER_THAN_WEEK)
-        },
-        {
-          header: 'Transaction amount',
-          description: 'Cannot be less than limit per week/day/transaction',
-          value: fomData[TYPES.LIMIT_PER_MONTH][KEYS.DEPOSIT_LIMIT_AMOUNT],
-          amount: true,
-          onChangeText: textUpdater(KEYS.DEPOSIT_LIMIT_AMOUNT, TYPES.LIMIT_PER_MONTH),
-          editable: isEditable.transactionsLimits,
-          errorText: getFieldError(KEYS.DEPOSIT_LIMIT_AMOUNT, ERROR.MONTH_LOWER_THAN_WEEK)
-        }
-      ]
-    }
-  ]
 
   return (
     <View style={styles.ScreenContainer}>
-      { (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
-        <LoadProgress visible={true}/>
-      ) : (
-        <View style={styles.MainContainer}>
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={styles.FullFlex}>
-            <View style={styles.Container}>
-              <View style={styles.UpperInnerContainer}>
-                <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
-                  <Icon name={'arrow-up'} color={colors.palette.green22} />
-                  <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
-                  <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
-                  <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
-                </CustomTouchableOpacity>
-              </View>
-              <ScrollView contentContainerStyle={styles.ScrollView}>
-                {depositLimitFields.map((item, index) => {
-                  return <ListItem key={`${index}`} {...item} />
-                })}
+      {
+        (isDepositLimitDataLoading || isPostDepositLimitDataLoading) ? (
+          <LoadProgress visible={true}/>
+        ) : (
+          <>
+            <KeyboardAvoidingView
+              behavior={'padding'}
+              style={styles.KeyboardAvoidingView}
+              enabled={!(Device.isAndroid && [28, 29].includes(Number(Platform.Version))) }
+              keyboardVerticalOffset={150}
+            >
+              <ScrollView style={styles.ScrollView}>
+                <View style={styles.UpperInnerContainer}>
+                  <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
+                    <Icon name={'arrow-up'} color={colors.palette.green22} />
+                    <Text style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</Text>
+                  </CustomTouchableOpacity>
+                  <CustomTouchableOpacity style={[styles.LimitButton, styles.DecreaseLimit]} onPress={onDecreaseLimit}>
+                    <Icon name={'arrow-up'} style={styles.Rotate180} color={colors.palette.redD5} />
+                    <Text style={[styles.LimitText, styles.DecreaseLimitText]}>Decrease My Limit</Text>
+                  </CustomTouchableOpacity>
+                </View>
+                {
+                  depositLimitFields.map((item, index) => <ListItem key={`${index}`} {...item} />)
+                }
               </ScrollView>
-              {(isEditable.countLimits || isEditable.transactionsLimits) && (
+
+            </KeyboardAvoidingView>
+            {
+              (isEditable.countLimits || isEditable.transactionsLimits) && (
                 <CardView style={styles.FooterContainer}>
-                  <CustomTouchableOpacity disabled={!hasValueChanged()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !hasValueChanged() && styles.DisableButton]}>
+                  <CustomTouchableOpacity disabled={!isSubmitEnabled()} onPress={saveUpdatedLimit} style={[styles.ButtonContainer, !isSubmitEnabled() && styles.DisableButton]}>
                     <Text style={styles.ButtonText}>SUBMIT</Text>
                   </CustomTouchableOpacity>
                   <Text style={styles.FooterText}>
@@ -462,11 +515,11 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                     of Responsible Gaming
                   </Text>
                 </CardView>
-              )}
-            </View>
-          </KeyboardAvoidingView>
-        </View>
-      )}
+              )
+            }
+        </>
+        )
+      }
     </View>
   )
 })
