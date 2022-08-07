@@ -1,5 +1,5 @@
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
-import { ImageStyle, StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleProp, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors } from '@theme'
 import { DrawerNavigationOptions } from '@react-navigation/drawer'

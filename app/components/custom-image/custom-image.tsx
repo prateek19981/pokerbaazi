@@ -1,45 +1,50 @@
 import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
-import FastImage from 'react-native-fast-image'
+import { Animated, Image, View } from 'react-native'
 
 import { images } from '@utils'
+import { CustomFastImage, CustomFastImageRef } from '../custom-fast-image'
 
-import { CustomImageProps, CustomImageRef } from './custom-image.props'
+import { CustomImageProps } from './custom-image.props'
 import { styles } from './custom-image.styles'
 
-export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomImageRef>) => {
+export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomFastImageRef>) => {
   const {
     source,
     style,
     containerStyle,
     placeholder = images['image_placeholder_transparent'],
     onLoad,
+    width,
+    height,
     ...rest
   } = props
 
-  const imageRef = useRef(null)
+  const imageRef = useRef<CustomFastImageRef>(null)
   const [loaded, setLoaded] = useState(false)
+
+  const imageWidth = width ? { width } : {}
+  const imageHeight = height ? { height } : {}
 
   const setNativeProps = (nativeProps: any) => {
     imageRef.current.setNativeProps(nativeProps)
   }
 
   const onImageLoad = (e) => {
-    onLoad && onLoad(e)
+    onLoad?.(e)
     setLoaded(true)
   }
 
   useImperativeHandle(ref, () => ({ setNativeProps }))
   if (source?.isLocal) {
     return (
-      <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onLoad}/>
+      <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onLoad}/>
     )
   } else {
     return (
       <View style={[style, styles.Container, containerStyle]}>
-        <FastImage ref={imageRef} source={source} style={style} {...rest} onLoad={onImageLoad}/>
+        <CustomFastImage ref={imageRef} source={source} style={[style, imageWidth, imageHeight]} {...rest} onLoad={onImageLoad}/>
         {
-          !loaded && placeholder && <FastImage source={placeholder} style={[style, styles.Placeholder]} {...rest}/>
+          !loaded && <CustomFastImage source={placeholder} style={[style, styles.Placeholder, imageWidth, imageHeight]} {...rest}/>
         }
       </View>
     )
@@ -47,4 +52,4 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
 
 })
 
-export const AnimatedFastImage = Animated.createAnimatedComponent(FastImage)
+export const AnimatedFastImage = Animated.createAnimatedComponent(Image)

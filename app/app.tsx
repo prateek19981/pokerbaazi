@@ -87,6 +87,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
+    await Storage.migrateFromAsyncStorage()
     rootTheme = rootThemeRef.current = await initTheme()
     store = rootStoreRef.current = await initStore()
 
@@ -349,18 +350,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Get initial navigation state from AsyncStorage.
     const initialState = store.initialNavState()
 
-    // noinspection RequiredAttributes
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
         <AppearanceProvider>
           <RootStoreProvider value={store}>
             <CustomThemeProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                {canRenderNav && (
-                  <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                    <RootNavigator />
-                  </NavigationContainer>
-                )}
+                {
+                  canRenderNav && (
+                    <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                      <RootNavigator />
+                    </NavigationContainer>
+                  )
+                }
                 <Toaster />
                 <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
                 <NetworkLogs/>

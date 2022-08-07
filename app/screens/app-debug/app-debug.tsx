@@ -52,8 +52,7 @@ export const AppDebug: React.FunctionComponent<AppDebugProps> = observer(() => {
 
   const resetAsyncStorage = useCallback(async () => {
     try {
-      const keys = await Storage.getAllKeys()
-      await Storage.multiRemove(keys)
+      await Storage.clear()
     } catch (err) {
       Logger.error('Error while clearing async-storage: ', err)
     }

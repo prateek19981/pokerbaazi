@@ -1,6 +1,6 @@
-import * as React from 'react'
+import React from 'react'
 import { StyleSheet, View } from 'react-native'
-import FastImage from 'react-native-fast-image'
+import { CustomFastImage } from '../custom-fast-image'
 
 export const CustomImageBackground = (props) => {
   const { children, style, imageStyle, viewRef, imageRef } = props
@@ -10,7 +10,7 @@ export const CustomImageBackground = (props) => {
       accessibilityIgnoresInvertColors={true}
       style={style}
       ref={viewRef}>
-      <FastImage
+      <CustomFastImage
         {...props}
         ref={imageRef}
         style={[

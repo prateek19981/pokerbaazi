@@ -1,7 +1,45 @@
 import RealAsyncStorage from '@react-native-async-storage/async-storage'
 import * as Keychain from 'react-native-keychain'
+import { MMKV } from 'react-native-mmkv'
 
 import { Logger } from '@baazi-games/rn-services-logger'
+import { Sentry } from '@services'
+
+const MMKVStorage = new MMKV()
+
+// TODO: Remove `hasMigratedFromAsyncStorage` after a while (when everyone has migrated)
+const hasMigratedFromAsyncStorage = MMKVStorage.getBoolean('hasMigratedFromAsyncStorage')
+
+// TODO: Remove `hasMigratedFromAsyncStorage` after a while (when everyone has migrated)
+const migrateFromAsyncStorage = async () => {
+  if (!hasMigratedFromAsyncStorage) {
+    const keys = await RealAsyncStorage.getAllKeys()
+
+    try {
+
+      for (const key of keys) {
+        const value = await RealAsyncStorage.getItem(key)
+        if (value) {
+          if (['true', 'false'].includes(value)) {
+            MMKVStorage.set(key, value === 'true')
+          } else {
+            MMKVStorage.set(key, value)
+          }
+          RealAsyncStorage.removeItem(key)
+        }
+      }
+      MMKVStorage.set('hasMigratedFromAsyncStorage', true)
+    } catch (error) {
+      Sentry.log('MigrateFromAsyncStorage Error : ' + error)
+    }
+  }
+}
+/**
+ * Load Storage from here.
+ */
+const getStorage = () => {
+  return MMKVStorage
+}
 
 /**
  * Saves a string to storage.
@@ -14,7 +52,7 @@ const saveString = async (key: string, value: string, securely :boolean): Promis
     if (securely) {
       await Keychain.setGenericPassword(key, value, { service: key })
     } else {
-      await RealAsyncStorage.setItem(key, value)
+      MMKVStorage.set(key, value)
     }
     return true
   } catch {
@@ -33,7 +71,7 @@ const loadString = async (key: string, securely :boolean): Promise<string | null
       const credentials = await Keychain.getGenericPassword({ service: key })
       return credentials ? credentials.password : null
     } else {
-      return await RealAsyncStorage.getItem(key)
+      return MMKVStorage.getString(key)
     }
   } catch {
     // not sure why this would fail... even reading the RN docs I'm unclear
@@ -49,11 +87,7 @@ const loadString = async (key: string, securely :boolean): Promise<string | null
  */
 const save = async (key: string, value: any, securely :boolean): Promise<boolean> => {
   try {
-    if (securely) {
-      await Keychain.setGenericPassword(key, JSON.stringify(value), { service: key })
-    } else {
-      await RealAsyncStorage.setItem(key, JSON.stringify(value))
-    }
+    await saveString(key, JSON.stringify(value), securely)
     return true
   } catch (err) {
     Logger.error('Error from save method of Storage: ', err)
@@ -73,9 +107,9 @@ const load = async (key: string, securely :boolean): Promise<any | null> => {
       const credentials = await Keychain.getGenericPassword({ service: key })
       dataFromStorage = credentials ? credentials.password : null
     } else {
-      dataFromStorage = await RealAsyncStorage.getItem(key)
+      dataFromStorage = await loadString(key, securely)
     }
-    return JSON.parse(dataFromStorage)
+    return dataFromStorage ? JSON.parse(dataFromStorage) : null
   } catch (err) {
     Logger.error('Error from load method of Storage: ', err)
     return null
@@ -92,7 +126,7 @@ const remove = async (key: string, securely :boolean): Promise<void> => {
     if (securely) {
       await Keychain.resetGenericPassword({ service: key })
     } else {
-      await RealAsyncStorage.removeItem(key)
+      MMKVStorage.delete(key)
     }
   } catch {}
 }
@@ -101,48 +135,31 @@ const remove = async (key: string, securely :boolean): Promise<void> => {
  * Loads all the keys from storage.
  *
  */
-const getAllKeys = async (): Promise<any | null> => {
+const getAllKeys = (): any | null => {
   try {
-    return await RealAsyncStorage.getAllKeys()
-  } catch {}
-}
+    return MMKVStorage.getAllKeys()
+  } catch {
 
-/**
- * Remove multiple keys from storage.
- *
- * @param keys The key to kill.
- */
-const multiRemove = async (keys: []): Promise<void> => {
-  try {
-    await RealAsyncStorage.multiRemove(keys)
-  } catch {}
-}
-
-/**
- * Load RealAsyncStorage from here.
- *
- */
-const getAsyncStorage = async (): Promise<any | null> => {
-  return RealAsyncStorage
+  }
 }
 
 /**
  * Burn it all to the ground.
  */
-const clear = async (): Promise<void> => {
+const clear = (): void => {
   try {
-    await RealAsyncStorage.clear()
+    MMKVStorage.clearAll()
   } catch {}
 }
 
 export const Storage = {
+  getStorage,
+  migrateFromAsyncStorage,
   loadString,
   saveString,
   load,
   save,
   remove,
   getAllKeys,
-  multiRemove,
-  getAsyncStorage,
   clear,
 }

@@ -87,14 +87,14 @@ export class Reactotron {
         host: this.config.host,
       })
 
-      // hookup middleware
-      if (this.config.useAsyncStorage) {
-        Tron.setAsyncStorageHandler(await Storage.getAsyncStorage())
-      }
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      Tron.useReactNative({
-        asyncStorage: this.config.useAsyncStorage ? undefined : false,
-      })
+      // // hookup middleware
+      // if (this.config.useAsyncStorage) {
+      //   Tron.setAsyncStorageHandler(Storage.getStorage())
+      // }
+      // // eslint-disable-next-line react-hooks/rules-of-hooks
+      // Tron.useReactNative({
+      //   asyncStorage: this.config.useAsyncStorage ? undefined : false,
+      // })
 
       // ignore some chatty `mobx-state-tree` actions
       const RX = /postProcessSnapshot|@APPLY_SNAPSHOT/

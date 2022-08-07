@@ -1,7 +1,5 @@
-import FastImage from 'react-native-fast-image'
-
-import { Logger } from '@baazi-games/rn-services-logger'
 import { Device } from '@baazi-games/rn-utils-device'
+import { fastImagePreload } from '@components'
 
 const defaultImagePack = require('./images.pokerbaazi')
 
@@ -42,14 +40,7 @@ export const initImages = () => {
   }
   return new Promise((resolve) => {
     try {
-      FastImage.preload(Object.values(imagesToPreload),
-        () => { }, // onProgress
-        (urls, loaded, skipped) => { // onComplete
-          if (skipped > 0) {
-            Logger.warn(`${skipped} images are not successfully preloaded.`)
-          }
-          resolve(true)
-        })
+      fastImagePreload(Object.values(imagesToPreload))
     } catch (error) {
       resolve(true)
     }
@@ -59,14 +50,7 @@ export const initImages = () => {
 export const initRemoteImages = () => {
   return new Promise((resolve) => {
     try {
-      FastImage.preload(Object.values(getImages().remoteImages),
-        () => { }, // onProgress
-        (urls, loaded, skipped) => { // onComplete
-          if (skipped > 0) {
-            Logger.warn(`${skipped} images are not successfully preloaded.`)
-          }
-          resolve(true)
-        })
+      fastImagePreload(Object.values(getImages().remoteImages))
     } catch (error) {
       resolve(true)
     }

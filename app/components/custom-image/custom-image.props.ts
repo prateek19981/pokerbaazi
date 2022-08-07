@@ -1,11 +1,12 @@
 import { ViewStyle, ImageStyle, StyleProp } from 'react-native'
-import { FastImageProps, Source } from 'react-native-fast-image'
+import { CustomFastImageProps } from '../custom-fast-image'
+import { Source } from 'react-native-fast-image'
 
 export interface CustomImageRef {
   setNativeProps?: (nativeProps: ObjectType) => void
 }
 
-export interface CustomImageProps extends FastImageProps {
+export interface CustomImageProps extends CustomFastImageProps {
   source : CustomImageSourceType
   style? : ImageStyle | StyleProp<any>
   height? : number
