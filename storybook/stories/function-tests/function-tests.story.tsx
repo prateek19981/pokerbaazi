@@ -1,36 +1,17 @@
-import * as React from 'react'
-import { useState } from 'react'
-import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
-import { StyleSheet, View } from 'react-native'
+import React, { useState } from 'react'
+import { View } from 'react-native'
+
 import { Button, CheckBox, Input, Text } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { colors, Icon } from '@theme'
 
-declare const module
+import { Story, UseCase } from '../../views'
+
+import { styles } from './function-tests.story.styles'
 
 const bigBlind = 0.1
 
-const styles = StyleSheet.create({
-  Row: {
-    flexDirection: 'row',
-  },
-  Checkbox: {
-    width: 90,
-    padding: 0,
-    borderWidth: 0,
-    backgroundColor: colors.palette.transparent,
-  },
-  TestButton: {
-    alignSelf: 'center',
-    width: 295,
-  },
-  ContainerStyle: {
-    width: '50%'
-  }
-})
-
-storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
+export const FormattingFunctionsStory = () => {
 
   const [value, setValue] = useState(0.00)
   const [forceKLC, setForceKLC] = useState(false)
@@ -52,12 +33,11 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
         <View style={styles.Row}>
 
           <Input label="value" containerStyle={styles.ContainerStyle} onChangeText={value => setValue(parseFloat(value))} />
-          <Text h4 style={{ width: '50%', alignSelf: 'center', textAlign: 'center', paddingBottom: 16, color: result ? colors.palette.green00 : colors.palette.whiteAD }}>
-            {result || '(no result)'}
-          </Text>
+          <Text h4 style={result ? styles.ResultText : styles.NoResultText}>{result || '(no result)'}</Text>
+
         </View>
 
-        <View style={{ flexDirection: 'row', paddingBottom: 24, flexWrap: 'wrap' }}>
+        <View style={styles.CheckboxContainer}>
 
           <CheckBox
             checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.blue04}/>}
@@ -106,4 +86,4 @@ storiesOf('Formatting Functions', module).add('Formatting Functions', () => {
       </UseCase>
     </Story>
   )
-})
+}

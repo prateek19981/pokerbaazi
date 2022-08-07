@@ -1,20 +1,28 @@
 import React from 'react'
 import { SafeAreaView, ScrollView, StyleSheet, Text, TextStyle, ViewStyle } from 'react-native'
-import { getStorybook } from '@storybook/react-native'
-import { Button } from '@components'
 import { useNavigation } from '@react-navigation/native'
+
+import { Button } from '@components'
+
+import { Stories } from '../storybook-registry'
 
 const styles = StyleSheet.create({
   Container: {
+    flex: 1
+  } as ViewStyle,
+
+  SubContainer: {
     paddingHorizontal: 50,
     alignItems: 'center',
     paddingVertical: 32,
   } as ViewStyle,
+
   Welcome: {
     lineHeight: 24,
     textAlign: 'center',
     marginBottom: 24,
   } as TextStyle,
+
   Button: {
     width: '100%',
     margin: 10,
@@ -23,26 +31,24 @@ const styles = StyleSheet.create({
 
 export const Welcome: React.FunctionComponent = () => {
   const navigation = useNavigation()
-  const storyBook = getStorybook()
 
   return (
-    <SafeAreaView style={{ flex: 1 }}>
-      <ScrollView contentContainerStyle={styles.Container}>
+    <SafeAreaView style={styles.Container}>
+      <ScrollView contentContainerStyle={styles.SubContainer}>
         <Text style={styles.Welcome}>
           Storybook is the place within the project developers may use as a showcase for their components (e.g. range
           slider) or as a prototyping and development playground.
         </Text>
-        {storyBook &&
-          storyBook.map(storyItem =>
-            storyItem.stories.map(story => (
-              <Button
-                key={story.name}
-                title={story.name}
-                containerStyle={styles.Button}
-                onPress={() => navigation.navigate(story.name)}
-              />
-            )),
-          )}
+        {
+          Stories.map(story => (
+            <Button
+              key={story.name}
+              title={story.name}
+              containerStyle={styles.Button}
+              onPress={() => navigation.navigate(story.name)}
+            />
+          ))
+        }
       </ScrollView>
     </SafeAreaView>
   )

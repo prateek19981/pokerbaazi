@@ -1,11 +1,12 @@
 import React, { useRef, useState } from 'react'
 import { ScrollView, Text, View } from 'react-native'
-import { Button } from '@components'
-import { Device, AudioRecorderPlayer } from '@utils'
 import * as RNFS from 'react-native-fs'
-import { storiesOf } from '@storybook/react-native'
-import { styles } from './audio-recorder-player.styles'
 import { Buffer } from 'buffer'
+
+import { Device, AudioRecorderPlayer } from '@utils'
+import { Button } from '@components'
+
+import { styles } from './audio-recorder-player.styles'
 
 const formatString = (str: string, length = 12) => {
   return str.padEnd(length, '-')
@@ -24,7 +25,7 @@ enum ENCODINGS {
 
 const downloadPath = Device.isIOS ? `file:///${RNFS.CachesDirectoryPath}/converted.m4a` : `${RNFS.CachesDirectoryPath}/converted.mp3`
 
-storiesOf('Audio Recorder Player', module).add('Audio Recorder Player', () => {
+export const AudioRecorderPlayerStory = () => {
 
   const [base64Content, setBase64Content] = useState('')
 
@@ -180,4 +181,4 @@ storiesOf('Audio Recorder Player', module).add('Audio Recorder Player', () => {
       />
     </ScrollView>
   )
-})
+}

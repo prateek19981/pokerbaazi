@@ -34,7 +34,7 @@ export async function initStore() {
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
-        rootStore = RootStoreModel.create(dataFromStorage, env)
+        rootStore = RootStoreModel.create({}, env)
       } else {
         rootStore = RootStoreModel.create({}, env)
       }

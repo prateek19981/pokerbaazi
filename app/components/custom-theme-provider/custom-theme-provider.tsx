@@ -7,7 +7,7 @@ import { useStores } from '@models'
 
 import { AppTheme } from '../../models/app-static-config/app-static-config-store'
 
-export const CustomThemeProvider: FunctionComponent = observer((props) => {
+export const CustomThemeProvider: FunctionComponent = observer((props:any) => {
   const store = useStores()
   const { appTheme } = store.AppStaticConfigStore
   const systemColorScheme = useColorScheme()

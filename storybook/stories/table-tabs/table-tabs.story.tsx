@@ -1,6 +1,5 @@
 import React, { useCallback, useRef } from 'react'
 import { View } from 'react-native'
-import { storiesOf } from '@storybook/react-native'
 
 import { Button } from '@components'
 
@@ -9,9 +8,7 @@ import { Story, UseCase } from '../../views'
 import { Tabs } from '../../../app/screens/poker-tables/poker-table-main/components/tabs/tabs'
 import { styles } from './table-tabs.styles'
 
-declare const module
-
-storiesOf('Table Tabs', module).add('Table Tabs', () => {
+export const TableTabsStory = () => {
   const tabs = useRef(null)
   const tabsHighlight = useRef([false, false, false]).current
   const userTurn = useRef([false, false, false]).current
@@ -142,4 +139,4 @@ storiesOf('Table Tabs', module).add('Table Tabs', () => {
       </Story>
     </View>
   )
-})
+}

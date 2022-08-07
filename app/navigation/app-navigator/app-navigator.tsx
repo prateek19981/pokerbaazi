@@ -26,7 +26,7 @@ import {
   VideoHome,
 } from '@components'
 
-// import { Storybook } from '../../../storybook'
+import { Storybook } from '../../../storybook'
 import FooterRewardsActive from '../../screens/lobby-rewards/assets/footer-rewards-active.svg'
 import RewardsBadge from '../../screens/lobby-rewards/assets/rewards-badge.svg'
 import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg'
@@ -221,10 +221,10 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
       tabBarBackground: () => (
         Device.isIOS
           ? <BlurView
-            style={styles.tabBarBlurView}
-            blurRadius={10}
-            blurAmount={80}
-            blurType={lightBlurType}
+              style={styles.tabBarBlurView}
+              blurRadius={10}
+              blurAmount={80}
+              blurType={lightBlurType}
           />
           : <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
       ),
@@ -638,7 +638,7 @@ const DebugTabsNavigator = (props) => {
   return (
     <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
       <DebugStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
-      {/* <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/> */}
+      <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
       <DebugStack.Screen name='MainStack' component={MainStackNavigator} options={styles.mainScreenConfig}/>
     </DebugStack.Navigator>
   )

@@ -205,7 +205,9 @@ android {
               "GENERATED_SRC_DIR=$buildDir/generated/source",
               "PROJECT_BUILD_DIR=$buildDir",
               "REACT_ANDROID_DIR=$rootDir/../node_modules/react-native/ReactAndroid",
-              "REACT_ANDROID_BUILD_DIR=$rootDir/../node_modules/react-native/ReactAndroid/build"
+              "REACT_ANDROID_BUILD_DIR=$rootDir/../node_modules/react-native/ReactAndroid/build",
+              "REACT_NATIVE_DIR=$rootDir/../node_modules/react-native",
+              "NODE_MODULES_DIR=$rootDir/../node_modules"
             cFlags "-Wall", "-Werror", "-fexceptions", "-frtti", "-DWITH_INSPECTOR=1"
             cppFlags "-std=c++17"
             // Make sure this target name is the same you specify inside the
@@ -600,7 +602,6 @@ android {
 dependencies {
   implementation fileTree(dir: "libs", include: ["*.jar"])
 
-  implementation ("com.truecaller.android.sdk:truecaller-sdk:2.6.0")
   implementation project(':lottie-react-native')
   implementation project(':react-native-branch')
   implementation project(':react-native-fs')
@@ -616,12 +617,13 @@ dependencies {
   implementation 'com.clevertap.android:clevertap-android-sdk:4.4.0'
   implementation 'com.google.android.gms:play-services-base:18.1.0'
   implementation 'com.google.firebase:firebase-messaging:23.0.6'// No version!
-//Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
+  //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
+  implementation ("com.truecaller.android.sdk:truecaller-sdk:2.6.0")
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
@@ -641,26 +643,29 @@ dependencies {
   }
 
   if (enableHermes) {
-    def hermesPath = "../../node_modules/hermes-engine/android/"
-    debugImplementation files(hermesPath + "hermes-debug.aar")
-    debugProdImplementation files(hermesPath + "hermes-debug.aar")
-    debugTestImplementation files(hermesPath + "hermes-debug.aar")
-
-    stagingProdImplementation files(hermesPath + "hermes-release.aar")
-    stagingTestImplementation files(hermesPath + "hermes-release.aar")
-    releaseImplementation files(hermesPath + "hermes-release.aar")
-
-    debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
-    debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
-    stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
-    stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
-    releaseFreeImplementation files(hermesPath + "hermes-release.aar")
-
-    debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
-    debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
-    stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
-    stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
-    releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
+    implementation("com.facebook.react:hermes-engine:+") { // From node_modules
+      exclude group:'com.facebook.fbjni'
+    }
+//     def hermesPath = "../../node_modules/hermes-engine/android/"
+//     debugImplementation files(hermesPath + "hermes-debug.aar")
+//     debugProdImplementation files(hermesPath + "hermes-debug.aar")
+//     debugTestImplementation files(hermesPath + "hermes-debug.aar")
+//
+//     stagingProdImplementation files(hermesPath + "hermes-release.aar")
+//     stagingTestImplementation files(hermesPath + "hermes-release.aar")
+//     releaseImplementation files(hermesPath + "hermes-release.aar")
+//
+//     debugProdFreeImplementation files(hermesPath + "hermes-debug.aar")
+//     debugTestFreeImplementation files(hermesPath + "hermes-debug.aar")
+//     stagingProdFreeImplementation files(hermesPath + "hermes-release.aar")
+//     stagingTestFreeImplementation files(hermesPath + "hermes-release.aar")
+//     releaseFreeImplementation files(hermesPath + "hermes-release.aar")
+//
+//     debugProdSchoolImplementation files(hermesPath + "hermes-debug.aar")
+//     debugTestSchoolImplementation files(hermesPath + "hermes-debug.aar")
+//     stagingProdSchoolImplementation files(hermesPath + "hermes-release.aar")
+//     stagingTestSchoolImplementation files(hermesPath + "hermes-release.aar")
+//     releaseSchoolImplementation files(hermesPath + "hermes-release.aar")
 
   } else {
     implementation jscFlavor
@@ -676,11 +681,18 @@ configurations.all {
 if (isNewArchitectureEnabled()) {
   // If new architecture is enabled, we let you build RN from source
   // Otherwise we fallback to a prebuilt .aar bundled in the NPM package.
-  // This will be applied to all the imported transtitive dependency.
+  // This will be applied to all the imported transitive dependency.
   configurations.all {
     resolutionStrategy.dependencySubstitution {
+
       substitute(module("com.facebook.react:react-native"))
-        .using(project(":ReactAndroid")).because("On New Architecture we're building React Native from source")
+        .using(project(":ReactAndroid"))
+        .because("On New Architecture we're building React Native from source")
+
+      substitute(module("com.facebook.react:hermes-engine"))
+        .using(project(":ReactAndroid:hermes-engine"))
+        .because("On New Architecture we're building Hermes from source")
+
     }
   }
 }
