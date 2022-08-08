@@ -288,6 +288,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginRightFinal = screenMargin
     }
 
+    let borderRadius = 8
+    if (section.itemBorderRadius) {
+      borderRadius = parseInt(section.itemBorderRadius)
+    }
+
     return (
       <CustomTouchableOpacity
         activeOpacity={1}
@@ -303,7 +308,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
             resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
+            style={{ ...styles.SectionBannerImage, width, height, borderRadius } as ImageStyle}
             source={{ uri: item.imageUri }}
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
