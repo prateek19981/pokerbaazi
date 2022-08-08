@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-08-08T11:46:44.777Z",
+    "version": "2.2.225+staging-test.soft.force",
+    "changes": [
+      "AoF Action Button Design Changes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.225.apk"
+  },
+  {
     "time": "2022-08-06T11:42:50.092Z",
     "version": "2.2.224+staging-test.soft.force",
     "changes": [
