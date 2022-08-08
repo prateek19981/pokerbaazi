@@ -256,7 +256,7 @@ export const LeaderboardModel = types
         self.updateCashListData(cashPromotion.leaderboardGroup)
         self.updateLeaderboardTypeDetails('cash')
         const leaderboard = cashPromotion?.leaderboardGroup?.find(group => group.id === groupId) || {}
-        const { paidPlaces, userData } = leaderboard
+        const { paidPlaces, userData } = leaderboard || {}
         const promotionName = self.selectedCashPromotion?.promotionName
 
         data = {
