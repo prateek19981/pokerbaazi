@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
 
   FlatList: {
     flexGrow: 1,
-    paddingVertical: 6,
+    paddingBottom: 6,
   } as ViewStyle,
 
   Gradient: {
@@ -31,6 +31,16 @@ export const styles = StyleSheet.create({
 
   Container: {
     flex: 1,
+  } as ViewStyle,
+
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: Device.screenWidth - 40,
+    borderRadius: 16,
+    marginVertical: 8,
   } as ViewStyle,
 
   FlatListHeader: {

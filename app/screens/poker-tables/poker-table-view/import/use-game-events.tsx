@@ -79,6 +79,9 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       if (table.lobbyId === 11) {
         backgroundType = 'tourneyBackgroundZoom'
         deskType = 'tourneyDeskZoom'
+      } else if (table.lobbyId === 12) {
+        backgroundType = 'tourneyBackgroundAof'
+        deskType = 'tourneyDeskAof'
       }
       if (!isFinalGame && !tableThemeId) {
         // Updating Desk image

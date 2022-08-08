@@ -5,6 +5,7 @@ import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -179,8 +180,7 @@ export const CashierModel = types
         yield self.getCashierData(screenId)
         self.isClaimingPracticeChips = false
       } catch (error) {
-        if (error.code === 422095) {
-          Sentry.log(`Claim practice chips: ${error}`)
+        if (error.code === ERROR_CODES.PRACTICE_CHIPS_ALREADY_CLAIMED) {
           const dynamicValues = {
             header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
             message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }

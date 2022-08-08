@@ -70,7 +70,7 @@ export const BlockDetails: React.FunctionComponent<any> = memo(
       const { fetchLeaderboard, table, bigBlind } = params
       if (fetchLeaderboard) {
         const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table, bigBlind)
-        const { paidPlaces, userRank, promotionName } = data
+        const { paidPlaces, userRank, promotionName } = data || {}
         if (userRank) {
           params = {
             ...params,

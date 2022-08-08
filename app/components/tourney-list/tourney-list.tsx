@@ -16,6 +16,7 @@ import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { TourneysListProps } from './tourney-list.props'
 import { makeStyles } from './tourney-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
 
 enum TITLE {
   NO_TITLE = -1,
@@ -40,7 +41,7 @@ const SngListComponent = (props: any) => {
       <View style={styles.SectionHeader}>
         <View style={styles.SectionHeaderTextContainer}>
           <Text style={styles.SectionMainTitle}>Sit & Go</Text>
-          <Text style={styles.SectionSubTitle}>🏃 Starting Soon</Text>
+          <Text style={styles.SectionSubTitle}>⚡ Try this quick tournament format</Text>
         </View>
         <CustomTouchableOpacity onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>
@@ -122,8 +123,15 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
-    const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-    mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    const { sitAndGoConfig } = store.AppStaticConfigStore
+    if (
+      (listType === GAME_LIST_TYPE.TOURNAMENT && sitAndGoConfig?.showInTourneyListing) ||
+      (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
+    ) {
+      const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
+      mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+    }
+
     return mergedData
 
   }, [tourneyList])
@@ -183,7 +191,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === -2) {
-      console.log('GOT IT')
       return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
     } else {
       return getSectionTitle(item.itemType)
@@ -192,7 +199,6 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   return (
     <View style={styles.Container}>
-      <ListHeader/>
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
@@ -202,6 +208,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         keyExtractor={(item, index) => `${item.id}-${index}`}
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
+        ListHeaderComponent={() => (<ListHeader/>)}
       />
     </View>
   )

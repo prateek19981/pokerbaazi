@@ -8,7 +8,6 @@ import { CustomScrollBar } from '../custom-scroll-bar'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { makeStyles } from './recently-played-games.styles'
-import SectionRedirection from '../common-assets/section-redirection.svg'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
@@ -19,12 +18,14 @@ interface SngListCompactProps {
 }
 
 const FooterComponent = (props: any) => {
-  const { styles, colors, onPress } = props
+  const { styles, onPress } = props
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>View All Cash Games</Text>
-      <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+      <Text style={styles.FooterText}>More Cash Games</Text>
+      <View style={styles.FooterContainerButton}>
+        <Text style={styles.FooterTextButton}>View All</Text>
+      </View>
     </CustomTouchableOpacity>
   )
 }
@@ -57,7 +58,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
 
   const onViewAll = () => {
     AudioPlayer.playClickSound()
-    navigation.navigate('HomeCashGames')
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 
   const onPress = useRef((item) => {
@@ -142,7 +143,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         )}
         data={slicedRecentlyPlayedCashGames}
         renderItem={renderRecentlyPlayedItem}
-        ListFooterComponent={<FooterComponent styles={styles} colors={colors} onPress={onViewAll}/>}
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
       />
       { showCustomScrollbar && (
         <CustomScrollBar

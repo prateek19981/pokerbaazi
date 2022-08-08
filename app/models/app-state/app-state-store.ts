@@ -2,12 +2,18 @@ import { types } from 'mobx-state-tree'
 
 const APP_SESSION_DURATION = 1800000
 
+export enum AppLanguage {
+  ENGLISH = 'en',
+  HINDI = 'hi',
+}
+
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 1000),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
+    appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -53,4 +59,7 @@ export const AppStateModel = types
         self.videoPlayedCount++
       }
     },
+    setAppLanguage: (value: AppLanguage) => {
+      self.appLanguage = value
+    }
   }))

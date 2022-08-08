@@ -675,6 +675,7 @@ const pokerTableModelHooks = (self) => ({
         self.quitLobby()
       } else {
         self.c.leaveSeat()
+        self.lobbyId !== LOBBY_ID.ZOOM_GAME && self.connector.leaveRoomRequest(self.roomId)
       }
 
     } catch (err) {}

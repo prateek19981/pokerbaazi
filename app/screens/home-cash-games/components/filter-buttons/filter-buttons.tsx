@@ -14,10 +14,10 @@ const filters = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: '⚡FLASH', key: 'flash', enabled: false },
-  { title: '⭐ VIP Games', key: 'vip', enabled: false },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
   { title: 'High', key: 'blindsHigh', enabled: true },
+  { title: '⭐ VIP Games', key: 'vip', enabled: false },
 ]
 
 export interface FilterButtonsProps {
