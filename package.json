@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
     "android": "./bin/run.sh android",
-    "ios": "./bin/run.sh ios",
+    "ios": "arch -x86_64 ./bin/run.sh ios",
     "compile": "tsc --noEmit -p . --pretty",
     "format": "npm-run-all format:*",
     "format:js": "prettier --write '**/*.js'",
