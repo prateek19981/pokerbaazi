@@ -878,8 +878,12 @@ const pokerTableEventActions = (self) => ({
   },
 
   async userSitOut(doSitOut, sitOutType) {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+    if (self.c.roomProperties.gameType === 'Zoom') {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.userSitOut(doSitOut, sitOutType, null, self.roomId)
+    }
   },
 
   async getUserTopUpAvailability(seatId, isOverride) {

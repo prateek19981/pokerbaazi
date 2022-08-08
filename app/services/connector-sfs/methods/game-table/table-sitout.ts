@@ -1,15 +1,16 @@
-import { SITOUT_REQUEST } from '../sfs-connector-methods'
-import { RoomHandler } from '../../connector'
+import { SITOUT_REQUEST, ZOOM_LOBBY_SITOUT_REQUEST } from '../sfs-connector-methods'
+import { RoomHandler, SfsConnector } from '../../connector'
 
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType, id, roomName) {
-  const params = { doSitOut, sitOutType, id }
+  const params = { doSitOut, sitOutType, ...(id && { id }) }
   const roomObject = this.sfs.getRoomByName(roomName)
-  this.sendExtensionRequest(SITOUT_REQUEST, params, roomObject)
+  const eventName = id ? ZOOM_LOBBY_SITOUT_REQUEST : SITOUT_REQUEST
+  this.sendExtensionRequest(eventName, params, roomObject)
 }
 
-async function processSitOut(this: RoomHandler, params) {
+async function processSitOut(this: SfsConnector | RoomHandler, response) {
   const gameState = {
-    sitOutNextHand: this.parseBool(params.sitOutMap.sitOutNextHand),
+    sitOutNextHand: this.parseBool(response.sitOutMap.sitOutNextHand),
     timestamp: null
   }
 
@@ -23,5 +24,9 @@ export default {
       triggerAction: SITOUT_REQUEST,
       processMethod: processSitOut,
     },
+    {
+      triggerAction: ZOOM_LOBBY_SITOUT_REQUEST,
+      processMethod: processSitOut,
+    }
   ],
 }
