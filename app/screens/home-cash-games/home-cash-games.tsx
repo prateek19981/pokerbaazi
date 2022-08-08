@@ -3,7 +3,7 @@ import { Alert, Text, View } from 'react-native'
 import { CommonActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, CashGameList } from '@components'
+import { CustomImageBackground, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, CashGameList } from '@components'
 import { translate } from '@translate'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -246,7 +246,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             />
           </>
         ) : null}
-        {listBanners && showBanners && <TinyCarousel tournamentBanners={listBanners} from={GAME_LIST_TYPE.CASH_GAME}/>}
         <View style={styles.ListContainer}>
           {isFailed ? (
             <GenericErrorLottie
@@ -267,6 +266,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
                 gameListType={gameListType}
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+                filterDetails={filterDetails}
+                banners={(listBanners && showBanners) ? listBanners : null}
               />
           )}
         </View>

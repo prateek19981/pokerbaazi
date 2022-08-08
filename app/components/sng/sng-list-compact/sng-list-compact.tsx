@@ -11,7 +11,6 @@ import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { makeStyles } from './sng-list-compact.styles'
-import SectionRedirection from '../../common-assets/section-redirection.svg'
 import { AudioPlayer } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 
@@ -21,12 +20,15 @@ interface SngListCompactProps {
 }
 
 const FooterComponent = (props: any) => {
-  const { styles, colors, onPress } = props
+  const { styles, onPress } = props
 
   return (
     <CustomTouchableOpacity style={styles.FooterContainer} onPress={onPress}>
-      <Text style={styles.FooterText}>View All Sit & Go's</Text>
-      <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+      <Text style={styles.FooterText}>More Sit & Go's</Text>
+      <Text style={styles.FooterText}>For You</Text>
+      <View style={styles.FooterContainerButton}>
+        <Text style={styles.FooterTextButton}>View All</Text>
+      </View>
     </CustomTouchableOpacity>
   )
 }
@@ -103,7 +105,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         data={sngList}
         renderItem={renderSitAndGoItem}
         ListEmptyComponent={<CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />}
-        ListFooterComponent={<FooterComponent styles={styles} colors={colors} onPress={onViewAllSng}/>}
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng}/>}
       />
       { showCustomScrollbar && (
         <CustomScrollBar

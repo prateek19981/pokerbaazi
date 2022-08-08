@@ -19,6 +19,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
+  LeaderboardView: {
+    marginTop: 10,
+    marginBottom: 20,
+  } as ViewStyle,
+
   CardViewImage: {
     borderRadius: 8,
     resizeMode: "center",

@@ -1,3 +1,5 @@
 export const zoomGameConfig = {
-  zoomGameEnabled: true
+  zoomGameEnabled: true,
+  showCarouselOnCashListing: true,
+  showCarouselOnPracticeListing: false,
 }

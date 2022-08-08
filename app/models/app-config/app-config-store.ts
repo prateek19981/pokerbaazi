@@ -32,6 +32,7 @@ export const AppConfigData = {
   homeBaaziStore: [],
   homeTinyCarousel: [],
   homeVideos: [],
+  homeLearnVideos: [],
   homeSpecialHighlight2: [],
   homeSpecialHighlight3: [],
   rafTestimonial: [],
@@ -69,6 +70,7 @@ export const AppConfigModel = types
     homeBaaziStore: types.maybe(types.frozen()),
     homeTinyCarousel: types.maybe(types.frozen()),
     homeVideos: types.maybe(types.frozen()),
+    homeLearnVideos: types.maybe(types.frozen()),
     homeSpecialHighlight2: types.maybe(types.frozen()),
     homeSpecialHighlight3: types.maybe(types.frozen()),
     rafTestimonial: types.maybe(types.frozen()),
@@ -128,6 +130,7 @@ export const AppConfigModel = types
           self.homeBaaziStore = data.homeBaaziStore
           self.homeTinyCarousel = data.homeTinyCarousel
           self.homeVideos = data.homeVideos
+          self.homeLearnVideos = data.homeLearnVideos
           self.homeSpecialHighlight2 = data.homeSpecialHighlight2
           self.homeSpecialHighlight3 = data.homeSpecialHighlight3
           self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
@@ -142,19 +145,19 @@ export const AppConfigModel = types
       }
     }),
 
-    fetAppRemotePokerSchoolConfig: flow(function *(){
-      try{
+    fetAppRemotePokerSchoolConfig: flow(function *() {
+      try {
         const response = yield Api.getAppRemotePokerSchoolConfig()
         const data = response.msg
-        if(Object.keys(data).length && data.pokerSchoolAllApps ){
+        if (Object.keys(data).length && data.pokerSchoolAllApps) {
           const configData = data.pokerSchoolAllApps[0]
           self.pokerSchoolIntroConfigData = configData
-        }else{
+        } else {
           self.pokerSchoolIntroConfigData = {}
         }
 
       }
-      catch(error){
+      catch (error) {
         Sentry.log(`Fetch app remote poker school config: ${error}`)
       }
     })
