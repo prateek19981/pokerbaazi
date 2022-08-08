@@ -18,7 +18,7 @@ const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
     const { onModalHide, removeChipsData, onPress } = props
     const { gameBigBlind, gameSmallBlind, gameId, currentChips, userStake } = removeChipsData
-    const [removeChipsState, setRemoveChipsState] = useState(false)
+    const [removeChipsState, setRemoveChipsState] = useState(true)
     const sliderData = useRef({
       sliderContent: `0`,
       gameMinBuyIn: 0
