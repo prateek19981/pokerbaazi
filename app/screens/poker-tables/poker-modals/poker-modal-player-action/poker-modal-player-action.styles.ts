@@ -1,7 +1,7 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { actionBottomPlacement } from './../constants';
+import { actionBottomPlacement } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
@@ -48,5 +48,39 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 14,
     textAlign: 'center'
-  }
+  },
+
+  ButtonCommonAof: {
+    flex: 1,
+    borderRadius: 4,
+    height: 60,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
+    marginHorizontal: 5 * Device.tableScale,
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ButtonAofFold: {
+    backgroundColor: colors.palette.redAE3,
+  } as ViewStyle,
+
+  ButtonAofAllin: {
+    backgroundColor: colors.palette.green04,
+  } as ViewStyle,
+
+  TextCommonAof: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 20,
+  } as TextStyle,
+
+  TextAofFold: {
+
+  } as TextStyle,
+
+  TextAofAllin: {
+
+  } as TextStyle,
 })
