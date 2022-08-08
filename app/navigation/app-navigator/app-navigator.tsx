@@ -92,7 +92,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         Device.isIOS
           ? <BlurView
               style={styles.tabBarBlurView}
-              blurRadius={10}
+              // blurRadius={10}
               blurAmount={80}
               blurType={isDark ? darkBlurType : lightBlurType}
           />
@@ -145,7 +145,7 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
         Device.isIOS
           ? <BlurView
             style={styles.tabBarBlurView}
-            blurRadius={10}
+            // blurRadius={10}
             blurAmount={80}
             blurType={isDark ? darkBlurType : lightBlurType}
           />
@@ -234,7 +234,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   }, [colors, isDark])
 
   const schoolTabBarListeners = (screenName) => ({
-    tabPress: (e) => {
+    tabPress: () => {
       const eventData = { footerValue: screenName + '_clicked' }
       trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, store.AuthStore, eventData)
     },

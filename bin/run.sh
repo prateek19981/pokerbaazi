@@ -6,7 +6,17 @@
 # - Environment - test   | prod    |
 # - App Type    - school | free    |
 
+ARCH=""
+
 if [[ $1 == 'ios' ]]; then
+
+  # Start iOS build with Rosetta
+  r="$(/usr/bin/pgrep -q oahd && echo Yes || echo No)"
+  a="$(arch)"
+  if [[ $r == "Yes" && $a != "i386" && $a != "x86_64" && $a != "x86_64h" ]]; then
+      ARCH="arch -x86_64 "
+  fi
+
   COMMAND='run-ios'
 
   if [[ $2 == 'release' ]];
@@ -79,5 +89,5 @@ elif [[ $1 == 'android' ]]; then
 
 fi
 
-echo "npx react-native $COMMAND"
-eval "npx react-native $COMMAND"
+echo "$ARCH npx react-native $COMMAND"
+eval "$ARCH npx react-native $COMMAND"
