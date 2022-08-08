@@ -25,7 +25,7 @@ const HeaderComponent = (props: any) => {
   const { styles } = props
   return (
     <View style={styles.FindingLottieContainer}>
-      <LottieView loop={false} autoPlay={true} source={findingOpponents} style={styles.FindingLottie} />
+      <LottieView speed={1.2} loop={false} autoPlay={true} source={findingOpponents} style={styles.FindingLottie} />
     </View>
   )
 }

@@ -14,6 +14,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
 import { FlashGameListCompact } from '../../flash'
 import { TinyCarousel } from '../../../tiny-carousel'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 const ITEM_HEIGHT = 108
 
@@ -65,7 +66,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     <View style={styles.Container}>
       {
         (isLoading || isRefreshing) ? (
-          <LoadProgress visible={true} />
+          <CustomShimmerPlaceholder count={4} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         ) : (
         <AnimatedList
           isEmptyList={!list.length}
