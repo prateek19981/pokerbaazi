@@ -50,24 +50,52 @@ export const styles = StyleSheet.create({
     textAlign: 'center'
   },
 
+  AofContainer: {
+    display: 'none',
+    width: Device.screenWidth,
+    position: 'relative',
+    bottom: actionBottomPlacement,
+    zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
+    alignItems: 'center',
+    flexDirection: 'row',
+    paddingHorizontal: 10 * Device.tableScale,
+  },
+
+  AofSubContainer: {
+    flex: 1,
+  } as ViewStyle,
+
   ButtonCommonAof: {
     flex: 1,
-    borderRadius: 4,
-    height: 60,
-    borderWidth: 1,
-    borderColor: colors.palette.white,
-    marginHorizontal: 5 * Device.tableScale,
+    marginHorizontal: 10 * Device.tableScale,
     justifyContent: 'center',
     alignContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: 50,
+    borderRadius: 10,
+    backgroundColor: colors.palette.redA8,
+    borderWidth: 2,
+    borderColor: colors.palette.white,
+    shadowColor: colors.palette.white,
+    shadowOffset: {
+      width: 5,
+      height: 5,
+    },
+    shadowOpacity: 1,
+    shadowRadius: 0,
+    elevation: 4,
   } as ViewStyle,
 
   ButtonAofFold: {
     backgroundColor: colors.palette.redAE3,
+    borderColor: colors.palette.redCCC,
+    shadowColor: colors.palette.redCCC,
   } as ViewStyle,
 
   ButtonAofAllin: {
     backgroundColor: colors.palette.green04,
+    borderColor: colors.palette.greenBB,
+    shadowColor: colors.palette.greenBB,
   } as ViewStyle,
 
   TextCommonAof: {
