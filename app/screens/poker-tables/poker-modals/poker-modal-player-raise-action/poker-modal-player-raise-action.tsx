@@ -37,7 +37,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const [raiseValue, setRaiseValue] = useState(0)
     const [callAmount, setCallAmount] = useState(0)
 
-    const step = useRef(Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1))))
+    const step = useRef(0.2 * (gameState.state?.gameBigBlind || 1))
     const values = useRef({
       min: 0,
       max: 1,
@@ -55,8 +55,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       const { raise, callAmount } = data
       if (raise) {
         const { min, max, roundMaxBet = 0, totalPotAmount = 0 } = raise
-        values.min = Math.ceil(min)
-        values.max = Math.ceil(max)
+        values.min = min
+        values.max = max
         if (roundMaxBet) {
           values.roundMaxBet = roundMaxBet
         } else {
@@ -68,8 +68,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
           values.totalPotAmount = gameState.state?.gameTotalPotAmount
         }
         prevSliderValue = 0
-        step.current = Math.ceil((0.2 * (gameState.state?.gameBigBlind || 1)))
-        setRaiseValue(Math.ceil(min))
+        step.current = 0.2 * (gameState.state?.gameBigBlind || 1)
+        setRaiseValue(min)
       }
       setCallAmount(callAmount)
     }).current
@@ -115,8 +115,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         value = values.min
       } else if (value > (checkVal(values.max))) {
         value = values.max
-      } else {
-        value = Math.ceil(value)
       }
 
       return value
@@ -158,12 +156,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }
 
     const onSliderIncrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue + Math.ceil(0.5 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue + (0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
     const onSliderDecrease = () => {
-      setRaiseValue(validateRaiseValue(raiseValue - Math.ceil(0.5 * gameState.state?.gameBigBlind)))
+      setRaiseValue(validateRaiseValue(raiseValue - (0.5 * gameState.state?.gameBigBlind)))
       play('raiseBar').then(() => {})
     }
 
