@@ -491,13 +491,12 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             </View>
           )
 
-        case "HOW_TO_PLAY_POKER_TILE":
+        case "HOW_TO_PLAY":
           if (!Device.isFull || appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
             return (
-              <View key={`section-${section.key}-${index}`}
-                style={styles.SectionContainer}
-                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <HowToPlayTile />
+              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
+                {renderSectionHeader(section)}
+                {renderSectionBody(section)}
               </View>
             )
           }
