@@ -103,6 +103,40 @@ export const homeConfigDefault = {
   },
   "sections": [
     {
+      "key": "HOW_TO_PLAY",
+      "order": 0.9,
+      "mainTitle": "",
+      "subTitle": "",
+      "mainTitleStyle": null,
+      "subTitleStyle": null,
+      "sectionRedirection": {
+        "redirectionAvailable": false,
+        "redirectionText": "",
+        "redirectionTextStyle": null,
+        "redirectionContainerStyle": null,
+        "deeplinkParams": {
+          "redirectionType": "",
+          "redirectionParams": {
+            "browserHeaderName": "",
+            "redirectionUrl": "",
+            "browserRedirection": "",
+            "extraParams": {}
+          }
+        }
+      },
+      "isHorizontal": false,
+      "itemsPerRow": 1,
+      "itemWidth": 360,
+      "itemHeight": 75,
+      "itemShadow": false,
+      "marginRight": 0,
+      "marginBottom": 0,
+      "showTitle": false,
+      "buttonTextStyle": null,
+      "itemsKey": "homeHowToPlay",
+      "items": []
+    },
+    {
       "key": "RECENTLY_PLAYED",
       "order": 1,
       "mainTitle": "Recently Played",
@@ -596,8 +630,8 @@ export const homeConfigDefault = {
       "isHorizontal": true,
       "showCustomScrollbar": true,
       "itemsPerRow": 0,
-      "itemWidth": 280,
-      "itemHeight": 240,
+      "itemWidth": 240,
+      "itemHeight": 135,
       "itemShadow": false,
       "marginRight": 16,
       "marginBottom": 16,
