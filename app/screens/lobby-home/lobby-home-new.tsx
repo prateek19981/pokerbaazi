@@ -1,5 +1,16 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, View, NativeModules, ScrollView, Text, FlatList, Animated, RefreshControl, StatusBar } from 'react-native'
+import {
+  Alert,
+  Animated,
+  BackHandler,
+  FlatList,
+  NativeModules,
+  RefreshControl,
+  ScrollView,
+  StatusBar,
+  Text,
+  View,
+} from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
@@ -7,21 +18,32 @@ import { ImageStyle } from 'react-native-fast-image'
 import {
   AudioPlayerComponent,
   CustomImage,
-  HeaderAddCashButton,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
   CustomImageBackground,
   CustomScrollBar,
   CustomTouchableOpacity,
-  LeaderboardDailyWinnings,
   FTDBonusTileView,
-  HowToPlayTile,
-  UpdateUsernameTileView,
-  SngListCompact,
+  HeaderAddCashButton,
+  IconHeader,
+  LeaderboardDailyWinnings,
+  Nudge,
   RecentlyPlayedGames,
+  ScreenHeader,
+  SngListCompact,
+  UpdateUsernameTileView,
 } from '@components'
-import { AppHaptics, CustomSvg, deeplinkNavigate, Device, images, initBranch, Storage, TRACK_EVENTS, trackCustomEventFirebase, trackScreenView, AudioPlayer } from '@utils'
+import {
+  AppHaptics,
+  AudioPlayer,
+  CustomSvg,
+  deeplinkNavigate,
+  Device,
+  images,
+  initBranch,
+  Storage,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackScreenView,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -29,7 +51,7 @@ import { Sentry } from '@services'
 
 import SectionRedirection from './assets/section-redirection.svg'
 
-import { makeStyles, HOME_BANNERS_MARGIN_H } from './lobby-home-new.styles'
+import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home-new.styles'
 import { LangToggle } from './components/lang-toggle/lang-toggle'
 
 export interface LobbyHomeNewProps {
@@ -338,7 +360,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       return (
         <View style={styles.SectionBannersScrollableVerticalView}>
           {
-            section.items.map((item, index) => {
+            section?.items?.map((item, index) => {
               return (
                 <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
                   {renderItem({ item, index }, section)}
