@@ -26,6 +26,7 @@ const CashGameItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const store = useStores()
   const navigation = useNavigation()
   const { blinds, buyIn, miniGamesTypeId, startGameTime, winLoss, internalRef, setSelectedInternalRef, gameName, setGameType } = props
   const isZoomGame = gameName === 'zoom'
@@ -36,6 +37,7 @@ const CashGameItem = (props) => {
     stakes = convertNumberToCommasKLC(smallBlind, true, false, false, false) +
       "/" + convertNumberToCommasKLC(bigBlind, true, false, false, false)
   }
+  const [smallBlind, bigBlind] = blinds?.toString().split("/");
 
   const onItemPress = () => {
     setSelectedInternalRef(internalRef)
@@ -65,13 +67,13 @@ const CashGameItem = (props) => {
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
             <CustomImage style={styles.CashImage} source={images['image_cash']}/>
-            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)} ({store.PokerTables.getFormattedBalance(buyIn, bigBlind, false, true)})</Text>
           </View>
           <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={styles.RowCenter}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
             <SVG/>
           </View>
           <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
