@@ -604,6 +604,7 @@ export const homeConfigDefault = {
     {
       "key": "LEARN_VIDEOS",
       "order": 14,
+      "newUserOrder": 3.5,
       "mainTitle": "📖 Learn Poker",
       "subTitle": "Powered By Poker School",
       "mainTitleStyle": null,
