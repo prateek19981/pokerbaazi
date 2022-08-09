@@ -12,8 +12,6 @@ import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
-const screenId = 'PokerModalRemoveChips'
-
 const RemoveChipsModalComponent = memo(
   forwardRef((props: RemoveChipsModalProps, ref) => {
     const { onModalHide, removeChipsData, onPress } = props
@@ -97,7 +95,7 @@ const RemoveChipsModalComponent = memo(
 
     const handleOkButton = () => {
       if (!removeChipsState) {
-        const maxChips = +sliderData.sliderContent - sliderData.gameMinBuyIn
+        const maxChips = userStake - (+sliderData.sliderContent - sliderData.gameMinBuyIn)
         onPress(removeChipsState, maxChips)
       }
       hide()

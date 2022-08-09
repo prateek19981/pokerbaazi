@@ -63,13 +63,13 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     const onReJoinPress = async () => {
       if (gameState.state.isAutoSitout) {
         if (table?.newGameEngine) {
-          table.reJoinZoomTable()
+          await table.reJoinTable()
         } else {
           await table.c.showNoBalancePopUp(gameState.state.userSeatId)
         }
       } else {
         if (table?.newGameEngine) {
-          table.reJoinZoomTable()
+          await table.reJoinTable()
         } else {
           await table.c.userSitOut(false, 1)
         }
