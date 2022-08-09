@@ -163,6 +163,7 @@ async function enquireUser() {
     choices: [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
       { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
+      { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ],
   }, {
     type: 'list',
@@ -212,19 +213,25 @@ async function saveChanges() {
     const packageFileJson = JSON.parse(fs.readFileSync(packageFile))
     const packageLockJson = JSON.parse(fs.readFileSync(packageLock))
     const historyFileJson = JSON.parse(fs.readFileSync(historyFile))
+    const deployJson = JSON.parse(fs.readFileSync(deployFile))
 
     const isRelease = config.type === 'release'
     const isHard = config.mode === 'hard'
+    const deployBoth = config.mode === 'both'
 
     const deployedVersion =
       (config.version + '+') +
       (config.type + '.') +
-      (config.mode) +
+      (deployBoth ? 'soft' : config.mode) +
       (config.force ? '.force' : '')
 
     packageFileJson.version = deployedVersion
     packageLockJson.version = deployedVersion
     packageLockJson.packages[""].version = deployedVersion
+
+    if(!isHard){
+      deployJson.hardMandatory[config.type] = deployBoth
+    }
 
     const update = {
       time,
@@ -243,6 +250,7 @@ async function saveChanges() {
     await refreshFile(historyFile, historyFileJson)
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
+    await refreshFile(deployFile, deployJson)
 
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
