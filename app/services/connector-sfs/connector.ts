@@ -659,6 +659,7 @@ export class SfsConnector extends SfSBaseConnector {
       [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
       [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
       [CONSTANTS.LOBBY_TOPUP_REQUEST]: topUp,
+      [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut
     }
   }
 

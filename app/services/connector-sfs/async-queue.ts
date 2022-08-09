@@ -1,5 +1,7 @@
+import { Logger } from '@baazi-games/rn-services-logger'
+
 class Queue {
-  private items: any[]
+  protected items: any[]
   constructor() {
     this.items = []
   }
@@ -19,30 +21,45 @@ class Queue {
 
 export default class AsyncQueue extends Queue {
   private pendingPromise: boolean
+  private timer: NodeJS.Timeout
   constructor() {
     super()
     this.pendingPromise = false
+    this.timer = null
   }
 
-  enqueue(action) {
+  enqueue(action, roomId) {
+    Logger.log(`Adding join room request for ${roomId} to queue`)
     return new Promise((resolve, reject) => {
-      this._enqueue({ action, resolve, reject })
+      this._enqueue({ action, resolve, reject, roomId })
       this.dequeue()
     })
   }
 
   async dequeue() {
+    Logger.log(`Value of pending promise dequeue start - ${this.pendingPromise}`)
+    Logger.log(`RoomId - ${this.items
+      .map((id) => id.roomId)
+      .join(', ')}\``)
     if (this.pendingPromise) return false
 
     const item = this._dequeue()
+    Logger.log(`Dequeued item -${item.roomId}`)
 
     if (!item) return false
 
     try {
+      // TODO: REMOVE THIS ONCE JOIN ROOM RESOLVED PROMISE NOT REACHING HERE
+      this.timer = setTimeout(() => {
+        throw new Error('Timeout')
+      }, 5000)
       this.pendingPromise = true
-      const payload = await item.action(this)
+      const payload = await item.action()
+      Logger.log(`Request success for roomId in dequeue - ${item.roomId}`)
       this.pendingPromise = false
+      clearTimeout(this.timer)
       item.resolve(payload)
+      Logger.log(`Item resolved for roomId - ${item.roomId} - ${this.pendingPromise}`)
     } catch (e) {
       this.pendingPromise = false
       item.reject(e)

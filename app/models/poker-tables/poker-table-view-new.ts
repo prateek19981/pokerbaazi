@@ -627,7 +627,9 @@ const pokerTableModelHooks = (self) => ({
           // yield self.connector.joinRoomRequest(self.roomId)
         } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
-            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId))
+            Logger.log(`Adding ${self.roomId} to queue`)
+            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId), self.roomId)
+            Logger.log(`Room Joined - ${self.roomId}`)
           } else {
             self.connector.connected = false
             self.connect()
@@ -808,30 +810,34 @@ const pokerTableEventActions = (self) => ({
     self.eventQueueManager.emit('model', 'table-player-status', unReserveSeatState)
   },
 
-  reJoinZoomTable() {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-
-    if (self.sitOutAmount === 0 || self.userKickedOut) {
+  async reJoinTable() {
+    if (self.c.roomProperties.gameType === 'Zoom') {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      const zoomBuyIn = {
-        smallBlind: zoomLobbyProperties.smallBlind,
-        bigBlind: zoomLobbyProperties.bigBlind,
-        tableId: self.id,
-        maxBuyIn: zoomLobbyProperties.maxBuyIn,
-        minBuyIn: zoomLobbyProperties.minBuyIn,
-        roomName: zoomLobbyProperties.lobbyName,
-        serverAddress: zoomLobbyProperties.lobbyAddress,
-        sitOutRefId: self.userKickedOut ? null : self.sitOutRefId,
-        prevUniquePlayerId: self.uniquePlayerId
+
+      if (self.sitOutAmount === 0 || self.userKickedOut) {
+        const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        const zoomBuyIn = {
+          smallBlind: zoomLobbyProperties.smallBlind,
+          bigBlind: zoomLobbyProperties.bigBlind,
+          tableId: self.id,
+          maxBuyIn: zoomLobbyProperties.maxBuyIn,
+          minBuyIn: zoomLobbyProperties.minBuyIn,
+          roomName: zoomLobbyProperties.lobbyName,
+          serverAddress: zoomLobbyProperties.lobbyAddress,
+          sitOutRefId: self.userKickedOut ? null : self.sitOutRefId,
+          prevUniquePlayerId: self.uniquePlayerId
+        }
+        self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
+      } else {
+        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+          buyInAmount: self.sitOutAmount,
+          roomName: zoomLobbyProperties.lobbyName,
+          reJoin: true,
+          uniquePlayerId: self.sitOutRefId,
+        })
       }
-      self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
     } else {
-      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
-        buyInAmount: self.sitOutAmount,
-        roomName: zoomLobbyProperties.lobbyName,
-        reJoin: true,
-        uniquePlayerId: self.sitOutRefId,
-      })
+      return await self.c.userSitOut(false, 2, null, self.roomId)
     }
   },
 
@@ -878,8 +884,12 @@ const pokerTableEventActions = (self) => ({
   },
 
   async userSitOut(doSitOut, sitOutType) {
-    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-    return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+    if (self.c.roomProperties.gameType === 'Zoom') {
+      const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+    } else {
+      return await self.c.userSitOut(doSitOut, sitOutType, null, self.roomId)
+    }
   },
 
   async getUserTopUpAvailability(seatId, isOverride) {

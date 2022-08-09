@@ -542,7 +542,8 @@ const zoomTableMainActions = (self) => ({
       const zoomLobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
       Logger.info('going to call joinRoomRequest')
-      yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      const value = yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
+      Logger.log(`${value} -joinZoomLobby function`)
       Logger.info('joinRoomRequest called successfully')
     }
   }),
@@ -571,9 +572,9 @@ const zoomTableMainActions = (self) => ({
         })
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
-        const onRoomJoined = ({ _roomName }) => {
+        const onRoomJoined = async ({ _roomName }) => {
           if (_roomName === roomName) {
-            zoomLobbyConnector.joinZoomGameRequest({
+            const v = await zoomLobbyConnector.joinZoomGameRequest({
               buyInAmount,
               roomName,
               reJoin,
@@ -581,10 +582,13 @@ const zoomTableMainActions = (self) => ({
               joinSimilar,
               prevUniquePlayerId,
             })
+            console.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
           }
         }
         zoomLobbyConnector.once('room_joined', onRoomJoined)
-        yield zoomLobbyConnector.joinRoomRequest(roomName)
+        console.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
+        const value = yield zoomLobbyConnector.joinRoomRequest(roomName)
+        console.log(`${value} - value in JOINZOOMGAMEREQUEST`)
       }
     } catch (e) {
       Logger.log(e, 'Error in Joining game')
