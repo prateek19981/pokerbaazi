@@ -19,6 +19,9 @@ const HandRecord = props => {
   const styles = makeStyles(colors, isDark)
 
   const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const store = useStores();
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind]= (blinds || '').toString().split("/");
   const SVG = winLoss > 0 ? UpArrow : DownArrow
 
   const getWinType = () => {
@@ -49,7 +52,7 @@ const HandRecord = props => {
         <OverlapCardHolder cards={[playerCards]} />
         <View>
           <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
             <SVG />
           </View>
           <Text style={styles.PostionText}>{getWinType()}</Text>
