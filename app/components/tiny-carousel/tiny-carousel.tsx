@@ -12,7 +12,6 @@ import { CustomImage } from '../custom-image'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 
 import { styles } from './tiny-carousel.styles'
-import { HowToPlayTile } from '../how-to-play-tile-view'
 import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 
 export interface TinyCarouselProps {
@@ -49,8 +48,9 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const { howToPlayPokerTileConfig, leaderboardConfig } = store.AppStaticConfigStore
   if (showLbOrHowToPlay) {
     const { appSessionCount } = store.AppStateStore
-    if (appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
-      banners = [{ itemType: 'HOW_TO_PLAY' }].concat(tournamentBanners)
+    if (appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3) && store?.AppConfigStore?.homeHowToPlay) {
+      const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
+      banners = homeHowToPlayBanners.concat(tournamentBanners)
     } else if (leaderboardConfig?.showBannerOnCashListing) {
       banners = [
         { itemType: LEADERBOARD_TYPE[0] },
@@ -61,9 +61,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   }
 
   const renderTinyItem = ({ item }) => {
-    if (showLbOrHowToPlay && item?.itemType === 'HOW_TO_PLAY') {
-      return <HowToPlayTile />
-    } else if (showLbOrHowToPlay && leaderboardConfig?.showBannerOnCashListing && LEADERBOARD_TYPE.includes(item?.itemType)) {
+    if (LEADERBOARD_TYPE.includes(item?.itemType)) {
       return (
         <View style={styles.LeaderboardView}>
           <LeaderboardDailyWinningsCashList leaderboardType={item?.itemType}/>
