@@ -243,11 +243,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const renderItem = useCallback(({ item }, section) => {
 
-    if (
-      section.key === "LEARN_VIDEOS" &&
-      item.redirectionParams?.extraParams?.lang &&
-      item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage
-    ) {
+    if (item.redirectionParams?.extraParams?.lang && item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage) {
       return null
     }
 
@@ -445,7 +441,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             ? <CustomTouchableOpacity
               onPressIn={onPressIn}
               onPressOut={onPressOut}
-              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
+              onPress={() => {
+                if (section.key === 'SIT_AND_GO') {
+                  trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+                    { screenName: store.NavigationState.currentRouteName }
+                  )
+                }
+                navigateTo(section.sectionRedirection.deeplinkParams, section.key)
+              }}
             >
               <Animated.View
                 style={[

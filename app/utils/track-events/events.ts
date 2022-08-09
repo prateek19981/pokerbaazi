@@ -176,5 +176,10 @@ export const TRACK_EVENTS = {
   POKER_TABLE_SCREEN_NAME: "PokerTable",
   CAMPAIGN_DETAILS: "campaign_details",
 
+  LEADERBOARD_TILE_CLICKED: "leaderboard_tile_clicked",
+  SNG_COMPACT_LIST_TOURNEY_CLICKED: "sng_compact_list_tourney_clicked",
+  SNG_COMPACT_LIST_VIEW_ALL_CLICKED: "sng_compact_list_view_all_clicked",
+  FLASH_COMPACT_LIST_ITEM_CLICKED: "flash_compact_list_item_clicked",
+
   ...TRACK_EVENTS_SCHOOL
 }

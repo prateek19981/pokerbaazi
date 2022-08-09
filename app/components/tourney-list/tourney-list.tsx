@@ -191,7 +191,18 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === -2) {
-      return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
+      return (
+        <SngListComponent
+          styles={styles}
+          colors={colors}
+          onHeaderPress={() => {
+            trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+              { screenName: store.NavigationState.currentRouteName }
+            )
+            navigation.navigate('HomeSitAndGo')
+          }}
+        />
+      )
     } else {
       return getSectionTitle(item.itemType)
     }

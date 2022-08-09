@@ -11,7 +11,7 @@ import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
 
 import { makeStyles } from './sng-list-compact.styles'
-import { AudioPlayer } from '@utils'
+import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { LOBBY_TYPE } from '@constants'
 
 interface SngListCompactProps {
@@ -58,6 +58,13 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const onTourneyPress = useRef(tourney => {
     AudioPlayer.playClickSound()
+    trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_TOURNEY_CLICKED, store.AuthStore,
+      {
+        tourneyName: tourney.tourneyName || "",
+        tourneyId: tourney.tourneyId || "",
+        screenName: store.NavigationState.currentRouteName
+      }
+    )
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
@@ -72,6 +79,11 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const onViewAllSng = () => {
     AudioPlayer.playClickSound()
+    trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+      {
+        screenName: store.NavigationState.currentRouteName
+      }
+    )
     navigation.navigate('HomeSitAndGo')
   }
 
