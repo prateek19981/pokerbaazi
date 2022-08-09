@@ -172,5 +172,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: Device.screenWidth - 40,
+    borderRadius: 16,
+    marginVertical: 8,
+  } as ViewStyle,
 })
