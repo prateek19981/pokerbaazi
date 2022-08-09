@@ -63,16 +63,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.greyCC : colors.palette.greyD4D,
   } as TextStyle,
 
-  FindingLottie: {
-    height: 70,
-    width: 70,
+  FlashIcon: {
+    marginBottom: 8,
   },
 
-  FindingLottieContainer: {
-    transform: [{ scaleX: -1 }],
+  FlashIconText: {
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 14,
+  } as TextStyle,
+
+  FlashIconContainer: {
     height: 106,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 16,
+    marginLeft: 24,
   } as ViewStyle,
 })

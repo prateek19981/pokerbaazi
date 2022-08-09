@@ -10,9 +10,7 @@ import { countOccurrences } from '@utils'
 import { makeStyles } from './flash-game-list-compact.styles'
 import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
 import { CustomScrollBar } from '../../../custom-scroll-bar'
-import findingOpponents
-  from '../../../../screens/poker-tables/poker-modals/poker-modal-finding-opponents/assets/finding-opponent-lottie.json'
-import { LottieView } from '../../../lottie-view'
+import FlashIcon from './assets/flash.svg'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -24,8 +22,9 @@ interface SngListCompactProps {
 const HeaderComponent = (props: any) => {
   const { styles } = props
   return (
-    <View style={styles.FindingLottieContainer}>
-      <LottieView speed={1.2} loop={false} autoPlay={true} source={findingOpponents} style={styles.FindingLottie} />
+    <View style={styles.FlashIconContainer}>
+      <FlashIcon style={styles.FlashIcon} width={30} height={30} />
+      <Text style={styles.FlashIconText}>Try Flash</Text>
     </View>
   )
 }
@@ -79,8 +78,8 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   return (
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
-        <Text style={styles.SectionMainTitle}>⚡ Try Flash</Text>
-        <Text style={styles.SectionSubTitle}>Fold & switch to new table instantly</Text>
+        <Text style={styles.SectionMainTitle}>⚡ Fold & switch to new table instantly</Text>
+        {/* <Text style={styles.SectionSubTitle}>Fold & switch to new table instantly</Text> */}
       </View>
       <View style={styles.SectionBannerContainer}>
         <AnimatedFlatList
