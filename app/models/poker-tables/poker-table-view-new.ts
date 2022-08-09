@@ -627,7 +627,9 @@ const pokerTableModelHooks = (self) => ({
           // yield self.connector.joinRoomRequest(self.roomId)
         } else {
           if (self.connector.connected && self.connector.sfs.isConnected) {
-            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId))
+            Logger.log(`Adding ${self.roomId} to queue`)
+            yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId), self.roomId)
+            Logger.log(`Room Joined - ${self.roomId}`)
           } else {
             self.connector.connected = false
             self.connect()
