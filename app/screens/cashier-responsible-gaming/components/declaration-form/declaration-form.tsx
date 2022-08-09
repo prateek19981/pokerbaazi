@@ -13,6 +13,7 @@ import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SnackbarStatus } from '
 import { ERROR_CODES } from '../../../../services/account-api/network/api-error-code'
 
 import { makeStyles } from './declaration-form.styles'
+import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up'
 
 export interface DeclarationFormProps {}
 
@@ -60,7 +61,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
     store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData()
   }
 
-  const onSubmit = async () => {
+  const updateDepositLimit = async () => {
     setLoading(true)
     const { isSuccess, error } = await store.ResponsibleGamingStore.DepositLimitStore.updateDepositLimit()
     if (isSuccess) {
@@ -82,6 +83,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
           status: DIALOG_STATE.FAILURE,
           header: 'accountApi.coolDownPeriodHeader',
           message: 'accountApi.pendingRequestToIncreaseDepositLimit',
+          backdropPressDisabled: true,
           buttons: [{
             actionText: 'OKAY',
             action: closeDeclarationForm,
@@ -92,6 +94,24 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
       }
     }
     setLoading(false)
+  }
+
+  const showIncreaseLimitConfirmPopup = () => {
+    store.ToasterStore.showDialogWithView({
+      status: DIALOG_STATE.REQUESTED,
+      header: 'responsibleGaming.confirmLimitChangesHeader',
+      buttons: [
+        {
+          actionText: 'CANCEL',
+          style: { button: styles.CancelButton, text: styles.CancelText },
+        },
+        {
+          actionText: 'AGREE',
+          action: updateDepositLimit,
+        },
+      ],
+      renderCustomView: () => <PopUpForDepositLimitChanges/>,
+    })
   }
 
   const updatedLimitsKeys = Object.keys(updatedLimits)
@@ -134,7 +154,7 @@ export const DeclarationForm: React.FunctionComponent<DeclarationFormProps> = ob
         <CardView style={styles.FooterContainer}>
           <CustomTouchableOpacity
             disabled={!acceptedTerms}
-            onPress={onSubmit}
+            onPress={showIncreaseLimitConfirmPopup}
             style={[styles.ButtonContainer, !acceptedTerms && styles.DisableButton]}
           >
             <Text style={styles.ButtonText}>CONFIRM</Text>
