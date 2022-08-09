@@ -9,6 +9,8 @@ const __dirname = path.dirname('./') + '/new-poker-base'
 const packageFile = path.resolve(__dirname, '../package.json')
 const packageLock = path.resolve(__dirname, '../package-lock.json')
 const historyFile = path.resolve(__dirname, '../app/config/history.json')
+const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
+const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 
 const VERSION_BUMP = 'patch'
@@ -245,7 +247,7 @@ async function saveChanges() {
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
 
     process.stdout.write(chalk.bold('  Working, please wait '))
-    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${buildGradleFile}"`)
+    await execCommand(`git add "${historyFile}" "${packageFile}" "${packageLock}" "${deployFile}" "${deployScript}" "${buildGradleFile}"`)
     await execCommand(`git commit --no-verify -m "${COMMIT_MSG.replace('$VERSION$', deployedVersion)}"`)
     if (isRelease) {
       await execCommand(`git tag -a ${deployedVersion} -m ${config.changes.reduce((res, change) => `${res}' * ${change}\n'`, '')}`)
