@@ -31,22 +31,19 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const navigateToTableNavigator = (item?) => {
-    navigation.navigate('SwitchTabs', {
-      screen: 'PokerTableMain',
-      params: {
-        openTableIds: [item && {
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: item.tourneyId,
-          gameType: item.gameId,
-          lobbyId: item.lobbyId,
-          serverUrl: item.serverUrl,
-          gameId: item.gameId,
-          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }],
-        disableAnimation: true
-      }
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [item && {
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: item.tourneyId,
+        gameType: item.gameId,
+        lobbyId: item.lobbyId,
+        serverUrl: item.serverUrl,
+        gameId: item.gameId,
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+      }],
+      disableAnimation: true
     })
   }
 

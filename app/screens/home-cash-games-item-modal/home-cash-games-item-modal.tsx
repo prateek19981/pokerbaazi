@@ -119,9 +119,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     } else {
       navigation.goBack()
 
-      navigation.navigate('SwitchTabs', {
-        screen: 'PokerTableMain',
-        params: {
+      navigation.navigate('PokerTableMain',
+        {
           openTableIds: [item && {
             id: item.id,
             roomId: item.roomId,
@@ -135,8 +134,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
             gameTitle
           }],
           disableAnimation: true,
-        }
-      })
+        })
     }
   }
 

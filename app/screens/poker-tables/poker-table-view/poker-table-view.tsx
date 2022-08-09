@@ -123,7 +123,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       }
 
       if (
-        table.isEventQueueEnabled &&
         table.isReady &&
         !table.isActive &&
         !store.PokerTables.isJoinSimilarInProgress
@@ -137,9 +136,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = obse
       if (
         (!table.isReady ||
           (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
-          (table.isEventQueueEnabled &&
-            (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) &&
-            params.timestamp))
+          (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
       ) {
         table.eventQueueManager.addEventToQueue(event, params)
       } else {

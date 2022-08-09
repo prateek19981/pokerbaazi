@@ -168,7 +168,7 @@ export const palette = {
   grey21: '#212426',
   grey9A: '#9D9A9A',
   grey42: 'rgb(43,58,66)',
-  grey83: '#828683',
+  // grey83: '#828683',
   greyA2: '#A2A5AA',
   grey4F: '#4F5266',
   grey4F4F: '#4F4F4F',

@@ -13,7 +13,6 @@ import HandHistoryIcon from './assets/hand-history.svg'
 import SettingsIcon from './assets/settings-icon.svg'
 
 import { SocialMediaIcons } from './components/social-media-icons'
-import { DebugItems } from './components/debug-items'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
@@ -71,7 +70,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
       <Divider style={styles.Divider} />
 
       <ScrollView {...props}>
-        <CustomTouchableOpacity style={styles.Button} onPress={() => {
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={() => {
           onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
           Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
         }}>
@@ -79,49 +78,49 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text style={styles.MenuItemText}>My Profile</Text>
         </CustomTouchableOpacity>
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('Cashier')}>
             <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Cashier</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('CashierOffers')}>
             <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Deposit Offers</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && rewardsConfig.rewardsEnabled && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('Rewards')}>
             <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Rewards 2.0</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('DrawerMyCareer')}>
             <Icon name={'lobby-drawer-my-career'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Career</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
             <Icon name={'lobby-drawer-my-transactions'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Transactions</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
             <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>My Tickets</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}>
             <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
             <Text style={styles.MenuItemText}>Leaderboards</Text>
           </CustomTouchableOpacity>
         )}
         {Device.isFull && (
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
             <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>Hand History</Text>
           </CustomTouchableOpacity>
@@ -129,28 +128,28 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {Device.isSchool && (
           <>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('Cashier')}
             >
               <Icon name={'footer-cashier-inactive'} size={20} style={styles.MenuIconColor} />
               <Text style={styles.MenuItemText}>Cashier</Text>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('PokerSchoolCourses')}
             >
               <Icon name={'footer-courses-inactive'} size={20} style={styles.MenuIconColor} />
               <Text style={styles.MenuItemText}>Courses</Text>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('PokerSchoolFeeds')}
             >
               <Icon name={'footer-feeds-inactive'} size={20} style={styles.MenuIconColor} />
               <Text style={styles.MenuItemText}>Video Feed</Text>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('PokerSchoolLearning')}
             >
               <Icon name={'footer-learning-inactive'} size={20} style={styles.MenuIconColor} />
@@ -159,21 +158,21 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </>
         )}
         <CustomTouchableOpacity
-          style={styles.Button}
+          style={styles.MenuItem}
           onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
         >
           <Icon name={'certificate'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>RNG Certificate</Text>
         </CustomTouchableOpacity>
         <CustomTouchableOpacity
-          style={styles.Button}
+          style={styles.MenuItem}
           onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}
         >
           <Icon name={'fair-play'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Baazi Fair Play</Text>
         </CustomTouchableOpacity>
         {(Device.isFree || Device.isFull) &&
-          <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+          <CustomTouchableOpacity style={styles.MenuItem} onPress={() => onPressNavigateToScreen('More')}>
             <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
             <Text style={styles.MenuItemText}>{'Settings & More'}</Text>
           </CustomTouchableOpacity>
@@ -181,14 +180,14 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         {Device.isFree && (
           <>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' })}
             >
               <Icon name={'table-hands'} size={20} style={styles.MenuIconColor} />
               <Text style={styles.MenuItemText}>How To Play Poker</Text>
             </CustomTouchableOpacity>
             <CustomTouchableOpacity
-              style={styles.Button}
+              style={styles.MenuItem}
               onPress={() =>
                 Linking.openURL(config.POKERBAAZI_SCHOOL_PLAY_STORE).then(() => {})
               }
@@ -200,7 +199,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
         )}
         {(Device.isFree || Device.isSchool) && (
           <CustomTouchableOpacity
-            style={styles.Button}
+            style={styles.MenuItem}
             onPress={() =>
               onPressNavigateToScreen('BrowserView', {
                 uri: config.TERMS_OF_USE_FREE,
@@ -213,9 +212,7 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           </CustomTouchableOpacity>
         )}
 
-        <DebugItems navigateToScreen={onPressNavigateToScreen}/>
-
-        <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
+        <CustomTouchableOpacity style={styles.MenuItem} onPress={onPressLogout} >
           <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
           <Text style={styles.MenuItemText}>Logout</Text>
         </CustomTouchableOpacity>
@@ -240,6 +237,11 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
           <Text style={styles.HelpText}>Helpdesk</Text>
           <Icon style={styles.HelpArrow} name={'lobby-drawer-arrow'} size={10} />
         </View>
+      </CustomTouchableOpacity>
+      <CustomTouchableOpacity onPress={() => {
+        navigation.dispatch(DrawerActions.closeDrawer())
+        navigation.navigate('AppDebug')
+      }}>
         <View style={styles.AppVersionContainer}>
           <Text style={styles.AppVersionText}>App Version: {getDisplayVersion()}</Text>
           {Device.isIOS &&
@@ -252,12 +254,12 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
               <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
             </View>
           }
-          {Device.isDebug && isHermes && (
+          {!Device.isRelease && isHermes && (
             <View style={styles.AppVersionLogoContainer}>
               <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
             </View>
           )}
-          {Device.isDebug &&
+          {!Device.isRelease &&
             <View style={styles.AppVersionLogoContainer}>
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
             </View>

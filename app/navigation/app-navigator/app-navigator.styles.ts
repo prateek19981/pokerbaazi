@@ -11,8 +11,8 @@ export const mainScreenConfig: NativeStackNavigationOptions = {
 
 export const modalConfig: NativeStackNavigationOptions = {
   animation: Device.isIOS ? 'slide_from_bottom' : 'default',
-  presentation: Device.isIOS ? 'modal' : 'push',
-  stackAnimation: Device.isIOS ? 'default' : 'fade',
+  presentation: Device.isIOS ? 'modal' : 'transparentModal',
+  // stackAnimation: Device.isIOS ? 'default' : 'fade',
   headerShown: false,
   contentStyle: { backgroundColor: 'transparent' },
 }
@@ -22,8 +22,8 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
 }
 
 export const baseModalConfig: NativeStackNavigationOptions = {
-  presentation: Device.isIOS ? 'modal' : 'push',
-  stackAnimation: Device.isIOS ? 'default' : 'fade',
+  presentation: Device.isIOS ? 'modal' : 'transparentModal',
+  // stackAnimation: Device.isIOS ? 'default' : 'fade',
   headerShown: false,
   contentStyle: { backgroundColor: 'transparent' },
 }

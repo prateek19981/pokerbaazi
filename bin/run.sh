@@ -89,5 +89,5 @@ elif [[ $1 == 'android' ]]; then
 
 fi
 
-echo "$ARCH npx react-native $COMMAND"
-eval "$ARCH npx react-native $COMMAND"
+echo "${ARCH}npx react-native ${COMMAND}"
+eval "${ARCH}npx react-native ${COMMAND}"

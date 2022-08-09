@@ -39,6 +39,7 @@ export const useLoginCredentials = () => {
           addLoginEvent(SignInMethods.SignInCredentials)
           const { biometricsConfig } = store.AppStaticConfigStore
           biometricsConfig?.enabled && enableBiometricsOnLogin(onEnableBiometrics)
+          navigation.navigate('HomeNavigator')
         } else {
           setLoading(false)
         }

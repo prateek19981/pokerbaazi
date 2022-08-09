@@ -3,7 +3,6 @@ import { StatusBar, Text, View } from 'react-native'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 
@@ -47,7 +46,6 @@ const LobbyMenu = createDrawerNavigator()
 const LobbyTabs = createBottomTabNavigator()
 const LobbySchoolTabs = Device.isSchool ? createBottomTabNavigator() : null
 const LobbyFreeTabs = Device.isFree ? createBottomTabNavigator() : null
-const SwitchTabs = createMaterialTopTabNavigator()
 const GuestStack = createNativeStackNavigator()
 const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 const DebugStack = Device.isDebug ? createNativeStackNavigator() : null
@@ -554,27 +552,6 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
   )
 })
 
-const SwitchTabsNavigator = observer((props) => {
-  const { colors } = useTheme()
-  let stackNavigatorComponent = LobbyStackNavigator
-  if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
-  else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
-
-  return (
-    <SwitchTabs.Navigator
-      screenOptions={{ lazy: false, swipeEnabled: false }}
-      backBehavior={'none'}
-      // removeClippedSubviews={false}
-      tabBar={() => null}
-      sceneContainerStyle={{ backgroundColor: colors.headerColor }}
-      {...props}
-    >
-      <SwitchTabs.Screen name='HomeNavigator' component={stackNavigatorComponent}/>
-      <SwitchTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain}/>
-    </SwitchTabs.Navigator>
-  )
-})
-
 const GuestStackNavigator = observer((props) => {
 
   const store = useStores()
@@ -642,27 +619,25 @@ const MainStackNavigator = observer((props) => {
     appOpenScript()
   }, [])
 
+  let stackNavigatorComponent = LobbyStackNavigator
+  if (Device.isFree) stackNavigatorComponent = LobbyFreeStackNavigator
+  else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
+
   return (
     <MainStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {!Device.isRelease && <>
+        <MainStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
+        <MainStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
+      </>}
       {!store.AuthStore.isLoggedIn ? (
         <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
-      ) : (
-        <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+      ) : (<>
+        <MainStack.Screen name='HomeNavigator' component={stackNavigatorComponent} options={styles.mainScreenConfig}/>
+        <MainStack.Screen name='PokerTableMain' component={Screens.PokerTableMain} options={styles.mainScreenConfig}/>
+      </>
       )}
     </MainStack.Navigator>
   )
 })
 
-const DebugTabsNavigator = (props) => {
-  return (
-    <DebugStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-      <DebugStack.Screen name='AppDebug' component={Screens.AppDebug} options={styles.mainScreenConfig}/>
-      <DebugStack.Screen name='Storybook' component={Storybook} options={styles.mainScreenConfig}/>
-      <DebugStack.Screen name='MainStack' component={MainStackNavigator} options={styles.mainScreenConfig}/>
-    </DebugStack.Navigator>
-  )
-}
-
-export const RootNavigator = Device.isDebug
-  ? DebugTabsNavigator
-  : MainStackNavigator
+export const RootNavigator = MainStackNavigator

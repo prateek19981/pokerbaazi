@@ -109,47 +109,13 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onPressUserInfo = () => {
     hide()
-    requestAnimationFrame(() => {
+    InteractionManager.runAfterInteractions(() => {
       navigation.navigate('HomeNavigator', {
         screen: 'DrawerMyInfo',
         params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
       })
     })
   }
-
-  const goBack = () => {
-    const navigationParams: any = {
-      from: 'PokerTable',
-    }
-    let screen = 'HomeCashGames'
-    if (gameState.state?.isFreeRollTourney) {
-      screen = 'HomePracticeGames'
-    } else if (gameState.state?.isSng) {
-      screen = 'HomeSitAndGo'
-    } else if (gameState.state?.isTourney) {
-      screen = 'HomeTourney'
-    } else if (gameState.state?.isPrivateTable) {
-      screen = 'HomePrivateGames'
-    } else if (gameState.state?.isPracticeGame) {
-      screen = 'HomePracticeGames'
-      navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
-    } else if (gameState.state?.isAllInFold) {
-      screen = 'HomeAllInOrFold'
-    } else {
-      navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
-    }
-    navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
-  }
-
-  useEffect(
-    () =>
-      navigation.addListener('beforeRemove', (e) => {
-        // Prevent default behavior of leaving the screen (if needed)
-        e.preventDefault()
-        goBack()
-      }),
-    [navigation],
-  )
 
   const onThemeSettingsPress = () => {
     hide()
@@ -275,7 +241,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
     clearGameState()
     if (store.PokerTables.openTables.length === 1) {
-      goBack()
+      navigation.goBack()
     }
   }
 
@@ -285,7 +251,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     } else {
       hide()
       InteractionManager.runAfterInteractions(() => {
-        goBack()
+        navigation.goBack()
       })
     }
   }

@@ -947,10 +947,6 @@ const pokerTableViews = (self) => ({
     ) // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get isEventQueueEnabled() {
-    return self.rootStore.PokerTables.isEventQueueEnabled
-  },
-
   get lobbyRoomName() {
     return joinedZoomLobby.get(self.zoomConfigId)?.lobbyName
   },

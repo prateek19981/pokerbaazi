@@ -1,8 +1,9 @@
 import { TouchableOpacityProps } from 'react-native'
+import { ReactNode } from 'react'
 
 export interface CustomTouchableOpacityProps extends TouchableOpacityProps {
   label?: string
   debounceDelay?: number
-  children?: Element[] | Element
+  children?: ReactNode[] | ReactNode
   isAnimated?: boolean
 }

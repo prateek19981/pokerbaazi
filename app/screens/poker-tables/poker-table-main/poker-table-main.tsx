@@ -163,7 +163,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current && blockerRef.current.hideButton()
-    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    // navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    navigation.navigate('LobbyNavigator')
   }).current
 
   const onActiveIndexChange = (index) => {

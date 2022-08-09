@@ -106,22 +106,19 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }, [store.HomeTourneysDetails.regMessage])
 
   const navigateToTableNavigator = (table?) => {
-    navigation.navigate('SwitchTabs', {
-      screen: 'PokerTableMain',
-      params: {
-        openTableIds: [table && {
-          id: table.id,
-          roomId: table.roomId,
-          serverId: table.serverId,
-          tourneyId: table.tourneyId,
-          gameType: table.gameId,
-          lobbyId: table.lobbyId,
-          serverUrl: table.serverUrl,
-          gameId: table.gameId,
-          gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
-        }],
-        disableAnimation: true
-      }
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [table && {
+        id: table.id,
+        roomId: table.roomId,
+        serverId: table.serverId,
+        tourneyId: table.tourneyId,
+        gameType: table.gameId,
+        lobbyId: table.lobbyId,
+        serverUrl: table.serverUrl,
+        gameId: table.gameId,
+        gameTitle: table.gameId ? GameVariants[table.gameId].toUpperCase() : ''
+      }],
+      disableAnimation: true
     })
   }
 

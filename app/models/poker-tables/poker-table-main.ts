@@ -254,10 +254,6 @@ const pokerTableMainActions = (self) => ({
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
 
-  setEventQueueEnabled: (value: boolean) => {
-    if (self.isEventQueueEnabled !== value) self.isEventQueueEnabled = value
-  },
-
   setLoadUserTables: (value: boolean) => {
     if (self.loadUserTables !== value) self.loadUserTables = value
   },
@@ -411,7 +407,6 @@ const pokerTableMainInstances = () => ({
   isTransitionComplete: false,
   isJoinSimilarInProgress: false,
   isFocused: false,
-  isEventQueueEnabled: false,
   loadUserTables: false,
 
   zoomLobbyName: '',

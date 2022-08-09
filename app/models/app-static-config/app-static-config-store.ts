@@ -120,7 +120,10 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig)
+    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
+    newBlocksEnabled: types.optional(types.boolean, false),
+    optionsOpen: types.optional(types.boolean, false),
+    logsEnabled: types.optional(types.boolean, false),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -192,6 +195,15 @@ export const AppStaticConfigModel = types
     },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
+    },
+    toggleNewBlocksEnabled: () => {
+      self.newBlocksEnabled = !self.newBlocksEnabled
+    },
+    toggleOptionsOpen: () => {
+      self.optionsOpen = !self.optionsOpen
+    },
+    toggleLogsEnabled: () => {
+      self.logsEnabled = !self.logsEnabled
     },
   }))
   .actions((self) => ({

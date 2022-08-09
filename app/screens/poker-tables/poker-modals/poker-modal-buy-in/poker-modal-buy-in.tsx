@@ -551,10 +551,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     messageCode?: BUY_IN_MESSAGE_CODE,
   ) => {
     if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-      await table.c.reserveSeatRequest(seatId, false, true)
+      await (table.c as any).reserveSeatRequest(seatId, false, true)
       const maxBuyIn = gameState.state.gameMaxBuyIn
       if (gameState.state.userStake > maxBuyIn) {
-        table.c.takeSeatRequest(seatId, maxBuyIn)
+        (table.c as any).takeSeatRequest(seatId, maxBuyIn, undefined)
         return
       }
     }

@@ -94,12 +94,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       {
         text: translate(`commonMessages.gotoMyTables`),
         onPress: () => {
-          navigation.navigate('SwitchTabs', {
-            screen: 'PokerTableMain',
-            params: {
-              openTableIds: null,
-              disableAnimation: true,
-            },
+          navigation.navigate('PokerTableMain', {
+            openTableIds: null,
+            disableAnimation: true,
           })
         },
       },

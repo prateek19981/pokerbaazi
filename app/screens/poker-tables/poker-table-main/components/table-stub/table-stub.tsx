@@ -15,7 +15,8 @@ export const TableStub: React.FunctionComponent = () => {
   const navigation = useNavigation()
 
   const onButtonPress = useRef(() => {
-    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
+    // navigation.navigate('HomeNavigator')
+    navigation.navigate('LobbyNavigator')
   }).current
 
   return (

@@ -56,22 +56,19 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
     if (Device.isIOS) {
       navigation.goBack()
     }
-    navigation.navigate('SwitchTabs', {
-      screen: 'PokerTableMain',
-      params: {
-        openTableIds: [{
-          id: item.id,
-          roomId: item.roomId,
-          serverId: item.serverId,
-          tourneyId: 1, // Not getting this
-          gameType: item.gameId,
-          lobbyId: item.lobbyId,
-          serverUrl: item.serverUrl,
-          gameId: item.gameId,
-          gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
-        }],
-        disableAnimation: true
-      }
+    navigation.navigate('PokerTableMain', {
+      openTableIds: [{
+        id: item.id,
+        roomId: item.roomId,
+        serverId: item.serverId,
+        tourneyId: 1, // Not getting this
+        gameType: item.gameId,
+        lobbyId: item.lobbyId,
+        serverUrl: item.serverUrl,
+        gameId: item.gameId,
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+      }],
+      disableAnimation: true
     })
   }
 

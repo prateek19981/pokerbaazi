@@ -363,10 +363,6 @@ const pokerTableViews = (self) => ({
       self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
-  get isEventQueueEnabled() {
-    return self.rootStore.PokerTables.isEventQueueEnabled
-  },
-
   get numberOfCards() {
     return GameVariantsCards[self.gameType]
   },

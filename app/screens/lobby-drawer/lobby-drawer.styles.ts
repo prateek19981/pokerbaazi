@@ -72,7 +72,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
-  Button: {
+  MenuItem: {
     flexDirection: 'row',
     marginLeft: 24,
     justifyContent: 'flex-start',
@@ -93,10 +93,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   HelpContainer: {
-    justifyContent: 'flex-end',
-    marginBottom: 24,
+    justifyContent: 'center',
+    // marginBottom: 24,
     alignItems: 'center',
-    height: 75,
+    height: 50,
     // backgroundColor: colors.palette.white
   } as ViewStyle,
 
@@ -135,6 +135,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignContent: 'center',
     justifyContent: 'center',
     marginTop: 12,
+    marginBottom: 24,
   } as ViewStyle,
 
   AppVersionLogoContainer: {
