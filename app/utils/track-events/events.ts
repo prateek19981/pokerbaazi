@@ -180,6 +180,7 @@ export const TRACK_EVENTS = {
   SNG_COMPACT_LIST_TOURNEY_CLICKED: "sng_compact_list_tourney_clicked",
   SNG_COMPACT_LIST_VIEW_ALL_CLICKED: "sng_compact_list_view_all_clicked",
   FLASH_COMPACT_LIST_ITEM_CLICKED: "flash_compact_list_item_clicked",
+  APP_LANGUAGE_CHANGED: "app_language_changed",
 
   ...TRACK_EVENTS_SCHOOL
 }
