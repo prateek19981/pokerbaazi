@@ -9,7 +9,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { GameVariants, LOBBY_ID } from '@constants'
-import { Logger } from '@services'
+import { Logger, Sentry } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
@@ -22,6 +22,7 @@ const items = [
 ]
 
 enum BUY_IN_MESSAGE_CODE {
+  SOMETHING_WENT_WRONG = 500,
   INSUFFICIENT_BALANCE = 101,
   SEAT_RESERVED,
   TABLE_LIMIT_EXCEEDED,
@@ -120,6 +121,10 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
           addCashButtonRef.current.setNativeProps({ display: 'none' })
           closeButtonRef.current.setNativeProps({ display: 'flex' })
           reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG) {
+          addCashButtonRef.current.setNativeProps({ display: 'none' })
+          closeButtonRef.current.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.somethingWentWrong') })
         }
       }
     }
@@ -550,49 +555,54 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     tableIndex: { current: number },
     messageCode?: BUY_IN_MESSAGE_CODE,
   ) => {
-    if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-      await table.c.reserveSeatRequest(seatId, false, true)
-      const maxBuyIn = gameState.state.gameMaxBuyIn
-      if (gameState.state.userStake > maxBuyIn) {
-        table.c.takeSeatRequest(seatId, maxBuyIn)
-        return
+    try {
+      if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+        await table.c.reserveSeatRequest(seatId, false, true)
+        const maxBuyIn = gameState.state.gameMaxBuyIn
+        if (gameState.state.userStake > maxBuyIn) {
+          table.c.takeSeatRequest(seatId, maxBuyIn)
+          return
+        }
       }
-    }
-    gameState.setState(table.roomId, { isBuyInOpen: true })
+      gameState.setState(table.roomId, { isBuyInOpen: true })
+      sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
+      sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
+      StatusBar.setHidden(false)
+      currGameState.current = gameState
+      buyInModalRef.current?.setIsLoading(true)
+      buyInModalRef.current?.show()
 
-    sharedComponents.tabs.current?.toggleTabTimer(tableIndex.current, true, 75)
-    sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
-    StatusBar.setHidden(false)
-    currGameState.current = gameState
-    buyInModalRef.current?.setIsLoading(true)
-    buyInModalRef.current?.show()
-
-    joinGameInPressed.current = false
-    buyInModalRef.current?.setReserveSeatMessage('')
-    if (gameState.state?.isPrivateTable) {
-      buyInModalRef.current?.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
-    } else {
-      buyInModalRef.current?.setPromoBalanceText('')
-    }
-
-    const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
-    const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
-    const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
-
-    const buyInPercent = cashGameBuyInPercent[key] ?? 100
-
-    if (!autoOpen && seatId >= 0 && table.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD) {
-      const buyInData = await table.c.reserveSeat(seatId, true)
-      if (buyInData) {
-        buyInData.initialBuyIn = getInitialBuyIn(buyInData, buyInPercent)
-        updateBuyInData(buyInData)
+      joinGameInPressed.current = false
+      buyInModalRef.current?.setReserveSeatMessage('')
+      if (gameState.state?.isPrivateTable) {
+        buyInModalRef.current?.setPromoBalanceText(translate('tourney.promoBalanceNotAllowed'))
+      } else {
+        buyInModalRef.current?.setPromoBalanceText('')
       }
-    } else {
-      gameState.state.initialBuyIn = getInitialBuyIn(gameState.state, buyInPercent)
-      updateBuyInData({ ...gameState.state, ...(messageCode && { messageCode }) })
-    }
 
-    setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
+      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
+      const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
+      const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
+      const buyInPercent = cashGameBuyInPercent[key] ?? 100
+
+      if (!autoOpen && seatId >= 0 && table.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD) {
+        const buyInData = await table.c.reserveSeat(seatId, true)
+        if (buyInData) {
+          buyInData.initialBuyIn = getInitialBuyIn(buyInData, buyInPercent)
+          updateBuyInData(buyInData)
+        }
+      } else {
+        gameState.state.initialBuyIn = getInitialBuyIn(gameState.state, buyInPercent)
+        updateBuyInData({ ...gameState.state, ...(messageCode && { messageCode }) })
+      }
+
+      setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
+    } catch (e) {
+      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
+      updateBuyInData({ reservedSeatId: seatId, reserveSeatMessage: 'Something Went Wrong', messageCode: BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG })
+      setData({ ...data, gameBigBlind, gameSmallBlind, gameId, })
+      Sentry.log(`Poker Modal Buy In Show fn - ${e}`)
+    }
 
   }
 
