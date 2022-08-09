@@ -79,7 +79,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
   const { avatarImage, userNickname = '' } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
-  const { appSessionCount } = store.AppStateStore
 
   const { homeConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -587,7 +586,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       switch (section.key) {
 
         case "HOW_TO_PLAY_POKER_TILE":
-          if (!Device.isFull || appSessionCount <= 3) {
+          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
             return (
               <View key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}

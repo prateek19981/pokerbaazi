@@ -390,7 +390,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
-        <LobbyStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.modalConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
@@ -647,7 +646,10 @@ const MainStackNavigator = observer((props) => {
       {!store.AuthStore.isLoggedIn ? (
         <MainStack.Screen name='GuestStack' component={Device.isSchool ? GuestSchoolStackNavigator : GuestStackNavigator} options={styles.fadeScreenConfig}/>
       ) : (
-        <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+        <>
+          <MainStack.Screen name='SwitchTabs' component={SwitchTabsNavigator} options={styles.fadeScreenConfig}/>
+          <MainStack.Screen name='HowToPlayPokerModal' component={Screens.HowToPlayPokerModal} options={styles.fadeScreenConfig}/>
+        </>
       )}
     </MainStack.Navigator>
   )

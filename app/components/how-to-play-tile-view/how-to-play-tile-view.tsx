@@ -10,17 +10,25 @@ import { CustomImageBackground } from '../custom-image-background'
 import { LottieView } from '../lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
-export const HowToPlayTile = () => {
+interface HowToPlayTileProps {
+  containerStyle?: any
+  width?: number
+}
+
+export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props) => {
   const navigation = useNavigation()
+  const { containerStyle, width = Device.screenWidth - 54 } = props
+  const height = width * (80 / 322)
   const onContainerPress = () => navigation.navigate('HowToPlayPokerModal', { source: 'HOME_TILE' })
 
   return (
-    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+    <CardView style={[styles.Container, containerStyle, { width, height }]} onPress={onContainerPress} isTouchable={true}>
       <View style={styles.ContentContainer}>
         <CustomImageBackground
           source={images['how_to_play_tile_background']}
-          resizeMode={'cover'}
+          resizeMode={'contain'}
           style={styles.ContainerImage}
         >
           <LottieView source={require('./assets/learn-and-earn.json')} style={styles.Magician} autoPlay loop />

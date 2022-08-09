@@ -22,7 +22,7 @@ import {
   CustomScrollBar,
   CustomTouchableOpacity,
   FTDBonusTileView,
-  HeaderAddCashButton,
+  HeaderAddCashButton, HowToPlayTile,
   IconHeader,
   LeaderboardDailyWinnings,
   Nudge,
@@ -82,7 +82,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
-  const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
   const branchUnsubscribe = useRef(null)
@@ -288,6 +287,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginRightFinal = screenMargin
     }
 
+    let borderRadius = 8
+    if (section.itemBorderRadius) {
+      borderRadius = parseInt(section.itemBorderRadius)
+    }
+
     return (
       <CustomTouchableOpacity
         activeOpacity={1}
@@ -303,7 +307,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
             resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
+            style={{ ...styles.SectionBannerImage, width, height, borderRadius } as ImageStyle}
             source={{ uri: item.imageUri }}
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
@@ -513,8 +517,20 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             </View>
           )
 
+        case "HOW_TO_PLAY_POKER_TILE":
+          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
+            return (
+              <View key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <HowToPlayTile />
+              </View>
+            )
+          }
+          return null
+
         case "HOW_TO_PLAY":
-          if (!Device.isFull || appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
+          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}

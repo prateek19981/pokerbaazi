@@ -1,4 +1,5 @@
 import { types } from 'mobx-state-tree'
+import { withRootStore } from '../extensions'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -19,6 +20,12 @@ export const AppStateModel = types
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
+  }))
+  .extend(withRootStore)
+  .views((self) => ({
+    get isM0M3User() {
+      return self.appSessionCount <= (self.rootStore?.AppStaticConfigStore?.howToPlayPokerTileConfig?.appSessionCount || 3)
+    }
   }))
   .actions((self) => ({
 

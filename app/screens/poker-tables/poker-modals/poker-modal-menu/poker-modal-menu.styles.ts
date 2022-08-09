@@ -3,13 +3,13 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
-const screenWidth = Device.screenWidth
+export const MODAL_WIDTH = Device.screenWidth * 0.8
 
 export const styles = StyleSheet.create({
 
   PokerMenuModal: {
     flex: 1,
-    width: screenWidth * 0.8,
+    width: MODAL_WIDTH,
     backgroundColor: colors.transparent,
     alignSelf: 'flex-start'
   } as ViewStyle,
@@ -182,6 +182,10 @@ export const styles = StyleSheet.create({
     colors.palette.green22,
     justifyContent: 'center',
     alignItems: 'center'
+  } as ViewStyle,
+
+  HowToPlayTile: {
+    marginTop: 12
   } as ViewStyle,
 
 })

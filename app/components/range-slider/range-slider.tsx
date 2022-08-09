@@ -331,7 +331,7 @@ export const RangeSlider = React.memo(
       pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
       if (snapping) {
         const snapStep = _step.current * pointToValueRatio.current
-        minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
+        minimumDifference.current = (minimumDifference.current / snapStep) * snapStep
         setSnapStep(snapStep)
       }
     }, [sliderMin, sliderMax, step, snapping])
@@ -402,7 +402,7 @@ export const RangeSlider = React.memo(
         pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
         if (snapping) {
           const snapStep = _step.current * pointToValueRatio.current
-          minimumDifference.current = Math.ceil(minimumDifference.current / snapStep) * snapStep
+          minimumDifference.current = (minimumDifference.current / snapStep) * snapStep
           setSnapStep(snapStep)
         }
         if (type === 'range') {

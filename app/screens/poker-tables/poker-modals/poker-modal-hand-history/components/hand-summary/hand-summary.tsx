@@ -11,6 +11,7 @@ import { styles } from './hand-summary.style'
 
 export interface HandSummaryProps {
   handHistoryRef?: any
+  bigBlind?: number
 }
 
 const HoleCards = (props) => {
@@ -85,7 +86,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
           </View>
           <View style={styles.RightHeaderBox}>
-            <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)}</Text>
+            <Text style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({store.PokerTables.getFormattedBalance(totalPot, props.bigBlind, false, true)})</Text>
             <Text style={styles.TotalPotText}>Total Pot</Text>
           </View>
         </View>
@@ -105,7 +106,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
             <View style={styles.ItemRightBox}>
               <Text style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
-                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)}
+                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({store.PokerTables.getFormattedBalance(item.winningAmount, props.bigBlind, false, true)})
               </Text>
               {renderHandText(item)}
             </View>

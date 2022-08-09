@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, Easing, FlatList, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/native'
 
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
-import { CardView, LoadProgress, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
+import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
 
@@ -18,8 +19,14 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, isSelf = false, showBanner = () => {} } = props
+  const store = useStores();
+  const { handsHistory:{blinds} } = store.GamingHistoryStore
+  const [smallBlind, bigBlind]= (blinds || '').toString().split("/");
+
   const SVG = winLoss > 0 ? UpArrow : DownArrow
+
+  const navigation = useNavigation()
 
   const getWinType = () => {
     const isFolded = Array.isArray(playerCards)
@@ -37,19 +44,30 @@ const HandRecord = props => {
     }
   }
 
+  const handlePlayerInfo = () => {
+    if (Device.isFull) {
+      navigation.navigate('DrawerMyCareer', {
+        userId,
+        userName: username,
+      })
+    } else showBanner(true)
+  }
+
   return (
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <Text style={styles.HeaderText}>{username}</Text>
+        <CustomTouchableOpacity onPress={isSelf ? null : handlePlayerInfo} activeOpacity={isSelf ? 1 : .6}>
+          <Text style={styles.HeaderText}>{username}</Text>
+        </CustomTouchableOpacity>
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />
         <View>
           <View style={styles.AmountTextContainer}>
-            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)}</Text>
+            <Text style={styles.AmountText}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
             <SVG />
           </View>
           <Text style={styles.PostionText}>{getWinType()}</Text>
@@ -75,13 +93,15 @@ const HandRitRecord = props => {
     openRoundTwo,
     roundOne,
     roundTwo,
+    isSelf,
+    showBanner
   } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const animatedValue = useRef(new Animated.Value(0)).current
   const DATA = round === 1 ? roundOne : roundTwo
 
   const renderItem = useCallback(({ item, index }) => {
-    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} />
+    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} isSelf={isSelf} showBanner={showBanner} />
   }, [])
 
   const getItemLayout = useCallback(
@@ -179,6 +199,9 @@ export const Summary = observer(() => {
   }
   const renderItem = useCallback(
     ({ item }) => {
+      const isSelf = userNickname === item.username
+      const showBanner = rootStore.AppBannersStore.showBanner
+
       return tableRit ? (
         <HandRitRecord
           {...item}
@@ -188,9 +211,15 @@ export const Summary = observer(() => {
           openRoundTwo={openRoundTwo}
           roundOne={roundOne}
           roundTwo={roundTwo}
+          isSelf={isSelf}
+          showBanner={showBanner}
         />
       ) : (
-        <HandRecord {...item} />
+        <HandRecord
+          {...item}
+          isSelf={userNickname === item.username}
+          showBanner={showBanner}
+        />
       )
     },
     [openRoundOne, openRoundTwo],
