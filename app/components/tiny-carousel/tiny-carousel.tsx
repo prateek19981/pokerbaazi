@@ -45,10 +45,9 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   } = props
 
   let banners = tournamentBanners
-  const { howToPlayPokerTileConfig, leaderboardConfig } = store.AppStaticConfigStore
+  const { leaderboardConfig } = store.AppStaticConfigStore
   if (showLbOrHowToPlay) {
-    const { appSessionCount } = store.AppStateStore
-    if (appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3) && store?.AppConfigStore?.homeHowToPlay) {
+    if (store?.AppStateStore?.isM0M3User && store?.AppConfigStore?.homeHowToPlay) {
       const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
       banners = homeHowToPlayBanners.concat(tournamentBanners)
     } else if (leaderboardConfig?.showBannerOnCashListing) {

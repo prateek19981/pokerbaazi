@@ -254,10 +254,7 @@ export const AppStaticConfigModel = types
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {
-              if (
-                section.newUserOrder &&
-                self.rootStore?.AppStateStore?.appSessionCount <= (self.howToPlayPokerTileConfig?.appSessionCount || 3)
-              )
+              if (section.newUserOrder && self.rootStore?.AppStateStore?.isM0M3User)
                 section.order = section.newUserOrder
               return section
             })

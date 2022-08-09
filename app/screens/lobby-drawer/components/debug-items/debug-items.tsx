@@ -36,11 +36,22 @@ export const DebugItems = observer(({ navigateToScreen, closeDrawer } : any) => 
     navigateToScreen('PokerSchoolIntro', {})
   }
 
+  const onPressMoM3 = () => {
+    store?.AppStateStore?.isM0M3User
+      ? store?.AppStateStore?.setAppSessionCount(1000)
+      : store?.AppStateStore?.setAppSessionCount(0)
+    store?.AppStaticConfigStore?.fetchAppStaticConfig()
+  }
+
   if (Device.isRelease) {
     return null
   } else {
     return (
       <>
+        <CustomTouchableOpacity style={styles.Button} onPress={onPressMoM3}>
+          <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+          <Text style={styles.MenuItemText}>{store?.AppStateStore?.isM0M3User ? 'View Normal Journey' : 'View M0-M3 Journey'}</Text>
+        </CustomTouchableOpacity>
         <CustomTouchableOpacity style={styles.Button} onPress={onPressPokerSchoolIntro}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
           <Text style={styles.MenuItemText}>Poker School Intro</Text>
