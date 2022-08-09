@@ -66,7 +66,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     <View style={styles.Container}>
       {
         (isLoading || isRefreshing) ? (
-          <CustomShimmerPlaceholder count={4} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+          <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         ) : (
         <AnimatedList
           isEmptyList={!list.length}

@@ -28,6 +28,7 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     ListEmptyComponent,
     ListHeaderComponent,
     ListFooterComponent,
+    loaderComponent,
     contentContainerStyle,
     onEndReached,
     onEndReachedThreshold,
@@ -65,10 +66,14 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   }
 
+  const LoaderComponent = () => (
+    loaderComponent || <LoadProgress visible />
+  )
+
   return (
       <>
          {isLoading
-           ? <LoadProgress visible />
+           ? <LoaderComponent />
            : <View style={{ height: listHeight, width: listWidth }}>
                <FlashList
                   refreshing={isRefreshing}
