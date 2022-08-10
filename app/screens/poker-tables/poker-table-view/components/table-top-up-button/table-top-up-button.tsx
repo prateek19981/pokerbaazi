@@ -40,7 +40,7 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const _table = store.PokerTables.activeTable
     if (_table?.lobbyId === 11 && (_table.userKickedOut || !!_table.sitOutRefId)) {
-      _table.reJoinZoomTable()
+      _table.reJoinTable()
     } else {
       sharedComponents?.topUp.current && sharedComponents?.topUp.current.show(gameState)
     }
