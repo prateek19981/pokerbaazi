@@ -2,7 +2,7 @@ import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Text, View, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, LottieView } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, CustomLottieView } from '@components'
 import { addCommasToNumber, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -128,7 +128,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     <View style={styles.WinningDetailsContainer}>
       <View style={styles.TotalWinningContainer}>
         <View style={styles.LottieContainer} >
-          <LottieView style={styles.FileImage} source={require('../../assets/wallet-lottie.json')} autoPlay loop />
+          <CustomLottieView style={styles.FileImage} source={require('../../assets/wallet-lottie.json')} autoPlay loop />
         </View>
         <View>
           <Text style={styles.TotalWinningText}>₹ {addCommasToNumber(totalEarnings)}</Text>

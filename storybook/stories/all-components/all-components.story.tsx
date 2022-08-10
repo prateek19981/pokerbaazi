@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { Button, CardView, CustomImage, LottieView, PieChart, RangeSlider, Switch } from '@components'
+import { Button, CardView, CustomImage, CustomLottieView, PieChart, RangeSlider, Switch } from '@components'
 import { colors, Icon } from '@theme'
 import { AudioPlayer } from '@utils'
 
@@ -98,7 +98,7 @@ export const AllComponentsStory = () => {
         />
       </UseCase>
       <UseCase text="Should render lottie or stub">
-        <LottieView style={styles.LottieStyle} source={WheelLottie} autoPlay loop />
+        <CustomLottieView style={styles.LottieStyle} source={WheelLottie} autoPlay loop />
       </UseCase>
       <UseCase text="Should render SVG image">
         <SvgImage height={50} />

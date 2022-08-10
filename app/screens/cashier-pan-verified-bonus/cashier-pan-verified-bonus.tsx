@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomTouchableOpacity, LoadProgress, LottieView, ScreenHeader } from '@components'
+import { CustomTouchableOpacity, LoadProgress, CustomLottieView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
 import bonusLottie from './assets/bonus-chest.json'
@@ -42,7 +42,7 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <LottieView style={styles.LottieView} source={bonusLottie} loop={true} autoPlay={true}/>
+            <CustomLottieView style={styles.CustomLottieView} source={bonusLottie} loop={true} autoPlay={true}/>
           </View>
 
           <View style={[styles.SuccessInfoContainer, styles.DataFieldWrapper]}>

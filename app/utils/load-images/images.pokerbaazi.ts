@@ -63,7 +63,6 @@ export const remoteImages = {
 export const images = {
   ...remoteImages,
   'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen.jpg')),
-  'image_stub': getSource(require('../../components/lottie-view/stub.png')),
   'image_button_glow': getSource(require('../../components/check-button-glow/assets/button-glow.png')),
   'image_button_no_glow': getSource(require('../../components/check-button-glow/assets/button-no-glow.png')),
   'image_avatar_0': getSource(require('../../components/icon-avatar/assets/avatar-0.webp')),

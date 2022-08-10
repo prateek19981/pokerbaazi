@@ -3,7 +3,7 @@ import { Animated, Text, View } from 'react-native'
 import { makeStyles } from './app-updater.style'
 import { useTheme } from '@theme'
 import { codePush, Device, FlatList, getPackVersion } from '@utils'
-import { LottieView } from '../lottie-view'
+import { CustomLottieView } from '../custom-lottie-view'
 import LottieUpdate from './assets/lottie-update.json'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import RNBootSplash from 'react-native-bootsplash'
@@ -138,7 +138,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     return (
       <>
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
-          <LottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
+          <CustomLottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay loop />
         </CustomTouchableOpacity>
         <Text style={styles.VersionChangelogTitle}>Version Changelog (Current Version - {getPackVersion()})</Text>
       </>

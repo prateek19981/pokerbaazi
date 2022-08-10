@@ -41,7 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 100,
   } as ViewStyle,
 
-  LottieView: {
+  CustomLottieView: {
     height: 180,
     width: 180,
     alignItems: 'center',

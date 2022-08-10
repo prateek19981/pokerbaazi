@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
-import { LoadProgress, LottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
+import { LoadProgress, CustomLottieView, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -150,7 +150,7 @@ export const CashierPaymentStatus = observer(() => {
                   ) : null
                 }
               </View>
-              <LottieView style={styles.LottieView} source={lottieSource} loop={true} autoPlay={true} />
+              <CustomLottieView style={styles.CustomLottieView} source={lottieSource} loop={true} autoPlay={true} />
             </View>
           ) : (
             <View style={styles.Container}>

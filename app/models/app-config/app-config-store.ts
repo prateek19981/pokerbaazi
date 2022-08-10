@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { fastImagePreload } from '@components'
+import { CustomFastImage } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
@@ -141,7 +141,7 @@ export const AppConfigModel = types
           self.rafTestimonial = data.rafTestimonial
           self.cashierBanners = data.cashierBanners
           // Preloading all banner images
-          fastImagePreload(imageUriData)
+          CustomFastImage.preload(imageUriData)
         }
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
