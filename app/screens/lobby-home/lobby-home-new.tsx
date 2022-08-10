@@ -22,12 +22,14 @@ import {
   CustomScrollBar,
   CustomTouchableOpacity,
   FTDBonusTileView,
-  HeaderAddCashButton, HowToPlayTile,
+  HeaderAddCashButton,
+  HowToPlayTile,
   IconHeader,
   LeaderboardDailyWinnings,
   Nudge,
   RecentlyPlayedGames,
   ScreenHeader,
+  ScrollToTopButton,
   SngListCompact,
   UpdateUsernameTileView,
 } from '@components'
@@ -60,6 +62,7 @@ export interface LobbyHomeNewProps {
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
+const SCROLL_THRESHOLD = Device.screenHeight - 400
 
 export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
@@ -71,6 +74,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
+  const homeScrollRef = useRef(null)
 
   const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -574,11 +578,24 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return null
   }
 
+  const animatedScrollButtonScale = new Animated.Value(0)
+
   const renderHomeScreen = () => (
     <ScrollView
       showsVerticalScrollIndicator={false}
       showsHorizontalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getAppConfig} />}
+      ref={homeScrollRef}
+      scrollEventThrottle={16}
+      onScroll={(e) => {
+        if (e?.nativeEvent?.contentOffset?.y) {
+          Animated.timing(animatedScrollButtonScale, {
+            toValue: e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD ? 1 : 0,
+            useNativeDriver: true,
+            duration: 200,
+          }).start()
+        }
+      }}
     >
       <View style={styles.SectionParentContainer}>
         {homeConfig.sections.map(renderSection)}
@@ -609,6 +626,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               barStyle={isDark ? 'light-content' : 'dark-content'}
             />
             {renderHomeScreen()}
+            <ScrollToTopButton scrollRef={homeScrollRef} scrollScale={animatedScrollButtonScale} useBlurViewForIOS={true} />
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
               <Nudge
                 title={'Add cash and head to the felts'}
