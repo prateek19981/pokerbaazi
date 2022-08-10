@@ -5,6 +5,8 @@ import {
   BackHandler,
   FlatList,
   NativeModules,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   RefreshControl,
   ScrollView,
   StatusBar,
@@ -62,7 +64,7 @@ export interface LobbyHomeNewProps {
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
-const SCROLL_THRESHOLD = Device.screenHeight - 400
+const SCROLL_THRESHOLD = 300
 
 export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
@@ -579,6 +581,19 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const animatedScrollButtonScale = new Animated.Value(0)
+  const isScrollToTopVisible = useRef(false)
+
+  const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
+    if (showScrollToTop !== isScrollToTopVisible.current) {
+      isScrollToTopVisible.current = showScrollToTop
+      Animated.timing(animatedScrollButtonScale, {
+        toValue: showScrollToTop ? 1 : 0,
+        useNativeDriver: true,
+        duration: 200,
+      }).start()
+    }
+  }
 
   const renderHomeScreen = () => (
     <ScrollView
@@ -587,15 +602,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getAppConfig} />}
       ref={homeScrollRef}
       scrollEventThrottle={16}
-      onScroll={(e) => {
-        if (e?.nativeEvent?.contentOffset?.y) {
-          Animated.timing(animatedScrollButtonScale, {
-            toValue: e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD ? 1 : 0,
-            useNativeDriver: true,
-            duration: 200,
-          }).start()
-        }
-      }}
+      onScroll={onScrollListener}
     >
       <View style={styles.SectionParentContainer}>
         {homeConfig.sections.map(renderSection)}
