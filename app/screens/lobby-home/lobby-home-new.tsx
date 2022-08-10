@@ -539,7 +539,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           return null
 
         case "HOW_TO_PLAY":
-          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
+          if ((!Device.isFull || store?.AppStateStore?.isM0M3User) && section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}

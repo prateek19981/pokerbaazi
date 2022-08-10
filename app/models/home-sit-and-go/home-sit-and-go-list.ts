@@ -52,21 +52,24 @@ export const HomeSitAndGoListModel = types
         const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
         if (response && response.success) {
           const buyInArray = { }
-          const homeList = response.list.filter(item => {
-            const remainingPlayersCount = item.tourneyMaxPlayers - item.playerCount
-            if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(+item.status) && remainingPlayersCount > 0 && !item.isEntryTicket) {
-              if (buyInArray[item.buyIn]) {
-                return false
-              } else {
-                buyInArray[item.buyIn] = true
-                return true
-              }
-            } else {
-              return false
-            }
-          })
+          const homeList =
+            response.list
+              .filter(item => {
+                const remainingPlayersCount = item.tourneyMaxPlayers - item.playerCount
+                if ([TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.BUY_CHIPS].includes(+item.status) && remainingPlayersCount > 0 && !item.isEntryTicket) {
+                  if (buyInArray[item.buyIn]) {
+                    return false
+                  } else {
+                    buyInArray[item.buyIn] = true
+                    return true
+                  }
+                } else {
+                  return false
+                }
+              })
+              .slice(0, 10)
           homeList.sort((sng1, sng2) => sng1.buyIn - sng2.buyIn)
-          self.setHomeList(homeList.slice(0, 5))
+          self.setHomeList(homeList)
         } else {
           self.isFailed = true
         }
