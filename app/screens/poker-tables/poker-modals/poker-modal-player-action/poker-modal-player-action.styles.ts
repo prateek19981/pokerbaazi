@@ -4,6 +4,9 @@ import { Device } from '@utils'
 import { actionBottomPlacement } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
+const BUTTON_MARGIN_H = 10 * Device.tableScale
+const CONTAINER_PADDING_H = 10 * Device.tableScale
+
 export const styles = StyleSheet.create({
   Container: {
     display: 'none',
@@ -13,7 +16,7 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 10 * Device.tableScale,
+    paddingHorizontal: CONTAINER_PADDING_H,
   },
 
   ButtonCommon: {
@@ -58,44 +61,44 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: 10 * Device.tableScale,
+    paddingHorizontal: CONTAINER_PADDING_H,
   },
 
   AofSubContainer: {
     flex: 1,
   } as ViewStyle,
 
+  ButtonCommonAofFoldBorder: {
+    backgroundColor: colors.palette.redCCC,
+  } as ViewStyle,
+
+  ButtonCommonAofAllinBorder: {
+    backgroundColor: colors.palette.greenBB,
+  } as ViewStyle,
+
   ButtonCommonAof: {
-    flex: 1,
-    marginHorizontal: 10 * Device.tableScale,
+    width: (Device.screenWidth - (2 * CONTAINER_PADDING_H) - (4 * BUTTON_MARGIN_H)) / 2,
+    height: 54,
+    position: 'absolute',
+    bottom: 0,
+    marginHorizontal: BUTTON_MARGIN_H,
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center',
-    height: 50,
     borderRadius: 10,
     backgroundColor: colors.palette.redA8,
-    borderWidth: 2,
-    borderColor: colors.palette.white,
-    shadowColor: colors.palette.white,
-    shadowOffset: {
-      width: 5,
-      height: 5,
-    },
-    shadowOpacity: 1,
-    shadowRadius: 0,
-    elevation: 4,
   } as ViewStyle,
 
   ButtonAofFold: {
     backgroundColor: colors.palette.redAE3,
     borderColor: colors.palette.redCCC,
-    shadowColor: colors.palette.redCCC,
+    borderWidth: 2,
   } as ViewStyle,
 
   ButtonAofAllin: {
     backgroundColor: colors.palette.green04,
     borderColor: colors.palette.greenBB,
-    shadowColor: colors.palette.greenBB,
+    borderWidth: 2,
   } as ViewStyle,
 
   TextCommonAof: {
