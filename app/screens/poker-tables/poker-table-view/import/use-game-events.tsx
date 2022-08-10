@@ -5,17 +5,18 @@ import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@u
 import { SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { Sentry } from '@services'
+import { RoomHandler, Sentry } from '@services'
 import { translate } from '@translate'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints } from './use-game-points'
 import { DURATION_BLOCKS } from '../poker-table-view.config'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 
-export const useGameEvents = (table: PokerTableView, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const store = useStores()
   const currentTableIndex = useRef(tableIndex)
@@ -217,7 +218,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
           }
-          table.c?.setSeatAnimShown(true)
+          (table.c as RoomHandler).setSeatAnimShown(true)
         } else {
           if (table.c?.previousUserSeatId !== params.userSeatId) {
             table.c.previousUserSeatId = params.userSeatId
@@ -696,7 +697,7 @@ export const useGameEvents = (table: PokerTableView, points: PlayerPoints, block
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState.state?.isDealMaking
         if (isDealMaking) {
-          table.c.getDealMakingData(false)
+          (table as PokerTableView).c.getDealMakingData(false)
         }
       } else if (event === 'table-deal-making-action-show') {
         modals.dealAction.current?.show()

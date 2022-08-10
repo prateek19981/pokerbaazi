@@ -1,0 +1,326 @@
+import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
+import Animated, { useSharedValue, withTiming, useAnimatedStyle, runOnJS, withSequence, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
+import { PlayerPoints } from '../../import/use-game-points'
+import { BlockDealCard, BlockDealCardRef, DeckType, CardType, ALL_DECKS, ALL_CARDS } from './block-deal-card'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { styles, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL } from './block-deal-cards.styles'
+import { Device } from '@utils'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { BlockHandStrength, BlockHandStrengthRef } from './block-hand-strength/block-hand-strength'
+
+export interface BlockDealCardsRef {
+  dealCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
+  openCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
+  dimCards: (animation: boolean, seatId: number) => void
+  updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
+  resetCards: (animation: boolean) => void
+  removeCards: (animation: boolean, seatId: number) => void
+  showPercentage: (seatId: number, text: string, maxWinPercent?: boolean) => Promise<void>,
+  resetPercentage: () => Promise<void>,
+}
+
+export interface BlockDealCardsProps {
+  ref?: Ref<BlockDealCardsRef>
+  duration: DURATION_TYPE
+  points: PlayerPoints
+  onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
+}
+
+export { DeckType, CardType, ALL_DECKS, ALL_CARDS }
+
+export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forwardRef((
+  props: BlockDealCardsProps,
+  ref: React.RefObject<BlockDealCardsRef>) => {
+
+  const { points, duration: DURATION } = props
+
+  const cardRefs = useRef<BlockDealCardRef[]>([])
+  const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
+
+  const tableWidth = (Device.tableWidth / 2) * Device.tableScale
+  const offsetPointLeft = (2 * DEAL_CARD_OFFSET_HORIZONTAL) + (points.numberOfCards === 4 ? (10 * Device.tableScale) : 0)
+  const offsetPointCenter = (DEAL_CARD_OFFSET_HORIZONTAL * points.numberOfCards) / 2 + DEAL_CARD_OFFSET_HORIZONTAL
+  const offsetPointRight = offsetPointCenter + (points.numberOfCards === 4 ? 10 * Device.tableScale : DEAL_CARD_OFFSET_HORIZONTAL + 45 * Device.tableScale)
+
+  const dealing = useSharedValue(0)
+  const opening = useSharedValue(0)
+  const seatValues = points.seats.map((point) => {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const open = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const visible = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const blackout = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const isUserCurrent = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    const style = useAnimatedStyle(() => {
+
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.points.seatShiftActual,
+        point.points.seatShiftTarget,
+        point.points.seatShiftTimeline,
+        point.points.spreadingTimeline,
+      )
+
+      const isOpen = opening.value * open.value
+
+      const offsetPointCards = isOpen * (points.numberOfCards >= 4 ? interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, 0, offsetPointRight]) : offsetPointCenter)
+
+      return {
+        opacity: visible.value,
+        transform: [
+          { translateY: coords.translateY },
+          { translateX: coords.translateX },
+          { translateX: DEAL_CARD_PLAYER_OFFSET_HORIZONTAL - offsetPointCards },
+        ]
+      }
+    })
+
+    return { open, visible, blackout, isUserCurrent, style }
+  })
+
+  useImperativeHandle(ref, () => ({
+    dealCards: (animation, userSeats = [], userCurrentSeatId, onFinished) => {
+      const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
+
+      if (!seatIds.length) return null
+      if (animation) {
+        dealing.value = 0
+        opening.value = 0
+        seatValues.forEach((seat) => {
+          seat.open.value = 0
+          seat.visible.value = 0
+          seat.blackout.value = 0
+          seat.isUserCurrent.value = 0
+        })
+      }
+
+      const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
+
+      seatIds.forEach(seatId => {
+        const seat = seatValues[seatId]
+
+        if (!seat) return
+
+        seat.visible.value = 1
+
+        if (userCurrentSeatId === seatId) {
+          seat.isUserCurrent.value = 1
+        }
+
+        Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
+          const cardId = seatId + cardIndex * points.numberOfSeats
+          const cardRef = cardRefs.current[cardId]
+          const point = points.seats[seatId]
+
+          const coords = getPointCoordinates(
+            point.params.value,
+            point.points.seatShiftActual,
+            point.points.seatShiftTarget,
+            point.points.seatShiftTimeline,
+            point.points.spreadingTimeline,
+          )
+
+          if (!cardRef || !point) return
+
+          cardRef.setCard('CB')
+          cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+        })
+      })
+
+      const end = () => onFinished && onFinished()
+
+      if (animation) {
+        dealing.value = withTiming(1, { duration, easing: Easing.linear }, () => runOnJS(end)())
+      } else {
+        dealing.value = 1
+      }
+    },
+
+    openCards: async (animation = true, userSeats = [], userCurrentSeatId = -1, onFinished) => {
+      if (opening.value) return
+
+      const duration = DURATION.DEAL_CARDS_OPEN + DURATION.DEAL_CARDS_OPEN
+
+      userSeats.forEach(info => {
+
+        const seat = seatValues[info.seatId]
+
+        if (!seat) return
+
+        if (seat.isUserCurrent.value !== 1 && userCurrentSeatId === info.seatId) {
+          seat.isUserCurrent.value = 1
+        }
+
+        info.cards.forEach((card, index) => {
+
+          if (card === 'CB') return
+
+          seat.open.value = 1
+          seat.visible.value = 1
+
+          const cardId = info.seatId + index * points.numberOfSeats
+          const cardRef = cardRefs.current[cardId]
+          const point = points.seats[info.seatId]
+
+          const coords = getPointCoordinates(
+            point.params.value,
+            point.points.seatShiftActual,
+            point.points.seatShiftTarget,
+            point.points.seatShiftTimeline,
+            point.points.spreadingTimeline,
+          )
+
+          if (!cardRef || !point) return
+
+          cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
+        })
+      })
+
+      const end = () => onFinished && onFinished()
+
+      const update = () => {
+        userSeats.forEach(info => {
+          info.cards.forEach((card, index) => {
+            const cardId = info.seatId + index * points.numberOfSeats
+            const cardRef = cardRefs.current[cardId]
+
+            if (!cardRef) return
+
+            cardRef.setCard(card)
+          })
+        })
+      }
+
+      if (animation) {
+        opening.value = withSequence(
+          withTiming(0.5, { duration }, () => runOnJS(update)()),
+          withTiming(1, { duration }, () => runOnJS(end)()),
+        )
+      } else {
+        opening.value = 1
+        end()
+      }
+
+    },
+
+    removeCards: (animation = true, seatId: number) => {
+      const duration = DURATION.DEAL_CARDS_RESET
+      const seat = seatValues[seatId]
+
+      if (!seat) return
+
+      const end = () => {
+        seat.open.value = 0
+        seat.visible.value = 0
+        seat.blackout.value = 0
+        seat.isUserCurrent.value = 0
+      }
+      if (animation) {
+        seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+      } else {
+        seat.visible.value = 0
+        end()
+      }
+    },
+
+    resetCards: async (animation = true) => {
+      const duration = DURATION.DEAL_CARDS_RESET
+      await Promise.all(
+        seatValues.map((seat) => new Promise<void>((resolve) => {
+          const end = () => {
+            seat.open.value = 0
+            seat.visible.value = 0
+            seat.blackout.value = 0
+            seat.isUserCurrent.value = 0
+            return resolve()
+          }
+          if (animation) {
+            seat.visible.value = withTiming(0, { duration }, () => runOnJS(end)())
+          } else {
+            seat.visible.value = 0
+            end()
+          }
+        }))
+      )
+      dealing.value = 0
+      opening.value = 0
+    },
+
+    dimCards: (animation = true, seatId) => {
+      const duration = DURATION.DEAL_CARDS_DIM
+      const seat = seatValues[seatId]
+
+      if (!seat) return
+
+      seat.blackout.value = animation ? withTiming(1, { duration }) : 1
+    },
+
+    updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => {
+      cardRefs.current.forEach((cardRef) => {
+        const card = cardRef.getCard()
+        if (card && card !== 'CB') {
+          cardRef.setDeck(frontDeckType)
+        } else {
+          cardRef.setDeck(backDeckType)
+        }
+      })
+    },
+
+    showPercentage: async (seatId, text, maxWinPercent, animation = true) => {
+      const percentage = handStrengthRefs.current[seatId]
+      const seat = seatValues[seatId]
+      if (!seat || !percentage || seat.open.value !== 1) return
+      await percentage.show(text, maxWinPercent, animation)
+    },
+
+    resetPercentage: async (animation = true) => {
+      await Promise.all(
+        handStrengthRefs.current.map((percentage) => percentage.hide(animation))
+      )
+    }
+
+  }))
+
+  const components = seatValues.map((values, seatIndex) => {
+    const key = `block-deal-cards-${seatIndex}`
+    const seatId = seatIndex % points.numberOfSeats
+    const seat = seatValues[seatId]
+    const point = points.seats[seatId]
+
+    const cards = Array(points.numberOfCards).fill(0).map((v, cardIndex) => {
+      const key = `block-deal-card-${cardIndex}`
+      const cardId = seatId + cardIndex * points.numberOfSeats
+
+      return (
+        <BlockDealCard
+          key={key}
+          seatId={seatId}
+          cardIndex={cardIndex}
+          numberOfCards={points.numberOfCards}
+          numberOfSeats={points.numberOfSeats}
+          dealing={dealing}
+          opening={opening}
+          seatOpen={seat.open}
+          seatBlackout={seat.blackout}
+          isUserCurrent={seat.isUserCurrent}
+          ref={(ref) => { cardRefs.current[cardId] = ref }}
+        />
+      )
+    }).concat([
+      <BlockHandStrength
+        key={`block-hand-strength-${seatIndex}`}
+        point={point}
+        duration={DURATION}
+        numberOfCards={points.numberOfCards}
+        ref={(ref) => { handStrengthRefs.current[seatIndex] = ref }}
+      />
+    ])
+
+    return (<Animated.View pointerEvents={'none'} key={key} style={[styles.wrapper, values.style]}>{cards}</Animated.View>)
+  })
+
+  return (<>{components}</>)
+})

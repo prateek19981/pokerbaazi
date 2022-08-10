@@ -1,0 +1,56 @@
+import { StyleSheet } from 'react-native'
+import { colors } from '@theme'
+import { Device } from '@utils'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
+
+export const CARD_WIDTH = 35 * Device.tableScale
+export const CARD_HEIGHT = 49 * Device.tableScale
+
+export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
+
+export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
+export const DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL = 12 * Device.tableScale
+
+export const styles = StyleSheet.create({
+  wrapper: {
+    position: 'absolute',
+    zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+
+  Container: {
+    position: 'absolute',
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    borderRadius: 2.5 * Device.tableScale,
+    margin: 1.75 * Device.tableScale,
+    zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
+  },
+
+  Card: {
+    width: CARD_WIDTH,
+    height: CARD_HEIGHT,
+    overflow: 'hidden',
+  },
+
+  Blackout: {
+    backgroundColor: colors.palette.black00,
+  },
+
+  Shadow: {
+    aspectRatio: CARD_HEIGHT / CARD_WIDTH,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 7,
+    },
+    shadowOpacity: 0.43,
+    shadowRadius: 9.51,
+    elevation: 15,
+    justifyContent: 'center'
+  },
+
+})

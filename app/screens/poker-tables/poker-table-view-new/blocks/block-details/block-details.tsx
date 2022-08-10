@@ -1,0 +1,171 @@
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { TextInput, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps } from 'react-native-reanimated'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { convertNumberToCommasKLC } from '@utils'
+import { colors } from '@theme'
+import { styles } from './block-details.style'
+import { GameVariants } from '@constants'
+import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
+import { useStores } from '@models'
+import { animateTiming } from '../common/common'
+
+export interface BlockDetailsRef {
+  setData: (data: ObjectType, animated?: boolean) => Promise<void>
+  handleLeaderboardData: (params: ObjectType) => Promise<void>
+}
+
+export interface BlockDetailsProps {
+  duration: DURATION_TYPE
+  ref?: Ref<BlockDetailsRef>
+}
+
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+
+export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
+  const { duration: DURATION } = props
+
+  const store = useStores()
+
+  const gameInfoProgress = useSharedValue(0)
+  const timerInfoProgress = useSharedValue(0)
+  const gameNameValue = useSharedValue<string>(null)
+  const gameInfoValue = useSharedValue<string>(null)
+  const timerInfoValue = useSharedValue<string>(null)
+
+  const rankAndPaidPlacesRef = useRef(null)
+  const details = useRef({
+    gameName: '',
+    gameSmallBlind: 0,
+    gameBigBlind: 0,
+    anteAmount: 0,
+    gameRitAllowed: false,
+    isTourney: false,
+    timerTournament: false,
+    timerTournamentRemainingMinutes: 0,
+    timerTournamentRemainingLevel: 0,
+    gameId: 1,
+  })
+
+  const gameInfoStyle = useAnimatedStyle(() => {
+    return { opacity: gameInfoProgress.value }
+  })
+
+  const timerInfoStyle = useAnimatedStyle(() => {
+    return { opacity: timerInfoProgress.value }
+  })
+
+  const gameNameProps = useAnimatedProps(() => {
+    return {
+      text: `${gameNameValue.value}`
+    } as any
+  }, [])
+
+  const gameInfoProps = useAnimatedProps(() => {
+    return {
+      text: `${gameInfoValue.value}`
+    } as any
+  }, [])
+
+  const timerInfoProps = useAnimatedProps(() => {
+    return {
+      text: `${timerInfoValue.value}`
+    } as any
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    setData: async (data, animated = true) => {
+      details.current = { ...details.current, ...data }
+      const {
+        gameName,
+        gameSmallBlind,
+        gameBigBlind,
+        anteAmount,
+        gameRitAllowed,
+        isTourney,
+        gameId,
+        timerTournamentRemainingMinutes,
+        timerTournamentRemainingLevel,
+        timerTournament,
+      } = details.current
+      const promises = []
+      const smallBlind = convertNumberToCommasKLC(gameSmallBlind, false, false, false, false)
+      const bigBlind = convertNumberToCommasKLC(gameBigBlind, false, false, false, false)
+
+      if (isTourney) {
+        gameNameValue.value = `${gameName}`
+        gameInfoValue.value = `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}`
+
+        if (gameInfoProgress.value === 0) {
+          promises.push(
+            animateTiming(gameInfoProgress, 1, animated && { duration: DURATION.DETAILS_SHOW }),
+          )
+        }
+        if (timerTournament) {
+          timerInfoValue.value = `Time Remaining : ${timerTournamentRemainingMinutes} min, ${timerTournamentRemainingLevel === 0 ? 'No Level is Remaining' : `${timerTournamentRemainingLevel} level(s)`}`
+          if (gameInfoProgress.value === 0) {
+            promises.push(
+              animateTiming(timerInfoProgress, 1, animated && { duration: DURATION.DETAILS_SHOW }),
+            )
+          }
+        }
+      } else {
+        gameNameValue.value = `${GameVariants[gameId]} - ${smallBlind}/${bigBlind}${gameRitAllowed ? ' (RIT)' : ''}`
+
+        if (timerInfoProgress.value === 1) {
+          promises.push(
+            animateTiming(timerInfoProgress, 0, animated && { duration: DURATION.DETAILS_HIDE }),
+          )
+        }
+
+        if (gameInfoProgress.value === 1) {
+          promises.push(
+            animateTiming(gameInfoProgress, 0, animated && { duration: DURATION.DETAILS_HIDE }),
+          )
+        }
+      }
+      await Promise.all(promises)
+    },
+
+    handleLeaderboardData: async (params) => {
+      const { fetchLeaderboard, table, bigBlind } = params
+      if (fetchLeaderboard) {
+        const data = await store.LeaderboardStore.fetchLeaderBoardData(table, bigBlind)
+        const { paidPlaces, userRank, promotionName } = data
+        if (userRank) {
+          params = {
+            ...params,
+            paidPlaces,
+            userRank,
+            promotionName,
+          }
+        }
+      }
+      rankAndPaidPlacesRef?.current?.setLeaderboardData(params)
+    }
+  }))
+
+  return (
+    <View style={styles.Container}>
+      <AnimatedTextInput
+        animatedProps={gameNameProps}
+        editable={false}
+        underlineColorAndroid={colors.palette.transparent}
+        style={styles.TableName}
+      />
+      <AnimatedTextInput
+      animatedProps={gameInfoProps}
+        editable={false}
+        underlineColorAndroid={colors.palette.transparent}
+        style={[styles.TableName, gameInfoStyle]}
+      />
+      <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef}/>
+      <AnimatedTextInput
+        animatedProps={timerInfoProps}
+        editable={false}
+        underlineColorAndroid={colors.palette.transparent}
+        style={[styles.TableName, timerInfoStyle]}
+      />
+    </View>
+  )
+})

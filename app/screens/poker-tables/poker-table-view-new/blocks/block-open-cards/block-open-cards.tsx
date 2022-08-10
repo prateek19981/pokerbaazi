@@ -1,0 +1,202 @@
+import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
+import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
+// import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
+
+export interface BlockOpenCardsRef {
+  open: (animation: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => void
+  reset: (animation: boolean) => void
+  updateCards: (frontDeckType: string, backDeckType: string) => void
+}
+
+export interface BlockOpenCardsProps {
+  ref: Ref<BlockOpenCardsRef>
+  points: PlayerPoints
+  duration: DURATION_TYPE
+  pointInitial?: StaticPoint
+  pointOpened?: StaticPoint
+}
+
+const openCardsCenter = {
+  y: 0,
+  x: BlockCardStyle[BlockCardSize.Larger].width / 2,
+}
+
+enum CardOpenAnimationType {
+  Flop,
+  Turn,
+}
+
+interface BlockOpenCardsInternalCard extends BlockCardRef {
+  rit: boolean,
+  index: number,
+  type: CardOpenAnimationType,
+}
+
+// const MOVE_DURATION = 250
+// const SHOW_DURATION = 250
+
+export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forwardRef((
+  props: BlockOpenCardsProps,
+  ref: Ref<BlockOpenCardsRef>) => {
+
+  const {
+    points,
+    pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
+    pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
+    duration: DURATION,
+  } = props
+
+  const template = [
+    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+    CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
+  ]
+
+  const cardLength = useRef<number>(0)
+  const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
+
+  useImperativeHandle(ref, () => ({
+    open: async (
+      animation: boolean,
+      newCards: CardType[],
+      frontDeckType: DeckType,
+      backDeckType: DeckType,
+      onOpenCardsAnimationFinished) => {
+
+      if (!newCards.length) return null
+
+      const isPLO6 = points.numberOfCards === 6
+
+      const blocks = newCards.slice(cardLength.current)
+        .reduce((previous, front: CardType, index) => {
+          const id = cardLength.current + index
+          const cardRef = cardRefs.current[id]
+          const blocks = previous[previous.length - 1]
+          if (
+            cardRef.type !== CardOpenAnimationType.Flop ||
+            (blocks[blocks.length - 1] && blocks[blocks.length - 1].cardRef.type !== CardOpenAnimationType.Flop)
+          ) {
+            previous.push([])
+          }
+          previous[previous.length - 1].push({ cardRef, front })
+          return previous
+        }, [[]])
+
+      for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
+        const enableElevation = blockIndex !== 9 && !isPLO6
+
+        await Promise.all(blocks[blockIndex].map(async ({ cardRef, front }) => {
+
+          if (!front || !cardRef) return
+
+          const { width, height } = cardRef.getVariables()
+          const firstX = pointOpened.x - 2.5 * width - (cardRef.rit ? 10 : 0)
+          const initialX = pointOpened.x // - width / 2
+          const initialY = pointInitial.y // - height / 2
+          const openedY = pointOpened.y - height / 2
+          const x = firstX + ((width + (cardRef.rit ? 1.5 : 0)) * cardRef.index)
+          const y = openedY + (cardRef.rit ? 65 : 0)
+
+          cardRef.setCard(front)
+          cardRef.setDeck(backDeckType, frontDeckType)
+
+          await Promise.all([
+            cardRef.setPosition({ x: initialX, y: initialY }, false),
+            cardRef.setScale(1.20, false),
+            cardRef.setVisibility(false, false),
+          ])
+
+          if (!animation) {
+            await Promise.all([
+              cardRef.setVisibility(true, false),
+              cardRef.setPosition({ x, y }, false),
+              cardRef.setScale(1, false),
+              cardRef.setShadow(0.5, enableElevation, false),
+            ])
+            return
+          }
+
+          switch (cardRef.type) {
+
+            case CardOpenAnimationType.Flop:
+
+              await Promise.all([
+                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setPosition({ x: firstX, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_MOVE })
+              ])
+              await Promise.all([
+                cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_DROP, delay: DURATION.OPEN_CARDS_MOVE - (3 - cardRef.index) * DURATION.OPEN_CARDS_MOVE / 3 }),
+              ])
+              break
+
+            case CardOpenAnimationType.Turn:
+              await cardRef.setShadow(1, false)
+              await Promise.all([
+                cardRef.setFlip(true, false),
+                cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_MOVE }),
+                cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_MOVE }),
+              ])
+              await Promise.all([
+                cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_OPEN }),
+                cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_OPEN })
+              ])
+
+              await cardRef.setVisibility(false, { duration: DURATION.OPEN_CARDS_FLIP }, BlockCardVisibilityAnimationType.Left)
+              await cardRef.setFlip(false, false)
+              await cardRef.setShadow(0.5, false)
+              await cardRef.setScale(1, false)
+              await cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_FLIP }, BlockCardVisibilityAnimationType.Right)
+
+              break
+          }
+
+        }))
+      }
+
+      cardLength.current = newCards.length
+      onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
+    },
+
+    updateCards: (deck: DeckType) => {
+      cardRefs.current.forEach((card) => card.setDeck(deck, deck))
+    },
+
+    reset: (animate = true) => {
+
+      cardLength.current = 0
+
+      cardRefs.current.forEach(async card => {
+        await card.setVisibility(false, animate && { duration: DURATION.OPEN_CARDS_RESET }, BlockCardVisibilityAnimationType.Reset)
+        await card.setPosition({ x: 0, y: 0 }, false)
+        card.setCard('CB')
+      })
+    }
+  }))
+
+  const components = template.map((type: CardOpenAnimationType, key) => {
+    const id = `block-open-cards-${type}-${key}`
+    const index = key % 5
+    const rit = key > 4
+    const size = rit ? BlockCardSize.Smaller : BlockCardSize.Larger
+
+    return (
+      <BlockCard
+        id={id}
+        key={id}
+        size={size}
+        visibility={false}
+        supportFlip={true}
+        supportBezel={false}
+        supportShade={false}
+        style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
+        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
+      />
+    )
+  })
+
+  return (<>{components}</>)
+})

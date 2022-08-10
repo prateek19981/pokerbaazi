@@ -805,4 +805,7 @@ export const images = {
   'tutorial_page_table_bg': getSource(require('../../screens/how-to-play-poker-modal/assets/tutorial-page-table-bg.webp')),
   'poker_school_intro_bg': getSource(require('../../screens/poker-school-intro/assets/poker-school-intro-bg.png')),
   'poker_school_icon': getSource(require('../../screens/poker-school-intro/assets/poker-school-icon.png')),
+
+  'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/blackout.png')),
+  'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view-new/blocks/block-player/assets/player.png')),
 }

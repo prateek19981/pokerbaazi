@@ -1,0 +1,158 @@
+import React, { useCallback, useRef, useMemo, useEffect } from 'react'
+import { StyleSheet, ViewStyle } from 'react-native'
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+import { config } from '@config'
+
+import {
+  BlockDealCards,
+  BlockDealers,
+  BlockBankChips,
+  BlockUserChips,
+  BlockOpenCards,
+  BlockWinners,
+  BlockTimings,
+  BlockTimeExtra,
+  BlockPlayers,
+  BlockEmojis,
+  BlockChatsBubble,
+  BlockDetails,
+  BlockRit,
+  BlockPlayerHandStrength,
+} from '../blocks'
+
+import { DURATION_BLOCKS } from '../poker-table-view-new.config'
+import { PlayerPoints } from './use-game-points'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { Logger } from '@services'
+
+export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
+
+const styles = StyleSheet.create({
+  Container: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    // backgroundColor: 'red',
+    // zIndex: 1000, // Fix zIndex on Android, iOS = fine
+  } as ViewStyle,
+
+})
+
+export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+
+  const blocksRef = useRef(null)
+  const gameStateRef = useRef(gameState)
+  const currentTableIndex = useRef(tableIndex)
+
+  const blocksVisibility = useSharedValue(0)
+
+  const blocks = {
+    dealCards: useRef(null),
+    bankChips: useRef(null),
+    userChips: useRef(null),
+    openCards: useRef(null),
+    player: useRef(null),
+    timing: useRef(null),
+    timeExtra: useRef(null),
+    winner: useRef(null),
+    dealer: useRef(null),
+    chatBubble: useRef(null),
+    emoji: useRef(null),
+    handStrength: useRef(null),
+    winningHand: useRef(null),
+    details: useRef(null),
+    rit: useRef(null),
+    handStrengthMeter: useRef(null),
+  }
+
+  const onPlayerImagePress = useCallback(seatId => {
+    Logger.error('onPlayerImagePress seatId: ', seatId, gameStateRef.current.state.userSeats)
+    const seatInfo = gameStateRef.current.state.userSeats.find((user: any) => user.seatId === seatId)
+    Logger.error('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.state.userSeats)
+    if (!seatInfo) {
+      if (!table.userSeated && !gameStateRef.current.state.isTourney) {
+        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex)
+      }
+    } else {
+      sharedComponents?.playerDetails?.current.show(seatId, gameStateRef.current)
+    }
+  }, [table])
+
+  const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
+    if (table.userSeated && gameStateRef.current.state.userSeatId === seatId) {
+      await table.c.setShowCards(showCardDetails)
+      return true
+    } else {
+      onPlayerImagePress(seatId)
+      return false
+    }
+
+  }, [table])
+
+  const onBlocksLayout = useCallback(() => {
+    blocksRef.current.measure(() => table.setBlocksReady(true))
+  }, [table])
+
+  const showBlocks = (duration = FADE_DURATION) => {
+    return new Promise((resolve) => {
+      blocksVisibility.value = withTiming(1, { duration }, function() { runOnJS(resolve)(null) })
+    })
+  }
+
+  const hideBlocks = (duration = FADE_DURATION) => {
+    return new Promise((resolve) => {
+      blocksVisibility.value = withTiming(0, { duration }, function() { runOnJS(resolve)(null) })
+    })
+  }
+
+  const containerStyle = useAnimatedStyle(() => ({
+    opacity: blocksVisibility.value
+  }))
+
+  const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
+    opacity: points.emergenceTimeline.value
+  }))
+
+  useEffect(() => {
+    currentTableIndex.current = tableIndex
+  }, [tableIndex])
+
+  useEffect(() => {
+    gameStateRef.current = gameState
+  }, [gameState?.state])
+
+  const cachedBlocks = useMemo(() => {
+    return (
+      <Animated.View ref={blocksRef} style={[styles.Container, containerStyle]} onLayout={onBlocksLayout}>
+        {config.ENABLED_BLOCKS.timeExtra && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.handStrength && <BlockPlayerHandStrength ref={blocks.handStrength} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
+        {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
+        <Animated.View style={[styles.Container, shiftSeatsContainerStyle]}>
+          {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
+          {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
+          {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
+          {config.ENABLED_BLOCKS.player && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress}/>}
+          {config.ENABLED_BLOCKS.timing && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
+          {config.ENABLED_BLOCKS.winner && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
+        </Animated.View>
+        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
+        {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
+      </Animated.View>
+    )
+  }, [])
+
+  return {
+    ...blocks,
+    showBlocks,
+    hideBlocks,
+    renderBlocks: () => cachedBlocks
+  }
+
+}

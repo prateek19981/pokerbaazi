@@ -1,0 +1,118 @@
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { TextInput, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, useAnimatedProps, interpolate, Extrapolate } from 'react-native-reanimated'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { Device } from '@utils'
+import { styles } from './block-chat-bubble.styles'
+import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { animateTiming } from '../common/common'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+
+export interface BlockChatBubbleRef {
+  show: (amount: string, animated?: boolean) => Promise<void>
+  hide: (animated?: boolean) => Promise<void>
+}
+
+export interface BlockChatBubbleProps {
+  ref?: Ref<BlockChatBubbleRef>
+  point: AnimatedPoint
+  duration: DURATION_TYPE
+  visible?: boolean
+}
+const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+
+export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
+  const { point, visible = false, duration: DURATION } = props
+
+  const visibility = useSharedValue(visible ? 1 : 0)
+
+  const messageValue = useSharedValue<string>(null)
+  const position = useSharedValue({ x: 0, y: 0 })
+  const tableWidth = (Device.tableWidth / 2) * Device.tableScale
+
+  const containerStyle = useAnimatedStyle(() => {
+    const opacity = visibility.value
+    const translateY = position.value.y
+    const translateX = position.value.x
+    return {
+      transform: [
+        { translateX },
+        { translateY }
+      ],
+      opacity,
+    }
+  })
+
+  const messageProps = useAnimatedProps(() => {
+    return {
+      text: `${messageValue.value}`
+    } as any
+  }, [])
+
+  useImperativeHandle(ref, () => ({
+    show: async (message: string, animated = true,) => {
+
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.points.seatShiftActual,
+        point.points.seatShiftTarget,
+        point.points.seatShiftTimeline,
+        point.points.spreadingTimeline,
+      )
+
+      if (message.length > 15) {
+        message = message.substring(0, message.length - 3).replace(/\s*$/, '') + '...'
+      }
+      messageValue.value = message
+
+      const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
+      const y = coords.translateY - (60 * Device.tableScale)
+      position.value = { x, y }
+      await animateTiming(visibility, 1, animated && { duration: DURATION.CHAT_BUBBLE_SHOW })
+      await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
+    },
+
+    hide: async (animated = true) => {
+      await animateTiming(visibility, 0, animated && { duration: DURATION.CHAT_BUBBLE_HIDE })
+      position.value = { x: 0, y: 0 }
+    },
+  }))
+
+  return (
+    <AnimatedTextInput
+      style={[containerStyle, styles.Message]}
+      animatedProps={messageProps}
+      pointerEvents={'none'}
+      editable={false}
+      multiline={true}
+      numberOfLines={3}
+      scrollEnabled={false}
+      underlineColorAndroid={null}
+      textAlignVertical={'center'}
+    />
+  )
+})
+
+export interface BlockChatsBubbleRef {
+  getByIndex: (index: number) => BlockChatBubbleRef
+}
+
+export interface BlockChatsBubbleProps {
+  ref?: Ref<BlockChatsBubbleRef>
+  duration: DURATION_TYPE
+  points: PlayerPoints
+}
+
+export const BlockChatsBubble: React.FunctionComponent<BlockChatsBubbleProps> = forwardRef((props, ref) => {
+  const { points, duration } = props
+
+  const chatsRefs = useRef<BlockChatBubbleRef[]>([])
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: (index) => chatsRefs.current[index],
+    getAll: () => chatsRefs.current,
+  }))
+
+  return (<>{points.seats?.map((point, seatIndex) => <BlockChatBubble key={seatIndex} point={point} duration={duration} ref={(ref) => { chatsRefs.current[seatIndex] = ref }}/>)}</>)
+
+})

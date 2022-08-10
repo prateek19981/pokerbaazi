@@ -907,6 +907,10 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
+  get isAlive() {
+    return isAlive(self)
+  },
+
   get isReady() {
     return self.isTableClosed || (isAlive(self) && ((self.connected && self.initialized) || self.isShiftingTable) && self.pointsReady && self.hideBlocker)
   },

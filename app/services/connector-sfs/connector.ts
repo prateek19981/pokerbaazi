@@ -295,7 +295,9 @@ export class RoomHandler extends SfSBaseConnector {
   protected seatAnimShown = false
   protected findingOpponentTimeout = null
   protected tableInitialized = false
-  protected previousUserSeatId = null
+
+  // TODO: Cleanup later. Making this public for use-game-events backwards compatibility.
+  public previousUserSeatId = null
 
   get roomProperties(): any {
     return this._roomProperties

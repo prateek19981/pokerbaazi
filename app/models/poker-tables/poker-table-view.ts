@@ -319,6 +319,10 @@ const pokerTableViews = (self) => ({
     return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
   },
 
+  get isAlive() {
+    return isAlive(self)
+  },
+
   // get connected() {
   //   return self.connectStatus === CONNECT_STATUS.CONNECTED
   // },

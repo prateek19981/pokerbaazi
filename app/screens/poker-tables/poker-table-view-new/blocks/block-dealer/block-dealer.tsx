@@ -1,0 +1,101 @@
+import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
+import { images } from '@utils'
+import { styles } from './block-dealer.styles'
+import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
+import { animateTiming } from '../common/common'
+import { StyleProp, ViewStyle } from 'react-native'
+import { DURATION_TYPE } from '../../poker-table-view-new.config'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+
+const VISIBILITY_SCALE = 0.75
+
+export interface BlockDealerProps {
+  point: FloatingPoint
+  visible?: boolean
+  duration: DURATION_TYPE
+  style?: StyleProp<ViewStyle>
+}
+
+export interface BlockDealerRef {
+  show: (animated: boolean, seatId?: number) => Promise<void>
+  hide: (animated: boolean) => Promise<void>
+}
+
+export const BlockDealer = forwardRef((props: BlockDealerProps, ref: ForwardedRef<BlockDealerRef>) => {
+
+  const { point, visible = false, duration: DURATION } = props
+
+  const containerRef = useRef(null)
+  const imageSource = images['image_dealer_button']
+  const visibility = useSharedValue(visible ? 1 : 0)
+
+  const containerStyle = useAnimatedStyle(() => {
+
+    const coords = getPointCoordinates(
+      point.params.value,
+      point.points.seatShiftActual,
+      point.points.seatShiftTarget,
+      point.points.seatShiftTimeline,
+      point.points.spreadingTimeline,
+    )
+
+    return {
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY },
+        { scale: interpolate(visibility.value, [0, 1], [VISIBILITY_SCALE, 1]) },
+      ],
+      opacity: visibility.value
+    }
+  })
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    show: async (animated: boolean, seatId?: number) => {
+      if (seatId) { point.seatId = seatId }
+      await animateTiming(visibility, 1, animated && { duration: DURATION.DEALER_HIDE })
+    },
+
+    hide: async (animated: boolean) => {
+      await animateTiming(visibility, 0, animated && { duration: DURATION.DEALER_HIDE })
+    },
+
+  }))
+
+  return (
+    <ReanimatedFastImage style={[styles.Container, containerStyle]} source={imageSource} />
+  )
+})
+
+export interface BlockDealersRef {
+  getByIndex: () => BlockDealerRef
+}
+
+export interface BlockDealersProps {
+  ref?: Ref<BlockDealersRef>,
+  points: PlayerPoints
+  duration: DURATION_TYPE
+}
+
+export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<BlockDealersRef>) => {
+
+  const { points, duration } = props
+
+  const dealerRef = useRef<BlockDealerRef>()
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: () => dealerRef.current
+  }))
+
+  return (
+    <>
+      {points.dealers.map((point, index) => (
+        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} />
+      ))}
+    </>
+  )
+
+})

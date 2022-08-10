@@ -590,6 +590,9 @@ export class TableConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
 
+  // TODO: Clean this up. Added this for use-game-events backwards compatibility.
+  public previousUserSeatId: number
+
   constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
     super(config)
     this._lobbyConnector = lobbyConnector

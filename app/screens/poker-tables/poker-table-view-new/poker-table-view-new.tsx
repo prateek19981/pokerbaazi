@@ -1,0 +1,363 @@
+import React, { useEffect, useCallback, useRef, memo } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { useFocusEffect } from '@react-navigation/native'
+import { autorun } from 'mobx'
+
+import { useStores } from '@models'
+import { CustomFastImage } from './../../../components/custom-fast-image/custom-fast-image'
+import { Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+
+import { useGamePoints } from './import/use-game-points'
+import { useGameModals } from './import/use-game-modals'
+import { useGameBlocks } from './import/use-game-blocks'
+import { useGameEvents } from './import/use-game-events'
+import { useGameTests } from './import/use-game-tests'
+// import { useGameState } from './import/use-game-state'
+import { useGameState } from '../poker-table-main/poker-table-main-state'
+import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
+import { tableBackgrounds, tableDesks } from './assets'
+
+import { PokerTableViewNewProps } from './poker-table-view-new.props'
+import { styles } from './poker-table-view-new.styles'
+import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
+import { TableChatButton } from './components/table-chat-button/table-chat-button'
+import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
+import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
+import { Logger } from '@baazi-games/rn-services-logger'
+
+const PERIMETER_POINTS_COUNT = 100
+
+export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> = memo(props => {
+
+  const { tableIndex, sharedComponents } = props
+
+  const store = useStores()
+  const table = store.PokerTables.openTables[tableIndex]
+  const state = useGameState(table.roomId)
+
+  const prevRoomId = useRef<number>(null)
+
+  const points = useGamePoints(table.roomId, state.state.gameNumberOfSeats || 6, state.state.gameNumberOfCards || 2, PERIMETER_POINTS_COUNT)
+  const modals = useGameModals(table, sharedComponents)
+  const blocks = useGameBlocks(table, state, points, modals, sharedComponents, tableIndex)
+  const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
+  const tests = useGameTests(points, blocks)
+
+  const trackTableOpened = useCallback(() => {
+
+    let eventName
+    if (Device.isFree) {
+      eventName = state.state.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
+    } else {
+      eventName = state.state.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+    }
+    trackCustomEventFB(eventName, store.AuthStore, { roomId: table.roomId })
+    !Device.isFree && !state.state.isTourney && trackEventCleverTap(TRACK_EVENTS.JOIN_CASH_TABLE_SUCCESS, store.AuthStore)
+
+  }, [])
+
+  const handleEvent = useCallback((type: string, event: string, params: any) => {
+
+    // Update table model immediately, queue is for animations only.
+    if (type === 'data') {
+      // table.updateModel(event, params)
+      state.updateGameState(table.roomId, event, params)
+
+      // After handling tale-init, we're initialized.
+      // Note that table-init is still in the queue
+      // and will only execute in the end of table
+      // initialization.
+      if (event === 'table-init' && !table.initialized) {
+        table.setInitialized(true)
+        if (table.newGameEngine) {
+          table.setShiftingTable(false)
+        }
+      }
+
+    } else if (type === 'animation') {
+
+      if (event === 'table-init') {
+        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+      }
+
+      if (event === 'table-closed') {
+        table.eventQueueManager.emit('model', event, params)
+        return
+      }
+
+      // Ignore any events before table-init is received.
+      if (event !== 'table-init' && !table.initialized) {
+        return
+      }
+
+      // Reset event queue upon receiving table-reset
+      if (event === 'table-reset') {
+
+        table.eventQueueManager.clearEventQueue(false)
+        table.eventQueueManager.emit('model', event, params)
+        return
+
+      } else if (event === 'table-shift-players') {
+
+        table.eventQueueManager.clearEventQueue()
+        table.replaceTable(params.roomId)
+        return
+
+      }
+
+      if (
+        (
+          table.isEventQueueEnabled &&
+          table.isReady &&
+          !state.state.isTableActive &&
+          !store.PokerTables.isJoinSimilarInProgress
+        ) || (
+          table.isReady &&
+          state.state.isTableActive &&
+          table.isAnimationShiftSeatsFinished
+        )
+      ) {
+        // console.log('Execute Event Queue')
+        table.eventQueueManager.executeEventQueue(true)
+
+        if (table.isAnimationShiftSeatsFinished) {
+          table.setShiftSeats(0)
+        }
+
+      }
+
+      // Case - When game started event comes after Table is Ready and before executing Event queue
+      // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
+      // in event queue if event queue is not executed
+      if (
+        (!table.isReady) ||
+        (table.isAnimationShiftSeats) ||
+        (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
+        (table.isEventQueueEnabled && (!state.state.isTableActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
+      ) {
+        // console.log('Add Event To Queue', event)
+        table.eventQueueManager.addEventToQueue(event, params)
+      } else {
+        table.eventQueueManager.emit('model', event, params)
+      }
+      // points
+    }
+  }, [])
+
+  useFocusEffect(useCallback(() => {
+
+    state.state.isTableActive = true
+    store.PokerTables.setActiveTable(table)
+
+    if (table.isReady) {
+      table.eventQueueManager.executeEventQueue(false)
+    }
+
+  }, []))
+
+  useEffect(() => {
+
+    prevRoomId.current = table?.roomId
+
+    table.setPointsReady(true)
+
+    Logger.log(`PokerTableView - MOUNT`)
+
+    const disposer1 = autorun(() => {
+
+      // console.log('testing: ', table.connected, table.initialized, table.blocksReady, table.hideBlocker);
+
+      (async (_) => {
+
+        // Do nothing if minimized
+        if (store.isAppMinimized && !table.newGameEngine) {}
+
+        // 00 - If isReconnecting is false, do nothing
+        else if (table.isReconnecting) {
+          // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
+
+          Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
+
+        }
+
+        // 01 - Connecting game table socket
+        else if (!table.connected && !table.initialized) {
+
+          Logger.log(`PokerTableView - 01 - Connecting game table socket, roomId: ${table.roomId}`)
+
+          await table.connect()
+
+        }
+
+        // 02 - Initializing game table
+        else if (table.connected && !table.initialized) {
+
+          Logger.log(`PokerTableView - 02 - Initializing game table, roomId:  ${table.roomId}`)
+
+          await table.initialize()
+
+        } else if (table.connected && table.initialized && table.blocksReady && !table.hideBlocker) {
+
+          Logger.log(`PokerTableView - 03 - Everything's ready, roomId:  ${table.roomId}`)
+
+          table.setHideBlocker(true)
+
+          if (store.PokerTables.isJoinSimilarInProgress) {
+
+            await blocks.hideBlocks()
+            table.setBlocksVisible(false)
+
+          } else {
+
+            await blocks.showBlocks()
+            table.setBlocksVisible(true)
+            table.eventQueueManager.executeEventQueue(false)
+
+          }
+
+        } else if (table.connected && table.initialized && table.blocksReady && table.hideBlocker) {
+
+          Logger.log(`PokerTableView - 04 - Blocker is hidden, roomId:  ${table.roomId}`)
+
+          table.eventQueueManager.executeInitEvent()
+
+          trackTableOpened()
+
+        }
+
+      })(`${table.connected}, ${table.initialized}, ${table.blocksReady}, ${table.hideBlocker}`)
+
+    })
+
+    const disposer2 = autorun(() => {
+
+      (async (_) => {
+
+        if (table?.roomId !== prevRoomId.current && prevRoomId.current !== null) {
+
+          // Updating handler when the room id changes due to exiting or replacing a table
+          prevRoomId.current = table?.roomId
+
+          // Hide animation blocks (user feedback first).
+          blocks.hideBlocks().then(() => {})
+
+          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          // When our game table screen unmounts, we should stop event handling ASAP,
+          // before DOM stops being unavailable and this results in an exception.
+          table.eventQueueManager.detachQueueHandler()
+          table.c.detachEventHandler()
+
+          // Pass events from connector to event queue
+          table.c.attachEventHandler(handleEvent)
+
+          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          // Update game table and start animation
+          table.eventQueueManager.attachQueueHandler(events.handleMain)
+        }
+
+      })(`${table.roomId}`)
+
+    })
+
+    const disposer3 = autorun(() => {
+
+      (async (_) => {
+
+        if (table.c) {
+
+          // This is to make sure we have updated handleMain registered by attachQueueHandler
+          Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          table.eventQueueManager.detachQueueHandler()
+          table.c.detachEventHandler()
+
+          // Pass events from connector to event queue
+          table.c.attachEventHandler(handleEvent)
+
+          Logger.error('Attaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+          // Update game table and start animation
+          table.eventQueueManager.attachQueueHandler(events.handleMain)
+
+        }
+
+      })(`${table.c}`)
+
+    })
+
+    return () => {
+
+      Logger.log(`PokerTableView - UNMOUNT`)
+
+      // Dispose autorun listeners
+      disposer1()
+      disposer2()
+      disposer3()
+
+      // Hide animation blocks (user feedback first).
+      blocks.hideBlocks().then(() => {})
+
+      Logger.error('Detaching Event Listener - use game events', table?.serverAddress, table?.roomId, table?.uniquePlayerId)
+      // When our game table screen unmounts, we should stop event handling ASAP,
+      // before DOM stops being unavailable and this results in an exception.
+      table.eventQueueManager.detachQueueHandler()
+      table.c.detachEventHandler()
+
+      // To prevent crash in this case - if user is paying on table and exits app using android back button (all screens are unmounted)
+      // initialized is set to false for the above case
+      table.setInitialized(false)
+
+      // Resetting state from custom state management
+      state.resetGameState(table.roomId)
+
+      // Destroy table data on JS/UI threads
+      points.destroy(table.roomId)
+
+      // Destroy if player left this table
+      if (table.willDestroy) {
+        table.destroy()
+      }
+
+      // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
+      // live reloads. Therefore, invalidating socket connection.
+      // table.c.disconnect()
+
+    }
+
+  }, [])
+
+  return (
+    <View style={styles.Container}>
+
+      <CustomFastImage
+        ref={(ref) => { sharedComponents.background.current[tableIndex] = ref }}
+        source={tableBackgrounds['classic']}
+        style={StyleSheet.absoluteFill}
+      />
+
+      <TableTopUpButton sharedComponents={sharedComponents} gameState={state} table={table} />
+      <TableLeaderboardButton sharedComponents={sharedComponents} gameState={state} table={table} />
+      <TableFTDBonusButton gameState={state} table={table} />
+
+      <View style={styles.TableContainer}>
+
+        <CustomFastImage
+          ref={(ref) => { sharedComponents.desk.current[tableIndex] = ref }}
+          source={tableDesks['classic']}
+          style={styles.TableBackground}
+          resizeMode={'contain'}
+        />
+
+        {blocks.renderBlocks()}
+
+        <TableHandHistoryButton sharedComponents={sharedComponents} gameState={state} table={table}/>
+        <TableChatButton sharedComponents={sharedComponents} gameState={state} table={table}/>
+
+        {tests.renderButtons()}
+
+      </View>
+
+      {modals.renderModals()}
+
+    </View>
+  )
+
+})
