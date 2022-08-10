@@ -10,24 +10,16 @@ import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
-const onPressIn = (animatedButtonScale) => {
+const onPressInOut = (animatedButtonScale, isPressed) => {
   Animated.timing(animatedButtonScale, {
-    toValue: 0.95,
+    toValue: isPressed ? 6 : 0,
     useNativeDriver: true,
     duration: 150,
   }).start()
 }
 
-const onPressOut = (animatedButtonScale) => {
-  Animated.timing(animatedButtonScale, {
-    toValue: 1,
-    useNativeDriver: true,
-    duration: 100,
-  }).start()
-}
-
-const animatedButtonAllinScale = new Animated.Value(1)
-const animatedButtonFoldScale = new Animated.Value(1)
+const animatedButtonAllinScale = new Animated.Value(0)
+const animatedButtonFoldScale = new Animated.Value(0)
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -106,13 +98,15 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
         <>
           <PokerModalCommon ref={commonModalRef} />
           <View ref={actionsContainerRef} style={styles.AofContainer}>
-            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressIn(animatedButtonFoldScale)} onPressOut={() => onPressOut(animatedButtonFoldScale)}>
-              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ scale: animatedButtonFoldScale }] }]}>
+            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressInOut(animatedButtonFoldScale, true)} onPressOut={() => onPressInOut(animatedButtonFoldScale, false)}>
+              <View style={[styles.ButtonCommonAof, styles.ButtonCommonAofFoldBorder, { transform: [{ translateX: 6 }, { translateY: 6 }] }]} />
+              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateX: animatedButtonFoldScale }, { translateY: animatedButtonFoldScale }] }]}>
                 <Text style={[styles.TextCommonAof, styles.TextAofFold]}>FOLD</Text>
               </Animated.View>
             </CustomTouchableOpacity>
-            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressIn(animatedButtonAllinScale)} onPressOut={() => onPressOut(animatedButtonAllinScale)}>
-              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ scale: animatedButtonAllinScale }] }]}>
+            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressInOut(animatedButtonAllinScale, true)} onPressOut={() => onPressInOut(animatedButtonAllinScale, false)}>
+              <View style={[styles.ButtonCommonAof, styles.ButtonCommonAofAllinBorder, { transform: [{ translateX: 6 }, { translateY: 6 }] }]} />
+              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateX: animatedButtonAllinScale }, { translateY: animatedButtonAllinScale }] }]}>
                 <Text style={[styles.TextCommonAof, styles.TextAofAllin]}>ALL IN</Text>
               </Animated.View>
             </CustomTouchableOpacity>
