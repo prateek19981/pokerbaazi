@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { TouchableOpacity, View, Animated, TouchableWithoutFeedback } from 'react-native'
+import { TouchableOpacity, View, TouchableWithoutFeedback } from 'react-native'
 
 import { RangeSlider, Button, Input, CustomTouchableOpacity } from '@components'
 import { AudioPlayer, SoundType } from '@utils'
