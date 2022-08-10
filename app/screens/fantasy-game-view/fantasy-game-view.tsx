@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
 
-import { CustomSafeAreaView, LottieView, ScreenHeader } from '@components'
+import { CustomSafeAreaView, CustomLottieView, ScreenHeader } from '@components'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
@@ -117,7 +117,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
   const FantasyGameLoader = () => {
     return (
       <View style={styles.Loader}>
-        <LottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
+        <CustomLottieView style={styles.FantasyGameLoader} source={fantasyGameLoader} autoPlay loop />
         <Text style={styles.FantasyGameLoaderText}>Loading Fantasy Cricket...</Text>
       </View>
     )

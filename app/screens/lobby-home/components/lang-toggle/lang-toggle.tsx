@@ -1,6 +1,6 @@
 import React, { FunctionComponent } from 'react'
 import { Text } from 'react-native'
-import { CustomTouchableOpacity, LottieView } from '@components'
+import { CustomTouchableOpacity, CustomLottieView } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { makeStyles } from './lang-toggle.styles'
@@ -32,7 +32,7 @@ export const LangToggle: FunctionComponent<LangToggleProps> = observer((props) =
       )}
     >
       <Text style={styles.LangSwitchText}>{text}</Text>
-      <LottieView style={styles.LangSwitchLottie} source={LangSwitch} autoPlay loop />
+      <CustomLottieView style={styles.LangSwitchLottie} source={LangSwitch} autoPlay loop />
     </CustomTouchableOpacity>
   )
 })

@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
 import { Animated, AppState, View } from 'react-native'
 
-import { LottieView } from '@components'
+import { CustomLottieView } from '@components'
 
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 
@@ -81,7 +81,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     return (
       <>
         <Animated.View ref={containerRef} style={[styles.Container, { opacity: animatedValue, transform: [{ scale: animatedValue }] }]}>
-          <LottieView
+          <CustomLottieView
             ref={lottieRef}
             loop={true}
             source={findingOpponents}

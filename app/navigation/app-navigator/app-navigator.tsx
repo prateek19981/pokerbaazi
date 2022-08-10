@@ -18,7 +18,7 @@ import {
   BonusModal,
   CustomImage,
   IconFooter,
-  LottieView,
+  CustomLottieView,
   ScreenBlocker,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
@@ -175,13 +175,13 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
           blurType={lightBlurType}
           style={styles.schoolFreeGames}
         >
-          <LottieView loop={true} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
+          <CustomLottieView loop={true} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
         </BlurView>
       )
     } else {
       return (
         <View style={[styles.schoolFreeGames, { backgroundColor: focused ? colors.palette.blueF4 : colors.palette.white75 }]}>
-          <LottieView loop={!focused} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
+          <CustomLottieView loop={!focused} autoPlay source={FreeGamesLottie} style={styles.schoolFreeGamesLottie} />
         </View>
       )
     }

@@ -1,29 +1,95 @@
-import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useRef } from 'react'
-import FastImage from 'react-native-fast-image'
+import React, { ComponentClass, forwardRef, memo } from 'react'
+import { Animated, Image, ImageStyle, NativeModules, requireNativeComponent } from 'react-native'
+import Reanimated from 'react-native-reanimated'
+import { Source, CustomFastImageProps, FastImageStaticProperties, resizeMode, priority, cacheControl } from './custom-fast-image.props'
 
-import { CustomFastImageProps, CustomFastImageRef } from './custom-fast-image.props'
-import { styles } from './custom-fast-image.styles'
+const FastImageViewNativeModule = NativeModules.FastImageView
 
-const CustomFastImageComponent = forwardRef((props: CustomFastImageProps, ref: ForwardedRef<CustomFastImageRef>) => {
-  const { style, resizeMode = 'cover', ...rest } = props
+function FastImageBase({
+  source,
+  tintColor,
+  onLoadStart,
+  onProgress,
+  onLoad,
+  onError,
+  onLoadEnd,
+  style,
+  fallback,
+  children,
+  resizeMode = 'cover',
+  forwardedRef,
+  ...props
+}: CustomFastImageProps & { forwardedRef: React.Ref<any> }) {
+  if (fallback) {
+    const cleanedSource = { ...(source as any) }
+    delete cleanedSource.cache
+    const resolvedSource = Image.resolveAssetSource(cleanedSource)
 
-  const imageRef = useRef(null)
-
-  const setNativeProps = (updatedProps) => {
-    imageRef.current?.setNativeProps(updatedProps)
+    return (
+      <Image
+        {...props}
+        ref={forwardedRef}
+        style={style as ImageStyle}
+        source={resolvedSource}
+        onLoadStart={onLoadStart}
+        onProgress={onProgress}
+        onLoad={onLoad as any}
+        onError={onError}
+        onLoadEnd={onLoadEnd}
+        resizeMode={resizeMode}
+      />
+    )
   }
 
-  useImperativeHandle(ref, () => ({ setNativeProps }))
+  const resolvedSource = Image.resolveAssetSource(source as any)
 
   return (
-    <FastImage ref={imageRef} style={[styles.Default, style]} resizeMode={resizeMode} {...rest} />
+      <FastImageView // eslint-disable-line @typescript-eslint/no-use-before-define
+        {...props}
+        ref={forwardedRef}
+        tintColor={tintColor}
+        style={style}
+        source={resolvedSource}
+        onFastImageLoadStart={onLoadStart}
+        onFastImageProgress={onProgress}
+        onFastImageLoad={onLoad}
+        onFastImageError={onError}
+        onFastImageLoadEnd={onLoadEnd}
+        resizeMode={resizeMode}
+      />
   )
+}
+
+const FastImageMemo = memo(FastImageBase)
+
+const FastImageComponent: React.ComponentType<CustomFastImageProps> = forwardRef(
+  (props: CustomFastImageProps, ref: React.Ref<any>) => (
+    <FastImageMemo forwardedRef={ref} {...props} />
+  ),
+)
+
+FastImageComponent.displayName = 'FastImage'
+
+const CustomFastImage: React.ComponentType<CustomFastImageProps> & FastImageStaticProperties = FastImageComponent as any
+
+CustomFastImage.resizeMode = resizeMode
+CustomFastImage.cacheControl = cacheControl
+CustomFastImage.priority = priority
+CustomFastImage.preload = (sources: Source[]) => FastImageViewNativeModule.preload(sources)
+CustomFastImage.clearMemoryCache = () => FastImageViewNativeModule.clearMemoryCache()
+CustomFastImage.clearDiskCache = () => FastImageViewNativeModule.clearDiskCache()
+
+const FastImageView = (requireNativeComponent as any)('FastImageView', CustomFastImage, {
+  nativeOnly: {
+    onFastImageLoadStart: true,
+    onFastImageProgress: true,
+    onFastImageLoad: true,
+    onFastImageError: true,
+    onFastImageLoadEnd: true,
+  }
 })
 
-export const CustomFastImage = memo(CustomFastImageComponent)
+export { CustomFastImage }
 
-export const fastImagePreload = FastImage.preload
-
-export const fastImageClearMemoryCache = FastImage.clearMemoryCache
-
-export const fastImageClearDiskCache = FastImage.clearDiskCache
+export const ReanimatedFastImage = Reanimated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)
+export const AnimatedFastImage = Animated.createAnimatedComponent(CustomFastImage as ComponentClass<CustomFastImageProps, unknown>)

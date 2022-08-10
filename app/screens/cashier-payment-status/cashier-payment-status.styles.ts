@@ -89,7 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
-  LottieView: {
+  CustomLottieView: {
     height: Device.horizontalScale(280),
     width: Device.horizontalScale(280),
   } as ViewStyle,

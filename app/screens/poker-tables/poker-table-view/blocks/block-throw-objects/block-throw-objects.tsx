@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, Easing } from 'react-native'
 
-import { CustomTouchableOpacity, LottieView } from '@components'
+import { CustomTouchableOpacity, CustomLottieView } from '@components'
 
 import Preset from '../../../poker-modals/poker-modal-player-details/poker-modal-player-details.presets'
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -123,12 +123,12 @@ const ThrowObject = memo(
           ]}
           activeOpacity={1}
         >
-          <LottieView
+          <CustomLottieView
             loop={false}
             ref={lottieRef}
             source={throwObjectSource.lottieSource}
             stubImage={throwObjectSource.stubImage}
-            style={[styles.LottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
+            style={[styles.CustomLottieView, throwObjectSource.selfObject && styles.LottieSelfView]}
           />
         </AnimatedTouchableOpacity>
       )

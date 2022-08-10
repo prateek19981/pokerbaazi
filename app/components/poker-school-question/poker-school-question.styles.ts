@@ -164,7 +164,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white
   } as TextStyle,
 
-  LottieView: {
+  CustomLottieView: {
     height: 24,
     width: 24,
     ...StyleSheet.absoluteFillObject

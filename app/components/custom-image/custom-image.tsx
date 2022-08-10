@@ -2,12 +2,12 @@ import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef, useState 
 import { Animated, Image, View } from 'react-native'
 
 import { images } from '@utils'
-import { CustomFastImage, CustomFastImageRef } from '../custom-fast-image'
+import { CustomFastImage } from '../custom-fast-image'
 
-import { CustomImageProps } from './custom-image.props'
+import { CustomImageProps, CustomImageRef } from './custom-image.props'
 import { styles } from './custom-image.styles'
 
-export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomFastImageRef>) => {
+export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRef<CustomImageRef>) => {
   const {
     source,
     style,
@@ -19,7 +19,7 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
     ...rest
   } = props
 
-  const imageRef = useRef<CustomFastImageRef>(null)
+  const imageRef = useRef<CustomImageRef>(null)
   const [loaded, setLoaded] = useState(false)
 
   const imageWidth = width ? { width } : {}
@@ -51,5 +51,3 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   }
 
 })
-
-export const AnimatedFastImage = Animated.createAnimatedComponent(Image)

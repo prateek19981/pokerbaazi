@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/core'
 
 import { Button } from '../rn-elements'
 import { CardView } from '../card-view'
-import { LottieView } from '../lottie-view'
+import { CustomLottieView } from '../custom-lottie-view'
 import { CustomYoutubeIframe } from '../custom-youtube-iframe'
 import { CustomImage } from '../custom-image'
 import { images, isEmpty } from '@utils'
@@ -179,8 +179,8 @@ export const PokerSchoolQuestion: React.FunctionComponent<PokerSchoolQuestionPro
 
   const getOptionLabel = (option) => {
     return !isEmpty(correctOptions) && isPlayLottie && (userAnswers[option.optionId] || validateOptions(option.optionId))
-      ? <LottieView onAnimationFinish={removeLottieHandler}
-        style={styles.LottieView}
+      ? <CustomLottieView onAnimationFinish={removeLottieHandler}
+        style={styles.CustomLottieView}
         source={validateOptions(option.optionId) ? CorrectAnswer : InCorrectAnswer}
         autoPlay={true}
         loop={false} />

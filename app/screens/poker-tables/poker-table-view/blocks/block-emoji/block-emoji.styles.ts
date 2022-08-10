@@ -20,7 +20,7 @@ export const styles = {
     width: selfEmojiRadius,
   } as ViewStyle,
 
-  LottieView: {
+  CustomLottieView: {
     height: seatEmojiRadius,
     width: seatEmojiRadius,
   } as ViewStyle,

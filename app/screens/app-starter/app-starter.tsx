@@ -17,7 +17,7 @@ import isFunction from 'lodash/isFunction'
 
 import { checkAppMaintenance, Sentry } from '@services'
 import { Device, images } from '@utils'
-import { CustomImage, CustomTouchableOpacity, LottieView, SwipeModal, AppUpdater } from '@components'
+import { CustomImage, CustomTouchableOpacity, CustomLottieView, SwipeModal, AppUpdater } from '@components'
 
 import IntroScreenProps, { IntroScreenRef } from './app-starter.props'
 import { STARTER_COLOR, styles } from './app-starter.styles'
@@ -221,7 +221,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
             <View>
               <Text style={styles.MaintenanceDialogTitle}>{maintenanceData.messageTitle}</Text>
               <View style={styles.MaintenanceImageContainer}>
-                <LottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
+                <CustomLottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
               </View>
               <Text style={styles.MaintenanceDialogDescription}>{maintenanceData.messageDescription}</Text>
             </View>

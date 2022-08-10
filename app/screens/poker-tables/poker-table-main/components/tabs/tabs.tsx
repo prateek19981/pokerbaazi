@@ -1,7 +1,7 @@
 import React, { memo, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, Easing, Text, TextInput, View } from 'react-native'
 
-import { IconCard, LottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity } from '@components'
+import { IconCard, CustomLottieView, CustomImage, AnimatedFastImage, CustomTouchableOpacity } from '@components'
 import { Device, images } from '@utils'
 import { colors, Icon } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
@@ -340,7 +340,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
           <Animated.View style={[styles.JoinSimilarSubContainer, { opacity: loaderOpacity.interpolate({ inputRange: [0, 0.49, 1], outputRange: [0, 0, 1] }) }]}>
             <View style={styles.Button}>
               <CustomImage resizeMode={'contain'} source={images['image_table_switch_normal']} style={styles.PokerTableTabsButtonImage} />
-              <LottieView ref={loaderRef} source={loader} loop={true} style={styles.LoaderBlockStyle}/>
+              <CustomLottieView ref={loaderRef} source={loader} loop={true} style={styles.LoaderBlockStyle}/>
             </View>
           </Animated.View>
         </CustomTouchableOpacity>

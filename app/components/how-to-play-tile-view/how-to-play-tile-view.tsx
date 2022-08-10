@@ -7,7 +7,7 @@ import { images } from '@utils'
 import { CardView } from '../card-view'
 import { CustomImage } from '../custom-image'
 import { CustomImageBackground } from '../custom-image-background'
-import { LottieView } from '../lottie-view'
+import { CustomLottieView } from '../custom-lottie-view'
 
 import { styles } from './how-to-play-tile-view.styles'
 
@@ -23,7 +23,7 @@ export const HowToPlayTile = () => {
           resizeMode={'cover'}
           style={styles.ContainerImage}
         >
-          <LottieView source={require('./assets/learn-and-earn.json')} style={styles.Magician} autoPlay loop />
+          <CustomLottieView source={require('./assets/learn-and-earn.json')} style={styles.Magician} autoPlay loop />
         </CustomImageBackground>
         <View style={styles.Arrow}>
           <CustomImage source={images['how_to_play_tile_arrow']} height={48} width={48} />
