@@ -48,7 +48,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
 
   let banners = tournamentBanners
   const { leaderboardConfig } = store.AppStaticConfigStore
-  if (showHowToPlay && store?.AppStateStore?.isM0M3User && store?.AppConfigStore?.homeHowToPlay) {
+  if (showHowToPlay && store?.AppStateStore?.isM0M3User) {
     const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
     banners = homeHowToPlayBanners.concat(tournamentBanners)
   } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
