@@ -3,7 +3,16 @@ import { View, FlatList, RefreshControl, Text, Alert, InteractionManager } from 
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, LoadProgress, ScreenHeader, TinyCarousel, Tooltip } from '@components'
+import {
+  CustomShimmerPlaceholder,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  IconHeader,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
@@ -56,9 +65,10 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const privateTablesListBanners = store?.AppConfigStore?.privateTablesList
   const tooltipRef = useRef(null)
-  const { isLoading, isFailed, list, maxTableCount } = store.HomePrivateGamesStore
+  const { isFailed, list, maxTableCount } = store.HomePrivateGamesStore
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
 
   const self = useRef({
     isLoading,
@@ -70,7 +80,9 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   self.isRefreshing = isRefreshing
 
   const fetchData = useRef(async () => {
+    if (!isRefreshing) setIsLoading(true)
     await store.HomePrivateGamesStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+    if (isLoading) setIsLoading(false)
   }).current
 
   const getTableList = async() => {
@@ -293,8 +305,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
           </View>
         </CustomTouchableOpacity>
       </View>
-      {isLoading
-        ? <LoadProgress visible={true} />
+      {isLoading && !isRefreshing
+        ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         : isFailed
           ? <GenericErrorLottie
             detail={translate(`emptyStateMessages.noInternetAvailable`)}

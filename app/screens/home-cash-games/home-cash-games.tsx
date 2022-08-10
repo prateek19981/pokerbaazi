@@ -117,17 +117,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }
 
   const onPress = useRef((item) => {
+    trackCustomEventFirebase(
+      item.coinType === COIN_TYPE.CASH || item.coinTypeId === COIN_TYPE.CASH
+        ? TRACK_EVENTS.CASH_STAKE_SELECTED
+        : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
+      store.AuthStore,
+      { ...item },
+    )
     if (item.listType === GAME_LIST_TYPE.ZOOM_GAME) {
       handleJoinZoomLobby(item)
     }
     else {
-      trackCustomEventFirebase(
-        item.coinType === COIN_TYPE.CASH
-          ? TRACK_EVENTS.CASH_STAKE_SELECTED
-          : (isCashGames ? TRACK_EVENTS.CASH_LISTING_PRACTICE_STAKE_SELECTED : TRACK_EVENTS.PRACTICE_STAKE_SELECTED),
-        store.AuthStore,
-        { ...item },
-      )
       navigation.navigate('HomeCashGamesItemModal', { item })
     }
   }).current

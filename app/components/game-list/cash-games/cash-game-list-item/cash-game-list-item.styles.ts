@@ -215,7 +215,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   BigLabelContainer: {
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     borderRadius: 4,
     marginVertical: 6,
     paddingHorizontal: 16

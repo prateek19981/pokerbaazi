@@ -10,6 +10,7 @@ import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
 import { getCommonParams } from '../oauth-params'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
@@ -31,6 +32,7 @@ export const trackCustomEventFirebase = async (eventName = "customEvent", authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
+    Logger.log(`trackCustomEventFirebase - ${eventName} - params - ${JSON.stringify(data)} `)
     await analytics().logEvent(eventName, data)
 
   } catch (e) {

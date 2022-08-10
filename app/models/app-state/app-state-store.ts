@@ -1,5 +1,6 @@
 import { types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
+import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -66,7 +67,14 @@ export const AppStateModel = types
         self.videoPlayedCount++
       }
     },
-    setAppLanguage: (value: AppLanguage) => {
-      self.appLanguage = value
+    toggleAppLanguage: () => {
+      const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
+      self.appLanguage = (newAppLanguage)
+      trackCustomEventFirebase(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+        {
+          appLanguage: newAppLanguage,
+          screenName: self.rootStore?.NavigationState.currentRouteName
+        }
+      )
     }
   }))

@@ -3,7 +3,7 @@ import { Image, ImageBackground, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { config } from '@config'
@@ -84,6 +84,12 @@ export const LeaderboardDailyWinningsCashList = observer((props: DailyWinningsPr
   const { dailyLbWinnings, lifetimeLbWinnings } = store.UserStore
 
   const onContainerPress = () => {
+    trackCustomEventFirebase(TRACK_EVENTS.LEADERBOARD_TILE_CLICKED, store.AuthStore,
+      {
+        leaderboardType: leaderboardInfo[leaderboardType].key || "",
+        screenName: store.NavigationState.currentRouteName
+      }
+    )
     navigation.navigate(leaderboardInfo[leaderboardType].navigateTo, leaderboardInfo[leaderboardType].navigationParams)
   }
 

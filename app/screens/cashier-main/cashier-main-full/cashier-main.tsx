@@ -3,7 +3,7 @@ import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'reac
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
 import {
   convertNumberToCommasKLC,
   images,
@@ -19,7 +19,7 @@ import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
 
-import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader } from '../components'
+import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader, Loader } from '../components'
 
 import { makeStyles } from './cashier-main.styles'
 
@@ -553,7 +553,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
       {
         isLoading && !isRefreshing
-          ? <LoadProgress visible={true} />
+          ? <Loader />
           : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
 
             <CashBalanceSection/>

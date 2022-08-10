@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
-import { countOccurrences } from '@utils'
+import { countOccurrences, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { makeStyles } from './flash-game-list-compact.styles'
 import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
@@ -51,12 +51,26 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
   const flashGameList = zoomList.filter(item => item.listType === GAME_LIST_TYPE.ZOOM_GAME)
   flashGameList.sort((flashItem1, flashItem2) => flashItem2.playersCount - flashItem1.playersCount)
 
+  const onFlashItemPress = (flashItem) => {
+    onPress(flashItem)
+    trackCustomEventFirebase(TRACK_EVENTS.FLASH_COMPACT_LIST_ITEM_CLICKED, store.AuthStore,
+      {
+        screenName: store.NavigationState.currentRouteName || "",
+        bigBlind: flashItem?.bigBlind || 0,
+        smallBlind: flashItem?.smallBlind || 0,
+        playersCount: flashItem?.playersCount || 0,
+        coinTypeId: flashItem?.coinTypeId || 0,
+        gameId: flashItem?.gameId || 0
+      }
+    )
+  }
+
   const renderFlashItem = useCallback(({ item: flashItem }) => {
     return (
       <CashGameListItem
         item={flashItem}
         isPlaceholder={!!flashItem.isPlaceholder}
-        onPress={onPress}
+        onPress={() => onFlashItemPress(flashItem)}
         activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, flashItem.configId) : 0}
       />
     )
