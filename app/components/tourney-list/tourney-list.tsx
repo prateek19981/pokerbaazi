@@ -181,7 +181,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const ListHeader = () => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinyCarousel tournamentBanners={banners} from={listType} />
+        <TinyCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null

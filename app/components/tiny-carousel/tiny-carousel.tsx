@@ -21,7 +21,8 @@ export interface TinyCarouselProps {
   showPaginationDots?: boolean
   style?: ViewStyle | Array<ViewStyle>
   from?: string
-  showLbOrHowToPlay?: boolean
+  showLb?: boolean
+  showHowToPlay?: boolean
 }
 
 const LEADERBOARD_TYPE = [
@@ -41,22 +42,21 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
-    showLbOrHowToPlay = false
+    showLb = false,
+    showHowToPlay = false
   } = props
 
   let banners = tournamentBanners
   const { leaderboardConfig } = store.AppStaticConfigStore
-  if (showLbOrHowToPlay) {
-    if (store?.AppStateStore?.isM0M3User && store?.AppConfigStore?.homeHowToPlay) {
-      const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
-      banners = homeHowToPlayBanners.concat(tournamentBanners)
-    } else if (leaderboardConfig?.showBannerOnCashListing) {
-      banners = [
-        { itemType: LEADERBOARD_TYPE[0] },
-        { itemType: LEADERBOARD_TYPE[1] },
-        { itemType: LEADERBOARD_TYPE[2] }
-      ].concat(tournamentBanners)
-    }
+  if (showHowToPlay && store?.AppStateStore?.isM0M3User && store?.AppConfigStore?.homeHowToPlay) {
+    const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
+    banners = homeHowToPlayBanners.concat(tournamentBanners)
+  } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
+    banners = [
+      { itemType: LEADERBOARD_TYPE[0] },
+      { itemType: LEADERBOARD_TYPE[1] },
+      { itemType: LEADERBOARD_TYPE[2] }
+    ].concat(tournamentBanners)
   }
 
   const renderTinyItem = ({ item }) => {
