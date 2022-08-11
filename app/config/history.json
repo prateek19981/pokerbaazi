@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-08-11T08:19:06.370Z",
+    "version": "2.2.238+staging-prod.soft",
+    "changes": [
+      "My Career Changes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.238.apk"
+  },
+  {
     "time": "2022-08-11T06:13:24.895Z",
     "version": "2.2.237+staging-prod.hard",
     "changes": [
