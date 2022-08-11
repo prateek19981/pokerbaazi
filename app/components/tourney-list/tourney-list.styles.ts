@@ -102,4 +102,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 8,
     color: isDark ? colors.palette.greyCC : colors.palette.greyD4D,
   } as TextStyle,
+
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: Device.screenWidth - 40,
+    borderRadius: 16,
+    marginVertical: 8,
+  } as ViewStyle,
 })

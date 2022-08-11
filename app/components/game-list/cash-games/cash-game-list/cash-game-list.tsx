@@ -56,7 +56,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const headerComponent = () => {
     return (
       <>
-        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showLbOrHowToPlay={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        {banners ? <TinyCarousel tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
       </>
     )
@@ -66,7 +66,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     <View style={styles.Container}>
       {
         (isLoading || isRefreshing) ? (
-          <CustomShimmerPlaceholder count={4} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+          <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
         ) : (
         <AnimatedList
           isEmptyList={!list.length}

@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { TourneyListItem } from '../tourney-list-item'
 import { CustomFlashList } from '../custom-flash-list'
 import { SngListCompact } from '../sng'
+import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 import { CustomTouchableOpacity } from '../custom-touchable-opacity'
 import { TinyCarousel } from '../tiny-carousel'
 import SectionRedirection from '../common-assets/section-redirection.svg'
@@ -180,7 +181,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const ListHeader = () => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return (
-        <TinyCarousel tournamentBanners={banners} from={listType} />
+        <TinyCarousel tournamentBanners={banners} from={listType} showHowToPlay={listType === GAME_LIST_TYPE.FREE_ROLL}/>
       )
     } else {
       return null
@@ -191,7 +192,18 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (item.itemType === -1) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
     } else if (item.itemType === -2) {
-      return <SngListComponent styles={styles} colors={colors} onHeaderPress={() => navigation.navigate('HomeSitAndGo')}/>
+      return (
+        <SngListComponent
+          styles={styles}
+          colors={colors}
+          onHeaderPress={() => {
+            trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+              { screenName: store.NavigationState.currentRouteName }
+            )
+            navigation.navigate('HomeSitAndGo')
+          }}
+        />
+      )
     } else {
       return getSectionTitle(item.itemType)
     }
@@ -209,6 +221,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         emptyListTitle={translate(`emptyStateMessages.noTournamentsAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noTournamentsAvailableText`)}
         ListHeaderComponent={() => (<ListHeader/>)}
+        loaderComponent={<CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />}
       />
     </View>
   )

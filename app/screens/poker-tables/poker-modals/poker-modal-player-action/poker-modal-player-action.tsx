@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated, View, Text } from 'react-native'
 
-import { Button } from '@components'
+import { Button, CustomTouchableOpacity } from '@components'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -9,7 +9,17 @@ import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { ACTION_ID } from '../../../../services/connector-sfs/constants'
+
+const onPressInOut = (animatedButtonScale, isPressed) => {
+  Animated.timing(animatedButtonScale, {
+    toValue: isPressed ? 6 : 0,
+    useNativeDriver: true,
+    duration: 150,
+  }).start()
+}
+
+const animatedButtonAllinScale = new Animated.Value(0)
+const animatedButtonFoldScale = new Animated.Value(0)
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -82,6 +92,30 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const onAllIn = async () => {
       hide()
       await table.c.gameAllInAction()
+    }
+
+    const AoFActionButtons = () => (
+        <>
+          <PokerModalCommon ref={commonModalRef} />
+          <View ref={actionsContainerRef} style={styles.AofContainer}>
+            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onFoldPress} onPressIn={() => onPressInOut(animatedButtonFoldScale, true)} onPressOut={() => onPressInOut(animatedButtonFoldScale, false)}>
+              <View style={[styles.ButtonCommonAof, styles.ButtonCommonAofFoldBorder, { transform: [{ translateX: 6 }, { translateY: 6 }] }]} />
+              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofFold, { transform: [{ translateX: animatedButtonFoldScale }, { translateY: animatedButtonFoldScale }] }]}>
+                <Text style={[styles.TextCommonAof, styles.TextAofFold]}>FOLD</Text>
+              </Animated.View>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity activeOpacity={1} style={styles.AofSubContainer} onPress={onAllIn} onPressIn={() => onPressInOut(animatedButtonAllinScale, true)} onPressOut={() => onPressInOut(animatedButtonAllinScale, false)}>
+              <View style={[styles.ButtonCommonAof, styles.ButtonCommonAofAllinBorder, { transform: [{ translateX: 6 }, { translateY: 6 }] }]} />
+              <Animated.View style={[styles.ButtonCommonAof, styles.ButtonAofAllin, { transform: [{ translateX: animatedButtonAllinScale }, { translateY: animatedButtonAllinScale }] }]}>
+                <Text style={[styles.TextCommonAof, styles.TextAofAllin]}>ALL IN</Text>
+              </Animated.View>
+            </CustomTouchableOpacity>
+          </View>
+        </>
+    )
+
+    if (table?.lobbyId === 12) {
+      return <AoFActionButtons />
     }
 
     return (

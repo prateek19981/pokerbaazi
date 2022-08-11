@@ -407,6 +407,7 @@ export const ZoomModalBuyIn = forwardRef((props: ZoomModalBuyInProps, ref) => {
     let updatedData
     try { // No need to join lobby again in case of join similar
 
+      // FIXME - Join room request resolved value issue
       // eslint-disable-next-line no-async-promise-executor
       const joinZoomLobby = new Promise(async resolve => {
         const backupJoinZoomLobby = setTimeout(_ => {

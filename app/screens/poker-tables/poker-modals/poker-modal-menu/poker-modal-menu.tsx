@@ -2,7 +2,16 @@ import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHand
 import { InteractionManager, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageRef, CustomTouchableOpacity, Divider, HeaderAddCashButton, IconAvatar, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomImageRef,
+  CustomTouchableOpacity,
+  Divider,
+  HeaderAddCashButton,
+  HowToPlayTile,
+  IconAvatar,
+  SwipeModal,
+} from '@components'
 import { Device, AppHaptics, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, Icon } from '@theme'
@@ -10,7 +19,7 @@ import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { styles } from './poker-modal-menu.styles'
+import { MODAL_WIDTH, styles } from './poker-modal-menu.styles'
 
 interface PokerModalMenuComponentProps {
   gameState
@@ -587,7 +596,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             </CustomTouchableOpacity>
         )}
 
-        {!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed && (
+        {!gameState?.state?.isTourney && gameState?.state?.userSeated && !gameState?.state?.gameRitAllowed && !table.activeTable?.isTableAllInFold && (
           <CustomTouchableOpacity onPress={toggleRit} style={styles.DrawerRowContainer}>
             <View style={styles.RightRowContainer}>
               <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />
@@ -616,6 +625,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             <Text style={styles.MenuItemText}>Exit Table</Text>
           </CustomTouchableOpacity>
         ) : null}
+        <Divider style={styles.Divider} />
+        {
+          store?.AppStateStore?.isM0M3User
+            ? <HowToPlayTile width={MODAL_WIDTH - 32} containerStyle={styles.HowToPlayTile} />
+            : null
+        }
       </ScrollView>
       <Divider style={styles.Divider} />
       {Device.isFull && (

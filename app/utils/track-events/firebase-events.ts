@@ -9,15 +9,19 @@ import { Sentry } from '../../services/sentry'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { SignInMethods } from '../oauth-constants'
+import { getCommonParams } from '../oauth-params'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
 }
 
 export const trackCustomEventFirebase = async (eventName = "customEvent", authDetails: any, eventData: any = {}) => {
+  const deviceParams = await getCommonParams()
   try {
     const data = {
       ...eventData,
+      ...deviceParams,
       app_instance_id: await getAppInstanceId(),
       user_ID: parseString((authDetails?.userId)),
       user_login_status: parseString(!!authDetails.isLoggedIn),
@@ -28,6 +32,7 @@ export const trackCustomEventFirebase = async (eventName = "customEvent", authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
+    Logger.log(`trackCustomEventFirebase - ${eventName} - params - ${JSON.stringify(data)} `)
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
@@ -68,7 +73,7 @@ export const trackEventFirebaseLogin = async (userId, username, method, user, de
   else if (method === SignInMethods.SignInTrueCaller) eventMethod = "signInTrueCaller"
 
   const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method: eventMethod }
-  trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId: userId, isLoggedIn: true }, eventData)
+  trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId, isLoggedIn: true }, eventData)
 
 }
 

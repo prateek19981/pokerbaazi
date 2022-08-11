@@ -235,6 +235,20 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
   const currentUser = seatDataList.find((users) => users.userName === sfsLoginDetails.username)
 
+  const hideState: any = { }
+
+  const reJoinState = {
+    isAutoSitout: false,
+    timestamp: null
+  }
+
+  if (currentUser?.caption === 'Sitout') {
+    this.fireAnimationEvent('table-player-extra-timer-hide', hideState)
+    this.fireAnimationEvent('table-rejoin-show', reJoinState)
+  } else {
+    this.fireAnimationEvent('table-rejoin-hide', hideState)
+  }
+
   if (this.userList.length < seatDataList.length) {
     const newUsers = seatDataList.filter(
       ({ userName: id1 }) => !this.userList.some(({ username: id2 }) => id2 === id1),
@@ -242,8 +256,6 @@ async function processGameSeatInfo(this:RoomHandler, params) {
 
     newUsers.forEach(user => {
       const shiftSeats = { userSeatId: null, timestamp: 0 }
-      const gameState: any = {}
-      const userSeatedState: any = {}
       const handStrengthMeterState: any = {}
 
       const joinSeatDetails = getJoinSeatInfo.call(this, user)

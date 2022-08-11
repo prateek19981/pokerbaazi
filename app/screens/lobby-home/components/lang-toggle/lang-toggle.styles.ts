@@ -3,12 +3,12 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LangToggleContainer: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-end',
     marginRight: 16,
-    alignContent: 'center'
+    alignContent: 'center',
+    height: 26,
   } as ViewStyle,
 
   LangSwitchText: {

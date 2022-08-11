@@ -7,7 +7,8 @@ export const styles = StyleSheet.create({
     elevation: 0,
     justifyContent: 'center',
     backgroundColor: colors.transparent,
-    marginHorizontal: 16
+    marginHorizontal: 16,
+    overflow: 'hidden',
   } as ViewStyle,
 
   ContentContainer: {
@@ -25,8 +26,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ContainerImage: {
-    height: 80,
-    width: Device.windowWidth - 54,
+    height: '100%',
+    width: '100%',
     alignItems: 'flex-end',
     justifyContent: 'center',
     borderRadius: 10,

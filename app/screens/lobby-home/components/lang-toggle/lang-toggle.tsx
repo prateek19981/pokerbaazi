@@ -25,11 +25,7 @@ export const LangToggle: FunctionComponent<LangToggleProps> = observer((props) =
   return (
     <CustomTouchableOpacity
       style={styles.LangToggleContainer}
-      onPress={() => store.AppStateStore.setAppLanguage(
-        store.AppStateStore.appLanguage === AppLanguage.ENGLISH
-          ? AppLanguage.HINDI
-          : AppLanguage.ENGLISH
-      )}
+      onPress={store?.AppStateStore?.toggleAppLanguage}
     >
       <Text style={styles.LangSwitchText}>{text}</Text>
       <LottieView style={styles.LangSwitchLottie} source={LangSwitch} autoPlay loop />

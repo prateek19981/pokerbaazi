@@ -5,6 +5,8 @@ import {
   BackHandler,
   FlatList,
   NativeModules,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
   RefreshControl,
   ScrollView,
   StatusBar,
@@ -23,11 +25,13 @@ import {
   CustomTouchableOpacity,
   FTDBonusTileView,
   HeaderAddCashButton,
+  HowToPlayTile,
   IconHeader,
   LeaderboardDailyWinnings,
   Nudge,
   RecentlyPlayedGames,
   ScreenHeader,
+  ScrollToTopButton,
   SngListCompact,
   UpdateUsernameTileView,
 } from '@components'
@@ -60,6 +64,7 @@ export interface LobbyHomeNewProps {
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
+const SCROLL_THRESHOLD = 300
 
 export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
   const navigation = useNavigation()
@@ -71,6 +76,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoaded, setLoaded] = useState(false)
   const isInitialDataFetched = useRef(false)
+  const homeScrollRef = useRef(null)
 
   const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
@@ -82,7 +88,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
   const { lastTransaction } = store.PaymentStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
-  const { appSessionCount } = store.AppStateStore
 
   const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
   const branchUnsubscribe = useRef(null)
@@ -244,11 +249,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const renderItem = useCallback(({ item }, section) => {
 
-    if (
-      section.key === "LEARN_VIDEOS" &&
-      item.redirectionParams?.extraParams?.lang &&
-      item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage
-    ) {
+    if (item.redirectionParams?.extraParams?.lang && item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage) {
       return null
     }
 
@@ -288,6 +289,11 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
       marginRightFinal = screenMargin
     }
 
+    let borderRadius = 8
+    if (section.itemBorderRadius) {
+      borderRadius = parseInt(section.itemBorderRadius)
+    }
+
     return (
       <CustomTouchableOpacity
         activeOpacity={1}
@@ -303,7 +309,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
         <Animated.View style={animatedScaleStyle}>
           <CustomImage
             resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height } as ImageStyle}
+            style={{ ...styles.SectionBannerImage, width, height, borderRadius } as ImageStyle}
             source={{ uri: item.imageUri }}
             // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
           />
@@ -441,7 +447,14 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             ? <CustomTouchableOpacity
               onPressIn={onPressIn}
               onPressOut={onPressOut}
-              onPress={() => navigateTo(section.sectionRedirection.deeplinkParams)}
+              onPress={() => {
+                if (section.key === 'SIT_AND_GO') {
+                  trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
+                    { screenName: store.NavigationState.currentRouteName }
+                  )
+                }
+                navigateTo(section.sectionRedirection.deeplinkParams, section.key)
+              }}
             >
               <Animated.View
                 style={[
@@ -513,8 +526,20 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             </View>
           )
 
+        case "HOW_TO_PLAY_POKER_TILE":
+          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
+            return (
+              <View key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                <HowToPlayTile />
+              </View>
+            )
+          }
+          return null
+
         case "HOW_TO_PLAY":
-          if (!Device.isFull || appSessionCount <= (howToPlayPokerTileConfig?.appSessionCount || 3)) {
+          if ((!Device.isFull || store?.AppStateStore?.isM0M3User) && section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
@@ -555,11 +580,29 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return null
   }
 
+  const animatedScrollButtonScale = new Animated.Value(0)
+  const isScrollToTopVisible = useRef(false)
+
+  const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
+    if (showScrollToTop !== isScrollToTopVisible.current) {
+      isScrollToTopVisible.current = showScrollToTop
+      Animated.timing(animatedScrollButtonScale, {
+        toValue: showScrollToTop ? 1 : 0,
+        useNativeDriver: true,
+        duration: 200,
+      }).start()
+    }
+  }
+
   const renderHomeScreen = () => (
     <ScrollView
       showsVerticalScrollIndicator={false}
       showsHorizontalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={getAppConfig} />}
+      ref={homeScrollRef}
+      scrollEventThrottle={16}
+      onScroll={onScrollListener}
     >
       <View style={styles.SectionParentContainer}>
         {homeConfig.sections.map(renderSection)}
@@ -590,6 +633,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
               barStyle={isDark ? 'light-content' : 'dark-content'}
             />
             {renderHomeScreen()}
+            <ScrollToTopButton scrollRef={homeScrollRef} scrollScale={animatedScrollButtonScale} useBlurViewForIOS={true} />
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
               <Nudge
                 title={'Add cash and head to the felts'}
