@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.black00,
     width: Device.screenWidth / 4,
-    height: 40
+    height: 40,
   },
   TabTitle: {
     fontSize: 14,

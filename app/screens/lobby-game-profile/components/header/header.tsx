@@ -33,6 +33,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   const { winnersData, defaultWinnerData, isBasicUserDetailLoading } = store.WinnersStore
   const { location = '-', regDate = '', mobile = '-' } = winnersData[userId] || defaultWinnerData
   const { personalInformation } = store.UserStore
+  const { myCareerConfig } = store.AppStaticConfigStore
 
   const imageOpacity = offset.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
@@ -50,11 +51,23 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   if (userId === store.AuthStore.userId && personalInformation?.mobile) {
     finalMobile = personalInformation?.mobile
   }
+
+  const onPressWhatAreStats = () => {
+    navigation.navigate('BrowserView', { uri: myCareerConfig?.whatAreStatsLink, title: myCareerConfig?.whatAreStatsLinkTitle || 'What Are Stats ?', headerColor: colors.palette.black00 })
+  }
+
   return (
     <>
       <CustomTouchableOpacity onPress={() => navigation && navigation.goBack()} hitSlop={{ top: 40, left: 40, right: 40, bottom: 40 }} style={styles.IconBack}>
-        <Icon name={'header-cross'} size={28} color={colors.palette.white} />
+        <Icon name={'header-back'} size={34} color={colors.palette.white} />
       </CustomTouchableOpacity>
+      {
+        (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
+          ? <CustomTouchableOpacity onPress={onPressWhatAreStats} style={styles.WhatAreStats}>
+              <Text style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</Text>
+            </CustomTouchableOpacity>
+          : null
+      }
       <Animated.Text
         style={[
           styles.HeaderTitle,
@@ -97,7 +110,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
       </Animated.View>
       <Animated.Image
         resizeMode={'cover'}
-        source={images['my_career_header_bg_image']}
+        source={myCareerConfig?.headerImageUri || images['my_career_header_bg_image']}
         style={[
           styles.BgImage,
           { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)), zIndex: -1 },
