@@ -71,11 +71,11 @@ def jscFlavor = 'org.webkit:android-jsc:+'
 def enableHermes = project.ext.react.get("enableHermes", false)
 
 def getVersionCode = { ->
-  return project.hasProperty('versionCode') ? versionCode.toInteger() : 47
+  return project.hasProperty('versionCode') ? versionCode.toInteger() : 48
 }
 
 def getVersionName = { ->
-  return project.hasProperty('versionName') ? versionName : "2.2.231"
+  return project.hasProperty('versionName') ? versionName : "2.2.236"
 }
 
 android {
@@ -440,13 +440,15 @@ dependencies {
   implementation 'com.clevertap.android:clevertap-android-sdk:4.4.0'
   implementation 'com.google.android.gms:play-services-base:18.1.0'
   implementation 'com.google.firebase:firebase-messaging:23.0.6'// No version!
-//Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
+  //Mandatory for CleverTap Android SDK v3.6.4 and above add the following -
   implementation 'com.android.installreferrer:installreferrer:2.2'
   implementation 'androidx.multidex:multidex:2.0.1'
   //noinspection GradleDynamicVersion
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
+  // Required for animated webp support
+  implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
