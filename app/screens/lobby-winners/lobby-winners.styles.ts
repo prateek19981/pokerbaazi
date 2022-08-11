@@ -193,4 +193,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 6
   } as ViewStyle,
 
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20,
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: '100%',
+    height: 242,
+    borderRadius: 16,
+    marginVertical: 16,
+  } as ViewStyle,
+
 })
