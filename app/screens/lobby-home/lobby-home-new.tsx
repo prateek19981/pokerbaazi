@@ -634,15 +634,18 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             />
             {renderHomeScreen()}
             <ScrollToTopButton scrollRef={homeScrollRef} scrollScale={animatedScrollButtonScale} useBlurViewForIOS={true} />
-            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
+            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
               <Nudge
                 title={'Add cash and head to the felts'}
                 description={'Top-up your cash balance now!'}
                 actionText={'RETRY NOW'}
                 onAction={onRetryFailedPayment}
                 onClose={store.PaymentStore.clearLastTransaction}
+                containerStyle={{
+                  bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+                }}
               />
-            )}
+            ) : null}
           </>
         }
       </CustomImageBackground>
