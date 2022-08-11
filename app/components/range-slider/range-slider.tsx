@@ -13,6 +13,10 @@ import { styles } from './range-slider.styles'
 
 const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
 
+const normalizeSliderMax = (min, max, step) => {
+  return min + Math.ceil((max - min) / step) * step
+}
+
 export const RangeSlider = React.memo(
   forwardRef((props: RangeSliderProps, ref) => {
     const {
@@ -319,14 +323,13 @@ export const RangeSlider = React.memo(
         setDisabled(sliderDisabled)
         animatedRangeMinX.setOffset(maxAnimationValue.current)
         animatedRangeMinY.setOffset(-maxAnimationValue.current)
-      }
-      else {
+      } else {
         setDisabled(disabled)
       }
-      _sliderMin.current = (sliderMin ? (sliderDisabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
-      _sliderMax.current = sliderMax || _sliderMin.current + 1
-
       _step.current = step || 1
+
+      _sliderMin.current = (sliderMin ? (sliderDisabled ? sliderMin - 1 : sliderMin) : sliderMin) || 0
+      _sliderMax.current = normalizeSliderMax(_sliderMin.current, sliderMax, _step.current) || _sliderMin.current + 1
 
       pointToValueRatio.current = maxAnimationValue.current / (_sliderMax.current - _sliderMin.current)
       if (snapping) {
