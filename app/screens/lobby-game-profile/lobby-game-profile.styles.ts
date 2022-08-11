@@ -48,8 +48,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: colors.palette.black00,
-    // width: 100,
-    paddingHorizontal: 10,
+    width: Device.screenWidth / 4,
     height: 40,
   },
   TabTitle: {

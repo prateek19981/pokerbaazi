@@ -14,7 +14,6 @@ import { Zoom } from './components/zoom/zoom'
 
 import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { makeStyles } from './lobby-game-profile.styles'
-import { WhatAreStats } from './components/what-are-stats/what-are-stats'
 
 const HEADER_MAX_HEIGHT = 244
 const HEADER_MIN_HEIGHT = 66 + 30
@@ -32,10 +31,9 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
 
   const tabs: any[] = [
     { name: 'Cash Games', component: <CashGames userId={userId} /> },
+    { name: '⚡Flash', component: <Zoom userId={userId} /> },
     { name: 'Tournaments', component: <Tournaments userId={userId} /> },
     { name: 'Career ', component: <Career userId={userId} /> },
-    { name: 'What Are Stats?', component: <WhatAreStats /> },
-    { name: '⚡Flash', component: <Zoom userId={userId} /> },
   ]
 
   const [activeTab, setActiveTab] = useState(0)
