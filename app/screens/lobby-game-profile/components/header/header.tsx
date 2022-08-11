@@ -3,7 +3,7 @@ import { ActivityIndicator, Animated, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity } from '@components'
+import { AnimatedFastImage, CustomTouchableOpacity } from '@components'
 import { Icon, useTheme } from '@theme'
 import { DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
@@ -108,9 +108,9 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
           </View>
         </View>
       </Animated.View>
-      <Animated.Image
+      <AnimatedFastImage
         resizeMode={'cover'}
-        source={myCareerConfig?.headerImageUri || images['my_career_header_bg_image']}
+        source={myCareerConfig?.headerImageUri ? { uri: myCareerConfig?.headerImageUri } : images['my_career_header_bg_image']}
         style={[
           styles.BgImage,
           { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)), zIndex: -1 },
