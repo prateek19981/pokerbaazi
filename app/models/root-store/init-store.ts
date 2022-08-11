@@ -26,6 +26,24 @@ export async function createEnvironment() {
 
 let rootStore: RootStore
 
+const storesToBackup = [
+  'PokerTables',
+  'AuthStore',
+  'AppBannersStore',
+  'AppConfigStore',
+  'HomeTourneysListStore',
+  'HomeCashGamesGroupsStore',
+  'HomeAllInOrFoldListStore',
+  'HomeSitAndGoListStore',
+  'CashierStore',
+  'ReferralStore',
+  'AppStaticConfigStore',
+  'AppAssetsConfigStore',
+  'AudioPlayerStore',
+  'UserStore',
+  'BiometricsStore',
+  'AppStateStore',
+]
 function migrateBetOptionLabel(betOptions:Array<number|string>) {
   if (betOptions.length && typeof betOptions[0] === 'string') {
     return betOptions
@@ -73,11 +91,13 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
 
 export async function initStore() {
   if (!rootStore) {
-    let dataFromStorage
+    const dataFromStorage:any = {}
     const env = await createEnvironment()
 
     try {
-      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
+      for await (const store of storesToBackup) {
+        dataFromStorage[store] = (await Storage.load(`${ROOT_STATE_STORAGE_KEY}.${store}`, false)) as RootStore
+      }
       if (dataFromStorage) {
         dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
         dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
@@ -89,33 +109,19 @@ export async function initStore() {
       Sentry.log(`Initial root store error: ${e}`)
       rootStore = RootStoreModel.create({}, env)
     }
-    onSnapshot(rootStore, (snapshot: any) => {
-      const save = {
-        PokerTables: {
-          pokerTableSettings: snapshot.PokerTables.pokerTableSettings,
-          emojiUsed: snapshot.PokerTables.emojiUsed,
-          recentlyPlayedCashGames: snapshot.PokerTables.recentlyPlayedCashGames
-        },
-        AuthStore: {
-          avatarId: snapshot.AuthStore.avatarId,
-          userNickname: snapshot.AuthStore.userNickname
-        },
-        AppBannersStore: snapshot.AppBannersStore,
-        AppConfigStore: snapshot.AppConfigStore,
-        HomeTourneysListStore: snapshot.HomeTourneysListStore,
-        HomeCashGamesGroupsStore: snapshot.HomeCashGamesGroupsStore,
-        HomeAllInOrFoldListStore: snapshot.HomeAllInOrFoldListStore,
-        HomeSitAndGoListStore: snapshot.HomeSitAndGoListStore,
-        CashierStore: snapshot.CashierStore,
-        ReferralStore: { showHowItWorksSection: snapshot.ReferralStore.showHowItWorksSection },
-        AppStaticConfigStore: snapshot.AppStaticConfigStore,
-        AppAssetsConfigStore: snapshot.AppAssetsConfigStore,
-        AudioPlayerStore: snapshot.AudioPlayerStore,
-        UserStore: snapshot.UserStore,
-        BiometricsStore: snapshot.BiometricsStore,
-        AppStateStore: snapshot.AppStateStore,
-      }
-      Storage.save(ROOT_STATE_STORAGE_KEY, save, false)
+
+    storesToBackup.forEach(store => {
+      onSnapshot(rootStore[store], (snapshot: any) => {
+        let save = snapshot
+        if (snapshot === 'PokerTables') {
+          save = {
+            pokerTableSettings: snapshot.pokerTableSettings,
+            emojiUsed: snapshot.emojiUsed,
+            recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames
+          }
+        }
+        Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)
+      })
     })
   }
   return rootStore
