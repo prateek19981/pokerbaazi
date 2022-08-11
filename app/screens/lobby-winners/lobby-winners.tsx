@@ -3,7 +3,15 @@ import { ActivityIndicator, FlatList, ScrollView, Text, View } from 'react-nativ
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomShimmerPlaceholder,
+  HeaderAddCashButton,
+  IconAvatar,
+  ScreenHeader,
+  Tooltip,
+} from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, Device } from '@utils'
 import { useTheme } from '@theme'
@@ -180,7 +188,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
         <Text style={styles.HeadingText}>
           Recent Big Tournament Winners
         </Text>
-        {isLoading ? (<LoadProgress visible={true} />)
+        {isLoading ? (<CustomShimmerPlaceholder count={3} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />)
           : (
             <FlatList
               data={winnersList}
