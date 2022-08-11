@@ -144,7 +144,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     width: Device.screenWidth,
-  } as ImageStyle,
+  },
 
   OverlayView: {
     position: 'absolute',
