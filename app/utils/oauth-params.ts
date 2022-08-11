@@ -66,22 +66,33 @@ const getDeviceModel = (): string => {
   }
 }
 
+let commonParams = null
+
 const getCommonParams = async () => {
-  return {
-    'device_fingerprint': getDeviceFingerprintId(),
-    'app_type': Device.appType,
-    'for_app': Device.appGroupType,
-    'screen_size': getScreenSize(),
-    'operating_system': getOS(),
-    'device_type': '2', // Default for mobile,
-    'device_model': getDeviceModel(),
-    'device_unique_id': getDeviceId(),
-    'device_ad_identifier': await getDeviceAdId(),
-    'pack_version': getPackVersion(),
-    'build_version': getBuildVersion(),
-    'device_token': await getFirebaseNotificationToken(),
-    'user_id_game': await Shield.getSessionId()
+  if (!commonParams) {
+    const [deviceIdentifier, deviceToken, userIdGame] = await Promise.all([
+      getDeviceAdId(),
+      getFirebaseNotificationToken(),
+      Shield.getSessionId()
+    ])
+    commonParams = {
+      'device_fingerprint': getDeviceFingerprintId(),
+      'app_type': Device.appType,
+      'for_app': Device.appGroupType,
+      'screen_size': getScreenSize(),
+      'operating_system': getOS(),
+      'device_type': '2', // Default for mobile,
+      'device_model': getDeviceModel(),
+      'device_unique_id': getDeviceId(),
+      'pack_version': getPackVersion(),
+      'build_version': getBuildVersion(),
+      'device_ad_identifier': deviceIdentifier,
+      'device_token': deviceToken,
+      'user_id_game': userIdGame
+    }
   }
+
+  return commonParams
 }
 
 const getSignInParams = async () => {
