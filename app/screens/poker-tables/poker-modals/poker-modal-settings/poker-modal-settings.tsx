@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { FlatList, Text, TextInput, View } from 'react-native'
 
 import { CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
@@ -105,6 +105,12 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
     isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable.gameId)
+
+    if (store.PokerTables?.activeTable) {
+      const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
+      raiseActionsTextRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' } })
+      raiseActionsRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' } })
+    }
 
     if (tableSettingsRef.current) {
       if (tableSettingsRef.current.settingOptions) {
@@ -233,14 +239,6 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const showPloMessage = useRef(() => {
     store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `pokerTable.ploGameMessage` })
   }).current
-
-  useEffect(() => {
-    if (store.PokerTables?.activeTable) {
-      const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
-      raiseActionsTextRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' }})
-      raiseActionsRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'none' : 'flex' }})
-    }
-  }, [store.PokerTables?.activeTable?.lobbyId])
 
   return (
     <SwipeModal
