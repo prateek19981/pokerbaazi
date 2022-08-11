@@ -122,7 +122,7 @@ const RemoveChipsModalComponent = memo(
         modalStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
-        enableSwipe={false}
+        enableSwipe={true}
       >
         <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>

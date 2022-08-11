@@ -69,6 +69,7 @@ import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { Sentry } from '../sentry'
+import joinGameRequest from './methods/game-table/join-game-request'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -534,6 +535,7 @@ export class SfsConnector extends SfSBaseConnector {
   userSitOut = sitOut.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
+  joinGameRequest = joinGameRequest.requestMethod
 
   get isConnected() {
     return this.connected

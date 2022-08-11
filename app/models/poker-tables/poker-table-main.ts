@@ -539,12 +539,13 @@ const zoomTableMainActions = (self) => ({
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
     if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
       Logger.info('going to call joinZoomLobbyServer')
-      const zoomLobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
+      const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
       Logger.info('joinZoomLobbyServer joined')
       Logger.info('going to call joinRoomRequest')
-      const value = yield zoomLobbyConnector.joinRoomRequest(zoomLobbyName)
-      Logger.log(`${value} -joinZoomLobby function`)
+      const joinRoomResponse = yield lobbyConnector.joinRoomRequest(zoomLobbyName)
+      Logger.log(`${joinRoomResponse} -joinZoomLobby function`)
       Logger.info('joinRoomRequest called successfully')
+      return { lobbyConnector, joinRoomResponse }
     }
   }),
 
@@ -594,6 +595,12 @@ const zoomTableMainActions = (self) => ({
       Logger.log(e, 'Error in Joining game')
       return { errorMessage: 'Error in Joining game' }
     }
+  }),
+
+  joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+
+    yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
   })
 })
 
