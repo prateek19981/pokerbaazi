@@ -1,10 +1,10 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
 import { ViewStyle, StyleProp, TextInput } from 'react-native'
-import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useSharedValue, withTiming, withDelay, interpolate, useAnimatedProps, runOnJS } from 'react-native-reanimated'
+import Animated, { SharedValue, AnimateStyle, useAnimatedStyle, useSharedValue, interpolate, useAnimatedProps } from 'react-native-reanimated'
 import { images, isNumber } from '@utils'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { styles, CHIP_SIZE, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-bank-chips.style'
-import { TOGGLE, RANDOM, AnimationConfig } from '../common/common'
+import { TOGGLE, RANDOM, animateTiming, AnimationConfig } from '../common/common'
 import { StaticPoint } from '../../import/use-game-points'
 
 export {
@@ -39,11 +39,11 @@ export interface BlockBankChipRef {
   reset: () => void,
   getVariables?: () => BlockBankChipVars,
   getPosition?: () => StaticPoint
-  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<{ x: SharedValue<number>, y: SharedValue<number>}>
+  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
   getVisibility?: () => boolean
-  setVisibility?: (value: number | boolean, animationConfig?: AnimationConfig, animationType?: BlockBankChipVisibilityAnimationType) => Promise<SharedValue<number>>
+  setVisibility?: (value: number | boolean, animationConfig?: AnimationConfig, animationType?: BlockBankChipVisibilityAnimationType) => Promise<void>
   getScale?: () => number
-  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<void>
   getType: () => ChipType,
   setType: (chip: ChipType | typeof RANDOM) => void,
   getAmount: () => number
@@ -203,107 +203,51 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
 
     getPosition: () => positionValueRef.current,
 
-    setPosition(point: StaticPoint, animationConfig?: AnimationConfig): Promise<{ x: SharedValue<number>, y: SharedValue<number>}> {
+    setPosition: async (point: StaticPoint, animationConfig?: AnimationConfig): Promise<void> => {
 
       if (positionValueRef.current.x === point.x && positionValueRef.current.y === point.y) {
-        return Promise.resolve({ x: positionX, y: positionY })
+        return
       }
 
-      return new Promise((resolve) => {
-        let i = 0
-        const end = (isWait = false) => {
-          if (isWait && i++ < 1) return
-
-          positionValueRef.current = { x: point.x, y: point.y }
-          resolve({ x: positionX, y: positionY })
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: MOVE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          positionX.value = point.x
-          positionY.value = point.y
-          return end()
-        }
-
-        const newPositionX = withTiming(point.x, animationConfig, () => runOnJS(end)(true))
-        const newPositionY = withTiming(point.y, animationConfig, () => runOnJS(end)(true))
-
-        if (animationConfig.delay > 0) {
-          positionX.value = withDelay(animationConfig.delay, newPositionX)
-          positionY.value = withDelay(animationConfig.delay, newPositionY)
-        } else {
-          positionX.value = newPositionX
-          positionY.value = newPositionY
-        }
-      })
+      positionValueRef.current = { x: point.x, y: point.y }
+      // animationConfig = { duration: MOVE_DURATION }
+      await Promise.all([
+        animateTiming(positionX, point.x, animationConfig),
+        animateTiming(positionY, point.y, animationConfig)
+      ])
     },
 
     getVisibility: () => visibilityValueRef.current,
 
-    setVisibility: (
+    setVisibility: async (
       value: number | boolean | typeof TOGGLE,
       animationConfig = true,
       animationType = BlockBankChipVisibilityAnimationType.Default,
-    ): Promise<SharedValue<number>> => {
+    ): Promise<void> => {
 
       value = (value === TOGGLE) ? !visibilityValueRef.current : value
 
       if (value === visibilityValueRef.current && visibilityType.value === animationType) {
-        return Promise.resolve(visibilityProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-
-        const toValue = isNumber(value) ? value : (value ? 1 : 0)
-        visibilityType.value = animationType
-
-        const end = () => {
-          visibilityValueRef.current = value
-          resolve(visibilityProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: SHOW_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          visibilityProgress.value = toValue
-          return end()
-        }
-
-        const newVisibility = withTiming(toValue, animationConfig, () => runOnJS(end)())
-
-        visibilityProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newVisibility)
-          : newVisibility
-      })
+      const toValue = isNumber(value) ? value : (value ? 1 : 0)
+      visibilityType.value = animationType
+      visibilityValueRef.current = value
+      // animationConfig = { duration: SHOW_DURATION }
+      await animateTiming(visibilityProgress, toValue, animationConfig)
     },
 
     getScale: () => scaleValueRef.current,
 
-    setScale: (value: number, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setScale: async (value: number, animationConfig?: AnimationConfig): Promise<void> => {
       if (value === scaleValueRef.current) {
-        return Promise.resolve(scaleProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const end = () => {
-          scaleValueRef.current = value
-          resolve(scaleProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: SCALE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          scaleProgress.value = value
-          return end()
-        }
-
-        const newScaleProgress = withTiming(value, animationConfig, () => runOnJS(end)())
-
-        scaleProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newScaleProgress)
-          : newScaleProgress
-      })
+      scaleValueRef.current = value
+      //  animationConfig = { duration: SCALE_DURATION }
+      await animateTiming(scaleProgress, value, animationConfig)
     },
 
   }))

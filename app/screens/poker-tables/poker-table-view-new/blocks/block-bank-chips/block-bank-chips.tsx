@@ -27,7 +27,7 @@ interface Seat {
 export interface BlockBankChipsRef {
   winChips: (animation: boolean, seats: Seat[], isRITWinner?: boolean) => Promise<void>
   collectChips: (animation: boolean, seats: { seatId: number}[]) => Promise<void>
-  updatePotsAmounts: (animation: boolean, amounts: { potsRit: number[]; pots: number[] }) => void
+  updatePotsAmounts: (animation: boolean, amounts: { potsRit: number[]; pots: number[] }) => Promise<void>
   updateTotalPotAmount: (totalPotAmount: number, hidePot?: boolean) => void
   reset: () => void
 }
@@ -140,7 +140,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       }))
     },
 
-    updatePotsAmounts: (animation = true, potsInfo) => {
+    updatePotsAmounts: async (animation = true, potsInfo) => {
       const { pots = [], potsRit = [] } = potsInfo || {}
 
       const amounts = pots.slice(0, 7).concat(potsRit.slice(0, 7))

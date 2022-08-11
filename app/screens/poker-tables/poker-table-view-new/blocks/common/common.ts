@@ -45,11 +45,12 @@ export const animate = async (
   const animationTimeout = animationDelays.get(variable)
   if (animationTimeout) {
     clearTimeout(animationTimeout.timeout)
-    animationTimeout.reject()
+    animationTimeout.resolve()
+    animationDelays.delete(variable)
   }
 
   if (config) {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const safeConfig = config as any
       let animation = executor(value, safeConfig, function(finished) {
         'worklet'
@@ -64,7 +65,7 @@ export const animate = async (
       if (safeConfig?.delay > 0) {
         const runner = () => { animationDelays.delete(variable); variable.value = animation }
         const timeout = setTimeout(runner, safeConfig?.delay)
-        animationDelays.set(variable, { timeout, reject })
+        animationDelays.set(variable, { timeout, resolve })
       } else {
         variable.value = animation
       }

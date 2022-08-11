@@ -95,6 +95,8 @@ export const Z_INDEX_BLOCKS = {
 
   DETAILS: 3,
 
+  RIT: 3,
+
   HAND_STRENGTH: 3,
 
   WINNER_PARTICLES: 4,
@@ -116,8 +118,6 @@ export const Z_INDEX_BLOCKS = {
   CHAT_BUBBLE: 8,
 
   EMOJI: 9,
-
-  RIT: 10,
 
   OPEN_CARDS: 6.1,
 

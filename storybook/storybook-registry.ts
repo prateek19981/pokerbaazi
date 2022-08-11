@@ -13,6 +13,7 @@ import {
   TableAnimationsStory,
   TableTabsStory,
   TruecallerAuthStory,
+  NewTableAnimationStory,
 } from './stories'
 
 export const Stories = [
@@ -27,6 +28,7 @@ export const Stories = [
   { name: "Pie Chart", component: PieChartStory },
   { name: "Swipe Modals", component: SwipeModalsStory },
   { name: "Table Animations", component: TableAnimationsStory },
+  { name: "New Table Animations", component: NewTableAnimationStory },
   { name: "Table Tabs", component: TableTabsStory },
   { name: "Truecaller Auth", component: TruecallerAuthStory },
   { name: "Reminder", component: ReminderStory },

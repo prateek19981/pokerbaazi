@@ -5,6 +5,7 @@ import { ReanimatedFastImage } from '../../../../../../components/custom-fast-im
 import { styles } from './status-labels.styles'
 import { images } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
+import { animateTiming } from '../../common/common'
 
 export interface StatusLabelsVars {
   actionProgress: SharedValue<number>,
@@ -62,21 +63,20 @@ export interface StatusLabelsProps {
 }
 
 const badges = [
-  { value: StatusLabelsType.Call, title: 'Call', size: 'FontMiddle', },
-  { value: StatusLabelsType.Fold, title: 'Fold', size: 'FontMiddle', },
-  { value: StatusLabelsType.Raise, title: 'Raise', size: 'FontMiddle', },
-  { value: StatusLabelsType.Check, title: 'Check', size: 'FontMiddle', },
-  { value: StatusLabelsType.AllIn, title: 'All in', size: 'FontMiddle', },
-  { value: StatusLabelsType.Straddle, title: 'Straddle', size: 'FontMiddle', },
-  { value: StatusLabelsType.SB, title: 'SB', size: 'FontMiddle', },
-  { value: StatusLabelsType.BB, title: 'BB', size: 'FontMiddle', },
-  { value: StatusLabelsType.Muck, title: 'Muck', size: 'FontLarge', },
-  { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', size: 'FontSmall', },
-  { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', size: 'FontSmall', },
-  { value: StatusLabelsType.ExtraTime, title: 'Extra Time', size: 'FontSmall', },
-  { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', size: 'FontSmall', }
+  { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.Badge, styles.BadgeCall, styles.FontMiddle), },
+  { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.Badge, styles.BadgeFold, styles.FontMiddle), },
+  { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.Badge, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
+  { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.Badge, styles.BadgeCheck, styles.FontMiddle), },
+  { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.Badge, styles.BadgeAllIn, styles.FontMiddle), },
+  { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.Badge, styles.BadgeStraddle, styles.FontMiddle), },
+  { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.Badge, styles.BadgeSB, styles.FontMiddle), },
+  { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.Badge, styles.BadgeBB, styles.FontMiddle), },
+  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.Badge, styles.BadgeMuck, styles.FontLarge), },
+  { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForBlinds, styles.FontSmall), },
+  { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.Badge, styles.BadgeWaitingForRebuy, styles.FontSmall), },
+  { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.Badge, styles.BadgeExtraTime, styles.FontSmall), },
+  { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.Badge, styles.BadgeDisconnectedTime, styles.FontSmall), }
 ]
-const upperFirst = (str: string) => str.charAt(0).toUpperCase() + str.slice(1)
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
@@ -88,6 +88,9 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const blackoutProgress = useSharedValue(0)
   const sitoutProgress = useSharedValue(0)
 
+  const inputValue = useSharedValue({ title: '', status: '', style: {} })
+  const inputParallelValue = useSharedValue({ title: '', status: '', style: {} })
+
   const inputRef = useRef<TextInput>(null)
   const inputParallelRef = useRef<TextInput>(null)
 
@@ -95,7 +98,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const actionContainerStyle = useAnimatedStyle(() => {
-
     return {
       opacity: actionProgress.value
     }
@@ -117,18 +119,17 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     return { opacity: blackoutProgress.value * 0.5 }
   })
 
-  const inputValue = useSharedValue('')
-  const inputParallelValue = useSharedValue('')
-
   const inputProps = useAnimatedProps(() => {
     return {
-      text: `${inputValue.value}`
+      text: `${inputValue.value.title}`,
+      ...inputValue.value.style,
     } as any
   }, [])
 
   const inputParallelProps = useAnimatedProps(() => {
     return {
-      text: `${inputParallelValue.value}`
+      text: `${inputParallelValue.value.title}`,
+      ...inputParallelValue.value.style,
     } as any
   }, [])
 
@@ -147,76 +148,43 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       }
     },
 
-    showExtraBadge: (status?: BlockPlayerExtraBadge, animate = true) => {
+    showExtraBadge: async (status?: BlockPlayerExtraBadge, animate = true) => {
       if (!status) {
         extraBadgeValue.current = null
-        actionParallelProgress.value = withTiming(0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
+        await animateTiming(actionParallelProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
         return
       }
+
+      await animateTiming(actionParallelProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
       const badge = badges.find(val => val.value === status)
-      const end = () => {
-        const title = badge?.title || ''
-        extraBadgeValue.current = status
-        const badgeStyle = Object.assign({}, styles.Badge, styles[`Badge${upperFirst(status)}`], styles[badge?.size])
-        inputParallelValue.value = title
-        inputParallelRef.current?.setNativeProps({ style: badgeStyle })
-      }
-      if (animate) {
-        actionParallelProgress.value = withSequence(
-          withTiming(0, { duration: DURATION.PLAYER_BADGE_SHOW }, (finished: boolean) => finished && runOnJS(end)()),
-          withTiming(1, { duration: DURATION.PLAYER_BADGE_HIDE })
-        )
-      } else {
-        end()
-        actionParallelProgress.value = 1
-      }
+      const title = badge?.title || ''
+      extraBadgeValue.current = status
+      inputParallelValue.value = { title, status, style: badge.style }
+      await animateTiming(actionParallelProgress, 1, animate && { duration: DURATION.PLAYER_BADGE_SHOW })
 
     },
 
-    showPlayerTurn: (status?: BlockPlayerTurnsBadge, animate = true) => {
+    showPlayerTurn: async (status?: BlockPlayerTurnsBadge, animate = true) => {
       if (!status) {
         playerTurnValue.current = null
-        actionProgress.value = animate ? withTiming(0, { duration: DURATION.PLAYER_BADGE_HIDE }) : 0
+        await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
         return
       }
+      await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
       const badge = badges.find(val => val.value === status)
-      const end = () => {
-        const title = badge?.title || ''
-        playerTurnValue.current = status
-        inputValue.value = title
-        const badgeStyle = Object.assign({}, styles.Badge, styles[`Badge${upperFirst(status)}`], styles[badge?.size])
-        inputRef.current?.setNativeProps({ style: badgeStyle })
-      }
-      if (animate) {
-        actionProgress.value = withSequence(
-          withTiming(0, { duration: DURATION.PLAYER_BADGE_SHOW }, (finished: boolean) => finished && runOnJS(end)()),
-          withTiming(1, { duration: DURATION.PLAYER_BADGE_HIDE }),
-        )
-      } else {
-        end()
-        actionProgress.value = 1
-      }
+      const title = badge?.title || ''
+      playerTurnValue.current = status
+      inputValue.value = { title, status, style: badge.style }
+      await animateTiming(actionProgress, 1, animate && { duration: DURATION.PLAYER_BADGE_SHOW })
+
     },
 
-    showBlackout: (visibility = true, animate = true) => {
-      if (animate) {
-        blackoutProgress.value = visibility
-          ? withTiming(1, { duration: DURATION.PLAYER_IMAGE_STATUS })
-          : withTiming(0, { duration: DURATION.PLAYER_IMAGE_STATUS })
-      } else {
-        blackoutProgress.value = visibility ? 1 : 0
-      }
+    showBlackout: async (visibility = true, animate = true) => {
+      await animateTiming(blackoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     },
 
-    showSitout: (visibility = true, animate = true) => {
-      if (animate) {
-        sitoutProgress.value = visibility ? withSequence(
-          withTiming(0, animate && { duration: DURATION.PLAYER_IMAGE_STATUS }),
-          withTiming(1, animate && { duration: DURATION.PLAYER_IMAGE_STATUS })
-        ) : withTiming(0, animate && { duration: DURATION.PLAYER_IMAGE_STATUS })
-      } else {
-        sitoutProgress.value = visibility ? 1 : 0
-      }
+    showSitout: async (visibility = true, animate = true) => {
+      await animateTiming(sitoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     }
 
   }))

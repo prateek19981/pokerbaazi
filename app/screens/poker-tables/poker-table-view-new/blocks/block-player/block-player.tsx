@@ -143,6 +143,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setUsername: (value: string) => {
+      if (value.length > 10) {
+        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
+      }
       if (value !== usernameValue.value) {
         usernameValue.value = value
       }

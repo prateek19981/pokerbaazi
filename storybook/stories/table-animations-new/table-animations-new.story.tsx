@@ -1,0 +1,1198 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { ScrollView, View } from 'react-native'
+
+import { CustomImage, CustomImageBackground, Button } from '@components'
+import { useGamePoints, SeatShiftAnimationType } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-points'
+import { assets } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.assets'
+import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { UseCase } from '../../views'
+import { styles } from './table-animations-new.styles'
+import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view-new/import/use-game-tests'
+
+import {
+  ALL_CARDS, RANDOM,
+  BlockRit, BlockRitRef,
+  BlockEmojis, BlockEmojisRef,
+  BlockDealers, BlockDealersRef,
+  BlockWinners, BlockWinnersRef,
+  BlockTimings, BlockTimingsRef,
+  BlockDetails, BlockDetailsRef,
+  BlockDealCards, BlockDealCardsRef,
+  BlockOpenCards, BlockOpenCardsRef,
+  BlockBankChips, BlockBankChipsRef,
+  BlockUserChips, BlockUserChipsRef,
+  BlockChatsBubble, BlockChatsBubbleRef,
+  BlockPlayerHandStrength, BlockPlayerHandStrengthRef,
+  BlockPlayers, BlockPlayersRef, BlockPlayerExtraBadge, BlockPlayerTurnsBadge,
+
+} from '../../../app/screens/poker-tables/poker-table-view-new/blocks'
+
+const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
+
+const NUMBER_OF_SEATS = 6
+const NUMBER_OF_CARDS = 6
+const PERIMETER_POINTS_COUNT = 100
+
+const TABLE_DESK_TYPE = 'classic'
+const IS_PLO6 = false
+
+const SEAT_IDS = Array(NUMBER_OF_SEATS)
+  .fill(0)
+  .reduce((prev) => {
+    const randomUnique = (prev, min, max) => {
+      const number = random(min, max)
+      if (prev.includes(number)) {
+        return randomUnique(prev, min, max)
+      }
+      return number
+    }
+    const number = randomUnique(prev, 0, NUMBER_OF_SEATS - 1)
+    prev.push(number)
+    return prev
+  }, [])
+
+const USER_INFO = {
+  avatarId: 1,
+  cards: ['CB', 'CB'],
+  level: 'SOLDIER',
+  seatId: 1,
+  stake: 28.46,
+  state: 'waitingForBlinds',
+  userId: 1631253,
+  username: 'user871',
+}
+
+const DISABLED_SEAT = [4]
+
+const USERS = SEAT_IDS.map((seatId) => Object.assign({}, USER_INFO, { stake: seatId, seatId })).filter(user => !DISABLED_SEAT.includes(user.seatId))
+
+interface GameBlocks {
+  dealCards: React.MutableRefObject<BlockDealCardsRef>,
+  bankChips: React.MutableRefObject<BlockBankChipsRef>,
+  userChips: React.MutableRefObject<BlockUserChipsRef>,
+  openCards: React.MutableRefObject<BlockOpenCardsRef>,
+  playerHandStrength: React.MutableRefObject<BlockPlayerHandStrengthRef>,
+  dealer: React.MutableRefObject<BlockDealersRef>,
+  winner: React.MutableRefObject<BlockWinnersRef>,
+  timing: React.MutableRefObject<BlockTimingsRef>,
+  players: React.MutableRefObject<BlockPlayersRef>,
+  rit: React.MutableRefObject<BlockRitRef>,
+  details: React.MutableRefObject<BlockDetailsRef>,
+  chatBubble: React.MutableRefObject<BlockChatsBubbleRef>,
+  emoji: React.MutableRefObject<BlockEmojisRef>,
+}
+
+export const NewTableAnimationStory = () => {
+
+  const points = useGamePoints('demo-table', NUMBER_OF_SEATS, NUMBER_OF_CARDS, PERIMETER_POINTS_COUNT)
+
+  const [ready, setReady] = useState(false)
+
+  const imageSource = assets.Desk[TABLE_DESK_TYPE]
+  const backgroundSource = assets.Background[TABLE_DESK_TYPE]
+
+  const blocks: GameBlocks = {
+    dealCards: useRef(null),
+    bankChips: useRef(null),
+    userChips: useRef(null),
+    openCards: useRef(null),
+    playerHandStrength: useRef(null),
+    dealer: useRef(null),
+    winner: useRef(null),
+    timing: useRef(null),
+    players: useRef(null),
+    details: useRef(null),
+    rit: useRef(null),
+    chatBubble: useRef(null),
+    emoji: useRef(null),
+  }
+
+  const tests = useGameTests(points, blocks)
+
+  useEffect(() => {
+    if (!ready) {
+      // points.initialize(NUMBER_OF_SEATS, NUMBER_OF_CARDS, 500)
+      // points.shiftSeats(0)
+
+      setReady(true)
+    }
+  }, [points, ready])
+
+  const ChipsUseCase = () => {
+
+    const onBet = (animation = true, multiplier = 1) => {
+      blocks.userChips.current.betChips(animation, [
+        {
+          seatId: 0,
+          amount: 5 * multiplier,
+        },
+        {
+          seatId: 1,
+          amount: 50 * multiplier,
+        },
+        {
+          seatId: 2,
+          amount: 100 * multiplier,
+        },
+        {
+          seatId: 3,
+          amount: 1000 * multiplier,
+        },
+        {
+          seatId: 4,
+          amount: 10000 * multiplier,
+        },
+        {
+          seatId: 5,
+          amount: 100000 * multiplier,
+        },
+        {
+          seatId: 6,
+          amount: 100000 * multiplier,
+        },
+        {
+          seatId: 7,
+          amount: 100000 * multiplier,
+        },
+      ])
+    }
+
+    const onCollect = (animation = true) => async () => {
+      blocks.userChips.current.collectChips(animation)
+      blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
+    }
+
+    return (
+      <UseCase text={'Should play bet chips animation'}>
+        <View style={styles.Column}>
+          <Button
+            title="Bet"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => onBet(true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Update"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => onBet(true, random(1, 10))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => onBet(false)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Collect"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onCollect(true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onCollect(false)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const BankUseCase = () => {
+    const timerIds = useRef([])
+
+    const onWin = () => {
+      blocks.bankChips.current.winChips(true, SEAT_IDS.map((seatId) => ({ seatId, amount: 100 })), false)
+    }
+
+    const onStacks = () => {
+      blocks.bankChips.current.updatePotsAmounts(true, {
+        pots: new Array(7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+        potsRit: new Array(2).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+      })
+    }
+
+    const onStacksInTurn = () => {
+      timerIds.current.forEach(id => clearTimeout(id))
+      Array(14).fill(0).forEach((_, id) => {
+        const timerId = setTimeout(() => {
+          const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => Math.round((i + 1) * 1000))
+          blocks.bankChips.current.updatePotsAmounts(true, {
+            pots,
+            potsRit: id < 7 ? [] : Array(id % 7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
+          })
+        }, id * 1000)
+        timerIds.current.push(timerId)
+      })
+    }
+
+    const onReset = () => {
+      timerIds.current.forEach(id => clearTimeout(id))
+      blocks.bankChips.current.reset()
+    }
+
+    const updateTotalPotAmount = () => {
+      blocks.bankChips.current.updateTotalPotAmount(Math.round(Math.random() * 1000), false)
+    }
+
+    return (
+      <UseCase text={'Should play bet chips animation'}>
+        <View style={styles.Column}>
+          <Button
+            title="Stacks"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onStacks }
+            containerStyle={styles.ButtonContainer}
+          />
+         <Button
+            title="Stacks In Turn"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onStacksInTurn}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Win"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onWin}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Update Total Pot Amount"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={updateTotalPotAmount}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Reset"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={onReset}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const SeatsSpinUseCase = () => {
+    const shiftSeats = async (seatId) => {
+      points.shiftSeats(seatId, SeatShiftAnimationType.Orbiting)
+    }
+    return (
+      <UseCase text="Should spin seats">
+        <View style={styles.Column}>
+          {Array(NUMBER_OF_SEATS - 1).fill(0).map((_, i) => (
+            <Button
+              key={`shift-${i}`}
+              title={`${i + 1}`}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.SpinButton}
+              onPress={() => shiftSeats(i + 1)}
+              containerStyle={styles.ButtonContainer}
+            />
+          ))}
+        </View>
+      </UseCase>)
+  }
+
+  const OpenCardsUseCase = () => {
+    return (
+      <UseCase text={'Should play card animation'}>
+        <View style={styles.Column}>
+          <Button
+            title="Flop"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 4))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 4))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Turn"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => {
+              blocks.openCards.current.open(true, ALL_CARDS.slice(1, 5))
+            }}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 5))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="River"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 6))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 6))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Flop 2"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 9))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 9))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Turn 2"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 10))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 10))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="River 2"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(true, ALL_CARDS.slice(1, 11))}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="NULL"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => blocks.openCards.current.open(false, ALL_CARDS.slice(1, 11))}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <Button
+          title="Reset"
+          titleStyle={styles.TableButtonTitle}
+          buttonStyle={styles.Button}
+          onPress={() => blocks.openCards.current.reset(true)}
+          containerStyle={styles.ButtonContainer}
+        />
+      </UseCase>
+    )
+  }
+
+  const DealCardsUseCase = () => {
+    return (
+      <UseCase text="Should play deal cards animation">
+        <View style={styles.Column}>
+          <Button
+            title={'Deal'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => {
+              // blocks.dealCards.current.resetCards(false)
+              blocks.dealCards.current.dealCards(
+                true,
+                USERS.map((user, i) => ({
+                  ...user,
+                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                }),
+                ),
+                0
+              )
+            }}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.dealCards(false, USERS)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title={'Open'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => {
+              blocks.dealCards.current.openCards(
+                true,
+                USERS.map((user, i) => ({
+                  ...user,
+                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                })),
+                0,
+              )
+            }}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() =>
+              blocks.dealCards.current.openCards(
+                false,
+                USERS.map((user, i) => ({
+                  ...user,
+                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                })),
+                0,
+              )
+            }
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title={'Remove'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.removeCards(true, 3)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title={'NULL'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => blocks.dealCards.current.removeCards(false, 3)}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <Button
+          title={'Reset'}
+          titleStyle={styles.TableButtonTitle}
+          onPress={() => blocks.dealCards.current.resetCards(true)}
+          buttonStyle={styles.Button}
+          containerStyle={styles.ButtonContainer}
+        />
+        <Button
+          title={'Dim'}
+          titleStyle={styles.TableButtonTitle}
+          onPress={() => blocks.dealCards.current.dimCards(true, 0)}
+          buttonStyle={styles.Button}
+          containerStyle={styles.ButtonContainer}
+        />
+      </UseCase>
+    )
+  }
+
+  const DealerUseCase = () => {
+    const dealerShow = (dealPositionId) => {
+      blocks.dealer.current?.getByIndex().show(true, dealPositionId)
+    }
+
+    const dealerHide = () => {
+      blocks.dealer.current?.getByIndex().hide(true)
+    }
+
+    return (
+      <UseCase text={'Should play dealer animation'}>
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            onPress={() => dealerShow(Math.round(Math.random() * 7))}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            onPress={() => dealerHide()}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const StatusesUseCase = () => {
+    const [animate, setAnimate] = useState(true)
+    const onToggleTurn = (status?: BlockPlayerTurnsBadge) => {
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
+    }
+
+    const onToggleExtra = (status?: BlockPlayerExtraBadge) => {
+      blocks.players.current.getByIndex(0).getStatus().showExtraBadge(status, animate)
+    }
+
+    const onShowBlackout = () => {
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(true, animate)
+    }
+    const onHideBlackout = () => {
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(false, animate)
+    }
+    const onShowSitOut = () => {
+      blocks.players.current.getByIndex(0).getStatus().showSitout(true, animate)
+    }
+
+    const onHideSitOut = () => {
+      blocks.players.current.getByIndex(0).getStatus().showSitout(false, animate)
+    }
+    return (
+      <UseCase text={'Should Statuses animation'}>
+        <View style={styles.Column}>
+        <Button
+            title={animate ? 'Disable Animate' : 'Enable Animate'}
+            onPress={() => setAnimate(!animate)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Fold"
+            onPress={() => onToggleTurn('fold')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Call"
+            onPress={() => onToggleTurn('call')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Raise"
+            onPress={() => onToggleTurn('raise')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          </View>
+          <View style={styles.Column}>
+            <Button
+              title="Check"
+              onPress={() => onToggleTurn('check')}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+           <Button
+            title="Straddle"
+            onPress={() => onToggleTurn('straddle')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="All In"
+            onPress={() => onToggleTurn('allin')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="SB"
+            onPress={() => onToggleTurn('sb')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="BB"
+            onPress={() => onToggleTurn('bb')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Muck"
+            onPress={() => onToggleTurn('muck')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Turn Clean"
+            onPress={() => onToggleTurn()}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Extra Time"
+            onPress={() => onToggleExtra('extraTime')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Disconnected Time"
+            onPress={() => onToggleExtra('disconnectedTime')}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Extra Clean"
+            onPress={() => onToggleExtra()}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Show Blackout"
+            onPress={onShowBlackout}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide Blackout"
+            onPress={onHideBlackout}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Show Sitout"
+            onPress={onShowSitOut}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Hide Sitout"
+            onPress={onHideSitOut}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const CardsHandStrengthUseCase = () => {
+    const show = () => {
+      points.seats.forEach(async (point, seatIndex) => {
+        await blocks.dealCards.current.showPercentage(seatIndex, `10%`, false)
+      })
+    }
+    const hide = () => {
+      blocks.dealCards.current.resetPercentage()
+    }
+    return (
+      <UseCase text="Hand Strength Cards">
+          <View style={styles.Column}>
+            <Button
+              title={'Percentage'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={show}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title={'Reset'}
+              titleStyle={styles.TableButtonTitle}
+              onPress={hide}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+          </View>
+      </UseCase>
+    )
+  }
+
+  const PlayerUseCase = () => {
+
+    // const bountyChipShow = (animation) => {
+    //   points.seats.forEach((_, seatIndex) => {
+    //     const bountyChip = blocks.bountyChips.current.getByIndex(seatIndex)
+    //     bountyChip.show(random(10, 1000), animation)
+    //   })
+    // }
+    // const bountyChipHide = (animation) => {
+    //   blocks.bountyChips.current.getAll().forEach((bountyChip) => {
+    //     bountyChip.hide(animation)
+    //   })
+    // }
+
+    const update = () => {
+      blocks.players.current.getByIndex(0).getSeat().setType(RANDOM)
+    }
+
+    const hide = (animation) => {
+      blocks.players.current.getAll().forEach(async (player) => {
+        await player.getSeat().setVisibility(false, false)
+        await player.setVisibility(false)
+        await player.getSeat().setVisibility(true)
+      })
+    }
+
+    const show = (animation) => {
+      blocks.players.current.getAll().forEach(async (player) => {
+        await player.getSeat().setVisibility(false)
+        await player.setVisibility(true)
+      })
+    }
+
+    const playerRandom = () => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.setAvatar(RANDOM)
+        player.updateBorder()
+        player.getBountyChip().show(random(10, 1000), true)
+        player.setNoteVisibility()
+        player.setUsername(`User-${Math.round(Math.random() * 25)}`)
+        player.setBalance(`${Math.round(Math.random() * 1000)}L`)
+      })
+    }
+
+    const userReset = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.setVisibility(false, false)
+      })
+    }
+
+    const updateBorder = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.updateBorder('#D39C36')
+      })
+    }
+
+    const onNoteShow = () => {
+      blocks.players.current.getByIndex(0).setNoteVisibility(true)
+    }
+    const onNoteHide = () => {
+      blocks.players.current.getByIndex(0).setNoteVisibility(false)
+    }
+
+    useEffect(() => {
+      if (blocks.players.current) {
+        playerRandom()
+        show(0)
+      }
+    }, [])
+
+    return (
+      <UseCase text={'Should play player animation'}>
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            onPress={() => show(0)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            onPress={() => hide(0)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+         <Button
+            title="Random Type"
+            onPress={update}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Note Show"
+            onPress={onNoteShow}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Note Hide"
+            onPress={onNoteHide}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Border Color"
+            onPress={updateBorder}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Random"
+            onPress={() => update()}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Reset"
+            onPress={() => userReset(0)}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const WinnerUseCase = () => {
+    const winners = Array(3).fill(0).map((v, k) => k)
+    const show = (isWinTheButton) => {
+      winners.forEach(index => {
+        blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
+      })
+    }
+    const hide = (animation) => {
+      winners.forEach(index => {
+        blocks.winner.current.getByIndex(index).hide(true)
+      })
+    }
+
+    return (
+      <UseCase text="Should play winner animation">
+        <View style={styles.Column}>
+          <Button
+            title="Winner"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show(false)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="The Button"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show(true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide(0)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const TimingUseCase = () => {
+
+    const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
+      const seconds = 5000
+      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds)
+    }
+
+    const hide = async () => {
+      await blocks.timing.current?.getByIndex().hide()
+    }
+
+    return (
+      <UseCase text={'Should play spinner animation'}>
+        <View style={styles.Column}>
+          {USERS.map((_, i) => (
+            <Button
+              key={`spin-${i}`}
+              title={`${i}`}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.SpinButton}
+              onPress={timing(i)}
+              containerStyle={styles.ButtonContainer}
+            />
+          ))}
+        </View>
+        <View style={styles.Column}>
+          <Button
+            title="Reset"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={hide}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const RitUseCase = () => {
+
+    const show = () => {
+      blocks.rit.current.show()
+    }
+
+    const hide = () => {
+      blocks.rit.current.hide()
+    }
+
+    return (
+      <UseCase text="Rit animation">
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show()}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const PlayerHandStrengthUseCase = () => {
+
+    const show = () => {
+      blocks.playerHandStrength.current.show('10', true)
+    }
+
+    const hide = () => {
+      blocks.playerHandStrength.current.hide(true)
+    }
+
+    return (
+      <UseCase text="Player Hand Strength animation">
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show()}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const ChatsBubbleUseCase = () => {
+    const show = (animation) => {
+      points.seats.forEach((_, seatIndex) => {
+        const bountyChip = blocks.chatBubble.current.getByIndex(seatIndex)
+        bountyChip.show('123456789112345678', animation)
+      })
+    }
+    const hide = (animation) => {
+      points.seats.forEach((_, seatIndex) => {
+        blocks.chatBubble.current.getByIndex(seatIndex).hide(animation)
+      })
+    }
+
+    return (
+      <UseCase text="Chats Bubble animation">
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show(true)}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide(true)}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const EmojiUseCase = () => {
+    const show = () => {
+      points.seats.forEach((_, seatIndex) => {
+        blocks.emoji.current.getByIndex(seatIndex).show(seatIndex, false)
+      })
+    }
+    const hide = () => {
+      points.seats.forEach((_, seatIndex) => {
+        blocks.emoji.current.getByIndex(seatIndex).hide()
+      })
+    }
+
+    return (
+      <UseCase text="Emoji animation">
+        <View style={styles.Column}>
+          <Button
+            title="Show"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => show()}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const ThrowObjectUseCase = () => {
+    const show = (row, col, objectId) => {
+      blocks.emoji.current.getByIndex(row).throw(col, objectId)
+    }
+
+    const hide = () => {
+      points.seats.forEach((_, seatIndex) => {
+        blocks.emoji.current.getByIndex(seatIndex).hide()
+      })
+    }
+
+    return (
+      <UseCase text="Throw Object animation">
+        {points.seats.map((_, row) => (
+          <View style={styles.Column} key={`throw-${row}`}>
+            {points.seats.map(function(_, col) {
+              return (row === col) ? null : (
+                <Button
+                  key={`throw-${row}-${col}`}
+                  title={`${row}-${col}`}
+                  titleStyle={styles.TableButtonTitle}
+                  buttonStyle={styles.SpinButton}
+                  onPress={() => show(row, col, 100 + row)}
+                  containerStyle={styles.ButtonContainer}
+                  disabled={row === col}
+                />
+              )
+            })}
+          </View>
+        ))}
+        <View style={styles.Column}>
+          <Button
+            title="Hide"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => hide()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+  }
+
+  const TableBlocks = () => {
+    return (
+      <CustomImageBackground source={backgroundSource} style={[styles.Table, { zIndex: -100 }]} imageStyle={{ zIndex: -100 }}>
+        <CustomImage style={[styles.TableBackground, { zIndex: -100 }]} source={imageSource} fadeDuration={0} />
+        <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} />
+        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} />
+        <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS}/>
+        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} />
+        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} />
+        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} />
+        <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} />
+        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} />
+        <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} />
+        <BlockPlayerHandStrength ref={blocks.playerHandStrength} duration={DURATION_BLOCKS} />
+        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} />
+        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />
+        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />
+        {tests.renderButtons()}
+      </CustomImageBackground>
+    )
+  }
+
+  return (
+    ready && (
+      <View style={styles.Container}>
+        <TableBlocks />
+        <View style={styles.Buttons}>
+          <ScrollView>
+            <WinnerUseCase/>
+            <RitUseCase/>
+            <StatusesUseCase/>
+            <SeatsSpinUseCase/>
+            <ChipsUseCase/>
+            <BankUseCase/>
+            <PlayerUseCase/>
+            <CardsHandStrengthUseCase/>
+            <DealCardsUseCase/>
+            <TimingUseCase/>
+            <EmojiUseCase/>
+            <PlayerHandStrengthUseCase/>
+            <ChatsBubbleUseCase/>
+            <OpenCardsUseCase/>
+            <ThrowObjectUseCase/>
+            <DealerUseCase/>
+          </ScrollView>
+        </View>
+      </View>
+    )
+  )
+}

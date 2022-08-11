@@ -8,6 +8,7 @@ import { styles } from './block-winner.styles'
 import { animateTiming } from '../common/common'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
+
 import lottieWinNormal from '../../../poker-table-view/blocks/block-winner/assets/winner-lottie.json'
 import lottieWinButton from '../../../poker-table-view/blocks/block-winner/assets/win-the-button-lottie.json'
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -33,7 +34,6 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   const { point, visible = false, duration: DURATION } = props
 
   const lottieRef = useRef(null)
-  const containerRef = useRef(null)
 
   const visibility = useSharedValue(visible ? 1 : 0)
   const amountValue = useSharedValue(null)

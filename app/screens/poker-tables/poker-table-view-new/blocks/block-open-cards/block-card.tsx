@@ -1,8 +1,8 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, withTiming, SharedValue, withSequence, Extrapolate, withDelay, runOnJS } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
-import { TOGGLE, RANDOM, AnimationConfig } from '../common/common'
+import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../common/common'
 import { CustomFastImage, ReanimatedFastImage } from '../../../../../components/custom-fast-image'
 import { colors } from '@theme'
 import { styles } from './block-card.styles'
@@ -12,14 +12,6 @@ const FLIP_PERSPECTIVE = 250
 const VISIBILITY_SCALE = 0.5
 const SHADE_OPACITY = 0.35
 const BEZEL_OPACITY = 1.00
-const MOVE_DURATION = 250
-const SHOW_DURATION = 250
-const HIDE_DURATION = 250
-const ANGLE_DURATION = 250
-const SCALE_DURATION = 250
-const FLIP_DURATION = 500
-const SHADE_DURATION = 50
-const BEZEL_DURATION = 50
 
 const ALL_DECKS = Object.keys(cards) as DeckType[]
 const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
@@ -80,21 +72,21 @@ export interface BlockCardRef {
   getDeck?: () => DeckType
   setDeck?: (backDeck: DeckType | typeof RANDOM, frontDeck?: DeckType) => void
   getPosition?: () => StaticPoint
-  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<{ x: SharedValue<number>, y: SharedValue<number>}>
+  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
   getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animationConfig?: AnimationConfig, animationType?: BlockCardVisibilityAnimationType) => Promise<SharedValue<number>>
+  setVisibility?: (value: boolean, animationConfig?: AnimationConfig, animationType?: BlockCardVisibilityAnimationType) => Promise<void>
   getAngle?: () => boolean
-  setAngle?: (value: number, animationConfig?: AnimationConfig, animationType?: BlockCardAngleAnimationType) => Promise<SharedValue<number>>
+  setAngle?: (value: number, animationConfig?: AnimationConfig, animationType?: BlockCardAngleAnimationType) => Promise<void>
   getScale?: () => boolean
-  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<void>
   getFlip?: () => boolean
-  setFlip?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setFlip?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getShade?: () => boolean
-  setShade?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setShade?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getBezel?: () => boolean
-  setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getShadow: () => number
-  setShadow: (value: number, animationConfig?: AnimationConfig) => Promise<SharedValue<number>>
+  setShadow: (value: number, animationConfig?: AnimationConfig) => Promise<void>
 }
 
 export interface BlockCardProps {
@@ -356,285 +348,151 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       return positionValueRef.current
     },
 
-    setPosition(point: StaticPoint, animationConfig?: AnimationConfig): Promise<{ x: SharedValue<number>, y: SharedValue<number>}> {
+    setPosition: async (point: StaticPoint, animationConfig?: AnimationConfig): Promise<void> => {
 
       if (positionValueRef.current.x === point.x && positionValueRef.current.y === point.y) {
-        return Promise.resolve({ x: positionX, y: positionY })
+        return
       }
 
-      return new Promise((resolve) => {
-        let i = 0
-        const end = (isWait = false) => {
-          if (isWait && i++ < 1) return
-
-          positionValueRef.current = { x: point.x, y: point.y }
-          resolve({ x: positionX, y: positionY })
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: MOVE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          positionX.value = point.x
-          positionY.value = point.y
-          return end()
-        }
-        let newPositionX = withTiming(point.x, animationConfig, () => runOnJS(end)(true))
-        let newPositionY = withTiming(point.y, animationConfig, () => runOnJS(end)(true))
-        if (animationConfig.delay > 0) {
-          newPositionX = withDelay(animationConfig.delay, newPositionX)
-          newPositionY = withDelay(animationConfig.delay, newPositionY)
-        }
-        positionX.value = newPositionX
-        positionY.value = newPositionY
-      })
+      positionValueRef.current = { x: point.x, y: point.y }
+      // animationConfig = { duration: MOVE_DURATION }
+      await Promise.all([
+        animateTiming(positionX, point.x, animationConfig),
+        animateTiming(positionY, point.y, animationConfig)
+      ])
     },
 
     getVisibility: () => {
       return visibilityValueRef.current
     },
 
-    setVisibility: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardVisibilityAnimationType = undefined): Promise<SharedValue<number>> => {
+    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardVisibilityAnimationType = undefined): Promise<void> => {
       if (visibilityValueRef.current === value && value !== TOGGLE) {
-        return Promise.resolve(visibilityProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const toValue = value ? 1 : 0
-        visibilityType.value = animationType
-
-        const end = () => {
-          visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
-          resolve(visibilityProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: value ? SHOW_DURATION : HIDE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          visibilityProgress.value = toValue
-          return end()
-        }
-
-        const newVisibilityProgress = withTiming(toValue, animationConfig, () => runOnJS(end)())
-        visibilityProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newVisibilityProgress)
-          : newVisibilityProgress
-      })
+      const toValue = value ? 1 : 0
+      visibilityType.value = animationType
+      visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
+      // animationConfig = { duration: value ? SHOW_DURATION : HIDE_DURATION }
+      await animateTiming(visibilityProgress, toValue, animationConfig)
     },
 
     getAngle: () => {
       return flipValueRef.current
     },
 
-    setAngle: (value: number, animationConfig?: AnimationConfig, animationType: BlockCardAngleAnimationType = BlockCardAngleAnimationType.Default): Promise<SharedValue<number>> => {
+    setAngle: async (value: number, animationConfig?: AnimationConfig, animationType: BlockCardAngleAnimationType = BlockCardAngleAnimationType.Default): Promise<void> => {
       if (value === angleValueRef.current) {
-        return Promise.resolve(angleProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        angleType.value = animationType
-
-        const end = () => {
-          angleValueRef.current = value
-          resolve(angleProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: ANGLE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          angleProgress.value = value
-          return end()
-        }
-
-        const newAngleProgress = withTiming(value, animationConfig, () => runOnJS(end)())
-        angleProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newAngleProgress)
-          : newAngleProgress
-      })
+      angleType.value = animationType
+      angleValueRef.current = value
+      //  animationConfig = { duration: ANGLE_DURATION }
+      await animateTiming(angleProgress, value, animationConfig)
     },
 
     getScale: () => {
       return flipValueRef.current
     },
 
-    setScale: (value: number, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setScale: async (value: number, animationConfig?: AnimationConfig): Promise<void> => {
       if (value === scaleValueRef.current) {
-        return Promise.resolve(scaleProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const end = () => {
-          scaleValueRef.current = value
-          resolve(scaleProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: SCALE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          scaleProgress.value = value
-          return end()
-        }
-
-        const newScaleProgress = withTiming(value, animationConfig, () => runOnJS(end)())
-        scaleProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newScaleProgress)
-          : newScaleProgress
-      })
+      scaleValueRef.current = value
+      // animationConfig = { duration: SCALE_DURATION }
+      await animateTiming(scaleProgress, value, animationConfig)
     },
 
     getFlip: () => {
       return flipValueRef.current
     },
 
-    setFlip: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardFlipAnimationType = BlockCardFlipAnimationType.Right): Promise<SharedValue<number>> => {
+    setFlip: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardFlipAnimationType = BlockCardFlipAnimationType.Right): Promise<void> => {
       if (!supportFlip) {
         return Promise.reject(new Error('Card component doesn\'t support flip animation. Please set `supportFlip` prop to true.'))
       }
 
       if (value === flipValueRef.current && value !== TOGGLE) {
-        return Promise.resolve(flipProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const toValue = value ? 1 : 0
-        flipType.value = animationType
+      const toValue = value ? 1 : 0
+      flipType.value = animationType
+      flipValueRef.current = value = (value === TOGGLE) ? !flipValueRef.current : value
+      // animationConfig = { duration: FLIP_DURATION }
 
-        const end = () => {
-          flipValueRef.current = value = (value === TOGGLE) ? !flipValueRef.current : value
-          resolve(flipProgress)
-        }
-
-        const setSource = () => {
-          const source = value ? cards[deckBackValueRef.current]['CB'] : cards[deckFrontValueRef.current][cardValueRef.current]
-          cardImageRef.current?.setNativeProps({ source })
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: FLIP_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          flipProgress.value = toValue
-          setSource()
-          end()
-          return
-        }
-
-        if (!supportDoubleFace) animationConfig.duration = (animationConfig.duration / 2)
-
-        const newFlipProgress = !supportDoubleFace ? withSequence(
-          withTiming(0.5, animationConfig, () => runOnJS(setSource)()),
-          withTiming(toValue, animationConfig, () => runOnJS(end)()),
-        ) : withTiming(toValue, animationConfig, () => runOnJS(end)())
-
-        flipProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newFlipProgress)
-          : newFlipProgress
-      })
+      if (supportDoubleFace) {
+        await animateTiming(flipProgress, toValue, animationConfig)
+      } else {
+        // animationConfig.duration = (animationConfig.duration / 2)
+        await animateTiming(flipProgress, 0.5, animationConfig)
+        const source = value ? cards[deckBackValueRef.current]['CB'] : cards[deckFrontValueRef.current][cardValueRef.current]
+        cardImageRef.current?.setNativeProps({ source })
+        await animateTiming(flipProgress, toValue, animationConfig)
+      }
     },
 
     getShade: () => {
       return shadeValueRef.current
     },
 
-    setShade: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setShade: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportShade) {
         throw new Error('Card component doesn\'t support shade animation. Please set `supportShade` prop to true.')
       }
 
       if (shadeValueRef.current === value && value !== TOGGLE) {
-        return Promise.resolve(shadeProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const toValue = value ? 1 : 0
-
-        const end = () => {
-          shadeValueRef.current = value = (value === TOGGLE) ? !shadeValueRef.current : value
-          resolve(visibilityProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: SHADE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          shadeProgress.value = toValue
-          return end()
-        }
-
-        const newShadeProgress = withTiming(toValue, animationConfig, () => runOnJS(end)())
-
-        shadeProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newShadeProgress)
-          : newShadeProgress
-      })
+      const toValue = value ? 1 : 0
+      shadeValueRef.current = value = (value === TOGGLE) ? !shadeValueRef.current : value
+      //   animationConfig = { duration: SHADE_DURATION }
+      await animateTiming(shadeProgress, toValue, animationConfig)
     },
 
     getBezel: () => {
       return bezelValueRef.current
     },
 
-    setBezel: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setBezel: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportBezel) {
         throw new Error('Card component doesn\'t support bezel animation. Please set `supportBezel` prop to true.')
       }
 
       if (bezelValueRef.current === value && value !== TOGGLE) {
-        return Promise.resolve(bezelProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        const toValue = value ? 1 : 0
+      const toValue = value ? 1 : 0
+      bezelValueRef.current = value = (value === TOGGLE) ? !bezelValueRef.current : value
 
-        const end = () => {
-          bezelValueRef.current = value = (value === TOGGLE) ? !bezelValueRef.current : value
-          resolve(bezelProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: BEZEL_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          bezelProgress.value = toValue
-          return end()
-        }
-
-        const newBezelProgress = withTiming(toValue, animationConfig, () => runOnJS(end)())
-
-        bezelProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newBezelProgress)
-          : newBezelProgress
-      })
+      // animationConfig = { duration: BEZEL_DURATION }
+      await animateTiming(bezelProgress, toValue, animationConfig)
     },
 
     getShadow: () => {
       return shadowValueRef.current
     },
 
-    setShadow: (value: number, elevation?: boolean, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setShadow: async (value: number, elevation?: boolean, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportShadowAnimation) {
         throw new Error('Card component doesn\'t support shade animation. Please set `supportShadowAnimation` prop to true.')
       }
 
       if (shadowValueRef.current === value) {
-        return Promise.resolve(shadeProgress)
+        return
       }
 
-      return new Promise((resolve) => {
-        enableElevation.value = elevation ? 1 : 0
-        const end = () => {
-          shadowValueRef.current = value
-          resolve(shadeProgress)
-        }
+      enableElevation.value = elevation ? 1 : 0
+      shadowValueRef.current = value
 
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: SHADE_DURATION }
-        } else if (typeof animationConfig !== 'object') {
-          shadowProgress.value = value
-          return end()
-        }
-
-        const newShadowProgress = withTiming(value, animationConfig, () => runOnJS(end)())
-
-        shadowProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newShadowProgress)
-          : newShadowProgress
-      })
+      //  animationConfig = { duration: SHADE_DURATION }
+      await animateTiming(shadowProgress, value, animationConfig)
     },
 
   }))

@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import { useAnimatedStyle, useSharedValue, withTiming, SharedValue, withDelay, runOnJS } from 'react-native-reanimated'
+import { useAnimatedStyle, useSharedValue, SharedValue } from 'react-native-reanimated'
 import { TOGGLE, RANDOM, AnimationConfig, animateTiming } from '../../common/common'
 import { styles, SEAT_SIZE } from './seat-buttons.styles'
 import { SEAT_TYPES, ALL_SEAT_TYPES, SeatType } from './seat-buttons.assets'
@@ -19,7 +19,7 @@ export interface SeatButtonRef {
   reset: () => void,
   getVariables?: () => SeatButtonVars,
   getVisibility?: () => boolean
-  setVisibility?: (value: boolean, animationConfig?: AnimationConfig) => void
+  setVisibility?: (value: boolean, animationConfig?: AnimationConfig) => Promise<void>
   getType?: () => SeatType,
   setType?: (type: SeatType | typeof RANDOM) => void
 }
@@ -68,31 +68,14 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
       return visibilityValueRef.current
     },
 
-    setVisibility: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<SharedValue<number>> => {
+    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (visibilityValueRef.current === value && value !== TOGGLE) {
-        return Promise.resolve(visibilityProgress)
+        return
       }
-
-      return new Promise((resolve) => {
-        const toValue = value ? 1 : 0
-
-        const end = () => {
-          visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
-          resolve(visibilityProgress)
-        }
-
-        if (animationConfig === undefined || animationConfig === true) {
-          animationConfig = { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE }
-        } else if (typeof animationConfig !== 'object') {
-          visibilityProgress.value = toValue
-          return end()
-        }
-
-        const newVisibilityProgress = withTiming(toValue, animationConfig, () => runOnJS(end)())
-        visibilityProgress.value = animationConfig.delay > 0
-          ? withDelay(animationConfig.delay, newVisibilityProgress)
-          : newVisibilityProgress
-      })
+      const toValue = value ? 1 : 0
+      visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
+      // animationConfig = { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE }
+      await animateTiming(visibilityProgress, toValue, animationConfig)
     },
 
     getType: () => typeValueRef.current,
