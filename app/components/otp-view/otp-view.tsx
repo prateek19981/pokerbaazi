@@ -31,6 +31,11 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   const [hasFocus, setHasFocus] = useState(false)
   const [errorMsg, setErrorMsg] = useState(message)
 
+  const handleFocusInput = () => {
+    otpInputRef.current.blur()
+    otpInputRef.current.focus()
+  }
+
   const onTextChange = (text) => {
     if (/^\d*$/.test(text)) {
       if (isEmailOtp) {
@@ -38,38 +43,8 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
       } else {
         store.OtpStore.setOTP(text)
       }
-      onOTPFilled(text)
     }
   }
-
-  useEffect(() => {
-    if (!isFocused && !otp) {
-      Keyboard.dismiss()
-    }
-  }, [otp, isFocused])
-
-  useEffect(() => {
-    return () => {
-      if (isEmailOtp) {
-        store.OtpStore.setEmailOTP('')
-      } else {
-        store.OtpStore.setOTP('')
-      }
-    }
-  }, [])
-
-  useEffect(() => {
-    setErrorMsg(message)
-  }, [message])
-
-  useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
-      if (autoFocussed && isFocused && otpInputRef.current) {
-        handleFocusInput()
-      }
-    })
-
-  }, [isFocused])
 
   const onFocus = () => {
     setHasFocus(true)
@@ -79,15 +54,10 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     setHasFocus(false)
   }
 
-  const onLayout = () =>{
-    if(isFocused && autoFocussed){
+  const onLayout = () => {
+    if (isFocused && autoFocussed) {
       handleFocusInput()
     }
-  }
-
-  const handleFocusInput = () =>{
-    otpInputRef.current.blur()
-    otpInputRef.current.focus()
   }
 
   const isFocus = (index) => {
@@ -102,6 +72,39 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
     }
     return focusedStyle
   }
+
+  useEffect(() => {
+    if (!isFocused && !otp) {
+      Keyboard.dismiss()
+    }
+  }, [otp, isFocused])
+
+  useEffect(() => {
+    onOTPFilled(otp)
+  }, [otp])
+
+  useEffect(() => {
+    setErrorMsg(message)
+  }, [message])
+
+  useEffect(() => {
+    InteractionManager.runAfterInteractions(() => {
+      if (autoFocussed && isFocused && otpInputRef.current) {
+        handleFocusInput()
+      }
+    })
+
+  }, [isFocused])
+
+  useEffect(() => {
+    return () => {
+      if (isEmailOtp) {
+        store.OtpStore.setEmailOTP('')
+      } else {
+        store.OtpStore.setOTP('')
+      }
+    }
+  }, [])
 
   return (
     <View style={styles.NumberView}>
