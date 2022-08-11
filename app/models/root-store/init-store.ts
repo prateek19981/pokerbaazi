@@ -91,20 +91,28 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
 
 export async function initStore() {
   if (!rootStore) {
-    const dataFromStorage:any = {}
+    let dataFromStorage
     const env = await createEnvironment()
 
     try {
-      for await (const store of storesToBackup) {
-        dataFromStorage[store] = (await Storage.load(`${ROOT_STATE_STORAGE_KEY}.${store}`, false)) as RootStore
-      }
+      dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
       if (dataFromStorage) {
-        dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
-        dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
-        rootStore = RootStoreModel.create(dataFromStorage, env)
+        Storage.remove(ROOT_STATE_STORAGE_KEY, false)
+        if (dataFromStorage.PokerTables.pokerTableSettings) {
+          dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels = migrateBetOptionLabel(dataFromStorage.PokerTables.pokerTableSettings.betOptionsLabels)
+          dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions = migrateBetOptions(dataFromStorage.PokerTables.pokerTableSettings.currentSettings.betOptions)
+        }
       } else {
-        rootStore = RootStoreModel.create({}, env)
+        dataFromStorage = {}
+        for await (const store of storesToBackup) {
+          const storeData = (await Storage.load(`${ROOT_STATE_STORAGE_KEY}.${store}`, false)) as RootStore
+          if (storeData) {
+            dataFromStorage[store] = storeData
+          }
+        }
       }
+      rootStore = RootStoreModel.create(dataFromStorage, env)
+
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)
       rootStore = RootStoreModel.create({}, env)
