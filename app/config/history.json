@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-08-11T06:13:24.895Z",
+    "version": "2.2.237+staging-prod.hard",
+    "changes": [
+      "Animated webp support for Android"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.237.apk"
+  },
+  {
     "time": "2022-08-10T17:30:14.669Z",
     "version": "2.2.236+release.hard.force",
     "changes": [
