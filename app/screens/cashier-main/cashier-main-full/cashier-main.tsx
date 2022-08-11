@@ -1,17 +1,17 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
 import {
   convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getDateDifferenceWithInputFormat,
   images,
   TIME_HANDS,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  DATE_FORMAT,
-  getDateDifferenceWithInputFormat,
 } from '@utils'
 
 import { useStores } from '@models'
@@ -103,11 +103,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-
-  const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
   const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
@@ -193,25 +192,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }
 
   useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
+    (async () => {
+      if (isFocused) {
+        setRefreshing(true)
         await initCashierInfo()
-      })()
-      return () => {
-        const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoading(true)
-          task.cancel()
-        })
+        setRefreshing(false)
       }
-    }, []),
-  )
+    })()
+  }, [isFocused])
 
   const onRefresh = useCallback(async () => {
     await initCashierInfo(true)

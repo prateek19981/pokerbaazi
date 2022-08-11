@@ -1,19 +1,19 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
+import React, { useCallback, useEffect, useState } from 'react'
+import { RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import {
   CardView,
   CustomImage,
   CustomTouchableOpacity,
   HeaderAddCashButton,
+  HowToPlayTile,
   LoadProgress,
   ProfileCard,
   ScreenHeader,
   TinyCarousel,
-  HowToPlayTile
 } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -30,10 +30,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-  const isMounted = useRef(false)
 
   const { avatarImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
@@ -48,29 +48,18 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   }
 
   useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  useEffect(() => {
     !playStoreHideDetails && !Device.isSchool && store.AppBannersStore.showBanner(true)
   }, [])
 
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
+  useEffect(() => {
+    (async () => {
+      if (isFocused) {
+        setRefreshing(true)
         await initCashierInfo()
-      })()
-      return () => {
-        const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoading(true)
-          task.cancel()
-        })
+        setRefreshing(false)
       }
-    }, []),
-  )
+    })()
+  }, [isFocused])
 
   const onRefresh = useCallback(async () => {
     await initCashierInfo(true)
