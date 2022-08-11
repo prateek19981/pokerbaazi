@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshControl, ScrollView, Text, View } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -35,16 +35,15 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
 
+  const isInitialDataFetched = useRef(false)
+
   const { avatarImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
   const cashierBanners = store.AppConfigStore.cashierBanners
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
-  const initCashierInfo = async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setLoading
-    loaderSetter(true)
+  const initCashierInfo = async () => {
     await store.CashierStore.getCashierData(screenId, true)
-    loaderSetter(false)
   }
 
   useEffect(() => {
@@ -54,15 +53,17 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   useEffect(() => {
     (async () => {
       if (isFocused) {
-        setRefreshing(true)
+        const loaderSetter = isInitialDataFetched.current ? setRefreshing : setLoading
+        loaderSetter(true)
         await initCashierInfo()
-        setRefreshing(false)
+        loaderSetter(false)
+        isInitialDataFetched.current = true
       }
     })()
   }, [isFocused])
 
   const onRefresh = useCallback(async () => {
-    await initCashierInfo(true)
+    await initCashierInfo()
   }, [])
 
   const onWithdrawPress = () => {

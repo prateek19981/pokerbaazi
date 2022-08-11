@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { RefreshControl, ScrollView, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -108,6 +108,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
 
+  const isInitialDataFetched = useRef(false)
+
   const { avatarImage } = store.AuthStore
   const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
@@ -129,15 +131,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { kycRemainingStep = 4 } = kyc
 
-  const initCashierInfo = async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setLoading
-    loaderSetter(true)
-
+  const initCashierInfo = async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(screenId, true)
     store.CashierStore.getPendingBonus(false)
-
-    loaderSetter(false)
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
@@ -194,15 +191,17 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   useEffect(() => {
     (async () => {
       if (isFocused) {
-        setRefreshing(true)
+        const loaderSetter = isInitialDataFetched.current ? setRefreshing : setLoading
+        loaderSetter(true)
         await initCashierInfo()
-        setRefreshing(false)
+        loaderSetter(false)
+        isInitialDataFetched.current = true
       }
     })()
   }, [isFocused])
 
   const onRefresh = useCallback(async () => {
-    await initCashierInfo(true)
+    await initCashierInfo()
   }, [])
 
   const onNavigation = () => {
