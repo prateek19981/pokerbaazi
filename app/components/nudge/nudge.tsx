@@ -16,16 +16,17 @@ interface NudgeProps {
   actionText: string,
   onAction: () => void
   onClose: () => void
+  containerStyle?: any
 }
 
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
-  const { title, description, actionText, onAction, onClose, icon } = props
+  const { title, description, actionText, onAction, onClose, icon, containerStyle } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <View style={styles.NudgeContainer}>
+    <View style={[styles.NudgeContainer, containerStyle]}>
       <View style={styles.NudgeWrapper}>
         <View style={styles.CenteredRow}>
           <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage}/>

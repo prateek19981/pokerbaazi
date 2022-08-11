@@ -102,7 +102,7 @@ export const styles = StyleSheet.create({
   Divider: {
     height: 2,
     width: '100%',
-    backgroundColor: colors.palette.grey83,
+    backgroundColor: colors.palette.grey838383,
     opacity: 0.22,
   },
 

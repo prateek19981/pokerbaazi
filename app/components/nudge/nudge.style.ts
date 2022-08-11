@@ -5,7 +5,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
     height: 56,
     position: 'absolute',
-    bottom: 2,
+    bottom: 0,
     width: '100%',
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white
   } as ViewStyle,
