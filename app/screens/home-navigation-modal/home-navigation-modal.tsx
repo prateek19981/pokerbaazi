@@ -9,6 +9,7 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { styles } from './home-navigation-modal.styles'
 import { AudioPlayer } from '@utils'
+import { useStores } from '@models'
 
 export interface ModalProps {
   activeRoute?: string
@@ -27,6 +28,7 @@ const routes = [
 
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(props => {
   const navigation: any = useNavigation()
+  const store = useStores()
   const { activeRoute = 'GuestLoginMobileNumber' } = props.route?.params || {}
 
   const handleNavigate = (item) => {
@@ -39,12 +41,14 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
     }
   }
 
+  const filteredRoutes = store.AppStaticConfigStore.allinOrFoldGameConfig.allinOrFoldGameEnabled ? routes : routes.filter(route => route.routeName !== "All-in or Fold")
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity activeOpacity={1} onPress={navigation.goBack}>
         <View style={styles.contentWrapper} >
           <View style={styles.ContentContainer}>
-            {routes.map((item, index) => (
+            {filteredRoutes.map((item, index) => (
               <CustomTouchableOpacity key={index} onPress={() => handleNavigate(item)}>
                 <Text style={[styles.Text, activeRoute === item.routeName && styles.ActiveText]}>{item.routeName}</Text>
               </CustomTouchableOpacity>
