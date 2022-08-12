@@ -79,7 +79,7 @@ export const API_PATH = {
   RETRIEVE_CHANGE_PASSWORD_STATUS: '/user/password-status',
   RETRIEVE_USER_NOTIFICATIONS: '/user/notification/get',
   RETRIEVE_USER_NOTIFICATIONS_STATUS: '/user/notification/status',
-  RETRIEVE_APP_BANNER: `/user/banner`,
+  RETRIEVE_APP_BANNER: `/v2/user/banner`,
   CLEAR_USER_NOTIFICATIONS: '/user/notification/clear',
   MARK_USER_NOTIFICATIONS_READ: '/user/notification/mark-read',
   RETRIEVE_TABLE_HISTORY: '/user/game/table-history',

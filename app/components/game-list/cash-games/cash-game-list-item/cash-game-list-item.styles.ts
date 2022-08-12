@@ -182,7 +182,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CardViewZoom: {
-    backgroundColor: isDark ? colors.palette.black1A : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    borderWidth: isDark ? 0.5 : 0,
+    borderColor: colors.palette.green0F,
   } as ViewStyle,
 
   PracticeIndicator: {

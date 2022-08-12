@@ -17,13 +17,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   IconBack: {
-    height: 32,
-    width: 32,
+    height: 34,
+    width: 34,
     position: 'absolute',
-    top: 22,
+    top: Device.insetTop,
     left: 22,
     zIndex: 12
   } as ViewStyle,
+
+  WhatAreStats: {
+    height: 32,
+    position: 'absolute',
+    top: Device.insetTop,
+    right: 16,
+    zIndex: 12,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.black75,
+    paddingHorizontal: 12,
+    borderRadius: 100,
+  } as ViewStyle,
+
+  WhatAreStatsText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+  } as TextStyle,
 
   BackgroundImage: {
     width: '100%',
@@ -114,7 +132,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 24,
     marginTop: 4,
     position: 'absolute',
-    top: 22,
+    top: Device.insetTop,
     left: 0,
     right: 0,
     textAlign: 'center'
@@ -126,7 +144,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 0,
     right: 0,
     width: Device.screenWidth,
-  } as ImageStyle,
+  },
 
   OverlayView: {
     position: 'absolute',

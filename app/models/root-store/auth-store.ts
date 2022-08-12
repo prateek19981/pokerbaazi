@@ -28,13 +28,13 @@ import { API_OK } from '../../services/account-api/network/api-constants'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 const authProps = {
-  sessionId: types.maybeNull(types.string),
-  userId: types.maybeNull(types.number),
   avatarId: types.optional(types.number, 1),
   userNickname: types.optional(types.string, ''),
 }
 
 const authInstance = () => ({
+  sessionId: null,
+  userId: null,
   isVerified: false,
   isLoggedIn: false,
   isGameLoggedIn: false,

@@ -11,7 +11,7 @@ import { config } from '@config'
 import { Juspay } from '@services'
 import { useTheme } from '@theme'
 
-import { AddedCardList, AddNewButton, PayOption } from './compoennts'
+import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 
@@ -346,9 +346,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Add Cash'} />
+      <ScreenHeader title={'Payment Method'} />
       {isLoading ? (
-        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+        <Loader />
       ) : (
         <>
           {depositInProcess && (

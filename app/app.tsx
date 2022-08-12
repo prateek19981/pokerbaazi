@@ -71,7 +71,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     if (!store) return
 
     const appState = appStateRef.current
-    console.log({ appState, nextAppState })
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
       await store.setAppMinimized(false)

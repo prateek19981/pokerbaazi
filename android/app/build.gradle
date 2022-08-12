@@ -623,7 +623,9 @@ dependencies {
   implementation 'com.shield.android:shield-fraud:1.5.+'
   //Mandatory for haptik chatbot
   implementation 'ai.haptik.android.sdk:haptiklib-wrapper:1.2.1'
-  implementation ("com.truecaller.android.sdk:truecaller-sdk:2.6.0")
+  implementation 'com.truecaller.android.sdk:truecaller-sdk:2.6.0'
+  // Required for animated webp support
+  implementation 'com.github.zjupure:webpdecoder:2.0.4.13.2'
 
   api(platform("com.squareup.okhttp3:okhttp-bom:4.10.0"))
   api("com.squareup.okhttp3:okhttp")              // No version!
