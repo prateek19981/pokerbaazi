@@ -1,5 +1,5 @@
 export const allinOrFoldGameConfig = {
-  allinOrFoldGameEnabled: true,
+  allinOrFoldGameEnabled: false,
   tagsEnabled: false,
   tagInfo: [
     {
