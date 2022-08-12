@@ -58,6 +58,7 @@ const pokerTableInitState = () => ({
 
   userKickedOut: false,
   numberOfSeats: 0,
+  shiftSeatsProgress: 0,
 })
 
 const pokerTableGameState = (self) => ({
@@ -794,6 +795,10 @@ const pokerTableSetActions = (self) => ({
 })
 
 const pokerTableEventActions = (self) => ({
+  setShiftSeats: (value: number) => {
+    self.shiftSeatsProgress = value
+  },
+
   closeTableBuyIn() {
     const timestamp = null
     self.eventQueueManager.emit('model', 'table-buy-in-hide', { timestamp })
@@ -895,6 +900,14 @@ const pokerTableEventActions = (self) => ({
 })
 
 const pokerTableViews = (self) => ({
+  get isAnimationShiftSeats() {
+    return self.shiftSeatsProgress === 1
+  },
+
+  get isAnimationShiftSeatsFinished() {
+    return self.shiftSeatsProgress === 2
+  },
+
   get c(): RoomHandler {
     return self.room
   },

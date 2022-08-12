@@ -42,7 +42,8 @@ const pokerTableInitState = () => ({
   sitOutAmount: null,
   sitOutRefId: null,
   userKickedOut: false,
-  isTableClosed: false
+  isTableClosed: false,
+  shiftSeatsProgress: 0,
 
 })
 
@@ -284,6 +285,9 @@ const pokerTableSetActions = (self) => ({
 })
 
 const pokerTableEventActions = (self) => ({
+  setShiftSeats: (value: number) => {
+    self.shiftSeatsProgress = value
+  },
 
   closeTableBuyIn() {
     const timestamp = null
@@ -306,6 +310,14 @@ const pokerTableEventActions = (self) => ({
 })
 
 const pokerTableViews = (self) => ({
+
+  get isAnimationShiftSeats() {
+    return self.shiftSeatsProgress === 1
+  },
+
+  get isAnimationShiftSeatsFinished() {
+    return self.shiftSeatsProgress === 2
+  },
 
   get c(): TableConnector {
     return self.connector

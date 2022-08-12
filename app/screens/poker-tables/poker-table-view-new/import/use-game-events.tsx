@@ -52,7 +52,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
   const shiftSeats = useCallback(async (seatId: number, animationType = null) => {
     try {
-      // table.setShiftSeats(1)
+      table.setShiftSeats(1)
 
       await Promise.all([
         blocks.dealCards.current.resetPercentage(),
@@ -62,7 +62,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       await points.shiftSeats(seatId, animationType)
 
-      // table.setShiftSeats(2)
+      table.setShiftSeats(2)
 
     } catch (err) {
       Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
