@@ -242,7 +242,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     </View>
   )
 
-  const renderItem = useCallback(({ item }, section) => {
+  const renderItem = useCallback(({ item, index }, section) => {
 
     if (
       section.key === "LEARN_VIDEOS" &&

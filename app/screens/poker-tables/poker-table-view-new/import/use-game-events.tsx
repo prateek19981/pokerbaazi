@@ -655,6 +655,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
                 player.setVisibility(false),
                 player.getSeat().setVisibility(true),
               ])
+            } else {
+              return null
             }
           })
         )
