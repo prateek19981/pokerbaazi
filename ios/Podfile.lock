@@ -497,8 +497,6 @@ PODS:
     - glog
   - react-native-advertising-id (1.0.11):
     - React
-  - react-native-appearance (0.3.4):
-    - React
   - react-native-biometrics (2.1.4):
     - React
   - react-native-blur (4.2.0):
@@ -801,7 +799,6 @@ DEPENDENCIES:
   - React-jsinspector (from `../node_modules/react-native/ReactCommon/jsinspector`)
   - React-logger (from `../node_modules/react-native/ReactCommon/logger`)
   - react-native-advertising-id (from `../node_modules/react-native-advertising-id`)
-  - react-native-appearance (from `../node_modules/react-native-appearance`)
   - react-native-biometrics (from `../node_modules/react-native-biometrics`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-branch (from `../node_modules/react-native-branch`)
@@ -993,8 +990,6 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/logger"
   react-native-advertising-id:
     :path: "../node_modules/react-native-advertising-id"
-  react-native-appearance:
-    :path: "../node_modules/react-native-appearance"
   react-native-biometrics:
     :path: "../node_modules/react-native-biometrics"
   react-native-blur:
@@ -1190,7 +1185,6 @@ SPEC CHECKSUMS:
   React-jsinspector: bb2605f98aada5d81f3494690da3ef3b4ff3b716
   React-logger: 23a50ef4c18bf9adbb51e2c979318e6b3a2e44a1
   react-native-advertising-id: 91e0e65f5a1dd0667ce4b6e667ca7338e3c3414a
-  react-native-appearance: 0f0e5fc2fcef70e03d48c8fe6b00b9158c2ba8aa
   react-native-biometrics: 9d3306e5d29c3bc4e6a3c912d759a94e76a2f683
   react-native-blur: 3e9c8e8e9f7d17fa1b94e1a0ae9fd816675f5382
   react-native-branch: a655936d3cb08e238ace630f7067a3a7058c06a5

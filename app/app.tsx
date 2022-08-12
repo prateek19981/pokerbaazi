@@ -3,7 +3,6 @@ import { AppState, AppStateStatus } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
-import { AppearanceProvider } from 'react-native-appearance'
 import { useKeepAwake } from 'expo-keep-awake'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
@@ -352,27 +351,25 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
-        <AppearanceProvider>
-          <RootStoreProvider value={store}>
-            <CustomThemeProvider>
-              <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-                {
-                  canRenderNav && (
-                    <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                      <RootNavigator />
-                    </NavigationContainer>
-                  )
-                }
-                <Toaster />
-                <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
-                <NetworkLogs/>
-                <LoginErrorModal ref={loginErrorModalRef} />
-                <ScreenshotShareModal ref={screenshotShareModalRef} />
-                <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
-              </CustomSafeAreaAssets.SafeAreaProvider>
-            </CustomThemeProvider>
-          </RootStoreProvider>
-        </AppearanceProvider>
+        <RootStoreProvider value={store}>
+          <CustomThemeProvider>
+            <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+              {
+                canRenderNav && (
+                  <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                    <RootNavigator />
+                  </NavigationContainer>
+                )
+              }
+              <Toaster />
+              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+              <NetworkLogs/>
+              <LoginErrorModal ref={loginErrorModalRef} />
+              <ScreenshotShareModal ref={screenshotShareModalRef} />
+              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
+            </CustomSafeAreaAssets.SafeAreaProvider>
+          </CustomThemeProvider>
+        </RootStoreProvider>
       </GestureHandlerRootView>
     )
 
