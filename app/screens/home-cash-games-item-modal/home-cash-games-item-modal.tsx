@@ -147,12 +147,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   useEffect(() => {
-    if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
+    (async() => {
+      if (store.isLobbyConnected) {
         await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
         setFetchingData(false)
-      })
-    }
+      }
+    })()
   }, [store.isLobbyConnected])
 
   useEffect(() => {

@@ -1,5 +1,59 @@
 [
   {
+    "time": "2022-08-12T10:01:21.446Z",
+    "version": "2.2.247+staging-prod.soft",
+    "changes": [
+      "Home screen SNG ordering changed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.247.apk"
+  },
+  {
+    "time": "2022-08-12T06:31:10.009Z",
+    "version": "2.2.246+staging-prod.hard.force",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.246.apk"
+  },
+  {
+    "time": "2022-08-12T05:21:50.205Z",
+    "version": "2.2.245+release.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.245.apk"
+  },
+  {
+    "time": "2022-08-11T14:21:45.177Z",
+    "version": "2.2.244+release.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.244.apk"
+  },
+  {
+    "time": "2022-08-11T13:04:55.002Z",
+    "version": "2.2.243+staging-test.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-test-2.2.243.apk"
+  },
+  {
+    "time": "2022-08-11T12:23:40.841Z",
+    "version": "2.2.242+staging-prod.soft",
+    "changes": [
+      "Nudge fix"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.242.apk"
+  },
+  {
     "time": "2022-08-11T11:57:48.989Z",
     "version": "2.2.241+staging-test.hard",
     "changes": [
