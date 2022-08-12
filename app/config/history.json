@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-08-12T10:01:21.446Z",
+    "version": "2.2.247+staging-prod.soft",
+    "changes": [
+      "Home screen SNG ordering changed"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.247.apk"
+  },
+  {
     "time": "2022-08-12T06:31:10.009Z",
     "version": "2.2.246+staging-prod.hard.force",
     "changes": [
