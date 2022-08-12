@@ -40,7 +40,8 @@
     android:supportsRtl="false"
     android:theme="@style/AppTheme"
     tools:ignore="GoogleAppIndexingWarning"
-    tools:replace="android:supportsRtl,android:allowBackup"
+    tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
+    android:usesCleartextTraffic="false"
     tools:targetApi="28"
     >
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
