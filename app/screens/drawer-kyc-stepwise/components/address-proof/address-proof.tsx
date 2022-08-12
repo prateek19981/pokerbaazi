@@ -502,7 +502,7 @@ export const AddressProof: React.FunctionComponent<AddressProofProps> = observer
         modalStyleIOS={styles.DatePickerModal}
         isVisible={isDatePickerVisible}
         mode='date'
-        headerTextIOS={'Select Date Of Birth'}
+        // headerTextIOS={'Select Date Of Birth'}
         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
         maximumDate={new Date()}
         onConfirm={onDobChange}

@@ -19,7 +19,7 @@ export interface BetterInputProps {
   descriptiveTextStyle?: object
   style?: object
   autoFocus?: boolean
-  ref?: Ref<Input>
+  ref?: Ref<typeof Input>
   isUnderline?: boolean
   placeholderStyle?: object,
   leftIcon?: any
