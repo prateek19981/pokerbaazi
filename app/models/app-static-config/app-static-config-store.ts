@@ -165,13 +165,13 @@ export const AppStaticConfigModel = types
   }))
   .actions((self) => ({
     toggleRewards: () => {
-      self.rewardsConfig = { rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
+      self.rewardsConfig = { ...self.rewardsConfig, rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
     },
     toggleZoomGame: () => {
-      self.zoomGameConfig = { zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
+      self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
     toggleAllinOrFoldGame: () => {
-      self.allinOrFoldGameConfig = { allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
+      self.allinOrFoldGameConfig = { ...self.allinOrFoldGameConfig, allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
     },
     toggleBiometrics: () => {
       self.biometricsConfig = {
