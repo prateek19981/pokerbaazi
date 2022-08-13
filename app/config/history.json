@@ -1,5 +1,14 @@
 [
   {
+    "time": "2022-08-13T12:31:18.618Z",
+    "version": "2.2.248+staging-prod.soft.force",
+    "changes": [
+      "Active table badge styling change for dark mode"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/PokerBaazi-staging-prod-2.2.248.apk"
+  },
+  {
     "time": "2022-08-12T10:01:21.446Z",
     "version": "2.2.247+staging-prod.soft",
     "changes": [
