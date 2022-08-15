@@ -19,7 +19,6 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
     position: 'absolute',
     textAlign: 'center',
-    opacity: 1,
     color: colors.palette.white,
     fontFamily: fonts.regular,
     borderRadius: 2 * Device.tableScale,
