@@ -73,7 +73,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   const amountProps = useAnimatedProps(() => {
     return {
-      text: `${amountValue.value}`
+      text: `${amountValue.value}`,
+      opacity: [0, '0', '0BB'].includes(amountValue.value) ? 0 : 1
     } as any
   }, [])
 
