@@ -69,6 +69,30 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     }
   }, [table])
 
+  const updateBorder = async (seatId: number, notes = [], username = '', userId?: number, animation = true) => {
+    if (gameState.state?.gameAnonymous) {
+      return
+    }
+    const player = blocks.player.current?.getByIndex(seatId)
+    const note = username ? notes.find(user => user.userName === username) : notes.find(user => user.userId === userId)
+    if (note) {
+      if (note.color) {
+        player.updateBorder(note.color)
+        await player.setNoteVisibility(true)
+      } else {
+        player.updateBorder()
+        await player.setNoteVisibility(false)
+      }
+      // if (userNote.message) {
+      //   await player.setNoteVisibility(true)
+      // } else {
+      //   await player.setNoteVisibility(false)
+      // }
+    } else {
+      player.updateBorder()
+    }
+  }
+
   const statusUpdate = async (seatId, status, animate = true) => {
     try {
       const player = blocks.player.current?.getByIndex(seatId)
@@ -383,6 +407,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.setBalance(currentUserData.stake)
             player.setAvatar(currentUserData.avatarId)
             await Promise.all([
+              updateBorder(currentUserData.seatId, gameState.state.userNotes, currentUserData.username, currentUserData.userId, false),
               player.getSeat().setVisibility(false, false),
               player.setVisibility(true, false),
               statusUpdate(currentUserData.seatId, currentUserData.state, false),
@@ -404,6 +429,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
             return Promise.all([
+              updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
               player.getSeat().setVisibility(true, false),
               player.setVisibility(true, false),
               statusUpdate(user.seatId, user.state, false),
@@ -585,6 +611,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         player.setBalance(joinSeat.stake)
         player.setAvatar(joinSeat.avatarId)
         await Promise.all([
+          updateBorder(joinSeat.seatId, gameState.state.userNotes, joinSeat.username, joinSeat.userId, false),
           player.getSeat().setVisibility(false),
           player.setVisibility(true, true),
           statusUpdate(joinSeat.seatId, joinSeat.state, true),
@@ -637,6 +664,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               player.getSeat().setVisibility(false, false),
               player.setVisibility(true, false),
               statusUpdate(user.seatId, user.state, false),
+              updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
             ])
           })
         )
@@ -671,6 +699,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               statusUpdate(user.seatId, user.state, true),
               player.getSeat().setVisibility(false, true),
               player.setVisibility(true, true),
+              updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, true),
             ])
           })
         )
@@ -718,6 +747,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.getSeat().setVisibility(true, false),
             player.setVisibility(true, false),
             statusUpdate(currentUserData.seatId, currentUserData.state, false),
+            updateBorder(currentUserData.seatId, gameState.state.userNotes, currentUserData.username, currentUserData.userId, false),
           ])
         }
 
@@ -736,6 +766,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
             return Promise.all([
+              updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, true),
               statusUpdate(user.seatId, user.state, true),
               player.getSeat().setVisibility(false, true),
               player.setVisibility(true, true),
@@ -980,31 +1011,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-user-update-player-notes') {
         const { userName, userId, userNotes } = params
         const { userSeats = [] } = gameState.state
-        const table = store.PokerTables.activeTable
         const currentUser = userName ? userSeats.find(seat => seat.username === userName) : userSeats.find(seat => seat.userId === userId)
         // blocks.player.current?.updateBorder(currentUser?.seatId, params)
-        const player = blocks.player.current?.getByIndex(currentUser?.seatId)
-        const userNote = userName ? userNotes.find(user => user.userName === userName) : userNotes.find(user => user.userId === currentUser?.userId)
-
-        if (gameState.state?.gameAnonymous) {
-          return
-        }
-        if (userNote) {
-          if (userNote.color) {
-            player.updateBorder(userNote.color)
-            await player.setNoteVisibility(true)
-          } else {
-            player.updateBorder()
-            await player.setNoteVisibility(false)
-          }
-          // if (userNote.message) {
-          //   await player.setNoteVisibility(true)
-          // } else {
-          //   await player.setNoteVisibility(false)
-          // }
-        } else {
-          player.updateBorder()
-        }
+        await updateBorder(currentUser?.seatId, userNotes, userName, userId)
       } else if (event === 'table-set-user-avatar') {
         if (table.userSeated && gameState.state?.userSeats) {
           const currentUser = gameState.state.userSeats.find(seat => seat.seatId === gameState.state.userSeatId)
