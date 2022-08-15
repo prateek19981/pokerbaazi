@@ -214,7 +214,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     // This way, PokerTableMain pre-renders modals right after user logs in. This approach reduces
     // the time required to open first table, since modals are already pre-rendered by then.
     InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
-
+    store.AppStateStore.setShowVideoPlayer(false)
     Logger.log(`PokerTableMain - MOUNT`)
     return () => {
       Logger.log(`PokerTableMain - UNMOUNT`)
