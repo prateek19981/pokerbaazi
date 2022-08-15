@@ -112,15 +112,15 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       if (item.redirectionParams.gameType === "CASH") {
         navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "TOURNAMENT") {
-        navigation.navigate('HomeTourney', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomeTourney', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "FREEROLL") {
-        navigation.navigate('HomePracticeGames', { tab: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomePracticeGames', { screen: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
       } else if (item.redirectionParams.gameType === "PRIVATE_GAMES") {
         navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === "SIT_AND_GO") {
         navigation.navigate('HomeSitAndGo', item.redirectionParams.extraParams)
       } else if (item.redirectionParams.gameType === "AOF") {
-        navigation.navigate('HomeAllInOrFold', { 'tab': item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
+        navigation.navigate('HomeAllInOrFold', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
       }
     }
   } else if (item.redirectionType === "TOURNAMENT") {
