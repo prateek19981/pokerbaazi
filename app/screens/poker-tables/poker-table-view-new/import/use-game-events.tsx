@@ -17,7 +17,7 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 
-const normalizeCard = (card) => card.includes('10') ? card.replace('10', 'T') : card
+const normalizeCard = (card = '') => card.includes('10') ? card.replace('10', 'T') : card
 
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -93,7 +93,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     }
   }
 
-  const statusUpdate = async (seatId, status, animate = true) => {
+  const statusUpdate = async (seatId, status = '', animate = true) => {
     try {
       const player = blocks.player.current?.getByIndex(seatId)
       const playerSeat = player.getSeat()
@@ -902,13 +902,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }))
 
       } else if (event === 'table-deal-cards-open-cards') {
-        // blocks.player.current?.clean(false, true, false)
         await statusClean(false, true, false)
         if (flipCardResp.length !== params.userCards.length) {
           flipCardResp = [...params.userCards]
           play('flipCard').then(() => {})
         }
-        const userCards = params.openCards.map((info) => ({ ...info, cards: info.cards.map(normalizeCard) }))
+        const userCards = params.openCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
         await blocks.dealCards?.current.openCards(time, userCards, gameState.state?.userSeatId)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
