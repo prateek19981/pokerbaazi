@@ -685,6 +685,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
                 player.setVisibility(false),
                 player.getSeat().setVisibility(true),
               ])
+            } else {
+              return null
             }
           })
         )
@@ -949,7 +951,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await blocks.openCards.current?.open(true, openCards, theme.frontCardType, theme.backCardType, displayHandStrength)
 
       } else if (event === 'table-shift-seats') {
-        await shiftSeats(params.userSeatId, SeatShiftAnimationType.Combined)
+        await shiftSeats(params.userSeatId, SeatShiftAnimationType.Orbiting)
       } else if (event === 'table-player-hand-strength-show') {
         await blocks.handStrength.current?.show(params.handStrength)
       } else if (event === 'table-player-hand-strength-hide') {

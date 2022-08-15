@@ -8,6 +8,10 @@ import { colors } from '@theme'
 import { styles } from './block-card.styles'
 import { StaticPoint } from '../../import/use-game-points'
 
+// Explicitly allow shadowOffset.
+// https://github.com/nandorojo/moti/issues/155#issuecomment-1018630111
+Animated.addWhitelistedUIProps({ shadowOffset: true })
+
 const FLIP_PERSPECTIVE = 250
 const VISIBILITY_SCALE = 0.5
 const SHADE_OPACITY = 0.35
@@ -270,10 +274,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     shadowColor: colors.palette.shadowColor,
     shadowOpacity: 0.58,
     shadowRadius: 16,
-    shadowOffset: {
-      width: 0,
-      height: 12,
-    },
+    shadowOffset: { width: 0, height: 12 },
     elevation: enableElevation.value ? 24 : 0,
   }) : {}
 

@@ -37,8 +37,8 @@ export const AnimatedList = ({
     offsetY: y.current,
   })
 
-  const renderListItem = useCallback(({ item, index, ...rest }) => {
-    const element = renderItem({ item, index, ...rest })
+  const renderListItem = useCallback(({ item, index, separators, ...rest }) => {
+    const element = renderItem({ item, index, separators, ...rest })
     const { translateY, translateX, opacity } = getItemAnimatedStyle(item, index)
 
     return (
