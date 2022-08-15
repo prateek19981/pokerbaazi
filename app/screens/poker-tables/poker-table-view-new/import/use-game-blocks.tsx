@@ -1,7 +1,6 @@
 import React, { useCallback, useRef, useMemo, useEffect } from 'react'
 import { StyleSheet, ViewStyle } from 'react-native'
 import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-
 import { config } from '@config'
 
 import {
@@ -21,7 +20,7 @@ import {
   BlockPlayerHandStrength,
 } from '../blocks'
 
-import { DURATION_BLOCKS } from '../poker-table-view-new.config'
+import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-new.config'
 import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -39,6 +38,10 @@ const styles = StyleSheet.create({
     // backgroundColor: 'red',
     // zIndex: 1000, // Fix zIndex on Android, iOS = fine
   } as ViewStyle,
+
+  Seat: {
+    zIndex: Z_INDEX_BLOCKS.PLAYER
+  },
 
 })
 
@@ -133,7 +136,8 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
         {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} />}
         {config.ENABLED_BLOCKS.rit && !gameState.state?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.moveChips && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS}/>}
-        <Animated.View style={[styles.Container, shiftSeatsContainerStyle]}>
+        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
+        <Animated.View style={[styles.Container, styles.Seat, shiftSeatsContainerStyle]}>
           {config.ENABLED_BLOCKS.dealer && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} />}
           {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress}/>}
           {config.ENABLED_BLOCKS.moveChips && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS}/>}
@@ -141,7 +145,6 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
           {config.ENABLED_BLOCKS.timing && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS}/>}
           {config.ENABLED_BLOCKS.winner && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS}/>}
         </Animated.View>
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.chatBubble && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS}/>}
         {config.ENABLED_BLOCKS.emoji && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} />}
       </Animated.View>
