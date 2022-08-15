@@ -210,8 +210,12 @@ export const NewTableAnimationStory = () => {
   const BankUseCase = () => {
     const timerIds = useRef([])
 
-    const onWin = () => {
-      blocks.bankChips.current.winChips(true, SEAT_IDS.map((seatId) => ({ seatId, amount: 100 })), false)
+    const onWin = async () => {
+      const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
+      await Promise.all([
+        blocks.bankChips.current?.winChips(true, winnerInfo),
+        Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
+      ])
     }
 
     const onStacks = () => {
