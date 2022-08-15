@@ -37,6 +37,7 @@ export interface BlockPlayerRef {
   setVisibility?: (value: boolean, animate?: boolean) => Promise<void>
   updateBorder: (color?: string) => void
   setNoteVisibility: (visibility?: boolean) => void
+  bump: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
   getBountyChip(): BountyChipsRef
@@ -80,6 +81,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const usernameValue = useSharedValue(username)
   const balanceValue = useSharedValue(`${balance}`)
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
+  const scaleProgress = useSharedValue(1)
 
   const avatarValueRef = useRef<AvatarType>(avatar as AvatarType)
 
@@ -110,7 +112,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const playerStyle = useAnimatedStyle(() => {
     return {
       transform: [
-        { scale: interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
+        { scale: scaleProgress.value * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
       ],
       opacity: visibilityProgress.value,
     }
@@ -193,6 +195,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     setNoteVisibility: async (value = false, animate = true) => {
       await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+    },
+
+    bump: async (animate = true): Promise<void> => {
+      const duration = 250
+      const delay = DURATION.BANK_CHIPS_WIN * 0.6
+
+      await animateTiming(scaleProgress, 1.20, animate && { delay, duration })
+      await animateTiming(scaleProgress, 1, animate && { duration })
     },
 
     getSeat: () => seatRef.current,
