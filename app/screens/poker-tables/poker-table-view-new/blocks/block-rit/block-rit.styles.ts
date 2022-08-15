@@ -4,9 +4,9 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'absolute',
+    position: 'relative',
     alignSelf: 'center',
-    top: Device.tableHeight / 2 + 45 * Device.tableScale,
+    top: 60 * Device.tableScale,
     justifyContent: "center",
     alignItems: 'center',
     zIndex: Z_INDEX_BLOCKS.RIT
