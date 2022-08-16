@@ -19,7 +19,7 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, isSelf = false, showBanner = () => {} } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, showBanner = () => {} } = props
   const store = useStores();
   const { handsHistory:{blinds} } = store.GamingHistoryStore
   const [smallBlind, bigBlind]= (blinds || '').toString().split("/");
@@ -59,7 +59,7 @@ const HandRecord = props => {
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <CustomTouchableOpacity onPress={isSelf ? null : handlePlayerInfo} activeOpacity={isSelf ? 1 : .6}>
+        <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
           <Text style={styles.HeaderText}>{username}</Text>
         </CustomTouchableOpacity>
       </View>
@@ -93,7 +93,6 @@ const HandRitRecord = props => {
     openRoundTwo,
     roundOne,
     roundTwo,
-    isSelf,
     showBanner
   } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
@@ -101,7 +100,7 @@ const HandRitRecord = props => {
   const DATA = round === 1 ? roundOne : roundTwo
 
   const renderItem = useCallback(({ item, index }) => {
-    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} isSelf={isSelf} showBanner={showBanner} />
+    return <HandRecord {...item} rit={true} lastItem={DATA.length - 1 === index} showBanner={showBanner} />
   }, [])
 
   const getItemLayout = useCallback(
@@ -199,7 +198,6 @@ export const Summary = observer(() => {
   }
   const renderItem = useCallback(
     ({ item }) => {
-      const isSelf = userNickname === item.username
       const showBanner = rootStore.AppBannersStore.showBanner
 
       return tableRit ? (
@@ -211,13 +209,11 @@ export const Summary = observer(() => {
           openRoundTwo={openRoundTwo}
           roundOne={roundOne}
           roundTwo={roundTwo}
-          isSelf={isSelf}
           showBanner={showBanner}
         />
       ) : (
         <HandRecord
           {...item}
-          isSelf={userNickname === item.username}
           showBanner={showBanner}
         />
       )
