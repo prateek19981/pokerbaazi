@@ -78,7 +78,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const isInitialDataFetched = useRef(false)
   const homeScrollRef = useRef(null)
 
-  const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
+  const { homeConfig, specialThemeAnthemConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
@@ -580,7 +580,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return null
   }
 
-  const animatedScrollButtonScale = new Animated.Value(0)
+  const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const isScrollToTopVisible = useRef(false)
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
