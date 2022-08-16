@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
