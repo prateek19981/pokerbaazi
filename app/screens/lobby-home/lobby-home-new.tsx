@@ -580,7 +580,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return null
   }
 
-  const animatedScrollButtonScale = new Animated.Value(0)
+  const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const isScrollToTopVisible = useRef(false)
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
