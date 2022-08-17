@@ -4,10 +4,10 @@ import { Button } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
-import { DeckType } from '../../poker-table-view-ofc/blocks/game-card/game-card.assets'
 import { getPointCoordinates } from './use-game-points-native'
 
 const styles = StyleSheet.create({
@@ -130,7 +130,7 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
 }
 
-export const useGameTests = (points: PlayerPoints, blocks) => {
+export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableView | PokerTableViewNew) => {
 
   const seatId = useRef(0)
 
@@ -144,9 +144,23 @@ export const useGameTests = (points: PlayerPoints, blocks) => {
   }, [])
 
   const handleTestShiftSeatsNone = useCallback(async () => {
-    blocks.emoji?.current?.getAll().forEach(emoji => emoji.hide())
-    blocks.chatBubble.current?.getAll().forEach(bubble => bubble.hide())
-    await points.shiftSeats(getNextShiftedSeatId())
+    try {
+      table && table.setShiftSeats(1)
+
+      await Promise.all([
+        blocks.dealCards.current.resetPercentage(),
+        ...blocks.emoji?.current?.getAll().map(emoji => emoji.hide()) as any [],
+        ...blocks.chatBubble.current?.getAll().map(bubble => bubble.hide()) as any []
+      ])
+
+      await points.shiftSeats(getNextShiftedSeatId())
+
+      table && table.setShiftSeats(2)
+
+    } catch (err) {
+      console.log(`Shift Seats: ${JSON.stringify({ err })}`)
+    }
+
   }, [])
 
   const handleTestShiftSeatsStandard = useCallback(async () => {
