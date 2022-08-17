@@ -111,10 +111,9 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const onOpenTablesPress = useRef(() => {
     closeTutorial(false)
-    if (routeParams?.source === 'POKER_TABLE') {
-      navigation.goBack()
+    if (routeParams?.source !== 'POKER_TABLE') {
+      navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     }
-    navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
   }).current
 
   const onStartLearnPress = useRef(() => {
