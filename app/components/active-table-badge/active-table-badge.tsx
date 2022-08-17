@@ -79,7 +79,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     Animated.timing(translateY, {
       toValue: isBottomTab ? -45 : 0,
       duration: 200,
-      easing: Easing.linear,
+      easing: Easing.inOut(Easing.ease),
       useNativeDriver: true
     }).start()
   }, [isBottomTab])
@@ -96,7 +96,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     Animated.timing(opacity, {
       toValue: isOpen ? 0 : 1,
       duration: 65,
-      easing: Easing.linear,
+      easing: Easing.inOut(Easing.ease),
       useNativeDriver: true
     }).start()
   }, [store.AppStaticConfigStore.drawerStatus])

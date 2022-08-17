@@ -46,6 +46,8 @@ export const styles = StyleSheet.create({
   NoteIndicator: {
     fontSize: 8,
     fontWeight: 'bold',
+    borderColor: colors.palette.black75,
+    borderWidth: 0.5 * Device.tableScale,
     backgroundColor: colors.palette.lighterGrey,
     borderRadius: 2.5 * Device.tableScale,
     position: 'absolute',
