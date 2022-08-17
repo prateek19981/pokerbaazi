@@ -71,13 +71,13 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       )
 
       const offsetPointCards = interpolate(
-          opening.value * open.value,
-          [0, 1],
-          [
-            DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
-            interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
-          ]
-        )
+        opening.value * open.value,
+        [0, 1],
+        [
+          DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
+          interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
+        ]
+      )
 
       return {
         opacity: visible.value,
