@@ -6,12 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-
-import { CustomButton } from '../../components/custom-button'
-import { CustomImage } from '../../components/custom-image'
-import { ProgressBar } from '../../components/progress-bar'
-import { CustomTouchableOpacity } from '../../components/custom-touchable-opacity'
-
+import { CustomButton, CustomTouchableOpacity, CustomImage, ProgressBar } from '@components'
 import { makeStyles } from './how-to-play-poker-modal.styles'
 import { ResizeMode } from 'react-native-fast-image'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
