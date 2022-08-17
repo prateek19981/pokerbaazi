@@ -124,6 +124,7 @@ export const AppStaticConfigModel = types
     newBlocksEnabled: types.optional(types.boolean, false),
     optionsOpen: types.optional(types.boolean, false),
     logsEnabled: types.optional(types.boolean, false),
+    drawerStatus: types.optional(types.string, 'closed'),
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -204,6 +205,10 @@ export const AppStaticConfigModel = types
     },
     toggleLogsEnabled: () => {
       self.logsEnabled = !self.logsEnabled
+    },
+
+    setDrawerStatus: (status: string) => {
+      self.drawerStatus = status
     },
   }))
   .actions((self) => ({
