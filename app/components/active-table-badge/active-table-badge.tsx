@@ -44,6 +44,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
   const translateY = useRef(new Animated.Value(0)).current
+  const opacity = useRef(new Animated.Value(1)).current
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -89,9 +90,20 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     }
   }, [isUserTurn])
 
+  useEffect(() => {
+    const isOpen = store.AppStaticConfigStore.drawerStatus === 'open'
+
+    Animated.timing(opacity, {
+      toValue: isOpen ? 0 : 1,
+      duration: 65,
+      easing: Easing.linear,
+      useNativeDriver: true
+    }).start()
+  }, [store.AppStaticConfigStore.drawerStatus])
+
   return useMemo(() => {
     return isVisible ? (
-      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }] }]} onPress={openGameTables} >
+      <AnimatedTouchableOpacity style={[styles.OpenTable, { transform: [{ translateY }], opacity }]} onPress={openGameTables} >
         <Text style={styles.OpenTableText}>{activeTablesCount} Active Table{activeTablesCount > 1 && 's'}</Text>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11}/>
         <Animated.View style={[

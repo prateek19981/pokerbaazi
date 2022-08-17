@@ -17,7 +17,7 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 
-const normalizeCard = (card = '') => card.includes('10') ? card.replace('10', 'T') : card
+const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -73,8 +73,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     if (gameState.state?.gameAnonymous) {
       return
     }
+
     const player = blocks.player.current?.getByIndex(seatId)
-    const note = username ? notes.find(user => user.userName === username) : notes.find(user => user.userId === userId)
+    const note = table?.newGameEngine ? notes.find(user => user.userName === username) : notes.find(user => user.userId === userId)
+
     if (note) {
       if (note.color) {
         player.updateBorder(note.color)
@@ -208,49 +210,45 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
   }, [store.PokerTables.isBBTourneySelected, store.PokerTables.isBBCashGameSelected, gameState.state?.gameBigBlind])
 
   useEffect(() => {
-    requestAnimationFrame(() => {
-      const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
-      const isFinalGame = gameState?.state?.isFinalGame
-      const tableThemeId = gameState?.state?.tableThemeId
-      if (currentTheme) {
+    const currentTheme = store.PokerTables.pokerTableSettings.currentTheme
+    const isFinalGame = gameState?.state?.isFinalGame
+    const tableThemeId = gameState?.state?.tableThemeId
+    if (currentTheme) {
 
-        const { frontCardType, backCardType } = currentTheme
-        let { backgroundType } = currentTheme
-        let deskType = backgroundType
-        if (table.lobbyId === 11) {
-          backgroundType = 'tourneyBackgroundZoom'
-          deskType = 'tourneyDeskZoom'
-        }
-        if (!isFinalGame && !tableThemeId) {
-          // Updating Desk image
-          sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current]?.setNativeProps({ source: tableDesks[deskType] })
-
-          // Updating Background image
-          sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
-        }
-
-        // Updating table and deal cards front and back
-        blocks.openCards.current?.updateCards(frontCardType, backCardType)
-        blocks.dealCards.current?.updateCards(frontCardType, backCardType)
+      const { frontCardType, backCardType } = currentTheme
+      let { backgroundType } = currentTheme
+      let deskType = backgroundType
+      if (table.lobbyId === 11) {
+        backgroundType = 'tourneyBackgroundZoom'
+        deskType = 'tourneyDeskZoom'
       }
-    })
+      if (!isFinalGame && !tableThemeId) {
+        // Updating Desk image
+        sharedComponents.desk.current[currentTableIndex.current] && sharedComponents.desk.current[currentTableIndex.current]?.setNativeProps({ source: tableDesks[deskType] })
+
+        // Updating Background image
+        sharedComponents.background.current[currentTableIndex.current] && sharedComponents.background.current[currentTableIndex.current]?.setNativeProps({ source: tableBackgrounds[backgroundType] })
+      }
+
+      // Updating table and deal cards front and back
+      blocks.openCards.current?.updateCards(frontCardType, backCardType)
+      blocks.dealCards.current?.updateCards(frontCardType, backCardType)
+    }
   }, [store.PokerTables.pokerTableSettings.currentTheme])
 
   useEffect(() => {
-    requestAnimationFrame(() => {
-      currentTableIndex.current = tableIndex
-      const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
-      if (currentUser?.cards && currentUser?.cards?.length > 0) {
-        sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
-      } else {
-        sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
-      }
-      if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
-        sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
-      } else {
-        sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
-      }
-    })
+    currentTableIndex.current = tableIndex
+    const currentUser = gameState.state.userSeats.find(user => user.seatId === gameState.state.userSeatId)
+    if (currentUser?.cards && currentUser?.cards?.length > 0) {
+      sharedComponents.tabs.current.showTabCards(tableIndex, currentUser.cards, 0)
+    } else {
+      sharedComponents.tabs.current.hideTabCards(tableIndex, 0)
+    }
+    if ((gameState.state.turnSeatId || gameState.state.turnSeatId === 0) && (gameState.state.turnSeatId === gameState.state.userSeatId)) {
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, true, 0)
+    } else {
+      sharedComponents.tabs.current.toggleTabTimer(tableIndex, false, 0)
+    }
   }, [tableIndex])
 
   let flipCardResp = []
@@ -286,7 +284,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       if (event === 'table-init') {
 
-      // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
+        // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
         if (params.isZoomGame && params.isDummyTable) {
           const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
 
@@ -383,9 +381,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
           if (table.c?.previousUserSeatId !== null) {
-          // Already shifting table position above
-          // blocks.player.current?.hide(null, table.c?.previousUserSeatId)
-          // blocks.player.current?.show(null, currentUserData, gameState.state.userNotes)
+            // Already shifting table position above
+            // blocks.player.current?.hide(null, table.c?.previousUserSeatId)
+            // blocks.player.current?.show(null, currentUserData, gameState.state.userNotes)
             if (
               currentUserSeatedRef.current ||
             gameState.state?.isTourney ||
@@ -448,10 +446,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
 
           // blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
-          if (currentUserSeatedRef.current ||
-          gameState.state?.isTourney ||
-          gameState.state?.isZoomGame
-          ) {
+          if (currentUserSeatedRef.current || gameState.state?.isTourney || gameState.state?.isZoomGame) {
             setPlayerSeatEmpty(true)
           } else {
             setPlayerSeatEmpty(false)
@@ -476,6 +471,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               player.setBalance(user.stake)
               player.setAvatar(user.avatarId)
               return Promise.all([
+                updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
                 player.getSeat().setVisibility(false, false),
                 player.setVisibility(true, false),
                 statusUpdate(user.seatId, user.state, false),
@@ -484,10 +480,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           )
         }
 
-        const userSeats = seats.filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
         const openCards = params.openCards.map(normalizeCard)
+        const userSeats = seats
+          .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
+          .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
+
+        await blocks.dealCards.current?.dealCards(false, userSeats, params.userSeatId)
+
         await Promise.all([
-          blocks.dealCards.current?.dealCards(false, userSeats, params.userSeatId),
+          blocks.dealCards.current?.openCards(false, userSeats, params.userSeatId),
           blocks.openCards.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
           blocks.bankChips.current?.updateTotalPotAmount(totalPotAmount, hideTotalPot),
           blocks.bankChips.current?.updatePotsAmounts(false, { pots, potsRit }),
@@ -520,14 +521,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         // blocks.player.current?.clean(false, false, true)
         await statusClean(false, false, true)
         await blocks.dealCards.current.resetPercentage()
-        await blocks.handStrength.current?.hide()
+        // await blocks.handStrength.current?.hide()
         await blocks.rit.current?.hide()
         // blocks.winner.current?.hide()
-        await Promise.all(points.winners.map((point, winnerIndex) => {
-          return blocks.winner.current.getByIndex(winnerIndex).hide(true)
-        }))
         await blocks.timing.current?.getByIndex().hide()
         // !gameState.state?.isZoomGame && blocks.timing.current?.getByIndex().hideExtraTimer()
+        // await Promise.all(points.winners.map((point, winnerIndex) => {
+        //   return blocks.winner.current.getByIndex(winnerIndex).hide(true)
+        // }))
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
@@ -557,7 +558,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.zoomBuyIn.current?.hide()
           modals.findingOpponents.current?.hide()
         }
-
       } else if (event === 'table-spinner-timing-show') {
         const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
         if (selfTimer) {
@@ -655,7 +655,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         // blocks.player.current?.init(null, seats, gameState.state.userNotes)
         await Promise.all(
-          seats.forEach(user => {
+          seats.map(user => {
             const player = blocks.player.current?.getByIndex(user.seatId)
             player.setUsername(user.username)
             player.setBalance(user.stake)
@@ -692,7 +692,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )
 
         await Promise.all(
-          seats.forEach(async user => {
+          seats.map(async user => {
             const player = blocks.player.current?.getByIndex(user.seatId)
             player.setUsername(user.username)
             player.setBalance(user.stake)
@@ -909,7 +909,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           flipCardResp = [...params.userCards]
           play('flipCard').then(() => {})
         }
-        const userCards = params.openCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
+        const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
         await blocks.dealCards?.current.openCards(time, userCards, gameState.state?.userSeatId)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
@@ -1276,6 +1276,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.commonMessage.current?.hide()
       }
     } catch (e) {
+      console.log(event, params, e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])

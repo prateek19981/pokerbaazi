@@ -58,6 +58,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
 
+    // console.log('handleEvent', { type, event })
+
     // Update table model immediately, queue is for animations only.
     if (type === 'data') {
       // table.updateModel(event, params)
@@ -315,6 +317,8 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       if (table.willDestroy) {
         table.destroy()
       }
+
+      table.setHideBlocker(false)
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.

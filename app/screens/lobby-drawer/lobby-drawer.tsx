@@ -1,6 +1,7 @@
-import React, { FunctionComponent, useRef } from 'react'
+import React, { FunctionComponent, useRef, useEffect } from 'react'
 import { Linking, ScrollView, Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
+import { useDrawerStatus } from '@react-navigation/drawer'
 import { observer } from 'mobx-react-lite'
 
 import { Divider, IconAvatar, CustomImage, CustomTouchableOpacity } from '@components'
@@ -20,13 +21,14 @@ import { makeStyles } from './lobby-drawer.styles'
 export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
+  const drawerStatus = useDrawerStatus()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { avatarImage, userNickname } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
-  const { rewardsConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, setDrawerStatus } = store.AppStaticConfigStore
 
   const onPressLogout = useRef(() => {
     Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'logout' })
@@ -39,6 +41,10 @@ export const LobbyDrawer: FunctionComponent<LobbyDrawerProps> = observer((props)
   }).current
 
   const handleEditIconPress = () => navigation.navigate('DrawerMyInfo')
+
+  useEffect(() => {
+    setDrawerStatus(drawerStatus)
+  }, [drawerStatus])
 
   return (
     <View style={styles.Container}>
