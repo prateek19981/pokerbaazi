@@ -1,8 +1,8 @@
 import { Animated, ColorValue } from 'react-native'
 
 export interface CustomScrollBarStateProps {
-  visibleWidth: number
-  wholeWidth: number
+  visibleWidth: Animated.Value
+  wholeWidth: Animated.Value
   indicator: Animated.Value
 
   indicatorWidth?: number

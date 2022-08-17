@@ -249,8 +249,8 @@ const AddCashView = observer(({ amount }: any) => {
   const styles = makeStyles(colors, isDark)
 
   const indicator = new Animated.Value(0)
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(Device.screenWidth)
+  const wholeWidth = new Animated.Value(1)
+  const visibleWidth = new Animated.Value(0)
 
   const { allPromoCards } = store.PromoCardStore
   const { appliedDepositCode } = store.PaymentStore
@@ -311,8 +311,8 @@ const AddCashView = observer(({ amount }: any) => {
                 contentContainerStyle={styles.FeaturedOffersContainer}
                 showsHorizontalScrollIndicator={false}
                 showsVerticalScrollIndicator={false}
-                onContentSizeChange={(width) => { setWholeWidth(width) }}
-                onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width)}
+                onContentSizeChange={(width) => { wholeWidth.setValue(width) }}
+                onLayout={({ nativeEvent: { layout: { width } } }) => visibleWidth.setValue(width)}
                 scrollEventThrottle={16}
                 onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true })}
               />

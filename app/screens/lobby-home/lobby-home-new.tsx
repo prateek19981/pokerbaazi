@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
@@ -12,7 +12,6 @@ import {
   View,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
 
 import {
@@ -53,6 +52,7 @@ import SectionRedirection from './assets/section-redirection.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './lobby-home-new.styles'
 import { LangToggle } from './components/lang-toggle/lang-toggle'
+import { autorun } from 'mobx'
 
 export interface LobbyHomeNewProps {
   toggleToolTip?: () => void
@@ -61,7 +61,7 @@ export interface LobbyHomeNewProps {
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
-export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
+export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -165,10 +165,53 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
       setLoaded(true)
     })()
+
+    const disposer1 = autorun(() => {
+      ((_) => {
+        if (isFocused) {
+          getRequiredDetails(isInitialDataFetched.current)
+          isInitialDataFetched.current = true
+        }
+      })(`${isFocused}`)
+    })
+
+    const disposer2 = autorun(() => {
+      ((_) => {
+        StatusBar.setBarStyle(
+          isFocused
+            ? (isDark ? 'light-content' : 'dark-content')
+            : 'light-content',
+          false
+        )
+      })(`${isFocused},${isDark}`)
+    })
+
+    const disposer3 = autorun(() => {
+      ((_) => {
+        if (isLoaded) {
+          Animated.timing(animatedHeight, {
+            delay: 1000,
+            duration: 500,
+            toValue: showFtdTile ? 1 : 0,
+            useNativeDriver: false,
+          }).start()
+        }
+      })(`${showFtdTile},${isLoaded}`)
+    })
+
     return () => {
+
+      // Dispose autorun listeners
+      disposer1()
+      disposer2()
+      disposer3()
+
       branchUnsubscribe.current && branchUnsubscribe.current()
+
     }
+
   }, [])
+
 
   const getAppConfig = async() => {
     setRefreshing(true)
@@ -196,33 +239,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
-
-  useEffect(() => {
-    if (isFocused) {
-      getRequiredDetails(isInitialDataFetched.current)
-      isInitialDataFetched.current = true
-    }
-  }, [isFocused])
-
-  useEffect(() => {
-    StatusBar.setBarStyle(
-      isFocused
-        ? (isDark ? 'light-content' : 'dark-content')
-        : 'light-content',
-      false
-    )
-  }, [isFocused, isDark])
-
-  useEffect(() => {
-    if (isLoaded) {
-      Animated.timing(animatedHeight, {
-        delay: 1000,
-        duration: 500,
-        toValue: showFtdTile ? 1 : 0,
-        useNativeDriver: false,
-      }).start()
-    }
-  }, [showFtdTile, isLoaded])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
@@ -314,14 +330,16 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }, [isDark, store.AppStateStore.appLanguage])
 
   const indicators = useRef({}).current
-  const [wholeWidth, setWholeWidth] = useState({})
-  const [visibleWidth, setVisibleWidth] = useState({})
+  const wholeWidth = useRef({}).current
+  const visibleWidth = useRef({}).current
 
   const renderScrollSection = (section) => {
 
     const { showCustomScrollbar } = section
     if (showCustomScrollbar && !indicators[section.key]) {
       indicators[section.key] = new Animated.Value(0)
+      wholeWidth[section.key] = new Animated.Value(1)
+      visibleWidth[section.key] = new Animated.Value(0)
     }
 
     if (section.isHorizontal) {
@@ -336,8 +354,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             showsVerticalScrollIndicator={false}
-            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
-            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
+            onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth[section.key].setValue(width) })}
+            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => { visibleWidth[section.key].setValue(width) })}
             scrollEventThrottle={16}
             onScroll={showCustomScrollbar && Animated.event(
               [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
@@ -347,8 +365,8 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           { showCustomScrollbar && (
             <CustomScrollBar
               indicator={indicators[section.key]}
-              visibleWidth={visibleWidth[section.key] || 0}
-              wholeWidth={wholeWidth[section.key] || 1}
+              visibleWidth={visibleWidth[section.key]}
+              wholeWidth={wholeWidth[section.key]}
               containerWidth={50}
               indicatorWidth={15}
             />
