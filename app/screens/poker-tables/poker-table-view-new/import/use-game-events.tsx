@@ -646,6 +646,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.getStatus().showBlackout(false),
           player.setVisibility(false),
           player.getSeat().setVisibility(true),
+          blocks.winner.current.getByIndex(params.seatId).hide(true)
         ])
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
