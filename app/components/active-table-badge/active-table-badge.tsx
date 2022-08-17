@@ -44,7 +44,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const turnIndicatorOpacity = useRef(new Animated.Value(0)).current
   const translateY = useRef(new Animated.Value(0)).current
-  const opacity = useRef(new Animated.Value(0)).current
+  const opacity = useRef(new Animated.Value(1)).current
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
@@ -92,6 +92,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   useEffect(() => {
     const isOpen = store.AppStaticConfigStore.drawerStatus === 'open'
+
     Animated.timing(opacity, {
       toValue: isOpen ? 0 : 1,
       duration: 65,
