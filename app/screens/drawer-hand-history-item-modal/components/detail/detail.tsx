@@ -2,15 +2,14 @@ import React from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
+import { CardView, LoadProgress, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
-import { useNavigation } from '@react-navigation/native'
 
 import Chip from '../../assets/chip.svg'
 
 import { makeStyles } from './detail.styles'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -27,37 +26,21 @@ const DetailRow = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { action, bet, position, username, user_id } = props
+  const { action, bet, position, username } = props
   const backgroundColor = actionThemeColor(action)
-
-  const store = useStores();
-  const { handsHistory:{blinds} } = store.GamingHistoryStore
-  const [smallBlind, bigBlind]= (blinds || '').toString().split("/");
-
-  const navigation = useNavigation()
-
-  const handlePress = () => {
-    if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', {
-        userId: user_id,
-        userName: username,
-      })
-    } else store.AppBannersStore.showBanner(true)
-  }
-
   return (
     <View style={styles.DetailRowContainer}>
       <View style={styles.ActionTextContainer}>
         <Text style={styles.ActionText}>{position}</Text>
       </View>
-      <CustomTouchableOpacity disabled={!(user_id && username)} onPress={handlePress} style={styles.UsernameContainer}>
+      <View style={styles.UsernameContainer}>
         <Text style={styles.UsernameText}>{username}</Text>
-      </CustomTouchableOpacity>
+      </View>
       <View style={styles.UserActionTextContainer}>
         <Text style={[styles.UserActionText, { backgroundColor }]}>{action}</Text>
       </View>
       <Chip height={12} width={12}/>
-      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)} ({store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})</Text>
+      <Text style={styles.ChipText}>{convertNumberToCommasKLC(bet, true)}</Text>
     </View>
   )
 }
