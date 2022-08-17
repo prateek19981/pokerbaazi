@@ -212,7 +212,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
 
   }, [])
 
-
   const getAppConfig = async() => {
     setRefreshing(true)
     await store.AppConfigStore.fetchAppConfig()
