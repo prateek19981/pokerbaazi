@@ -201,6 +201,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         )
       } else {
         opening.value = 1
+        update()
         end()
       }
 

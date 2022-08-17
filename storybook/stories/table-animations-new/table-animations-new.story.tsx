@@ -896,15 +896,27 @@ export const NewTableAnimationStory = () => {
 
   const WinnerUseCase = () => {
     const winners = Array(3).fill(0).map((v, k) => k)
-    const show = (isWinTheButton) => {
-      winners.forEach(index => {
-        blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
-      })
+    const show = async (isWinTheButton) => {
+      try {
+        await Promise.all(
+          winners.map(index => {
+            return blocks.winner.current.getByIndex(index).show(true, index, '1024L', isWinTheButton)
+          })
+        )
+      } catch (err) {
+        console.log('winners show', err)
+      }
     }
-    const hide = (animation) => {
-      winners.forEach(index => {
-        blocks.winner.current.getByIndex(index).hide(true)
-      })
+    const hide = async (animation) => {
+      try {
+        await Promise.all(
+          winners.map(index => {
+            return blocks.winner.current.getByIndex(index).hide(true)
+          })
+        )
+      } catch (err) {
+        console.log('winners show', err)
+      }
     }
 
     return (
@@ -1178,10 +1190,10 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <WinnerUseCase/>
             <BankUseCase/>
             <RitUseCase/>
             <OpenCardsUseCase/>
-            <WinnerUseCase/>
             <StatusesUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>

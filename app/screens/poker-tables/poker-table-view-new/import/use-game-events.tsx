@@ -17,7 +17,7 @@ import { useGameState } from '../../poker-table-main/poker-table-main-state'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableDesks, tableBackgrounds } from '../assets'
 
-const normalizeCard = (card = '') => card.includes('10') ? card.replace('10', 'T') : card
+const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
@@ -283,55 +283,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
-        try {
+
         // Setting player rotation accordingly to the current position of user in 'dealer chat' for zoom
-          if (params.isZoomGame && params.isDummyTable) {
-            const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
-
-            await shiftSeats(shiftSeatId)
-
-            // Formatting users balances
-            const seats = params.userSeats.map(user => {
-              const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-              return { ...user, stake }
-            })
-            // blocks.commonValues.current?.setZoomGame(params.isZoomGame)
-            // blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
-            if (
-              currentUserSeatedRef.current ||
-          gameState.state?.isTourney ||
-          gameState.state?.isZoomGame
-            ) {
-              setPlayerSeatEmpty(true)
-            } else {
-              setPlayerSeatEmpty(false)
-            }
-            await Promise.all([
-              ...points.seats.map(async (_, seatId) => {
-                if (!seats.find(user => user.seatId === seatId)) {
-                  const player = blocks.player.current?.getByIndex(seatId)
-                  await player.setVisibility(false, false)
-                  await player.getSeat().setVisibility(true, false)
-                }
-              }),
-              ...seats.map(user => {
-                const player = blocks.player.current?.getByIndex(user.seatId)
-                player.setUsername(user.username)
-                player.setBalance(user.stake)
-                player.setAvatar(user.avatarId)
-                return Promise.all([
-                  player.getSeat().setVisibility(true, false),
-                  player.setVisibility(true, false),
-                  statusUpdate(user.seatId, user.state, false),
-                ])
-              })
-            ])
-
-            return
-          }
-
-          // Set player seat rotation.
+        if (params.isZoomGame && params.isDummyTable) {
           const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
+
           await shiftSeats(shiftSeatId)
 
           // Formatting users balances
@@ -339,168 +295,214 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
             return { ...user, stake }
           })
-
-          // Formatting pots amount
-          const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney))
-          const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney))
-
-          // Formatting chips amount
-          const userChips = params.gameChips.map(user => {
-            const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-            return { ...user, amount }
-          })
-
-          // Formatting total pot amount
-          const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
-          const hideTotalPot = params.gameTotalPotAmount === 0
-
-          // Setting seats with no player to cross or empty icon
-          // if (blocks.commonValues.current) {
-          //   blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
-          //   blocks.commonValues.current.setTourney(gameState.state?.isTourney)
-          //   blocks.commonValues.current.setZoomGame(gameState.state?.isZoomGame)
-          //   blocks.commonValues.current.setAnonymousTable(gameState.state?.gameAnonymous)
-          //   blocks.commonValues.current.setPLO6(gameState.state?.gameNumberOfCards === 6)
-          // }
-
-          currentUserSeatedRef.current = params.userSeated
-
-          if (gameState.state?.isTourney) {
-            modals.bounty.current?.setTournamentName(params.gameName)
-            await Promise.all([
-              ...blocks.bountyChips.current?.getAll().map((chip) => chip.hide()) as any,
-              ...blocks.player.current?.getAll().map((player) => player.getBountyChip().hide()) as any
-            ])
+          // blocks.commonValues.current?.setZoomGame(params.isZoomGame)
+          // blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
+          if (
+            currentUserSeatedRef.current ||
+          gameState.state?.isTourney ||
+          gameState.state?.isZoomGame
+          ) {
+            setPlayerSeatEmpty(true)
+          } else {
+            setPlayerSeatEmpty(false)
           }
+          await Promise.all([
+            ...points.seats.map(async (_, seatId) => {
+              if (!seats.find(user => user.seatId === seatId)) {
+                const player = blocks.player.current?.getByIndex(seatId)
+                await player.setVisibility(false, false)
+                await player.getSeat().setVisibility(true, false)
+              }
+            }),
+            ...seats.map(user => {
+              const player = blocks.player.current?.getByIndex(user.seatId)
+              player.setUsername(user.username)
+              player.setBalance(user.stake)
+              player.setAvatar(user.avatarId)
+              return Promise.all([
+                player.getSeat().setVisibility(true, false),
+                player.setVisibility(true, false),
+                statusUpdate(user.seatId, user.state, false),
+              ])
+            })
+          ])
 
-          potsRef.current = [...params.gamePots]
-          potsRitRef.current = [...params.gamePotsRit]
-          chipsRef.current = [...params.gameChips]
+          return
+        }
 
-          if (params.isZoomGame && seats.length > 1) {
-            const currentUserData = seats.find(user => user.seatId === params.userSeatId)
+        // Set player seat rotation.
+        const shiftSeatId = params.userSeatId !== -1 ? params.userSeatId : 0
+        await shiftSeats(shiftSeatId)
 
-            if (table.c?.previousUserSeatId !== null) {
+        // Formatting users balances
+        const seats = params.userSeats.map(user => {
+          const stake = store.PokerTables.getFormattedBalance(user.stake, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+          return { ...user, stake }
+        })
+
+        // Formatting pots amount
+        const pots = [...params.gamePots].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney))
+        const potsRit = [...params.gamePotsRit].map(pot => store.PokerTables.getFormattedBalance(pot, gameState.state?.gameBigBlind, gameState.state?.isTourney))
+
+        // Formatting chips amount
+        const userChips = params.gameChips.map(user => {
+          const amount = store.PokerTables.getFormattedBalance(user.amount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+          return { ...user, amount }
+        })
+
+        // Formatting total pot amount
+        const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState.state?.gameBigBlind, gameState.state?.isTourney)
+        const hideTotalPot = params.gameTotalPotAmount === 0
+
+        // Setting seats with no player to cross or empty icon
+        // if (blocks.commonValues.current) {
+        //   blocks.commonValues.current.setCurrentUserSeated(params.userSeated)
+        //   blocks.commonValues.current.setTourney(gameState.state?.isTourney)
+        //   blocks.commonValues.current.setZoomGame(gameState.state?.isZoomGame)
+        //   blocks.commonValues.current.setAnonymousTable(gameState.state?.gameAnonymous)
+        //   blocks.commonValues.current.setPLO6(gameState.state?.gameNumberOfCards === 6)
+        // }
+
+        currentUserSeatedRef.current = params.userSeated
+
+        if (gameState.state?.isTourney) {
+          modals.bounty.current?.setTournamentName(params.gameName)
+          await Promise.all([
+            ...blocks.bountyChips.current?.getAll().map((chip) => chip.hide()) as any,
+            ...blocks.player.current?.getAll().map((player) => player.getBountyChip().hide()) as any
+          ])
+        }
+
+        potsRef.current = [...params.gamePots]
+        potsRitRef.current = [...params.gamePotsRit]
+        chipsRef.current = [...params.gameChips]
+
+        if (params.isZoomGame && seats.length > 1) {
+          const currentUserData = seats.find(user => user.seatId === params.userSeatId)
+
+          if (table.c?.previousUserSeatId !== null) {
             // Already shifting table position above
             // blocks.player.current?.hide(null, table.c?.previousUserSeatId)
             // blocks.player.current?.show(null, currentUserData, gameState.state.userNotes)
-              if (
-                currentUserSeatedRef.current ||
+            if (
+              currentUserSeatedRef.current ||
             gameState.state?.isTourney ||
             gameState.state?.isZoomGame
-              ) {
-                setPlayerSeatEmpty(true)
-              } else {
-                setPlayerSeatEmpty(false)
-              }
-
-              const previousPlayer = blocks.player.current?.getByIndex(table.c?.previousUserSeatId)
-              await Promise.all([
-                previousPlayer.setVisibility(false, false),
-                previousPlayer.getSeat().setVisibility(true, false),
-              ])
-
-              const player = blocks.player.current?.getByIndex(currentUserData.seatId)
-              player.setUsername(currentUserData.username)
-              player.setBalance(currentUserData.stake)
-              player.setAvatar(currentUserData.avatarId)
-              await Promise.all([
-                updateBorder(currentUserData.seatId, gameState.state.userNotes, currentUserData.username, currentUserData.userId, false),
-                player.getSeat().setVisibility(false, false),
-                player.setVisibility(true, false),
-                statusUpdate(currentUserData.seatId, currentUserData.state, false),
-              ])
-            }
-
-            const _seats = seats.filter(user => user.seatId !== params.userSeatId)
-
-            // blocks.player.current?.showMultiple(time, _seats, gameState.state.userNotes, true)
-            if (
-              gameState.state?.isZoomGame
             ) {
               setPlayerSeatEmpty(true)
+            } else {
+              setPlayerSeatEmpty(false)
             }
 
-            const promise = _seats.map(user => {
+            const previousPlayer = blocks.player.current?.getByIndex(table.c?.previousUserSeatId)
+            await Promise.all([
+              previousPlayer.setVisibility(false, false),
+              previousPlayer.getSeat().setVisibility(true, false),
+            ])
+
+            const player = blocks.player.current?.getByIndex(currentUserData.seatId)
+            player.setUsername(currentUserData.username)
+            player.setBalance(currentUserData.stake)
+            player.setAvatar(currentUserData.avatarId)
+            await Promise.all([
+              updateBorder(currentUserData.seatId, gameState.state.userNotes, currentUserData.username, currentUserData.userId, false),
+              player.getSeat().setVisibility(false, false),
+              player.setVisibility(true, false),
+              statusUpdate(currentUserData.seatId, currentUserData.state, false),
+            ])
+          }
+
+          const _seats = seats.filter(user => user.seatId !== params.userSeatId)
+
+          // blocks.player.current?.showMultiple(time, _seats, gameState.state.userNotes, true)
+          if (
+            gameState.state?.isZoomGame
+          ) {
+            setPlayerSeatEmpty(true)
+          }
+
+          const promise = _seats.map(user => {
+            const player = blocks.player.current?.getByIndex(user.seatId)
+            player.setUsername(user.username)
+            player.setBalance(user.stake)
+            player.setAvatar(user.avatarId)
+            return Promise.all([
+              updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
+              player.getSeat().setVisibility(true, false),
+              player.setVisibility(true, false),
+              statusUpdate(user.seatId, user.state, false),
+            ])
+          })
+
+          await Promise.all(promise)
+
+          if (table.c?.previousUserSeatId !== params.userSeatId) {
+            table.c.previousUserSeatId = params.userSeatId
+          }
+          (table.c as RoomHandler).setSeatAnimShown(true)
+        } else {
+          if (table.c?.previousUserSeatId !== params.userSeatId) {
+            table.c.previousUserSeatId = params.userSeatId
+          }
+
+          // blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
+          if (currentUserSeatedRef.current || gameState.state?.isTourney || gameState.state?.isZoomGame) {
+            setPlayerSeatEmpty(true)
+          } else {
+            setPlayerSeatEmpty(false)
+          }
+
+          await Promise.all(
+            points.seats.map(async (_, seatId) => {
+              if (!seats.find(user => user.seatId === seatId)) {
+                const player = blocks.player.current?.getByIndex(seatId)
+                await Promise.all([
+                  player.setVisibility(false, false),
+                  player.getSeat().setVisibility(true, false),
+                ])
+              }
+            })
+          )
+
+          await Promise.all(
+            seats.map(user => {
               const player = blocks.player.current?.getByIndex(user.seatId)
               player.setUsername(user.username)
               player.setBalance(user.stake)
               player.setAvatar(user.avatarId)
               return Promise.all([
                 updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
-                player.getSeat().setVisibility(true, false),
+                player.getSeat().setVisibility(false, false),
                 player.setVisibility(true, false),
                 statusUpdate(user.seatId, user.state, false),
               ])
             })
-
-            await Promise.all(promise)
-
-            if (table.c?.previousUserSeatId !== params.userSeatId) {
-              table.c.previousUserSeatId = params.userSeatId
-            }
-            (table.c as RoomHandler).setSeatAnimShown(true)
-          } else {
-            if (table.c?.previousUserSeatId !== params.userSeatId) {
-              table.c.previousUserSeatId = params.userSeatId
-            }
-
-            // blocks.player.current?.init(null, seats, gameState.state.userNotes, true)
-            if (currentUserSeatedRef.current || gameState.state?.isTourney || gameState.state?.isZoomGame) {
-              setPlayerSeatEmpty(true)
-            } else {
-              setPlayerSeatEmpty(false)
-            }
-
-            await Promise.all(
-              points.seats.map(async (_, seatId) => {
-                if (!seats.find(user => user.seatId === seatId)) {
-                  const player = blocks.player.current?.getByIndex(seatId)
-                  await Promise.all([
-                    player.setVisibility(false, false),
-                    player.getSeat().setVisibility(true, false),
-                  ])
-                }
-              })
-            )
-
-            await Promise.all(
-              seats.map(user => {
-                const player = blocks.player.current?.getByIndex(user.seatId)
-                player.setUsername(user.username)
-                player.setBalance(user.stake)
-                player.setAvatar(user.avatarId)
-                return Promise.all([
-                  updateBorder(user.seatId, gameState.state.userNotes, user.username, user.userId, false),
-                  player.getSeat().setVisibility(false, false),
-                  player.setVisibility(true, false),
-                  statusUpdate(user.seatId, user.state, false),
-                ])
-              })
-            )
-          }
-
-          if (params.dealSeatId > -1) {
-            await blocks.dealer.current?.getByIndex().show(false, params.dealSeatId)
-          }
-
-          await blocks.details.current?.setData(params)
-
-          table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
-
-          const userSeats = seats.filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
-          const openCards = params.openCards.map(normalizeCard)
-
-          await Promise.all([
-            blocks.dealCards.current?.dealCards(false, userSeats, params.userSeatId),
-            blocks.openCards.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
-            blocks.bankChips.current?.updateTotalPotAmount(totalPotAmount, hideTotalPot),
-            blocks.bankChips.current?.updatePotsAmounts(false, { pots, potsRit }),
-            blocks.userChips.current?.betChips(false, userChips),
-          ])
-        } catch (err) {
-          console.log('ERROR EVENT TABLE-INIT', err)
+          )
         }
+
+        const openCards = params.openCards.map(normalizeCard)
+        const userSeats = seats
+          .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
+          .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
+
+        await blocks.dealCards.current?.dealCards(false, userSeats, params.userSeatId)
+
+        await Promise.all([
+          blocks.dealCards.current?.openCards(false, userSeats, params.userSeatId),
+          blocks.openCards.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
+          blocks.bankChips.current?.updateTotalPotAmount(totalPotAmount, hideTotalPot),
+          blocks.bankChips.current?.updatePotsAmounts(false, { pots, potsRit }),
+          blocks.userChips.current?.betChips(false, userChips),
+        ])
+
+        if (params.dealSeatId > -1) {
+          await blocks.dealer.current?.getByIndex().show(false, params.dealSeatId)
+        }
+
+        await blocks.details.current?.setData(params)
+
+        table.getPlayerStats(gameState.state?.isTourney, params.userSeats.map(user => user.userId))
+
       } else if (['table-reset', 'table-connect', 'table-closed'].includes(event) || syncTable) {
         let resetTime = time
         flipCardResp = []
@@ -519,14 +521,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         // blocks.player.current?.clean(false, false, true)
         await statusClean(false, false, true)
         await blocks.dealCards.current.resetPercentage()
-        await blocks.handStrength.current?.hide()
+        // await blocks.handStrength.current?.hide()
         await blocks.rit.current?.hide()
         // blocks.winner.current?.hide()
-        await Promise.all(points.winners.map((point, winnerIndex) => {
-          return blocks.winner.current.getByIndex(winnerIndex).hide(true)
-        }))
         await blocks.timing.current?.getByIndex().hide()
         // !gameState.state?.isZoomGame && blocks.timing.current?.getByIndex().hideExtraTimer()
+        // await Promise.all(points.winners.map((point, winnerIndex) => {
+        //   return blocks.winner.current.getByIndex(winnerIndex).hide(true)
+        // }))
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
@@ -556,7 +558,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.zoomBuyIn.current?.hide()
           modals.findingOpponents.current?.hide()
         }
-
       } else if (event === 'table-spinner-timing-show') {
         const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
         if (selfTimer) {
@@ -654,7 +655,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         // blocks.player.current?.init(null, seats, gameState.state.userNotes)
         await Promise.all(
-          seats.forEach(user => {
+          seats.map(user => {
             const player = blocks.player.current?.getByIndex(user.seatId)
             player.setUsername(user.username)
             player.setBalance(user.stake)
@@ -691,7 +692,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )
 
         await Promise.all(
-          seats.forEach(async user => {
+          seats.map(async user => {
             const player = blocks.player.current?.getByIndex(user.seatId)
             player.setUsername(user.username)
             player.setBalance(user.stake)
@@ -908,7 +909,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           flipCardResp = [...params.userCards]
           play('flipCard').then(() => {})
         }
-        const userCards = params.openCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
+        const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
         await blocks.dealCards?.current.openCards(time, userCards, gameState.state?.userSeatId)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
@@ -1275,6 +1276,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.commonMessage.current?.hide()
       }
     } catch (e) {
+      console.log(event, params, e)
       Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
   }, [table, gameState])

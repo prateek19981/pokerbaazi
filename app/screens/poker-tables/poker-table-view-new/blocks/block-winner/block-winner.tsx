@@ -79,9 +79,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   }, [])
 
   const resetSpinningState = () => {
-    lottieRef.current.stop()
-    lottieRef.current.pause()
-    lottieRef.current.reset()
+    lottieRef.current?.pause()
+    lottieRef.current?.reset()
   }
 
   // Externally exposed methods
