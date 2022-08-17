@@ -30,7 +30,7 @@ import {
 const random = (min, max) => Math.floor(min + Math.random() * (max + 1 - min))
 
 const NUMBER_OF_SEATS = 6
-const NUMBER_OF_CARDS = 6
+const NUMBER_OF_CARDS = 2
 const PERIMETER_POINTS_COUNT = 100
 
 const TABLE_DESK_TYPE = 'classic'
@@ -915,7 +915,7 @@ export const NewTableAnimationStory = () => {
           })
         )
       } catch (err) {
-        console.log('winners show', err)
+        console.log('winners hide', err)
       }
     }
 
@@ -1190,6 +1190,7 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <DealCardsUseCase/>
             <WinnerUseCase/>
             <BankUseCase/>
             <RitUseCase/>
@@ -1199,7 +1200,6 @@ export const NewTableAnimationStory = () => {
             <ChipsUseCase/>
             <PlayerUseCase/>
             <CardsHandStrengthUseCase/>
-            <DealCardsUseCase/>
             <TimingUseCase/>
             <EmojiUseCase/>
             <PlayerHandStrengthUseCase/>

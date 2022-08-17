@@ -3,7 +3,7 @@ import Animated, { useSharedValue, withTiming, useAnimatedStyle, runOnJS, withSe
 import { PlayerPoints } from '../../import/use-game-points'
 import { BlockDealCard, BlockDealCardRef, DeckType, CardType, ALL_DECKS, ALL_CARDS } from './block-deal-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
-import { styles, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL } from './block-deal-cards.styles'
+import { styles, CARD_WIDTH, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL } from './block-deal-cards.styles'
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BlockHandStrength, BlockHandStrengthRef } from './block-hand-strength/block-hand-strength'
@@ -36,11 +36,17 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
+  const PLAYER_WIDTH = 62 * Device.tableScale
+  const tableWidth = 140 * Device.tableScale
 
-  const tableWidth = (Device.tableWidth / 2) * Device.tableScale
-  const offsetPointLeft = (2 * DEAL_CARD_OFFSET_HORIZONTAL) + (points.numberOfCards === 4 ? (10 * Device.tableScale) : 0)
-  const offsetPointCenter = (DEAL_CARD_OFFSET_HORIZONTAL * points.numberOfCards) / 2 + DEAL_CARD_OFFSET_HORIZONTAL
-  const offsetPointRight = offsetPointCenter + (points.numberOfCards === 4 ? 10 * Device.tableScale : DEAL_CARD_OFFSET_HORIZONTAL + 45 * Device.tableScale)
+  const isCenterOrEdge = points.numberOfCards < 4
+  const offsetPointLeft = isCenterOrEdge
+    ? -(DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards - 1)) / 2
+    : -((PLAYER_WIDTH / 2) - DEAL_CARD_OFFSET_HORIZONTAL)
+
+  const offsetPointRight = isCenterOrEdge
+    ? -(DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards - 1)) / 2
+    : (PLAYER_WIDTH / 2) - (DEAL_CARD_OFFSET_HORIZONTAL * (points.numberOfCards))
 
   const dealing = useSharedValue(0)
   const opening = useSharedValue(0)
@@ -64,16 +70,21 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         point.points.spreadingTimeline,
       )
 
-      const isOpen = opening.value * open.value
-
-      const offsetPointCards = isOpen * (points.numberOfCards >= 4 ? interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, 0, offsetPointRight]) : offsetPointCenter)
+      const offsetPointCards = interpolate(
+          opening.value * open.value,
+          [0, 1],
+          [
+            DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
+            interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [offsetPointLeft, DEAL_CARD_OFFSET_HORIZONTAL, offsetPointRight])
+          ]
+        )
 
       return {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },
           { translateX: coords.translateX },
-          { translateX: DEAL_CARD_PLAYER_OFFSET_HORIZONTAL - offsetPointCards },
+          { translateX: offsetPointCards },
         ]
       }
     })
