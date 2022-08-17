@@ -84,6 +84,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const isSecondImage = currentImageIndex === 1
   const isLastItem = currentImageIndex === data.length - 1
 
+  const routeParams = props?.route?.params
+
   const onPreviousPress = useCallback(() => {
     if (currentImageIndex) {
       setCurrentImageIndex(currentImageIndex - 1)
@@ -114,6 +116,9 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const onOpenTablesPress = useRef(() => {
     closeTutorial(false)
+    if (routeParams?.source === 'POKER_TABLE') {
+      navigation.goBack()
+    }
     navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
   }).current
 
@@ -126,7 +131,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }, [currentImageIndex])
 
   useEffect(() => {
-    const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
+    const source = routeParams?.source || 'DEFAULT_NAVIGATION'
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
     return () => {
@@ -206,7 +211,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
             <CustomButton
               containerStyle={styles.LastScreenButton}
               onPress={onOpenTablesPress}
-              title={'HEAD OVER TO THE PRACTICE TABLES'}
+              title={routeParams?.lastButtonTitle || 'HEAD OVER TO THE PRACTICE TABLES'}
               titleStyle={styles.LastScreenButtonText}
             />
           ) : (

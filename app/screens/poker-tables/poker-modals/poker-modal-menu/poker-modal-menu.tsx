@@ -628,7 +628,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         <Divider style={styles.Divider} />
         {
           store?.AppStateStore?.isM0M3User
-            ? <HowToPlayTile width={MODAL_WIDTH - 32} containerStyle={styles.HowToPlayTile} />
+            ? <HowToPlayTile
+                width={MODAL_WIDTH - 32}
+                containerStyle={styles.HowToPlayTile}
+                source={'POKER_TABLE'}
+                lastButtonTitle={'HEAD BACK TO THE TABLE'}
+              />
             : null
         }
       </ScrollView>
