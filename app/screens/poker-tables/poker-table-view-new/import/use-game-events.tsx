@@ -858,6 +858,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         play('chipDistribution').then(() => {})
         await Promise.all([
           blocks.bankChips.current?.winChips(true, params.winnerInfo),
+          blocks.dealCards.current.bump(true, params.winnerInfo),
           Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player.current?.getByIndex(seatId).bump()))
         ])
       } else if (event === 'table-move-chips-collect-chips') {

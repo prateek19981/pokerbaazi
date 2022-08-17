@@ -7,6 +7,7 @@ import { styles, CARD_WIDTH, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSE
 import { Device } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BlockHandStrength, BlockHandStrengthRef } from './block-hand-strength/block-hand-strength'
+import { animateTiming } from '../common/common'
 
 export interface BlockDealCardsRef {
   dealCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
@@ -17,6 +18,7 @@ export interface BlockDealCardsRef {
   removeCards: (animation: boolean, seatId: number) => void
   showPercentage: (seatId: number, text: string, maxWinPercent?: boolean) => Promise<void>,
   resetPercentage: () => Promise<void>,
+  bump: (animate: boolean, seatId: any) => Promise<void>
 }
 
 export interface BlockDealCardsProps {
@@ -60,6 +62,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const isUserCurrent = useSharedValue(0)
     // eslint-disable-next-line react-hooks/rules-of-hooks
+    const scaleProgress = useSharedValue(0)
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
 
       const coords = getPointCoordinates(
@@ -79,17 +83,20 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         ]
       )
 
+      const scale = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
+
       return {
         opacity: visible.value,
         transform: [
           { translateY: coords.translateY },
           { translateX: coords.translateX },
-          { translateX: offsetPointCards },
+          { translateX: offsetPointCards * scale },
+          { scale }
         ]
       }
     })
 
-    return { open, visible, blackout, isUserCurrent, style }
+    return { open, visible, blackout, isUserCurrent, scaleProgress, style }
   })
 
   useImperativeHandle(ref, () => ({
@@ -216,6 +223,23 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         end()
       }
 
+    },
+
+    bump: async (animate = true, userSeats = []): Promise<void> => {
+      const duration = 1000
+      const delay = DURATION.BANK_CHIPS_WIN * 0.6
+
+      await Promise.all(
+        userSeats.map(async (user: any) => {
+          const seat = seatValues[user.seatId]
+
+          if (!seat) return
+
+          seat.scaleProgress.value = 0
+
+          await animateTiming(seat.scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
+        })
+      )
     },
 
     removeCards: (animation = true, seatId: number) => {

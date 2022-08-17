@@ -214,6 +214,7 @@ export const NewTableAnimationStory = () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
       await Promise.all([
         blocks.bankChips.current?.winChips(true, winnerInfo),
+        blocks.dealCards.current.bump(true, winnerInfo),
         Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
       ])
     }
@@ -1190,9 +1191,9 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <BankUseCase/>
             <DealCardsUseCase/>
             <WinnerUseCase/>
-            <BankUseCase/>
             <RitUseCase/>
             <OpenCardsUseCase/>
             <StatusesUseCase/>
