@@ -1,5 +1,5 @@
 import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref } from 'react'
-import { StyleProp, TextInput, ViewStyle, View, Text, Pressable } from 'react-native'
+import { StyleProp, TextInput, ViewStyle, View, Pressable } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -12,7 +12,6 @@ import { avatars, AvatarType, background } from './block-player.assets'
 import { styles } from './block-player.styles'
 import { TOGGLE, RANDOM, animateTiming } from '../common/common'
 import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
-import { colors } from '@theme'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
 import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge, BlockPlayerExtraBadge } from './status-labels/status-labels'
@@ -41,8 +40,6 @@ export interface BlockPlayerRef {
   setAvatar?: (card: AvatarType | typeof RANDOM) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean, animate?: boolean) => Promise<void>
-  updateBorder: (color?: string) => void
-  setNoteVisibility: (visibility?: boolean) => void
   bump: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
@@ -93,9 +90,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   const visibilityValueRef = useRef<boolean>(visibility)
 
-  const noteIndicatorValue = useSharedValue(0)
-  const noteIndicatorColor = useSharedValue(colors.palette.lighterGrey)
-
   const containerStyle = useAnimatedStyle(() => {
 
     const coords = getPointCoordinates(
@@ -122,13 +116,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         { scale: scaleValue * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
       ],
       opacity: visibilityProgress.value,
-    }
-  })
-
-  const noteIndicatorStyle = useAnimatedStyle(() => {
-    return {
-      opacity: noteIndicatorValue.value,
-      backgroundColor: noteIndicatorColor.value
     }
   })
 
@@ -196,14 +183,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       }
     },
 
-    updateBorder: (color?: string) => {
-      noteIndicatorColor.value = color || colors.palette.lighterGrey
-    },
-
-    setNoteVisibility: async (value = false, animate = true) => {
-      await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
-    },
-
     bump: async (animate = true): Promise<void> => {
       const duration = 1000
       const delay = DURATION.BANK_CHIPS_WIN * 0.6
@@ -235,7 +214,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           </View>
           <AnimatedTextInput animatedProps={usernameProps} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null}/>
           <AnimatedTextInput animatedProps={balanceProps} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null}/>
-          <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
           <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef}/>
         </Animated.View>
       </AnimatedPress>

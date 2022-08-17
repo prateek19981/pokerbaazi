@@ -561,6 +561,19 @@ export const NewTableAnimationStory = () => {
 
   const StatusesUseCase = () => {
     const [animate, setAnimate] = useState(true)
+    const updateBorder = (animation) => {
+      blocks.players.current.getAll().forEach((player) => {
+        player.getStatus().updateBorder('#D39C36')
+      })
+    }
+
+    const onNoteShow = () => {
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true)
+    }
+    const onNoteHide = () => {
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(false)
+    }
+
     const onToggleTurn = (status?: BlockPlayerTurnsBadge) => {
       blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status, animate)
     }
@@ -585,34 +598,34 @@ export const NewTableAnimationStory = () => {
     return (
       <UseCase text={'Should Statuses animation'}>
         <View style={styles.Column}>
-        <Button
-            title={animate ? 'Disable Animate' : 'Enable Animate'}
-            onPress={() => setAnimate(!animate)}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
           <Button
-            title="Fold"
-            onPress={() => onToggleTurn('fold')}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="Call"
-            onPress={() => onToggleTurn('call')}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="Raise"
-            onPress={() => onToggleTurn('raise')}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
+              title={animate ? 'Disable Animate' : 'Enable Animate'}
+              onPress={() => setAnimate(!animate)}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Fold"
+              onPress={() => onToggleTurn('fold')}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Call"
+              onPress={() => onToggleTurn('call')}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
+            <Button
+              title="Raise"
+              onPress={() => onToggleTurn('raise')}
+              titleStyle={styles.TableButtonTitle}
+              buttonStyle={styles.Button}
+              containerStyle={styles.ButtonContainer}
+            />
           </View>
           <View style={styles.Column}>
             <Button
@@ -722,6 +735,29 @@ export const NewTableAnimationStory = () => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
+        <View style={styles.Column}>
+          <Button
+            title="Note Show"
+            onPress={onNoteShow}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <Button
+            title="Note Hide"
+            onPress={onNoteHide}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+           <Button
+            title="Border Color"
+            onPress={updateBorder}
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
       </UseCase>
     )
   }
@@ -793,9 +829,7 @@ export const NewTableAnimationStory = () => {
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.setAvatar(RANDOM)
-        player.updateBorder()
         player.getBountyChip().show(random(10, 1000), true)
-        player.setNoteVisibility()
         player.setUsername(`User-${Math.round(Math.random() * 25)}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
@@ -805,19 +839,6 @@ export const NewTableAnimationStory = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.setVisibility(false, false)
       })
-    }
-
-    const updateBorder = (animation) => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.updateBorder('#D39C36')
-      })
-    }
-
-    const onNoteShow = () => {
-      blocks.players.current.getByIndex(0).setNoteVisibility(true)
-    }
-    const onNoteHide = () => {
-      blocks.players.current.getByIndex(0).setNoteVisibility(false)
     }
 
     useEffect(() => {
@@ -847,29 +868,6 @@ export const NewTableAnimationStory = () => {
          <Button
             title="Random Type"
             onPress={update}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-        <View style={styles.Column}>
-          <Button
-            title="Note Show"
-            onPress={onNoteShow}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <Button
-            title="Note Hide"
-            onPress={onNoteHide}
-            titleStyle={styles.TableButtonTitle}
-            buttonStyle={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-           <Button
-            title="Border Color"
-            onPress={updateBorder}
             titleStyle={styles.TableButtonTitle}
             buttonStyle={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1191,16 +1189,16 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <PlayerUseCase/>
+            <StatusesUseCase/>
             <TimingUseCase/>
             <BankUseCase/>
             <DealCardsUseCase/>
             <WinnerUseCase/>
             <RitUseCase/>
             <OpenCardsUseCase/>
-            <StatusesUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>
-            <PlayerUseCase/>
             <CardsHandStrengthUseCase/>
             <EmojiUseCase/>
             <PlayerHandStrengthUseCase/>

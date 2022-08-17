@@ -6,6 +6,7 @@ import { styles } from './status-labels.styles'
 import { images } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view-new.config'
 import { animateTiming } from '../../common/common'
+import { colors } from '@theme'
 
 export interface StatusLabelsVars {
   actionProgress: SharedValue<number>,
@@ -53,6 +54,8 @@ export interface StatusLabelsRef {
   showPlayerTurn: (status?: BlockPlayerTurnsBadge, animate?: boolean) => void,
   showBlackout: (visibility?: boolean, animate?: boolean) => void
   showSitout: (visibility?: boolean, animate?: boolean) => void
+  updateBorder: (color?: string) => void
+  setNoteVisibility: (visibility?: boolean) => void
 }
 
 export interface StatusLabelsProps {
@@ -90,6 +93,9 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   const inputValue = useSharedValue({ title: '', status: '', style: {} })
   const inputParallelValue = useSharedValue({ title: '', status: '', style: {} })
+
+  const noteIndicatorValue = useSharedValue(0)
+  const noteIndicatorColor = useSharedValue(colors.palette.lighterGrey)
 
   const inputRef = useRef<TextInput>(null)
   const inputParallelRef = useRef<TextInput>(null)
@@ -132,6 +138,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       ...inputParallelValue.value.style,
     } as any
   }, [])
+
+  const noteIndicatorStyle = useAnimatedStyle(() => {
+    return {
+      opacity: noteIndicatorValue.value,
+      backgroundColor: noteIndicatorColor.value
+    }
+  })
 
   useImperativeHandle(ref, () => ({
     reset: () => {
@@ -185,7 +198,15 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     showSitout: async (visibility = true, animate = true) => {
       await animateTiming(sitoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
-    }
+    },
+
+    updateBorder: (color?: string) => {
+      noteIndicatorColor.value = color || colors.palette.lighterGrey
+    },
+
+    setNoteVisibility: async (value = false, animate = true) => {
+      await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+    },
 
   }))
 
@@ -195,6 +216,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       <ReanimatedFastImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
       <AnimatedTextInput animatedProps={inputParallelProps} ref={inputParallelRef} style={[styles.Badge, parallelContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
       <AnimatedTextInput animatedProps={inputProps} ref={inputRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
+      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
     </Animated.View>
   )
 })

@@ -79,11 +79,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (note) {
       if (note.color) {
-        player.updateBorder(note.color)
-        await player.setNoteVisibility(true)
+        player.getStatus().updateBorder(note.color)
+        await player.getStatus().setNoteVisibility(true)
       } else {
-        player.updateBorder()
-        await player.setNoteVisibility(false)
+        player.getStatus().updateBorder()
+        await player.getStatus().setNoteVisibility(false)
       }
       // if (userNote.message) {
       //   await player.setNoteVisibility(true)
@@ -91,7 +91,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       //   await player.setNoteVisibility(false)
       // }
     } else {
-      player.updateBorder()
+      player.getStatus().updateBorder()
     }
   }
 

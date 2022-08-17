@@ -43,19 +43,6 @@ export const styles = StyleSheet.create({
     transform: [{ translateY: PLAYER_WIDTH * 0.0125 }],
   },
 
-  NoteIndicator: {
-    fontSize: 8,
-    fontWeight: 'bold',
-    backgroundColor: colors.palette.lighterGrey,
-    borderRadius: 2.5 * Device.tableScale,
-    position: 'absolute',
-    transform: [{ translateY: PLAYER_WIDTH * 1.04 }, { translateX: PLAYER_WIDTH * -0.49 }],
-    height: 16 * Device.tableScale,
-    width: 16 * Device.tableScale,
-    textAlign: 'center',
-    zIndex: 5,
-  },
-
   Username: {
     position: 'absolute',
     transform: [{ translateY: PLAYER_WIDTH * 0.68 }],
