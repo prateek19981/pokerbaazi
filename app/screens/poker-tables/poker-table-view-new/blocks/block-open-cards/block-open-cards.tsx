@@ -2,7 +2,7 @@ import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
 import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
 import { DURATION_TYPE } from '../../poker-table-view-new.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-// import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
+import { Device } from '@utils'
 
 export interface BlockOpenCardsRef {
   open: (animation: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => void
@@ -96,7 +96,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
           const initialY = pointInitial.y // - height / 2
           const openedY = pointOpened.y - height / 2
           const x = firstX + ((width + (cardRef.rit ? 1.5 : 0)) * cardRef.index)
-          const y = openedY + (cardRef.rit ? 65 : 0)
+          const y = openedY + (cardRef.rit ? (height + (5 * Device.tableScale)) : 0)
 
           cardRef.setCard(front)
           cardRef.setDeck(backDeckType, frontDeckType)
