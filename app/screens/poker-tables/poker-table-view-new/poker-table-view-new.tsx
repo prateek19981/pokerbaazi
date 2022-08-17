@@ -313,12 +313,13 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
       // Destroy table data on JS/UI threads
       points.destroy(table.roomId)
 
+      // Hide blocker
+      table.setHideBlocker(false)
+
       // Destroy if player left this table
       if (table.willDestroy) {
         table.destroy()
       }
-
-      table.setHideBlocker(false)
 
       // IMPORTANT! We may not disconnect here, since unmount/mount cycle triggers
       // live reloads. Therefore, invalidating socket connection.
