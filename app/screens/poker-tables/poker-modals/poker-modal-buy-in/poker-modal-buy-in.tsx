@@ -569,6 +569,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       sharedComponents.tabs.current?.setTabTimer(tableIndex.current, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
+
+      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
+      setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
+
       buyInModalRef.current?.setIsLoading(true)
       buyInModalRef.current?.show()
 
@@ -580,7 +584,6 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         buyInModalRef.current?.setPromoBalanceText('')
       }
 
-      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
       const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
       const key = `${gameState.state?.gameId}_${gameState.state?.gameBigBlind}`
       const buyInPercent = cashGameBuyInPercent[key] ?? 100
@@ -596,11 +599,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         updateBuyInData({ ...gameState.state, ...(messageCode && { messageCode }) })
       }
 
-      setData({ ...data, gameBigBlind, gameSmallBlind, gameId })
     } catch (e) {
-      const { gameBigBlind, gameSmallBlind, gameId } = gameState.state
       updateBuyInData({ reservedSeatId: seatId, reserveSeatMessage: 'Something Went Wrong', messageCode: BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG })
-      setData({ ...data, gameBigBlind, gameSmallBlind, gameId, })
       Sentry.log(`Poker Modal Buy In Show fn - ${e}`)
     }
 
