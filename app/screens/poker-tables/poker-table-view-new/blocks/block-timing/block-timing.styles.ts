@@ -3,9 +3,9 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view-new.config'
 
-export const TIMING_WIDTH = 62 * Device.tableScale
-export const TIMING_HEIGHT = 62 * Device.tableScale
-export const TIMING_CUTOFF = 56 * Device.tableScale
+export const TIMING_WIDTH = 68 * Device.tableScale
+export const TIMING_HEIGHT = 68 * Device.tableScale
+export const TIMING_CUTOFF = 60 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.TIMING_SPINNER,
     width: TIMING_WIDTH,
-    height: TIMING_HEIGHT,
+    height: TIMING_WIDTH,
   },
 
   Overflow: {
@@ -26,23 +26,23 @@ export const styles = StyleSheet.create({
 
   Spinner: {
     position: 'absolute',
-    top: -(TIMING_WIDTH * 0.475),
-    width: TIMING_WIDTH * 1.95,
-    height: TIMING_WIDTH * 1.95,
+    top: (TIMING_WIDTH - (TIMING_WIDTH * 1.77)) / 2,
+    width: TIMING_WIDTH * 1.77,
+    height: TIMING_WIDTH * 1.77,
   },
 
   GlowImage: {
     position: 'absolute',
-    width: TIMING_WIDTH * 1.95,
-    height: TIMING_WIDTH * 1.95,
+    width: TIMING_WIDTH * 1.9,
+    height: TIMING_WIDTH * 1.9,
   },
 
   AmountTextInput: {
-    marginTop: TIMING_WIDTH * 0.085,
     backgroundColor: colors.palette.black50,
-    borderRadius: TIMING_WIDTH * 0.425,
-    width: TIMING_WIDTH * 0.85,
-    height: TIMING_HEIGHT * 0.85,
+    marginTop: (TIMING_WIDTH - (TIMING_WIDTH * 0.8)) / 2,
+    borderRadius: TIMING_WIDTH * 0.8,
+    width: TIMING_WIDTH * 0.8,
+    height: TIMING_HEIGHT * 0.8,
     paddingVertical: 0,
     justifyContent: 'center',
     alignItems: 'center',
