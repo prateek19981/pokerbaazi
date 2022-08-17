@@ -259,14 +259,16 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   }, [isDark])
 
   const indicators = useRef({}).current
-  const [wholeWidth, setWholeWidth] = useState({})
-  const [visibleWidth, setVisibleWidth] = useState({})
+  const wholeWidth = useRef({}).current
+  const visibleWidth = useRef({}).current
 
   const renderScrollSection = (section) => {
 
     const { showCustomScrollbar } = section
     if (showCustomScrollbar && !indicators[section.key]) {
       indicators[section.key] = new Animated.Value(0)
+      wholeWidth[section.key] = new Animated.Value(1)
+      visibleWidth[section.key] = new Animated.Value(0)
     }
 
     if (section.isHorizontal) {
@@ -281,8 +283,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             horizontal={true}
             showsHorizontalScrollIndicator={false}
             showsVerticalScrollIndicator={false}
-            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
-            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
+            onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth[section.key].setValue(width) })}
+            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => { visibleWidth[section.key].setValue(width) })}
             scrollEventThrottle={16}
             onScroll={showCustomScrollbar && Animated.event(
               [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
@@ -292,8 +294,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           { showCustomScrollbar && (
             <CustomScrollBar
               indicator={indicators[section.key]}
-              visibleWidth={visibleWidth[section.key] || 0}
-              wholeWidth={wholeWidth[section.key] || 1}
+              visibleWidth={visibleWidth[section.key]}
+              wholeWidth={wholeWidth[section.key]}
               containerWidth={50}
               indicatorWidth={15}
             />
@@ -308,7 +310,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             section.items.map((item, index) => {
               return (
                 <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderItem({ item, index }, section)}
+                  {renderItem({ item }, section)}
                 </View>
               )
             })

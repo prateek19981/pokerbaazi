@@ -1,6 +1,12 @@
 import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref } from 'react'
 import { StyleProp, TextInput, ViewStyle, View, Text, Pressable } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, useAnimatedProps } from 'react-native-reanimated'
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  interpolate,
+  useAnimatedProps,
+  Easing,
+} from 'react-native-reanimated'
 import { CustomFastImage } from '../../../../../components/custom-fast-image'
 import { avatars, AvatarType, background } from './block-player.assets'
 import { styles } from './block-player.styles'
@@ -81,7 +87,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const usernameValue = useSharedValue(username)
   const balanceValue = useSharedValue(`${balance}`)
   const visibilityProgress = useSharedValue(visibility ? 1 : 0)
-  const scaleProgress = useSharedValue(1)
+  const scaleProgress = useSharedValue(0)
 
   const avatarValueRef = useRef<AvatarType>(avatar as AvatarType)
 
@@ -110,9 +116,10 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   })
 
   const playerStyle = useAnimatedStyle(() => {
+    const scaleValue = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
     return {
       transform: [
-        { scale: scaleProgress.value * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
+        { scale: scaleValue * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
       ],
       opacity: visibilityProgress.value,
     }
@@ -198,11 +205,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     bump: async (animate = true): Promise<void> => {
-      const duration = 250
+      const duration = 1000
       const delay = DURATION.BANK_CHIPS_WIN * 0.6
 
-      await animateTiming(scaleProgress, 1.20, animate && { delay, duration })
-      await animateTiming(scaleProgress, 1, animate && { duration })
+      scaleProgress.value = 0
+      await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
     },
 
     getSeat: () => seatRef.current,
@@ -210,6 +217,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     getStatus: () => statusRef.current,
 
     getBountyChip: () => bountyChipRef.current,
+
   }))
 
   const onPressHandler = useCallback(() => {

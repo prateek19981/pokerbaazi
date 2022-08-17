@@ -34,7 +34,8 @@ export const styles = StyleSheet.create({
   Image: {
     width: BOUNTY_IMAGE_SIZE,
     height: BOUNTY_IMAGE_SIZE,
-    marginLeft: 2 * Device.tableScale,
+    marginLeft: 4 * Device.tableScale,
+    marginBottom: 0.75 * Device.tableScale,
   },
 
 })

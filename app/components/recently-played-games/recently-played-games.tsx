@@ -31,7 +31,6 @@ const FooterComponent = (props: any) => {
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
-const indicator = new Animated.Value(0)
 const recentlyPlayedCache = {}
 
 export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = observer((props) => {
@@ -111,8 +110,9 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
     )
   }, [list])
 
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(0)
+  const indicator = new Animated.Value(0)
+  const wholeWidth = new Animated.Value(1)
+  const visibleWidth = new Animated.Value(0)
 
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)
@@ -132,8 +132,8 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
         scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width))}
+        onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth.setValue(width) })}
+        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => visibleWidth.setValue(width))}
         scrollEventThrottle={16}
         onScroll={showCustomScrollbar && Animated.event(
           [{ nativeEvent: { contentOffset: { x: indicator } } }],
@@ -148,8 +148,8 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
       { showCustomScrollbar && (
         <CustomScrollBar
           indicator={indicator}
-          visibleWidth={visibleWidth || 0}
-          wholeWidth={wholeWidth || 1}
+          visibleWidth={visibleWidth}
+          wholeWidth={wholeWidth}
           containerWidth={50}
           indicatorWidth={15}
         />

@@ -34,7 +34,6 @@ const FooterComponent = (props: any) => {
 }
 
 const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
-const indicator = new Animated.Value(0)
 
 export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((props) => {
   const { colors, isDark } = useTheme()
@@ -81,37 +80,36 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     )
   }, [sngList])
 
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(0)
+  const indicator = new Animated.Value(0)
+  const wholeWidth = new Animated.Value(1)
+  const visibleWidth = new Animated.Value(0)
 
   return (
     <View style={styles.SectionBannerContainer}>
-      <AnimatedFlatList
+      {sngList?.length > 0 && <AnimatedFlatList
+
         horizontal={true}
         keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
         contentContainerStyle={styles.SngScrollableView}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
         scrollEnabled={sngList?.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width))}
+        onContentSizeChange={showCustomScrollbar && ((width) => { wholeWidth.setValue(width) })}
+        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.setValue(width) })}
         scrollEventThrottle={16}
         onScroll={showCustomScrollbar && Animated.event(
           [{ nativeEvent: { contentOffset: { x: indicator } } }],
-          {
-            useNativeDriver: true
-          }
+          { useNativeDriver: true },
         )}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng}/>}
-      />
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
+      />}
       { showCustomScrollbar && (
         <CustomScrollBar
           indicator={indicator}
-          visibleWidth={visibleWidth || 0}
-          wholeWidth={wholeWidth || 1}
+          visibleWidth={visibleWidth}
+          wholeWidth={wholeWidth}
           containerWidth={50}
           indicatorWidth={15}
         />
