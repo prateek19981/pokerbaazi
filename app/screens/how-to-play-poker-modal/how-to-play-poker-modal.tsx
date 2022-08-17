@@ -6,12 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-
-import { CustomButton } from '../../components/custom-button'
-import { CustomImage } from '../../components/custom-image'
-import { ProgressBar } from '../../components/progress-bar'
-import { CustomTouchableOpacity } from '../../components/custom-touchable-opacity'
-
+import { CustomButton, CustomTouchableOpacity, CustomImage, ProgressBar } from '@components'
 import { makeStyles } from './how-to-play-poker-modal.styles'
 import { ResizeMode } from 'react-native-fast-image'
 import { FREEROLL_PRACTICE_TABS } from '@constants'
@@ -84,6 +79,8 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   const isSecondImage = currentImageIndex === 1
   const isLastItem = currentImageIndex === data.length - 1
 
+  const routeParams = props?.route?.params
+
   const onPreviousPress = useCallback(() => {
     if (currentImageIndex) {
       setCurrentImageIndex(currentImageIndex - 1)
@@ -114,6 +111,9 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
 
   const onOpenTablesPress = useRef(() => {
     closeTutorial(false)
+    if (routeParams?.source === 'POKER_TABLE') {
+      navigation.goBack()
+    }
     navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
   }).current
 
@@ -126,7 +126,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
   }, [currentImageIndex])
 
   useEffect(() => {
-    const source = props?.route?.params?.source || 'DEFAULT_NAVIGATION'
+    const source = routeParams?.source || 'DEFAULT_NAVIGATION'
 
     trackEventCleverTap(TRACK_EVENTS.HOW_TO_PLAY_STARTED, store.AuthStore, { source })
     return () => {
@@ -206,7 +206,7 @@ const HowToPlayPoker: React.FunctionComponent<HowToPlayPokerModalProps> = observ
             <CustomButton
               containerStyle={styles.LastScreenButton}
               onPress={onOpenTablesPress}
-              title={'HEAD OVER TO THE PRACTICE TABLES'}
+              title={routeParams?.lastButtonTitle || 'HEAD OVER TO THE PRACTICE TABLES'}
               titleStyle={styles.LastScreenButtonText}
             />
           ) : (

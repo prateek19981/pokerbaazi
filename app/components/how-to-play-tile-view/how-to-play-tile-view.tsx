@@ -15,13 +15,20 @@ import { Device } from '@baazi-games/rn-utils-device'
 interface HowToPlayTileProps {
   containerStyle?: any
   width?: number
+  source?: string
+  lastButtonTitle?: string
 }
 
 export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props) => {
   const navigation = useNavigation()
-  const { containerStyle, width = Device.screenWidth - 54 } = props
+  const {
+    containerStyle,
+    width = Device.screenWidth - 54,
+    source = 'HOME_TILE',
+    lastButtonTitle = 'HEAD OVER TO THE PRACTICE TABLES',
+  } = props
   const height = width * (80 / 322)
-  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal', { source: 'HOME_TILE' })
+  const onContainerPress = () => navigation.navigate('HowToPlayPokerModal', { source, lastButtonTitle })
 
   return (
     <CardView style={[styles.Container, containerStyle, { width, height }]} onPress={onContainerPress} isTouchable={true}>
