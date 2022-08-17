@@ -523,12 +523,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await blocks.dealCards.current.resetPercentage()
         // await blocks.handStrength.current?.hide()
         await blocks.rit.current?.hide()
-        // blocks.winner.current?.hide()
         await blocks.timing.current?.getByIndex().hide()
         // !gameState.state?.isZoomGame && blocks.timing.current?.getByIndex().hideExtraTimer()
-        // await Promise.all(points.winners.map((point, winnerIndex) => {
-        //   return blocks.winner.current.getByIndex(winnerIndex).hide(true)
-        // }))
+        await Promise.all(points.winners.map((point, winnerIndex) => {
+          return blocks.winner.current.getByIndex(winnerIndex).hide(true)
+        }))
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
