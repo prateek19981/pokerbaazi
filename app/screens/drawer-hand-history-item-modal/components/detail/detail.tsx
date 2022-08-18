@@ -2,14 +2,15 @@ import React from 'react'
 import { ScrollView, Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, LoadProgress, OverlapCardHolder } from '@components'
+import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
+import { useNavigation } from '@react-navigation/native'
 
 import Chip from '../../assets/chip.svg'
 
 import { makeStyles } from './detail.styles'
-import { convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -26,16 +27,29 @@ const DetailRow = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { action, bet, position, username } = props
+  const { action, bet, position, username, userId } = props
   const backgroundColor = actionThemeColor(action)
+  
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const handlePress = () => {
+    if (Device.isFull) {
+      navigation.navigate('DrawerMyCareer', {
+        userId,
+        userName: username,
+      })
+    } else store.AppBannersStore.showBanner(true)
+  }
+
   return (
     <View style={styles.DetailRowContainer}>
       <View style={styles.ActionTextContainer}>
         <Text style={styles.ActionText}>{position}</Text>
       </View>
-      <View style={styles.UsernameContainer}>
+      <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress} style={styles.UsernameContainer}>
         <Text style={styles.UsernameText}>{username}</Text>
-      </View>
+      </CustomTouchableOpacity>
       <View style={styles.UserActionTextContainer}>
         <Text style={[styles.UserActionText, { backgroundColor }]}>{action}</Text>
       </View>

@@ -1,18 +1,19 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, FlatList, View, Text } from 'react-native'
+import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
+import { View, Text } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { SngListCompactItem } from '../sng-list-compact-item'
-import { CustomScrollBar } from '../../custom-scroll-bar'
-import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
-import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
-
-import { makeStyles } from './sng-list-compact.styles'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { LOBBY_TYPE } from '@constants'
+
+import { SngListCompactItem } from '../sng-list-compact-item'
+import { CustomTouchableOpacity } from '../../custom-touchable-opacity'
+
+import { CustomHorizontalList } from '../../custom-horizontal-list'
+import { makeStyles } from './sng-list-compact.styles'
+import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
@@ -32,10 +33,6 @@ const FooterComponent = (props: any) => {
     </CustomTouchableOpacity>
   )
 }
-
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
-const indicator = new Animated.Value(0)
-
 export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -93,41 +90,17 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     )
   }, [sngList])
 
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(0)
-
   return (
-    <View style={styles.SectionBannerContainer}>
-      <AnimatedFlatList
-        horizontal={true}
+      <CustomHorizontalList
         keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
+        containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.SngScrollableView}
-        showsHorizontalScrollIndicator={false}
-        showsVerticalScrollIndicator={false}
         scrollEnabled={sngList?.length > 1}
-        onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth(width) })}
-        onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width))}
-        scrollEventThrottle={16}
-        onScroll={showCustomScrollbar && Animated.event(
-          [{ nativeEvent: { contentOffset: { x: indicator } } }],
-          {
-            useNativeDriver: true
-          }
-        )}
         data={sngList}
         renderItem={renderSitAndGoItem}
-        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.ShimmerContainer} count={2} containerStyle={{ flexDirection: 'row' }} />}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng}/>}
-      />
-      { showCustomScrollbar && (
-        <CustomScrollBar
-          indicator={indicator}
-          visibleWidth={visibleWidth || 0}
-          wholeWidth={wholeWidth || 1}
-          containerWidth={50}
-          indicatorWidth={15}
-        />
-      )}
-    </View>
+        ListEmptyComponent={<CustomShimmerPlaceholder style={styles.Shimmer} count={2} containerStyle={styles.ShimmerContainer} />}
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
+        showIndicator={showCustomScrollbar}
+    />
   )
 })

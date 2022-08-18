@@ -1,11 +1,10 @@
 import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, BackHandler, FlatList, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
+import { Animated, BackHandler, NativeModules, RefreshControl, ScrollView, StatusBar, Text, View, Alert } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
   CustomImage,
-  CustomScrollBar,
   CustomTouchableOpacity,
   HeaderAddCashButton,
   HeaderSection,
@@ -17,7 +16,8 @@ import {
   ScreenHeader,
   SwipeModal,
   UpdateUsernameTileView,
-  HowToPlayTile
+  HowToPlayTile,
+  CustomHorizontalList,
 } from '@components'
 import {
   AppHaptics,
@@ -50,7 +50,6 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 export interface SchoolHomeProps {}
 
 const screenId = 'PokerSchoolHome'
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
   const store = useStores()
@@ -257,47 +256,19 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     )
   }, [isDark])
 
-  const indicators = useRef({}).current
-  const [wholeWidth, setWholeWidth] = useState({})
-  const [visibleWidth, setVisibleWidth] = useState({})
-
   const renderScrollSection = (section) => {
-
-    const { showCustomScrollbar } = section
-    if (showCustomScrollbar && !indicators[section.key]) {
-      indicators[section.key] = new Animated.Value(0)
-    }
 
     if (section.isHorizontal) {
 
       return (
-        <View style={styles.SectionBannerContainer}>
-          <AnimatedFlatList
-            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-            data={section.items}
-            renderItem={(item) => renderItem(item, section)}
-            contentContainerStyle={styles.SectionBannersScrollableView}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
-            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
-            scrollEventThrottle={16}
-            onScroll={showCustomScrollbar && Animated.event(
-              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-              { useNativeDriver: true }
-            )}
-          />
-          { showCustomScrollbar && (
-            <CustomScrollBar
-              indicator={indicators[section.key]}
-              visibleWidth={visibleWidth[section.key] || 0}
-              wholeWidth={wholeWidth[section.key] || 1}
-              containerWidth={50}
-              indicatorWidth={15}
-            />
-          )}
-        </View>
+        <CustomHorizontalList
+          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          data={section.items}
+          renderItem={(item) => renderItem(item, section)}
+          containerStyle={styles.SectionBannerContainer}
+          contentContainerStyle={styles.SectionBannersScrollableView}
+          showIndicator={section.showCustomScrollbar}
+        />
       )
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
@@ -307,7 +278,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
             section.items.map((item, index) => {
               return (
                 <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderItem({ item, index }, section)}
+                  {renderItem({ item }, section)}
                 </View>
               )
             })

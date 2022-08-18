@@ -4,10 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { Icon, useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC } from '@utils'
-import { CardView, LoadProgress, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device } from '@utils'
+import { CardView, CustomTouchableOpacity, LoadProgress, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
+import { useNavigation } from '@react-navigation/native'
 
 import UpArrow from '../../assets/up-arrow.svg'
 import DownArrow from '../../assets/down-arrow.svg'
@@ -18,8 +19,11 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false } = props
   const SVG = winLoss > 0 ? UpArrow : DownArrow
+
+  const store = useStores()
+  const navigation = useNavigation()
 
   const getWinType = () => {
     const isFolded = Array.isArray(playerCards)
@@ -37,13 +41,24 @@ const HandRecord = props => {
     }
   }
 
+  const handlePlayerInfo = () => {
+    if (Device.isFull) {
+      navigation.navigate('DrawerMyCareer', {
+        userId,
+        userName: username,
+      })
+    } else store.AppBannersStore.showBanner(true)
+  }
+
   return (
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
         <View style={styles.ActionTextContainer}>
           <Text style={styles.ActionText}>{position}</Text>
         </View>
-        <Text style={styles.HeaderText}>{username}</Text>
+        <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
+          <Text style={styles.HeaderText}>{username}</Text>
+        </CustomTouchableOpacity>
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />

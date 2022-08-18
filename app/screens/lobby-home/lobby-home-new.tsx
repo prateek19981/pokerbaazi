@@ -1,9 +1,8 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
 import {
   Alert,
   Animated,
   BackHandler,
-  FlatList,
   NativeModules,
   NativeScrollEvent,
   NativeSyntheticEvent,
@@ -14,14 +13,13 @@ import {
   View,
 } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
-import { observer } from 'mobx-react-lite'
 import { ImageStyle } from 'react-native-fast-image'
+import { autorun } from 'mobx'
 
 import {
   AudioPlayerComponent,
   CustomImage,
   CustomImageBackground,
-  CustomScrollBar,
   CustomTouchableOpacity,
   FTDBonusTileView,
   HeaderAddCashButton,
@@ -34,6 +32,7 @@ import {
   ScrollToTopButton,
   SngListCompact,
   UpdateUsernameTileView,
+  CustomHorizontalList
 } from '@components'
 import {
   AppHaptics,
@@ -63,10 +62,9 @@ export interface LobbyHomeNewProps {
   toolTip?: boolean
 }
 
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 const SCROLL_THRESHOLD = 300
 
-export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() => {
+export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = memo(() => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()
@@ -173,9 +171,51 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
       setLoaded(true)
     })()
+
+    const disposer1 = autorun(() => {
+      ((_) => {
+        if (isFocused) {
+          getRequiredDetails(isInitialDataFetched.current)
+          isInitialDataFetched.current = true
+        }
+      })(`${isFocused}`)
+    })
+
+    const disposer2 = autorun(() => {
+      ((_) => {
+        StatusBar.setBarStyle(
+          isFocused
+            ? (isDark ? 'light-content' : 'dark-content')
+            : 'light-content',
+          false
+        )
+      })(`${isFocused},${isDark}`)
+    })
+
+    const disposer3 = autorun(() => {
+      ((_) => {
+        if (isLoaded) {
+          Animated.timing(animatedHeight, {
+            delay: 1000,
+            duration: 500,
+            toValue: showFtdTile ? 1 : 0,
+            useNativeDriver: false,
+          }).start()
+        }
+      })(`${showFtdTile},${isLoaded}`)
+    })
+
     return () => {
+
+      // Dispose autorun listeners
+      disposer1()
+      disposer2()
+      disposer3()
+
       branchUnsubscribe.current && branchUnsubscribe.current()
+
     }
+
   }, [])
 
   const getAppConfig = async() => {
@@ -204,33 +244,6 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   }
 
   const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
-
-  useEffect(() => {
-    if (isFocused) {
-      getRequiredDetails(isInitialDataFetched.current)
-      isInitialDataFetched.current = true
-    }
-  }, [isFocused])
-
-  useEffect(() => {
-    StatusBar.setBarStyle(
-      isFocused
-        ? (isDark ? 'light-content' : 'dark-content')
-        : 'light-content',
-      false
-    )
-  }, [isFocused, isDark])
-
-  useEffect(() => {
-    if (isLoaded) {
-      Animated.timing(animatedHeight, {
-        delay: 1000,
-        duration: 500,
-        toValue: showFtdTile ? 1 : 0,
-        useNativeDriver: false,
-      }).start()
-    }
-  }, [showFtdTile, isLoaded])
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
@@ -322,48 +335,21 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     )
   }, [isDark, store.AppStateStore.appLanguage])
 
-  const indicators = useRef({}).current
-  const [wholeWidth, setWholeWidth] = useState({})
-  const [visibleWidth, setVisibleWidth] = useState({})
-
   const renderScrollSection = (section) => {
-
-    const { showCustomScrollbar } = section
-    if (showCustomScrollbar && !indicators[section.key]) {
-      indicators[section.key] = new Animated.Value(0)
-    }
 
     if (section.isHorizontal) {
 
       return (
-        <View style={styles.SectionBannerContainer}>
-          <AnimatedFlatList
-            keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
-            data={section.items}
-            renderItem={(item) => renderItem(item, section)}
-            contentContainerStyle={styles.SectionBannersScrollableView}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            onContentSizeChange={showCustomScrollbar && ((width) => { setWholeWidth({ ...wholeWidth, [section.key]: width }) })}
-            onLayout={showCustomScrollbar && (({ nativeEvent: { layout: { width } } }) => setVisibleWidth({ ...visibleWidth, [section.key]: width }))}
-            scrollEventThrottle={16}
-            onScroll={showCustomScrollbar && Animated.event(
-              [{ nativeEvent: { contentOffset: { x: indicators[section.key] } } }],
-              { useNativeDriver: true }
-            )}
-          />
-          { showCustomScrollbar && (
-            <CustomScrollBar
-              indicator={indicators[section.key]}
-              visibleWidth={visibleWidth[section.key] || 0}
-              wholeWidth={wholeWidth[section.key] || 1}
-              containerWidth={50}
-              indicatorWidth={15}
-            />
-          )}
-        </View>
+        <CustomHorizontalList
+          containerStyle={styles.SectionBannerContainer}
+          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          data={section.items}
+          showIndicator={section.showCustomScrollbar}
+          renderItem={(item) => renderItem(item, section)}
+          contentContainerStyle={styles.SectionBannersScrollableView}
+        />
       )
+
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
       return (
@@ -372,7 +358,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             section?.items?.map((item, index) => {
               return (
                 <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderItem({ item, index }, section)}
+                  {renderItem({ item }, section)}
                 </View>
               )
             })
@@ -644,9 +630,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
                 actionText={'RETRY NOW'}
                 onAction={onRetryFailedPayment}
                 onClose={store.PaymentStore.clearLastTransaction}
-                containerStyle={{
-                  bottom: Device.isIOS ? Device.insetBottom + 44 : 58
-                }}
+                containerStyle={styles.NudgeContainer}
               />
             ) : null}
           </>
