@@ -7,7 +7,6 @@ import { translate } from '@translate'
 
 import { GameListItem } from '../game-list-item/game-list-item'
 import { styles } from './game-list.styles'
-import { GAME_LIST_TYPE } from '@constants'
 
 const ITEM_HEIGHT = 108
 
@@ -17,6 +16,7 @@ export interface GameListProps {
   list
   onRefresh
   onItemPress
+  onItemLongPress
   showEmptyFooter: boolean
   flatListStyle?,
   keyExtractor?
@@ -24,11 +24,11 @@ export interface GameListProps {
 }
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, showEmptyFooter, flatListStyle, openTablesConfigIds } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onItemLongPress, isRefreshing, showEmptyFooter, flatListStyle, openTablesConfigIds } = props
 
   const renderListItem = useCallback(
     ({ item }) => {
-      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      return <GameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onItemLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     },
     [onItemPress, openTablesConfigIds],
   )

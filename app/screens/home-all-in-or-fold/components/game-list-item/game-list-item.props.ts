@@ -19,6 +19,7 @@ export interface HomeAllInOrFoldGamesItemInterface {
 
 export interface ListItemProps {
   onPress?: (item: object) => void
+  onLongPress?:(item: object) => void
   item?: HomeAllInOrFoldGamesItemInterface
   isLoading?: boolean
   index?: number

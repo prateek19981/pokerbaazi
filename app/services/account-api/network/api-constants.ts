@@ -156,7 +156,11 @@ export const API_PATH = {
   SCHOOL_BADGE_HEADER: '/badgeheader',
   SCHOOL_EARNED_BADGE: '/badgedetail',
   SCHOOL_WELCOME_BADGE: '/welcomebadge',
-  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list'
+  POKER_ALL_IN_FOLD_LISTING: '/all-in-fold-lobby-list',
+
+  POKER_NEW_SERVER_LOBBY_LISTING: '/get-lobby-list',
+  POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list'
+
 }
 
 // Axios config

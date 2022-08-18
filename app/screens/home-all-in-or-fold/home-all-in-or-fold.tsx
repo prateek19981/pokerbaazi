@@ -11,8 +11,9 @@ import { images, parseBool } from '@utils'
 
 import { GameList } from './components/game-list/game-list'
 import { makeStyles } from './home-all-in-or-fold.styles'
-import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { GAME_LIST_TYPE } from '@constants'
 import { FilterButtons } from './components/filter-buttons/filter-buttons'
+import { HomeAofGamesItemModal } from '../home-all-in-or-fold-item-modal/home-aof-games-item-modal'
 
 export interface HomeAllInOrFoldProps {
   route: any
@@ -60,27 +61,10 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
 
   const onPress = async (item) => {
     await store.PokerTables.joinGameRequest(item.roomName, item.serverAddress, item.configId, null, 'Allinfold')
-    // await store.AuthStore.joinMainLobby()
-    // navigation.navigate('SwitchTabs', {
-    //   screen: 'PokerTableMain',
-    //   params: {
-    //     openTableIds: [item && {
-    //       id: item.roomName,
-    //       roomId: item.roomName,
-    //       serverAddress: item.serverAddress,
-    //       lobbyId: LOBBY_ID.ALL_IN_OR_FOLD,
-    //       gameId: item.miniGameTypeId,
-    //       uniquePlayerId: item.tableId,
-    //       zoomConfigId: item.configId,
-    //       startingPlayerChips: 0,
-    //       newGameEngine: true,
-    //       numberOfSeats: 4,
-    //       isSitOutDummyTable: false,
-    //       isDummy: false
-    //     }],
-    //     disableAnimation: true,
-    //   }
-    // })
+  }
+
+  const onLongPress = (item) => {
+    navigation.navigate('HomeAofGamesItemModal', { item })
   }
 
   const onBackButtonPress = async () => {
@@ -139,6 +123,7 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
               list={filteredList}
               onRefresh={onRefresh}
               onItemPress={onPress}
+              onItemLongPress={onLongPress}
               showEmptyFooter={false}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
             />

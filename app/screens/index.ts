@@ -67,6 +67,7 @@ export * from './home-tourney-registered/home-tourney-registered'
 export * from './home-sit-and-go/home-sit-and-go'
 export * from './home-practice-games/home-practice-games'
 export * from './home-all-in-or-fold/home-all-in-or-fold'
+export * from './home-all-in-or-fold-item-modal/home-aof-games-item-modal'
 
 export * from './cashier-main/cashier-main'
 export * from './cashier-add-cash/cashier-add-cash'

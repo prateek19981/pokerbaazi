@@ -133,7 +133,7 @@ import { GetUserLeaderboardEarningsDetails } from '../api-invokes/get-user-leade
 import { GetLeaderboardWinningLedger } from '../api-invokes/get-leaderboard-winning-ledger'
 import { GetFtdBonusLedger } from '../api-invokes/get-ftd-bonus-ledger'
 import { GetFtdBonusOverview } from '../api-invokes/get-ftd-bonus-overview'
-import { GetZoomLobbyList } from '../api-invokes/get-lobby-list'
+import { GetZoomLobbyList } from '../api-invokes/get-zoom-lobby-list'
 import { GetUserJoinedRooms } from '../api-invokes/get-user-joined-rooms'
 import { GetSchoolBadgeHeader } from '../api-invokes/get-school-badge-header'
 import { GetSchoolEarnedBadge } from '../api-invokes/get-school-earned-badge'
@@ -144,6 +144,8 @@ import { GetIsUsernameAvailable } from '../api-invokes/get-is-username-available
 import { PostSignupBonusCode } from '../api-invokes/post-signup-bonus-code'
 import { GetAppRemotePokerSchoolConfig } from '../api-invokes/get-app-remote-poker-school-config'
 import { GetAllInFoldList } from '../api-invokes/get-all-in-fold-list'
+import { GetLobbyList } from '../api-invokes/get-lobby-list'
+import { GetTableList } from '../api-invokes/get-table-list'
 
 /**
  * Manages all requests to the API.
@@ -1121,7 +1123,7 @@ export class Api {
   }
 
   /**
-   * get lobby listing
+   * get zoom lobby listing
    */
   static async getZoomLobbyList(): Promise<Types.APIResult> {
     return new GetZoomLobbyList().invoke()
@@ -1173,6 +1175,19 @@ export class Api {
     * Get App Remote poker school config
     */
   static async getAppRemotePokerSchoolConfig() {
-   return new GetAppRemotePokerSchoolConfig().invoke()
+    return new GetAppRemotePokerSchoolConfig().invoke()
   }
-}
+
+  /**
+   * get new game lobby listing
+   */
+  static async getLobbyList(payload): Promise<Types.APIResult> {
+    return new GetLobbyList().invoke(payload)
+  }
+
+  /**
+   * get new game lobby listing
+   */
+  static async getTableList(payload): Promise<Types.APIResult> {
+    return new GetTableList().invoke(payload)
+  }}

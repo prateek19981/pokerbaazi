@@ -113,6 +113,8 @@ export const coreEnv = {
 
   POKER_GAME_LOBBY_BASE_URL: ENABLE_UAT ? 'https://nxtgenapiqa.alphabetabox.com/zm-uat' : 'https://nxtgenapiqa.alphabetabox.com/zm',
 
+  POKER_NEW_GAME_BASE_URL: "https://nxtgenapiqa.alphabetabox.com/ngv1",
+
   SFS_SERVER: {
     address: ENABLE_UAT ? 'zoomain.alphabetabox.com:8080' : '3.6.194.29:8080',
     useSSL: false,
