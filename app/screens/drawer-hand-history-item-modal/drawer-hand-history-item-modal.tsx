@@ -21,7 +21,6 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
   const store = useStores()
   const { selectedHandIndex, handsHistory } = store.GamingHistoryStore
   const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handsHistory.hands[selectedHandIndex]
-  const [smallBlind, bigBlind] = (handsHistory.blinds || '').toString().split("/");
 
   useEffect(() => {
     store.GamingHistoryStore.getHandHistoryDetail()
@@ -56,7 +55,7 @@ export const DrawerHandHistoryItemModal: FunctionComponent<DrawerHandHistoryItem
           </View>
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
-              <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
+              <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
               <CustomImage source={+winLoss > 0 ? images['image_up_arrow'] : images['image_down_arrow']} style={styles.ArrowIcon}/>
             </View>
             <Text style={styles.CardInfoDescText}>Profit/Loss</Text>

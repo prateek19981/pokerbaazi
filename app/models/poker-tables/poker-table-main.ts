@@ -246,10 +246,6 @@ const pokerTableMainActions = (self) => ({
     if (self.isFocused !== value) self.isFocused = value
   },
 
-  setTransitionComplete: (value: boolean) => {
-    if (self.isTransitionComplete !== value) self.isTransitionComplete = value
-  },
-
   setJoinSimilarInProgress: (value: boolean) => {
     if (self.isJoinSimilarInProgress !== value) self.isJoinSimilarInProgress = value
   },
@@ -408,7 +404,6 @@ const pokerTableMainProps = {
 }
 
 const pokerTableMainInstances = () => ({
-  isTransitionComplete: false,
   isJoinSimilarInProgress: false,
   isFocused: false,
   isEventQueueEnabled: false,

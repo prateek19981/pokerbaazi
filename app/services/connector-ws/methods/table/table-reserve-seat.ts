@@ -35,8 +35,9 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
   buyInState.timestamp = null
 
   // tableIndex come as -1 when user tries to join waiting list
-  // but don't have any balance
-  result.seatId = source.tableIndex === -1 && source.insufficientFund !== null ? 0 : this.parseInt(source.tableIndex)
+  // but don't have any balance or stake is restricted by user for which errorCode is 103
+  // 101 - insufficient balance
+  result.seatId = source.tableIndex === -1 && [101, 103].includes(source.header) ? 0 : this.parseInt(source.tableIndex)
   result.status = 'reserved'
   result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp
@@ -47,7 +48,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     gameState.gameMinBuyIn = this.parseFloat(source.minBuyIn)
     gameState.gameMaxBuyIn = this.parseFloat(source.maxBuyIn)
     // Same case as seatId
-    gameState.reservedSeatId = source.insufficientFund !== null ? 0 : this.parseInt(source.tableIndex)
+    gameState.reservedSeatId = source.tableIndex === -1 && ([101, 103].includes(source.header)) ? 0 : this.parseInt(source.tableIndex)
     gameState.messageCode = this.parseInt(source.header)
     buyInState.messageCode = this.parseInt(source.header)
 
@@ -60,7 +61,7 @@ function processAutoReserveSeatAction(this: TableConnector, response: any) {
     if (!source.calledFromWaitList) {
       // Data Event
       this.fireDataEvent('table-reserve-seat', gameState)
-    } else if (pendingGameState?.reserveSeatTimer || source.insufficientFund !== null) {
+    } else if (pendingGameState?.reserveSeatTimer || ([101, 103].includes(source.header))) {
 
       gameState.reserveSeatTimer = pendingGameState?.reserveSeatTimer ?? 0
 

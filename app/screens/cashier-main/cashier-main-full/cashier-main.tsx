@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { RefreshControl, ScrollView, Text, View } from 'react-native'
+import { Animated, RefreshControl, ScrollView, Text, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
 import {
   convertNumberToCommasKLC,
   DATE_FORMAT,
@@ -131,9 +131,15 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { kycRemainingStep = 4 } = kyc
 
+  const { ftdBonus } = store.UserStore
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
+
   const initCashierInfo = async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(screenId, true)
+    if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
+      store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
+    }
     store.CashierStore.getPendingBonus(false)
   }
 
@@ -199,6 +205,25 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       }
     })()
   }, [isFocused])
+
+  const animatedHeight = useRef(new Animated.Value(0)).current
+  const ftdAnimatedStyle = useRef({
+    height: Animated.multiply(animatedHeight, 104),
+    marginBottom: Animated.multiply(animatedHeight, 0),
+    marginTop: Animated.multiply(animatedHeight, 12),
+    opacity: animatedHeight,
+  }).current
+
+  useEffect(() => {
+    if (isFocused) {
+      Animated.timing(animatedHeight, {
+        delay: 1000,
+        duration: 500,
+        toValue: showFtdTile ? 1 : 0,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [isFocused, showFtdTile])
 
   const onRefresh = useCallback(async () => {
     await initCashierInfo()
@@ -544,6 +569,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
 
             <CashBalanceSection/>
+            <Animated.View style={ftdAnimatedStyle}>
+              <FTDBonusTileView />
+            </Animated.View>
             <PendingBonusSection/>
             <CommissionBalanceSection/>
             <OtherBalanceSection/>

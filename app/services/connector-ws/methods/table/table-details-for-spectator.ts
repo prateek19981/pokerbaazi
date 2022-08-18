@@ -313,6 +313,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   const dealMakingInfo = getDealMakingInfo.call(this, response)
   const finalTableDetails = getFinalTableDetails.call(this, response)
   const freeRollTourneyDetail = getFreeRollTourneyDetails.call(this, response)
+  const shiftSeats = { userSeatId: null, timestamp: 0 }
 
   const { isFolded, isSitOut } = getUserState.call(this, response)
 
@@ -354,6 +355,9 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   tourneyMessageHideState.isFinalBubble = true
   tourneyMessageHideState.timestamp = null
 
+  shiftSeats.userSeatId = userSeatId
+  shiftSeats.timestamp = response.classObj.timestamp
+
   // Data events
   this.fireDataEvent('table-spectator-state-update', gameState)
   this.fireDataEvent('table-bet-chips', betChips)
@@ -365,6 +369,10 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   // Animation events
   if (this.isTourney && gameSplitPots?.gamePots[0]) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gameSplitPots)
+  }
+
+  if (userSeatId !== null && userSeatId !== -1 && !gameState.userInGame) {
+    this.fireAnimationEvent('table-shift-seats', shiftSeats)
   }
 
   // Show/Hide deal

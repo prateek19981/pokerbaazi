@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef } from 'react'
 import { Alert, BackHandler, InteractionManager, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -26,7 +26,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
-  const [canRenderModals, setCanRenderModals] = useState(false)
   // This monitors game table tab switching, tracks in-between-tables state
   // and supports 60-FPS accuracy. In case user is swiping in-between tables,
   // two tables will play animations simultaneously, so there is an illusion
@@ -190,13 +189,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
               const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === activeTable.id)
               tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
             })
-          if (store.PokerTables.openTables.length === 1) {
-            store.PokerTables.setTransitionComplete(true)
-          } else {
-            InteractionManager.runAfterInteractions(() => {
-              store.PokerTables.setTransitionComplete(true)
-            })
-          }
         }
       })()
 
@@ -207,12 +199,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   useEffect(() => {
-    // IMPORTANT! We allow rendering modals right after mounting PokerTableMain.
-    // This works in conjunction with lazy={false} of <SwitchTabs.Navigator>, see app-navigator.tsx.
-    // This way, PokerTableMain pre-renders modals right after user logs in. This approach reduces
-    // the time required to open first table, since modals are already pre-rendered by then.
-    InteractionManager.runAfterInteractions(() => setCanRenderModals(true))
-
     Logger.log(`PokerTableMain - MOUNT`)
     return () => {
       Logger.log(`PokerTableMain - UNMOUNT`)
@@ -332,7 +318,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         </CustomTouchableOpacity>
       ) : null}
 
-      {canRenderModals && sharedComponents.modals}
+      {sharedComponents.modals}
 
       <ScreenBlocker
         ref={blockerRef}
