@@ -1,5 +1,16 @@
 [
   {
+    "time": "2022-08-18T06:42:29.154Z",
+    "version": "2.2.261+release.soft",
+    "changes": [
+      "Now you quickly join our fast paced Sit & Go’s from home and tournaments screen",
+      "Fixed a bug where menu options would not open on the table",
+      "Several other bug fixes & improvements"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-2.2.261.apk"
+  },
+  {
     "time": "2022-08-17T13:18:22.556Z",
     "version": "2.2.260+staging-prod.soft",
     "changes": [
