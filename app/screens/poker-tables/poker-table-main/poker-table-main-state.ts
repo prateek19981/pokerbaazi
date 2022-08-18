@@ -136,7 +136,9 @@ const state: PokerTableState = {
 
   maxTablesPerUser: 0,
 
-  isAllInFold: false
+  isAllInFold: false,
+
+  removeChips: true,
 }
 
 type RoomID = number | string

@@ -4,5 +4,5 @@
 
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
 
-    <application android:usesCleartextTraffic="true" tools:ignore="GoogleAppIndexingWarning" tools:targetApi="28" />
+    <application tools:replace="android:usesCleartextTraffic" android:usesCleartextTraffic="true" tools:ignore="GoogleAppIndexingWarning" tools:targetApi="28" />
 </manifest>

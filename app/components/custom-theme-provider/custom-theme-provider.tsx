@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useColorScheme } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -7,7 +7,7 @@ import { useStores } from '@models'
 
 import { AppTheme } from '../../models/app-static-config/app-static-config-store'
 
-export const CustomThemeProvider: FunctionComponent = observer((props) => {
+export const CustomThemeProvider = observer((props:any) => {
   const store = useStores()
   const { appTheme } = store.AppStaticConfigStore
   const systemColorScheme = useColorScheme()

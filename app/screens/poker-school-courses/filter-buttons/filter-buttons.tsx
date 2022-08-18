@@ -111,15 +111,6 @@ export const FilterButtons: FunctionComponent<FilterButtonsProps> = observer((pr
           overScrollMode={'always'}
           showsHorizontalScrollIndicator={false}
         >
-          <AnimatedButton
-            key={'button-Filter'}
-            animatedValue={activeButton}
-            title='Filter'
-            iconPosition='left'
-            index={-1}
-            numberOfFilters={totalFilterCount}
-            onPress={null}
-          />
           <ScrollView horizontal>
             {filters.map((filter, index) => {
               const animatedValue = buttons[index]

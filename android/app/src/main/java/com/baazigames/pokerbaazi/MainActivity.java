@@ -12,12 +12,42 @@ import com.clevertap.android.sdk.CleverTapAPI;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
-import com.swmansion.gesturehandler.react.RNGestureHandlerEnabledRootView;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
+import expo.modules.ReactActivityDelegateWrapper;
 import io.branch.rnbranch.RNBranchModule;
 
 public class MainActivity extends ReactActivity {
+
+  /**
+   * Returns the name of the main component registered from JavaScript.
+   * This is used to schedule rendering of the component.
+   */
+  @Override
+  protected String getMainComponentName() {
+      return "PokerBaazi";
+  }
+
+  /**
+  * Returns the instance of the {@link ReactActivityDelegate}. There the RootView is created and
+  * you can specify the renderer you wish to use - the new renderer (Fabric) or the old renderer
+  * (Paper).
+  */
+  @Override
+  protected ReactActivityDelegate createReactActivityDelegate() {
+    return new ReactActivityDelegateWrapper(
+      this,
+      new ReactActivityDelegate(this, getMainComponentName()) {
+        @Override
+        protected ReactRootView createRootView() {
+          ReactRootView reactRootView = new ReactRootView(getContext());
+          // If you opted-in for the New Architecture, we enable the Fabric Renderer.
+          reactRootView.setIsFabric(BuildConfig.IS_NEW_ARCHITECTURE_ENABLED);
+          return reactRootView;
+        }
+      });
+  }
+
   @Override
   protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
@@ -48,23 +78,14 @@ public class MainActivity extends ReactActivity {
     RNBranchModule.initSession(getIntent().getData(), this);
   }
 
-  /**
-   * Returns the name of the main component registered from JavaScript.
-   * This is used to schedule rendering of the component.
+  /*
+  On Android, the current behavior of the hook is to provide us with the correct color scheme at launch time, but it doesn’t react to the updates.
+  Adding below so that android can react to real time updates to app's color scheme (light or dark)
    */
   @Override
-  protected String getMainComponentName() {
-      return "main";
-  }
-
-  @Override
-  protected ReactActivityDelegate createReactActivityDelegate() {
-    return new ReactActivityDelegate(this, getMainComponentName()) {
-      @Override
-      protected ReactRootView createRootView() {
-        return new RNGestureHandlerEnabledRootView(MainActivity.this);
-      }
-    };
+  public void onConfigurationChanged(@NonNull Configuration newConfig) {
+    super.onConfigurationChanged(newConfig);
+    getReactInstanceManager().onConfigurationChanged(this,newConfig);
   }
 
   public void hideNavigationBar() {
@@ -72,10 +93,10 @@ public class MainActivity extends ReactActivity {
 
     final int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE
           | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-          | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-          | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-          | View.SYSTEM_UI_FLAG_FULLSCREEN
-          | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+      | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+      | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
+      | View.SYSTEM_UI_FLAG_FULLSCREEN
+      | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
     decorView.setSystemUiVisibility(flags);
 
     decorView.setOnSystemUiVisibilityChangeListener(visibility -> {
@@ -97,14 +118,24 @@ public class MainActivity extends ReactActivity {
     }
   }
 
-  /*
-  On Android, the current behavior of the hook is to provide us with the correct color scheme at launch time, but it doesn’t react to the updates.
-  Adding below so that android can react to real time updates to app's color scheme (light or dark)
-   */
-  @Override
-  public void onConfigurationChanged(@NonNull Configuration newConfig) {
-    super.onConfigurationChanged(newConfig);
-    getReactInstanceManager().onConfigurationChanged(this,newConfig);
-  }
+  public static class MainActivityDelegate extends ReactActivityDelegate {
+    public MainActivityDelegate(ReactActivity activity, String mainComponentName) {
+      super(activity, mainComponentName);
+    }
 
+    @Override
+    protected ReactRootView createRootView() {
+      ReactRootView reactRootView = new ReactRootView(getContext());
+      // If you opted-in for the New Architecture, we enable the Fabric Renderer.
+      reactRootView.setIsFabric(BuildConfig.IS_NEW_ARCHITECTURE_ENABLED);
+      return reactRootView;
+    }
+
+    @Override
+    protected boolean isConcurrentRootEnabled() {
+      // If you opted-in for the New Architecture, we enable Concurrent Root (i.e. React 18).
+      // More on this on https://reactjs.org/blog/2022/03/29/react-v18.html
+      return BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
+    }
+  }
 }

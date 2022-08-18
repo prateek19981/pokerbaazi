@@ -117,22 +117,12 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
     </View>
   )
 
-  const getCenterComponent = () => {
-    if (!showAvatar) {
-      return (
-        <Text style={styles.TitleStyle}>{customProps.title}</Text>
-      )
-    } else {
-      return (<></>)
-    }
-  }
-
   return (
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        title={customProps.title}
-        centerComponent={getCenterComponent()}
+        title={showAvatar ? '' : customProps.title}
+        centerComponent={showAvatar ? <></> : null}
         avatarImage={showAvatar ? store.AuthStore.avatarImage : null}
         showTitleDropDown
         onBackButtonPress={() => {

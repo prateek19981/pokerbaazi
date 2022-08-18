@@ -42,7 +42,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [truecallerLoading, setTruecallerLoading] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
-  const [truecallerErrorStatus, setTruecallerErrorStatus] = useState(false)
 
   const { signUpCode = '' } = route?.params || {}
 
@@ -161,9 +160,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
         addRegisterEvent(SignInMethods.SignInTrueCaller)
       }
     }
-    else {
-      setTruecallerErrorStatus(true)
-    }
     setTruecallerLoading(false)
   }
 
@@ -244,7 +240,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                       }
                     </CustomTouchableOpacity>
 
-                    <TruecallerAuth onSubmit={handleTrueCallerLogin} errorStatus={truecallerErrorStatus} />
+                    <TruecallerAuth onSubmit={handleTrueCallerLogin}/>
 
                     <CustomTouchableOpacity style={styles.FooterContainer} hitSlop={styles.RegisterBtnHitSlop} onPress={onPressTermsAndConditions}>
                       <Text style={styles.NotMemberText}>By registering, I agree to PokerBaazi’s</Text>

@@ -163,7 +163,7 @@ const RemoveChipsModalComponent = memo(
                 debounceDelay={0}
                 sliderMin={sliderData.gameMinBuyIn}
                 sliderMax={userStake}
-                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn }
+                disabled={removeChipsState || userStake <= sliderData.gameMinBuyIn}
               />
               <View style={styles.BuyInLabelContainer}>
                 <TextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
@@ -273,7 +273,6 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     }
     updateBuyInData({ ...gameState.state, currentUser })
     removeChipsModalRef.current?.show()
-
   }).current
 
   const hide = useRef(() => {

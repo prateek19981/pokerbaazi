@@ -6,6 +6,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     paddingTop: Platform.OS === 'android' ? StatusBar.currentHeight : 0,
   },
+  SubContainer: {
+    flex: 1,
+  },
   LottieWrapper: {
     flexDirection: 'row',
     alignItems: 'flex-end',

@@ -78,7 +78,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const isInitialDataFetched = useRef(false)
   const homeScrollRef = useRef(null)
 
-  const { homeConfig, specialThemeAnthemConfig, howToPlayPokerTileConfig } = store.AppStaticConfigStore
+  const { homeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
   const homeConfigTheme = isDark ? homeConfig?.theme?.darkTheme : homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
@@ -89,7 +89,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
   const { lastTransaction } = store.PaymentStore
   const { ftdBonus, isUsernameChangeAllowed } = store.UserStore
 
-  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && ftdHomeTileConfig.showBannerOnHome
   const branchUnsubscribe = useRef(null)
   const animatedHeight = useRef(new Animated.Value(0)).current
 
@@ -104,7 +104,10 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
 
   const getRequiredDetails = async (isInitialDataFetched) => {
     store.CashierStore.getCashierData('balance-home', false, false)
-    const params = ['daily_lb_winnings', 'ftd_details', 'username_status', 'post_signup_bonus_code', 'personal_info']
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code']
+    if (ftdHomeTileConfig?.showBannerOnHome) {
+      params.push('ftd_details')
+    }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
@@ -539,7 +542,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
           return null
 
         case "HOW_TO_PLAY":
-          if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
+          if ((!Device.isFull || store?.AppStateStore?.isM0M3User) && section.itemsKey && store.AppConfigStore[section.itemsKey]) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
@@ -580,7 +583,7 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
     return null
   }
 
-  const animatedScrollButtonScale = new Animated.Value(0)
+  const animatedScrollButtonScale = useRef(new Animated.Value(0)).current
   const isScrollToTopVisible = useRef(false)
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
@@ -634,15 +637,18 @@ export const LobbyHomeNew: FunctionComponent<LobbyHomeNewProps> = observer(() =>
             />
             {renderHomeScreen()}
             <ScrollToTopButton scrollRef={homeScrollRef} scrollScale={animatedScrollButtonScale} useBlurViewForIOS={true} />
-            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() !== 'failed' && (
+            {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
               <Nudge
                 title={'Add cash and head to the felts'}
                 description={'Top-up your cash balance now!'}
                 actionText={'RETRY NOW'}
                 onAction={onRetryFailedPayment}
                 onClose={store.PaymentStore.clearLastTransaction}
+                containerStyle={{
+                  bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+                }}
               />
-            )}
+            ) : null}
           </>
         }
       </CustomImageBackground>

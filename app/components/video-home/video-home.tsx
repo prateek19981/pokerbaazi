@@ -10,7 +10,7 @@ import Video from 'react-native-video'
 import { useStores } from '@models'
 import { Device } from '@baazi-games/rn-utils-device'
 import { CustomImage } from '../custom-image'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
 
@@ -56,7 +56,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
 
   const onFullscreenPlayerDidPresent = useCallback((state) => {
     Logger.info('onFullscreenPlayerDidPresent', state)
-    trackCustomEventFirebase(
+    trackEventCleverTap(
       TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
       store.AuthStore,
       { video_url: store.AppStateStore.lastPlayedVideoUrl }
@@ -91,7 +91,7 @@ export const VideoHome: FunctionComponent<VideoHomeProps> = observer(() => {
   const onFullScreen = () => {
     if (Device.isAndroid) {
       if (!isMaximised) {
-        trackCustomEventFirebase(
+        trackEventCleverTap(
           TRACK_EVENTS.HOME_VIDEO_MAXIMIZE_CLICKED,
           store.AuthStore,
           { video_url: store.AppStateStore.lastPlayedVideoUrl }

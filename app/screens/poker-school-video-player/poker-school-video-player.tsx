@@ -183,7 +183,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
         // await rootStore.PokerSchoolStore.Badge.fetchEarnedBadge()
         // await rootStore.PokerSchoolStore.Badge.getEarnedBadge()
       }
-      navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId })
+      navigation.navigate('PokerSchoolThankYou', { goBackRoute, videoId: currentItemIdRef.currentItemId, currentVideoData: currentItem })
     } else if (state === 'playing') {
       trackPokerSchoolEvent(TRACK_EVENTS.VIDEO_CLICKED, rootStore, { video_source: goBackRoute, videoId: currentItemIdRef.currentItemId })
     }

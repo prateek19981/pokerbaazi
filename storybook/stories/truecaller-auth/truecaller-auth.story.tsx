@@ -1,10 +1,9 @@
 import React from 'react'
-import { storiesOf } from '@storybook/react-native'
 
 import { Story, UseCase } from '../../views'
 import { TruecallerAuth } from '../../../app/components/truecaller-auth/truecaller-auth'
 
-storiesOf('Truecaller Auth', module).add('Truecaller Auth', () => {
+export const TruecallerAuthStory = () => {
 
   return (
     <Story>
@@ -13,4 +12,4 @@ storiesOf('Truecaller Auth', module).add('Truecaller Auth', () => {
       </UseCase>
     </Story>
   )
-})
+}

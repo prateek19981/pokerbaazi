@@ -1,15 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, FlatList, InteractionManager, Text, View } from 'react-native'
+import { ActivityIndicator, Alert, Animated, FlatList, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomTouchableOpacity,
-  IconHighlightActiveTable,
-  ScreenHeader,
-} from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, ScreenHeader } from '@components'
 import {
   AudioPlayer,
   convertNumberToCommasKLC,
@@ -147,12 +141,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }
 
   useEffect(() => {
-    if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
+    (async () => {
+      if (store.isLobbyConnected) {
         await store.HomeCashGamesTables.getCashGameTableList(item.gameId, gameType, item.coinType, item.bigBlind)
         setFetchingData(false)
-      })
-    }
+      }
+    })()
   }, [store.isLobbyConnected])
 
   useEffect(() => {
@@ -180,7 +174,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     const minBuyIn = item.minBuyIn
     const isAnonymous = item.isAnonymous
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
-    const isTurbo = item.isTurbo
 
     return (
       <CardView

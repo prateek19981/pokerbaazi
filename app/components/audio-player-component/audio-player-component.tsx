@@ -14,7 +14,7 @@ import { makeStyles } from './audio-player-component.style'
 
 interface MusicPlaceholderProps {
   playerType?: 'mini' | 'large' | 'hidden'
-  audio?: SoundType
+  audio?: SoundType | string
   loops?: number
   tag?: string
   isMainPlayer?: boolean
@@ -67,7 +67,7 @@ export const AudioPlayerComponent = observer(forwardRef((props: MusicPlaceholder
 
   const loadAudio = async () => {
     await stopAudio()
-    audioManager = AudioPlayer.getAudioManager(audio)
+    audioManager = AudioPlayer.getAudioManager(audio as SoundType)
     // audioManager.setNumberOfLoops(loops)
     if (audioManager) {
       store.AudioPlayerStore.setTitle(audioManager.getTitle())

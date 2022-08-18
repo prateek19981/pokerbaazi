@@ -1,17 +1,17 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, RefreshControl, ScrollView, Text, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { Animated, RefreshControl, ScrollView, Text, View } from 'react-native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
 import {
   convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getDateDifferenceWithInputFormat,
   images,
   TIME_HANDS,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  DATE_FORMAT,
-  getDateDifferenceWithInputFormat,
 } from '@utils'
 
 import { useStores } from '@models'
@@ -103,11 +103,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
 
-  const isMounted = useRef(false)
+  const isInitialDataFetched = useRef(false)
 
   const { avatarImage } = store.AuthStore
   const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
@@ -130,15 +131,16 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { kycRemainingStep = 4 } = kyc
 
-  const initCashierInfo = async (isRefreshing = false) => {
-    const loaderSetter = isRefreshing ? setRefreshing : setLoading
-    loaderSetter(true)
+  const { ftdBonus } = store.UserStore
+  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
 
+  const initCashierInfo = async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(screenId, true)
+    if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
+      store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
+    }
     store.CashierStore.getPendingBonus(false)
-
-    loaderSetter(false)
   }
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
@@ -193,28 +195,38 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }
 
   useEffect(() => {
-    isMounted.current = true
-    return () => {
-      isMounted.current = false
-    }
-  }, [])
-
-  useFocusEffect(
-    useCallback(() => {
-      (async () => {
+    (async () => {
+      if (isFocused) {
+        const loaderSetter = isInitialDataFetched.current ? setRefreshing : setLoading
+        loaderSetter(true)
         await initCashierInfo()
-      })()
-      return () => {
-        const task = InteractionManager.runAfterInteractions(() => {
-          isMounted.current && setLoading(true)
-          task.cancel()
-        })
+        loaderSetter(false)
+        isInitialDataFetched.current = true
       }
-    }, []),
-  )
+    })()
+  }, [isFocused])
+
+  const animatedHeight = useRef(new Animated.Value(0)).current
+  const ftdAnimatedStyle = useRef({
+    height: Animated.multiply(animatedHeight, 104),
+    marginBottom: Animated.multiply(animatedHeight, 0),
+    marginTop: Animated.multiply(animatedHeight, 12),
+    opacity: animatedHeight,
+  }).current
+
+  useEffect(() => {
+    if (isFocused) {
+      Animated.timing(animatedHeight, {
+        delay: 1000,
+        duration: 500,
+        toValue: showFtdTile ? 1 : 0,
+        useNativeDriver: false,
+      }).start()
+    }
+  }, [isFocused, showFtdTile])
 
   const onRefresh = useCallback(async () => {
-    await initCashierInfo(true)
+    await initCashierInfo()
   }, [])
 
   const onNavigation = () => {
@@ -557,6 +569,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           : <ScrollView refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}>
 
             <CashBalanceSection/>
+            <Animated.View style={ftdAnimatedStyle}>
+              <FTDBonusTileView />
+            </Animated.View>
             <PendingBonusSection/>
             <CommissionBalanceSection/>
             <OtherBalanceSection/>

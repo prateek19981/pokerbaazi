@@ -39,6 +39,7 @@ import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
+import { myCareerConfig } from './static-my-career-config'
 
 export const AppStaticConfigData = {
   chatPhrases,
@@ -71,7 +72,8 @@ export const AppStaticConfigData = {
   chatBotConfig,
   freeAppConfig,
   responsibleGamingConfig,
-  privateTableConfig
+  privateTableConfig,
+  myCareerConfig
 }
 
 const SocialMedia = types.model('SocialMedia', {
@@ -120,7 +122,8 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig)
+    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig)
   })
   .extend(withRootStore)
   .views((self) => ({
@@ -162,13 +165,13 @@ export const AppStaticConfigModel = types
   }))
   .actions((self) => ({
     toggleRewards: () => {
-      self.rewardsConfig = { rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
+      self.rewardsConfig = { ...self.rewardsConfig, rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
     },
     toggleZoomGame: () => {
-      self.zoomGameConfig = { zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
+      self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
     toggleAllinOrFoldGame: () => {
-      self.allinOrFoldGameConfig = { allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
+      self.allinOrFoldGameConfig = { ...self.allinOrFoldGameConfig, allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
     },
     toggleBiometrics: () => {
       self.biometricsConfig = {
@@ -251,6 +254,8 @@ export const AppStaticConfigModel = types
           if (data.responsibleGamingConfig) self.responsibleGamingConfig = data.responsibleGamingConfig
 
           if (data.privateTableConfig) self.privateTableConfig = data.privateTableConfig
+
+          if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
           if (homeConfig) {
             const sections = [...homeConfig.sections].map((section) => {

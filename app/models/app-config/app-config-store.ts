@@ -1,7 +1,7 @@
-import { types, flow } from 'mobx-state-tree'
-import FastImage from 'react-native-fast-image'
+import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
+import { fastImagePreload } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 
@@ -141,7 +141,7 @@ export const AppConfigModel = types
           self.rafTestimonial = data.rafTestimonial
           self.cashierBanners = data.cashierBanners
           // Preloading all banner images
-          FastImage.preload(imageUriData)
+          fastImagePreload(imageUriData)
         }
       } catch (err) {
         Sentry.log(`Fetch app config: ${err}`)
@@ -153,8 +153,7 @@ export const AppConfigModel = types
         const response = yield Api.getAppRemotePokerSchoolConfig()
         const data = response.msg
         if (Object.keys(data).length && data.pokerSchoolAllApps) {
-          const configData = data.pokerSchoolAllApps[0]
-          self.pokerSchoolIntroConfigData = configData
+          self.pokerSchoolIntroConfigData = data.pokerSchoolAllApps[0]
         } else {
           self.pokerSchoolIntroConfigData = {}
         }

@@ -14,6 +14,7 @@ import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-n
 
 import { makeStyles } from './cashier-add-cash.styles'
 import { config } from '@config'
+import { Loader } from './components/loader/loader'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -372,7 +373,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const navigation = useNavigation()
   const store = useStores()
-  const [isLoading, setLoadingStatus] = useState(false)
+  const [isLoading, setLoadingStatus] = useState(true)
 
   const { isValidateDepositAmountLoading, lastTransaction } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, kycRemainingSteps } = store.UserStore
@@ -441,7 +442,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       <ScreenHeader title={headerTitle} onBackButtonPress={onBackButtonPress}/>
       {
         showLoader
-          ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+          ? <Loader />
           : userFirstNameAvailable
             ? <AddCashView amount={amount}/>
             : <UserNameInput/>

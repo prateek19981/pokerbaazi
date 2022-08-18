@@ -428,6 +428,9 @@ export const images = {
   'image_bonus_cash': getSource(require('../../components/bonus-modal/assets/bonus-cash.png')),
   'image_checkbox_checked': getSource(require('../../components/rn-elements/assets/checked.png')),
   'image_checkbox_unchecked': getSource(require('../../components/rn-elements/assets/unchecked.png')),
+  'image_aof_allin_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-allin-button.png')),
+  'image_aof_fold_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-fold-button.png')),
+  'image_aof_button_shadow': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-action/assets/aof-button-shadow.png')),
 
   'image_big_paytm': getSource(require('../../screens/cashier-add-cash-method/assets/Paytm-big/paytm.png')),
   'image_rupay_logo': getSource(require('../../screens/cashier-add-cash-method/assets/Rupay-Logo/Rupay-Logo.png')),

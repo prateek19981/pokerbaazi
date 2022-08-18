@@ -1,0 +1,56 @@
+import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+
+export const styles = StyleSheet.create({
+  AudioButtonsContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  } as ViewStyle,
+  AudioButton: {
+    width: 50,
+  },
+  HorizontalSliders: {} as ViewStyle,
+  VerticalSliders: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+  } as ViewStyle,
+  LottieStyle: {
+    width: 155,
+    height: 155,
+    alignSelf: 'center',
+  } as ViewStyle,
+  CardView: {
+    alignSelf: 'center',
+    borderRadius: 10,
+    width: 1095 * 0.12,
+    height: 1607 * 0.12,
+  } as ViewStyle,
+  CardViewImage: {
+    borderRadius: 10,
+    overflow: 'hidden',
+    width: '100%',
+    height: '100%',
+  } as ImageStyle,
+  Switch: {
+    paddingHorizontal: 0,
+    alignItems: 'center',
+  },
+  CustomIcon: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+  },
+  M10: {
+    margin: 10
+  },
+  HorizontalSliderContainer: {
+    height: 50
+  },
+  VerticalSliderContainer: {
+    width: 50,
+    height: 200
+  },
+  PieChartContainer: {
+    alignSelf: 'center'
+  }
+})

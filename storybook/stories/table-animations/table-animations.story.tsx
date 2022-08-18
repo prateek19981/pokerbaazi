@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, ScrollView, View } from 'react-native'
-import { storiesOf } from '@storybook/react-native'
 
 import { CustomImage, CustomImageBackground, Button } from '@components'
 
@@ -113,7 +112,8 @@ const users = seatIds.map((seatId) => Object.assign({}, { ...userInfo, stake: se
 
 // const statuses = ['call', 'check', 'fold', 'raise', 'allin', 'extraTime', 'disconnected', 'disconnectedTime', 'waitingForBlinds', 'sitOut', 'Reserved', 'none']
 
-storiesOf('Poker Story', module).add('Table Animations', () => {
+export const TableAnimationsStory = () => {
+
   const chipRef = useRef(null)
   const spinnerRef = useRef(null)
   const playerRef = useRef(null)
@@ -130,7 +130,7 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const blocksCommonValues = useRef({
     values: {
       isTourney: false,
-      isPLO6: isPLO6,
+      isPLO6,
       currentUserSeated: false,
       isAnonymousTable: false,
       seatsTaken: []
@@ -152,9 +152,9 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
 
   const winnerShow = (time, isWinTheButton = false) => {
     winnerRefs.current.show(time, [
-      { seatId: 1, winnerProfit: 100, isWinTheButton: isWinTheButton },
-      { seatId: 2, winnerProfit: 200, isWinTheButton: isWinTheButton },
-      { seatId: 4, winnerProfit: 400, isWinTheButton: isWinTheButton },
+      { seatId: 1, winnerProfit: 100, isWinTheButton },
+      { seatId: 2, winnerProfit: 200, isWinTheButton },
+      { seatId: 4, winnerProfit: 400, isWinTheButton },
     ])
   }
   const winnerHide = (time) => {
@@ -311,16 +311,16 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
   const TableBlocks = () => {
     return (
       <CustomImageBackground source={assets.Background['classic']} style={styles.Content}>
-        <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} blocksCommonValues={blocksCommonValues} />
-        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
-        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
-        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
-        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
-        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} />
-        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
+        <CustomImage style={styles.TableBackground} source={assets.Desk['classic']} fadeDuration={0} resizeMode={'contain'} />
+        <BlockDealCards points={points} ref={dealCardsRef} duration={DURATION_BLOCKS} />
+        <BlockMoveChips ref={chipRef} points={points} duration={DURATION_BLOCKS} />
+        <BlockOpenCards ref={cardsBetRef} duration={DURATION_BLOCKS} />
+        <BlockWinner ref={winnerRefs} points={points} duration={DURATION_BLOCKS} />
+        <BlockPlayer ref={playerRef} points={points} onPress={onPlayerPress} duration={DURATION_BLOCKS} isZoom={false}/>
+        <BlockTiming ref={spinnerRef} points={points} duration={DURATION_BLOCKS} />
         <BlockDealer ref={dealerRef} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>
         <BlockChatBubble ref={chatBubbleRef} points={points} blocksCommonValues={blocksCommonValues}/>
-        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues} />
+        <BlockBountyChips ref={bountyChipsRef} duration={DURATION_BLOCKS} points={points} />
         <BlockHandStrengthMeter ref={handStrengthMeter} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>
         <BlockThrowObjects ref={blockThrowObjectsRef} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>
         {/* {points && points.renderTestPoints()} */}
@@ -1498,4 +1498,4 @@ storiesOf('Poker Story', module).add('Table Animations', () => {
       </View>
     )
   )
-})
+}

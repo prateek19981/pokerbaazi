@@ -1,28 +1,13 @@
-import * as React from 'react'
-import { useCallback, useRef, useState } from 'react'
-import { storiesOf } from '@storybook/react-native'
+import React, { useCallback, useRef, useState } from 'react'
+import { View } from 'react-native'
+
+import { Button, SwipeModal } from '@components'
+
 import { Story, UseCase } from '../../views'
-import { StyleSheet, View } from 'react-native'
-import { SwipeModal, Button } from '@components'
-import { colors } from '@theme'
 
-declare const module
+import { styles } from './swipe-modals.story.styles'
 
-const styles = StyleSheet.create({
-  Container: {
-    backgroundColor: colors.palette.green8B,
-    height: 200,
-  },
-  MarkupButton: {
-    width: 250,
-  },
-  UseCaseContainer: {
-    paddingHorizontal: 0,
-    alignItems: 'center',
-  },
-})
-
-storiesOf('Poker Story', module).add('Swipe Modals', () => {
+export const SwipeModalsStory = () => {
   const [isVisibleHorizontal, setVisibleHorizontal] = useState(false)
   const [isVisibleVertical, setVisibleVertical] = useState(false)
 
@@ -80,4 +65,4 @@ storiesOf('Poker Story', module).add('Swipe Modals', () => {
 
     </Story>
   )
-})
+}

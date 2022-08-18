@@ -28,10 +28,6 @@ const HandItem = (props) => {
   const SVG = winLoss > 0 ? UpArrow : DownArrow
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
-  const store = useStores()
-  const { handsHistory:{blinds}} = store.GamingHistoryStore
-  const [smallBlind, bigBlind]= (blinds || '').toString().split("/");
-
   const onPress = () => {
     setSelectedHandIndex(index)
     navigation.navigate('DrawerHandHistoryItemModal')
@@ -57,7 +53,7 @@ const HandItem = (props) => {
         </View>
         <View style={styles.TextInfoWrapper}>
           <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
-            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
+            <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
             <SVG/>
           </View>
           <Text style={styles.CardInfoDescText}>Profit/Loss</Text>
@@ -76,8 +72,6 @@ export const DrawerHandHistorySession = observer(() => {
 
   const { handsHistory, isHandHistoryLoading, gameType, isHandSessionHistoryAppending } = store.GamingHistoryStore
   const { blinds, buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, totalRecords } = handsHistory
-
-  const [smallBlind, bigBlind]= blinds?.toString().split("/");
 
   useEffect(() => {
     store.GamingHistoryStore.getHandHistory()
@@ -141,7 +135,7 @@ export const DrawerHandHistorySession = observer(() => {
                 </View>
                 <View style={styles.TextInfoWrapper}>
                   <View style={[styles.RowCenter, styles.RightAlign]}>
-                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
+                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
                     <SVG/>
                   </View>
                   <Text style={styles.CardInfoDescText}>Winnings</Text>
@@ -165,13 +159,13 @@ export const DrawerHandHistorySession = observer(() => {
                 <View style={styles.TextInfoWrapper}>
                   <View style={styles.RowCenter}>
                     <CustomImage style={styles.Cash} source={images['image_cash']}/>
-                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)} ({store.PokerTables.getFormattedBalance(buyIn, bigBlind, false, true)})</Text>
+                    <Text style={[styles.CardInfoText, styles.IconTextLeftMargin]}>{convertNumberToCommasKLC(buyIn, true)}</Text>
                   </View>
                   <Text style={styles.CardInfoDescText}>Total Buy-in</Text>
                 </View>
                 <View style={styles.TextInfoWrapper}>
                   <View style={[styles.RowCenter, styles.RightAlign]}>
-                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)} ({store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})</Text>
+                    <Text style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</Text>
                     <SVG/>
                   </View>
                   <Text style={styles.CardInfoDescText}>Profit/Loss</Text>

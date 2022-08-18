@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { ImageStyle } from 'react-native-fast-image'
+import { ImageStyle } from '../custom-fast-image'
 
 export const styles = StyleSheet.create({
   Container: {

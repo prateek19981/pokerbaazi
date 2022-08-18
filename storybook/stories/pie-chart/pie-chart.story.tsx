@@ -1,6 +1,5 @@
 import React from 'react'
 import { View } from 'react-native'
-import { storiesOf } from '@storybook/react-native'
 
 import { PieChart } from '@components'
 import { translate } from '@translate'
@@ -9,7 +8,7 @@ import { colors } from '@theme'
 import { Story, UseCase } from '../../views'
 import { styles } from './pie-chart.styles'
 
-storiesOf('Pie Chart', module).add('Pie Chart', () => {
+export const PieChartStory = () => {
 
   const chartData = [
     {
@@ -56,4 +55,4 @@ storiesOf('Pie Chart', module).add('Pie Chart', () => {
       </Story>
     </View>
   )
-})
+}

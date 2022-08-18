@@ -1,15 +1,33 @@
-require('./stories/check-services/check-services.story')
-require('./stories/all-components/all-components.story')
-require('./stories/table-animations/table-animations.story')
-require('./stories/table-tabs/table-tabs.story')
-require('./stories/swipe-modals/swipe-modals.story')
-require('./stories/card-icon-decks/card-icon-decks.story')
-require('./stories/function-tests/function-tests.story')
-require('./stories/audio-recorder-player/audio-recorder-player.story')
-require('./stories/reminder/reminder.story')
-require('./stories/pie-chart/pie-chart.story')
-require('./stories/cylindrical-progress-bar/cylindrical-progress-bar.story')
-require('./stories/cylindrical-progress-bar-wrapper/cylindrical-progress-bar-wrapper.story')
-require('./stories/get-installed-apps/get-installed-apps.story')
-require('./stories/truecaller-auth/truecaller-auth.story')
-require('./stories/circular-tabs/circular-tabs.story')
+import {
+  AllComponentsStory,
+  AudioRecorderPlayerStory,
+  CardIconDecksStory,
+  CheckServicesStory,
+  CylindricalProgressBarStory,
+  CylindricalProgressBarWrapperStory,
+  FormattingFunctionsStory,
+  GetInstalledAppsStory,
+  PieChartStory,
+  ReminderStory,
+  SwipeModalsStory,
+  TableAnimationsStory,
+  TableTabsStory,
+  TruecallerAuthStory,
+} from './stories'
+
+export const Stories = [
+  { name: "All Components", component: AllComponentsStory },
+  { name: "Audio Recorder Player", component: AudioRecorderPlayerStory },
+  { name: "Card Icon Decks", component: CardIconDecksStory },
+  { name: "Check Services", component: CheckServicesStory },
+  { name: "Cylindrical Progress Bar", component: CylindricalProgressBarStory },
+  { name: "Cylindrical Progress Bar Wrapper", component: CylindricalProgressBarWrapperStory },
+  { name: "Formatting Functions", component: FormattingFunctionsStory },
+  { name: "Get Installed Apps", component: GetInstalledAppsStory },
+  { name: "Pie Chart", component: PieChartStory },
+  { name: "Swipe Modals", component: SwipeModalsStory },
+  { name: "Table Animations", component: TableAnimationsStory },
+  { name: "Table Tabs", component: TableTabsStory },
+  { name: "Truecaller Auth", component: TruecallerAuthStory },
+  { name: "Reminder", component: ReminderStory },
+]

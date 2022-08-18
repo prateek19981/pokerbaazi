@@ -1,10 +1,10 @@
 import React from 'react'
-import { Story, UseCase } from '../../views'
-import { storiesOf } from '@storybook/react-native'
+
 import { UserHandStats } from '@components'
 
-storiesOf('Cylindrical Progress Bar Wrapper', module).add('Cylindrical Progress Bar Wrapper', () => {
+import { Story, UseCase } from '../../views'
 
+export const CylindricalProgressBarWrapperStory = () => {
   return (
     <Story>
       <UseCase text="Cylindrical Vertical Progress Bar Wrapper">
@@ -12,4 +12,4 @@ storiesOf('Cylindrical Progress Bar Wrapper', module).add('Cylindrical Progress 
       </UseCase>
     </Story>
   )
-})
+}

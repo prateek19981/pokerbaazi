@@ -3,8 +3,8 @@
   package="com.baazigames.pokerbaazi">
 
 
-  <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove"/>
-  <uses-permission android:name="android.permission.READ_SMS" tools:node="remove"/>
+<!--  <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove"/>-->
+<!--  <uses-permission android:name="android.permission.READ_SMS" tools:node="remove"/>-->
 
   <uses-permission android:name="android.permission.INTERNET" />
   <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -39,24 +39,13 @@
     android:roundIcon="@mipmap/ic_launcher"
     android:supportsRtl="false"
     android:theme="@style/AppTheme"
-    android:usesCleartextTraffic="true"
     tools:ignore="GoogleAppIndexingWarning"
-    tools:replace="android:supportsRtl,android:allowBackup, android:usesCleartextTraffic"
+    tools:replace="android:supportsRtl,android:allowBackup,android:usesCleartextTraffic"
+    android:usesCleartextTraffic="false"
     tools:targetApi="28"
     >
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
-    <meta-data
-      android:name="expo.modules.updates.EXPO_SDK_VERSION"
-      android:value="38.0.0" />
-    <meta-data
-      android:name="expo.modules.updates.ENABLED"
-      android:value="true" />
-    <meta-data
-      android:name="expo.modules.updates.EXPO_UPDATES_CHECK_ON_LAUNCH"
-      android:value="ALWAYS" />
-    <meta-data
-      android:name="expo.modules.updates.EXPO_UPDATES_LAUNCH_WAIT_MS"
-      android:value="0" />
+
     <meta-data
       android:name="com.facebook.sdk.ApplicationId"
       android:value="@string/facebook_app_id" />
@@ -152,12 +141,11 @@
       android:name="androidx.core.content.FileProvider"
       android:authorities="${applicationId}.provider"
       android:exported="false"
-      android:grantUriPermissions="true"
-      tools:replace="android:authorities">
+      android:grantUriPermissions="true">
       <meta-data
         android:name="android.support.FILE_PROVIDER_PATHS"
         android:resource="@xml/filepaths"
-        tools:replace="android:resource" />
+        tools:replace="android:resource"/>
     </provider>
 
     <!-- Define a FacebookContentProvider for sharing content over facebook app -->
@@ -167,13 +155,16 @@
       android:exported="true"
     />
 
-    <receiver android:name="com.baazigames.pokerbaazi.UpdateReceiver">
+    <receiver android:name="com.baazigames.pokerbaazi.UpdateReceiver" android:exported="true">
       <intent-filter>
         <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
       </intent-filter>
     </receiver>
 
-    <service android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService">
+    <service
+      android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService"
+      android:exported="true"
+      >
       <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT"/>
       </intent-filter>

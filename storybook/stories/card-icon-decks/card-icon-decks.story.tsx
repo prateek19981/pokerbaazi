@@ -1,7 +1,9 @@
-import * as React from 'react'
-import { storiesOf } from '@storybook/react-native'
-import { Story, UseCase } from '../../views'
+import React from 'react'
+
 import { IconCard } from '@components'
+
+import { Story, UseCase } from '../../views'
+
 import { styles } from './card-icon-decks.styles'
 
 const createDeck = (deck) => {
@@ -14,16 +16,14 @@ const createDeck = (deck) => {
   return result
 }
 
-declare const module
-
-storiesOf('Poker Story', module).add('Card Icon Decks', () => {
+export const CardIconDecksStory = () => {
   return (
     <Story>
       <UseCase text="Line Cards Deck" style={styles.Container}>
-        {createDeck('line').map((item, index) => (
-          <IconCard key={item.card} {...item} style={styles.Card}/>
-        ))}
+        {
+          createDeck('line').map((item) => <IconCard key={item.card} {...item} style={styles.Card}/>)
+        }
       </UseCase>
     </Story>
   )
-})
+}

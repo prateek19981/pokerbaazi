@@ -17,7 +17,6 @@ import { styles } from './truecaller-auth.styles'
 interface TruecallerAuthProps {
   onSubmit?: (userData: Record<string, string | null | number | undefined>) => void
   showProfile?: boolean,
-  errorStatus: boolean
 }
 
 export enum TRUECALLER_ERROR_CODES {

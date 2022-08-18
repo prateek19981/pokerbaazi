@@ -1,5 +1,6 @@
 export const ftdHomeTileConfig = {
   homeBannerOrder: 1.3,
-  showBannerOnHome: true,
+  showBannerOnHome: false,
+  showBannerOnCashier: true,
   key: "FTD_HOME_TILE"
 }

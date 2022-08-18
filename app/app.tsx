@@ -4,10 +4,10 @@ import { NavigationContainer, NavigationContainerRef } from '@react-navigation/n
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { AppearanceProvider } from 'react-native-appearance'
-
-import { initFonts, initIcons, initTheme } from '@theme'
+import { useKeepAwake } from 'expo-keep-awake'
 
 import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, ScreenshotShareModal, Toaster } from '@components'
+import { initFonts, initIcons, initTheme } from '@theme'
 import { canExit, RootNavigator } from '@navigation'
 import { AppStarter, NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -31,8 +31,10 @@ import { translate } from '@translate'
 
 import { LoginErrorModal } from './components/error-login'
 import { IntroScreenRef } from './screens/app-starter/app-starter.props'
+import { GestureHandlerRootView } from 'react-native-gesture-handler'
 
 ReactScreens.enableScreens()
+const GestureRootViewStyle = { flex: 1 }
 
 const APP_VERSION_KEY = 'APP_VERSION'
 
@@ -63,12 +65,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   setRootNavigation(appNavRef)
   useBackButtonHandler(appNavRef, canExit)
+  useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
     if (!store) return
 
     const appState = appStateRef.current
-    console.log({ appState, nextAppState })
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
 
       await store.setAppMinimized(false)
@@ -84,6 +86,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }).current
 
   const appInitialize = async () => {
+    await Storage.migrateFromAsyncStorage()
     rootTheme = rootThemeRef.current = await initTheme()
     store = rootStoreRef.current = await initStore()
 
@@ -346,27 +349,30 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     // Get initial navigation state from AsyncStorage.
     const initialState = store.initialNavState()
 
-    // noinspection RequiredAttributes
     return (
-      <AppearanceProvider>
-        <RootStoreProvider value={store}>
-          <CustomThemeProvider>
-            <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              {canRenderNav && (
-                <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
-                  <RootNavigator />
-                </NavigationContainer>
-              )}
-              <Toaster />
-              <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
-              <NetworkLogs/>
-              <LoginErrorModal ref={loginErrorModalRef} />
-              <ScreenshotShareModal ref={screenshotShareModalRef} />
-              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
-            </CustomSafeAreaAssets.SafeAreaProvider>
-          </CustomThemeProvider>
-        </RootStoreProvider>
-      </AppearanceProvider>
+      <GestureHandlerRootView style={GestureRootViewStyle}>
+        <AppearanceProvider>
+          <RootStoreProvider value={store}>
+            <CustomThemeProvider>
+              <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                {
+                  canRenderNav && (
+                    <NavigationContainer ref={appNavRef} initialState={initialState} onStateChange={store.onNavStateChange}>
+                      <RootNavigator />
+                    </NavigationContainer>
+                  )
+                }
+                <Toaster />
+                <AppStarter ref={starterRef} onRendered={handleStarterRendered} onUpdateLaterPress={startApp} onRetryPress={performInitialChecks} />
+                <NetworkLogs/>
+                <LoginErrorModal ref={loginErrorModalRef} />
+                <ScreenshotShareModal ref={screenshotShareModalRef} />
+                <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
+              </CustomSafeAreaAssets.SafeAreaProvider>
+            </CustomThemeProvider>
+          </RootStoreProvider>
+        </AppearanceProvider>
+      </GestureHandlerRootView>
     )
 
   }, [isLoggedIn, canRenderApp, canRenderNav])

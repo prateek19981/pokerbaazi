@@ -5,13 +5,11 @@ export const styles = StyleSheet.create({
   Container: {
     paddingHorizontal: 13,
     paddingVertical: 13,
-    borderWidth: 1,
-    borderColor: colors.palette.black02
+    backgroundColor: colors.palette.blue2SK
   } as ViewStyle,
 
   InnerContainer: {
     flexDirection: 'row',
-    alignContent: 'center',
     justifyContent: 'space-between',
   } as ViewStyle,
 
@@ -36,7 +34,7 @@ export const styles = StyleSheet.create({
   Title: {
     fontSize: 16,
     fontFamily: fonts.medium,
-    lineHeight: 20
+    lineHeight: 24
   } as TextStyle,
 
   QuestionCount: {

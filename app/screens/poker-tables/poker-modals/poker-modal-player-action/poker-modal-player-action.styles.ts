@@ -3,9 +3,10 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { actionBottomPlacement } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { ImageStyle } from 'react-native-fast-image'
 
-const BUTTON_MARGIN_H = 10 * Device.tableScale
 const CONTAINER_PADDING_H = 10 * Device.tableScale
+const AOF_BUTTON_WIDTH = 128
 
 export const styles = StyleSheet.create({
   Container: {
@@ -55,63 +56,35 @@ export const styles = StyleSheet.create({
 
   AofContainer: {
     display: 'none',
-    width: Device.screenWidth,
-    position: 'relative',
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
-    paddingHorizontal: CONTAINER_PADDING_H,
   },
 
   AofSubContainer: {
     flex: 1,
-  } as ViewStyle,
-
-  ButtonCommonAofFoldBorder: {
-    backgroundColor: colors.palette.redCCC,
-  } as ViewStyle,
-
-  ButtonCommonAofAllinBorder: {
-    backgroundColor: colors.palette.greenBB,
+    width: AOF_BUTTON_WIDTH,
+    height: 48,
   } as ViewStyle,
 
   ButtonCommonAof: {
-    width: (Device.screenWidth - (2 * CONTAINER_PADDING_H) - (4 * BUTTON_MARGIN_H)) / 2,
-    height: 54,
+    width: '100%',
+    height: '100%',
     position: 'absolute',
     bottom: 0,
-    marginHorizontal: BUTTON_MARGIN_H,
-    justifyContent: 'center',
-    alignContent: 'center',
-    alignItems: 'center',
-    borderRadius: 10,
-    backgroundColor: colors.palette.redA8,
-  } as ViewStyle,
+  } as ImageStyle,
+
+  ButtonCommonAofShadow: {
+    height: 8,
+    transform: [{ translateY: 6 }]
+  } as ImageStyle,
 
   ButtonAofFold: {
-    backgroundColor: colors.palette.redAE3,
-    borderColor: colors.palette.redCCC,
-    borderWidth: 2,
-  } as ViewStyle,
+
+  } as ImageStyle,
 
   ButtonAofAllin: {
-    backgroundColor: colors.palette.green04,
-    borderColor: colors.palette.greenBB,
-    borderWidth: 2,
-  } as ViewStyle,
 
-  TextCommonAof: {
-    color: colors.palette.white,
-    fontFamily: fonts.medium,
-    fontSize: 20,
-  } as TextStyle,
-
-  TextAofFold: {
-
-  } as TextStyle,
-
-  TextAofAllin: {
-
-  } as TextStyle,
+  } as ImageStyle,
 })

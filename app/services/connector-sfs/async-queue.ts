@@ -39,12 +39,12 @@ export default class AsyncQueue extends Queue {
   async dequeue() {
     Logger.log(`Value of pending promise dequeue start - ${this.pendingPromise}`)
     Logger.log(`RoomId - ${this.items
-      .map((id) => id.roomId)
+      .map((id) => id?.roomId)
       .join(', ')}\``)
     if (this.pendingPromise) return false
 
     const item = this._dequeue()
-    Logger.log(`Dequeued item -${item.roomId}`)
+    Logger.log(`Dequeued item -${item?.roomId}`)
 
     if (!item) return false
 
