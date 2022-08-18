@@ -148,7 +148,7 @@ export const useGameTests = (points: PlayerPoints, blocks, table?: PokerTableVie
       table && table.setShiftSeats(1)
 
       await Promise.all([
-        blocks.dealCards.current.resetPercentage(),
+        blocks.dealCards.current.hidePercentage(),
         ...blocks.emoji?.current?.getAll().map(emoji => emoji.hide()) as any [],
         ...blocks.chatBubble.current?.getAll().map(bubble => bubble.hide()) as any []
       ])
