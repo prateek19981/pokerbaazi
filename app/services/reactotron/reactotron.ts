@@ -1,9 +1,8 @@
 import Tron from 'reactotron-react-native'
-import { RootStore } from '@models'
-import { onSnapshot } from 'mobx-state-tree'
 import { mst } from 'reactotron-mst'
 
 import { Device, RootNavigation, Storage } from '@utils'
+import { RootStore } from '@models'
 
 import { DEFAULT_REACTOTRON_CONFIG, ReactotronConfig } from './reactotron-config'
 import { Logger } from '@baazi-games/rn-services-logger'
@@ -26,8 +25,6 @@ declare global {
 export class Reactotron {
   config: ReactotronConfig
 
-  rootStore: any
-
   /**
    * Create the Reactotron service.
    *
@@ -47,38 +44,59 @@ export class Reactotron {
     }
   }
 
-  /**
-   * Hook into the root store for doing awesome state-related things.
-   *
-   * @param rootStore The root store
-   * @param initialData Data to initially import into the store
-   */
-  setRootStore(rootStore: any, initialData: any) {
-    if (Device.isDebug) {
-      rootStore = rootStore as RootStore // typescript hack
-      this.rootStore = rootStore
+  private setupMSTStore(rootStore) {
+    // ignore some chatty `mobx-state-tree` actions
+    const RX = /postProcessSnapshot|@APPLY_SNAPSHOT/
+    // hookup mobx-state-tree middleware
+    Tron.use(mst({ filter: event => RX.test(event.name) === false }))
 
-      const { initial, snapshots } = this.config.state
-      const name = 'ROOT STORE'
+    Tron.trackMstNode(rootStore)
+  }
 
-      // logging features
-      if (initial) {
-        Logger.tron.display({ name, value: initialData, preview: 'Initial State' })
-      }
-      // log state changes?
-      if (snapshots) {
-        onSnapshot(rootStore, snapshot => {
-          Logger.tron.display({ name, value: snapshot, preview: 'New State' })
-        })
-      }
-      Logger.tron.trackMstNode(rootStore)
+  private setupCommands() {
+
+    // Prevent registering custom commands twice and therefore
+    // getting Logger warnings from Reactotron.
+    //
+
+    if (!Tron['customCommands'].length) {
+      Tron.onCustomCommand({
+        title: 'Reset Root Store',
+        description: 'Resets the MST store',
+        command: 'resetStore',
+        handler: async () => {
+          Logger.tron.log('resetting store')
+          await Storage.clear()
+        },
+      })
+
+      Tron.onCustomCommand({
+        title: 'Reset Navigation State',
+        description: 'Resets the navigation state',
+        command: 'resetNavigation',
+        handler: () => {
+          Logger.tron.log('resetting navigation state')
+          RootNavigation.resetRoot({ routes: [] })
+        },
+      })
+
+      Tron.onCustomCommand({
+        title: 'Go Back',
+        description: 'Goes back',
+        command: 'goBack',
+        handler: () => {
+          Logger.tron.log('Going back')
+          RootNavigation.goBack()
+        },
+      })
     }
+
   }
 
   /**
-   * Configure reactotron based on the the config settings passed in, then connect if we need to.
+   * Configure reactotron based on the config settings passed in, then connect if we need to.
    */
-  async setup() {
+  async setup(rootStore: RootStore) {
     // only run this in dev... metro bundler will ignore this block: 🎉
     if (Device.isDebug) {
       // configure reactotron
@@ -87,63 +105,15 @@ export class Reactotron {
         host: this.config.host,
       })
 
-      // // hookup middleware
-      // if (this.config.useAsyncStorage) {
-      //   Tron.setAsyncStorageHandler(Storage.getStorage())
-      // }
-      // // eslint-disable-next-line react-hooks/rules-of-hooks
-      // Tron.useReactNative({
-      //   asyncStorage: this.config.useAsyncStorage ? undefined : false,
-      // })
+      // eslint-disable-next-line react-hooks/rules-of-hooks
+      Tron.useReactNative({})
 
-      // ignore some chatty `mobx-state-tree` actions
-      const RX = /postProcessSnapshot|@APPLY_SNAPSHOT/
-
-      // hookup mobx-state-tree middleware
-      Tron.use(
-        mst({
-          filter: event => RX.test(event.name) === false,
-        }),
-      )
+      this.setupMSTStore(rootStore)
 
       // connect to the app
       Tron.connect()
 
-      // Prevent registering custom commands twice and therefore
-      // getting Logger warnings from Reactotron.
-      //
-
-      if (!Tron['customCommands'].length) {
-        Tron.onCustomCommand({
-          title: 'Reset Root Store',
-          description: 'Resets the MST store',
-          command: 'resetStore',
-          handler: async () => {
-            Logger.tron.log('resetting store')
-            await Storage.clear()
-          },
-        })
-
-        Tron.onCustomCommand({
-          title: 'Reset Navigation State',
-          description: 'Resets the navigation state',
-          command: 'resetNavigation',
-          handler: () => {
-            Logger.tron.log('resetting navigation state')
-            RootNavigation.resetRoot({ routes: [] })
-          },
-        })
-
-        Tron.onCustomCommand({
-          title: 'Go Back',
-          description: 'Goes back',
-          command: 'goBack',
-          handler: () => {
-            Logger.tron.log('Going back')
-            RootNavigation.goBack()
-          },
-        })
-      }
+      this.setupCommands()
 
       // clear if we should
       if (this.config.clearOnLoad) {
@@ -151,4 +121,5 @@ export class Reactotron {
       }
     }
   }
+
 }

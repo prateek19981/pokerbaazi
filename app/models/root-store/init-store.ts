@@ -18,10 +18,8 @@ const ROOT_STATE_STORAGE_KEY = 'root'
  * models that get created later. This is how we loosely couple things
  * like events between models.
  */
-export async function createEnvironment() {
-  const env = new Environment()
-  await env.setup()
-  return env
+export const createEnvironment = () => {
+  return new Environment()
 }
 
 let rootStore: RootStore
@@ -92,7 +90,7 @@ function migrateBetOptions(betOptions:Array<{isSelected:boolean, label:string, v
 export async function initStore() {
   if (!rootStore) {
     let dataFromStorage
-    const env = await createEnvironment()
+    const env = createEnvironment()
 
     try {
       dataFromStorage = (await Storage.load(ROOT_STATE_STORAGE_KEY, false)) as RootStore
@@ -112,6 +110,7 @@ export async function initStore() {
         }
       }
       rootStore = RootStoreModel.create(dataFromStorage, env)
+      await env.setup(rootStore)
 
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)
