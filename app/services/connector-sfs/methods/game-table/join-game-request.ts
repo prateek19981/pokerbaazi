@@ -5,35 +5,41 @@ import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 async function processJoinTable(this: SfsConnector, response) {
-  // {
-  //    "tablesToJoin": [
-  //      {
-  //        "tableName": "AllinFold Test Config2 126",
-  //        "serverAddress": "3.6.194.29:8081;3.6.194.29:9934",
-  //        "isJoinSimilartable": false,
-  //        "previousTableName": null,
-  //        "miniGameTypeId": 0,
-  //        "uniquePlayerId": 0
-  //      }
-  //    ]
-  //  }
-  const result = {
-    zoomTable: null,
-    error: null,
+  try {
+    if (response.tablesToJoin.length) {
+      response.tablesToJoin.forEach(table => {
+        const result = {
+          zoomTable: null,
+          error: null,
+        }
+        const uniquePlayerId = Date.now()
+
+        result.zoomTable = {
+          uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
+          startingPlayerChips: parseFloat('0'),
+          isSitOutDummyTable: false,
+          isSuccess: true,
+          lobbyId: 12,
+          isZoom: false,
+          id: String(uniquePlayerId) + uuid(),
+          roomId: table.tableName,
+          serverAddress: table.serverAddress || '',
+          newGameEngine: true,
+          gameId: table.miniGameTypeId || 1,
+          zoomConfigId: 30000,
+          isDummy: false,
+        }
+        this.fireLobbyDataEvent('zoom-go-to-table', result)
+      })
+
+    }
+  } catch (e) {
+    console.error(e, 'Join Game Request')
   }
 
-  result.zoomTable = {
-    roomId: response.tableName,
-    serverAddress: response.serverAddress,
-    uniquePlayerId: response.uniquePlayerId,
-    previousTableName: response.previousTableName,
-    startingPlayerChips: response.playerChips || 0,
-  }
-  this.fireLobbyDataEvent('zoom-go-to-table', result)
 }
 
 async function processJoinGame(this: SfsConnector, response) {
-  // {"uniquePlayerId":0,"playerChips":null,"isSuccess":true,"message":null,"errorCode":0}
   const result = {
     zoomTable: null,
     errorCode: null,
@@ -60,7 +66,7 @@ async function processJoinGame(this: SfsConnector, response) {
     result.message = response.message
   }
 
-  this.fireLobbyDataEvent('join-zoom-game', result)
+  // this.fireLobbyDataEvent('join-zoom-game', result)
 
   return result
 }

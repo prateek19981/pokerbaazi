@@ -599,7 +599,7 @@ const zoomTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount, gameType) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-
+    self.rootStore.setZoomLobbyConnector(sfsConnector, config.SFS_SERVER.address)
     yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
   })
 })
