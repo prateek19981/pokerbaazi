@@ -1,6 +1,6 @@
 import { getCommonParams } from '../oauth-params'
 import { trackEventBranchLogin, trackEventBranchRegistration } from './branch-events'
-import { trackCustomEventFirebase, trackEventFirebaseLogin, trackEventFirebaseRegistration, trackScreenViewFirebase } from './firebase-events'
+import { trackEventFirebaseLogin, trackEventFirebaseRegistration, trackScreenViewFirebase } from './firebase-events'
 import { trackEventShieldLogin, trackEventShieldRegistration } from './shield-events'
 import { trackEventCleverTap, trackEventCleverTapOnBoard, trackEventCleverTapRegistration } from './clervertap-events'
 import { trackCustomEventFB } from './facebook-events'
@@ -17,7 +17,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
   trackEventBranchRegistration(userId, username, signUpCode, method, deviceParams)
   trackEventFirebaseRegistration(userId, username, signUpCode, method, deviceParams, screenId)
   trackEventShieldRegistration(userId, username, signUpCode, method, deviceParams)
-  trackEventCleverTapRegistration(userId, username, user, signUpCode)
+  trackEventCleverTapRegistration(userId, username, user, signUpCode, method)
   trackCustomEventFB(TRACK_EVENTS.REGISTRATION, { userNickname: username, userId })
 
   if (method === translate(SignInMethods.SignInTrueCaller)) {
@@ -32,6 +32,11 @@ export const trackEventLogin = async (userId, username, user, method) => {
   trackEventFirebaseLogin(userId, username, method, user, deviceParams)
   trackEventShieldLogin(userId, username, method, user, deviceParams)
   trackEventCleverTapOnBoard(userId, username, user)
+  trackEventCleverTap(TRACK_EVENTS.LOGIN, { userNickname: username, userId }, {
+    LOGIN_VIA_CHANNEL: method,
+    USERID: userId,
+    USERNAME: username
+  }, false)
 
   if (method === translate(SignInMethods.SignInTrueCaller)) {
     trackEventCleverTap(TRACK_EVENTS.TRUECALLER_LOGIN_SUCCESSFUL, { userNickname: username, userId, isLoggedIn: true })

@@ -33,14 +33,15 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
 }
 
-export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string) => {
+export const trackEventCleverTapRegistration = async (userId: string|number, username: string, user: any, signUpCode?: string, method?: string) => {
   const onBoardData: any = {
     Identity: userId,
     Name: username,
     Email: user?.email || '',
     Phone: user?.phoneNumber || '',
     signUpCode: signUpCode || '',
-    medium: 'App'
+    medium: 'App',
+    source: method || ''
   }
 
   CleverTap.onUserLogin(onBoardData)
@@ -54,7 +55,7 @@ export const trackEventCleverTapRegistration = async (userId: string|number, use
     ON_BOARDING_MEDIUM: onBoardData.medium,
     MODE: '',
     CHANNEL: '',
-    SOURCE: '',
+    SOURCE: onBoardData.source,
     LANDING_PAGE_URL: '',
   }
   trackEventCleverTap(TRACK_EVENTS.SIGNUP_SUCCESS, { userNickname: username, userId: userId }, eventProps, false)

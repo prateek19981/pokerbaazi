@@ -54,6 +54,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   const reserveSeatMsgRef = useRef<TextInput>(null)
   const balanceTextRef = useRef<TextInput>(null)
   const balanceTextErrorRef = useRef<TextInput>(null)
+  const balanceContainerRef = useRef<View>(null)
   const addCashButtonRef = useRef<View>(null)
   const closeButtonRef = useRef<View>(null)
   const sliderRef = useRef(null)
@@ -156,6 +157,10 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
   }).current
 
+  const hideBalanceContainer = useRef((hide:boolean) => {
+    balanceContainerRef.current?.setNativeProps({ display: hide ? 'none' : 'flex' })
+  }).current
+
   const setSliderValue = useRef((value: number) => {
     if (inputRef.current && buyInData.sliderContent) {
       setSliderContent(value)
@@ -255,6 +260,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     setBalance,
     setMessageCode,
     setPromoBalanceText,
+    hideBalanceContainer
   }))
 
   return (
@@ -291,7 +297,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
             <View style={styles.ContentContainer}>
               <View style={styles.AddCashProgressContainer}>
                 <View>
-                  <View style={styles.BalanceContainer}>
+                  <View style={styles.BalanceContainer} >
                     <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
                     <TextInput
                       ref={balanceTextRef}
@@ -368,7 +374,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
             </View>
           </View>
           <View ref={errorTrueRef} style={styles.BuyinErrorMessageContainer}>
-            <View style={styles.ErrorBalanceContainer}>
+            <View style={styles.ErrorBalanceContainer} ref={balanceContainerRef}>
               <Text style={styles.Balance}>{translate('pokerTable.balance')}: </Text>
               <TextInput
                 ref={balanceTextErrorRef}
@@ -505,6 +511,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     if (userStake || userStake === 0) {
       buyInModalRef.current?.setBalance(userStake)
+      buyInModalRef.current?.hideBalanceContainer(false)
+    } else {
+      buyInModalRef.current?.hideBalanceContainer(true)
     }
 
     buyInModalRef.current?.setReserveSeatMessage(reserveSeatMessage || '')
