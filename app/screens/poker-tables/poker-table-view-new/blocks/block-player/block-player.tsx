@@ -106,13 +106,17 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         { translateX: coords.translateX },
         { translateY: coords.translateY },
         { translateY: 15 * Device.tableScale },
-        { scale: scaleValue * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
+        { scale: scaleValue },
       ],
     }
   })
 
   const playerStyle = useAnimatedStyle(() => {
+
     return {
+      transform: [
+        { scale: interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
+      ],
       opacity: visibilityProgress.value,
     }
   })
