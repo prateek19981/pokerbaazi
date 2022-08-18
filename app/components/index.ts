@@ -77,6 +77,7 @@ export * from './how-to-play-tile-view'
 export * from './leaderboard-daily-winnings'
 export * from './ftd-bonus-tile-view'
 export * from './update-username-tile-view'
+export * from './custom-horizontal-list'
 
 export * from './poker-school-bottom-list-modal'
 export * from './poker-school-quiz-card'

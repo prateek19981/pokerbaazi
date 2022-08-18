@@ -14,13 +14,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  ShimmerContainer: {
+  Shimmer: {
     marginHorizontal: 16,
     marginVertical: 8,
     height: 130,
     width: 200,
     marginBottom: 16,
     borderRadius: 12,
+  } as ViewStyle,
+
+  ShimmerContainer: {
+    flexDirection: 'row'
   } as ViewStyle,
 
   FooterContainer: {

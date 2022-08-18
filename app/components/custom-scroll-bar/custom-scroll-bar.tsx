@@ -16,10 +16,8 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
     containerHeight = 4,
     indicatorColor = colors.scrollIndicatorColor,
     backgroundColor = colors.scrollIndicatorBackgroundColor,
-    borderRadius = 100
+    borderRadius = 100,
   } = props
-
-  const difference = Math.abs(wholeWidth - visibleWidth)
 
   return (
     <View style={{
@@ -34,12 +32,23 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
         borderRadius,
         width: indicatorWidth,
         transform: [{
-          translateX: indicator.interpolate({
-            inputRange: [0, difference],
-            outputRange: [0, containerWidth - indicatorWidth],
-            extrapolate: 'clamp'
-          })
-        }]
+          translateX: Animated.multiply(
+            containerWidth - indicatorWidth, // const indicator scroll length
+            Animated.divide( // scrolling progress: 0 .. 1
+              indicator,
+              Animated.add(0.1, // added  to handle the case where wholeWidth and visibleWidth are equal
+                Animated.subtract( // dynamic content scroll length
+                  wholeWidth,
+                  visibleWidth
+                )
+              )
+            ).interpolate({ // clamp
+              inputRange: [0, 1],
+              outputRange: [0, 1],
+              extrapolate: 'clamp',
+            }),
+          ),
+        }],
       }} />
     </View>
   )

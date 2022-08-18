@@ -1,15 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const HOME_BANNERS_MARGIN_H = 16
 
-// const viewportWidth = Device.screenWidth
 const viewportHeight = Device.screenHeight
 
-// const BACKGROUND_IMAGE_ASPECT_RATIO = 375 / 812
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
-// const BACKGROUND_IMAGE_HEIGHT = BACKGROUND_IMAGE_WIDTH / BACKGROUND_IMAGE_ASPECT_RATIO
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TableRoundButton: {
@@ -234,5 +231,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CancelButtonText: {
     color: colors.palette.grey646,
-  } as TextStyle
+  } as TextStyle,
+
+  NudgeContainer: {
+    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+  } as ViewStyle
 })

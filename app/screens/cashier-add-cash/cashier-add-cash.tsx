@@ -1,19 +1,19 @@
 import React, { useCallback, useEffect, useState, useRef } from 'react'
-import { Animated, FlatList, Keyboard, ScrollView, Text, View } from 'react-native'
+import { Keyboard, ScrollView, Text, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomImage, CustomScrollBar, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
+import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { Icon, useTheme } from '@theme'
 import { SNACKBAR_STATUS } from '@constants'
+import { config } from '@config'
 
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
-import { config } from '@config'
 import { Loader } from './components/loader/loader'
 
 const ScreenId = 'Cashier.AddCash'
@@ -21,8 +21,6 @@ const ScreenId = 'Cashier.AddCash'
 export interface LobbyAddCashScreenProps {
   route
 }
-
-const AnimatedFlatList = Animated.createAnimatedComponent(FlatList)
 
 const UserNameInput = () => {
   const store = useStores()
@@ -249,10 +247,6 @@ const AddCashView = observer(({ amount }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const indicator = new Animated.Value(0)
-  const [wholeWidth, setWholeWidth] = useState(0)
-  const [visibleWidth, setVisibleWidth] = useState(Device.screenWidth)
-
   const { allPromoCards } = store.PromoCardStore
   const { appliedDepositCode } = store.PaymentStore
   const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
@@ -304,29 +298,13 @@ const AddCashView = observer(({ amount }: any) => {
                 </View>
               </CustomTouchableOpacity>
             </View>
-            <View style={styles.FeaturedCarouselContainer}>
-              <AnimatedFlatList
-                data={featuredPromoCards}
-                renderItem={renderWelcomeCarousel}
-                horizontal={true}
-                contentContainerStyle={styles.FeaturedOffersContainer}
-                showsHorizontalScrollIndicator={false}
-                showsVerticalScrollIndicator={false}
-                onContentSizeChange={(width) => { setWholeWidth(width) }}
-                onLayout={({ nativeEvent: { layout: { width } } }) => setVisibleWidth(width)}
-                scrollEventThrottle={16}
-                onScroll={Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true })}
-              />
-              {featuredPromoCards?.length > 1 && (
-                <CustomScrollBar
-                  indicator={indicator}
-                  visibleWidth={visibleWidth}
-                  wholeWidth={wholeWidth}
-                  containerWidth={50}
-                  indicatorWidth={15}
-                />
-              )}
-            </View>
+            <CustomHorizontalList
+              data={featuredPromoCards}
+              renderItem={renderWelcomeCarousel}
+              containerStyle={styles.FeaturedCarouselContainer}
+              contentContainerStyle={styles.FeaturedOffersContainer}
+              showIndicator={featuredPromoCards?.length > 1}
+            />
           </>
         ) : (
           <OffersAndPromotionsCard/>
