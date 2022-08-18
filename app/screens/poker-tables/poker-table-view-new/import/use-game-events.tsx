@@ -19,11 +19,10 @@ import { tableDesks, tableBackgrounds } from '../assets'
 
 const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameState, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const store = useStores()
   const currentTableIndex = useRef(tableIndex)
-  const gameState = useGameState(table?.roomId)
 
   const potsRef = useRef([])
   const potsRitRef = useRef([])
