@@ -1,7 +1,7 @@
 import React, { forwardRef, Ref, useImperativeHandle } from 'react'
-import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
-import { images } from '@utils'
+import { images, Device } from '@utils'
 import { styles } from './block-rit.styles'
 import { animateTiming } from '../common/common'
 import { ReanimatedFastImage } from '../../../../../components/custom-fast-image'
@@ -10,6 +10,7 @@ import { DURATION_TYPE } from '../../poker-table-view-new.config'
 export interface BlockRitRef {
   show: (animated?: boolean) => Promise<void>
   hide: (animated?: boolean) => Promise<void>
+  reset: (animation?: boolean) => Promise<void>
 }
 
 export interface BlockRitProps {
@@ -27,17 +28,26 @@ export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((prop
   const containerStyle = useAnimatedStyle(() => {
     return {
       opacity: visibility.value,
+      transform: [
+        { scale: visibility.value },
+      ]
     }
   })
 
   useImperativeHandle(ref, () => ({
     show: async (animated = true) => {
+
       await animateTiming(visibility, 1, animated && { duration: DURATION.RIT_SHOW })
     },
 
     hide: async (animated = true) => {
       await animateTiming(visibility, 0, animated && { duration: DURATION.RIT_HIDE })
     },
+
+    reset: async (animation = true) => {
+      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+    },
+
   }))
 
   return (

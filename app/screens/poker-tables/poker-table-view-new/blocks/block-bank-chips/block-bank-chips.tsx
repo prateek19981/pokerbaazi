@@ -29,7 +29,7 @@ export interface BlockBankChipsRef {
   collectChips: (animation: boolean, seats: { seatId: number}[]) => Promise<void>
   updatePotsAmounts: (animation: boolean, amounts: { potsRit: number[]; pots: number[] }) => Promise<void>
   updateTotalPotAmount: (totalPotAmount: number, hidePot?: boolean) => void
-  reset: () => void
+  reset: () => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -284,8 +284,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       })
     },
 
-    reset: () => {
-      setTotalPotAmount(0, true)
+    reset: async () => {
+      await animateTiming(totalPotOpacity, 0, { duration: DURATION.RESET })
       potChips.forEach(chip => chip.reset())
       winChips.forEach(chip => {
         chip.timeline.value = 0

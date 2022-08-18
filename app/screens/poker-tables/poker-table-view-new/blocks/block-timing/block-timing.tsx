@@ -20,6 +20,7 @@ export interface BlockTimingRef {
   tick: (callback: (value: number) => void) => void
   show: (animated: boolean, seatId: number, milliseconds: number) => Promise<void>
   hide: () => Promise<void>
+  reset: (animation?: boolean) => Promise<void>
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput as ComponentClass<TextInputProps, unknown>)
@@ -128,6 +129,12 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     hide: async () => {
       finishing.value = 0
       await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
+      tickCallback.current = null
+    },
+
+    reset: async () => {
+      finishing.value = 0
+      await animateTiming(visibility, 0, { duration: DURATION.RESET })
       tickCallback.current = null
     },
 

@@ -5,8 +5,8 @@ import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { Device } from '@utils'
 
 export interface BlockOpenCardsRef {
-  open: (animation: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => void
-  reset: (animation: boolean) => void
+  open: (animation: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
+  reset: (animation: boolean) => Promise<void>
   updateCards: (frontDeckType: string, backDeckType: string) => void
 }
 
@@ -165,15 +165,17 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
     },
 
-    reset: (animate = true) => {
+    reset: async (animate = true) => {
 
       cardLength.current = 0
 
-      cardRefs.current.forEach(async card => {
-        await card.setVisibility(false, animate && { duration: DURATION.OPEN_CARDS_RESET }, BlockCardVisibilityAnimationType.Reset)
-        await card.setPosition({ x: 0, y: 0 }, false)
-        card.setCard('CB')
-      })
+      await Promise.all([
+        cardRefs.current.map(async card => {
+          await card.setVisibility(false, animate && { duration: DURATION.RESET }, BlockCardVisibilityAnimationType.Reset)
+          await card.setPosition({ x: 0, y: 0 }, false)
+          card.setCard('CB')
+        })
+      ])
     }
   }))
 

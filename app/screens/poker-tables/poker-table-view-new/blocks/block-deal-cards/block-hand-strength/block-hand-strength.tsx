@@ -15,7 +15,7 @@ export interface BlockHandStrengthVars {
 }
 
 export interface BlockHandStrengthRef {
-  reset: () => void,
+  reset: (animation?: boolean) => Promise<void>
   show: (text: string, maxWinPercent?: boolean, animation?: boolean) => Promise<void>
   hide: (animation?: boolean) => Promise<void>
 }
@@ -53,8 +53,8 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   }, [])
 
   useImperativeHandle(ref, () => ({
-    reset: () => {
-      visibilityProgress.value = 0
+    reset: async (animation = true) => {
+      await animateTiming(visibilityProgress, 0, animation && { duration: DURATION.RESET })
     },
 
     show: async (text: string, maxWinPercent = false, animation = true) => {

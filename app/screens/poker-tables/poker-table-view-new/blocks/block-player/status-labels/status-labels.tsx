@@ -48,7 +48,7 @@ export type BlockPlayerTurnsBadge = `${
   StatusLabelsType.WaitingForBlinds}`
 
 export interface StatusLabelsRef {
-  reset: () => void,
+
   getVariables?: () => StatusLabelsVars,
   showExtraBadge: (status?: BlockPlayerExtraBadge, animate?: boolean) => void
   showPlayerTurn: (status?: BlockPlayerTurnsBadge, animate?: boolean) => void,
@@ -56,6 +56,12 @@ export interface StatusLabelsRef {
   showSitout: (visibility?: boolean, animate?: boolean) => void
   updateBorder: (color?: string) => void
   setNoteVisibility: (visibility?: boolean) => void
+
+  resetNote: (animation?: boolean) => Promise<void>
+  resetSitout: (animation?: boolean) => Promise<void>
+  resetPlayerTurn: (animation?: boolean) => Promise<void>
+  resetExtraBadge: (animation?: boolean) => Promise<void>
+  reset: (animation?: boolean) => Promise<void>
 }
 
 export interface StatusLabelsProps {
@@ -147,9 +153,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   })
 
   useImperativeHandle(ref, () => ({
-    reset: () => {
-      actionProgress.value = 0
-    },
 
     getVariables: () => {
       return {
@@ -206,6 +209,47 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     setNoteVisibility: async (value = false, animate = true) => {
       await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+    },
+
+    resetNote: async (animate = true) => {
+      noteIndicatorColor.value = colors.palette.lighterGrey
+      await animateTiming(noteIndicatorValue, 0, animate && { duration: DURATION.RESET })
+    },
+
+    resetSitout: async (animate = true) => {
+      await animateTiming(sitoutProgress, 0, animate && { duration: DURATION.RESET })
+    },
+
+    resetBlackout: async (animate = true) => {
+      await animateTiming(blackoutProgress, 0, animate && { duration: DURATION.RESET })
+    },
+
+    resetPlayerTurn: async (animate = true) => {
+      await animateTiming(actionProgress, 0, animate && { duration: DURATION.RESET })
+      playerTurnValue.current = null
+    },
+
+    resetExtraBadge: async (animate = true) => {
+      await animateTiming(actionParallelProgress, 0, animate && { duration: DURATION.RESET })
+      extraBadgeValue.current = null
+    },
+
+    reset: async (animate = true) => {
+
+      const timingConfig = animate && { duration: DURATION.RESET }
+
+      await Promise.all([
+        animateTiming(actionParallelProgress, 0, timingConfig),
+        animateTiming(actionProgress, 0, timingConfig),
+        animateTiming(blackoutProgress, 0, timingConfig),
+        animateTiming(sitoutProgress, 0, timingConfig),
+        animateTiming(noteIndicatorValue, 0, timingConfig)
+      ])
+
+      extraBadgeValue.current = null
+      playerTurnValue.current = null
+      noteIndicatorColor.value = colors.palette.lighterGrey
+
     },
 
   }))

@@ -513,7 +513,7 @@ export const NewTableAnimationStory = () => {
         <Button
           title={'Reset'}
           titleStyle={styles.TableButtonTitle}
-          onPress={() => blocks.dealCards.current.resetCards(true)}
+          onPress={() => blocks.dealCards.current.reset(true)}
           buttonStyle={styles.Button}
           containerStyle={styles.ButtonContainer}
         />
@@ -769,7 +769,7 @@ export const NewTableAnimationStory = () => {
       })
     }
     const hide = () => {
-      blocks.dealCards.current.resetPercentage()
+      blocks.dealCards.current.hidePercentage()
     }
     return (
       <UseCase text="Hand Strength Cards">
@@ -1161,6 +1161,31 @@ export const NewTableAnimationStory = () => {
     )
   }
 
+  const ResetUseCase = () => {
+    const reset = () => {
+      Promise.all([
+        blocks.openCards.current?.reset(true),
+        blocks.rit.current?.reset(true),
+      ])
+    }
+
+    return (
+      <UseCase text="Reset  animation">
+
+        <View style={styles.Column}>
+          <Button
+            title="Reset"
+            titleStyle={styles.TableButtonTitle}
+            buttonStyle={styles.Button}
+            onPress={() => reset()}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+      </UseCase>
+    )
+
+  }
+
   const TableBlocks = () => {
     return (
       <CustomImageBackground source={backgroundSource} style={[styles.Table, { zIndex: -100 }]} imageStyle={{ zIndex: -100 }}>
@@ -1189,13 +1214,15 @@ export const NewTableAnimationStory = () => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <OpenCardsUseCase/>
+            <RitUseCase/>
+            <ResetUseCase/>
+            <BankUseCase/>
             <TimingUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
-            <BankUseCase/>
             <DealCardsUseCase/>
             <WinnerUseCase/>
-            <RitUseCase/>
             <OpenCardsUseCase/>
             <SeatsSpinUseCase/>
             <ChipsUseCase/>

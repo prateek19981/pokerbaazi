@@ -14,10 +14,10 @@ export interface BlockDealCardsRef {
   openCards: (animation: boolean, userSeats: any, userCurrentSeatId?: number, onFinished?: () => void) => void
   dimCards: (animation: boolean, seatId: number) => void
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
-  resetCards: (animation: boolean) => void
+  reset: (animation: boolean) => void
   removeCards: (animation: boolean, seatId: number) => void
   showPercentage: (seatId: number, text: string, maxWinPercent?: boolean) => Promise<void>,
-  resetPercentage: () => Promise<void>,
+  hidePercentage: () => Promise<void>,
   bump: (animate: boolean, seatId: any) => Promise<void>
 }
 
@@ -243,7 +243,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     removeCards: (animation = true, seatId: number) => {
-      const duration = DURATION.DEAL_CARDS_RESET
+      const duration = DURATION.DEAL_CARDS_REMOVE
       const seat = seatValues[seatId]
 
       if (!seat) return
@@ -262,8 +262,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }
     },
 
-    resetCards: async (animation = true) => {
-      const duration = DURATION.DEAL_CARDS_RESET
+    reset: async (animation = true) => {
+      const duration = DURATION.RESET
       await Promise.all(
         seatValues.map((seat) => new Promise<void>((resolve) => {
           const end = () => {
@@ -279,7 +279,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             seat.visible.value = 0
             end()
           }
-        }))
+        })
+        ).concat(
+          handStrengthRefs.current.map((percentage) => percentage.reset(animation))
+        )
       )
       dealing.value = 0
       opening.value = 0
@@ -312,7 +315,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       await percentage.show(text, maxWinPercent, animation)
     },
 
-    resetPercentage: async (animation = true) => {
+    hidePercentage: async (animation = true) => {
       await Promise.all(
         handStrengthRefs.current.map((percentage) => percentage.hide(animation))
       )

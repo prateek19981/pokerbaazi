@@ -55,7 +55,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       table.setShiftSeats(1)
 
       await Promise.all([
-        blocks.dealCards.current.resetPercentage(),
+        blocks.dealCards.current.hidePercentage(),
         ...blocks.emoji?.current?.getAll().map(emoji => emoji.hide()) as any [],
         ...blocks.chatBubble.current?.getAll().map(bubble => bubble.hide()) as any []
       ])
@@ -150,21 +150,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         return null
       }
 
-      if (variables.sitoutProgress.value || ['waitingForBlinds', 'fold'].includes(variables.playerTurnValue.current)) {
-        await playerStatus.showBlackout(false, animate)
-      }
-
-      if (variables.playerTurnValue.current !== 'waitingForBlinds') {
-        await playerStatus.showPlayerTurn(null, animate)
-      }
-
-      if (variables.extraBadgeValue.current) {
-        await playerStatus.showExtraBadge(null, animate)
-      }
-
-      if (variables.sitoutProgress.value) {
-        await playerStatus.showSitout(false, animate)
-      }
+      await Promise.all([
+        ['waitingForBlinds', 'sitOut'].includes(variables.playerTurnValue.current) && playerStatus.showBlackout(null, animate),
+        variables.sitoutProgress.value && playerStatus.showSitout(false, animate),
+        variables.extraBadgeValue.current && playerStatus.showExtraBadge(null, animate),
+        variables.playerTurnValue.current !== 'waitingForBlinds' && playerStatus.showPlayerTurn(null, animate),
+      ])
     })
 
     return Promise.all(promises)
@@ -512,22 +503,31 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           await blocks.openCards.current?.reset(false)
           modals.dealAction.current?.hide()
           modals.deal.current?.hide()
-        } else {
-          await blocks.openCards.current?.reset(true)
         }
-        await blocks.dealCards.current?.resetCards(false)
-        await blocks.userChips.current?.reset()
-        await blocks.bankChips.current?.reset()
+
+        await Promise.all([
+          blocks.openCards.current?.reset(true),
+          blocks.dealCards.current?.reset(true),
+          blocks.userChips.current?.reset(true),
+          blocks.bankChips.current?.reset(true),
+          blocks.rit.current?.reset(true),
+          blocks.timing.current?.getByIndex().reset(true),
+          Promise.all(blocks.winner.current.getAll((winner) => winner.reset(true))),
+          Promise.all(blocks.player.current.getAll().map(async (player) => {
+            const status = player.getStatus()
+            await Promise.all([
+              status.resetSitout(true),
+              status.resetPlayerTurn(true),
+              status.resetExtraBadge(true),
+              status.resetBlackout(true),
+            ])
+          }))
+        ])
+
         // blocks.player.current?.clean(false, false, true)
-        await statusClean(false, false, true)
-        await blocks.dealCards.current.resetPercentage()
         // await blocks.handStrength.current?.hide()
-        await blocks.rit.current?.hide()
-        await blocks.timing.current?.getByIndex().hide()
         // !gameState.state?.isZoomGame && blocks.timing.current?.getByIndex().hideExtraTimer()
-        await Promise.all(points.winners.map((point, winnerIndex) => {
-          return blocks.winner.current.getByIndex(winnerIndex).hide(true)
-        }))
+
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 

@@ -24,6 +24,7 @@ export interface BlockWinnerRef {
   show: (animated: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
   hide: (animated: boolean) => Promise<void>
   jump: (toSeatId: number, showImmediately?: boolean) => void
+  reset: (animation?: boolean) => Promise<void>
 }
 
 const VISIBILITY_SCALE = 0.75
@@ -115,6 +116,11 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       resetSpinningState()
     },
 
+    reset: async (animation = true) => {
+      await animateTiming(visibility, 0, animation && { duration: DURATION.RESET })
+      resetSpinningState()
+    },
+
     jump: (seatId: number, showImmediately = false) => {
       point.seatId = seatId
       if (showImmediately)
@@ -141,6 +147,7 @@ export interface BlockWinnersProps {
 
 export interface BlockWinnersRef {
   getByIndex: (winnerIndex: number) => BlockWinnerRef
+  getAll: () => BlockWinnerRef[]
 }
 
 export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<BlockWinnersRef>) => {
@@ -150,7 +157,8 @@ export const BlockWinners = forwardRef((props: BlockWinnersProps, ref: Ref<Block
   const winnerRefs = useRef<BlockWinnerRef[]>([])
 
   useImperativeHandle(ref, () => ({
-    getByIndex: (winnerIndex) => winnerRefs.current[winnerIndex]
+    getByIndex: (winnerIndex) => winnerRefs.current[winnerIndex],
+    getAll: () => winnerRefs.current,
   }))
 
   return (
