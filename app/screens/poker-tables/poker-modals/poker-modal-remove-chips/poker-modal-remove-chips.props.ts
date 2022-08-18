@@ -1,5 +1,3 @@
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-
 export interface RemoveChipsModalProps {
   removeChipsData: any
   onModalHide: () => void
@@ -7,5 +5,4 @@ export interface RemoveChipsModalProps {
 }
 
 export interface PokerModalRemoveChipsProps {
-  componentsRef: SharedComponentsRef
 }

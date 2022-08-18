@@ -39,4 +39,8 @@ export const images = {
   'poker_school_coin_card': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.webp')),
   'poker_school_heart_image': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),
   'poker_school_otp_image': getSource(require('../../screens/poker-school-guest-one-time-password/assets/poker-school-otp-image.png')),
+
+  'poker_school_thank_you_bg': getSource(require('../../screens/poker-school-video-player/assets/thank-you-bg.webp')),
+  'poker_school_freerolls_card': getSource(require('../../screens/poker-school-video-player/assets/freerolls.webp')),
+  'poker_school_practice_card': getSource(require('../../screens/poker-school-video-player/assets/practice-games.webp'))
 }
