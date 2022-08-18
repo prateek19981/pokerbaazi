@@ -17,8 +17,7 @@ export interface BlockTimingProps {
 }
 
 export interface BlockTimingRef {
-  tick: (callback: (value: number) => void) => void
-  show: (animated: boolean, seatId: number, milliseconds: number) => Promise<void>
+  show: (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
   hide: () => Promise<void>
 }
 
@@ -96,11 +95,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
-    tick: (callback: (value: number) => void) => {
-      tickCallback.current = callback
-    },
-
-    show: async (animated: boolean, seatId: number, milliseconds: number) => {
+    show: async (animated: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
 
       point.seatId = seatId
 
@@ -108,9 +103,9 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
       spinning.value = milliseconds
       finishing.value = 0
       visibility.value = 0
-      tickCallback.current = null
+      tickCallback.current = callback
 
-      await Promise.all([
+      const rrr = await Promise.all([
         animateTiming(spinning, 1000 - DURATION.TIMING_HIDE, {
           duration: milliseconds,
           easing: Easing.linear,
@@ -128,7 +123,6 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     hide: async () => {
       finishing.value = 0
       await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
-      tickCallback.current = null
     },
 
   }))
