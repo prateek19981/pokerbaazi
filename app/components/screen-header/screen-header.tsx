@@ -1,5 +1,5 @@
-import React, { memo } from 'react'
-import { StatusBar, Text, View } from 'react-native'
+import React, { memo, ReactNode } from 'react'
+import { Text, View } from 'react-native'
 import { DrawerActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -113,7 +113,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const getRightComponent = () => (
     <View style={styles.ContainerRight}>
-      {rightComponent}
+      {rightComponent as ReactNode}
     </View>
   )
 
@@ -132,13 +132,8 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   return (
     <Header
       barStyle={barStyle}
-      containerStyle={[styles.Container, Device.isAndroid && {
-        paddingTop: StatusBar.currentHeight,
-        height: 50 + StatusBar.currentHeight,
-      }, Device.isIOS && isModal && {
-        paddingTop: 0,
-        height: 60,
-      }, containerStyle]}
+      containerStyle={[styles.Container, containerStyle]}
+      edges={Device.isIOS && isModal ? ['left', 'right'] : null}
       leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
       rightComponent={getRightComponent()}
       centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}

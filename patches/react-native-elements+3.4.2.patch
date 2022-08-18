@@ -1,0 +1,50 @@
+diff --git a/node_modules/react-native-elements/dist/header/Header.d.ts b/node_modules/react-native-elements/dist/header/Header.d.ts
+index 9092ec7..dba30ca 100644
+--- a/node_modules/react-native-elements/dist/header/Header.d.ts
++++ b/node_modules/react-native-elements/dist/header/Header.d.ts
+@@ -2,6 +2,7 @@ import React from 'react';
+ import { TextStyle, StyleProp, TextProps, ViewProps, StatusBarProps, StatusBarStyle, ImageSourcePropType, ImageStyle, ViewStyle } from 'react-native';
+ import { RneFunctionComponent } from '../helpers';
+ import { IconObject } from '../icons/Icon';
++import { Edge } from 'react-native-safe-area-context/src/SafeArea.types'
+ interface HeaderIcon extends IconObject {
+     icon?: string;
+     text?: string;
+@@ -27,6 +28,7 @@ export declare type HeaderProps = ViewProps & {
+     rightContainerStyle?: StyleProp<ViewStyle>;
+     children?: JSX.Element[];
+     elevated?: boolean;
++    edges?: Edge[]
+ };
+ declare const Header: RneFunctionComponent<HeaderProps>;
+ export { Header };
+diff --git a/node_modules/react-native-elements/dist/header/Header.js b/node_modules/react-native-elements/dist/header/Header.js
+index 900df51..a2618bb 100644
+--- a/node_modules/react-native-elements/dist/header/Header.js
++++ b/node_modules/react-native-elements/dist/header/Header.js
+@@ -41,7 +41,7 @@ const Header = (props) => {
+             console.error("You need to pass a ViewComponent to use linearGradientProps !\nExample: ViewComponent={require('react-native-linear-gradient')}");
+         }
+     });
+-    const { statusBarProps, leftComponent, centerComponent, rightComponent, leftContainerStyle, centerContainerStyle, rightContainerStyle, backgroundColor, backgroundImage, backgroundImageStyle, containerStyle, placement = 'center', barStyle, children = [], linearGradientProps, ViewComponent = linearGradientProps || !backgroundImage
++    const {edges, statusBarProps, leftComponent, centerComponent, rightComponent, leftContainerStyle, centerContainerStyle, rightContainerStyle, backgroundColor, backgroundImage, backgroundImageStyle, containerStyle, placement = 'center', barStyle, children = [], linearGradientProps, ViewComponent = linearGradientProps || !backgroundImage
+         ? View
+         : ImageBackground, theme, elevated } = props, attributes = __rest(props, ["statusBarProps", "leftComponent", "centerComponent", "rightComponent", "leftContainerStyle", "centerContainerStyle", "rightContainerStyle", "backgroundColor", "backgroundImage", "backgroundImageStyle", "containerStyle", "placement", "barStyle", "children", "linearGradientProps", "ViewComponent", "theme", "elevated"]);
+     return (<>
+@@ -61,7 +61,7 @@ const Header = (props) => {
+         elevated && styles.elevatedHeader,
+         containerStyle,
+     ])} source={backgroundImage} imageStyle={backgroundImageStyle} {...linearGradientProps}>
+-        <SafeAreaView edges={['left', 'top', 'right']} style={styles.headerSafeView}>
++        <SafeAreaView edges={edges || ['left', 'top', 'right']} style={styles.headerSafeView}>
+           <Children style={StyleSheet.flatten([
+         placement === 'center' && styles.rightLeftContainer,
+         leftContainerStyle,
+@@ -97,6 +97,7 @@ const styles = StyleSheet.create({
+     headerSafeView: {
+         width: '100%',
+         flexDirection: 'row',
++        alignItems:'center'
+     },
+     centerContainer: {
+         flex: 3,
