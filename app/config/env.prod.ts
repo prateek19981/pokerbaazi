@@ -51,7 +51,7 @@ export const coreEnv = {
     timeout: 5000,
   },
   APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/v2/',
     configFileName: 'app-static-config.json',
     timeout: 5000,
   },
