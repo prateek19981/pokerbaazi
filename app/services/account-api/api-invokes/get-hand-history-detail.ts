@@ -26,7 +26,11 @@ export class GetTableHistoryDetail implements BaseApiHandler {
     const detailList = {}
     Object.entries({ preFlop, flop, turn, river }).map((item) => {
       const [key, value] = item
-      const { table_cards: tableCards, users_action: usersAction } = value
+      const { table_cards: tableCards, users_action } = value
+      const usersAction = users_action.map((item) => {
+        const { action, bet, position, username, user_id: userId } = item
+        return { action, bet, position, username, userId }
+      })
       detailList[key] = { tableCards: modifyCardsValue(tableCards || []), usersAction }
     })
     return { type, summaryList, detailList }

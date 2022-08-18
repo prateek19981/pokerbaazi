@@ -40,6 +40,8 @@ export const GAME_USER_BALANCE = 'game.user_balance_info'
 export const THEME_ENGINE = 'lobby.theme_engine'
 export const ZOOM_JOIN_SIMILAR_TABLE = 'zoomlobby.join_similar_table'
 export const QUIT_TABLE_RESPONSE_ACK = 'lobby.response_ack'
+export const LOBBY_JOIN_GAME = 'lobby.join_game'
+export const LOBBY_JOIN_GAME_TABLE = 'lobby.join_game_table'
 
 /** Auto responses from server **/
 
