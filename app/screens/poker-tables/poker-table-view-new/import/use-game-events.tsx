@@ -19,11 +19,10 @@ import { tableDesks, tableBackgrounds } from '../assets'
 
 const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
-export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
+export const useGameEvents = (table: PokerTableView | PokerTableViewNew, gameState, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
 
   const store = useStores()
   const currentTableIndex = useRef(tableIndex)
-  const gameState = useGameState(table?.roomId)
 
   const potsRef = useRef([])
   const potsRitRef = useRef([])
@@ -558,25 +557,32 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.findingOpponents.current?.hide()
         }
       } else if (event === 'table-spinner-timing-show') {
+
         const selfTimer = params.spinnerInfo.turnSeatId === gameState.state?.userSeatId
+
         if (selfTimer) {
           vibrate()
           play('playerTurn').then(() => {})
         }
-        // blocks.timing.current?.show(time, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime, params.isExtraTimer, selfTimer, play)
-        await blocks.timing.current?.getByIndex().show(true, params.spinnerInfo.turnSeatId, params.spinnerInfo.timerTime * 1000)
-        blocks.timing.current?.getByIndex().tick(function(currentTime) {
 
-          if (selfTimer && currentTime === 5)
-            play('timeEnding', true).then(() => {})
+        await blocks.timing.current?.getByIndex().show
+        (
+          true,
+          params.spinnerInfo.turnSeatId,
+          params.spinnerInfo.timerTime * 1000,
+          selfTimer && function(currentTime) {
 
-          if (selfTimer && sharedComponents.tabs.current)
-            sharedComponents.tabs.current.setTabTimer(tableIndex, currentTime)
+            if (currentTime === 5)
+              play('timeEnding', true).then(() => {})
 
-          if (selfTimer && params.isExtraTimer)
-            blocks.timeExtra.current?.tick(currentTime)
+            if (sharedComponents.tabs.current)
+              sharedComponents.tabs.current.setTabTimer(tableIndex, currentTime)
 
-        })
+            if (params.isExtraTimer)
+              blocks.timeExtra.current?.tick(currentTime)
+
+          }
+        )
 
       } else if (event === 'table-spinner-timing-hide') {
         await blocks.timing.current?.getByIndex().hide()

@@ -40,7 +40,7 @@ export const PokerTableViewNew: React.FunctionComponent<PokerTableViewNewProps> 
   const points = useGamePoints(table.roomId, state.state.gameNumberOfSeats || 6, state.state.gameNumberOfCards || 2, PERIMETER_POINTS_COUNT)
   const modals = useGameModals(table, sharedComponents)
   const blocks = useGameBlocks(table, state, points, modals, sharedComponents, tableIndex)
-  const events = useGameEvents(table, points, blocks, modals, sharedComponents, tableIndex)
+  const events = useGameEvents(table, state, points, blocks, modals, sharedComponents, tableIndex)
   const tests = useGameTests(points, blocks, table)
 
   const trackTableOpened = useCallback(() => {
