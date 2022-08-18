@@ -99,22 +99,20 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       point.points.seatShiftTimeline,
       point.points.spreadingTimeline,
     )
+    const scaleValue = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
 
     return {
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY },
-        { translateY: 15 * Device.tableScale }
+        { translateY: 15 * Device.tableScale },
+        { scale: scaleValue * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
       ],
     }
   })
 
   const playerStyle = useAnimatedStyle(() => {
-    const scaleValue = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
     return {
-      transform: [
-        { scale: scaleValue * interpolate(visibilityProgress.value, [0, 1], [0.15, 1]) },
-      ],
       opacity: visibilityProgress.value,
     }
   })
