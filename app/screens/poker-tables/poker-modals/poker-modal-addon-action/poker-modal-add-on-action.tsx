@@ -2,7 +2,6 @@ import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { Text } from 'react-native'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
 
 import { styles } from './poker-modal-add-on-action.styles'
 import { CustomTouchableOpacity } from '@components'
@@ -14,12 +13,12 @@ interface PokerModalAddOnActionProps {
 export const PokerModalAddOnAction = memo(forwardRef((props: PokerModalAddOnActionProps, ref) => {
   const { table } = props
 
-  const gameState = useGameState(table?.roomId)
+  const gameState = table?.c?.gameState
 
   const addOnButtonRef = useRef<any>(null)
 
   const getUserAddOnAvailability = async () => {
-    await table.c.getUserAddOnAvailability(gameState.state?.userSeatId)
+    await table.c.getUserAddOnAvailability(gameState?.userSeatId)
   }
 
   const show = useRef(() => {

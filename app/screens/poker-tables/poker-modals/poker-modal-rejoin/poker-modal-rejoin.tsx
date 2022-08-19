@@ -3,8 +3,6 @@ import { Animated, Easing, Text } from 'react-native'
 
 import { CustomTouchableOpacity } from '@components'
 
-import { useGameState } from '../../poker-table-main/poker-table-main-state'
-
 import { PokerModalRejoinProps } from './poker-modal-rejoin.props'
 import { styles } from './poker-modal-rejoin.styles'
 
@@ -16,7 +14,7 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     const opacity = useRef(new Animated.Value(0)).current
     const containerRef = useRef(null)
 
-    const gameState = useGameState(table.roomId)
+    const gameState = table?.c?.gameState
 
     const setVisible = useRef((visible: boolean) => {
       if (containerRef.current) {
@@ -61,11 +59,11 @@ export const PokerModalRejoin: React.FunctionComponent<PokerModalRejoinProps> = 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const onReJoinPress = async () => {
-      if (gameState.state.isAutoSitout) {
+      if (gameState.isAutoSitout) {
         if (table?.newGameEngine) {
           await table.reJoinTable()
         } else {
-          await table.c.showNoBalancePopUp(gameState.state.userSeatId)
+          await table.c.showNoBalancePopUp(gameState.userSeatId)
         }
       } else {
         if (table?.newGameEngine) {

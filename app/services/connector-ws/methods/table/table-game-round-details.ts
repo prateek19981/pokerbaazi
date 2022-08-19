@@ -115,7 +115,7 @@ function processRoundDetails(this: TableConnector, response: any) {
   advanceAction.timestamp = source.timestamp
 
   // Data event
-  this.fireDataEvent('table-reveal-cards', gameState)
+  this.gameState.setState(gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-clean', playerBadge)

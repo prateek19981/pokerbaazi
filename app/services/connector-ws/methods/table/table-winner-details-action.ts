@@ -232,8 +232,8 @@ function processWinnerDetails(this: TableConnector, response: any) {
   stopSpinner.timestamp = source.timestamp
 
   // Data event
-  this.fireDataEvent('table-update-seat', userSeats)
-  this.fireDataEvent('table-winner-state-update', gameState)
+  this.gameState.updateGameState('table-update-seat', userSeats)
+  this.gameState.setState(gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-action-hide', hideState)

@@ -43,7 +43,6 @@ export function createAnimatedComponentForwardingRef<P, S>(Component: React.Comp
     }
 
     const AnimatedWrapper = Animated.createAnimatedComponent(Wrapper)
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     return <AnimatedWrapper {...props} />
 

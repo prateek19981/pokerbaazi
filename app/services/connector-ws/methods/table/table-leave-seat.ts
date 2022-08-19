@@ -26,7 +26,7 @@ function processLeaveSeat(this: TableConnector, response: any) {
   handStrength.gameHandId = this.parseInt(source.playGroupId)
   handStrength.timestamp = source.timestamp
 
-  this.fireDataEvent('table-free-seat', gameState)
+  this.gameState.updateGameState('table-free-seat', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
@@ -91,7 +91,7 @@ function processAutoLeaveSeat(this: TableConnector, response: any) {
   }
 
   // Data event
-  this.fireDataEvent('table-free-seat', gameState)
+  this.gameState.updateGameState('table-free-seat', gameState)
 
   // Animation events
   this.fireAnimationEvent('table-deal-cards-remove-cards', freeSeat)

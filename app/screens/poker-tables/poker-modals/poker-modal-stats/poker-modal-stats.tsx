@@ -381,7 +381,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
 
   const getData = useRef(async (gameState) => {
     const table = store.PokerTables.activeTable
-    const { gameAntiBankingTime, gameBigBlind } = gameState.state
+    const { gameAntiBankingTime, gameBigBlind } = gameState
     const _table = table.newGameEngine ? table : table.c
     const { userProfitLossList, userTotalCount = 0 } = await _table.getProfitLossDetails()
 

@@ -11,7 +11,6 @@ import { translate } from '@translate'
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
-import { useGameState } from './poker-table-main-state'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 
@@ -40,27 +39,27 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
-    const gameState = table?.roomId ? useGameState(table.roomId) : { state: {} }
-    if (gameState.state?.isBuyInOpen) {
+    const gameState = table?.roomId ? table?.c?.gameState : { state: {} }
+    if (gameState?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
     sharedComponents?.componentsRef?.menu?.current && sharedComponents.componentsRef.menu.current.show(gameState)
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
+      bigBlind: gameState?.gameBigBlind,
+      gameNumberOfSeats: gameState?.gameNumberOfSeats,
+      isFreeRollTourney: gameState?.isFreeRollTourney,
+      isPracticeGame: gameState?.isPracticeGame,
+      isPrivateTable: gameState?.isPrivateTable,
+      isSng: gameState?.isSng,
+      isTournament: gameState?.isTourney,
     })
   }, [])
 
   const handleOpenStat = useCallback(() => {
     const table = store.PokerTables.activeTable
-    const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-    if (gameState.state?.isTourney) {
+    const gameState = table?.c?.gameState
+    if (gameState?.isTourney) {
       sharedComponents?.componentsRef?.miniTourney?.current &&
         sharedComponents.componentsRef.miniTourney.current.show(gameState)
     } else {
@@ -68,13 +67,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
     trackCustomEventFirebase(TRACK_EVENTS.GAME_STATS_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
-      bigBlind: gameState.state?.gameBigBlind,
-      gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-      isFreeRollTourney: gameState.state?.isFreeRollTourney,
-      isPracticeGame: gameState.state?.isPracticeGame,
-      isPrivateTable: gameState.state?.isPrivateTable,
-      isSng: gameState.state?.isSng,
-      isTournament: gameState.state?.isTourney,
+      bigBlind: gameState?.gameBigBlind,
+      gameNumberOfSeats: gameState?.gameNumberOfSeats,
+      isFreeRollTourney: gameState?.isFreeRollTourney,
+      isPracticeGame: gameState?.isPracticeGame,
+      isPrivateTable: gameState?.isPrivateTable,
+      isSng: gameState?.isSng,
+      isTournament: gameState?.isTourney,
     })
   }, [store.PokerTables.activeTable])
 
@@ -104,17 +103,18 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const handleJoinTable = useRef(async () => {
+    const table = store.PokerTables.activeTable
     if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-      const gameState = useGameState(store.PokerTables.activeTable?.roomId)
-      if (gameState.state?.isFreeRollTourney) {
+      const gameState = table?.c?.gameState
+      if (gameState?.isFreeRollTourney) {
         navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
-      } else if (gameState.state?.isSng) {
+      } else if (gameState?.isSng) {
         navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
-      } else if (gameState.state?.isTourney) {
+      } else if (gameState?.isTourney) {
         navigation.navigate('HomeTourney', { from: 'PokerTable' })
-      } else if (gameState.state?.isPrivateTable) {
+      } else if (gameState?.isPrivateTable) {
         navigation.navigate('HomePrivateGames')
-      } else if (gameState.state?.isZoomGame) {
+      } else if (gameState?.isZoomGame) {
         store.PokerTables.setJoinSimilarInProgress(true)
         const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
         store.PokerTables.setJoinSimilarInProgress(false)
@@ -142,13 +142,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       }
       trackCustomEventFirebase(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
         miniGameTypeId: store.PokerTables.activeTable?.gameId,
-        bigBlind: gameState.state?.gameBigBlind,
-        gameNumberOfSeats: gameState.state?.gameNumberOfSeats,
-        isFreeRollTourney: gameState.state?.isFreeRollTourney,
-        isPracticeGame: gameState.state?.isPracticeGame,
-        isPrivateTable: gameState.state?.isPrivateTable,
-        isSng: gameState.state?.isSng,
-        isTournament: gameState.state?.isTourney,
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney,
       })
     }
   }).current
@@ -219,18 +219,19 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
-      const gameState = useGameState(store.PokerTables.activeTable?.roomId)
+      const table = store.PokerTables.activeTable
+      const gameState = table?.c?.gameState
 
       const hardwareBackAction = () => {
-        if (gameState.state?.isFreeRollTourney) {
+        if (gameState?.isFreeRollTourney) {
           navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
-        } else if (gameState.state?.isSng) {
+        } else if (gameState?.isSng) {
           navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
-        } else if (gameState.state?.isTourney) {
+        } else if (gameState?.isTourney) {
           navigation.navigate('HomeTourney', { from: 'PokerTable' })
-        } else if (gameState.state?.isPrivateTable) {
+        } else if (gameState?.isPrivateTable) {
           navigation.navigate('HomePrivateGames')
-        } else if (gameState.state?.isPracticeGame) {
+        } else if (gameState?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
         } else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })

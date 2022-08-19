@@ -3,7 +3,6 @@ import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
-import { useGameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import {
@@ -139,8 +138,6 @@ const pokerTableModelHooks = (self) => ({
   },
 
   dummyTableInit: () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    useGameState(self.roomId)
     const gameState:any = {}
     const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
     if (!zoomLobbyProperties) {
@@ -178,7 +175,7 @@ const pokerTableModelHooks = (self) => ({
     gameState.isZoomGame = true
     gameState.isDummyTable = true
 
-    self.room.fireDataEvent('table-init', gameState)
+    self.room.gameState.setState(gameState)
     self.room.fireAnimationEvent('table-init', gameState)
     if (self.isSitOutDummyTable) {
       const reJoin = { isAutoSitout: false }
@@ -186,7 +183,7 @@ const pokerTableModelHooks = (self) => ({
       self.sitOutRefId = self.uniquePlayerId
       if (self.startingPlayerChips === 0) {
         reJoin.isAutoSitout = true
-        self.room.fireDataEvent('table-update-auto-sitout-status', reJoin)
+        self.room.gameState.updateGameState('table-update-auto-sitout-status', reJoin)
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
         const zoomBuyIn = {
           smallBlind: zoomLobbyProperties.smallBlind,
@@ -252,9 +249,8 @@ const pokerTableModelHooks = (self) => ({
         if (seatId) {
           playerHide.seatId = seatId
         }
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const tableGameState = useGameState(self.roomId)
-        tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
+        const tableGameState = self.room.gameState
+        tableGameState.setState({ userInGame: false, userSeated: false })
         self.room.fireAnimationEvent('table-common-message-modal-hide', { timestamp: null })
         self.room.fireAnimationEvent('table-player-hide', playerHide)
         self.room.fireAnimationEvent('table-rejoin-hide', { timestamp: null })
@@ -346,9 +342,8 @@ const pokerTableModelHooks = (self) => ({
           })
           self.room.setUserList(self.room.userList
             .filter((users) => users.username === currentUserName))
-          // eslint-disable-next-line react-hooks/rules-of-hooks
-          const tableGameState = useGameState(self.roomId)
-          tableGameState.replaceZoomGameState(self.roomId, self.uniquePlayerId)
+          const tableGameState = self.room.gameState
+          tableGameState.replaceZoomGameState()
           self.roomId = String(self.uniquePlayerId)
           roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
           const reJoin = { isAutoSitout: false }
@@ -362,7 +357,7 @@ const pokerTableModelHooks = (self) => ({
           self.sitOutAmount = currentUser.playerChips
           if (currentUser.playerChips === 0) {
             reJoin.isAutoSitout = true
-            self.room.fireDataEvent('table-update-auto-sitout-status', reJoin)
+            self.room.gameState.updateGameState('table-update-auto-sitout-status', reJoin)
             const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
             const zoomBuyIn = {
               smallBlind: zoomLobbyProperties.smallBlind,
@@ -405,7 +400,7 @@ const pokerTableModelHooks = (self) => ({
           }]
           self.room.fireAnimationEvent('table-player-status', playerStatus)
           self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
-          self.room.fireDataEvent('table-update-auto-sitout-status', sitOutState)
+          self.room.gameState.updateGameState('table-update-auto-sitout-status', sitOutState)
           self.room.fireAnimationEvent('table-rejoin-hide', gameState)
           self.room.fireAnimationEvent('table-show-finding-opponents', gameState)
 
@@ -434,12 +429,10 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
       self.room.fireAnimationEvent('table-zoom-buy-in-hide', { timestamp: null, handleModal: false })
       roomManager.replaceRoomId(self.uniquePlayerId, roomId)
-      // useGameState is not a React hook
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      const tableGameState = useGameState(self.roomId)
-      tableGameState.replaceZoomGameState(self.roomId, roomId)
+      const tableGameState = self.room.gameState
+      tableGameState.replaceZoomGameState()
       self.roomId = roomId
-      tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
+      tableGameState.setState({ userInGame: false, userSeated: false })
     } else if (reasonCode === LOBBY_QUIT_REASON.PLAYER_REQUEST) {
       if (self.rootStore.PokerTables.openTables.length === 1) {
         self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
@@ -451,10 +444,8 @@ const pokerTableModelHooks = (self) => ({
       if (seatId) {
         playerHide.seatId = seatId
       }
-      // useGameState is not a React hook
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      const tableGameState = useGameState(self.roomId)
-      tableGameState.setState(self.roomId, { userInGame: false, userSeated: false })
+      const tableGameState = self.room.gameState
+      tableGameState.setState({ userInGame: false, userSeated: false })
       self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
       self.room.fireAnimationEvent('table-player-hide', playerHide)
       self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
@@ -490,9 +481,8 @@ const pokerTableModelHooks = (self) => ({
     self.room.fireAnimationEvent('table-player-advance-action-hide', resetState)
     self.room.fireAnimationEvent('table-player-tab-timer-hide', resetState)
     self.room.fireAnimationEvent('table-rejoin-show', reJoin)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const tableGameState = useGameState(self.roomId)
-    tableGameState.replaceZoomGameState(self.roomId, self.uniquePlayerId)
+    const tableGameState = self.room.gameState
+    tableGameState.replaceZoomGameState()
     self.roomId = String(self.uniquePlayerId)
     roomManager.replaceRoomId(self.uniquePlayerId, self.uniquePlayerId)
     const result: any = {
@@ -513,11 +503,10 @@ const pokerTableModelHooks = (self) => ({
 
   replaceDummyBuyInTable: (data) => {
     // Resetting state
-    // eslint-disable-next-line react-hooks/rules-of-hooks
-    const gameState = useGameState(self.roomId)
+    const gameState = self.room.gameState
     const roomId = `${data.uniquePlayerId}`
 
-    gameState.replaceZoomGameState(self.roomId, roomId)
+    gameState.replaceZoomGameState()
 
     // Shifting RoomHandler instance to current room
     roomManager.replaceUniquePlayerId(self.uniquePlayerId, data.uniquePlayerId)
@@ -553,8 +542,8 @@ const pokerTableModelHooks = (self) => ({
       if (data.roomId !== self.roomId) {
         Logger.log(`changeToNewTable CHANGING_ROOM - ${self.roomId} -> ${data.roomId} `)
         // Cleaning the previous game state
-        const gameState = useGameState(self.roomId)
-        gameState.replaceZoomGameState(self.roomId, data.roomId)
+        const gameState = self.room.gameState
+        gameState.replaceZoomGameState()
         roomManager.replaceRoomId(self.uniquePlayerId, data.roomId)
 
         // Creating new game state

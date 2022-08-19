@@ -359,11 +359,11 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   shiftSeats.timestamp = response.classObj.timestamp
 
   // Data events
-  this.fireDataEvent('table-spectator-state-update', gameState)
-  this.fireDataEvent('table-bet-chips', betChips)
+  this.gameState.setState(gameState)
+  this.gameState.updateGameState('table-bet-chips', betChips)
 
   if (this.isTourney) {
-    this.fireDataEvent('table-update-tourney-blinds', details) // In tournaments blinds keep updating after some regular interval
+    this.gameState.setState(details) // In tournaments blinds keep updating after some regular interval
   }
 
   // Animation events
@@ -385,7 +385,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   }
 
   if (finalTableDetails.isFinalTable) {
-    this.fireDataEvent('table-final-table', finalTableDetails)
+    this.gameState.updateGameState('table-final-table', finalTableDetails)
     this.fireAnimationEvent('table-final-table', finalTableDetails)
   }
 

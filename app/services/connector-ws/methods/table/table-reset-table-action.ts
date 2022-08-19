@@ -11,7 +11,7 @@ function processResetGameTable(this: TableConnector, response: any) {
   result.timestamp = response.classObj.timestamp
 
   // Data event
-  this.fireDataEvent('table-reset', result)
+  this.gameState.updateGameState('table-reset', result)
 
   // Aniamtion events
   this.fireAnimationEvent('table-player-tab-cards-hide', hideState)
