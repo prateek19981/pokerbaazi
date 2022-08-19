@@ -3,7 +3,7 @@ import { InteractionManager, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImageBackground, GenericErrorLottie, ScreenHeader, TinyCarousel } from '@components'
+import { GenericErrorLottie, ScreenHeader, TinyCarousel } from '@components'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -87,10 +87,10 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
   }, [store.PokerTables.isFocused])
 
   useEffect(() => {
-    InteractionManager.runAfterInteractions(async () => {
+    (async () => {
       await fetchData()
       setFetchingData(false)
-    })
+    })()
 
     return () => {
       store.HomeAllInOrFoldListStore.clearList()
@@ -99,37 +99,35 @@ export const HomeAllInOrFold:FunctionComponent<HomeAllInOrFoldProps> = observer(
 
   return (
     <View style={styles.Container}>
-      <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
-        <ScreenHeader title={'All-in or Fold'} showTitleDropDown onBackButtonPress={onBackButtonPress} />
-        <FilterButtons filterDetails={filterDetails} />
-        {allinOrFoldListBanners && (
-          <TinyCarousel tournamentBanners={allinOrFoldListBanners} from={GAME_LIST_TYPE.All_IN_OR_FOLD} />
-        )}
+      <ScreenHeader title={'All-in or Fold'} showTitleDropDown onBackButtonPress={onBackButtonPress} />
+      <FilterButtons filterDetails={filterDetails} />
+      {allinOrFoldListBanners && (
+        <TinyCarousel tournamentBanners={allinOrFoldListBanners} from={GAME_LIST_TYPE.All_IN_OR_FOLD} />
+      )}
 
-        <View style={styles.ListContainer}>
-          {isFailed ? (
-            <GenericErrorLottie
-              detail={translate(`emptyStateMessages.noInternetAvailable`)}
-              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-              lottieSource={images['image_no_internet']}
-              isLottie={false}
-              isImage={true}
-              onPress={fetchData}
-            />
-          ) : (
-            <GameList
-              isLoading={isFetchingData || isLoading}
-              isRefreshing={isRefreshing}
-              list={filteredList}
-              onRefresh={onRefresh}
-              onItemPress={onPress}
-              onItemLongPress={onLongPress}
-              showEmptyFooter={false}
-              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-            />
-          )}
-        </View>
-      </CustomImageBackground>
+      <View style={styles.ListContainer}>
+        {isFailed ? (
+          <GenericErrorLottie
+            detail={translate(`emptyStateMessages.noInternetAvailable`)}
+            actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+            lottieSource={images['image_no_internet']}
+            isLottie={false}
+            isImage={true}
+            onPress={fetchData}
+          />
+        ) : (
+          <GameList
+            isLoading={isFetchingData || isLoading}
+            isRefreshing={isRefreshing}
+            list={filteredList}
+            onRefresh={onRefresh}
+            onItemPress={onPress}
+            onItemLongPress={onLongPress}
+            showEmptyFooter={false}
+            openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+          />
+        )}
+      </View>
     </View>
   )
 })

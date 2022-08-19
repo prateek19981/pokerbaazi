@@ -8,7 +8,9 @@ import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 
 import Presets from './game-list-item.presets'
 import { ListItemProps } from './game-list-item.props'
-import { makeStyles } from './game-list-item.styles'
+import { makeStyles, AOF_SVG_HEIGHT, AOF_SVG_WIDTH } from './game-list-item.styles'
+import AofBg from './assets/aof-bg.svg'
+import AofDarkBg from './assets/aof-dark-bg.svg'
 
 const getBlindsText = (item) => {
   if (item) {
@@ -127,7 +129,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     <View style={styles.Container}>
       <CardView isTouchable={true} shadowRatio={0.1} onPress={onItemPress} onLongPress={onItemLongPress} style={styles.CardView}>
         {!Device.isRelease ? <Text style={styles.TestLabel}>Config Id: {configId}</Text> : null}
-
+        { isDark
+          ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
+          : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
+        }
+        <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
+        <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
         <View style={styles.Row}>
           <View style={styles.ContentContainer}>
             {dataItems.map((dataItem) => (

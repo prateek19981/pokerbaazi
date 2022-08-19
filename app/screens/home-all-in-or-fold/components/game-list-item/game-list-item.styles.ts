@@ -1,15 +1,22 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
-const CARD_HEIGHT = 84
 const CARD_MARGIN_HORIZONTAL = 16
-const CARD_BORDER_RADIUS = 12
+const CARD_BORDER_RADIUS = 16
+const AOF_SVG_ASPECT_RATIO = 344 / 88
+const AOF_TILE_ASPECT_RATIO = 193 / 320
+export const AOF_SVG_WIDTH = Device.screenWidth - (CARD_MARGIN_HORIZONTAL * 2)
+export const AOF_SVG_HEIGHT = AOF_SVG_WIDTH / AOF_SVG_ASPECT_RATIO
+const AOF_TILE_OFFSET = 9
+const AOF_TILE_HEIGHT = AOF_SVG_HEIGHT - AOF_TILE_OFFSET
+const AOF_TILE_WIDTH = AOF_TILE_HEIGHT * AOF_TILE_ASPECT_RATIO
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
       flex: 1,
-      borderRadius: 8,
+      borderRadius: CARD_BORDER_RADIUS,
     } as ViewStyle,
 
     Row: {
@@ -50,9 +57,19 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     CardView: {
       marginHorizontal: CARD_MARGIN_HORIZONTAL,
       marginVertical: 12,
-      backgroundColor: colors.cardViewBackgroundColor,
+      backgroundColor: colors.palette.transparent,
       flexDirection: 'column',
       borderRadius: CARD_BORDER_RADIUS,
+      height: AOF_SVG_HEIGHT,
+      shadowColor: isDark ? colors.palette.red4E : colors.palette.shadowColor,
+      shadowOffset: {
+        width: 0,
+        height: 4,
+      },
+      shadowOpacity: isDark ? 0.15 : 0.1,
+      shadowRadius: 14,
+
+      elevation: 20,
     } as ViewStyle,
 
     ContentContainer: {
@@ -61,21 +78,27 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       paddingHorizontal: 16,
       width: '100%',
-      height: CARD_HEIGHT,
+      height: AOF_SVG_HEIGHT,
       overflow: 'visible',
       borderRadius: 8,
     } as ViewStyle,
 
     TopContent: {
       width: 100,
+      left: 80,
+      bottom: AOF_TILE_OFFSET,
     } as ViewStyle,
 
     MiddleContent: {
       width: 60,
+      top: AOF_TILE_OFFSET,
+      left: 30,
     } as ViewStyle,
 
     BottomContent: {
       width: 80,
+      top: AOF_TILE_OFFSET,
+      right: 16,
     } as ViewStyle,
 
     GameTypeBadgeText: {
@@ -127,30 +150,23 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
     } as TextStyle,
 
-    ZoomListBackgroundImg: {
+    AofImageRight: {
       position: 'absolute',
-      top: 17,
-      right: -3,
-      width: 34,
-      height: 50,
+      bottom: 0,
+      right: 0,
+      width: AOF_TILE_WIDTH,
+      height: AOF_TILE_HEIGHT,
+      overflow: 'hidden',
     } as ImageStyle,
 
-    ZoomBadge: {
+    AofImageLeft: {
       position: 'absolute',
-      top: -10,
-      right: 8,
-      flexDirection: 'row',
-    } as ViewStyle,
-
-    ZoomBadgeContainer: {
-      elevation: 1000,
-      paddingHorizontal: 10,
-      paddingVertical: 1,
-      borderRadius: 3,
-      backgroundColor: colors.palette.green2D,
-      alignItems: 'center',
-      justifyContent: 'center',
-    } as ViewStyle,
+      top: 0,
+      left: 0,
+      width: AOF_TILE_WIDTH,
+      height: AOF_TILE_HEIGHT,
+      overflow: 'hidden',
+    } as ImageStyle,
 
     FlashLogo: {
       width: 44,
@@ -305,4 +321,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 12,
     } as TextStyle,
+
+    AofBg: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+    }
   })
