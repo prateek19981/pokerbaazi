@@ -200,91 +200,91 @@ function replaceZoomGameState(previousRoomId:RoomID, roomId:RoomID) {
   }
 }
 
-export function useGameState (roomId?: RoomID) {
+function updateGameState(roomId: RoomID, event: string, params: any) {
 
-  function updateGameState(roomId: RoomID, event: string, params: any) {
+  setState(roomId, params)
 
-    setState(roomId, params)
+  Logger.log(`Data events - ${event}`, JSON.stringify(params))
 
-    Logger.log(`Data events - ${event}`, JSON.stringify(params))
+  if (event === 'table-bet-chips') {
+    Logger.error('useGameState 1', roomId, gameState[roomId].userSeatId, params.betChipsInfo)
+    if (params.betChipsInfo) {
+      const user = params.betChipsInfo.find(user => user.seatId === gameState[roomId].userSeatId)
+      Logger.error('useGameState 2', user)
 
-    if (event === 'table-bet-chips') {
-      Logger.error('useGameState 1', roomId, gameState[roomId].userSeatId, params.betChipsInfo)
-      if (params.betChipsInfo) {
-        const user = params.betChipsInfo.find(user => user.seatId === gameState[roomId].userSeatId)
-        Logger.error('useGameState 2', user)
+      if (user) { gameState[roomId].currentBetAmount = user.amount }
 
-        if (user) { gameState[roomId].currentBetAmount = user.amount }
-
-        params.betChipsInfo.forEach(user => {
-          const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
-          if (userIndex >= 0) {
-            gameState[roomId].userSeats[userIndex].stake = user.balance
-          }
-        })
-
-      }
-    }
-
-    else if (event === 'table-join-seat') {
-      gameState[roomId].userSeats.push(params.joinSeat)
-      gameState[roomId].userNotes = [...gameState[roomId].userNotes, ...params.joinSeat.userNotes]
-    }
-
-    else if (event === 'table-free-seat') {
-      const userPosition = gameState[roomId].userSeats.findIndex(user => user.seatId === params.seatId)
-      userPosition >= 0 && gameState[roomId].userSeats.splice(userPosition, 1)
-    }
-
-    else if (event === 'table-reset') {
-      const userSeatIndex = gameState[roomId].userInGame ? gameState[roomId].userSeats.findIndex(
-        user =>
-          user.seatId === gameState[roomId].userSeatId
-      ) : -1
-
-      if (userSeatIndex >= 0) {
-        gameState[roomId].userSeats[userSeatIndex].cards = []
-      }
-    }
-
-    // else if (event === 'table-update-tourney-blinds') {
-    //   gameState[roomId].gameSmallBlind = params.gameSmallBlind
-    //   gameState[roomId].gameBigBlind = params.gameBigBlind
-    // }
-
-    else if (event === 'table-user-sit-out') {
-      if (params.status === 'sitOut') {
-        const userIndex = gameState[roomId].userSeats.findIndex(seat => seat.seatId === params.seatId)
+      params.betChipsInfo.forEach(user => {
+        const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
         if (userIndex >= 0) {
-          gameState[roomId].userSeats[userIndex].cards = []
+          gameState[roomId].userSeats[userIndex].stake = user.balance
         }
-      }
-    }
+      })
 
-    else if (event === 'table-final-table') {
-      gameState[roomId].isFinalGame = true
     }
-
-    else if (event === 'table-update-user-notes') {
-      updatePlayerUserNotes(params)
-    }
-    // Updating in case of zoom games
-    else if (event === 'table-update-auto-sitout-status') {
-      gameState[roomId].isAutoSitout = params.isAutoSitout
-    }
-
-    else if (event === 'table-update-seat') {
-      if (params.seats) {
-        params.seats.forEach(user => {
-          const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
-          if (userIndex >= 0) {
-            gameState[roomId].userSeats[userIndex].stake = user.balance
-          }
-        })
-      }
-    }
-
   }
+
+  else if (event === 'table-join-seat') {
+    gameState[roomId].userSeats.push(params.joinSeat)
+    gameState[roomId].userNotes = [...gameState[roomId].userNotes, ...params.joinSeat.userNotes]
+  }
+
+  else if (event === 'table-free-seat') {
+    const userPosition = gameState[roomId].userSeats.findIndex(user => user.seatId === params.seatId)
+    userPosition >= 0 && gameState[roomId].userSeats.splice(userPosition, 1)
+  }
+
+  else if (event === 'table-reset') {
+    const userSeatIndex = gameState[roomId].userInGame ? gameState[roomId].userSeats.findIndex(
+      user =>
+        user.seatId === gameState[roomId].userSeatId
+    ) : -1
+
+    if (userSeatIndex >= 0) {
+      gameState[roomId].userSeats[userSeatIndex].cards = []
+    }
+  }
+
+  // else if (event === 'table-update-tourney-blinds') {
+  //   gameState[roomId].gameSmallBlind = params.gameSmallBlind
+  //   gameState[roomId].gameBigBlind = params.gameBigBlind
+  // }
+
+  else if (event === 'table-user-sit-out') {
+    if (params.status === 'sitOut') {
+      const userIndex = gameState[roomId].userSeats.findIndex(seat => seat.seatId === params.seatId)
+      if (userIndex >= 0) {
+        gameState[roomId].userSeats[userIndex].cards = []
+      }
+    }
+  }
+
+  else if (event === 'table-final-table') {
+    gameState[roomId].isFinalGame = true
+  }
+
+  else if (event === 'table-update-user-notes') {
+    updatePlayerUserNotes(params)
+  }
+  // Updating in case of zoom games
+  else if (event === 'table-update-auto-sitout-status') {
+    gameState[roomId].isAutoSitout = params.isAutoSitout
+  }
+
+  else if (event === 'table-update-seat') {
+    if (params.seats) {
+      params.seats.forEach(user => {
+        const userIndex = gameState[roomId].userSeats.findIndex(userInfo => userInfo.seatId === user.seatId)
+        if (userIndex >= 0) {
+          gameState[roomId].userSeats[userIndex].stake = user.balance
+        }
+      })
+    }
+  }
+
+}
+
+export function useGameState (roomId?: RoomID) {
 
   if (roomId && !gameState[roomId]) {
     Logger.log(Date.now(), 'PokerTableView - Initializing game state with roomId: ', roomId)
