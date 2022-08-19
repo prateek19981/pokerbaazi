@@ -12,7 +12,7 @@ export const UpdateAppIcon = {
         return resp;
     },
 
-    setNewIcon: async() => {
+    setNewIcon: async() => {        
         const resp = {data: '', error: ''}
         try{
             resp.data = await NativeModules.AppUtil.setNewIcon()
