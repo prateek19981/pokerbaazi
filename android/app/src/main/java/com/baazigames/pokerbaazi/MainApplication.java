@@ -30,6 +30,7 @@ import com.facebook.react.config.ReactFeatureFlags;
 import com.facebook.react.modules.i18nmanager.I18nUtil;
 import com.facebook.soloader.SoLoader;
 import com.microsoft.codepush.react.CodePush;
+import com.baazigames.pokerbaazi.nativemodules.ctnativedisplay.CTNativeDisplayPackage;
 
 import org.json.JSONObject;
 
@@ -68,6 +69,7 @@ public class MainApplication extends MultiDexApplication implements ReactApplica
         packages.add(new ShieldPackage());
         packages.add(new TruecallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
+        packages.add(new CTNativeDisplayPackage());
 
         return packages;
       }

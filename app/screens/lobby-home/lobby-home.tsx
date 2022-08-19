@@ -32,7 +32,8 @@ import {
   ScrollToTopButton,
   SngListCompact,
   UpdateUsernameTileView,
-  CustomHorizontalList
+  CustomHorizontalList,
+  ClevertapNativeDisplay,
 } from '@components'
 import {
   AppHaptics,
@@ -114,28 +115,27 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       store.UserNotificationsStore.getNotificationsStatus('Lobby-home')
       params.push('personal_info')
     }
-    await store.UserStore.getProfileDetails("Home", params)
+    await store.UserStore.getProfileDetails('Home', params)
   }
 
   useFocusEffect(
     React.useCallback(() => {
       const onBackPress = () => {
-        Alert.alert("Hold on!", translate('commonMessages.exitPokerbaazi'), [
+        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
           {
-            text: "Cancel",
+            text: 'Cancel',
             onPress: () => null,
-            style: "cancel"
+            style: 'cancel',
           },
-          { text: "YES", onPress: () => BackHandler.exitApp() }
+          { text: 'YES', onPress: () => BackHandler.exitApp() },
         ])
         return true
       }
 
       BackHandler.addEventListener('hardwareBackPress', onBackPress)
 
-      return () =>
-        BackHandler.removeEventListener('hardwareBackPress', onBackPress)
-    }, [])
+      return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }, []),
   )
 
   useEffect(() => {
@@ -146,12 +146,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isFocused])
 
   useEffect(() => {
-    StatusBar.setBarStyle(
-      isFocused
-        ? (isDark ? 'light-content' : 'dark-content')
-        : 'light-content',
-      false
-    )
+    StatusBar.setBarStyle(isFocused ? (isDark ? 'light-content' : 'dark-content') : 'light-content', false)
   }, [isFocused, isDark])
 
   useEffect(() => {
@@ -166,19 +161,19 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isLoaded, showFtdTile])
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       store.AppStateStore.updateAppSessionCount()
       store.AppBannersStore.fetchAppBanners()
       store.AppStaticConfigStore.fetchAppStaticConfig()
       store.AuthStore.setAutoOpenTrueCallerModal(false)
 
-      trackScreenView("Home")
+      trackScreenView('Home')
       branchUnsubscribe.current = await initBranch(navigation, store)
 
       const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
       if (Device.isAndroid) {
-        NativeModules.CTNotification.readOnceAsync(data => {
+        NativeModules.CTNotification.readOnceAsync((data) => {
           if (data?.data) {
             try {
               const item = JSON.parse(data.data)
@@ -205,10 +200,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
     }
-
   }, [])
 
-  const getAppConfig = async() => {
+  const getAppConfig = async () => {
     setRefreshing(true)
     await store.AppConfigStore.fetchAppConfig()
     await store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -216,15 +210,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     getRequiredDetails(false)
   }
 
-  const navigateTo = (data, sectionName = "") => {
+  const navigateTo = (data, sectionName = '') => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
-      {
-        bannerName: data.name || "",
-        bannerText: data.buttonText || "",
-        bannerType: sectionName
-      }
-    )
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerName: data.name || '',
+      bannerText: data.buttonText || '',
+      bannerType: sectionName,
+    })
     deeplinkNavigate(navigation, data, store, sectionName)
   }
 
@@ -233,126 +225,144 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     navigation.navigate('UserNotifications')
   }
 
-  const onRetryFailedPayment = () => { navigation.navigate('CashierAddCash') }
+  const onRetryFailedPayment = () => {
+    navigation.navigate('CashierAddCash')
+  }
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton showBalance addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton} amountTextStyle={Device.isFree ? null : styles.AmountText} />
-      {Device.isFull &&
+      <HeaderAddCashButton
+        showBalance
+        addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
+        amountTextStyle={Device.isFree ? null : styles.AmountText}
+      />
+      {Device.isFull && (
         <CustomTouchableOpacity onPress={() => navigateToNotifications()}>
-          <IconHeader icon='header-notification'
+          <IconHeader
+            icon="header-notification"
             color={isDark ? colors.palette.white : colors.palette.black}
             size={24}
-            style={styles.TableRoundButton} />
-          {isNewNotificationsAvailable &&
-            <CustomSvg.Svg height='8' width='8' style={styles.NotificationDot}>
-              <CustomSvg.Circle cx='4' cy='4' r='4' fill={colors.palette.red06} />
-            </CustomSvg.Svg>}
+            style={styles.TableRoundButton}
+          />
+          {isNewNotificationsAvailable && (
+            <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
+              <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
+            </CustomSvg.Svg>
+          )}
         </CustomTouchableOpacity>
-      }
+      )}
     </View>
   )
 
-  const renderItem = useCallback(({ item }, section) => {
+  const renderItem = useCallback(
+    ({ item }, section) => {
+      if (
+        item.redirectionParams?.extraParams?.lang &&
+        item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage
+      ) {
+        return null
+      }
 
-    if (item.redirectionParams?.extraParams?.lang && item.redirectionParams?.extraParams?.lang !== store.AppStateStore.appLanguage) {
-      return null
-    }
+      const animatedButtonScale = new Animated.Value(1)
+      const onPressIn = () => {
+        AudioPlayer.playClickSound()
+        Animated.timing(animatedButtonScale, {
+          toValue: 0.95,
+          useNativeDriver: true,
+          duration: 150,
+        }).start()
+      }
 
-    const animatedButtonScale = new Animated.Value(1)
-    const onPressIn = () => {
-      AudioPlayer.playClickSound()
-      Animated.timing(animatedButtonScale, {
-        toValue: 0.95,
-        useNativeDriver: true,
-        duration: 150,
-      }).start()
-    }
+      const onPressOut = () => {
+        Animated.timing(animatedButtonScale, {
+          toValue: 1,
+          useNativeDriver: true,
+          duration: 100,
+        }).start()
+      }
 
-    const onPressOut = () => {
-      Animated.timing(animatedButtonScale, {
-        toValue: 1,
-        useNativeDriver: true,
-        duration: 100,
-      }).start()
-    }
+      const animatedScaleStyle = {
+        transform: [{ scale: animatedButtonScale }],
+      }
 
-    const animatedScaleStyle = {
-      transform: [{ scale: animatedButtonScale }]
-    }
+      let width = section.itemWidth
+      let height = section.itemHeight
+      let marginHorizontalMultiple = 2
+      let marginBottomFinal = 16
+      let marginRightFinal = section.marginRight
+      if (!section.isHorizontal) {
+        marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
+        width = (Device.screenWidth - screenMargin * marginHorizontalMultiple) / section.itemsPerRow
+        if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
+        height = (width * section.itemHeight) / section.itemWidth
+        marginBottomFinal = section.marginBottom
+        marginRightFinal = screenMargin
+      }
 
-    let width = section.itemWidth
-    let height = section.itemHeight
-    let marginHorizontalMultiple = 2
-    let marginBottomFinal = 16
-    let marginRightFinal = section.marginRight
-    if (!section.isHorizontal) {
-      marginHorizontalMultiple = marginHorizontalMultiple + (section.itemsPerRow - 1)
-      width = (Device.screenWidth - (screenMargin * marginHorizontalMultiple)) / section.itemsPerRow
-      if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
-      height = width * section.itemHeight / section.itemWidth
-      marginBottomFinal = section.marginBottom
-      marginRightFinal = screenMargin
-    }
+      let borderRadius = 8
+      if (section.itemBorderRadius) {
+        borderRadius = parseInt(section.itemBorderRadius)
+      }
 
-    let borderRadius = 8
-    if (section.itemBorderRadius) {
-      borderRadius = parseInt(section.itemBorderRadius)
-    }
-
-    return (
-      <CustomTouchableOpacity
-        activeOpacity={1}
-        onPress={() => navigateTo(item, section.key)}
-        onPressIn={onPressIn}
-        onPressOut={onPressOut}
-        style={[
-          styles.SectionBanner,
-          section.itemShadow && styles.SectionBannerShadow,
-          { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
-        ]}
-      >
-        <Animated.View style={animatedScaleStyle}>
-          <CustomImage
-            resizeMode={'cover'}
-            style={{ ...styles.SectionBannerImage, width, height, borderRadius } as ImageStyle}
-            source={{ uri: item.imageUri }}
-            // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
-          />
-        </Animated.View>
-        {section.showTitle && <Text style={[styles.ItemTitle, section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle }]}>{item.buttonText}</Text>}
-      </CustomTouchableOpacity>
-    )
-  }, [isDark, store.AppStateStore.appLanguage])
+      return (
+        <CustomTouchableOpacity
+          activeOpacity={1}
+          onPress={() => navigateTo(item, section.key)}
+          onPressIn={onPressIn}
+          onPressOut={onPressOut}
+          style={[
+            styles.SectionBanner,
+            section.itemShadow && styles.SectionBannerShadow,
+            { marginBottom: marginBottomFinal, marginRight: marginRightFinal },
+          ]}
+        >
+          <Animated.View style={animatedScaleStyle}>
+            <CustomImage
+              resizeMode={'cover'}
+              style={{ ...styles.SectionBannerImage, width, height, borderRadius } as ImageStyle}
+              source={{ uri: item.imageUri }}
+              // placeholder={isDark ? images['image_placeholder_dark'] : images['image_placeholder_light']}
+            />
+          </Animated.View>
+          {section.showTitle && (
+            <Text
+              style={[
+                styles.ItemTitle,
+                section.buttonTextStyle ? { ...section.buttonTextStyle } : { ...homeConfigTheme.buttonTextStyle },
+              ]}
+            >
+              {item.buttonText}
+            </Text>
+          )}
+        </CustomTouchableOpacity>
+      )
+    },
+    [isDark, store.AppStateStore.appLanguage],
+  )
 
   const renderScrollSection = (section) => {
-
     if (section.isHorizontal) {
-
       return (
         <CustomHorizontalList
           containerStyle={styles.SectionBannerContainer}
-          keyExtractor={(item, index) => (`${String(section.key)}-${String(index)}`)}
+          keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
           data={section.items}
           showIndicator={section.showCustomScrollbar}
           renderItem={(item) => renderItem(item, section)}
           contentContainerStyle={styles.SectionBannersScrollableView}
         />
       )
-
     } else {
       const width = `${100 / (section.itemsPerRow || 1)}%`
       return (
         <View style={styles.SectionBannersScrollableVerticalView}>
-          {
-            section?.items?.map((item, index) => {
-              return (
-                <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
-                  {renderItem({ item }, section)}
-                </View>
-              )
-            })
-          }
+          {section?.items?.map((item, index) => {
+            return (
+              <View style={{ width }} key={`${String(section.key)}-${String(index)}`}>
+                {renderItem({ item }, section)}
+              </View>
+            )
+          })}
         </View>
       )
     }
@@ -361,10 +371,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const renderSectionBody = (section) => {
     if (section.key) {
       switch (section.key) {
-        case "RECENTLY_PLAYED":
+        case 'RECENTLY_PLAYED':
           return <RecentlyPlayedGames />
-        case "SIT_AND_GO":
-          return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar}/>
+        case 'SIT_AND_GO':
+          return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
         default:
           if (section.itemsKey) {
             section.items = store.AppConfigStore[section.itemsKey]
@@ -378,10 +388,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const renderSectionHeader = (section) => {
     const animatedButtonScale = new Animated.Value(1)
 
-    const customHeaderMainTitleStyle = section.mainTitleStyle ? { ...homeConfigTheme.mainTitleStyle, ...section.mainTitleStyle } : homeConfigTheme.mainTitleStyle
+    const customHeaderMainTitleStyle = section.mainTitleStyle
+      ? { ...homeConfigTheme.mainTitleStyle, ...section.mainTitleStyle }
+      : homeConfigTheme.mainTitleStyle
     const headerMainTitleStyle = { ...styles.SectionMainTitle, ...customHeaderMainTitleStyle }
 
-    const customHeaderSubTitleStyle = section.subTitleStyle ? { ...homeConfigTheme.subTitleStyle, ...section.subTitleStyle } : homeConfigTheme.subTitleStyle
+    const customHeaderSubTitleStyle = section.subTitleStyle
+      ? { ...homeConfigTheme.subTitleStyle, ...section.subTitleStyle }
+      : homeConfigTheme.subTitleStyle
     const headerSubTitleStyle = { ...styles.SectionSubTitle, ...customHeaderSubTitleStyle }
 
     const onPressIn = () => {
@@ -402,35 +416,25 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
 
     const animatedScaleStyle = {
-      transform: [{ scale: animatedButtonScale }]
+      transform: [{ scale: animatedButtonScale }],
     }
 
     return (
       <>
         <View style={styles.SectionHeader}>
           <View style={styles.SectionHeaderTextContainer}>
-            {
-              !(section.mainTitle === "") &&
-              <Text style={headerMainTitleStyle}>
-                {section.mainTitle}
-              </Text>
-            }
-            {
-              !(section.subTitle === "") &&
-              <Text style={headerSubTitleStyle}>
-                {section.subTitle}
-              </Text>
-            }
+            {!(section.mainTitle === '') && <Text style={headerMainTitleStyle}>{section.mainTitle}</Text>}
+            {!(section.subTitle === '') && <Text style={headerSubTitleStyle}>{section.subTitle}</Text>}
           </View>
-          {section.sectionRedirection?.redirectionAvailable
-            ? <CustomTouchableOpacity
+          {section.sectionRedirection?.redirectionAvailable ? (
+            <CustomTouchableOpacity
               onPressIn={onPressIn}
               onPressOut={onPressOut}
               onPress={() => {
                 if (section.key === 'SIT_AND_GO') {
-                  trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore,
-                    { screenName: store.NavigationState.currentRouteName }
-                  )
+                  trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
+                    screenName: store.NavigationState.currentRouteName,
+                  })
                 }
                 navigateTo(section.sectionRedirection.deeplinkParams, section.key)
               }}
@@ -441,29 +445,30 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
                   styles.SectionHeaderRedirectionContainer,
                   section.sectionRedirection.redirectionContainerStyle
                     ? section.sectionRedirection.redirectionContainerStyle
-                    : homeConfigTheme.redirectionContainerStyle
+                    : homeConfigTheme.redirectionContainerStyle,
                 ]}
               >
-                {
-                  !(section.sectionRedirection?.redirectionText === "") &&
+                {!(section.sectionRedirection?.redirectionText === '') && (
                   <Text
                     style={[
                       styles.SectionRedirectionText,
                       section.sectionRedirection.redirectionTextStyle
                         ? section.sectionRedirection.redirectionTextStyle
-                        : homeConfigTheme.redirectionTextStyle
+                        : homeConfigTheme.redirectionTextStyle,
                     ]}
                   >
                     {section.sectionRedirection?.redirectionText}
                   </Text>
-                }
+                )}
                 <SectionRedirection
                   fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
-                  width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
+                  width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}
+                />
               </Animated.View>
             </CustomTouchableOpacity>
-            : (section.key === 'LEARN_VIDEOS' ? <LangToggle /> : null)
-          }
+          ) : section.key === 'LEARN_VIDEOS' ? (
+            <LangToggle />
+          ) : null}
         </View>
       </>
     )
@@ -472,7 +477,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const renderSection = (section, index) => {
     if (section.key) {
       switch (section.key) {
-        case "RECENTLY_PLAYED":
+        case 'RECENTLY_PLAYED':
           if (recentlyPlayedCashGames.length) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
@@ -483,7 +488,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           }
           break
 
-        case "SIT_AND_GO":
+        case 'SIT_AND_GO':
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
               {renderSectionHeader(section)}
@@ -491,34 +496,48 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
             </View>
           )
 
-        case "COPYRIGHT":
+        case 'COPYRIGHT':
           return (
             <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
               {renderSectionHeader(section)}
             </View>
           )
 
-        case "DAILY_WINNING":
+        case 'DAILY_WINNING':
           return (
-            <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-              <LeaderboardDailyWinnings type={'home'}/>
+            <View
+              key={`section-${section.key}-${index}`}
+              style={styles.SectionContainer}
+              onTouchEnd={() => {
+                AudioPlayer.playClickSound()
+              }}
+            >
+              <LeaderboardDailyWinnings type={'home'} />
             </View>
           )
 
-        case "HOW_TO_PLAY_POKER_TILE":
+        case 'HOW_TO_PLAY_POKER_TILE':
           if (!Device.isFull || store?.AppStateStore?.isM0M3User) {
             return (
-              <View key={`section-${section.key}-${index}`}
+              <View
+                key={`section-${section.key}-${index}`}
                 style={styles.SectionContainer}
-                onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+                onTouchEnd={() => {
+                  AudioPlayer.playClickSound()
+                }}
+              >
                 <HowToPlayTile />
               </View>
             )
           }
           return null
 
-        case "HOW_TO_PLAY":
-          if ((!Device.isFull || store?.AppStateStore?.isM0M3User) && section.itemsKey && store.AppConfigStore[section.itemsKey]) {
+        case 'HOW_TO_PLAY':
+          if (
+            (!Device.isFull || store?.AppStateStore?.isM0M3User) &&
+            section.itemsKey &&
+            store.AppConfigStore[section.itemsKey]
+          ) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer}>
                 {renderSectionHeader(section)}
@@ -528,18 +547,30 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           }
           return null
 
-        case "FTD_HOME_TILE":
+        case 'FTD_HOME_TILE':
           return (
-            <Animated.View key={`section-${section.key}-${index}`} style={[styles.SectionContainer, ftdAnimatedStyle]} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
+            <Animated.View
+              key={`section-${section.key}-${index}`}
+              style={[styles.SectionContainer, ftdAnimatedStyle]}
+              onTouchEnd={() => {
+                AudioPlayer.playClickSound()
+              }}
+            >
               <FTDBonusTileView />
             </Animated.View>
           )
 
-        case "UPDATE_USERNAME_HOME_TILE":
+        case 'UPDATE_USERNAME_HOME_TILE':
           if (isUsernameChangeAllowed && userNickname) {
             return (
-              <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <UpdateUsernameTileView/>
+              <View
+                key={`section-${section.key}-${index}`}
+                style={styles.SectionContainer}
+                onTouchEnd={() => {
+                  AudioPlayer.playClickSound()
+                }}
+              >
+                <UpdateUsernameTileView />
               </View>
             )
           }
@@ -583,17 +614,15 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       scrollEventThrottle={16}
       onScroll={onScrollListener}
     >
-      <View style={styles.SectionParentContainer}>
-        {homeConfig.sections.map(renderSection)}
-      </View>
+      <View style={styles.SectionParentContainer}>{homeConfig.sections.map(renderSection)}</View>
     </ScrollView>
   )
 
   const getCenterComponent = () => {
     if (specialThemeAnthemConfig?.enabled) {
-      return (<AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />)
+      return <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
     } else {
-      return (<></>)
+      return <></>
     }
   }
 
@@ -608,11 +637,22 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
               avatarImage={avatarImage}
               containerStyle={styles.HeaderContainer}
               showUsername={!specialThemeAnthemConfig?.enabled}
-              leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+              leftContainerStyle={
+                specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge
+              }
               barStyle={isDark ? 'light-content' : 'dark-content'}
             />
+            {!Device.isRelease && (
+              <View>
+                <ClevertapNativeDisplay />
+              </View>
+            )}
             {renderHomeScreen()}
-            <ScrollToTopButton scrollRef={homeScrollRef} scrollScale={animatedScrollButtonScale} useBlurViewForIOS={true} />
+            <ScrollToTopButton
+              scrollRef={homeScrollRef}
+              scrollScale={animatedScrollButtonScale}
+              useBlurViewForIOS={true}
+            />
             {Device.isFull && lastTransaction.paymentStatus?.toLowerCase() === 'failed' ? (
               <Nudge
                 title={'Add cash and head to the felts'}
