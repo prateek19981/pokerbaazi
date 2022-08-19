@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "new-poker-base",
-  "version": "2.2.263+staging-prod.hard",
+  "version": "2.2.264+staging-prod.hard",
   "hyperSdkIOSVersion": "2.1.15",
   "scripts": {
     "start": "npm-run-all watchman:clean && npx react-native start --reset-cache",
